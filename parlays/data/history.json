@@ -9226,7 +9226,7 @@
    "day": "2026-11-29",
    "kind": "likeliest",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0631,
    "p": 0.311358,
    "p_market": 0.271587,
@@ -9366,7 +9366,7 @@
    "day": "2026-11-29",
    "kind": "likeliest_v2",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.031,
    "p": 0.286227,
    "p_market": 0.259669,
@@ -9494,7 +9494,7 @@
    "day": "2026-11-29",
    "kind": "underdog_v2",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.1345,
    "p": 0.202305,
    "p_market": 0.212296,
@@ -9579,7 +9579,7 @@
    "day": "2026-11-29",
    "kind": "mixed",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0358,
    "p": 0.281891,
    "p_market": 0.253222,
@@ -9765,7 +9765,7 @@
    "day": "2026-11-30",
    "kind": "underdog",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.012,
    "p": 0.233903,
    "p_market": 0.224877,
@@ -10381,6 +10381,491 @@
     "lot_key": "F1-20261128-lehavre-strasbourg",
     "rank": 0,
     "candidates": 2,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "likeliest",
+   "built_at": "2026-11-28T21:05:05Z",
+   "status": "pending",
+   "multiplier": 3.0541,
+   "p": 0.320227,
+   "p_market": 0.279869,
+   "first_start": "2026-11-29T14:05:00Z",
+   "last_start": "2026-11-29T21:05:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261129-brighton-newcastle",
+     "event": "Brighton v Newcastle United",
+     "pick": "Brighton",
+     "opponent": "E0",
+     "kickoff": "2026-11-29T14:05:00Z",
+     "decimal": 1.56,
+     "p": 0.6309871452824044,
+     "p_model": null,
+     "p_market": 0.6033335108365728,
+     "names": {
+      "match_id": "E0-20261129-brighton-newcastle",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261129-roma-monza",
+     "event": "Roma v Monza",
+     "pick": "Roma",
+     "opponent": "I1",
+     "kickoff": "2026-11-29T17:00:00Z",
+     "decimal": 1.19,
+     "p": 0.8253692398260598,
+     "p_model": null,
+     "p_market": 0.7900018696873938,
+     "names": {
+      "match_id": "I1-20261129-roma-monza",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_NE_LAC",
+     "event": "NE @ LAC",
+     "pick": "NE",
+     "opponent": "LAC",
+     "kickoff": "2026-11-29T21:05:00Z",
+     "decimal": 1.6451612903225805,
+     "p": 0.614878,
+     "p_model": 0.594043,
+     "p_market": 0.587178,
+     "names": {
+      "game_id": "2026_12_NE_LAC",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "likeliest_v2",
+   "built_at": "2026-11-28T21:05:05Z",
+   "status": "pending",
+   "multiplier": 3.0163,
+   "p": 0.294611,
+   "p_market": 0.263972,
+   "first_start": "2026-11-29T17:00:00Z",
+   "last_start": "2026-11-29T18:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261129-roma-monza",
+     "event": "Roma v Monza",
+     "pick": "Roma",
+     "opponent": "I1",
+     "kickoff": "2026-11-29T17:00:00Z",
+     "decimal": 1.19,
+     "p": 0.8253692398260598,
+     "p_model": null,
+     "p_market": 0.7900018696873938,
+     "names": {
+      "match_id": "I1-20261129-roma-monza",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_NYG_IND",
+     "event": "NYG @ IND",
+     "pick": "NYG",
+     "opponent": "IND",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.3846153846153846,
+     "p": 0.700359,
+     "p_model": 0.61148,
+     "p_market": 0.6946559999999999,
+     "names": {
+      "game_id": "2026_12_NYG_IND",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_NYJ_MIA",
+     "event": "NYJ @ MIA",
+     "pick": "NYJ",
+     "opponent": "MIA",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.4081632653061225,
+     "p": 0.693352,
+     "p_model": 0.517736,
+     "p_market": 0.682715,
+     "names": {
+      "game_id": "2026_12_NYJ_MIA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:NOR-20261129-viking-valerenga",
+     "event": "Viking v Valerenga",
+     "pick": "Viking",
+     "opponent": "NOR",
+     "kickoff": "2026-11-29T18:15:00Z",
+     "decimal": 1.3,
+     "p": 0.7350646771875484,
+     "p_model": null,
+     "p_market": 0.7045642249711842,
+     "names": {
+      "match_id": "NOR-20261129-viking-valerenga",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "underdog_v2",
+   "built_at": "2026-11-28T21:05:05Z",
+   "status": "pending",
+   "multiplier": 4.151,
+   "p": 0.200757,
+   "p_market": 0.21126,
+   "first_start": "2026-11-29T18:00:00Z",
+   "last_start": "2026-11-29T18:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I2-20261129-arezzo-pisa",
+     "event": "Arezzo v Pisa",
+     "pick": "Arezzo",
+     "opponent": "I2",
+     "kickoff": "2026-11-29T18:30:00Z",
+     "decimal": 3.79,
+     "p": 0.22535308095818435,
+     "p_model": null,
+     "p_market": 0.24092391512872652,
+     "names": {
+      "match_id": "I2-20261129-arezzo-pisa",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "I2-20261129-arezzo-pisa",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_TEN_JAX",
+     "event": "TEN @ JAX",
+     "pick": "JAX",
+     "opponent": "TEN",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.0952380952380953,
+     "p": 0.890856,
+     "p_model": 0.892894,
+     "p_market": 0.876874,
+     "names": {
+      "game_id": "2026_12_TEN_JAX",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:I2-20261129-arezzo-pisa",
+    "pick": "Arezzo",
+    "lot_key": "I2-20261129-arezzo-pisa",
+    "rank": 0,
+    "candidates": 64,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "mixed",
+   "built_at": "2026-11-28T21:05:05Z",
+   "status": "pending",
+   "multiplier": 3.0434,
+   "p": 0.285944,
+   "p_market": 0.266029,
+   "first_start": "2026-11-29T15:15:00Z",
+   "last_start": "2026-11-29T18:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261129-lacoruna-barcelona",
+     "event": "Deportivo La Coru\u00f1a v Barcelona",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-11-29T15:15:00Z",
+     "decimal": 1.21,
+     "p": 0.8116162294358767,
+     "p_model": null,
+     "p_market": 0.7731481276288321,
+     "names": {
+      "match_id": "SP1-20261129-lacoruna-barcelona",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:D1-20261129-hoffenheim-augsburg",
+     "event": "Hoffenheim v Augsburg",
+     "pick": "Over 2.5 goals",
+     "opponent": "D1",
+     "kickoff": "2026-11-29T16:30:00Z",
+     "decimal": 1.29,
+     "p": 0.7255319148936171,
+     "p_model": null,
+     "p_market": 0.7255319148936171,
+     "names": {
+      "match_id": "D1-20261129-hoffenheim-augsburg",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_NYG_IND",
+     "event": "NYG @ IND",
+     "pick": "NYG",
+     "opponent": "IND",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.3846153846153846,
+     "p": 0.700359,
+     "p_model": 0.61148,
+     "p_market": 0.6946559999999999,
+     "names": {
+      "game_id": "2026_12_NYG_IND",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_NYJ_MIA",
+     "event": "NYJ @ MIA",
+     "pick": "NYJ",
+     "opponent": "MIA",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.4081632653061225,
+     "p": 0.693352,
+     "p_model": 0.517736,
+     "p_market": 0.682715,
+     "names": {
+      "game_id": "2026_12_NYJ_MIA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-30",
+   "kind": "underdog",
+   "built_at": "2026-11-28T21:05:05Z",
+   "status": "pending",
+   "multiplier": 4.046,
+   "p": 0.233514,
+   "p_market": 0.222512,
+   "first_start": "2026-11-30T19:45:00Z",
+   "last_start": "2026-12-01T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_CAR_TB",
+     "event": "CAR @ TB",
+     "pick": "CAR",
+     "opponent": "TB",
+     "kickoff": "2026-12-01T01:15:00Z",
+     "decimal": 2.38,
+     "p": 0.404204,
+     "p_model": 0.39527,
+     "p_market": 0.40291926410217427,
+     "names": {
+      "game_id": "2026_12_CAR_TB",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261130-cagliari-milan",
+     "event": "Cagliari v Milan",
+     "pick": "Milan",
+     "opponent": "I1",
+     "kickoff": "2026-11-30T19:45:00Z",
+     "decimal": 1.7,
+     "p": 0.5777128195918378,
+     "p_model": null,
+     "p_market": 0.5522489805530423,
+     "names": {
+      "match_id": "I1-20261130-cagliari-milan",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_12_CAR_TB",
+    "pick": "CAR",
+    "lot_key": "2026_12_CAR_TB",
+    "rank": 1,
+    "candidates": 3,
     "salt": "sameday-dog-v1",
     "version": 1
    },
