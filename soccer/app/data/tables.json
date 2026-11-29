@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-11-29T19:34:39Z",
+ "generated": "2026-11-29T23:22:20Z",
  "leagues": [
   {
    "caveats": [
@@ -1397,7 +1397,7 @@
    "label": "La Liga",
    "model_through": "2026-11-23",
    "name": "La Liga",
-   "provisional": 8,
+   "provisional": 9,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -1674,6 +1674,74 @@
     },
     {
      "club": {
+      "bg": "#D81E05",
+      "code": "SEV",
+      "fg": "#FFFFFF",
+      "name": "Sevilla"
+     },
+     "drawn": 4,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 4,
+       "home": false,
+       "league": "SP1",
+       "opponent": "Sociedad",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "SP1",
+       "opponent": "Betis",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-06",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "SP1",
+       "opponent": "Alaves",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 3,
+       "gf": 1,
+       "home": false,
+       "league": "SP1",
+       "opponent": "Getafe",
+       "result": "L"
+      },
+      {
+       "date": "2026-10-26",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "SP1",
+       "opponent": "Osasuna",
+       "result": "W"
+      }
+     ],
+     "ga": 22,
+     "gd": 0,
+     "gf": 22,
+     "lost": 4,
+     "played": 14,
+     "points": 22,
+     "position": 5,
+     "provisional": 1,
+     "rating": -0.05181015630583907,
+     "team": "Sevilla",
+     "won": 6
+    },
+    {
+     "club": {
       "bg": "#0067B1",
       "code": "RSO",
       "fg": "#FFFFFF",
@@ -1681,6 +1749,16 @@
      },
      "drawn": 1,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 4,
+       "gf": 2,
+       "home": true,
+       "league": "SP1",
+       "opponent": "Sevilla",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-22",
        "ga": 3,
@@ -1716,25 +1794,16 @@
        "league": "SP1",
        "opponent": "Levante",
        "result": "W"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 2,
-       "gf": 5,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Malaga",
-       "result": "W"
       }
      ],
-     "ga": 23,
-     "gd": 0,
-     "gf": 23,
-     "lost": 5,
-     "played": 13,
+     "ga": 27,
+     "gd": -2,
+     "gf": 25,
+     "lost": 6,
+     "played": 14,
      "points": 22,
-     "position": 5,
-     "provisional": 0,
+     "position": 6,
+     "provisional": 1,
      "rating": -0.06509806534230189,
      "team": "Sociedad",
      "won": 7
@@ -1801,7 +1870,7 @@
      "lost": 6,
      "played": 14,
      "points": 20,
-     "position": 6,
+     "position": 7,
      "provisional": 1,
      "rating": -0.5076797068959109,
      "team": "Santander",
@@ -1869,7 +1938,7 @@
      "lost": 4,
      "played": 13,
      "points": 19,
-     "position": 7,
+     "position": 8,
      "provisional": 1,
      "rating": 0.10630819946046866,
      "team": "Ath Bilbao",
@@ -1937,77 +2006,10 @@
      "lost": 5,
      "played": 14,
      "points": 19,
-     "position": 8,
+     "position": 9,
      "provisional": 1,
      "rating": -0.03158678729911779,
      "team": "Alaves",
-     "won": 5
-    },
-    {
-     "club": {
-      "bg": "#D81E05",
-      "code": "SEV",
-      "fg": "#FFFFFF",
-      "name": "Sevilla"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "SP1",
-       "opponent": "Betis",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-06",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "SP1",
-       "opponent": "Alaves",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 3,
-       "gf": 1,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Getafe",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-26",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "SP1",
-       "opponent": "Osasuna",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 4,
-       "gf": 1,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Real Madrid",
-       "result": "L"
-      }
-     ],
-     "ga": 20,
-     "gd": -2,
-     "gf": 18,
-     "lost": 4,
-     "played": 13,
-     "points": 19,
-     "position": 9,
-     "provisional": 0,
-     "rating": -0.05181015630583907,
-     "team": "Sevilla",
      "won": 5
     },
     {
@@ -2772,7 +2774,7 @@
    "label": "Serie A",
    "model_through": "2026-11-23",
    "name": "Serie A",
-   "provisional": 7,
+   "provisional": 8,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -2981,6 +2983,74 @@
     },
     {
      "club": {
+      "bg": "#003DA5",
+      "code": "COM",
+      "fg": "#FFFFFF",
+      "name": "Como"
+     },
+     "drawn": 2,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 3,
+       "home": true,
+       "league": "I1",
+       "opponent": "Juventus",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "I1",
+       "opponent": "Cagliari",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "I1",
+       "opponent": "Inter",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "I1",
+       "opponent": "Venezia",
+       "result": "W"
+      },
+      {
+       "date": "2026-10-27",
+       "ga": 1,
+       "gf": 3,
+       "home": false,
+       "league": "I1",
+       "opponent": "Torino",
+       "result": "W"
+      }
+     ],
+     "ga": 10,
+     "gd": 13,
+     "gf": 23,
+     "lost": 2,
+     "played": 13,
+     "points": 29,
+     "position": 4,
+     "provisional": 1,
+     "rating": 0.507783875548173,
+     "team": "Como",
+     "won": 9
+    },
+    {
+     "club": {
       "bg": "#FB090B",
       "code": "MIL",
       "fg": "#000000",
@@ -3040,77 +3110,10 @@
      "lost": 1,
      "played": 12,
      "points": 27,
-     "position": 4,
+     "position": 5,
      "provisional": 0,
      "rating": 0.32249188909630644,
      "team": "Milan",
-     "won": 8
-    },
-    {
-     "club": {
-      "bg": "#003DA5",
-      "code": "COM",
-      "fg": "#FFFFFF",
-      "name": "Como"
-     },
-     "drawn": 2,
-     "form": [
-      {
-       "date": "2026-11-21",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "I1",
-       "opponent": "Cagliari",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "I1",
-       "opponent": "Inter",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "I1",
-       "opponent": "Venezia",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-27",
-       "ga": 1,
-       "gf": 3,
-       "home": false,
-       "league": "I1",
-       "opponent": "Torino",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "I1",
-       "opponent": "Sassuolo",
-       "result": "W"
-      }
-     ],
-     "ga": 10,
-     "gd": 10,
-     "gf": 20,
-     "lost": 2,
-     "played": 12,
-     "points": 26,
-     "position": 5,
-     "provisional": 0,
-     "rating": 0.507783875548173,
-     "team": "Como",
      "won": 8
     },
     {
@@ -3191,6 +3194,16 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "I1",
+       "opponent": "Como",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-22",
        "ga": 0,
        "gf": 4,
@@ -3225,25 +3238,16 @@
        "league": "I1",
        "opponent": "Genoa",
        "result": "L"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "I1",
-       "opponent": "Lecce",
-       "result": "W"
       }
      ],
-     "ga": 12,
-     "gd": 7,
+     "ga": 15,
+     "gd": 4,
      "gf": 19,
-     "lost": 3,
-     "played": 12,
+     "lost": 4,
+     "played": 13,
      "points": 21,
      "position": 7,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.5127262066973847,
      "team": "Juventus",
      "won": 6
@@ -4145,7 +4149,7 @@
    "label": "Bundesliga",
    "model_through": "2026-11-22",
    "name": "Bundesliga",
-   "provisional": 8,
+   "provisional": 9,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -4157,6 +4161,16 @@
      },
      "drawn": 3,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 1,
+       "home": true,
+       "league": "D1",
+       "opponent": "Leverkusen",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-21",
        "ga": 0,
@@ -4192,25 +4206,16 @@
        "league": "D1",
        "opponent": "Ein Frankfurt",
        "result": "W"
-      },
-      {
-       "date": "2026-10-17",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "D1",
-       "opponent": "Union Berlin",
-       "result": "D"
       }
      ],
-     "ga": 7,
-     "gd": 10,
-     "gf": 17,
-     "lost": 0,
-     "played": 10,
+     "ga": 9,
+     "gd": 9,
+     "gf": 18,
+     "lost": 1,
+     "played": 11,
      "points": 24,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.47283553016788193,
      "team": "Dortmund",
      "won": 7
@@ -4429,6 +4434,16 @@
      "drawn": 1,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "D1",
+       "opponent": "Dortmund",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-21",
        "ga": 0,
        "gf": 4,
@@ -4463,28 +4478,19 @@
        "league": "D1",
        "opponent": "Hoffenheim",
        "result": "L"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "D1",
-       "opponent": "Freiburg",
-       "result": "W"
       }
      ],
-     "ga": 17,
-     "gd": 7,
-     "gf": 24,
+     "ga": 18,
+     "gd": 8,
+     "gf": 26,
      "lost": 3,
-     "played": 10,
-     "points": 19,
+     "played": 11,
+     "points": 22,
      "position": 5,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.4824725586207439,
      "team": "Leverkusen",
-     "won": 6
+     "won": 7
     },
     {
      "club": {
@@ -5384,7 +5390,7 @@
    "label": "Ligue 1",
    "model_through": "2026-11-22",
    "name": "Ligue 1",
-   "provisional": 8,
+   "provisional": 9,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -5729,73 +5735,6 @@
     },
     {
      "club": {
-      "bg": "#FFFFFF",
-      "code": "LYO",
-      "fg": "#1A3D8F",
-      "name": "Lyon"
-     },
-     "drawn": 2,
-     "form": [
-      {
-       "date": "2026-11-21",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "F1",
-       "opponent": "Lille",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "F1",
-       "opponent": "Brest",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "F1",
-       "opponent": "Angers",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-26",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "F1",
-       "opponent": "Paris SG",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "F1",
-       "opponent": "Nice",
-       "result": "W"
-      }
-     ],
-     "ga": 9,
-     "gd": 7,
-     "gf": 16,
-     "lost": 3,
-     "played": 11,
-     "points": 20,
-     "position": 6,
-     "provisional": 0,
-     "rating": 0.22012292247338983,
-     "team": "Lyon",
-     "won": 6
-    },
-    {
-     "club": {
       "bg": "#C8102E",
       "code": "NIC",
       "fg": "#000000",
@@ -5856,11 +5795,147 @@
      "lost": 4,
      "played": 12,
      "points": 20,
-     "position": 7,
+     "position": 6,
      "provisional": 1,
      "rating": -0.13112853511016165,
      "team": "Nice",
      "won": 6
+    },
+    {
+     "club": {
+      "bg": "#FFFFFF",
+      "code": "LYO",
+      "fg": "#1A3D8F",
+      "name": "Lyon"
+     },
+     "drawn": 2,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 3,
+       "gf": 1,
+       "home": true,
+       "league": "F1",
+       "opponent": "Monaco",
+       "provisional": true,
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "F1",
+       "opponent": "Lille",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "F1",
+       "opponent": "Brest",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "F1",
+       "opponent": "Angers",
+       "result": "W"
+      },
+      {
+       "date": "2026-10-26",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "F1",
+       "opponent": "Paris SG",
+       "result": "L"
+      }
+     ],
+     "ga": 12,
+     "gd": 5,
+     "gf": 17,
+     "lost": 4,
+     "played": 12,
+     "points": 20,
+     "position": 7,
+     "provisional": 1,
+     "rating": 0.22012292247338983,
+     "team": "Lyon",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#E2001A",
+      "code": "ASM",
+      "fg": "#FFFFFF",
+      "name": "Monaco"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 3,
+       "home": false,
+       "league": "F1",
+       "opponent": "Lyon",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "F1",
+       "opponent": "Auxerre",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "F1",
+       "opponent": "Le Mans",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 3,
+       "gf": 1,
+       "home": false,
+       "league": "F1",
+       "opponent": "Paris FC",
+       "result": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "F1",
+       "opponent": "Lille",
+       "result": "D"
+      }
+     ],
+     "ga": 13,
+     "gd": 4,
+     "gf": 17,
+     "lost": 2,
+     "played": 12,
+     "points": 20,
+     "position": 8,
+     "provisional": 1,
+     "rating": 0.1407377135283132,
+     "team": "Monaco",
+     "won": 5
     },
     {
      "club": {
@@ -5924,7 +5999,7 @@
      "lost": 5,
      "played": 12,
      "points": 17,
-     "position": 8,
+     "position": 9,
      "provisional": 1,
      "rating": 0.35668883181528077,
      "team": "Lens",
@@ -5992,77 +6067,10 @@
      "lost": 3,
      "played": 12,
      "points": 17,
-     "position": 9,
+     "position": 10,
      "provisional": 1,
      "rating": 0.08277816188733333,
      "team": "Toulouse",
-     "won": 4
-    },
-    {
-     "club": {
-      "bg": "#E2001A",
-      "code": "ASM",
-      "fg": "#FFFFFF",
-      "name": "Monaco"
-     },
-     "drawn": 5,
-     "form": [
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "F1",
-       "opponent": "Auxerre",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "F1",
-       "opponent": "Le Mans",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 3,
-       "gf": 1,
-       "home": false,
-       "league": "F1",
-       "opponent": "Paris FC",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "F1",
-       "opponent": "Lille",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "F1",
-       "opponent": "Lorient",
-       "result": "L"
-      }
-     ],
-     "ga": 12,
-     "gd": 2,
-     "gf": 14,
-     "lost": 2,
-     "played": 11,
-     "points": 17,
-     "position": 10,
-     "provisional": 0,
-     "rating": 0.1407377135283132,
-     "team": "Monaco",
      "won": 4
     },
     {
@@ -8278,7 +8286,7 @@
    "label": "Segunda Divisi\u00f3n",
    "model_through": "2026-11-23",
    "name": "Segunda Divisi\u00f3n",
-   "provisional": 9,
+   "provisional": 10,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -8290,6 +8298,16 @@
      },
      "drawn": 2,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "SP2",
+       "opponent": "Sp Gijon",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-11-23",
        "ga": 2,
@@ -8325,28 +8343,19 @@
        "league": "SP2",
        "opponent": "Eibar",
        "result": "D"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "SP2",
-       "opponent": "Oviedo",
-       "result": "D"
       }
      ],
      "ga": 13,
-     "gd": 16,
-     "gf": 29,
+     "gd": 17,
+     "gf": 30,
      "lost": 2,
-     "played": 15,
-     "points": 35,
+     "played": 16,
+     "points": 38,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.2871777522382719,
      "team": "Almeria",
-     "won": 11
+     "won": 12
     },
     {
      "club": {
@@ -8902,6 +8911,16 @@
      "drawn": 2,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "SP2",
+       "opponent": "Almeria",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-22",
        "ga": 2,
        "gf": 0,
@@ -8936,25 +8955,16 @@
        "league": "SP2",
        "opponent": "Ceuta",
        "result": "W"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 4,
-       "gf": 0,
-       "home": false,
-       "league": "SP2",
-       "opponent": "Castellon",
-       "result": "L"
       }
      ],
-     "ga": 19,
-     "gd": -3,
+     "ga": 20,
+     "gd": -4,
      "gf": 16,
-     "lost": 6,
-     "played": 15,
+     "lost": 7,
+     "played": 16,
      "points": 23,
      "position": 10,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.0006313713162722223,
      "team": "Sp Gijon",
      "won": 7
@@ -9791,7 +9801,7 @@
    "label": "Serie B",
    "model_through": "2026-11-25",
    "name": "Serie B",
-   "provisional": 8,
+   "provisional": 9,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -10211,6 +10221,16 @@
      "drawn": 5,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "I2",
+       "opponent": "Arezzo",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-25",
        "ga": 1,
        "gf": 1,
@@ -10245,25 +10265,16 @@
        "league": "I2",
        "opponent": "Avellino",
        "result": "L"
-      },
-      {
-       "date": "2026-10-28",
-       "ga": 3,
-       "gf": 3,
-       "home": true,
-       "league": "I2",
-       "opponent": "Palermo",
-       "result": "D"
       }
      ],
-     "ga": 18,
-     "gd": 4,
+     "ga": 19,
+     "gd": 3,
      "gf": 22,
-     "lost": 3,
-     "played": 13,
+     "lost": 4,
+     "played": 14,
      "points": 20,
      "position": 7,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.24720939562058453,
      "team": "Pisa",
      "won": 5
@@ -10815,6 +10826,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "ARE",
+      "fg": "#FFFFFF",
+      "name": "Arezzo"
+     },
+     "drawn": 3,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "I2",
+       "opponent": "Pisa",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-25",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "I2",
+       "opponent": "Mantova",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-22",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "I2",
+       "opponent": "Padova",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-07",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "I2",
+       "opponent": "Juve Stabia",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "I2",
+       "opponent": "Ascoli",
+       "result": "D"
+      }
+     ],
+     "ga": 24,
+     "gd": -13,
+     "gf": 11,
+     "lost": 7,
+     "played": 14,
+     "points": 15,
+     "position": 16,
+     "provisional": 1,
+     "rating": -0.3185022490468936,
+     "team": "Arezzo",
+     "won": 4
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "VIR",
       "fg": "#FFFFFF",
       "name": "Virtus Entella"
@@ -10874,7 +10953,7 @@
      "lost": 7,
      "played": 14,
      "points": 13,
-     "position": 16,
+     "position": 17,
      "provisional": 1,
      "rating": -0.10627631526120807,
      "team": "Virtus Entella",
@@ -10941,77 +11020,10 @@
      "lost": 7,
      "played": 13,
      "points": 12,
-     "position": 17,
+     "position": 18,
      "provisional": 0,
      "rating": -0.035689985092646426,
      "team": "Catanzaro",
-     "won": 3
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "ARE",
-      "fg": "#FFFFFF",
-      "name": "Arezzo"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-11-25",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "I2",
-       "opponent": "Mantova",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-22",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "I2",
-       "opponent": "Padova",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "I2",
-       "opponent": "Juve Stabia",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "I2",
-       "opponent": "Ascoli",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-28",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "I2",
-       "opponent": "Carrarese",
-       "result": "L"
-      }
-     ],
-     "ga": 24,
-     "gd": -14,
-     "gf": 10,
-     "lost": 7,
-     "played": 13,
-     "points": 12,
-     "position": 18,
-     "provisional": 0,
-     "rating": -0.3185022490468936,
-     "team": "Arezzo",
      "won": 3
     },
     {
@@ -21492,7 +21504,7 @@
    "label": "Eredivisie",
    "model_through": "2026-11-22",
    "name": "Eredivisie",
-   "provisional": 8,
+   "provisional": 9,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -21566,6 +21578,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "TWE",
+      "fg": "#FFFFFF",
+      "name": "Twente"
+     },
+     "drawn": 3,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "N1",
+       "opponent": "Nijmegen",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "N1",
+       "opponent": "Willem II",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 2,
+       "gf": 2,
+       "home": true,
+       "league": "N1",
+       "opponent": "Ajax",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 0,
+       "gf": 9,
+       "home": false,
+       "league": "N1",
+       "opponent": "Excelsior",
+       "result": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "ga": 0,
+       "gf": 2,
+       "home": false,
+       "league": "N1",
+       "opponent": "AZ Alkmaar",
+       "result": "W"
+      }
+     ],
+     "ga": 13,
+     "gd": 20,
+     "gf": 33,
+     "lost": 2,
+     "played": 14,
+     "points": 30,
+     "position": 2,
+     "provisional": 1,
+     "rating": 0.7008609984987082,
+     "team": "Twente",
+     "won": 9
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "AJA",
       "fg": "#FFFFFF",
       "name": "Ajax"
@@ -21625,77 +21705,10 @@
      "lost": 1,
      "played": 14,
      "points": 29,
-     "position": 2,
+     "position": 3,
      "provisional": 1,
      "rating": 0.6285384437801946,
      "team": "Ajax",
-     "won": 8
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "TWE",
-      "fg": "#FFFFFF",
-      "name": "Twente"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-11-22",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "N1",
-       "opponent": "Willem II",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "N1",
-       "opponent": "Ajax",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 0,
-       "gf": 9,
-       "home": false,
-       "league": "N1",
-       "opponent": "Excelsior",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "N1",
-       "opponent": "AZ Alkmaar",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 2,
-       "gf": 1,
-       "home": true,
-       "league": "N1",
-       "opponent": "Utrecht",
-       "result": "L"
-      }
-     ],
-     "ga": 13,
-     "gd": 19,
-     "gf": 32,
-     "lost": 2,
-     "played": 13,
-     "points": 27,
-     "position": 3,
-     "provisional": 0,
-     "rating": 0.7008609984987082,
-     "team": "Twente",
      "won": 8
     },
     {
@@ -22388,6 +22401,16 @@
      "drawn": 5,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "N1",
+       "opponent": "Twente",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-21",
        "ga": 4,
        "gf": 1,
@@ -22422,25 +22445,16 @@
        "league": "N1",
        "opponent": "Groningen",
        "result": "D"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "N1",
-       "opponent": "For Sittard",
-       "result": "D"
       }
      ],
-     "ga": 25,
-     "gd": -4,
+     "ga": 26,
+     "gd": -5,
      "gf": 21,
-     "lost": 5,
-     "played": 13,
+     "lost": 6,
+     "played": 14,
      "points": 14,
      "position": 14,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.24225128564126175,
      "team": "Nijmegen",
      "won": 3
@@ -22734,7 +22748,7 @@
    "label": "Pro League",
    "model_through": "2026-11-22",
    "name": "Pro League",
-   "provisional": 7,
+   "provisional": 9,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -22746,6 +22760,16 @@
      },
      "drawn": 2,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 3,
+       "home": true,
+       "league": "B1",
+       "opponent": "Gent",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-11-22",
        "ga": 0,
@@ -22781,28 +22805,19 @@
        "league": "B1",
        "opponent": "Cercle Brugge",
        "result": "W"
-      },
-      {
-       "date": "2026-10-11",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "B1",
-       "opponent": "Oud-Heverlee Leuven",
-       "result": "D"
       }
      ],
-     "ga": 7,
-     "gd": 24,
-     "gf": 31,
+     "ga": 8,
+     "gd": 26,
+     "gf": 34,
      "lost": 0,
-     "played": 12,
-     "points": 32,
+     "played": 13,
+     "points": 35,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.8485086865047938,
      "team": "St. Gilloise",
-     "won": 10
+     "won": 11
     },
     {
      "club": {
@@ -22813,6 +22828,16 @@
      },
      "drawn": 1,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 3,
+       "gf": 1,
+       "home": false,
+       "league": "B1",
+       "opponent": "Standard",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-21",
        "ga": 1,
@@ -22848,25 +22873,16 @@
        "league": "B1",
        "opponent": "St Truiden",
        "result": "W"
-      },
-      {
-       "date": "2026-10-10",
-       "ga": 1,
-       "gf": 4,
-       "home": false,
-       "league": "B1",
-       "opponent": "RAAL La Louviere",
-       "result": "W"
       }
      ],
-     "ga": 10,
-     "gd": 22,
-     "gf": 32,
-     "lost": 1,
-     "played": 12,
+     "ga": 13,
+     "gd": 20,
+     "gf": 33,
+     "lost": 2,
+     "played": 13,
      "points": 31,
      "position": 2,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.9376505476522332,
      "team": "Club Brugge",
      "won": 10
@@ -22949,6 +22965,16 @@
      "drawn": 1,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 3,
+       "gf": 1,
+       "home": false,
+       "league": "B1",
+       "opponent": "St. Gilloise",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-22",
        "ga": 1,
        "gf": 0,
@@ -22983,25 +23009,16 @@
        "league": "B1",
        "opponent": "Anderlecht",
        "result": "W"
-      },
-      {
-       "date": "2026-10-10",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "B1",
-       "opponent": "Waregem",
-       "result": "W"
       }
      ],
-     "ga": 7,
-     "gd": 13,
-     "gf": 20,
-     "lost": 2,
-     "played": 12,
+     "ga": 10,
+     "gd": 11,
+     "gf": 21,
+     "lost": 3,
+     "played": 13,
      "points": 28,
      "position": 4,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.04593546289163242,
      "team": "Gent",
      "won": 9
@@ -23077,6 +23094,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "STA",
+      "fg": "#FFFFFF",
+      "name": "Standard"
+     },
+     "drawn": 3,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 3,
+       "home": true,
+       "league": "B1",
+       "opponent": "Club Brugge",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "B1",
+       "opponent": "Lommel SK",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-06",
+       "ga": 0,
+       "gf": 3,
+       "home": true,
+       "league": "B1",
+       "opponent": "Beveren",
+       "result": "W"
+      },
+      {
+       "date": "2026-10-31",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "B1",
+       "opponent": "Kortrijk",
+       "result": "D"
+      },
+      {
+       "date": "2026-10-25",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "B1",
+       "opponent": "Genk",
+       "result": "L"
+      }
+     ],
+     "ga": 18,
+     "gd": 5,
+     "gf": 23,
+     "lost": 4,
+     "played": 13,
+     "points": 21,
+     "position": 6,
+     "provisional": 1,
+     "rating": -0.1647924072229039,
+     "team": "Standard",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "GEN",
       "fg": "#FFFFFF",
       "name": "Genk"
@@ -23136,77 +23221,10 @@
      "lost": 4,
      "played": 13,
      "points": 19,
-     "position": 6,
+     "position": 7,
      "provisional": 1,
      "rating": 0.2620550463714473,
      "team": "Genk",
-     "won": 5
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "STA",
-      "fg": "#FFFFFF",
-      "name": "Standard"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-11-22",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "B1",
-       "opponent": "Lommel SK",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-06",
-       "ga": 0,
-       "gf": 3,
-       "home": true,
-       "league": "B1",
-       "opponent": "Beveren",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-31",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "B1",
-       "opponent": "Kortrijk",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "B1",
-       "opponent": "Genk",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-11",
-       "ga": 1,
-       "gf": 0,
-       "home": true,
-       "league": "B1",
-       "opponent": "Charleroi",
-       "result": "L"
-      }
-     ],
-     "ga": 17,
-     "gd": 3,
-     "gf": 20,
-     "lost": 4,
-     "played": 12,
-     "points": 18,
-     "position": 7,
-     "provisional": 0,
-     "rating": -0.1647924072229039,
-     "team": "Standard",
      "won": 5
     },
     {
@@ -23973,8 +23991,8 @@
    "label": "Primeira Liga",
    "model_through": "2026-11-08",
    "name": "Primeira Liga",
-   "provisional": 5,
-   "results_through": "2026-11-28",
+   "provisional": 7,
+   "results_through": "2026-11-29",
    "rows": [
     {
      "club": {
@@ -23985,6 +24003,16 @@
      },
      "drawn": 0,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "P1",
+       "opponent": "Sp Lisbon",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-11-08",
        "ga": 1,
@@ -24020,28 +24048,19 @@
        "league": "P1",
        "opponent": "Maritimo",
        "result": "W"
-      },
-      {
-       "date": "2026-09-20",
-       "ga": 1,
-       "gf": 3,
-       "home": true,
-       "league": "P1",
-       "opponent": "Benfica",
-       "result": "W"
       }
      ],
      "ga": 5,
-     "gd": 22,
-     "gf": 27,
+     "gd": 24,
+     "gf": 29,
      "lost": 0,
-     "played": 11,
-     "points": 33,
+     "played": 12,
+     "points": 36,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.8479937195318046,
      "team": "Porto",
-     "won": 11
+     "won": 12
     },
     {
      "club": {
@@ -24120,6 +24139,16 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "P1",
+       "opponent": "Porto",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-07",
        "ga": 0,
        "gf": 1,
@@ -24154,25 +24183,16 @@
        "league": "P1",
        "opponent": "Sp Braga",
        "result": "W"
-      },
-      {
-       "date": "2026-09-19",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "P1",
-       "opponent": "Arouca",
-       "result": "D"
       }
      ],
-     "ga": 11,
-     "gd": 13,
+     "ga": 13,
+     "gd": 11,
      "gf": 24,
-     "lost": 1,
-     "played": 11,
+     "lost": 2,
+     "played": 12,
      "points": 24,
      "position": 3,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.920155183994132,
      "team": "Sp Lisbon",
      "won": 7
@@ -24248,6 +24268,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "GIL",
+      "fg": "#FFFFFF",
+      "name": "Gil Vicente"
+     },
+     "drawn": 3,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 4,
+       "home": true,
+       "league": "P1",
+       "opponent": "Estoril",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "P1",
+       "opponent": "Santa Clara",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-02",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "P1",
+       "opponent": "Guimaraes",
+       "result": "D"
+      },
+      {
+       "date": "2026-10-24",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "P1",
+       "opponent": "Porto",
+       "result": "L"
+      },
+      {
+       "date": "2026-10-19",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "P1",
+       "opponent": "Sp Braga",
+       "result": "W"
+      }
+     ],
+     "ga": 9,
+     "gd": 5,
+     "gf": 14,
+     "lost": 3,
+     "played": 12,
+     "points": 21,
+     "position": 5,
+     "provisional": 1,
+     "rating": 0.05298851985418662,
+     "team": "Gil Vicente",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "ARO",
       "fg": "#FFFFFF",
       "name": "Arouca"
@@ -24307,7 +24395,7 @@
      "lost": 3,
      "played": 12,
      "points": 21,
-     "position": 5,
+     "position": 6,
      "provisional": 1,
      "rating": -0.07777154169822609,
      "team": "Arouca",
@@ -24375,78 +24463,11 @@
      "lost": 4,
      "played": 12,
      "points": 20,
-     "position": 6,
+     "position": 7,
      "provisional": 1,
      "rating": -0.199326996300087,
      "team": "Academico Viseu",
      "won": 6
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "GIL",
-      "fg": "#FFFFFF",
-      "name": "Gil Vicente"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-11-08",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "P1",
-       "opponent": "Santa Clara",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-02",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "P1",
-       "opponent": "Guimaraes",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 1,
-       "gf": 0,
-       "home": true,
-       "league": "P1",
-       "opponent": "Porto",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-19",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "P1",
-       "opponent": "Sp Braga",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-09",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "P1",
-       "opponent": "Moreirense",
-       "result": "W"
-      }
-     ],
-     "ga": 8,
-     "gd": 2,
-     "gf": 10,
-     "lost": 3,
-     "played": 11,
-     "points": 18,
-     "position": 7,
-     "provisional": 0,
-     "rating": 0.05298851985418662,
-     "team": "Gil Vicente",
-     "won": 5
     },
     {
      "club": {
@@ -25135,6 +25156,16 @@
      "drawn": 2,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 4,
+       "gf": 1,
+       "home": false,
+       "league": "P1",
+       "opponent": "Gil Vicente",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-10-31",
        "ga": 4,
        "gf": 0,
@@ -25169,25 +25200,16 @@
        "league": "P1",
        "opponent": "Casa Pia",
        "result": "L"
-      },
-      {
-       "date": "2026-09-14",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "P1",
-       "opponent": "Sp Braga",
-       "result": "L"
       }
      ],
-     "ga": 19,
-     "gd": -14,
-     "gf": 5,
-     "lost": 8,
-     "played": 10,
+     "ga": 23,
+     "gd": -17,
+     "gf": 6,
+     "lost": 9,
+     "played": 11,
      "points": 2,
      "position": 18,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.2343881567421051,
      "team": "Estoril",
      "won": 0
@@ -26450,7 +26472,7 @@
    "label": "Super League (Greece)",
    "model_through": "2026-11-23",
    "name": "Super League",
-   "provisional": 6,
+   "provisional": 7,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -26599,6 +26621,16 @@
      "drawn": 2,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 3,
+       "home": true,
+       "league": "G1",
+       "opponent": "PAOK",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-21",
        "ga": 0,
        "gf": 1,
@@ -26633,28 +26665,19 @@
        "league": "G1",
        "opponent": "Panetolikos",
        "result": "W"
-      },
-      {
-       "date": "2026-10-10",
-       "ga": 0,
-       "gf": 3,
-       "home": true,
-       "league": "G1",
-       "opponent": "OFI Crete",
-       "result": "W"
       }
      ],
-     "ga": 6,
-     "gd": 18,
-     "gf": 24,
+     "ga": 8,
+     "gd": 19,
+     "gf": 27,
      "lost": 1,
-     "played": 10,
-     "points": 23,
+     "played": 11,
+     "points": 26,
      "position": 3,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.8142962245830389,
      "team": "AEK",
-     "won": 7
+     "won": 8
     },
     {
      "club": {
@@ -26665,6 +26688,16 @@
      },
      "drawn": 1,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 3,
+       "gf": 2,
+       "home": false,
+       "league": "G1",
+       "opponent": "AEK",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-22",
        "ga": 0,
@@ -26700,25 +26733,16 @@
        "league": "G1",
        "opponent": "OFI Crete",
        "result": "L"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "G1",
-       "opponent": "Iraklis",
-       "result": "W"
       }
      ],
-     "ga": 13,
-     "gd": 10,
-     "gf": 23,
-     "lost": 3,
-     "played": 11,
+     "ga": 16,
+     "gd": 9,
+     "gf": 25,
+     "lost": 4,
+     "played": 12,
      "points": 22,
      "position": 4,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.5534047408091083,
      "team": "PAOK",
      "won": 7
@@ -30295,7 +30319,7 @@
    "label": "S\u00e9rie A",
    "model_through": "2026-11-26",
    "name": "S\u00e9rie A",
-   "provisional": 2,
+   "provisional": 4,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -30305,8 +30329,18 @@
       "fg": "#FFFFFF",
       "name": "Flamengo RJ"
      },
-     "drawn": 8,
+     "drawn": 9,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 2,
+       "home": false,
+       "league": "BRA",
+       "opponent": "Coritiba",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-11-21",
        "ga": 1,
@@ -30342,25 +30376,16 @@
        "league": "BRA",
        "opponent": "Vasco",
        "result": "W"
-      },
-      {
-       "date": "2026-10-26",
-       "ga": 2,
-       "gf": 3,
-       "home": true,
-       "league": "BRA",
-       "opponent": "Atletico-MG",
-       "result": "W"
       }
      ],
-     "ga": 31,
+     "ga": 33,
      "gd": 43,
-     "gf": 74,
+     "gf": 76,
      "lost": 4,
-     "played": 36,
-     "points": 80,
+     "played": 37,
+     "points": 81,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.9738056763618141,
      "team": "Flamengo RJ",
      "won": 24
@@ -30706,6 +30731,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "SNT",
+      "fg": "#FFFFFF",
+      "name": "Santos"
+     },
+     "drawn": 11,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 3,
+       "home": false,
+       "league": "BRA",
+       "opponent": "Vitoria",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-24",
+       "ga": 2,
+       "gf": 0,
+       "home": true,
+       "league": "BRA",
+       "opponent": "Gremio",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-18",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "BRA",
+       "opponent": "Coritiba",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-02",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "BRA",
+       "opponent": "Bragantino",
+       "result": "L"
+      },
+      {
+       "date": "2026-10-28",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "BRA",
+       "opponent": "Palmeiras",
+       "result": "D"
+      }
+     ],
+     "ga": 53,
+     "gd": 1,
+     "gf": 54,
+     "lost": 12,
+     "played": 37,
+     "points": 53,
+     "position": 7,
+     "provisional": 1,
+     "rating": 0.03475648668878395,
+     "team": "Santos",
+     "won": 14
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "ATE",
       "fg": "#FFFFFF",
       "name": "Atletico-MG"
@@ -30764,7 +30857,7 @@
      "lost": 12,
      "played": 36,
      "points": 52,
-     "position": 7,
+     "position": 8,
      "provisional": 0,
      "rating": 0.06883277453547987,
      "team": "Atletico-MG",
@@ -30831,78 +30924,11 @@
      "lost": 14,
      "played": 36,
      "points": 50,
-     "position": 8,
+     "position": 9,
      "provisional": 0,
      "rating": 0.04413748413509988,
      "team": "Bragantino",
      "won": 14
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "SNT",
-      "fg": "#FFFFFF",
-      "name": "Santos"
-     },
-     "drawn": 11,
-     "form": [
-      {
-       "date": "2026-11-24",
-       "ga": 2,
-       "gf": 0,
-       "home": true,
-       "league": "BRA",
-       "opponent": "Gremio",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-18",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "BRA",
-       "opponent": "Coritiba",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-02",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "BRA",
-       "opponent": "Bragantino",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-28",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "BRA",
-       "opponent": "Palmeiras",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "BRA",
-       "opponent": "Bahia",
-       "result": "D"
-      }
-     ],
-     "ga": 51,
-     "gd": 0,
-     "gf": 51,
-     "lost": 12,
-     "played": 36,
-     "points": 50,
-     "position": 9,
-     "provisional": 0,
-     "rating": 0.03475648668878395,
-     "team": "Santos",
-     "won": 13
     },
     {
      "club": {
@@ -31045,8 +31071,18 @@
       "fg": "#FFFFFF",
       "name": "Coritiba"
      },
-     "drawn": 9,
+     "drawn": 10,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 2,
+       "home": true,
+       "league": "BRA",
+       "opponent": "Flamengo RJ",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-11-21",
        "ga": 0,
@@ -31082,25 +31118,16 @@
        "league": "BRA",
        "opponent": "Vitoria",
        "result": "W"
-      },
-      {
-       "date": "2026-10-26",
-       "ga": 1,
-       "gf": 0,
-       "home": true,
-       "league": "BRA",
-       "opponent": "Gremio",
-       "result": "L"
       }
      ],
-     "ga": 52,
+     "ga": 54,
      "gd": -11,
-     "gf": 41,
+     "gf": 43,
      "lost": 15,
-     "played": 36,
-     "points": 45,
+     "played": 37,
+     "points": 46,
      "position": 12,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.25510803272629456,
      "team": "Coritiba",
      "won": 12
@@ -31114,6 +31141,16 @@
      },
      "drawn": 8,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 3,
+       "gf": 2,
+       "home": true,
+       "league": "BRA",
+       "opponent": "Santos",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-23",
        "ga": 2,
@@ -31149,25 +31186,16 @@
        "league": "BRA",
        "opponent": "Coritiba",
        "result": "L"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "BRA",
-       "opponent": "Athletico-PR",
-       "result": "D"
       }
      ],
-     "ga": 54,
-     "gd": -12,
-     "gf": 42,
-     "lost": 16,
-     "played": 36,
+     "ga": 57,
+     "gd": -13,
+     "gf": 44,
+     "lost": 17,
+     "played": 37,
      "points": 44,
      "position": 13,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.23672918907237261,
      "team": "Vitoria",
      "won": 12
@@ -37722,7 +37750,7 @@
    "label": "Eliteserien",
    "model_through": "2026-11-22",
    "name": "Eliteserien",
-   "provisional": 6,
+   "provisional": 7,
    "results_through": "2026-11-29",
    "rows": [
     {
@@ -37803,6 +37831,16 @@
      "drawn": 2,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 7,
+       "home": true,
+       "league": "NOR",
+       "opponent": "Valerenga",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-21",
        "ga": 3,
        "gf": 2,
@@ -37837,28 +37875,19 @@
        "league": "NOR",
        "opponent": "Tromso",
        "result": "W"
-      },
-      {
-       "date": "2026-10-17",
-       "ga": 2,
-       "gf": 3,
-       "home": true,
-       "league": "NOR",
-       "opponent": "Fredrikstad",
-       "result": "W"
       }
      ],
-     "ga": 30,
-     "gd": 41,
-     "gf": 71,
+     "ga": 32,
+     "gd": 46,
+     "gf": 78,
      "lost": 5,
-     "played": 27,
-     "points": 62,
+     "played": 28,
+     "points": 65,
      "position": 2,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 1.3132823226936294,
      "team": "Viking",
-     "won": 20
+     "won": 21
     },
     {
      "club": {
@@ -38277,6 +38306,16 @@
      "drawn": 5,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 7,
+       "gf": 2,
+       "home": false,
+       "league": "NOR",
+       "opponent": "Viking",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-21",
        "ga": 2,
        "gf": 1,
@@ -38311,25 +38350,16 @@
        "league": "NOR",
        "opponent": "Bodo/Glimt",
        "result": "W"
-      },
-      {
-       "date": "2026-10-18",
-       "ga": 1,
-       "gf": 3,
-       "home": true,
-       "league": "NOR",
-       "opponent": "Brann",
-       "result": "W"
       }
      ],
-     "ga": 49,
-     "gd": -5,
-     "gf": 44,
-     "lost": 13,
-     "played": 27,
+     "ga": 56,
+     "gd": -10,
+     "gf": 46,
+     "lost": 14,
+     "played": 28,
      "points": 32,
      "position": 9,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.08383679808139277,
      "team": "Valerenga",
      "won": 9
