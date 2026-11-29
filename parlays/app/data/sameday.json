@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T22:16:15Z",
+ "generated": "2026-11-29T22:24:06Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -248,7 +248,7 @@
       "price_source": "consensus moneyline",
       "american": -278,
       "reason": "NFL: chance 71%, model 52%, market 71%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -272,7 +272,7 @@
       "price_source": "consensus moneyline",
       "american": -1009,
       "reason": "NFL: chance 88%, model 89%, market 88%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -394,7 +394,7 @@
       "price_source": "consensus moneyline",
       "american": -1009,
       "reason": "NFL: chance 88%, model 89%, market 88%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -442,7 +442,7 @@
    "mixed": {
     "day": "2026-11-29",
     "kind": "mixed",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -505,7 +505,7 @@
       "price_source": "consensus moneyline",
       "american": -260,
       "reason": "NFL: chance 70%, model 61%, market 69%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -529,7 +529,7 @@
       "price_source": "consensus moneyline",
       "american": -245,
       "reason": "NFL: chance 69%, model 52%, market 68%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -551,8 +551,8 @@
     "first_start": "2026-11-29T15:15:00Z",
     "last_start": "2026-11-29T18:00:00Z",
     "built_at": "2026-11-28T21:05:05Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.043387441130298,
+    "profit": 2.043387441130298,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -635,12 +635,12 @@
       "pick": "CAR",
       "opponent": "TB",
       "kickoff": "2026-12-01T01:15:00Z",
-      "decimal": 2.45,
-      "p": 0.40207400000000004,
+      "decimal": 2.46,
+      "p": 0.40151000000000003,
       "p_model": 0.39527,
-      "p_market": 0.3932993445010925,
+      "p_market": 0.3923278116826504,
       "price_source": "consensus moneyline",
-      "american": 145,
+      "american": 146,
       "reason": "NFL: chance 40%, model 40%, market 39%",
       "outcome": null,
       "void_reason": null,
@@ -664,16 +664,16 @@
       "dog": false
      }
     ],
-    "multiplier": 4.165,
-    "p": 0.232283,
-    "p_market": 0.217199,
+    "multiplier": 4.182,
+    "p": 0.231957,
+    "p_market": 0.216663,
     "sports": [
      "NFL",
      "Soccer"
     ],
     "first_start": "2026-11-30T19:45:00Z",
     "last_start": "2026-12-01T01:15:00Z",
-    "built_at": "2026-11-29T15:43:59Z",
+    "built_at": "2026-11-29T22:24:06Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -1553,13 +1553,13 @@
    ]
   },
   "mixed": {
-   "settled": 7,
-   "won": 1,
-   "units": -3.98,
-   "roi": -0.5686,
-   "implied_roi": -0.1427,
+   "settled": 8,
+   "won": 2,
+   "units": -1.93,
+   "roi": -0.2412,
+   "implied_roi": -0.1486,
    "estimated": 0,
-   "pending": 3,
+   "pending": 2,
    "last": [
     {
      "day": "2026-11-19",
@@ -1637,6 +1637,18 @@
      "paid": 0.0,
      "profit": -1.0,
      "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-11-29",
+     "status": "won",
+     "multiplier": 3.0434,
+     "paid": 3.043387441130298,
+     "profit": 2.043387441130298,
+     "sports": [
+      "NFL",
       "Soccer"
      ],
      "estimated": false

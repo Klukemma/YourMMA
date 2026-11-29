@@ -10680,7 +10680,7 @@
    "day": "2026-11-29",
    "kind": "mixed",
    "built_at": "2026-11-28T21:05:05Z",
-   "status": "pending",
+   "status": "won",
    "multiplier": 3.0434,
    "p": 0.285944,
    "p_market": 0.266029,
@@ -10768,7 +10768,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "NFL",
@@ -10794,7 +10794,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     }
    ],
    "version": 2,
@@ -10803,8 +10803,8 @@
     "OU25"
    ],
    "estimated": false,
-   "paid": null,
-   "profit": null
+   "paid": 3.043387441130298,
+   "profit": 2.043387441130298
   },
   {
    "day": "2026-11-30",
@@ -11304,7 +11304,7 @@
    "day": "2026-11-30",
    "kind": "underdog",
    "built_at": "2026-11-29T15:43:59Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.165,
    "p": 0.232283,
    "p_market": 0.217199,
@@ -11405,7 +11405,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "NFL",
@@ -11431,7 +11431,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "Soccer",
@@ -11559,7 +11559,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     }
    ],
    "dog": {
@@ -11576,6 +11576,72 @@
     "1X2"
    ],
    "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-30",
+   "kind": "underdog",
+   "built_at": "2026-11-29T22:24:06Z",
+   "status": "pending",
+   "multiplier": 4.182,
+   "p": 0.231957,
+   "p_market": 0.216663,
+   "first_start": "2026-11-30T19:45:00Z",
+   "last_start": "2026-12-01T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_CAR_TB",
+     "event": "CAR @ TB",
+     "pick": "CAR",
+     "opponent": "TB",
+     "kickoff": "2026-12-01T01:15:00Z",
+     "decimal": 2.46,
+     "p": 0.40151000000000003,
+     "p_model": 0.39527,
+     "p_market": 0.3923278116826504,
+     "names": {
+      "game_id": "2026_12_CAR_TB",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261130-cagliari-milan",
+     "event": "Cagliari v Milan",
+     "pick": "Milan",
+     "opponent": "I1",
+     "kickoff": "2026-11-30T19:45:00Z",
+     "decimal": 1.7,
+     "p": 0.5777128195918378,
+     "p_model": null,
+     "p_market": 0.5522489805530423,
+     "names": {
+      "match_id": "I1-20261130-cagliari-milan",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_12_CAR_TB",
+    "pick": "CAR",
+    "lot_key": "2026_12_CAR_TB",
+    "rank": 1,
+    "candidates": 3,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
    "paid": null,
    "profit": null
   }
