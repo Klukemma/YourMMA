@@ -33035,22 +33035,28 @@
    "away": "ATL",
    "away_leaders": {
     "passing": {
+     "actual": 175.0,
      "gsis_id": "00-0039917",
      "name": "Michael Penix",
+     "over": false,
      "position": "QB",
      "status": "active",
      "yards": 206.240112
     },
     "receiving": {
+     "actual": 108.0,
      "gsis_id": "00-0037238",
      "name": "Drake London",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 67.307293
     },
     "rushing": {
+     "actual": 151.0,
      "gsis_id": "00-0038542",
      "name": "Bijan Robinson",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 82.25805
@@ -33090,6 +33096,7 @@
       "rec_yds": 21.781139,
       "rush_yds": 82.25805
      },
+     "scored": true,
      "status": "active",
      "tds_season": 7
     },
@@ -33117,6 +33124,7 @@
       "rec_yds": 67.307293,
       "rush_yds": 0.032141
      },
+     "scored": false,
      "status": "active",
      "tds_season": 1
     },
@@ -33144,6 +33152,7 @@
       "rec_yds": 26.47182,
       "rush_yds": null
      },
+     "scored": false,
      "status": "active",
      "tds_season": 4
     }
@@ -33486,28 +33495,39 @@
      "tds_season": 1
     }
    ],
+   "correct": true,
+   "final": {
+    "away": 14,
+    "home": 28
+   },
    "first_logged": "2026-11-24T02:22:14Z",
    "game_id": "2026_12_ATL_MIN",
    "game_type": "REG",
    "home": "MIN",
    "home_leaders": {
     "passing": {
+     "actual": 186.0,
      "gsis_id": "00-0029604",
      "name": "Kirk Cousins",
+     "over": false,
      "position": "QB",
      "status": "active",
      "yards": 243.700076
     },
     "receiving": {
+     "actual": 74.0,
      "gsis_id": "00-0036322",
      "name": "Justin Jefferson",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 68.874907
     },
     "rushing": {
+     "actual": 58.0,
      "gsis_id": "00-0037525",
      "name": "Jordan Mason",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 44.341358
@@ -33548,6 +33568,7 @@
       "rec_yds": 68.874907,
       "rush_yds": 0.00976
      },
+     "scored": false,
      "status": "active",
      "tds_season": 4
     },
@@ -33575,6 +33596,7 @@
       "rec_yds": 6.765687,
       "rush_yds": 36.96107
      },
+     "scored": true,
      "status": "active",
      "tds_season": 4
     },
@@ -33602,6 +33624,7 @@
       "rec_yds": 2.153677,
       "rush_yds": 44.341358
      },
+     "scored": true,
      "status": "active",
      "tds_season": 1
     }
@@ -34030,19 +34053,26 @@
    "pick": "MIN",
    "pick_prob": 0.71751,
    "season": 2026,
+   "spread_correct": true,
    "spread_pick": {
     "edge": 0.352423,
     "line": -6.5,
     "team": "MIN"
    },
+   "td_graded": true,
    "tickets": [
     {
      "built": true,
      "chance": 0.316484,
+     "chance_graded": 0.316484,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Bijan Robinson anytime TD",
      "kind": "small",
+     "leg_results": {
+      "TD:00-0038542": "won",
+      "WIN:MIN": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -34078,27 +34108,39 @@
        "team": "MIN"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "won",
      "version": "sgp-v1"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "reason": "no rookie TD leg with a chance of 25% or more available",
+     "result": null,
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.158414,
+     "chance_graded": 0.158414,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Bijan Robinson anytime TD",
      "kind": "medium",
+     "leg_results": {
+      "TD:00-0038542": "won",
+      "TOTAL:OVER": "lost",
+      "WIN:MIN": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -34147,16 +34189,25 @@
        "side": "OVER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.030309,
+     "chance_graded": 0.030309,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Justin Jefferson anytime TD, Aaron Jones anytime TD",
      "kind": "large",
+     "leg_results": {
+      "SPREAD:ATL": "lost",
+      "TD:00-0033293": "won",
+      "TD:00-0036322": "lost",
+      "TOTAL:OVER": "lost"
+     },
      "legs": [
       {
        "american": null,
@@ -34227,102 +34278,129 @@
        "side": "OVER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "small",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "MIN",
      "pick_prob": 0.71751,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "MIN",
      "pick_prob": 0.71751,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "medium",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "MIN",
      "pick_prob": 0.71751,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "MIN",
      "pick_prob": 0.71751,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
    ],
+   "tickets_graded": true,
    "tier": "SOLID",
+   "total_correct": true,
    "total_pick": {
     "edge": 2.472213,
     "line": 41.5,
     "side": "OVER"
    },
-   "week": 12
+   "week": 12,
+   "yards_graded": true
   },
   "2026_12_BAL_HOU": {
    "away": "BAL",
    "away_leaders": {
     "passing": {
+     "actual": 251.0,
      "gsis_id": "00-0033119",
      "name": "Jacoby Brissett",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 237.478927
     },
     "receiving": {
+     "actual": 110.0,
      "gsis_id": "00-0039064",
      "name": "Zay Flowers",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 75.406458
     },
     "rushing": {
+     "actual": 83.0,
      "gsis_id": "00-0032764",
      "name": "Derrick Henry",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 61.16001
@@ -34362,6 +34440,7 @@
       "rec_yds": 5.094499,
       "rush_yds": 61.16001
      },
+     "scored": false,
      "status": "active",
      "tds_season": 12
     },
@@ -34389,6 +34468,7 @@
       "rec_yds": 75.406458,
       "rush_yds": 0.393998
      },
+     "scored": true,
      "status": "active",
      "tds_season": 3
     },
@@ -34416,6 +34496,7 @@
       "rec_yds": 18.478016,
       "rush_yds": 23.750067
      },
+     "scored": true,
      "status": "active",
      "tds_season": 2
     }
@@ -34758,28 +34839,39 @@
      "tds_season": 0
     }
    ],
+   "correct": true,
+   "final": {
+    "away": 23,
+    "home": 26
+   },
    "first_logged": "2026-11-24T02:22:14Z",
    "game_id": "2026_12_BAL_HOU",
    "game_type": "REG",
    "home": "HOU",
    "home_leaders": {
     "passing": {
+     "actual": 346.0,
      "gsis_id": "00-0039163",
      "name": "C.J. Stroud",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 257.033888
     },
     "receiving": {
+     "actual": 102.0,
      "gsis_id": "00-0036554",
      "name": "Nico Collins",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 58.606274
     },
     "rushing": {
+     "actual": 13.0,
      "gsis_id": "00-0040583",
      "name": "Woody Marks",
+     "over": false,
      "position": "RB",
      "status": "active",
      "yards": 47.860957
@@ -34820,6 +34912,7 @@
       "rec_yds": 58.606274,
       "rush_yds": 0.190186
      },
+     "scored": false,
      "status": "active",
      "tds_season": 6
     },
@@ -34847,6 +34940,7 @@
       "rec_yds": 9.309956,
       "rush_yds": 47.860957
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -34874,6 +34968,7 @@
       "rec_yds": 8.717666,
       "rush_yds": 39.650148
      },
+     "scored": false,
      "status": "active",
      "tds_season": 3
     }
@@ -35254,19 +35349,26 @@
    "pick": "HOU",
    "pick_prob": 0.716567,
    "season": 2026,
+   "spread_correct": false,
    "spread_pick": {
     "edge": 1.508219,
     "line": -6.5,
     "team": "HOU"
    },
+   "td_graded": true,
    "tickets": [
     {
      "built": true,
      "chance": 0.28457,
+     "chance_graded": 0.284571,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Derrick Henry anytime TD",
      "kind": "small",
+     "leg_results": {
+      "TD:00-0032764": "lost",
+      "WIN:HOU": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -35302,27 +35404,39 @@
        "team": "HOU"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "reason": "no rookie TD leg with a chance of 25% or more available",
+     "result": null,
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.143826,
+     "chance_graded": 0.143826,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Derrick Henry anytime TD",
      "kind": "medium",
+     "leg_results": {
+      "TD:00-0032764": "lost",
+      "TOTAL:UNDER": "lost",
+      "WIN:HOU": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -35371,16 +35485,25 @@
        "side": "UNDER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.03337,
+     "chance_graded": 0.03337,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Nico Collins anytime TD, Woody Marks anytime TD",
      "kind": "large",
+     "leg_results": {
+      "SPREAD:BAL": "won",
+      "TD:00-0036554": "lost",
+      "TD:00-0040583": "lost",
+      "TOTAL:UNDER": "lost"
+     },
      "legs": [
       {
        "american": null,
@@ -35451,81 +35574,102 @@
        "side": "UNDER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "small",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "HOU",
      "pick_prob": 0.716567,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "HOU",
      "pick_prob": 0.716567,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "medium",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "HOU",
      "pick_prob": 0.716567,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "HOU",
      "pick_prob": 0.716567,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
    ],
+   "tickets_graded": true,
    "tier": "SOLID",
+   "total_correct": true,
    "total_pick": {
     "edge": 0.528069,
     "line": 47.5,
     "side": "OVER"
    },
-   "week": 12
+   "week": 12,
+   "yards_graded": true
   },
   "2026_12_CAR_TB": {
    "away": "CAR",
@@ -35542,14 +35686,14 @@
      "name": "Tetairoa McMillan",
      "position": "WR",
      "status": "active",
-     "yards": 57.646767
+     "yards": 57.649957
     },
     "rushing": {
      "gsis_id": "00-0036555",
      "name": "Chuba Hubbard",
      "position": "RB",
      "status": "active",
-     "yards": 79.839294
+     "yards": 79.838083
     }
    },
    "away_qb": {
@@ -35580,11 +35724,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.51259,
+     "prob": 0.517095,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 15.164436,
-      "rush_yds": 79.839294
+      "rec_yds": 15.166617,
+      "rush_yds": 79.838083
      },
      "status": "active",
      "tds_season": 11
@@ -35607,11 +35751,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.295875,
+     "prob": 0.297136,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 57.646767,
-      "rush_yds": 0.009945
+      "rec_yds": 57.649957,
+      "rush_yds": 0.009949
      },
      "status": "active",
      "tds_season": 4
@@ -35634,11 +35778,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.226965,
+     "prob": 0.226921,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 41.390414,
-      "rush_yds": 0.075631
+      "rec_yds": 41.391291,
+      "rush_yds": 0.075642
      },
      "status": "active",
      "tds_season": 3
@@ -35664,7 +35808,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.51259,
+     "prob": 0.517095,
      "rank": 1,
      "status": "active",
      "tds_season": 11
@@ -35688,7 +35832,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.295875,
+     "prob": 0.297136,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -35712,7 +35856,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.226965,
+     "prob": 0.226921,
      "rank": 3,
      "status": "active",
      "tds_season": 3
@@ -35736,7 +35880,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.169011,
+     "prob": 0.168671,
      "rank": 4,
      "status": "active",
      "tds_season": 4
@@ -35760,7 +35904,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.158832,
+     "prob": 0.158666,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -35784,7 +35928,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.123632,
+     "prob": 0.123197,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -35808,7 +35952,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.095583,
+     "prob": 0.094953,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -35832,8 +35976,32 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.092976,
+     "prob": 0.09352,
      "rank": 8,
+     "status": "active",
+     "tds_season": 0
+    },
+    {
+     "games_season": 4,
+     "group": "3+",
+     "gsis_id": "00-0036265",
+     "name": "AJ Dillon",
+     "position": "RB",
+     "price": {
+      "american": 4000.0,
+      "as_of": "2026-11-29T15:40:39Z",
+      "best_american": 4500.0,
+      "best_book": "DraftKings",
+      "books": 4,
+      "decimal": 41.0,
+      "est": true,
+      "implied": 0.02439,
+      "match": "exact",
+      "missing": null,
+      "source": "the-odds-api"
+     },
+     "prob": 0.092614,
+     "rank": 9,
      "status": "active",
      "tds_season": 0
     },
@@ -35856,34 +36024,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.092602,
-     "rank": 9,
-     "status": "active",
-     "tds_season": 1
-    },
-    {
-     "games_season": 4,
-     "group": "3+",
-     "gsis_id": "00-0036265",
-     "name": "AJ Dillon",
-     "position": "RB",
-     "price": {
-      "american": 4000.0,
-      "as_of": "2026-11-29T15:40:39Z",
-      "best_american": 4500.0,
-      "best_book": "DraftKings",
-      "books": 4,
-      "decimal": 41.0,
-      "est": true,
-      "implied": 0.02439,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.092071,
+     "prob": 0.092201,
      "rank": 10,
      "status": "active",
-     "tds_season": 0
+     "tds_season": 1
     },
     {
      "games_season": 0,
@@ -35904,7 +36048,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.084433,
+     "prob": 0.084449,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -35928,7 +36072,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.081862,
+     "prob": 0.081049,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -36071,17 +36215,17 @@
      "name": "Emeka Egbuka",
      "position": "WR",
      "status": "active",
-     "yards": 43.074142
+     "yards": 43.075138
     },
     "rushing": {
      "gsis_id": "00-0039361",
      "name": "Bucky Irving",
      "position": "RB",
      "status": "active",
-     "yards": 69.751755
+     "yards": 69.751745
     }
    },
-   "home_prob": 0.597926,
+   "home_prob": 0.59849,
    "home_qb": {
     "change": false,
     "id": "00-0034855",
@@ -36110,11 +36254,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.540964,
+     "prob": 0.54054,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 13.553494,
-      "rush_yds": 69.751755
+      "rec_yds": 13.551339,
+      "rush_yds": 69.751745
      },
      "status": "active",
      "tds_season": 9
@@ -36137,11 +36281,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.283344,
+     "prob": 0.28613,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 43.074142,
-      "rush_yds": 0.320615
+      "rec_yds": 43.075138,
+      "rush_yds": 0.320677
      },
      "status": "active",
      "tds_season": 3
@@ -36164,11 +36308,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.233668,
+     "prob": 0.237713,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 14.991938,
-      "rush_yds": 22.29687
+      "rec_yds": 14.989009,
+      "rush_yds": 22.295856
      },
      "status": "active",
      "tds_season": 1
@@ -36194,7 +36338,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.540964,
+     "prob": 0.54054,
      "rank": 1,
      "status": "active",
      "tds_season": 9
@@ -36218,7 +36362,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.283344,
+     "prob": 0.28613,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -36242,7 +36386,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.233668,
+     "prob": 0.237713,
      "rank": 3,
      "status": "active",
      "tds_season": 1
@@ -36266,7 +36410,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.220234,
+     "prob": 0.223469,
      "rank": 4,
      "status": "active",
      "tds_season": 0
@@ -36290,7 +36434,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.216921,
+     "prob": 0.217256,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -36314,7 +36458,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.182213,
+     "prob": 0.181575,
      "rank": 6,
      "status": "active",
      "tds_season": 0
@@ -36338,7 +36482,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.167878,
+     "prob": 0.167157,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -36362,7 +36506,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.154632,
+     "prob": 0.155058,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -36386,7 +36530,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.122871,
+     "prob": 0.122955,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -36410,7 +36554,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.107654,
+     "prob": 0.109111,
      "rank": 10,
      "status": "active",
      "tds_season": 2
@@ -36434,7 +36578,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.107454,
+     "prob": 0.107865,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -36537,17 +36681,17 @@
     }
    ],
    "kickoff": "2026-12-01T01:15:00Z",
-   "last_logged": "2026-11-29T15:40:29Z",
+   "last_logged": "2026-11-29T22:20:42Z",
    "market": {
-    "as_of": "2026-11-29T15:40:37Z",
-    "away_ml": 145.0,
+    "as_of": "2026-11-29T22:20:51Z",
+    "away_ml": 146.0,
     "best_away_book": "LowVig.ag",
     "best_away_ml": 149.0,
     "best_home_book": "BetRivers",
     "best_home_ml": -162.0,
     "books": 9,
     "home_ml": -170.0,
-    "home_prob": 0.606701,
+    "home_prob": 0.609236,
     "opening_spread": 2.0,
     "opening_total": 43.5,
     "source": "the-odds-api",
@@ -36564,15 +36708,15 @@
     "total_price_source": "the-odds-api",
     "total_price_under": -109.5
    },
-   "market_prob": 0.606701,
+   "market_prob": 0.609236,
    "market_source": "the-odds-api",
    "market_spread": 3.0,
    "market_total": 43.5,
    "model_prob": 0.60473,
    "model_spread": 3.322858,
-   "model_total": 43.833371,
+   "model_total": 43.846336,
    "pick": "TB",
-   "pick_prob": 0.597926,
+   "pick_prob": 0.59849,
    "season": 2026,
    "spread_pick": {
     "edge": 0.322858,
@@ -36793,7 +36937,7 @@
      "kind": "small",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.597926,
+     "pick_prob": 0.59849,
      "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -36809,7 +36953,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.597926,
+     "pick_prob": 0.59849,
      "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -36825,7 +36969,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.597926,
+     "pick_prob": 0.59849,
      "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -36841,7 +36985,7 @@
      "kind": "large",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.597926,
+     "pick_prob": 0.59849,
      "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -36849,7 +36993,7 @@
    ],
    "tier": "LEAN",
    "total_pick": {
-    "edge": 0.333371,
+    "edge": 0.346336,
     "line": 43.5,
     "side": "OVER"
    },
@@ -42446,21 +42590,21 @@
      "name": "Fernando Mendoza",
      "position": "QB",
      "status": "active",
-     "yards": 186.154141
+     "yards": 184.364472
     },
     "receiving": {
      "gsis_id": "00-0039338",
      "name": "Brock Bowers",
      "position": "TE",
      "status": "questionable",
-     "yards": 47.992211
+     "yards": 47.851436
     },
     "rushing": {
      "gsis_id": "00-0040122",
      "name": "Ashton Jeanty",
      "position": "RB",
      "status": "active",
-     "yards": 32.092731
+     "yards": 32.057379
     }
    },
    "away_qb": {
@@ -42491,11 +42635,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.328796,
+     "prob": 0.326278,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 29.507355,
-      "rush_yds": 32.092731
+      "rec_yds": 29.330101,
+      "rush_yds": 32.057379
      },
      "status": "active",
      "tds_season": 5
@@ -42518,10 +42662,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.239088,
+     "prob": 0.23652,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 47.992211,
+      "rec_yds": 47.851436,
       "rush_yds": null
      },
      "status": "questionable",
@@ -42545,10 +42689,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.189254,
+     "prob": 0.185881,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 30.796801,
+      "rec_yds": 30.687232,
       "rush_yds": 0.0
      },
      "status": "active",
@@ -42575,7 +42719,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.328796,
+     "prob": 0.326278,
      "rank": 1,
      "status": "active",
      "tds_season": 5
@@ -42599,7 +42743,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.239088,
+     "prob": 0.23652,
      "rank": 2,
      "status": "questionable",
      "tds_season": 6
@@ -42623,7 +42767,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.189254,
+     "prob": 0.185881,
      "rank": 3,
      "status": "active",
      "tds_season": 4
@@ -42647,7 +42791,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.148145,
+     "prob": 0.144886,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -42671,7 +42815,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.140545,
+     "prob": 0.138368,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -42695,7 +42839,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.135707,
+     "prob": 0.132789,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -42719,7 +42863,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.132139,
+     "prob": 0.131539,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -42743,34 +42887,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.13088,
+     "prob": 0.128932,
      "rank": 8,
      "status": "active",
      "tds_season": 1
-    },
-    {
-     "games_season": 9,
-     "group": "1-3",
-     "gsis_id": "00-0035891",
-     "name": "Cody White",
-     "position": "WR",
-     "price": {
-      "american": 1900.0,
-      "as_of": "2026-11-29T15:40:39Z",
-      "best_american": 1900.0,
-      "best_book": "BetRivers",
-      "books": 1,
-      "decimal": 20.0,
-      "est": true,
-      "implied": 0.05,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.08133,
-     "rank": 9,
-     "status": "active",
-     "tds_season": 3
     },
     {
      "games_season": 0,
@@ -42791,10 +42911,34 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.080871,
-     "rank": 10,
+     "prob": 0.079964,
+     "rank": 9,
      "status": "active",
      "tds_season": 0
+    },
+    {
+     "games_season": 9,
+     "group": "1-3",
+     "gsis_id": "00-0035891",
+     "name": "Cody White",
+     "position": "WR",
+     "price": {
+      "american": 1900.0,
+      "as_of": "2026-11-29T15:40:39Z",
+      "best_american": 1900.0,
+      "best_book": "BetRivers",
+      "books": 1,
+      "decimal": 20.0,
+      "est": true,
+      "implied": 0.05,
+      "match": "exact",
+      "missing": null,
+      "source": "the-odds-api"
+     },
+     "prob": 0.079111,
+     "rank": 10,
+     "status": "active",
+     "tds_season": 3
     },
     {
      "games_season": 0,
@@ -42815,7 +42959,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.062063,
+     "prob": 0.060269,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -42839,7 +42983,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.047456,
+     "prob": 0.045576,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -42951,24 +43095,24 @@
      "name": "Deshaun Watson",
      "position": "QB",
      "status": "active",
-     "yards": 214.135029
+     "yards": 212.202552
     },
     "receiving": {
-     "gsis_id": "00-0041547",
-     "name": "KC Concepcion",
-     "position": "WR",
+     "gsis_id": "00-0040663",
+     "name": "Harold Fannin",
+     "position": "TE",
      "status": "active",
-     "yards": 44.521306
+     "yards": 44.374578
     },
     "rushing": {
      "gsis_id": "00-0040784",
      "name": "Quinshon Judkins",
      "position": "RB",
      "status": "active",
-     "yards": 43.190757
+     "yards": 43.167936
     }
    },
-   "home_prob": 0.698081,
+   "home_prob": 0.698047,
    "home_qb": {
     "change": false,
     "id": "00-0033537",
@@ -42997,11 +43141,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.367001,
+     "prob": 0.361375,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 8.99345,
-      "rush_yds": 43.190757
+      "rec_yds": 8.891784,
+      "rush_yds": 43.167936
      },
      "status": "active",
      "tds_season": 4
@@ -43024,10 +43168,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.328286,
+     "prob": 0.324758,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 44.505928,
+      "rec_yds": 44.374578,
       "rush_yds": null
      },
      "status": "active",
@@ -43051,11 +43195,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.29529,
+     "prob": 0.294076,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 44.521306,
-      "rush_yds": 1.311787
+      "rec_yds": 44.371994,
+      "rush_yds": 1.311121
      },
      "status": "active",
      "tds_season": 2
@@ -43081,7 +43225,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.367001,
+     "prob": 0.361375,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -43105,7 +43249,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.328286,
+     "prob": 0.324758,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -43129,7 +43273,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.29529,
+     "prob": 0.294076,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -43153,7 +43297,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.278648,
+     "prob": 0.2768,
      "rank": 4,
      "status": "questionable",
      "tds_season": 3
@@ -43177,7 +43321,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.226755,
+     "prob": 0.225543,
      "rank": 5,
      "status": "active",
      "tds_season": 0
@@ -43201,7 +43345,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.209679,
+     "prob": 0.206712,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -43225,7 +43369,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.136662,
+     "prob": 0.134995,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -43249,7 +43393,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.110317,
+     "prob": 0.108501,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -43273,7 +43417,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075154,
+     "prob": 0.07592,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -43297,7 +43441,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.055185,
+     "prob": 0.054992,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -43321,7 +43465,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.05499,
+     "prob": 0.054888,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -43424,42 +43568,42 @@
     }
    ],
    "kickoff": "2026-11-30T01:20:00Z",
-   "last_logged": "2026-11-29T15:40:29Z",
+   "last_logged": "2026-11-29T22:20:42Z",
    "market": {
-    "as_of": "2026-11-29T15:40:37Z",
-    "away_ml": 215.0,
+    "as_of": "2026-11-29T22:20:51Z",
+    "away_ml": 214.0,
     "best_away_book": "MyBookie.ag",
-    "best_away_ml": 222.0,
+    "best_away_ml": 230.0,
     "best_home_book": "BetRivers",
-    "best_home_ml": -230.0,
+    "best_home_ml": -250.0,
     "books": 9,
-    "home_ml": -260.0,
-    "home_prob": 0.694656,
+    "home_ml": -265.0,
+    "home_prob": 0.694501,
     "opening_spread": 4.0,
     "opening_total": 41.0,
     "source": "the-odds-api",
     "spread": 6.0,
-    "spread_price_away": -109.0,
+    "spread_price_away": -108.0,
     "spread_price_books": 7,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 38.5,
+    "total": 38.0,
     "total_price_books": 6,
     "total_price_missing": null,
-    "total_price_over": -111.0,
+    "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -109.5
+    "total_price_under": -110.0
    },
-   "market_prob": 0.694656,
+   "market_prob": 0.694501,
    "market_source": "the-odds-api",
    "market_spread": 6.0,
-   "market_total": 38.5,
+   "market_total": 38.0,
    "model_prob": 0.713618,
    "model_spread": 6.967431,
-   "model_total": 42.35112,
+   "model_total": 42.364085,
    "pick": "CLE",
-   "pick_prob": 0.698081,
+   "pick_prob": 0.698047,
    "season": 2026,
    "spread_pick": {
     "edge": 0.967431,
@@ -43707,18 +43851,18 @@
      "kind": "small",
      "legs": [],
      "pick": "CLE",
-     "pick_prob": 0.698081,
+     "pick_prob": 0.698047,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.206137,
+     "chance": 0.205279,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 3.876923,
+     "est_payout": 3.856604,
      "est_payout_reason": null,
      "kind": "rookie",
      "legs": [
@@ -43727,7 +43871,7 @@
        "best_american": 200.0,
        "best_book": "BetRivers",
        "books": 6,
-       "chance": 0.29529,
+       "chance": 0.294076,
        "decimal": 2.8,
        "est": true,
        "gsis_id": "00-0041547",
@@ -43745,9 +43889,9 @@
        "team": "CLE"
       },
       {
-       "american": -260.0,
-       "chance": 0.698081,
-       "decimal": 1.384615,
+       "american": -265.0,
+       "chance": 0.698047,
+       "decimal": 1.377358,
        "est": true,
        "key": "WIN:CLE",
        "kind": "WIN",
@@ -43758,7 +43902,7 @@
       }
      ],
      "pick": "CLE",
-     "pick_prob": 0.698081,
+     "pick_prob": 0.698047,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -43774,7 +43918,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "CLE",
-     "pick_prob": 0.698081,
+     "pick_prob": 0.698047,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -43790,7 +43934,7 @@
      "kind": "large",
      "legs": [],
      "pick": "CLE",
-     "pick_prob": 0.698081,
+     "pick_prob": 0.698047,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -43798,8 +43942,8 @@
    ],
    "tier": "SOLID",
    "total_pick": {
-    "edge": 3.85112,
-    "line": 38.5,
+    "edge": 4.364085,
+    "line": 38.0,
     "side": "OVER"
    },
    "week": 12
@@ -45009,22 +45153,28 @@
    "away": "NO",
    "away_leaders": {
     "passing": {
+     "actual": 238.0,
      "gsis_id": "00-0040743",
      "name": "Tyler Shough",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 221.44866
     },
     "receiving": {
+     "actual": 129.0,
      "gsis_id": "00-0037239",
      "name": "Chris Olave",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 68.429024
     },
     "rushing": {
+     "actual": 47.0,
      "gsis_id": "00-0036973",
      "name": "Travis Etienne",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 37.216437
@@ -45460,28 +45610,39 @@
      "tds_season": 0
     }
    ],
+   "correct": true,
+   "final": {
+    "away": 9,
+    "home": 19
+   },
    "first_logged": "2026-11-24T02:22:14Z",
    "game_id": "2026_12_NO_CIN",
    "game_type": "REG",
    "home": "CIN",
    "home_leaders": {
     "passing": {
+     "actual": 141.0,
      "gsis_id": "00-0036442",
      "name": "Joe Burrow",
+     "over": false,
      "position": "QB",
      "status": "active",
      "yards": 286.87687
     },
     "receiving": {
+     "actual": 15.0,
      "gsis_id": "00-0036900",
      "name": "Ja'Marr Chase",
+     "over": false,
      "position": "WR",
      "status": "active",
      "yards": 79.193653
     },
     "rushing": {
+     "actual": 27.0,
      "gsis_id": "00-0038597",
      "name": "Chase Brown",
+     "over": false,
      "position": "RB",
      "status": "active",
      "yards": 43.468715
@@ -45956,6 +46117,7 @@
    "pick": "CIN",
    "pick_prob": 0.801218,
    "season": 2026,
+   "spread_correct": true,
    "spread_pick": {
     "edge": 0.613796,
     "line": -9.5,
@@ -46322,33 +46484,41 @@
     }
    ],
    "tier": "STRONG",
+   "total_correct": true,
    "total_pick": {
     "edge": 0.009315,
     "line": 48.0,
     "side": "UNDER"
    },
-   "week": 12
+   "week": 12,
+   "yards_graded": true
   },
   "2026_12_NYG_IND": {
    "away": "NYG",
    "away_leaders": {
     "passing": {
+     "actual": 268.0,
      "gsis_id": "00-0039923",
      "name": "J.J. McCarthy",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 220.512252
     },
     "receiving": {
+     "actual": 77.0,
      "gsis_id": "00-0039337",
      "name": "Malik Nabers",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 65.847804
     },
     "rushing": {
+     "actual": 53.0,
      "gsis_id": "00-0040715",
      "name": "Cam Skattebo",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 48.392588
@@ -46388,6 +46558,7 @@
       "rec_yds": 13.601831,
       "rush_yds": 48.392588
      },
+     "scored": false,
      "status": "active",
      "tds_season": 4
     },
@@ -46415,6 +46586,7 @@
       "rec_yds": 65.847804,
       "rush_yds": 0.002899
      },
+     "scored": false,
      "status": "active",
      "tds_season": 3
     },
@@ -46442,6 +46614,7 @@
       "rec_yds": 48.085359,
       "rush_yds": null
      },
+     "scored": false,
      "status": "active",
      "tds_season": 7
     }
@@ -46808,28 +46981,39 @@
      "tds_season": 0
     }
    ],
+   "correct": true,
+   "final": {
+    "away": 34,
+    "home": 30
+   },
    "first_logged": "2026-11-24T02:22:14Z",
    "game_id": "2026_12_NYG_IND",
    "game_type": "REG",
    "home": "IND",
    "home_leaders": {
     "passing": {
+     "actual": 198.0,
      "gsis_id": "00-0039164",
      "name": "Anthony Richardson",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 160.744512
     },
     "receiving": {
+     "actual": 63.0,
      "gsis_id": "00-0040128",
      "name": "Tyler Warren",
+     "over": true,
      "position": "TE",
      "status": "active",
      "yards": 34.923518
     },
     "rushing": {
+     "actual": 133.0,
      "gsis_id": "00-0036223",
      "name": "Jonathan Taylor",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 54.083486
@@ -46870,6 +47054,7 @@
       "rec_yds": 13.911822,
       "rush_yds": 54.083486
      },
+     "scored": true,
      "status": "active",
      "tds_season": 8
     },
@@ -46897,6 +47082,7 @@
       "rec_yds": 34.923518,
       "rush_yds": null
      },
+     "scored": false,
      "status": "active",
      "tds_season": 3
     },
@@ -46924,6 +47110,7 @@
       "rec_yds": 17.198493,
       "rush_yds": 0.019856
      },
+     "scored": false,
      "status": "active",
      "tds_season": 1
     }
@@ -47304,19 +47491,26 @@
    "pick": "NYG",
    "pick_prob": 0.67299,
    "season": 2026,
+   "spread_correct": true,
    "spread_pick": {
     "edge": 1.947441,
     "line": 4.5,
     "team": "IND"
    },
+   "td_graded": true,
    "tickets": [
     {
      "built": true,
      "chance": 0.358863,
+     "chance_graded": 0.358864,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Cam Skattebo anytime TD",
      "kind": "small",
+     "leg_results": {
+      "TD:00-0040715": "lost",
+      "WIN:NYG": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -47352,27 +47546,39 @@
        "team": "NYG"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "reason": "no rookie TD leg with a chance of 25% or more available",
+     "result": null,
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.180016,
+     "chance_graded": 0.180016,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Cam Skattebo anytime TD",
      "kind": "medium",
+     "leg_results": {
+      "TD:00-0040715": "lost",
+      "TOTAL:OVER": "won",
+      "WIN:NYG": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -47421,16 +47627,25 @@
        "side": "OVER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.035876,
+     "chance_graded": 0.035876,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Jonathan Taylor anytime TD, Malik Nabers anytime TD",
      "kind": "large",
+     "leg_results": {
+      "SPREAD:IND": "won",
+      "TD:00-0036223": "won",
+      "TD:00-0039337": "lost",
+      "TOTAL:OVER": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -47501,18 +47716,25 @@
        "side": "OVER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.312624,
+     "chance_graded": 0.312624,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": 2.373301,
      "est_payout_reason": null,
      "kind": "small",
+     "leg_results": {
+      "TD:00-0040715": "lost",
+      "WIN:NYG": "won"
+     },
      "legs": [
       {
        "american": -149.0,
@@ -47549,37 +47771,49 @@
        "team": "NYG"
       }
      ],
+     "payout": 2.373301,
      "pick": "NYG",
      "pick_prob": 0.67299,
      "reason": null,
+     "result": "lost",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "NYG",
      "pick_prob": 0.67299,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
      "chance": 0.156653,
+     "chance_graded": 0.156653,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": 4.530847,
      "est_payout_reason": null,
      "kind": "medium",
+     "leg_results": {
+      "TD:00-0040715": "lost",
+      "TOTAL:UNDER": "lost",
+      "WIN:NYG": "won"
+     },
      "legs": [
       {
        "american": -149.0,
@@ -47629,57 +47863,72 @@
        "side": "UNDER"
       }
      ],
+     "payout": 4.530848,
      "pick": "NYG",
      "pick_prob": 0.67299,
      "reason": null,
+     "result": "lost",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "NYG",
      "pick_prob": 0.67299,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
    ],
+   "tickets_graded": true,
    "tier": "SOLID",
+   "total_correct": true,
    "total_pick": {
     "edge": 2.175949,
     "line": 42.0,
     "side": "OVER"
    },
-   "week": 12
+   "week": 12,
+   "yards_graded": true
   },
   "2026_12_NYJ_MIA": {
    "away": "NYJ",
    "away_leaders": {
     "passing": {
+     "actual": 243.0,
      "gsis_id": "00-0030565",
      "name": "Geno Smith",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 217.733469
     },
     "receiving": {
+     "actual": 94.0,
      "gsis_id": "00-0037740",
      "name": "Garrett Wilson",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 61.786267
     },
     "rushing": {
+     "actual": 54.0,
      "gsis_id": "00-0039794",
      "name": "Braelon Allen",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 52.91177
@@ -47719,6 +47968,7 @@
       "rec_yds": 14.57258,
       "rush_yds": 52.440234
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -47746,6 +47996,7 @@
       "rec_yds": 8.391995,
       "rush_yds": 52.91177
      },
+     "scored": false,
      "status": "active",
      "tds_season": 3
     },
@@ -47773,6 +48024,7 @@
       "rec_yds": 61.786267,
       "rush_yds": 0.007416
      },
+     "scored": false,
      "status": "active",
      "tds_season": 3
     }
@@ -48163,28 +48415,39 @@
      "tds_season": 0
     }
    ],
+   "correct": true,
+   "final": {
+    "away": 23,
+    "home": 12
+   },
    "first_logged": "2026-11-24T02:22:14Z",
    "game_id": "2026_12_NYJ_MIA",
    "game_type": "REG",
    "home": "MIA",
    "home_leaders": {
     "passing": {
+     "actual": 218.0,
      "gsis_id": "00-0040014",
      "name": "Kyle McCord",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 194.158597
     },
     "receiving": {
+     "actual": 49.0,
      "gsis_id": "00-0041523",
      "name": "Caleb Douglas",
+     "over": false,
      "position": "WR",
      "status": "active",
      "yards": 51.61557
     },
     "rushing": {
+     "actual": 65.0,
      "gsis_id": "00-0040198",
      "name": "Ollie Gordon",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 59.94862
@@ -48225,6 +48488,7 @@
       "rec_yds": 7.143493,
       "rush_yds": 59.94862
      },
+     "scored": false,
      "status": "active",
      "tds_season": 4
     },
@@ -48252,6 +48516,7 @@
       "rec_yds": 51.61557,
       "rush_yds": 0.038293
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -48279,6 +48544,7 @@
       "rec_yds": 38.359993,
       "rush_yds": 2.014136
      },
+     "scored": false,
      "status": "active",
      "tds_season": 1
     }
@@ -48683,19 +48949,26 @@
    "pick": "NYJ",
    "pick_prob": 0.710086,
    "season": 2026,
+   "spread_correct": false,
    "spread_pick": {
     "edge": 5.698935,
     "line": 6.0,
     "team": "MIA"
    },
+   "td_graded": true,
    "tickets": [
     {
      "built": true,
      "chance": 0.230109,
+     "chance_graded": 0.230109,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Breece Hall anytime TD",
      "kind": "small",
+     "leg_results": {
+      "TD:00-0038120": "lost",
+      "WIN:NYJ": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -48731,16 +49004,23 @@
        "team": "NYJ"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.106631,
+     "chance_graded": 0.106631,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Caleb Douglas anytime TD",
      "kind": "rookie",
+     "leg_results": {
+      "TD:00-0041523": "lost",
+      "WIN:MIA": "lost"
+     },
      "legs": [
       {
        "american": null,
@@ -48776,16 +49056,24 @@
        "team": "MIA"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.117314,
+     "chance_graded": 0.117314,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Breece Hall anytime TD",
      "kind": "medium",
+     "leg_results": {
+      "TD:00-0038120": "lost",
+      "TOTAL:OVER": "lost",
+      "WIN:NYJ": "won"
+     },
      "legs": [
       {
        "american": null,
@@ -48834,16 +49122,25 @@
        "side": "OVER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": true,
      "chance": 0.032786,
+     "chance_graded": 0.032786,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no price on file for Ollie Gordon anytime TD, Braelon Allen anytime TD",
      "kind": "large",
+     "leg_results": {
+      "SPREAD:MIA": "lost",
+      "TD:00-0039794": "lost",
+      "TD:00-0040198": "lost",
+      "TOTAL:OVER": "lost"
+     },
      "legs": [
       {
        "american": null,
@@ -48914,81 +49211,102 @@
        "side": "OVER"
       }
      ],
+     "payout": null,
      "reason": null,
+     "result": "lost",
      "version": "sgp-v1"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "small",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "NYJ",
      "pick_prob": 0.710086,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "NYJ",
      "pick_prob": 0.710086,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "medium",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "NYJ",
      "pick_prob": 0.710086,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "NYJ",
      "pick_prob": 0.710086,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
    ],
+   "tickets_graded": true,
    "tier": "SOLID",
+   "total_correct": false,
    "total_pick": {
     "edge": 0.689237,
     "line": 40.0,
     "side": "OVER"
    },
-   "week": 12
+   "week": 12,
+   "yards_graded": true
   },
   "2026_12_PHI_DAL": {
    "away": "PHI",
@@ -51764,22 +52082,28 @@
    "away": "TEN",
    "away_leaders": {
     "passing": {
+     "actual": 253.0,
      "gsis_id": "00-0040676",
      "name": "Cam Ward",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 208.21318
     },
     "receiving": {
+     "actual": 141.0,
      "gsis_id": "00-0041438",
      "name": "Carnell Tate",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 61.693125
     },
     "rushing": {
+     "actual": 75.0,
      "gsis_id": "00-0035261",
      "name": "Tony Pollard",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 70.771158
@@ -51819,6 +52143,7 @@
       "rec_yds": 10.925429,
       "rush_yds": 70.771158
      },
+     "scored": false,
      "status": "active",
      "tds_season": 7
     },
@@ -51846,6 +52171,7 @@
       "rec_yds": 61.693125,
       "rush_yds": 0.057412
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -51873,6 +52199,7 @@
       "rec_yds": null,
       "rush_yds": 9.87534
      },
+     "scored": true,
      "status": "active",
      "tds_season": 3
     }
@@ -52215,28 +52542,39 @@
      "tds_season": 0
     }
    ],
+   "correct": true,
+   "final": {
+    "away": 20,
+    "home": 37
+   },
    "first_logged": "2026-11-24T02:22:14Z",
    "game_id": "2026_12_TEN_JAX",
    "game_type": "REG",
    "home": "JAX",
    "home_leaders": {
     "passing": {
+     "actual": 258.0,
      "gsis_id": "00-0036971",
      "name": "Trevor Lawrence",
+     "over": false,
      "position": "QB",
      "status": "active",
      "yards": 267.616184
     },
     "receiving": {
+     "actual": 60.0,
      "gsis_id": "00-0034960",
      "name": "Jakobi Meyers",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 39.117785
     },
     "rushing": {
+     "actual": 38.0,
      "gsis_id": "00-0038611",
      "name": "Chris Rodriguez",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 21.7458
@@ -52277,6 +52615,7 @@
       "rec_yds": 39.117785,
       "rush_yds": 0.008503
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -52304,6 +52643,7 @@
       "rec_yds": 4.018999,
       "rush_yds": 21.7458
      },
+     "scored": true,
      "status": "active",
      "tds_season": 4
     },
@@ -52331,6 +52671,7 @@
       "rec_yds": 29.816445,
       "rush_yds": null
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     }
@@ -52711,11 +53052,13 @@
    "pick": "JAX",
    "pick_prob": 0.884742,
    "season": 2026,
+   "spread_correct": true,
    "spread_pick": {
     "edge": 2.754419,
     "line": -13.5,
     "team": "JAX"
    },
+   "td_graded": true,
    "tickets": [
     {
      "built": true,
@@ -52985,12 +53328,14 @@
     }
    ],
    "tier": "STRONG",
+   "total_correct": true,
    "total_pick": {
     "edge": 0.230918,
     "line": 47.0,
     "side": "OVER"
    },
-   "week": 12
+   "week": 12,
+   "yards_graded": true
   },
   "2026_12_WAS_ARI": {
    "away": "WAS",
