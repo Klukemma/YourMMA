@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-11-28T22:59:34Z",
+ "generated": "2026-11-29T03:08:09Z",
  "leagues": [
   {
    "caveats": [
@@ -27345,8 +27345,8 @@
    "label": "Liga Profesional",
    "model_through": "2026-11-26",
    "name": "Liga Profesional",
-   "provisional": 0,
-   "results_through": "2026-11-26",
+   "provisional": 1,
+   "results_through": "2026-11-29",
    "rows": [
     {
      "club": {
@@ -27485,6 +27485,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "RIV",
+      "fg": "#FFFFFF",
+      "name": "River Plate"
+     },
+     "drawn": 4,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "ARG",
+       "opponent": "Instituto",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "ga": 1,
+       "gf": 3,
+       "home": true,
+       "league": "ARG",
+       "opponent": "Lanus",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-05",
+       "ga": 0,
+       "gf": 2,
+       "home": false,
+       "league": "ARG",
+       "opponent": "Aldosivi",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "ARG",
+       "opponent": "Boca Juniors",
+       "result": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "ARG",
+       "opponent": "Racing Club",
+       "result": "W"
+      }
+     ],
+     "ga": 27,
+     "gd": 20,
+     "gf": 47,
+     "lost": 11,
+     "played": 34,
+     "points": 61,
+     "position": 3,
+     "provisional": 1,
+     "rating": 0.4668673894116647,
+     "team": "River Plate",
+     "won": 19
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "ARG",
       "fg": "#FFFFFF",
       "name": "Argentinos Jrs"
@@ -27543,7 +27611,7 @@
      "lost": 7,
      "played": 33,
      "points": 60,
-     "position": 3,
+     "position": 4,
      "provisional": 0,
      "rating": 0.2329024196153493,
      "team": "Argentinos Jrs",
@@ -27610,78 +27678,11 @@
      "lost": 4,
      "played": 33,
      "points": 59,
-     "position": 4,
+     "position": 5,
      "provisional": 0,
      "rating": 0.2234004084527358,
      "team": "Velez Sarsfield",
      "won": 15
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "RIV",
-      "fg": "#FFFFFF",
-      "name": "River Plate"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-11-22",
-       "ga": 1,
-       "gf": 3,
-       "home": true,
-       "league": "ARG",
-       "opponent": "Lanus",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-05",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "ARG",
-       "opponent": "Aldosivi",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "ARG",
-       "opponent": "Boca Juniors",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "ARG",
-       "opponent": "Racing Club",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-19",
-       "ga": 0,
-       "gf": 3,
-       "home": false,
-       "league": "ARG",
-       "opponent": "Belgrano",
-       "result": "W"
-      }
-     ],
-     "ga": 27,
-     "gd": 19,
-     "gf": 46,
-     "lost": 11,
-     "played": 33,
-     "points": 58,
-     "position": 5,
-     "provisional": 0,
-     "rating": 0.4668673894116647,
-     "team": "River Plate",
-     "won": 18
     },
     {
      "club": {
@@ -27692,6 +27693,16 @@
      },
      "drawn": 7,
      "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "ARG",
+       "opponent": "River Plate",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-23",
        "ga": 1,
@@ -27727,25 +27738,16 @@
        "league": "ARG",
        "opponent": "Dep. Riestra",
        "result": "W"
-      },
-      {
-       "date": "2026-10-16",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "ARG",
-       "opponent": "Defensa y Justicia",
-       "result": "W"
       }
      ],
-     "ga": 33,
-     "gd": 12,
+     "ga": 34,
+     "gd": 11,
      "gf": 45,
-     "lost": 9,
-     "played": 33,
+     "lost": 10,
+     "played": 34,
      "points": 58,
      "position": 6,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.11926989283984102,
      "team": "Instituto",
      "won": 17
@@ -30209,8 +30211,8 @@
    "label": "S\u00e9rie A",
    "model_through": "2026-11-26",
    "name": "S\u00e9rie A",
-   "provisional": 1,
-   "results_through": "2026-11-27",
+   "provisional": 2,
+   "results_through": "2026-11-29",
    "rows": [
     {
      "club": {
@@ -30559,6 +30561,16 @@
      "drawn": 12,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "BRA",
+       "opponent": "Botafogo RJ",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-21",
        "ga": 1,
        "gf": 0,
@@ -30593,28 +30605,19 @@
        "league": "BRA",
        "opponent": "Sao Paulo",
        "result": "W"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "BRA",
-       "opponent": "Santos",
-       "result": "D"
       }
      ],
-     "ga": 46,
-     "gd": 4,
-     "gf": 50,
+     "ga": 47,
+     "gd": 5,
+     "gf": 52,
      "lost": 10,
-     "played": 36,
-     "points": 54,
+     "played": 37,
+     "points": 57,
      "position": 6,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.04305814267842223,
      "team": "Bahia",
-     "won": 14
+     "won": 15
     },
     {
      "club": {
@@ -31095,6 +31098,16 @@
      "drawn": 10,
      "form": [
       {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 1,
+       "home": true,
+       "league": "BRA",
+       "opponent": "Bahia",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-23",
        "ga": 1,
        "gf": 1,
@@ -31129,25 +31142,16 @@
        "league": "BRA",
        "opponent": "Remo",
        "result": "L"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "BRA",
-       "opponent": "Internacional",
-       "result": "L"
       }
      ],
-     "ga": 58,
-     "gd": -11,
-     "gf": 47,
-     "lost": 15,
-     "played": 36,
+     "ga": 60,
+     "gd": -12,
+     "gf": 48,
+     "lost": 16,
+     "played": 37,
      "points": 43,
      "position": 14,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.09972433421314131,
      "team": "Botafogo RJ",
      "won": 11
@@ -36384,8 +36388,8 @@
    "label": "Liga MX",
    "model_through": "2026-11-27",
    "name": "Liga MX",
-   "provisional": 0,
-   "results_through": "2026-11-27",
+   "provisional": 1,
+   "results_through": "2026-11-29",
    "rows": [
     {
      "club": {
@@ -36524,6 +36528,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "TOL",
+      "fg": "#FFFFFF",
+      "name": "Toluca"
+     },
+     "drawn": 7,
+     "form": [
+      {
+       "date": "2026-11-29",
+       "ga": 2,
+       "gf": 2,
+       "home": false,
+       "league": "MEX",
+       "opponent": "Atlas",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-11-26",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "MEX",
+       "opponent": "Atlas",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "MEX",
+       "opponent": "Pachuca",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 0,
+       "gf": 4,
+       "home": true,
+       "league": "MEX",
+       "opponent": "Monterrey",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "ga": 2,
+       "gf": 2,
+       "home": false,
+       "league": "MEX",
+       "opponent": "Club America",
+       "result": "D"
+      }
+     ],
+     "ga": 25,
+     "gd": 14,
+     "gf": 39,
+     "lost": 4,
+     "played": 19,
+     "points": 31,
+     "position": 3,
+     "provisional": 1,
+     "rating": 0.574644568898319,
+     "team": "Toluca",
+     "won": 8
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "CLU",
       "fg": "#FFFFFF",
       "name": "Club America"
@@ -36582,7 +36654,7 @@
      "lost": 3,
      "played": 18,
      "points": 31,
-     "position": 3,
+     "position": 4,
      "provisional": 0,
      "rating": 0.5550448211194365,
      "team": "Club America",
@@ -36591,68 +36663,69 @@
     {
      "club": {
       "bg": "#5B6170",
-      "code": "TOL",
+      "code": "ATS",
       "fg": "#FFFFFF",
-      "name": "Toluca"
+      "name": "Atlas"
      },
-     "drawn": 6,
+     "drawn": 5,
      "form": [
       {
-       "date": "2026-11-26",
-       "ga": 0,
+       "date": "2026-11-29",
+       "ga": 2,
        "gf": 2,
        "home": true,
        "league": "MEX",
-       "opponent": "Atlas",
-       "result": "W"
+       "opponent": "Toluca",
+       "provisional": true,
+       "result": "D"
       },
       {
-       "date": "2026-11-21",
+       "date": "2026-11-26",
        "ga": 2,
        "gf": 0,
        "home": false,
+       "league": "MEX",
+       "opponent": "Toluca",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 3,
+       "gf": 3,
+       "home": false,
+       "league": "MEX",
+       "opponent": "Juarez",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-07",
+       "ga": 4,
+       "gf": 1,
+       "home": true,
        "league": "MEX",
        "opponent": "Pachuca",
        "result": "L"
       },
       {
-       "date": "2026-11-08",
+       "date": "2026-10-31",
        "ga": 0,
-       "gf": 4,
-       "home": true,
-       "league": "MEX",
-       "opponent": "Monterrey",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 2,
-       "gf": 2,
-       "home": false,
-       "league": "MEX",
-       "opponent": "Club America",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 1,
        "gf": 1,
        "home": false,
        "league": "MEX",
-       "opponent": "Club Leon",
-       "result": "D"
+       "opponent": "Atl. San Luis",
+       "result": "W"
       }
      ],
-     "ga": 23,
-     "gd": 14,
-     "gf": 37,
-     "lost": 4,
-     "played": 18,
-     "points": 30,
-     "position": 4,
-     "provisional": 0,
-     "rating": 0.574644568898319,
-     "team": "Toluca",
+     "ga": 37,
+     "gd": -5,
+     "gf": 32,
+     "lost": 6,
+     "played": 19,
+     "points": 29,
+     "position": 5,
+     "provisional": 1,
+     "rating": -0.2377760690670523,
+     "team": "Atlas",
      "won": 8
     },
     {
@@ -36716,7 +36789,7 @@
      "lost": 6,
      "played": 18,
      "points": 28,
-     "position": 5,
+     "position": 6,
      "provisional": 0,
      "rating": 0.42737737799013487,
      "team": "Pachuca",
@@ -36783,77 +36856,10 @@
      "lost": 6,
      "played": 18,
      "points": 28,
-     "position": 6,
+     "position": 7,
      "provisional": 0,
      "rating": 0.16970200892562026,
      "team": "Monterrey",
-     "won": 8
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "ATS",
-      "fg": "#FFFFFF",
-      "name": "Atlas"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-11-26",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "MEX",
-       "opponent": "Toluca",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 3,
-       "gf": 3,
-       "home": false,
-       "league": "MEX",
-       "opponent": "Juarez",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 4,
-       "gf": 1,
-       "home": true,
-       "league": "MEX",
-       "opponent": "Pachuca",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-31",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "MEX",
-       "opponent": "Atl. San Luis",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 3,
-       "gf": 4,
-       "home": true,
-       "league": "MEX",
-       "opponent": "Puebla",
-       "result": "W"
-      }
-     ],
-     "ga": 35,
-     "gd": -5,
-     "gf": 30,
-     "lost": 6,
-     "played": 18,
-     "points": 28,
-     "position": 7,
-     "provisional": 0,
-     "rating": -0.2377760690670523,
-     "team": "Atlas",
      "won": 8
     },
     {
@@ -42952,7 +42958,7 @@
    "label": "MLS",
    "model_through": "2026-11-25",
    "name": "MLS",
-   "provisional": 4,
+   "provisional": 6,
    "results_through": "2026-11-28",
    "rows": [
     {
@@ -42964,6 +42970,16 @@
      },
      "drawn": 8,
      "form": [
+      {
+       "date": "2026-11-28",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "USA",
+       "opponent": "FC Cincinnati",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-11-22",
        "ga": 1,
@@ -42999,15 +43015,6 @@
        "league": "USA",
        "opponent": "Philadelphia Union",
        "result": "D"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "USA",
-       "opponent": "CF Montreal",
-       "result": "W"
       }
      ],
      "ga": 25,
@@ -43235,6 +43242,16 @@
      "drawn": 4,
      "form": [
       {
+       "date": "2026-11-28",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "USA",
+       "opponent": "Philadelphia Union",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-21",
        "ga": 0,
        "gf": 2,
@@ -43268,15 +43285,6 @@
        "home": true,
        "league": "USA",
        "opponent": "New York Red Bulls",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "USA",
-       "opponent": "Philadelphia Union",
        "result": "W"
       }
      ],
@@ -43641,6 +43649,16 @@
      "drawn": 8,
      "form": [
       {
+       "date": "2026-11-28",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "USA",
+       "opponent": "New England Revolution",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-21",
        "ga": 2,
        "gf": 0,
@@ -43675,15 +43693,6 @@
        "league": "USA",
        "opponent": "Nashville SC",
        "result": "D"
-      },
-      {
-       "date": "2026-10-25",
-       "ga": 2,
-       "gf": 1,
-       "home": true,
-       "league": "USA",
-       "opponent": "New England Revolution",
-       "result": "L"
       }
      ],
      "ga": 52,
@@ -43977,6 +43986,16 @@
      "drawn": 10,
      "form": [
       {
+       "date": "2026-11-28",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "USA",
+       "opponent": "Nashville SC",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-22",
        "ga": 0,
        "gf": 1,
@@ -44011,15 +44030,6 @@
        "league": "USA",
        "opponent": "Philadelphia Union",
        "result": "W"
-      },
-      {
-       "date": "2026-10-28",
-       "ga": 2,
-       "gf": 2,
-       "home": false,
-       "league": "USA",
-       "opponent": "Inter Miami",
-       "result": "D"
       }
      ],
      "ga": 75,
