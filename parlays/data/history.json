@@ -9301,7 +9301,7 @@
    "day": "2026-11-29",
    "kind": "underdog",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0702,
    "p": 0.300689,
    "p_market": 0.286361,
@@ -10595,7 +10595,7 @@
    "day": "2026-11-29",
    "kind": "underdog_v2",
    "built_at": "2026-11-28T21:05:05Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.151,
    "p": 0.200757,
    "p_market": 0.21126,
@@ -10869,6 +10869,156 @@
     "salt": "sameday-dog-v1",
     "version": 1
    },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "underdog",
+   "built_at": "2026-11-29T14:21:12Z",
+   "status": "pending",
+   "multiplier": 3.0702,
+   "p": 0.300689,
+   "p_market": 0.286361,
+   "first_start": "2026-11-29T16:15:00Z",
+   "last_start": "2026-11-29T17:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:F1-20261129-toulouse-rennes",
+     "event": "Toulouse v Rennes",
+     "pick": "Rennes",
+     "opponent": "F1",
+     "kickoff": "2026-11-29T16:15:00Z",
+     "decimal": 2.58,
+     "p": 0.3643084044809545,
+     "p_model": null,
+     "p_market": 0.3624808231227115,
+     "names": {
+      "match_id": "F1-20261129-toulouse-rennes",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261129-roma-monza",
+     "event": "Roma v Monza",
+     "pick": "Roma",
+     "opponent": "I1",
+     "kickoff": "2026-11-29T17:00:00Z",
+     "decimal": 1.19,
+     "p": 0.8253692398260598,
+     "p_model": null,
+     "p_market": 0.7900018696873938,
+     "names": {
+      "match_id": "I1-20261129-roma-monza",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:F1-20261129-toulouse-rennes",
+    "pick": "Rennes",
+    "lot_key": "F1-20261129-toulouse-rennes",
+    "rank": 0,
+    "candidates": 17,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "underdog_v2",
+   "built_at": "2026-11-29T14:21:12Z",
+   "status": "pending",
+   "multiplier": 4.151,
+   "p": 0.200757,
+   "p_market": 0.21126,
+   "first_start": "2026-11-29T18:00:00Z",
+   "last_start": "2026-11-29T18:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I2-20261129-arezzo-pisa",
+     "event": "Arezzo v Pisa",
+     "pick": "Arezzo",
+     "opponent": "I2",
+     "kickoff": "2026-11-29T18:30:00Z",
+     "decimal": 3.79,
+     "p": 0.22535308095818435,
+     "p_model": null,
+     "p_market": 0.24092391512872652,
+     "names": {
+      "match_id": "I2-20261129-arezzo-pisa",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "I2-20261129-arezzo-pisa",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_TEN_JAX",
+     "event": "TEN @ JAX",
+     "pick": "JAX",
+     "opponent": "TEN",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.0952380952380953,
+     "p": 0.890856,
+     "p_model": 0.892894,
+     "p_market": 0.876874,
+     "names": {
+      "game_id": "2026_12_TEN_JAX",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:I2-20261129-arezzo-pisa",
+    "pick": "Arezzo",
+    "lot_key": "I2-20261129-arezzo-pisa",
+    "rank": 0,
+    "candidates": 37,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
    "paid": null,
    "profit": null
   }
