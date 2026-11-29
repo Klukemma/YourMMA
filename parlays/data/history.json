@@ -11091,7 +11091,7 @@
    "day": "2026-11-29",
    "kind": "likeliest_v2",
    "built_at": "2026-11-29T15:43:59Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0057,
    "p": 0.289947,
    "p_market": 0.265481,
@@ -11219,7 +11219,7 @@
    "day": "2026-11-29",
    "kind": "underdog_v2",
    "built_at": "2026-11-29T15:43:59Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.1656,
    "p": 0.199379,
    "p_market": 0.211459,
@@ -11363,6 +11363,219 @@
     "salt": "sameday-dog-v1",
     "version": 1
    },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "likeliest_v2",
+   "built_at": "2026-11-29T16:25:31Z",
+   "status": "pending",
+   "multiplier": 3.0004,
+   "p": 0.292466,
+   "p_market": 0.27429,
+   "first_start": "2026-11-29T18:00:00Z",
+   "last_start": "2026-11-30T01:20:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_NYJ_MIA",
+     "event": "NYJ @ MIA",
+     "pick": "NYJ",
+     "opponent": "MIA",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.3597122302158273,
+     "p": 0.710086,
+     "p_model": 0.517736,
+     "p_market": 0.706307,
+     "names": {
+      "game_id": "2026_12_NYJ_MIA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_TEN_JAX",
+     "event": "TEN @ JAX",
+     "pick": "JAX",
+     "opponent": "TEN",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.0991080277502479,
+     "p": 0.884742,
+     "p_model": 0.892894,
+     "p_market": 0.877699,
+     "names": {
+      "game_id": "2026_12_TEN_JAX",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:B1-20261129-stgilloise-gent",
+     "event": "St. Gilloise v Gent",
+     "pick": "St. Gilloise",
+     "opponent": "B1",
+     "kickoff": "2026-11-29T18:15:00Z",
+     "decimal": 1.45,
+     "p": 0.6668701479055125,
+     "p_model": null,
+     "p_market": 0.6369445665213621,
+     "names": {
+      "match_id": "B1-20261129-stgilloise-gent",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_LV_CLE",
+     "event": "LV @ CLE",
+     "pick": "CLE",
+     "opponent": "LV",
+     "kickoff": "2026-11-30T01:20:00Z",
+     "decimal": 1.3846153846153846,
+     "p": 0.698081,
+     "p_model": 0.713618,
+     "p_market": 0.694656,
+     "names": {
+      "game_id": "2026_12_LV_CLE",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-29",
+   "kind": "underdog_v2",
+   "built_at": "2026-11-29T16:25:31Z",
+   "status": "pending",
+   "multiplier": 4.1656,
+   "p": 0.199379,
+   "p_market": 0.211459,
+   "first_start": "2026-11-29T18:00:00Z",
+   "last_start": "2026-11-29T18:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I2-20261129-arezzo-pisa",
+     "event": "Arezzo v Pisa",
+     "pick": "Arezzo",
+     "opponent": "I2",
+     "kickoff": "2026-11-29T18:30:00Z",
+     "decimal": 3.79,
+     "p": 0.22535308095818435,
+     "p_model": null,
+     "p_market": 0.24092391512872652,
+     "names": {
+      "match_id": "I2-20261129-arezzo-pisa",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "I2-20261129-arezzo-pisa",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_TEN_JAX",
+     "event": "TEN @ JAX",
+     "pick": "JAX",
+     "opponent": "TEN",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "decimal": 1.0991080277502479,
+     "p": 0.884742,
+     "p_model": 0.892894,
+     "p_market": 0.877699,
+     "names": {
+      "game_id": "2026_12_TEN_JAX",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:I2-20261129-arezzo-pisa",
+    "pick": "Arezzo",
+    "lot_key": "I2-20261129-arezzo-pisa",
+    "rank": 0,
+    "candidates": 24,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
    "paid": null,
    "profit": null
   }
