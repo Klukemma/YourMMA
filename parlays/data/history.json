@@ -9990,7 +9990,7 @@
    "day": "2026-11-30",
    "kind": "mixed",
    "built_at": "2026-11-28T00:48:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0233,
    "p": 0.293106,
    "p_market": 0.268305,
@@ -11583,7 +11583,7 @@
    "day": "2026-11-30",
    "kind": "underdog",
    "built_at": "2026-11-29T22:24:06Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.182,
    "p": 0.231957,
    "p_market": 0.216663,
@@ -11649,7 +11649,7 @@
    "day": "2026-11-30",
    "kind": "underdog_v2",
    "built_at": "2026-11-30T17:01:31Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.0131,
    "p": 0.213323,
    "p_market": 0.211374,
@@ -11724,6 +11724,233 @@
    "version": 2,
    "bets": [
     "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-30",
+   "kind": "underdog",
+   "built_at": "2026-11-30T17:46:20Z",
+   "status": "pending",
+   "multiplier": 4.182,
+   "p": 0.231957,
+   "p_market": 0.216663,
+   "first_start": "2026-11-30T19:45:00Z",
+   "last_start": "2026-12-01T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_12_CAR_TB",
+     "event": "CAR @ TB",
+     "pick": "CAR",
+     "opponent": "TB",
+     "kickoff": "2026-12-01T01:15:00Z",
+     "decimal": 2.46,
+     "p": 0.40151000000000003,
+     "p_model": 0.39527,
+     "p_market": 0.3923278116826504,
+     "names": {
+      "game_id": "2026_12_CAR_TB",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261130-cagliari-milan",
+     "event": "Cagliari v Milan",
+     "pick": "Milan",
+     "opponent": "I1",
+     "kickoff": "2026-11-30T19:45:00Z",
+     "decimal": 1.7,
+     "p": 0.5777128195918378,
+     "p_model": null,
+     "p_market": 0.5522489805530423,
+     "names": {
+      "match_id": "I1-20261130-cagliari-milan",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_12_CAR_TB",
+    "pick": "CAR",
+    "lot_key": "2026_12_CAR_TB",
+    "rank": 1,
+    "candidates": 2,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-30",
+   "kind": "underdog_v2",
+   "built_at": "2026-11-30T17:46:20Z",
+   "status": "pending",
+   "multiplier": 4.0131,
+   "p": 0.213323,
+   "p_market": 0.211374,
+   "first_start": "2026-11-30T18:00:00Z",
+   "last_start": "2026-11-30T20:15:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:DNK-20261130-odense-nordsjaelland",
+     "event": "Odense v Nordsjaelland",
+     "pick": "Odense",
+     "opponent": "DNK",
+     "kickoff": "2026-11-30T18:00:00Z",
+     "decimal": 3.43,
+     "p": 0.25784011406017726,
+     "p_model": null,
+     "p_market": 0.2667982121769287,
+     "names": {
+      "match_id": "DNK-20261130-odense-nordsjaelland",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "DNK-20261130-odense-nordsjaelland",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:P1-20261130-benfica-famalicao",
+     "event": "Benfica v Famalicao",
+     "pick": "Benfica",
+     "opponent": "P1",
+     "kickoff": "2026-11-30T20:15:00Z",
+     "decimal": 1.17,
+     "p": 0.827347857294082,
+     "p_model": null,
+     "p_market": 0.792263033856412,
+     "names": {
+      "match_id": "P1-20261130-benfica-famalicao",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:DNK-20261130-odense-nordsjaelland",
+    "pick": "Odense",
+    "lot_key": "DNK-20261130-odense-nordsjaelland",
+    "rank": 0,
+    "candidates": 6,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-11-30",
+   "kind": "mixed",
+   "built_at": "2026-11-30T17:46:20Z",
+   "status": "pending",
+   "multiplier": 3.077,
+   "p": 0.296621,
+   "p_market": 0.283547,
+   "first_start": "2026-11-30T19:45:00Z",
+   "last_start": "2026-11-30T20:15:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261130-cagliari-milan",
+     "event": "Cagliari v Milan",
+     "pick": "Milan",
+     "opponent": "I1",
+     "kickoff": "2026-11-30T19:45:00Z",
+     "decimal": 1.7,
+     "p": 0.5777128195918378,
+     "p_model": null,
+     "p_market": 0.5522489805530423,
+     "names": {
+      "match_id": "I1-20261130-cagliari-milan",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:P1-20261130-casapia-spbraga",
+     "event": "Casa Pia v Sp Braga",
+     "pick": "Under 2.5 goals",
+     "opponent": "P1",
+     "kickoff": "2026-11-30T20:15:00Z",
+     "decimal": 1.81,
+     "p": 0.5134408602150538,
+     "p_model": null,
+     "p_market": 0.5134408602150538,
+     "names": {
+      "match_id": "P1-20261130-casapia-spbraga",
+      "over": false,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Under 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
    ],
    "estimated": false,
    "paid": null,
