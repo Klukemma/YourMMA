@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T03:35:26Z",
+ "generated": "2026-11-30T17:01:31Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,8 +82,8 @@
  "days": [
   {
    "day": "2026-11-29",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-11-29",
     "kind": "likeliest",
@@ -560,11 +560,11 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-11-30",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-11-30",
@@ -830,7 +830,7 @@
     ],
     "first_start": "2026-11-30T18:00:00Z",
     "last_start": "2026-11-30T20:15:00Z",
-    "built_at": "2026-11-28T00:48:15Z",
+    "built_at": "2026-11-30T17:01:31Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -845,7 +845,7 @@
      "event": "Odense v Nordsjaelland",
      "sport": "Soccer",
      "rank": 0,
-     "candidates": 8,
+     "candidates": 7,
      "salt": "sameday-dog-v2",
      "version": 2
     },
@@ -958,78 +958,6 @@
   }
  ],
  "tickets": [
-  {
-   "day": "2026-11-29",
-   "kind": "likeliest",
-   "status": "lost",
-   "legs": [
-    {
-     "sport": "Soccer",
-     "event": "Brighton v Newcastle United",
-     "pick": "Brighton",
-     "opponent": "E0",
-     "kickoff": "2026-11-29T14:05:00Z",
-     "decimal": 1.56,
-     "p": 0.6309871452824044,
-     "p_model": null,
-     "p_market": 0.6033335108365728,
-     "price_source": "average price",
-     "american": -179,
-     "reason": "Soccer: chance 63%, market 60%",
-     "outcome": "lost",
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "Soccer",
-     "event": "Roma v Monza",
-     "pick": "Roma",
-     "opponent": "I1",
-     "kickoff": "2026-11-29T17:00:00Z",
-     "decimal": 1.19,
-     "p": 0.8253692398260598,
-     "p_model": null,
-     "p_market": 0.7900018696873938,
-     "price_source": "average price",
-     "american": -526,
-     "reason": "Soccer: chance 83%, market 79%",
-     "outcome": "won",
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "event": "NE @ LAC",
-     "pick": "NE",
-     "opponent": "LAC",
-     "kickoff": "2026-11-29T21:05:00Z",
-     "decimal": 1.6451612903225805,
-     "p": 0.614878,
-     "p_model": 0.594043,
-     "p_market": 0.587178,
-     "price_source": "consensus moneyline",
-     "american": -155,
-     "reason": "NFL: chance 61%, model 59%, market 59%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.0541,
-   "p": 0.320227,
-   "p_market": 0.279869,
-   "sports": [
-    "NFL",
-    "Soccer"
-   ],
-   "first_start": "2026-11-29T14:05:00Z",
-   "last_start": "2026-11-29T21:05:00Z",
-   "built_at": "2026-11-28T21:05:05Z",
-   "paid": 0.0,
-   "profit": -1.0,
-   "missing_reason": null,
-   "none_reason": null
-  },
   {
    "day": "2026-11-30",
    "kind": "likeliest",
