@@ -29,6 +29,15 @@ MACRO_DIR = DATA / "macro"
 FX_DIR = DATA / "fx"
 FILINGS_DIR = DATA / "filings"
 NEWS_DIR = DATA / "news"
+POLY_DIR = DATA / "polymarket"
+REPORTS_DIR = DATA / "reports"
+
+# Polymarket public read-only APIs (no key).
+GAMMA_URL = "https://gamma-api.polymarket.com"
+CLOB_URL = "https://clob.polymarket.com"
+POLY_SAMPLE_PCT = int(os.environ.get("POLY_SAMPLE_PCT", "100"))     # deterministic share of events
+POLY_MAX_MINUTES = float(os.environ.get("POLY_MAX_MINUTES", "240"))  # stop fetching and save by then
+POLY_RPS = float(os.environ.get("POLY_RPS", "4"))                    # requests per second
 LEDGER_PATH = Path(os.environ.get("BUTTERFLY_LEDGER", DATA / "ledger.jsonl"))
 GRAPH_PATH = Path(os.environ.get("BUTTERFLY_GRAPH", DATA / "graph.json"))
 
