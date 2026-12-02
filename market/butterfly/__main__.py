@@ -1,6 +1,8 @@
 """Command line.  Run from market/:  python -m butterfly <command>
 
   fetch prices|macro|fx|filings|news|all   refresh the data caches
+  fetch polymarket [--closed] [--open]     resolved events + price history / open-market spreads
+  study calibration                        Study C: are Polymarket favorites underpriced net of costs?
   backtest [--ticker SPY]                  trend switch vs buy-and-hold, spread charged
   ripple <node> [--shock -1] [--hops 3]    what an event moves, through the dependency map
   nodes                                    list the map's nodes
@@ -68,6 +70,32 @@ def _fetch(what: str) -> int:
     return 1 if failed else 0
 
 
+def _fetch_polymarket(closed: bool, open_: bool) -> int:
+    import time as _time
+    from .http import FetchError
+    from .sources import polymarket as pm
+    from .studies.spec import SPEC
+    deadline = _time.monotonic() + config.POLY_MAX_MINUTES * 60
+    rc = 0
+    try:
+        if open_:
+            print(f"polymarket open census: {pm.fetch_open_census(SPEC, deadline)} markets", flush=True)
+        if closed:
+            print("polymarket closed events", flush=True)
+            markets = pm.fetch_closed_events(SPEC, deadline)
+            print(f"  {len(markets)} markets in {len({m['event_id'] for m in markets})} events", flush=True)
+            res = pm.fetch_histories(markets, SPEC, config.POLY_SAMPLE_PCT, deadline)
+            print("  history: " + json.dumps(res), flush=True)
+            cov = pm.coverage(markets, pm.load_histories())
+            config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+            (config.REPORTS_DIR / "poly_coverage.json").write_text(json.dumps(cov, indent=1) + "\n")
+            print("  coverage by end year: " + json.dumps(cov), flush=True)
+    except (FetchError, OSError, ValueError) as e:
+        print(f"polymarket: FAILED {e}", file=sys.stderr)
+        rc = 1
+    return rc
+
+
 def _pct(x):
     return "n/a" if x is None or pd.isna(x) else f"{x * 100:+.1f}%"
 
@@ -119,7 +147,8 @@ def _predict(a) -> int:
     ev = json.loads(a.evidence) if a.evidence else []
     rec = Ledger(config.LEDGER_PATH).add(ticker=a.ticker, direction=a.direction, horizon_days=a.horizon,
                                          confidence=a.confidence, event=a.event, chain=a.chain,
-                                         evidence=ev, expected_move=a.expected_move, author=a.author, tags=a.tag)
+                                         evidence=ev, expected_move=a.expected_move, author=a.author, tags=a.tag,
+                                         cluster=a.cluster)
     print(f"{rec['id']} written at {rec['created_at']}")
     return 0
 
@@ -144,8 +173,8 @@ def _grade(a) -> int:
     s = grader.summarize(g)
     if s["n"]:
         print(json.dumps(s, indent=1, default=str))
-        if s["n"] < 150:
-            print(f"\n{s['n']} graded is too few to judge; the gate is 150+.")
+        g_ = s["gate"]
+        print("\nGATE: " + ("PASS" if g_["pass"] else "not passed - " + "; ".join(g_["reasons"])))
     return 0
 
 
@@ -154,7 +183,12 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fetch")
-    f.add_argument("what", choices=["prices", "macro", "fx", "filings", "news", "all"])
+    f.add_argument("what", choices=["prices", "macro", "fx", "filings", "news", "polymarket", "all"])
+    f.add_argument("--closed", action="store_true", help="polymarket: closed events + their price history")
+    f.add_argument("--open", action="store_true", help="polymarket: spread census of open markets")
+
+    st = sub.add_parser("study")
+    st.add_argument("name", choices=["calibration"])
 
     b = sub.add_parser("backtest")
     b.add_argument("--ticker", default="SPY")
@@ -184,6 +218,7 @@ def main(argv=None) -> int:
     pr.add_argument("--expected-move", type=float)
     pr.add_argument("--author", default="manual")
     pr.add_argument("--tag", action="append", default=[])
+    pr.add_argument("--cluster", help="story id shared by calls on the same event")
 
     sub.add_parser("verify")
     gr = sub.add_parser("grade")
@@ -191,7 +226,12 @@ def main(argv=None) -> int:
 
     a = p.parse_args(argv)
     if a.cmd == "fetch":
+        if a.what == "polymarket":
+            return _fetch_polymarket(a.closed or not a.open, a.open or not a.closed)
         return _fetch(a.what)
+    if a.cmd == "study":
+        from .studies.report import run_calibration
+        return run_calibration()
     if a.cmd == "backtest":
         return _backtest(a)
     if a.cmd == "ripple":

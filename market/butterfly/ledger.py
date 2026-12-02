@@ -72,7 +72,8 @@ class Ledger:
     def add(self, *, ticker: str, direction: int, horizon_days: int, confidence: float,
             event: str, chain: list[str], evidence: list[dict] | None = None,
             expected_move: float | None = None, author: str = "unspecified",
-            tags: list[str] | None = None, now: datetime | None = None) -> dict:
+            tags: list[str] | None = None, cluster: str | None = None,
+            now: datetime | None = None) -> dict:
         """`now` exists for tests only; it must not be earlier than the last record."""
         if direction not in (1, -1):
             raise LedgerError("direction must be +1 (beat the benchmark) or -1 (trail it)")
@@ -112,6 +113,7 @@ class Ledger:
             "evidence": list(evidence or []),
             "author": author,
             "tags": list(tags or []),
+            "cluster": cluster,        # calls on the same story share one; graded as one bet
             "prev_hash": recs[-1]["hash"] if recs else GENESIS,
         }
         rec["hash"] = _hash(rec)

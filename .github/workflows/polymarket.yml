@@ -1,0 +1,73 @@
+name: Polymarket calibration study
+
+# Study C (market/butterfly/studies): fetch closed Polymarket events under the
+# pre-registered topics, their daily price history and today's open-market
+# spreads, then run the study and commit data + report.
+#
+# Manual only (Actions -> this workflow -> Run). GitHub lists manual workflows
+# once the file is on the default branch. Closed-market history never changes,
+# so reruns skip tokens already in data/polymarket/history/index.txt and only
+# add what is new.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sample_pct:
+        description: "deterministic share of events to fetch (10 = smoke test, 100 = all)"
+        default: "100"
+      max_minutes:
+        description: "stop fetching and save after this many minutes"
+        default: "240"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polymarket-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: market
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest tests -q
+
+      - name: Fetch
+        env:
+          POLY_SAMPLE_PCT: ${{ inputs.sample_pct }}
+          POLY_MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: |
+          python -m butterfly fetch macro || echo "::warning::macro fetch failed (carry uses cached DTB3)"
+          python -m butterfly fetch polymarket
+
+      - name: Study
+        run: python -m butterfly study calibration || echo "::warning::study failed"
+
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain -- data)" ]; then echo "Nothing changed."; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data
+          git commit -m "Polymarket data and calibration report: $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

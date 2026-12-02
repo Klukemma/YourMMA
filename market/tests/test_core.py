@@ -152,16 +152,45 @@ def test_open_window_is_pending_not_graded():
     assert g.empty and len(pending) == 1
 
 
-def test_summary_compares_with_baselines():
-    px = _prices()
+def test_gate_uses_net_long_calls_and_clusters():
+    px = _prices()           # XOM +1/day vs flat SPY: every long call wins ~5% gross
     preds = [{"id": f"P{k}", "ticker": "XOM", "direction": 1, "horizon_days": 5, "confidence": 0.6,
               "created_at": f"2026-02-{k:02d}T15:00:00+00:00"} for k in range(2, 13)]
     g, _ = grader.grade(preds, px)
     s = grader.summarize(g)
-    assert s["n"] == len(g) > 0
-    # always-long equals our all-long calls, so it does not "beat" the baseline
-    assert s["mean_signed_abnormal"] == pytest.approx(s["baseline_always_long"])
-    assert s["beats_baselines"] is False
+    assert s["n_long"] == len(g) > 0 and s["n_avoid"] == 0
+    first = g.iloc[0]
+    assert first["long_net_abn"] == pytest.approx(first["abnormal"] - 0.02)    # cost not cancelled
+    assert s["gate"]["pass"] is False                                           # too few calls
+    assert any("long calls" in r for r in s["gate"]["reasons"])
+
+
+def test_avoid_calls_never_count_toward_the_gate():
+    px = _prices()
+    preds = [{"id": "P1", "ticker": "XOM", "direction": -1, "horizon_days": 5, "confidence": 0.6,
+              "created_at": "2026-02-02T15:00:00+00:00"}]
+    g, _ = grader.grade(preds, px)
+    s = grader.summarize(g)
+    assert s["n_avoid"] == 1 and s["n_long"] == 0 and s["long_net_abn_mean"] is None
+    assert g.iloc[0]["long_net_abn"] is None
+
+
+def test_duplicated_calls_lower_the_clustered_t():
+    rng = np.random.default_rng(0)
+    x = pd.Series(rng.normal(0.01, 0.05, 40))
+    distinct = pd.Series([f"c{i}" for i in range(40)])
+    dup = pd.Series([f"c{i // 8}" for i in range(40)])          # 5 stories, 8 calls each
+    t_distinct = grader.t_clustered(x, distinct)
+    t_dup = grader.t_clustered(pd.Series(np.repeat(x.values[:5], 8)), dup)
+    t_naive = grader.t_clustered(pd.Series(np.repeat(x.values[:5], 8)), pd.Series(range(40)).astype(str))
+    assert abs(t_dup) < abs(t_naive)
+    assert np.isfinite(t_distinct)
+
+
+def test_explicit_cluster_wins():
+    assert grader.cluster_key({"cluster": "fed-2026-12"}, "2026-01-06") == "fed-2026-12"
+    assert grader.cluster_key({"horizon_days": 5}, "2026-01-06") == "2026-W02"
+    assert grader.cluster_key({"horizon_days": 21}, "2026-01-06") == "2026-M01"
 
 
 # ---------- graph ----------
