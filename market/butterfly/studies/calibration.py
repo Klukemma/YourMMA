@@ -138,7 +138,7 @@ def observations(markets: list[dict], histories: dict, dtb3: pd.Series | None = 
         start = min(l["win"][0] for l in legs)
         stop = max(l["win"][3] for l in legs)
         for bucket, (blo, bhi) in list(spec["lead_buckets"].items()) + [("primary", spec["primary_lead"])]:
-            entered = None
+            entered, bad_sum = None, False
             for t in mondays(start, stop):
                 cand = []
                 prices = []
@@ -162,7 +162,7 @@ def observations(markets: list[dict], histories: dict, dtb3: pd.Series | None = 
                         continue
                     s = sum(priced)
                     if not (spec["negrisk_sum_band"][0] <= s <= spec["negrisk_sum_band"][1]):
-                        skip(f"negRisk sum out of band ({bucket})")
+                        bad_sum = True
                         continue
                     cand = sorted(cand, key=lambda c: -c[0])[:1]
                 if cand:
@@ -170,6 +170,8 @@ def observations(markets: list[dict], histories: dict, dtb3: pd.Series | None = 
                     break
             if entered:
                 rows.append(entered)
+            elif bad_sum and bucket == "primary":
+                skip("negRisk event: legs never summed to 0.95-1.10 on an in-window Monday")
     df = pd.DataFrame(rows)
     if not df.empty:
         df["period"] = np.where(df["end"] <= spec["split_date"], "discovery", "confirmation")

@@ -170,7 +170,7 @@ def test_negrisk_skips_mondays_with_bad_sum():
             mkt(eid="N", mid="B", token="B", prices=("0", "1"), neg=True, n_legs=2)]
     hist = {"A": daily("2025-09-01T00:00:00", 70, 0.90), "B": daily("2025-09-01T00:00:00", 70, 0.40)}
     df, excl = _obs(legs, hist)                     # sum 1.30: never valid
-    assert df.empty and any("sum out of band" in k for k in excl)
+    assert df.empty and sum(v for k, v in excl.items() if "never summed" in k) == 1
 
 
 def test_ladder_averages_in_band_legs():
