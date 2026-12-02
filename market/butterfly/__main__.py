@@ -82,7 +82,12 @@ def _fetch_polymarket(closed: bool, open_: bool) -> int:
             print(f"polymarket open census: {pm.fetch_open_census(SPEC, deadline)} markets", flush=True)
         if closed:
             print("polymarket closed events", flush=True)
-            markets = pm.fetch_closed_events(SPEC, deadline)
+            mpath = config.POLY_DIR / "markets_closed.jsonl.gz"
+            if mpath.exists() and _time.time() - mpath.stat().st_mtime < 12 * 3600:
+                markets = pm.load_markets(mpath)          # resuming: the event list is fresh
+                print("  reusing event list fetched in the last 12h", flush=True)
+            else:
+                markets = pm.fetch_closed_events(SPEC, deadline)
             print(f"  {len(markets)} markets in {len({m['event_id'] for m in markets})} events", flush=True)
             res = pm.fetch_histories(markets, SPEC, config.POLY_SAMPLE_PCT, deadline)
             print("  history: " + json.dumps(res), flush=True)
