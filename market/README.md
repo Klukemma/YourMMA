@@ -62,6 +62,40 @@ python -m butterfly grade                  # score every closed prediction
    verified once it is confirmed against a filing, and its `source` then becomes
    that filing's URL. `ripple --verified-only` uses confirmed links only.
 
+## Prediction markets (Polymarket)
+
+The idea: Polymarket odds on real-world events (Fed moves, tariffs, elections,
+wars) as an input. **The catch** (the point of the Spain-election example): a
+90%-likely outcome is already ~90% in stock prices *before* it happens. Prices
+move on *changes* in probability and on the surprise at resolution, not on
+the level. So this was planned in three rounds of critique, and the result is
+a staged plan, each stage with a pre-set kill rule:
+
+1. **Study C - is Polymarket itself mispriced?** (built, runnable now). Do
+   favorites priced 0.80-0.97 pay more than they cost after the spread and the
+   interest the locked stake could have earned? Spec frozen in
+   `butterfly/studies/spec.py` before any outcome data was pulled. One
+   observation per event, calendar as-of dates (never "N days before it
+   resolved", which leaks the outcome), discovery up to 2025-06-30 and
+   confirmation after, week-clustered bootstrap. Report:
+   `data/reports/polymarket_calibration.md`.
+2. **Study A - do stocks react late to probability jumps?** (needs prices).
+   Break-even first: a stock trade needs |move per unit probability x jump|
+   of about 5% to clear the 2% round trip, so only single names with
+   idiosyncratic exposure can qualify. Kill test pre-registered in the plan.
+3. **Study B - risk filter.** Delay new purchases before scheduled
+   high-variance events. Deferred until A has data.
+
+```bash
+python -m butterfly fetch polymarket            # closed events + history, open-market spreads
+python -m butterfly study calibration           # writes the report
+```
+
+`POLY_SAMPLE_PCT` (deterministic share of events), `POLY_MAX_MINUTES` and
+`POLY_RPS` bound a run. Closed-market history never changes, so reruns only
+fetch what is new. `.github/workflows/polymarket.yml` runs the same thing on
+GitHub Actions (manual trigger, once the file is on the default branch).
+
 ## Gates
 
 | Stage | Pass to move on |
@@ -79,6 +113,7 @@ python -m butterfly grade                  # score every closed prediction
 | Tiingo prices | yes, once the key is saved as a network secret | yes | `TIINGO_API_KEY` (free account) |
 | SEC EDGAR | yes | yes | `SEC_USER_AGENT` = your name and a contact email |
 | GDELT news | no (refused) | yes | nothing |
+| Polymarket (Gamma, CLOB) | yes | yes | nothing |
 
 `.github/workflows/market.yml` runs the whole loop on GitHub Actions on every push
 to the dev branch (and, once merged to the default branch, every weekday after
