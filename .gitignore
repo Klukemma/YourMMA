@@ -21,3 +21,6 @@ engine/data/*.backup-*.csv
 # A snapshot being written: nfl_approach writes a temporary file beside the
 # target and renames it into place; one left by a killed run is never data.
 nfl/data/*.tmp
+
+# Raw Polymarket downloads (re-fetchable, tens of MB); reports are committed
+market/data/polymarket/

@@ -5,9 +5,9 @@ name: Polymarket calibration study
 # spreads, then run the study and commit data + report.
 #
 # Manual only (Actions -> this workflow -> Run). GitHub lists manual workflows
-# once the file is on the default branch. Closed-market history never changes,
-# so reruns skip tokens already in data/polymarket/history/index.txt and only
-# add what is new.
+# once the file is on the default branch. Raw downloads (data/polymarket/) are
+# gitignored - tens of MB, re-fetchable - so each run fetches afresh and only
+# the reports under data/reports/ are committed.
 
 on:
   workflow_dispatch:
