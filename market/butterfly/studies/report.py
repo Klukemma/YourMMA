@@ -43,6 +43,7 @@ def run_calibration() -> int:
         "primary": cal.primary(df) if not df.empty else {"verdict": "INCONCLUSIVE", "reason": "no observations"},
         "exploratory": cal.exploratory(df),
         "dollars_on_200": cal.dollars_per_year(df),
+        "dollars_on_200_at_2c": cal.dollars_per_year(df, half_spread=0.02),
         "spread_census": cal.spread_census(_latest_open_rows()),
         "carry_rate_missing": dtb3 is None,
     }
@@ -109,6 +110,10 @@ def render(r: dict) -> str:
               + (f", chance of a losing year ~{dol['prob_losing_year_normal_approx']:.0%}" if dol.get("prob_losing_year_normal_approx") is not None else "")
               + ". Bets are assumed independent, which understates the risk. Not counted: USDC "
               "deposit/withdrawal costs and whether Polymarket is available to you in Panama.", ""]
+        d2 = r.get("dollars_on_200_at_2c") or {}
+        if d2:
+            L += [f"That is at a 1c half-spread. At 2c, the median half-spread on open markets today: "
+                  f"expected **${d2['expected_per_year']:+.0f}/yr**, standard deviation ${d2['sd_per_year']:.0f}/yr.", ""]
     d = r["data"]
     L += ["## Data", "",
           f"{d['events']} closed events / {d['markets']} markets under tags {', '.join(r['spec']['tags'])}; "
@@ -123,5 +128,8 @@ def render(r: dict) -> str:
           "- Historical prices are daily last/mid, not prices you could actually trade at; the half-spread "
           "columns and the open-market census stand in for that.",
           "- Lifetime volume is never used to pick markets (big volume follows surprises).",
-          "- Topics were fixed in advance; sports and crypto price markets are out.", ""]
+          "- Topics were fixed in advance; sports and crypto price markets are out.",
+          "- Markets with trading fees enabled were excluded (spec). Fees switched on for most markets ending "
+          "from April 2026, so this measures the fee-free era; trading today also pays a taker fee on top of "
+          "the spread.", ""]
     return "\n".join(L)

@@ -79,6 +79,12 @@ a staged plan, each stage with a pre-set kill rule:
    resolved", which leaks the outcome), discovery up to 2025-06-30 and
    confirmation after, week-clustered bootstrap. Report:
    `data/reports/polymarket_calibration.md`.
+   **Result (2026-12-02): FAIL.** 2,921 events. Favorites do win slightly
+   more often than their price says (+1.7c per share), but after carry that
+   is +1.36c, below the ~2c half-spread actually quoted today. It is
+   +1.2c in 2023 to mid-2025 and -0.4c after, and the confidence interval
+   includes zero both times. Expected on $200: about -$16/yr at today's
+   spreads, before Polymarket's new taker fees. Not a strategy.
 2. **Study A - do stocks react late to probability jumps?** (needs prices).
    Break-even first: a stock trade needs |move per unit probability x jump|
    of about 5% to clear the 2% round trip, so only single names with

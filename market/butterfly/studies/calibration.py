@@ -250,19 +250,20 @@ def exploratory(df: pd.DataFrame, spec: dict = SPEC) -> dict:
     return out
 
 
-def dollars_per_year(df: pd.DataFrame, capital: float = 200.0, positions: int = 10, spec: dict = SPEC) -> dict:
+def dollars_per_year(df: pd.DataFrame, capital: float = 200.0, positions: int = 10, spec: dict = SPEC,
+                     half_spread: float | None = None) -> dict:
     """Expected $/yr and its SD if `capital` were cycled through such bets in
     `positions` equal slices. Assumes independence: optimistic on risk."""
     p = df[df["bucket"] == "primary"] if not df.empty else df
     if p.empty:
         return {}
-    h = spec["primary_half_spread"]
+    h = spec["primary_half_spread"] if half_spread is None else half_spread
     per_dollar = (p[f"net_{h:g}"] / (p["q"] + h)).to_numpy(float)
     hold = max(float(p["hold_days"].mean()), 1.0)
     turns = 365.0 / hold
     mean_yr = capital * per_dollar.mean() * turns
     sd_yr = capital * per_dollar.std(ddof=1) / math.sqrt(positions) * math.sqrt(turns)
-    return {"capital": capital, "positions": positions, "mean_hold_days": hold, "turns_per_year": turns,
+    return {"half_spread": h, "capital": capital, "positions": positions, "mean_hold_days": hold, "turns_per_year": turns,
             "expected_per_year": mean_yr, "sd_per_year": sd_yr,
             "prob_losing_year_normal_approx": float(0.5 * (1 + math.erf((0 - mean_yr) / (sd_yr * math.sqrt(2))))) if sd_yr > 0 else None}
 
