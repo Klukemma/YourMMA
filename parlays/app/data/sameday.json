@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T14:40:26Z",
+ "generated": "2026-12-03T05:09:02Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,12 +82,12 @@
  "days": [
   {
    "day": "2026-12-02",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-02",
     "kind": "likeliest",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -158,7 +158,7 @@
    "underdog": {
     "day": "2026-12-02",
     "kind": "underdog",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -224,16 +224,11 @@
    },
    "cannot_both_win": false,
    "ufc_day": false,
-   "missing": {
-    "OU25": {
-     "no over/under 2.5 price posted": 14,
-     "cancelled, as the feeds report it": 5
-    }
-   },
+   "missing": {},
    "likeliest_v2": {
     "day": "2026-12-02",
     "kind": "likeliest_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -330,7 +325,7 @@
    "underdog_v2": {
     "day": "2026-12-02",
     "kind": "underdog_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -416,7 +411,7 @@
    "mixed": {
     "day": "2026-12-02",
     "kind": "mixed",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -513,11 +508,11 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-12-03",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-03",
@@ -528,7 +523,8 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Sunday, Dec 6.",
+    "next_day": "2026-12-06"
    },
    "underdog": {
     "day": "2026-12-03",
@@ -614,9 +610,10 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Sunday, Dec 6.",
     "version": 2,
-    "estimated": false
+    "estimated": false,
+    "next_day": "2026-12-06"
    },
    "underdog_v2": {
     "day": "2026-12-03",
@@ -1273,77 +1270,6 @@
  ],
  "tickets": [
   {
-   "day": "2026-12-02",
-   "kind": "likeliest",
-   "status": "open",
-   "legs": [
-    {
-     "sport": "Soccer",
-     "event": "Real Sociedad v Real Madrid",
-     "pick": "Real Madrid",
-     "opponent": "SP1",
-     "kickoff": "2026-12-02T18:00:00Z",
-     "decimal": 1.43,
-     "p": 0.6929457319500609,
-     "p_model": null,
-     "p_market": 0.6571782259136647,
-     "price_source": "average price",
-     "american": -233,
-     "reason": "Soccer: chance 69%, market 66%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "Soccer",
-     "event": "Liverpool v Sunderland",
-     "pick": "Liverpool",
-     "opponent": "E0",
-     "kickoff": "2026-12-02T19:30:00Z",
-     "decimal": 1.3,
-     "p": 0.7612526883997082,
-     "p_model": null,
-     "p_market": 0.7264932899059945,
-     "price_source": "average price",
-     "american": -333,
-     "reason": "Soccer: chance 76%, market 73%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "Soccer",
-     "event": "Manchester City v Leeds United",
-     "pick": "Manchester City",
-     "opponent": "E0",
-     "kickoff": "2026-12-02T19:30:00Z",
-     "decimal": 1.63,
-     "p": 0.600551018787353,
-     "p_model": null,
-     "p_market": 0.5757457759612598,
-     "price_source": "average price",
-     "american": -159,
-     "reason": "Soccer: chance 60%, market 58%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.0302,
-   "p": 0.316795,
-   "p_market": 0.274882,
-   "sports": [
-    "Soccer"
-   ],
-   "first_start": "2026-12-02T18:00:00Z",
-   "last_start": "2026-12-02T19:30:00Z",
-   "built_at": "2026-12-02T09:26:54Z",
-   "paid": null,
-   "profit": null,
-   "missing_reason": null,
-   "none_reason": null
-  },
-  {
    "day": "2026-12-03",
    "kind": "likeliest",
    "status": "none",
@@ -1352,7 +1278,8 @@
    "p": null,
    "p_market": null,
    "none_reason": "no_fit",
-   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Sunday, Dec 6.",
+   "next_day": "2026-12-06"
   },
   {
    "day": "2026-12-06",
