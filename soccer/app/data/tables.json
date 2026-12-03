@@ -1,14 +1,14 @@
 {
  "caveats": {
   "draws": "A draw is rarely the single likeliest result, so it is rarely the pick - even though about a quarter of matches end level. Its chance is always shown.",
-  "feeds": "Fixtures football-data.co.uk has not posted yet, and results it has not posted yet, come from two free, unofficial feeds - ESPN's public scoreboard and fixturedownload.com - which give dates, kickoff times and scores, never a price (in the leagues they cover: each league says which, and seven have neither). Until football-data.co.uk posts a match with its prices (Tuesday and Friday afternoons) its chances are the model's alone, and say so. A result from the feeds is provisional, and marked so, until football-data.co.uk posts its own; a provisional grade it disagrees with is corrected. Where the feeds have not confirmed a kickoff time, the pick closes at midnight UK time on match day. The model's ratings use only football-data.co.uk's results, with their shots where the league's history has them, through Nov 30.",
+  "feeds": "Fixtures football-data.co.uk has not posted yet, and results it has not posted yet, come from two free, unofficial feeds - ESPN's public scoreboard and fixturedownload.com - which give dates, kickoff times and scores, never a price (in the leagues they cover: each league says which, and seven have neither). Until football-data.co.uk posts a match with its prices (Tuesday and Friday afternoons) its chances are the model's alone, and say so. A result from the feeds is provisional, and marked so, until football-data.co.uk posts its own; a provisional grade it disagrees with is corrected. Where the feeds have not confirmed a kickoff time, the pick closes at midnight UK time on match day. The model's ratings use only football-data.co.uk's results, with their shots where the league's history has them, through Dec 2.",
   "model": "The pick is the betting market's chances, recalibrated on earlier seasons: across 2016-2025 in the top five the model alone picked 53.3% of results and the market 54.1%, and blending the model in added nothing the market did not already know. The model's own chances are shown beside each pick, labelled. Every league's pick is its own market's price, measured on its own seasons - the raw price, with the bookmakers' cut removed, where recalibrating it scored worse (D1, E1, E3, SC0, SC1, SC3, AUT, FIN, POL); each league's own numbers and caveats are with it. Betting the model where it disagreed with the price did not make money. Treat a pick as an opinion with a measured hit rate, not an edge.",
   "news": "The model does not read team news - injuries, suspensions, rotation. The betting market does, which is part of why the pick leans on it.",
   "rating": "The model rates each club's attack and defence from its goals, shots on target and shots - from its goals alone where its league's history has no shots, as that league says - weighted toward recent matches; a promoted club carries its rating up with a measured step. The rating is the model's own view - the pick on each match is the market's chances, because the market forecasts better.",
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-03T09:10:22Z",
+ "generated": "2026-12-03T19:06:01Z",
  "leagues": [
   {
    "caveats": [
@@ -18,9 +18,9 @@
    "country": "England",
    "group": "top",
    "label": "Premier League",
-   "model_through": "2026-11-29",
+   "model_through": "2026-12-02",
    "name": "Premier League",
-   "provisional": 9,
+   "provisional": 0,
    "results_through": "2026-12-02",
    "rows": [
     {
@@ -39,7 +39,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Brentford",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -86,8 +85,8 @@
      "played": 13,
      "points": 30,
      "position": 1,
-     "provisional": 1,
-     "rating": 0.5932974126001703,
+     "provisional": 0,
+     "rating": 0.5933526008370641,
      "team": "Arsenal",
      "won": 9
     },
@@ -107,7 +106,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Leeds",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -154,8 +152,8 @@
      "played": 13,
      "points": 26,
      "position": 2,
-     "provisional": 1,
-     "rating": 0.5873806493130911,
+     "provisional": 0,
+     "rating": 0.5891714820711142,
      "team": "Man City",
      "won": 8
     },
@@ -175,7 +173,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Sunderland",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -222,8 +219,8 @@
      "played": 13,
      "points": 25,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.3654928001223883,
+     "provisional": 0,
+     "rating": 0.38266884448249217,
      "team": "Liverpool",
      "won": 7
     },
@@ -243,7 +240,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Bournemouth",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -290,8 +286,8 @@
      "played": 13,
      "points": 23,
      "position": 4,
-     "provisional": 1,
-     "rating": 0.3646996585031259,
+     "provisional": 0,
+     "rating": 0.360483997576708,
      "team": "Brighton",
      "won": 7
     },
@@ -311,7 +307,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Brighton",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -358,8 +353,8 @@
      "played": 13,
      "points": 22,
      "position": 5,
-     "provisional": 1,
-     "rating": 0.2363638254072138,
+     "provisional": 0,
+     "rating": 0.2311549835394462,
      "team": "Bournemouth",
      "won": 6
     },
@@ -379,7 +374,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Arsenal",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -426,8 +420,8 @@
      "played": 13,
      "points": 21,
      "position": 6,
-     "provisional": 1,
-     "rating": 0.05429279235852236,
+     "provisional": 0,
+     "rating": 0.05602007450781965,
      "team": "Brentford",
      "won": 5
     },
@@ -447,7 +441,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Man City",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -494,8 +487,8 @@
      "played": 13,
      "points": 20,
      "position": 7,
-     "provisional": 1,
-     "rating": 0.05870047574667403,
+     "provisional": 0,
+     "rating": 0.0494797002671965,
      "team": "Leeds",
      "won": 5
     },
@@ -515,7 +508,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Crystal Palace",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -562,8 +554,8 @@
      "played": 13,
      "points": 19,
      "position": 8,
-     "provisional": 1,
-     "rating": 0.0482587802671246,
+     "provisional": 0,
+     "rating": 0.07699411092351216,
      "team": "Chelsea",
      "won": 6
     },
@@ -583,7 +575,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Man United",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -630,8 +621,8 @@
      "played": 13,
      "points": 19,
      "position": 9,
-     "provisional": 1,
-     "rating": -0.11981175890101792,
+     "provisional": 0,
+     "rating": -0.1001810867724029,
      "team": "Newcastle",
      "won": 5
     },
@@ -651,7 +642,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Nott'm Forest",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -698,8 +688,8 @@
      "played": 13,
      "points": 18,
      "position": 10,
-     "provisional": 1,
-     "rating": -0.41711142483819197,
+     "provisional": 0,
+     "rating": -0.39805798528239134,
      "team": "Hull",
      "won": 4
     },
@@ -786,7 +776,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Everton",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -833,8 +822,8 @@
      "played": 13,
      "points": 18,
      "position": 12,
-     "provisional": 1,
-     "rating": -0.010190040787239063,
+     "provisional": 0,
+     "rating": -0.004907001645047204,
      "team": "Aston Villa",
      "won": 4
     },
@@ -854,7 +843,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Aston Villa",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -901,8 +889,8 @@
      "played": 13,
      "points": 17,
      "position": 13,
-     "provisional": 1,
-     "rating": -0.09643906703599159,
+     "provisional": 0,
+     "rating": -0.10120276739884204,
      "team": "Everton",
      "won": 4
     },
@@ -922,7 +910,6 @@
        "home": true,
        "league": "E0",
        "opponent": "Ipswich",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -969,8 +956,8 @@
      "played": 13,
      "points": 15,
      "position": 14,
-     "provisional": 1,
-     "rating": -0.4368934533000355,
+     "provisional": 0,
+     "rating": -0.3816470520979489,
      "team": "Coventry",
      "won": 5
     },
@@ -990,7 +977,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Hull",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -1037,8 +1023,8 @@
      "played": 13,
      "points": 13,
      "position": 15,
-     "provisional": 1,
-     "rating": -0.006008518227718085,
+     "provisional": 0,
+     "rating": -0.021404437509744634,
      "team": "Nott'm Forest",
      "won": 3
     },
@@ -1058,7 +1044,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Coventry",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -1105,8 +1090,8 @@
      "played": 13,
      "points": 12,
      "position": 16,
-     "provisional": 1,
-     "rating": -0.45422612377398597,
+     "provisional": 0,
+     "rating": -0.5088352658353681,
      "team": "Ipswich",
      "won": 3
     },
@@ -1193,7 +1178,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Liverpool",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -1240,8 +1224,8 @@
      "played": 13,
      "points": 9,
      "position": 18,
-     "provisional": 1,
-     "rating": -0.2717238556341508,
+     "provisional": 0,
+     "rating": -0.28694689314693655,
      "team": "Sunderland",
      "won": 2
     },
@@ -1261,7 +1245,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Newcastle",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -1308,8 +1291,8 @@
      "played": 13,
      "points": 8,
      "position": 19,
-     "provisional": 1,
-     "rating": 0.13170634941622517,
+     "provisional": 0,
+     "rating": 0.11047388944186709,
      "team": "Man United",
      "won": 1
     },
@@ -1329,7 +1312,6 @@
        "home": false,
        "league": "E0",
        "opponent": "Chelsea",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -1376,8 +1358,8 @@
      "played": 13,
      "points": 7,
      "position": 20,
-     "provisional": 1,
-     "rating": -0.38950597500837425,
+     "provisional": 0,
+     "rating": -0.4176393267109335,
      "team": "Crystal Palace",
      "won": 2
     }
@@ -1393,9 +1375,9 @@
    "country": "Spain",
    "group": "top",
    "label": "La Liga",
-   "model_through": "2026-11-30",
+   "model_through": "2026-12-02",
    "name": "La Liga",
-   "provisional": 2,
+   "provisional": 0,
    "results_through": "2026-12-02",
    "rows": [
     {
@@ -1414,7 +1396,6 @@
        "home": true,
        "league": "SP1",
        "opponent": "Ath Madrid",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -1461,8 +1442,8 @@
      "played": 15,
      "points": 42,
      "position": 1,
-     "provisional": 1,
-     "rating": 1.327730714024951,
+     "provisional": 0,
+     "rating": 1.301047986777582,
      "team": "Barcelona",
      "won": 14
     },
@@ -1482,7 +1463,6 @@
        "home": false,
        "league": "SP1",
        "opponent": "Sociedad",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -1529,8 +1509,8 @@
      "played": 15,
      "points": 36,
      "position": 2,
-     "provisional": 1,
-     "rating": 0.8387396027890757,
+     "provisional": 0,
+     "rating": 0.8945023802025557,
      "team": "Real Madrid",
      "won": 12
     },
@@ -1550,7 +1530,6 @@
        "home": false,
        "league": "SP1",
        "opponent": "Barcelona",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -1597,8 +1576,8 @@
      "played": 15,
      "points": 34,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.4932313261262715,
+     "provisional": 0,
+     "rating": 0.5062155309031016,
      "team": "Ath Madrid",
      "won": 11
     },
@@ -1752,7 +1731,6 @@
        "home": true,
        "league": "SP1",
        "opponent": "Real Madrid",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -1799,8 +1777,8 @@
      "played": 15,
      "points": 22,
      "position": 6,
-     "provisional": 1,
-     "rating": -0.08667823471709957,
+     "provisional": 0,
+     "rating": -0.137802735796561,
      "team": "Sociedad",
      "won": 7
     },
@@ -13497,9 +13475,9 @@
    "country": "England",
    "group": "europe",
    "label": "League One (England)",
-   "model_through": "2026-11-28",
+   "model_through": "2026-12-01",
    "name": "League One",
-   "provisional": 12,
+   "provisional": 0,
    "results_through": "2026-12-01",
    "rows": [
     {
@@ -13518,7 +13496,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Mansfield",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -13565,8 +13542,8 @@
      "played": 18,
      "points": 35,
      "position": 1,
-     "provisional": 1,
-     "rating": 0.4147695623485703,
+     "provisional": 0,
+     "rating": 0.42814641434151546,
      "team": "Stockport",
      "won": 11
     },
@@ -13586,7 +13563,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Stevenage",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -13633,8 +13609,8 @@
      "played": 17,
      "points": 35,
      "position": 2,
-     "provisional": 1,
-     "rating": 0.3705795141145831,
+     "provisional": 0,
+     "rating": 0.39718467238634303,
      "team": "Huddersfield",
      "won": 10
     },
@@ -13654,7 +13630,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Sheffield Weds",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -13701,8 +13676,8 @@
      "played": 16,
      "points": 33,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.050638805204091586,
+     "provisional": 0,
+     "rating": 0.05752579373123856,
      "team": "Oxford",
      "won": 9
     },
@@ -13722,7 +13697,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Blackpool",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -13769,8 +13743,8 @@
      "played": 17,
      "points": 31,
      "position": 4,
-     "provisional": 1,
-     "rating": 0.22509022802317613,
+     "provisional": 0,
+     "rating": 0.25496671500995527,
      "team": "Luton",
      "won": 9
     },
@@ -13790,7 +13764,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Milton Keynes Dons",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -13837,8 +13810,8 @@
      "played": 17,
      "points": 28,
      "position": 5,
-     "provisional": 1,
-     "rating": 0.10669683408854536,
+     "provisional": 0,
+     "rating": 0.09051745966768077,
      "team": "Bradford",
      "won": 7
     },
@@ -13858,7 +13831,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Oxford",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -13905,8 +13877,8 @@
      "played": 18,
      "points": 27,
      "position": 6,
-     "provisional": 1,
-     "rating": 0.06216852500598047,
+     "provisional": 0,
+     "rating": 0.0551153817848109,
      "team": "Sheffield Weds",
      "won": 7
     },
@@ -13926,7 +13898,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Leicester",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -13973,8 +13944,8 @@
      "played": 17,
      "points": 27,
      "position": 7,
-     "provisional": 1,
-     "rating": -0.0634023151618559,
+     "provisional": 0,
+     "rating": -0.02445562116957345,
      "team": "Cambridge",
      "won": 7
     },
@@ -13994,7 +13965,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Peterboro",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -14041,8 +14011,8 @@
      "played": 16,
      "points": 26,
      "position": 8,
-     "provisional": 1,
-     "rating": -0.041879365831762216,
+     "provisional": 0,
+     "rating": -0.040225343115535495,
      "team": "Leyton Orient",
      "won": 8
     },
@@ -14062,7 +14032,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Cambridge",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -14109,8 +14078,8 @@
      "played": 17,
      "points": 26,
      "position": 9,
-     "provisional": 1,
-     "rating": 0.05613635719846832,
+     "provisional": 0,
+     "rating": 0.014961860496413903,
      "team": "Leicester",
      "won": 7
     },
@@ -14130,7 +14099,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Doncaster",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -14177,8 +14145,8 @@
      "played": 18,
      "points": 25,
      "position": 10,
-     "provisional": 1,
-     "rating": 0.13661266095076896,
+     "provisional": 0,
+     "rating": 0.10785782062080362,
      "team": "Reading",
      "won": 7
     },
@@ -14198,7 +14166,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Bromley",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14245,8 +14212,8 @@
      "played": 18,
      "points": 25,
      "position": 11,
-     "provisional": 1,
-     "rating": 0.07235058479673473,
+     "provisional": 0,
+     "rating": 0.034454780450595024,
      "team": "Plymouth",
      "won": 7
     },
@@ -14266,7 +14233,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Bradford",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14313,8 +14279,8 @@
      "played": 17,
      "points": 24,
      "position": 12,
-     "provisional": 1,
-     "rating": -0.049333732364752025,
+     "provisional": 0,
+     "rating": -0.025545123502306533,
      "team": "Milton Keynes Dons",
      "won": 5
     },
@@ -14334,7 +14300,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Huddersfield",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -14381,8 +14346,8 @@
      "played": 16,
      "points": 21,
      "position": 13,
-     "provisional": 1,
-     "rating": 0.07130990382660163,
+     "provisional": 0,
+     "rating": 0.04902950536259221,
      "team": "Stevenage",
      "won": 5
     },
@@ -14402,7 +14367,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Barnsley",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14449,8 +14413,8 @@
      "played": 17,
      "points": 21,
      "position": 14,
-     "provisional": 1,
-     "rating": 0.07715905943958212,
+     "provisional": 0,
+     "rating": 0.06849887250642617,
      "team": "Wycombe",
      "won": 4
     },
@@ -14470,7 +14434,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Wigan",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14517,8 +14480,8 @@
      "played": 18,
      "points": 21,
      "position": 15,
-     "provisional": 1,
-     "rating": -0.20405302348242693,
+     "provisional": 0,
+     "rating": -0.19956172375526382,
      "team": "Burton",
      "won": 5
     },
@@ -14538,7 +14501,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Stockport",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -14585,8 +14547,8 @@
      "played": 16,
      "points": 20,
      "position": 16,
-     "provisional": 1,
-     "rating": 0.03331268718670266,
+     "provisional": 0,
+     "rating": 0.016331578183172546,
      "team": "Mansfield",
      "won": 5
     },
@@ -14606,7 +14568,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Notts County",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14653,8 +14614,8 @@
      "played": 17,
      "points": 20,
      "position": 17,
-     "provisional": 1,
-     "rating": -0.47001027142409657,
+     "provisional": 0,
+     "rating": -0.46202557518076903,
      "team": "AFC Wimbledon",
      "won": 5
     },
@@ -14674,7 +14635,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Burton",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14721,8 +14681,8 @@
      "played": 18,
      "points": 19,
      "position": 18,
-     "provisional": 1,
-     "rating": -0.22148410206453129,
+     "provisional": 0,
+     "rating": -0.22339124664282117,
      "team": "Wigan",
      "won": 5
     },
@@ -14742,7 +14702,6 @@
        "home": true,
        "league": "E2",
        "opponent": "AFC Wimbledon",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14789,8 +14748,8 @@
      "played": 15,
      "points": 16,
      "position": 19,
-     "provisional": 1,
-     "rating": -0.1424793089184373,
+     "provisional": 0,
+     "rating": -0.14813221186595849,
      "team": "Notts County",
      "won": 3
     },
@@ -14810,7 +14769,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Reading",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -14857,8 +14815,8 @@
      "played": 16,
      "points": 16,
      "position": 20,
-     "provisional": 1,
-     "rating": -0.26120791612817795,
+     "provisional": 0,
+     "rating": -0.23141009354501785,
      "team": "Doncaster",
      "won": 4
     },
@@ -14878,7 +14836,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Luton",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -14925,8 +14882,8 @@
      "played": 17,
      "points": 14,
      "position": 21,
-     "provisional": 1,
-     "rating": -0.26808779220725953,
+     "provisional": 0,
+     "rating": -0.29613876731633226,
      "team": "Blackpool",
      "won": 3
     },
@@ -14946,7 +14903,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Plymouth",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14993,8 +14949,8 @@
      "played": 17,
      "points": 14,
      "position": 22,
-     "provisional": 1,
-     "rating": -0.8085220205148348,
+     "provisional": 0,
+     "rating": -0.7587612442982743,
      "team": "Bromley",
      "won": 3
     },
@@ -15014,7 +14970,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Leyton Orient",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -15061,8 +15016,8 @@
      "played": 16,
      "points": 13,
      "position": 23,
-     "provisional": 1,
-     "rating": -0.2409281554078022,
+     "provisional": 0,
+     "rating": -0.2416243869417749,
      "team": "Peterboro",
      "won": 3
     },
@@ -15082,7 +15037,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Wycombe",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -15129,8 +15083,8 @@
      "played": 17,
      "points": 10,
      "position": 24,
-     "provisional": 1,
-     "rating": -0.17411466477181747,
+     "provisional": 0,
+     "rating": -0.1655180067777846,
      "team": "Barnsley",
      "won": 2
     }
@@ -15148,9 +15102,9 @@
    "country": "England",
    "group": "europe",
    "label": "League Two (England)",
-   "model_through": "2026-11-28",
+   "model_through": "2026-12-01",
    "name": "League Two",
-   "provisional": 11,
+   "provisional": 0,
    "results_through": "2026-12-01",
    "rows": [
     {
@@ -15169,7 +15123,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Rotherham",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15216,8 +15169,8 @@
      "played": 17,
      "points": 33,
      "position": 1,
-     "provisional": 1,
-     "rating": 0.3417191489583573,
+     "provisional": 0,
+     "rating": 0.36535887837151937,
      "team": "Barnet",
      "won": 9
     },
@@ -15304,7 +15257,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Exeter",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15351,8 +15303,8 @@
      "played": 18,
      "points": 31,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.36050104860683585,
+     "provisional": 0,
+     "rating": 0.37778539210563555,
      "team": "Chesterfield",
      "won": 9
     },
@@ -15372,7 +15324,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Colchester",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15419,8 +15370,8 @@
      "played": 18,
      "points": 30,
      "position": 4,
-     "provisional": 1,
-     "rating": 0.40694037284322127,
+     "provisional": 0,
+     "rating": 0.40595434200837044,
      "team": "Grimsby",
      "won": 8
     },
@@ -15440,7 +15391,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Newport County",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -15487,8 +15437,8 @@
      "played": 16,
      "points": 27,
      "position": 5,
-     "provisional": 1,
-     "rating": 0.12173167340742852,
+     "provisional": 0,
+     "rating": 0.12087780992494346,
      "team": "Walsall",
      "won": 6
     },
@@ -15508,7 +15458,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Shrewsbury",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15555,8 +15504,8 @@
      "played": 18,
      "points": 27,
      "position": 6,
-     "provisional": 1,
-     "rating": 0.19883853925065953,
+     "provisional": 0,
+     "rating": 0.21823780747262767,
      "team": "York",
      "won": 7
     },
@@ -15576,7 +15525,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Accrington",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15623,8 +15571,8 @@
      "played": 18,
      "points": 27,
      "position": 7,
-     "provisional": 1,
-     "rating": -0.1389899271744215,
+     "provisional": 0,
+     "rating": -0.1029638442627443,
      "team": "Crewe",
      "won": 6
     },
@@ -15644,7 +15592,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Swindon",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15691,8 +15638,8 @@
      "played": 18,
      "points": 27,
      "position": 8,
-     "provisional": 1,
-     "rating": -0.201134917966302,
+     "provisional": 0,
+     "rating": -0.1810590887850576,
      "team": "Gillingham",
      "won": 7
     },
@@ -15779,7 +15726,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Crawley Town",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15826,8 +15772,8 @@
      "played": 17,
      "points": 25,
      "position": 10,
-     "provisional": 1,
-     "rating": 0.11977675647310826,
+     "provisional": 0,
+     "rating": 0.1870564439881155,
      "team": "Port Vale",
      "won": 7
     },
@@ -15847,7 +15793,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Chesterfield",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -15894,8 +15839,8 @@
      "played": 18,
      "points": 24,
      "position": 11,
-     "provisional": 1,
-     "rating": 0.14190367980412255,
+     "provisional": 0,
+     "rating": 0.11873177222454323,
      "team": "Exeter",
      "won": 6
     },
@@ -15915,7 +15860,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Northampton",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -15962,8 +15906,8 @@
      "played": 18,
      "points": 24,
      "position": 12,
-     "provisional": 1,
-     "rating": 0.11002625620661344,
+     "provisional": 0,
+     "rating": 0.12628333145985238,
      "team": "Fleetwood Town",
      "won": 6
     },
@@ -15983,7 +15927,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Rochdale",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16030,8 +15973,8 @@
      "played": 18,
      "points": 24,
      "position": 13,
-     "provisional": 1,
-     "rating": -0.3574016825183992,
+     "provisional": 0,
+     "rating": -0.3598971465156031,
      "team": "Cheltenham",
      "won": 7
     },
@@ -16051,7 +15994,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Walsall",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -16098,8 +16040,8 @@
      "played": 18,
      "points": 23,
      "position": 14,
-     "provisional": 1,
-     "rating": -0.18335264783986016,
+     "provisional": 0,
+     "rating": -0.18275621616527604,
      "team": "Newport County",
      "won": 5
     },
@@ -16119,7 +16061,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Crewe",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16166,8 +16107,8 @@
      "played": 18,
      "points": 21,
      "position": 15,
-     "provisional": 1,
-     "rating": 0.005931702532736782,
+     "provisional": 0,
+     "rating": -0.029102808580050654,
      "team": "Accrington",
      "won": 4
     },
@@ -16187,7 +16128,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Cheltenham",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -16234,8 +16174,8 @@
      "played": 18,
      "points": 21,
      "position": 16,
-     "provisional": 1,
-     "rating": -0.287212481441254,
+     "provisional": 0,
+     "rating": -0.2804786222783322,
      "team": "Rochdale",
      "won": 6
     },
@@ -16255,7 +16195,6 @@
        "home": false,
        "league": "E3",
        "opponent": "York",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16302,8 +16241,8 @@
      "played": 18,
      "points": 21,
      "position": 17,
-     "provisional": 1,
-     "rating": -0.18530179985046202,
+     "provisional": 0,
+     "rating": -0.20081380037157248,
      "team": "Shrewsbury",
      "won": 6
     },
@@ -16323,7 +16262,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Oldham",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -16370,8 +16308,8 @@
      "played": 18,
      "points": 20,
      "position": 18,
-     "provisional": 1,
-     "rating": -0.0027138137878255364,
+     "provisional": 0,
+     "rating": 0.0050508369020560995,
      "team": "Bristol Rvs",
      "won": 6
     },
@@ -16391,7 +16329,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Fleetwood Town",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16438,8 +16375,8 @@
      "played": 18,
      "points": 19,
      "position": 19,
-     "provisional": 1,
-     "rating": 0.01707897273153569,
+     "provisional": 0,
+     "rating": -0.0028635286146929673,
      "team": "Northampton",
      "won": 4
     },
@@ -16459,7 +16396,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Gillingham",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16506,8 +16442,8 @@
      "played": 18,
      "points": 19,
      "position": 20,
-     "provisional": 1,
-     "rating": -0.18038872675018602,
+     "provisional": 0,
+     "rating": -0.19554303426085928,
      "team": "Swindon",
      "won": 5
     },
@@ -16527,7 +16463,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Grimsby",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16574,8 +16509,8 @@
      "played": 17,
      "points": 18,
      "position": 21,
-     "provisional": 1,
-     "rating": -0.07632543273779113,
+     "provisional": 0,
+     "rating": -0.07598824183292985,
      "team": "Colchester",
      "won": 4
     },
@@ -16595,7 +16530,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Bristol Rvs",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -16642,8 +16576,8 @@
      "played": 18,
      "points": 17,
      "position": 22,
-     "provisional": 1,
-     "rating": -0.016395268590413403,
+     "provisional": 0,
+     "rating": -0.023377754230742953,
      "team": "Oldham",
      "won": 4
     },
@@ -16663,7 +16597,6 @@
        "home": false,
        "league": "E3",
        "opponent": "Barnet",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16710,8 +16643,8 @@
      "played": 17,
      "points": 16,
      "position": 23,
-     "provisional": 1,
-     "rating": 0.04191911389819469,
+     "provisional": 0,
+     "rating": 0.01915105689398744,
      "team": "Rotherham",
      "won": 3
     },
@@ -16731,7 +16664,6 @@
        "home": true,
        "league": "E3",
        "opponent": "Port Vale",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -16778,8 +16710,8 @@
      "played": 16,
      "points": 14,
      "position": 24,
-     "provisional": 1,
-     "rating": -0.18420405463688283,
+     "provisional": 0,
+     "rating": -0.24890291093484085,
      "team": "Crawley Town",
      "won": 3
     }
@@ -18424,9 +18356,9 @@
    "country": "Scotland",
    "group": "europe",
    "label": "Premiership",
-   "model_through": "2026-11-29",
+   "model_through": "2026-12-02",
    "name": "Premiership",
-   "provisional": 6,
+   "provisional": 0,
    "results_through": "2026-12-02",
    "rows": [
     {
@@ -18445,7 +18377,6 @@
        "home": true,
        "league": "SC0",
        "opponent": "Dundee United",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -18492,8 +18423,8 @@
      "played": 16,
      "points": 39,
      "position": 1,
-     "provisional": 1,
-     "rating": 0.84689803915478,
+     "provisional": 0,
+     "rating": 0.8467541380863699,
      "team": "Rangers",
      "won": 12
     },
@@ -18513,7 +18444,6 @@
        "home": false,
        "league": "SC0",
        "opponent": "Dundee",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -18560,8 +18490,8 @@
      "played": 16,
      "points": 37,
      "position": 2,
-     "provisional": 1,
-     "rating": 0.881378385798754,
+     "provisional": 0,
+     "rating": 0.9066187359622212,
      "team": "Celtic",
      "won": 12
     },
@@ -18581,7 +18511,6 @@
        "home": true,
        "league": "SC0",
        "opponent": "Aberdeen",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -18628,8 +18557,8 @@
      "played": 15,
      "points": 29,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.5518554279152812,
+     "provisional": 0,
+     "rating": 0.6108681289916649,
      "team": "Hearts",
      "won": 9
     },
@@ -18649,7 +18578,6 @@
        "home": true,
        "league": "SC0",
        "opponent": "Motherwell",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -18696,8 +18624,8 @@
      "played": 16,
      "points": 25,
      "position": 4,
-     "provisional": 1,
-     "rating": -0.06091899388573574,
+     "provisional": 0,
+     "rating": -0.07246752143118429,
      "team": "Falkirk",
      "won": 7
     },
@@ -18717,7 +18645,6 @@
        "home": true,
        "league": "SC0",
        "opponent": "St Mirren",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -18764,8 +18691,8 @@
      "played": 16,
      "points": 20,
      "position": 5,
-     "provisional": 1,
-     "rating": -0.026658381247702145,
+     "provisional": 0,
+     "rating": -0.09179772504411621,
      "team": "St Johnstone",
      "won": 5
     },
@@ -18785,7 +18712,6 @@
        "home": false,
        "league": "SC0",
        "opponent": "Rangers",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -18832,8 +18758,8 @@
      "played": 15,
      "points": 20,
      "position": 6,
-     "provisional": 1,
-     "rating": -0.07782861470131275,
+     "provisional": 0,
+     "rating": -0.08761559666238705,
      "team": "Dundee United",
      "won": 5
     },
@@ -18853,7 +18779,6 @@
        "home": false,
        "league": "SC0",
        "opponent": "Falkirk",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -18900,8 +18825,8 @@
      "played": 16,
      "points": 17,
      "position": 7,
-     "provisional": 1,
-     "rating": -0.005148953984568383,
+     "provisional": 0,
+     "rating": 0.006122629400780788,
      "team": "Motherwell",
      "won": 4
     },
@@ -18921,7 +18846,6 @@
        "home": false,
        "league": "SC0",
        "opponent": "Hearts",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -18968,8 +18892,8 @@
      "played": 16,
      "points": 17,
      "position": 8,
-     "provisional": 1,
-     "rating": -0.27664917495418573,
+     "provisional": 0,
+     "rating": -0.32723854257770646,
      "team": "Aberdeen",
      "won": 5
     },
@@ -18989,7 +18913,6 @@
        "home": false,
        "league": "SC0",
        "opponent": "Kilmarnock",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -19036,8 +18959,8 @@
      "played": 16,
      "points": 17,
      "position": 9,
-     "provisional": 1,
-     "rating": 0.002175068160942706,
+     "provisional": 0,
+     "rating": 0.0015936393938955629,
      "team": "Hibernian",
      "won": 5
     },
@@ -19057,7 +18980,6 @@
        "home": true,
        "league": "SC0",
        "opponent": "Celtic",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -19104,8 +19026,8 @@
      "played": 16,
      "points": 17,
      "position": 10,
-     "provisional": 1,
-     "rating": -0.4009408788700046,
+     "provisional": 0,
+     "rating": -0.4219348914851815,
      "team": "Dundee",
      "won": 5
     },
@@ -19125,7 +19047,6 @@
        "home": false,
        "league": "SC0",
        "opponent": "St Johnstone",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -19172,8 +19093,8 @@
      "played": 16,
      "points": 17,
      "position": 11,
-     "provisional": 1,
-     "rating": -0.33604850499660466,
+     "provisional": 0,
+     "rating": -0.29166545634690033,
      "team": "St Mirren",
      "won": 5
     },
@@ -19193,7 +19114,6 @@
        "home": true,
        "league": "SC0",
        "opponent": "Hibernian",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -19240,8 +19160,8 @@
      "played": 16,
      "points": 12,
      "position": 12,
-     "provisional": 1,
-     "rating": -0.39585089429320175,
+     "provisional": 0,
+     "rating": -0.3952368693815822,
      "team": "Kilmarnock",
      "won": 3
     }
@@ -19261,9 +19181,9 @@
    "country": "Scotland",
    "group": "europe",
    "label": "Championship (Scotland)",
-   "model_through": "2026-11-21",
+   "model_through": "2026-12-01",
    "name": "Championship",
-   "provisional": 1,
+   "provisional": 0,
    "results_through": "2026-12-01",
    "rows": [
     {
@@ -19349,7 +19269,6 @@
        "home": true,
        "league": "SC1",
        "opponent": "Arbroath",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -19396,8 +19315,8 @@
      "played": 15,
      "points": 28,
      "position": 2,
-     "provisional": 1,
-     "rating": 0.2384360323723842,
+     "provisional": 0,
+     "rating": 0.24938910260565428,
      "team": "Dunfermline",
      "won": 7
     },
@@ -19752,7 +19671,6 @@
        "home": false,
        "league": "SC1",
        "opponent": "Dunfermline",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -19799,8 +19717,8 @@
      "played": 16,
      "points": 17,
      "position": 8,
-     "provisional": 1,
-     "rating": -0.2534264821324136,
+     "provisional": 0,
+     "rating": -0.2651605390078827,
      "team": "Arbroath",
      "won": 5
     },
@@ -44830,7 +44748,7 @@
    "table_note": "The overall table, both conferences together (the Supporters' Shield's); MLS Cup is left out."
   }
  ],
- "model_through": "2026-11-30",
+ "model_through": "2026-12-02",
  "schema": 1,
  "season": 2026,
  "season_label": "2026-27 season"
