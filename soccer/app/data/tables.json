@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-04T21:43:51Z",
+ "generated": "2026-12-04T23:36:07Z",
  "leagues": [
   {
    "caveats": [
@@ -1377,8 +1377,8 @@
    "label": "La Liga",
    "model_through": "2026-12-02",
    "name": "La Liga",
-   "provisional": 0,
-   "results_through": "2026-12-02",
+   "provisional": 1,
+   "results_through": "2026-12-04",
    "rows": [
     {
      "club": {
@@ -1784,6 +1784,74 @@
     },
     {
      "club": {
+      "bg": "#0761AF",
+      "code": "ALA",
+      "fg": "#FFFFFF",
+      "name": "Alav\u00e9s"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-04",
+       "ga": 2,
+       "gf": 2,
+       "home": true,
+       "league": "SP1",
+       "opponent": "Espanol",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-11-28",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "SP1",
+       "opponent": "Real Madrid",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 3,
+       "home": true,
+       "league": "SP1",
+       "opponent": "La Coruna",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-06",
+       "ga": 0,
+       "gf": 0,
+       "home": false,
+       "league": "SP1",
+       "opponent": "Sevilla",
+       "result": "D"
+      },
+      {
+       "date": "2026-10-31",
+       "ga": 6,
+       "gf": 1,
+       "home": false,
+       "league": "SP1",
+       "opponent": "Barcelona",
+       "result": "L"
+      }
+     ],
+     "ga": 21,
+     "gd": 1,
+     "gf": 22,
+     "lost": 5,
+     "played": 15,
+     "points": 20,
+     "position": 7,
+     "provisional": 1,
+     "rating": -0.018845132596192915,
+     "team": "Alaves",
+     "won": 5
+    },
+    {
+     "club": {
       "bg": "#008D36",
       "code": "RAC",
       "fg": "#FFFFFF",
@@ -1843,7 +1911,7 @@
      "lost": 6,
      "played": 14,
      "points": 20,
-     "position": 7,
+     "position": 8,
      "provisional": 0,
      "rating": -0.4412434634053335,
      "team": "Santander",
@@ -1910,77 +1978,10 @@
      "lost": 4,
      "played": 13,
      "points": 19,
-     "position": 8,
+     "position": 9,
      "provisional": 0,
      "rating": 0.11676713641587799,
      "team": "Ath Bilbao",
-     "won": 5
-    },
-    {
-     "club": {
-      "bg": "#0761AF",
-      "code": "ALA",
-      "fg": "#FFFFFF",
-      "name": "Alav\u00e9s"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-11-28",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Real Madrid",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 3,
-       "home": true,
-       "league": "SP1",
-       "opponent": "La Coruna",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-06",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Sevilla",
-       "result": "D"
-      },
-      {
-       "date": "2026-10-31",
-       "ga": 6,
-       "gf": 1,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Barcelona",
-       "result": "L"
-      },
-      {
-       "date": "2026-10-23",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "SP1",
-       "opponent": "Malaga",
-       "result": "D"
-      }
-     ],
-     "ga": 19,
-     "gd": 1,
-     "gf": 20,
-     "lost": 5,
-     "played": 14,
-     "points": 19,
-     "position": 9,
-     "provisional": 0,
-     "rating": -0.018845132596192915,
-     "team": "Alaves",
      "won": 5
     },
     {
@@ -2057,8 +2058,18 @@
       "fg": "#FFFFFF",
       "name": "Espanyol"
      },
-     "drawn": 4,
+     "drawn": 5,
      "form": [
+      {
+       "date": "2026-12-04",
+       "ga": 2,
+       "gf": 2,
+       "home": false,
+       "league": "SP1",
+       "opponent": "Alaves",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-11-30",
        "ga": 0,
@@ -2094,25 +2105,16 @@
        "league": "SP1",
        "opponent": "Villarreal",
        "result": "W"
-      },
-      {
-       "date": "2026-10-24",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "SP1",
-       "opponent": "Santander",
-       "result": "L"
       }
      ],
-     "ga": 14,
+     "ga": 16,
      "gd": 0,
-     "gf": 14,
+     "gf": 16,
      "lost": 6,
-     "played": 14,
-     "points": 16,
+     "played": 15,
+     "points": 17,
      "position": 11,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.22034116043944807,
      "team": "Espanol",
      "won": 4
@@ -6549,8 +6551,8 @@
    "label": "Championship",
    "model_through": "2026-11-29",
    "name": "Championship",
-   "provisional": 0,
-   "results_through": "2026-11-29",
+   "provisional": 1,
+   "results_through": "2026-12-04",
    "rows": [
     {
      "club": {
@@ -7090,6 +7092,142 @@
     },
     {
      "club": {
+      "bg": "#7A263A",
+      "code": "WHU",
+      "fg": "#1BB1E7",
+      "name": "West Ham United"
+     },
+     "drawn": 7,
+     "form": [
+      {
+       "date": "2026-12-04",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "E1",
+       "opponent": "Sheffield United",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-11-28",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "E1",
+       "opponent": "Stoke",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-24",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "E1",
+       "opponent": "Portsmouth",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "E1",
+       "opponent": "Preston",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-07",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "E1",
+       "opponent": "Blackburn",
+       "result": "L"
+      }
+     ],
+     "ga": 26,
+     "gd": 14,
+     "gf": 40,
+     "lost": 5,
+     "played": 19,
+     "points": 28,
+     "position": 9,
+     "provisional": 1,
+     "rating": 0.5169048257929116,
+     "team": "West Ham",
+     "won": 7
+    },
+    {
+     "club": {
+      "bg": "#EE2737",
+      "code": "SHU",
+      "fg": "#FFFFFF",
+      "name": "Sheffield United"
+     },
+     "drawn": 7,
+     "form": [
+      {
+       "date": "2026-12-04",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "E1",
+       "opponent": "West Ham",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-11-28",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "E1",
+       "opponent": "QPR",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-24",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "E1",
+       "opponent": "Southampton",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 0,
+       "gf": 4,
+       "home": true,
+       "league": "E1",
+       "opponent": "Watford",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-07",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "E1",
+       "opponent": "Charlton",
+       "result": "L"
+      }
+     ],
+     "ga": 22,
+     "gd": 6,
+     "gf": 28,
+     "lost": 5,
+     "played": 19,
+     "points": 28,
+     "position": 10,
+     "provisional": 1,
+     "rating": 0.09783905328127096,
+     "team": "Sheffield United",
+     "won": 7
+    },
+    {
+     "club": {
       "bg": "#5B6170",
       "code": "BLA",
       "fg": "#FFFFFF",
@@ -7149,145 +7287,11 @@
      "lost": 6,
      "played": 18,
      "points": 28,
-     "position": 9,
+     "position": 11,
      "provisional": 0,
      "rating": -0.1328251907590392,
      "team": "Blackburn",
      "won": 8
-    },
-    {
-     "club": {
-      "bg": "#7A263A",
-      "code": "WHU",
-      "fg": "#1BB1E7",
-      "name": "West Ham United"
-     },
-     "drawn": 6,
-     "form": [
-      {
-       "date": "2026-11-28",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "E1",
-       "opponent": "Stoke",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-24",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "E1",
-       "opponent": "Portsmouth",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "E1",
-       "opponent": "Preston",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E1",
-       "opponent": "Blackburn",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-04",
-       "ga": 3,
-       "gf": 3,
-       "home": false,
-       "league": "E1",
-       "opponent": "Cardiff",
-       "result": "D"
-      }
-     ],
-     "ga": 25,
-     "gd": 14,
-     "gf": 39,
-     "lost": 5,
-     "played": 18,
-     "points": 27,
-     "position": 10,
-     "provisional": 0,
-     "rating": 0.5169048257929116,
-     "team": "West Ham",
-     "won": 7
-    },
-    {
-     "club": {
-      "bg": "#EE2737",
-      "code": "SHU",
-      "fg": "#FFFFFF",
-      "name": "Sheffield United"
-     },
-     "drawn": 6,
-     "form": [
-      {
-       "date": "2026-11-28",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "E1",
-       "opponent": "QPR",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-24",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "E1",
-       "opponent": "Southampton",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 0,
-       "gf": 4,
-       "home": true,
-       "league": "E1",
-       "opponent": "Watford",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E1",
-       "opponent": "Charlton",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-03",
-       "ga": 2,
-       "gf": 3,
-       "home": false,
-       "league": "E1",
-       "opponent": "Preston",
-       "result": "W"
-      }
-     ],
-     "ga": 21,
-     "gd": 6,
-     "gf": 27,
-     "lost": 5,
-     "played": 18,
-     "points": 27,
-     "position": 11,
-     "provisional": 0,
-     "rating": 0.09783905328127096,
-     "team": "Sheffield United",
-     "won": 7
     },
     {
      "club": {
@@ -23733,8 +23737,8 @@
    "label": "Primeira Liga",
    "model_through": "2026-11-30",
    "name": "Primeira Liga",
-   "provisional": 0,
-   "results_through": "2026-11-30",
+   "provisional": 1,
+   "results_through": "2026-12-04",
    "rows": [
     {
      "club": {
@@ -23880,6 +23884,16 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-12-04",
+       "ga": 2,
+       "gf": 3,
+       "home": true,
+       "league": "P1",
+       "opponent": "Maritimo",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-11-29",
        "ga": 2,
        "gf": 0,
@@ -23914,28 +23928,19 @@
        "league": "P1",
        "opponent": "Academico Viseu",
        "result": "L"
-      },
-      {
-       "date": "2026-10-09",
-       "ga": 1,
-       "gf": 3,
-       "home": false,
-       "league": "P1",
-       "opponent": "Sp Braga",
-       "result": "W"
       }
      ],
-     "ga": 13,
-     "gd": 11,
-     "gf": 24,
+     "ga": 15,
+     "gd": 12,
+     "gf": 27,
      "lost": 2,
-     "played": 12,
-     "points": 24,
+     "played": 13,
+     "points": 27,
      "position": 3,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.881945750297409,
      "team": "Sp Lisbon",
-     "won": 7
+     "won": 8
     },
     {
      "club": {
@@ -24751,6 +24756,16 @@
      "drawn": 2,
      "form": [
       {
+       "date": "2026-12-04",
+       "ga": 3,
+       "gf": 2,
+       "home": false,
+       "league": "P1",
+       "opponent": "Sp Lisbon",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-11-27",
        "ga": 2,
        "gf": 1,
@@ -24785,25 +24800,16 @@
        "league": "P1",
        "opponent": "Porto",
        "result": "L"
-      },
-      {
-       "date": "2026-09-19",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "P1",
-       "opponent": "Gil Vicente",
-       "result": "D"
       }
      ],
-     "ga": 23,
-     "gd": -13,
-     "gf": 10,
-     "lost": 7,
-     "played": 11,
+     "ga": 26,
+     "gd": -14,
+     "gf": 12,
+     "lost": 8,
+     "played": 12,
      "points": 8,
      "position": 16,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.4341074201842203,
      "team": "Maritimo",
      "won": 2
