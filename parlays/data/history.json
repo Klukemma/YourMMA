@@ -13066,7 +13066,7 @@
      },
      "price_source": "consensus moneyline",
      "dog": null,
-     "outcome": null
+     "outcome": "won"
     }
    ],
    "paid": 0.0,
@@ -13104,7 +13104,7 @@
      },
      "price_source": "consensus moneyline",
      "dog": true,
-     "outcome": null
+     "outcome": "lost"
     },
     {
      "sport": "Soccer",
@@ -13203,7 +13203,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     }
    ],
    "version": 2,
@@ -13253,7 +13253,7 @@
      "error_pct": null,
      "lot_key": "2026_13_KC_LA",
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "lost"
     },
     {
      "sport": "Soccer",
@@ -13365,7 +13365,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     }
    ],
    "version": 2,
@@ -13381,7 +13381,7 @@
    "day": "2026-12-06",
    "kind": "likeliest",
    "built_at": "2026-12-03T07:44:03Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0432,
    "p": 0.318317,
    "p_market": 0.290856,
@@ -13521,7 +13521,7 @@
    "day": "2026-12-06",
    "kind": "likeliest_v2",
    "built_at": "2026-12-03T07:44:03Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0432,
    "p": 0.318317,
    "p_market": 0.290856,
@@ -13622,7 +13622,7 @@
    "day": "2026-12-06",
    "kind": "underdog_v2",
    "built_at": "2026-12-03T07:44:03Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.36,
    "p": 0.277324,
    "p_market": 0.272895,
@@ -13706,7 +13706,7 @@
    "day": "2026-12-06",
    "kind": "mixed",
    "built_at": "2026-12-03T07:44:03Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0504,
    "p": 0.301731,
    "p_market": 0.302962,
@@ -13774,6 +13774,343 @@
    "bets": [
     "1X2",
     "SPREAD"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "likeliest",
+   "built_at": "2026-12-04T08:03:55Z",
+   "status": "pending",
+   "multiplier": 3.0513,
+   "p": 0.318494,
+   "p_market": 0.291594,
+   "first_start": "2026-12-06T18:00:00Z",
+   "last_start": "2026-12-07T01:20:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_CIN_CLE",
+     "event": "CIN @ CLE",
+     "pick": "CIN",
+     "opponent": "CLE",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.2816901408450705,
+     "p": 0.754039,
+     "p_model": 0.775012,
+     "p_market": 0.75024,
+     "names": {
+      "game_id": "2026_13_CIN_CLE",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_GB_NO",
+     "event": "GB @ NO",
+     "pick": "GB",
+     "opponent": "NO",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.3676470588235294,
+     "p": 0.71939,
+     "p_model": 0.723977,
+     "p_market": 0.7033510000000001,
+     "names": {
+      "game_id": "2026_13_GB_NO",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_HOU_PIT",
+     "event": "HOU @ PIT",
+     "pick": "HOU",
+     "opponent": "PIT",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "decimal": 1.7407407407407407,
+     "p": 0.587142,
+     "p_model": 0.456097,
+     "p_market": 0.552594,
+     "names": {
+      "game_id": "2026_13_HOU_PIT",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-04T08:03:55Z",
+   "status": "pending",
+   "multiplier": 3.0513,
+   "p": 0.318494,
+   "p_market": 0.291594,
+   "first_start": "2026-12-06T18:00:00Z",
+   "last_start": "2026-12-07T01:20:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_CIN_CLE",
+     "event": "CIN @ CLE",
+     "pick": "CIN",
+     "opponent": "CLE",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.2816901408450705,
+     "p": 0.754039,
+     "p_model": 0.775012,
+     "p_market": 0.75024,
+     "names": {
+      "game_id": "2026_13_CIN_CLE",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_GB_NO",
+     "event": "GB @ NO",
+     "pick": "GB",
+     "opponent": "NO",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.3676470588235294,
+     "p": 0.71939,
+     "p_model": 0.723977,
+     "p_market": 0.7033510000000001,
+     "names": {
+      "game_id": "2026_13_GB_NO",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_HOU_PIT",
+     "event": "HOU @ PIT",
+     "pick": "HOU",
+     "opponent": "PIT",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "decimal": 1.7407407407407407,
+     "p": 0.587142,
+     "p_model": 0.456097,
+     "p_market": 0.552594,
+     "names": {
+      "game_id": "2026_13_HOU_PIT",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-04T08:03:55Z",
+   "status": "pending",
+   "multiplier": 3.252,
+   "p": 0.285824,
+   "p_market": 0.280639,
+   "first_start": "2026-12-06T18:00:00Z",
+   "last_start": "2026-12-06T21:25:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_WAS_TEN",
+     "event": "WAS @ TEN",
+     "pick": "TEN",
+     "opponent": "WAS",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 2.71,
+     "p": 0.355491,
+     "p_model": 0.338205,
+     "p_market": 0.3526333750426573,
+     "names": {
+      "game_id": "2026_13_WAS_TEN",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "2026_13_WAS_TEN",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_BUF_NE",
+     "event": "BUF @ NE",
+     "pick": "BUF",
+     "opponent": "NE",
+     "kickoff": "2026-12-06T21:25:00Z",
+     "decimal": 1.2,
+     "p": 0.804025,
+     "p_model": 0.793602,
+     "p_market": 0.795839,
+     "names": {
+      "game_id": "2026_13_BUF_NE",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_13_WAS_TEN",
+    "pick": "TEN",
+    "lot_key": "2026_13_WAS_TEN",
+    "rank": 0,
+    "candidates": 10,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "mixed",
+   "built_at": "2026-12-04T08:03:55Z",
+   "status": "pending",
+   "multiplier": 3.0504,
+   "p": 0.301731,
+   "p_market": 0.302962,
+   "first_start": "2026-12-06T18:00:00Z",
+   "last_start": "2026-12-06T18:00:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_JAX_CHI",
+     "event": "JAX @ CHI",
+     "pick": "CHI",
+     "opponent": "JAX",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.625,
+     "p": 0.591842,
+     "p_model": 0.542963,
+     "p_market": 0.594257,
+     "names": {
+      "game_id": "2026_13_JAX_CHI",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_LAC_TB",
+     "event": "LAC @ TB",
+     "pick": "Over 41",
+     "opponent": "LAC",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.8771929824561404,
+     "p": 0.5098167539267016,
+     "p_model": null,
+     "p_market": 0.5098167539267016,
+     "names": {
+      "game_id": "2026_13_LAC_TB",
+      "over": true,
+      "line": 41.0
+     },
+     "price_source": "consensus price at the consensus line",
+     "dog": null,
+     "bet": "TOTAL",
+     "bet_detail": "Over 41",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "TOTAL"
    ],
    "estimated": false,
    "paid": null,
