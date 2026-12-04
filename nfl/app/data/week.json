@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03T07:40:14Z",
+ "as_of": "2026-12-04T08:00:18Z",
  "byes": [
   "BAL",
   "IND",
@@ -21,7 +21,7 @@
   "tiers": "STRONG, SOLID, LEAN and TOSS-UP are bands of the pick's probability. The percentage beside each is how often picks in that band won in 2016-2025 - measured, not promised.",
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
- "data_through": "2026-11-30",
+ "data_through": "2026-12-03",
  "game_type": "REG",
  "games": [
   {
@@ -153,22 +153,28 @@
    "away_injuries_total": 6,
    "away_leaders": {
     "passing": {
+     "actual": 315.0,
      "gsis_id": "00-0033873",
      "name": "Patrick Mahomes",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 225.95346
     },
     "receiving": {
+     "actual": 52.0,
      "gsis_id": "00-0039067",
      "name": "Rashee Rice",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 36.368395
     },
     "rushing": {
+     "actual": 60.0,
      "gsis_id": "00-0038134",
      "name": "Kenneth Walker III",
+     "over": false,
      "position": "RB",
      "status": "active",
      "yards": 84.396575
@@ -207,11 +213,6 @@
       "line": "2,883 pass yds, 22 TD, 4 INT, 102 rush yds",
       "name": "Patrick Mahomes",
       "position": "QB",
-      "proj": {
-       "pass_yds": 225.95346,
-       "rec_yds": null,
-       "rush_yds": 7.312333
-      },
       "rank": 1,
       "reason": null,
       "status": "active",
@@ -223,11 +224,6 @@
       "line": "45 rec, 657 yds, 5 TD",
       "name": "Travis Kelce",
       "position": "TE",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 33.405367,
-       "rush_yds": null
-      },
       "rank": 2,
       "reason": null,
       "status": "active",
@@ -239,15 +235,10 @@
       "line": "389 rush yds, 369 rec yds, 6 TD",
       "name": "Emmett Johnson",
       "position": "RB",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 25.390873,
-       "rush_yds": 53.745417
-      },
       "rank": 3,
       "reason": null,
       "status": "active",
-      "value": 20.62831
+      "value": 20.628498
      }
     ]
    },
@@ -272,9 +263,9 @@
        "rate": null
       },
       "top3": {
-       "n": 3,
-       "rate": 0.333333,
-       "scored": 1
+       "n": 4,
+       "rate": 0.5,
+       "scored": 2
       }
      },
      "name": "Kenneth Walker III",
@@ -298,6 +289,7 @@
       "rec_yds": 17.820137,
       "rush_yds": 84.396575
      },
+     "scored": true,
      "status": "active",
      "tds_season": 11
     },
@@ -311,8 +303,8 @@
        "rate": 0.25
       },
       "top3": {
-       "n": 2,
-       "rate": 1.0,
+       "n": 3,
+       "rate": 0.666667,
        "scored": 2
       }
      },
@@ -337,6 +329,7 @@
       "rec_yds": 25.390873,
       "rush_yds": 53.745417
      },
+     "scored": false,
      "status": "active",
      "tds_season": 6
     },
@@ -350,8 +343,8 @@
        "rate": 0.0
       },
       "top3": {
-       "n": 5,
-       "rate": 0.2,
+       "n": 6,
+       "rate": 0.166667,
        "scored": 1
       }
      },
@@ -376,6 +369,7 @@
       "rec_yds": 33.405367,
       "rush_yds": null
      },
+     "scored": false,
      "status": "active",
      "tds_season": 5
     }
@@ -392,9 +386,9 @@
        "rate": null
       },
       "top3": {
-       "n": 3,
-       "rate": 0.333333,
-       "scored": 1
+       "n": 4,
+       "rate": 0.5,
+       "scored": 2
       }
      },
      "name": "Kenneth Walker III",
@@ -428,8 +422,8 @@
        "rate": 0.25
       },
       "top3": {
-       "n": 2,
-       "rate": 1.0,
+       "n": 3,
+       "rate": 0.666667,
        "scored": 2
       }
      },
@@ -464,8 +458,8 @@
        "rate": 0.0
       },
       "top3": {
-       "n": 5,
-       "rate": 0.2,
+       "n": 6,
+       "rate": 0.166667,
        "scored": 1
       }
      },
@@ -1011,22 +1005,28 @@
    "home_injuries_total": 1,
    "home_leaders": {
     "passing": {
+     "actual": 126.0,
      "gsis_id": "00-0026498",
      "name": "Matthew Stafford",
+     "over": false,
      "position": "QB",
      "status": "active",
      "yards": 228.391522
     },
     "receiving": {
+     "actual": 33.0,
      "gsis_id": "00-0040590",
      "name": "Konata Mumpfield",
+     "over": true,
      "position": "WR",
      "status": "active",
      "yards": 21.321695
     },
     "rushing": {
+     "actual": 107.0,
      "gsis_id": "00-0039738",
      "name": "Blake Corum",
+     "over": true,
      "position": "RB",
      "status": "active",
      "yards": 57.103839
@@ -1065,11 +1065,6 @@
       "line": "2,763 pass yds, 19 TD, 11 INT",
       "name": "Matthew Stafford",
       "position": "QB",
-      "proj": {
-       "pass_yds": 228.391522,
-       "rec_yds": null,
-       "rush_yds": 0.136623
-      },
       "rank": 1,
       "reason": null,
       "status": "active",
@@ -1081,11 +1076,6 @@
       "line": "731 rush yds, 139 rec yds, 7 TD",
       "name": "Blake Corum",
       "position": "RB",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 8.132708,
-       "rush_yds": 57.103839
-      },
       "rank": 2,
       "reason": null,
       "status": "active",
@@ -1126,8 +1116,8 @@
        "rate": null
       },
       "top3": {
-       "n": 5,
-       "rate": 1.0,
+       "n": 6,
+       "rate": 0.833333,
        "scored": 5
       }
      },
@@ -1152,6 +1142,7 @@
       "rec_yds": 8.132708,
       "rush_yds": 57.103839
      },
+     "scored": false,
      "status": "active",
      "tds_season": 7
     },
@@ -1165,8 +1156,8 @@
        "rate": null
       },
       "top3": {
-       "n": 5,
-       "rate": 0.6,
+       "n": 6,
+       "rate": 0.5,
        "scored": 3
       }
      },
@@ -1191,6 +1182,7 @@
       "rec_yds": 13.831876,
       "rush_yds": 38.516253
      },
+     "scored": false,
      "status": "active",
      "tds_season": 8
     },
@@ -1204,7 +1196,7 @@
        "rate": 1.0
       },
       "top3": {
-       "n": 2,
+       "n": 3,
        "rate": 0.0,
        "scored": 0
       }
@@ -1230,6 +1222,7 @@
       "rec_yds": 16.509252,
       "rush_yds": null
      },
+     "scored": false,
      "status": "active",
      "tds_season": 1
     }
@@ -1246,8 +1239,8 @@
        "rate": null
       },
       "top3": {
-       "n": 5,
-       "rate": 1.0,
+       "n": 6,
+       "rate": 0.833333,
        "scored": 5
       }
      },
@@ -1282,8 +1275,8 @@
        "rate": null
       },
       "top3": {
-       "n": 5,
-       "rate": 0.6,
+       "n": 6,
+       "rate": 0.5,
        "scored": 3
       }
      },
@@ -1318,7 +1311,7 @@
        "rate": 1.0
       },
       "top3": {
-       "n": 2,
+       "n": 3,
        "rate": 0.0,
        "scored": 0
       }
@@ -1777,6 +1770,7 @@
     }
    ],
    "kickoff": "2026-12-04T01:15:00Z",
+   "logged_at": "2026-12-03T07:40:14Z",
    "market": {
     "as_of": "2026-12-03T07:40:25Z",
     "away_ml": -125.0,
@@ -1877,6 +1871,22 @@
     {
      "dated_by_feed": true,
      "gathered": "2026-12-02T08:07:24Z",
+     "link": "https://sports.yahoo.com/nfl/articles/andy-reid-justin-tucker-guys-014151865.html",
+     "players": [
+      "Justin Tucker"
+     ],
+     "published": "2026-12-02T01:41:51Z",
+     "source": "Yahoo Sports",
+     "summary": "Kicker Justin Tucker will make his return to the NFL on Thursday night, when the Chiefs visit the Rams.",
+     "teams": [
+      "KC",
+      "LA"
+     ],
+     "title": "Andy Reid on Justin Tucker: \"You guys know how I am about second chances\""
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-02T08:07:24Z",
      "link": "https://sports.yahoo.com/nfl/articles/rams-myles-garrett-knows-patrick-002912525.html",
      "players": [
       "Myles Garrett",
@@ -1921,24 +1931,15 @@
       "KC"
      ],
      "title": "NFL Week 14 schedule change: Chiefs-Bengals surprisingly flexed out of prime afternoon slot"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://www.cbssports.com/nfl/news/early-predictions-top-2027-nfl-free-agents-landing-spots-puka-nacua-george-pickens/",
-     "players": [
-      "Puka Nacua"
-     ],
-     "published": "2026-12-01T12:48:25Z",
-     "source": "CBS Sports",
-     "summary": "Where these standouts land will define the free agency cycle",
-     "teams": [],
-     "title": "Early predictions for top 2027 NFL free agents: Potential landing spots for Puka Nacua, George Pickens, more"
     }
    ],
    "pick": "KC",
    "pick_prob": 0.552682,
    "roof": "dome",
+   "score": {
+    "away": 17,
+    "home": 10
+   },
    "season": 2026,
    "spread_pick": {
     "edge": 4.979587,
@@ -1946,7 +1947,7 @@
     "team": "LA"
    },
    "stadium": "SoFi Stadium",
-   "status": "upcoming",
+   "status": "final",
    "td_meters": {
     "away": {
      "rest": {
@@ -1955,9 +1956,9 @@
       "rate": 0.833333
      },
      "top3": {
-      "n": 17,
-      "rate": 0.235294,
-      "scored": 4
+      "n": 20,
+      "rate": 0.25,
+      "scored": 5
      }
     },
     "home": {
@@ -1967,8 +1968,8 @@
       "rate": 0.909091
      },
      "top3": {
-      "n": 15,
-      "rate": 0.733333,
+      "n": 18,
+      "rate": 0.611111,
       "scored": 11
      }
     }
@@ -1977,64 +1978,80 @@
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "small",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "KC",
      "pick_prob": 0.552682,
      "reason": "not a confident game: the pick's chance is below 65%",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "rookie",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "KC",
      "pick_prob": 0.552682,
      "reason": "not a confident game: the pick's chance is below 65%",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "medium",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "KC",
      "pick_prob": 0.552682,
      "reason": "not a confident game: the pick's chance is below 65%",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "KC",
      "pick_prob": 0.552682,
      "reason": "not a confident game: the pick's chance is below 65%",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
@@ -2130,21 +2147,21 @@
      "name": "Joe Burrow",
      "position": "QB",
      "status": "active",
-     "yards": 247.883601
+     "yards": 249.895779
     },
     "receiving": {
      "gsis_id": "00-0036900",
      "name": "Ja'Marr Chase",
      "position": "WR",
      "status": "active",
-     "yards": 69.334992
+     "yards": 69.492654
     },
     "rushing": {
      "gsis_id": "00-0038597",
      "name": "Chase Brown",
      "position": "RB",
      "status": "active",
-     "yards": 38.738467
+     "yards": 38.761625
     }
    },
    "away_name": "Cincinnati Bengals",
@@ -2181,9 +2198,9 @@
       "name": "Joe Burrow",
       "position": "QB",
       "proj": {
-       "pass_yds": 247.883601,
+       "pass_yds": 249.895779,
        "rec_yds": null,
-       "rush_yds": 7.956895
+       "rush_yds": 7.947643
       },
       "rank": 1,
       "reason": null,
@@ -2198,8 +2215,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 52.258069,
-       "rush_yds": 0.009453
+       "rec_yds": 52.40161,
+       "rush_yds": 0.009302
       },
       "rank": 2,
       "reason": null,
@@ -2214,8 +2231,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 69.334992,
-       "rush_yds": 0.012301
+       "rec_yds": 69.492654,
+       "rush_yds": 0.012302
       },
       "rank": 3,
       "reason": null,
@@ -2237,45 +2254,6 @@
    "away_td": [
     {
      "games_season": 11,
-     "gsis_id": "00-0036900",
-     "meters": {
-      "rest": {
-       "n": 0,
-       "no_td": 0,
-       "rate": null
-      },
-      "top3": {
-       "n": 6,
-       "rate": 0.5,
-       "scored": 3
-      }
-     },
-     "name": "Ja'Marr Chase",
-     "position": "WR",
-     "price": {
-      "american": -115.0,
-      "as_of": "2026-12-01T05:57:21Z",
-      "best_american": -110.0,
-      "best_book": "FanDuel",
-      "books": 3,
-      "decimal": 1.869565,
-      "est": true,
-      "implied": 0.534884,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.406576,
-     "proj": {
-      "pass_yds": null,
-      "rec_yds": 69.334992,
-      "rush_yds": 0.012301
-     },
-     "status": "active",
-     "tds_season": 7
-    },
-    {
-     "games_season": 11,
      "gsis_id": "00-0038597",
      "meters": {
       "rest": {
@@ -2304,14 +2282,53 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.406466,
+     "prob": 0.410507,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 32.910725,
-      "rush_yds": 38.738467
+      "rec_yds": 33.092052,
+      "rush_yds": 38.761625
      },
      "status": "active",
      "tds_season": 3
+    },
+    {
+     "games_season": 11,
+     "gsis_id": "00-0036900",
+     "meters": {
+      "rest": {
+       "n": 0,
+       "no_td": 0,
+       "rate": null
+      },
+      "top3": {
+       "n": 6,
+       "rate": 0.5,
+       "scored": 3
+      }
+     },
+     "name": "Ja'Marr Chase",
+     "position": "WR",
+     "price": {
+      "american": -115.0,
+      "as_of": "2026-12-01T05:57:21Z",
+      "best_american": -110.0,
+      "best_book": "FanDuel",
+      "books": 3,
+      "decimal": 1.869565,
+      "est": true,
+      "implied": 0.534884,
+      "match": "exact",
+      "missing": null,
+      "source": "the-odds-api"
+     },
+     "prob": 0.409987,
+     "proj": {
+      "pass_yds": null,
+      "rec_yds": 69.492654,
+      "rush_yds": 0.012302
+     },
+     "status": "active",
+     "tds_season": 7
     },
     {
      "games_season": 10,
@@ -2343,11 +2360,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.342292,
+     "prob": 0.344812,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 52.258069,
-      "rush_yds": 0.009453
+      "rec_yds": 52.40161,
+      "rush_yds": 0.009302
      },
      "status": "active",
      "tds_season": 7
@@ -2357,42 +2374,6 @@
     {
      "games_season": 11,
      "group": "3+",
-     "gsis_id": "00-0036900",
-     "meters": {
-      "rest": {
-       "n": 0,
-       "no_td": 0,
-       "rate": null
-      },
-      "top3": {
-       "n": 6,
-       "rate": 0.5,
-       "scored": 3
-      }
-     },
-     "name": "Ja'Marr Chase",
-     "position": "WR",
-     "price": {
-      "american": -115.0,
-      "as_of": "2026-12-01T05:57:21Z",
-      "best_american": -110.0,
-      "best_book": "FanDuel",
-      "books": 3,
-      "decimal": 1.869565,
-      "est": true,
-      "implied": 0.534884,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.406576,
-     "rank": 1,
-     "status": "active",
-     "tds_season": 7
-    },
-    {
-     "games_season": 11,
-     "group": "3+",
      "gsis_id": "00-0038597",
      "meters": {
       "rest": {
@@ -2421,10 +2402,46 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.406466,
-     "rank": 2,
+     "prob": 0.410507,
+     "rank": 1,
      "status": "active",
      "tds_season": 3
+    },
+    {
+     "games_season": 11,
+     "group": "3+",
+     "gsis_id": "00-0036900",
+     "meters": {
+      "rest": {
+       "n": 0,
+       "no_td": 0,
+       "rate": null
+      },
+      "top3": {
+       "n": 6,
+       "rate": 0.5,
+       "scored": 3
+      }
+     },
+     "name": "Ja'Marr Chase",
+     "position": "WR",
+     "price": {
+      "american": -115.0,
+      "as_of": "2026-12-01T05:57:21Z",
+      "best_american": -110.0,
+      "best_book": "FanDuel",
+      "books": 3,
+      "decimal": 1.869565,
+      "est": true,
+      "implied": 0.534884,
+      "match": "exact",
+      "missing": null,
+      "source": "the-odds-api"
+     },
+     "prob": 0.409987,
+     "rank": 2,
+     "status": "active",
+     "tds_season": 7
     },
     {
      "games_season": 10,
@@ -2457,7 +2474,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.342292,
+     "prob": 0.344812,
      "rank": 3,
      "status": "active",
      "tds_season": 7
@@ -2493,7 +2510,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.22541,
+     "prob": 0.227604,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -2529,7 +2546,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.195182,
+     "prob": 0.196567,
      "rank": 5,
      "status": "active",
      "tds_season": 4
@@ -2565,7 +2582,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.170821,
+     "prob": 0.17215,
      "rank": 6,
      "status": "active",
      "tds_season": 6
@@ -2601,7 +2618,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.155477,
+     "prob": 0.156727,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -2637,7 +2654,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.141274,
+     "prob": 0.142388,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -2673,7 +2690,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.120884,
+     "prob": 0.121801,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -2709,7 +2726,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.105176,
+     "prob": 0.1059,
      "rank": 10,
      "status": "active",
      "tds_season": 2
@@ -2980,21 +2997,21 @@
      "name": "Shedeur Sanders",
      "position": "QB",
      "status": "active",
-     "yards": 183.114166
+     "yards": 184.82946
     },
     "receiving": {
      "gsis_id": "00-0041547",
      "name": "KC Concepcion",
      "position": "WR",
      "status": "active",
-     "yards": 46.216846
+     "yards": 46.372602
     },
     "rushing": {
      "gsis_id": "00-0040784",
      "name": "Quinshon Judkins",
      "position": "RB",
      "status": "active",
-     "yards": 42.238739
+     "yards": 42.268212
     }
    },
    "home_name": "Cleveland Browns",
@@ -3032,7 +3049,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 45.279914,
+       "rec_yds": 45.422617,
        "rush_yds": null
       },
       "rank": 1,
@@ -3048,8 +3065,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 23.357331,
-       "rush_yds": 0.002323
+       "rec_yds": 23.453687,
+       "rush_yds": 0.002269
       },
       "rank": 2,
       "reason": null,
@@ -3064,8 +3081,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 46.216846,
-       "rush_yds": 0.933444
+       "rec_yds": 46.372602,
+       "rush_yds": 0.93511
       },
       "rank": 3,
       "reason": null,
@@ -3074,7 +3091,7 @@
      }
     ]
    },
-   "home_prob": 0.246624,
+   "home_prob": 0.245961,
    "home_qb": {
     "change": true,
     "id": "00-0040668",
@@ -3116,11 +3133,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.286294,
+     "prob": 0.289943,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 8.175188,
-      "rush_yds": 42.238739
+      "rec_yds": 8.276833,
+      "rush_yds": 42.268212
      },
      "status": "active",
      "tds_season": 4
@@ -3155,10 +3172,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.263724,
+     "prob": 0.266398,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 45.279914,
+      "rec_yds": 45.422617,
       "rush_yds": null
      },
      "status": "active",
@@ -3194,11 +3211,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.24796,
+     "prob": 0.250641,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 46.216846,
-      "rush_yds": 0.933444
+      "rec_yds": 46.372602,
+      "rush_yds": 0.93511
      },
      "status": "active",
      "tds_season": 2
@@ -3236,7 +3253,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.286294,
+     "prob": 0.289943,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -3272,7 +3289,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.263724,
+     "prob": 0.266398,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -3308,7 +3325,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.24796,
+     "prob": 0.250641,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -3344,7 +3361,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.233483,
+     "prob": 0.235882,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -3380,7 +3397,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.182058,
+     "prob": 0.184214,
      "rank": 5,
      "status": "active",
      "tds_season": 0
@@ -3416,7 +3433,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.141575,
+     "prob": 0.143062,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -3452,7 +3469,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.108628,
+     "prob": 0.109686,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -3488,7 +3505,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.076965,
+     "prob": 0.077685,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -3524,7 +3541,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.071334,
+     "prob": 0.071965,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -3560,7 +3577,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.048004,
+     "prob": 0.048385,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -3748,40 +3765,113 @@
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": -350.0,
-    "best_away_book": "MyBookie.ag",
-    "best_away_ml": -307.0,
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": -355.0,
+    "best_away_book": "BetRivers",
+    "best_away_ml": -335.0,
     "best_home_book": "FanDuel",
     "best_home_ml": 310.0,
     "books": 9,
-    "home_ml": 280.0,
-    "home_prob": 0.252809,
+    "home_ml": 285.0,
+    "home_prob": 0.24976,
     "opening_spread": -5.5,
     "opening_total": 47.5,
     "source": "the-odds-api",
     "spread": -7.0,
-    "spread_price_away": -110.0,
+    "spread_price_away": -112.0,
     "spread_price_books": 9,
-    "spread_price_home": -110.0,
+    "spread_price_home": -105.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 42.0,
-    "total_price_books": 5,
+    "total": 42.5,
+    "total_price_books": 9,
     "total_price_missing": null,
-    "total_price_over": -110.0,
+    "total_price_over": -112.0,
     "total_price_source": "the-odds-api",
     "total_price_under": -108.0
    },
-   "market_prob": 0.252809,
+   "market_prob": 0.24976,
    "market_source": "the-odds-api",
    "market_spread": -7.0,
-   "market_total": 42.0,
+   "market_total": 42.5,
    "model_prob": 0.224988,
    "model_spread": -8.555577,
-   "model_total": 43.980398,
+   "model_total": 44.028353,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/cashius-howell-still-week-week-030814366.html",
+     "players": [
+      "Cashius Howell"
+     ],
+     "published": "2026-12-04T03:08:14Z",
+     "source": "Yahoo Sports",
+     "summary": "Still a few weeks away.",
+     "teams": [],
+     "title": "Cashius Howell is still week-to-week following wrist surgery"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-3-26",
+     "players": [
+      "Jalen Davis",
+      "Myles Hinton"
+     ],
+     "published": "2026-12-04T01:15:36Z",
+     "source": "Pro Football Rumors",
+     "summary": "Here are Thursday\u2019s minor NFL transactions\u2026 Cincinnati Bengals Activated from IR: CB Jalen Davis Waived: Myles Hinton Miami Dolphins Signed from practice squad: WR ...",
+     "teams": [
+      "CIN"
+     ],
+     "title": "Minor NFL Transactions: 12/3/26"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joe-burrow-upgraded-to-full-participant-tee-higgins-limited-on-thursday",
+     "players": [
+      "Joe Burrow",
+      "Tee Higgins"
+     ],
+     "published": "2026-12-03T21:55:04Z",
+     "source": "ProFootballTalk",
+     "summary": "Both quarterback Joe Burrow and receiver Tee Higgins are trending in a positive direction on the Bengals' injury report.",
+     "teams": [
+      "CIN"
+     ],
+     "title": "Joe Burrow upgraded to full participant, Tee Higgins limited on Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/browns-qb-deshaun-watson-planning-2027-comeback",
+     "players": [
+      "Deshaun Watson"
+     ],
+     "published": "2026-12-03T16:47:04Z",
+     "source": "Pro Football Rumors",
+     "summary": "The first of Deshaun Watson\u2019s surgeries has taken place following his season-ending injury. A long road back to full strength awaits, but that process may ...",
+     "teams": [
+      "CLE"
+     ],
+     "title": "Browns QB Deshaun Watson Planning 2027 Comeback"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.cbssports.com/nfl/news/it-wouldnt-shock-me-if-nfl-week-13-sam-darnold-bounces-back/",
+     "players": [
+      "Joe Burrow"
+     ],
+     "published": "2026-12-03T13:00:35Z",
+     "source": "CBS Sports",
+     "summary": "Our five bold calls for Week 13 include more struggles for Chiefs' kicking game and a sluggish showing from Joe Burrow",
+     "teams": [],
+     "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -3822,89 +3912,10 @@
      "summary": "Get the latest Week 13 injury updates on Kenneth Walker III, Brock Purdy, Joe Burrow, Will Anderson Jr. and other notable NFL players",
      "teams": [],
      "title": "NFL Week 13 injury update: Chiefs' Kenneth Walker III returns vs. Rams; 49ers' Brock Purdy practices"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://sports.yahoo.com/nfl/articles/browns-qb-luck-235055969.html",
-     "players": [
-      "Deshaun Watson",
-      "Shedeur Sanders"
-     ],
-     "published": "2026-12-02T23:50:55Z",
-     "source": "Yahoo Sports",
-     "summary": "PFF ranked Cleveland\u2019s Deshaun Watson as the second \u201cluckiest\u201d QB through Week 12. Can some rub off on Shedeur Sanders?",
-     "teams": [
-      "CLE"
-     ],
-     "title": "Browns will take all the QB luck they can find"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.cbssports.com/nfl/news/an-agents-take-deshaun-watson-expensive-exit-cleveland-browns-contract/",
-     "players": [
-      "Deshaun Watson"
-     ],
-     "published": "2026-12-02T23:02:06Z",
-     "source": "CBS Sports",
-     "summary": "Watson's knee injury ends any chance of returning to Cleveland in 2027, but a post-June 1 release leaves the Browns with an $86 million dead cap hit",
-     "teams": [
-      "CLE"
-     ],
-     "title": "An Agent's Take: Deshaun Watson's expensive exit from his Cleveland Browns contract"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kc-concepcion-jerry-jeudy-were-limited-participants-at-browns-practice",
-     "players": [
-      "Jerry Jeudy",
-      "KC Concepcion"
-     ],
-     "published": "2026-12-02T22:01:08Z",
-     "source": "ProFootballTalk",
-     "summary": "The Browns had all three of their top wide receivers on Wednesday's injury report.",
-     "teams": [
-      "CLE"
-     ],
-     "title": "KC Concepcion, Jerry Jeudy were limited participants at Browns practice"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joe-burrow-listed-as-limited-in-practice-expects-to-feel-great-sunday",
-     "players": [
-      "Joe Burrow"
-     ],
-     "published": "2026-12-02T21:41:26Z",
-     "source": "ProFootballTalk",
-     "summary": "Bengals quarterback Joe Burrow was listed as a limited participant in practice on Wednesday, but there's no sign of concern about his ankle injury impacting his readiness for Sunday's game against the Browns.",
-     "teams": [
-      "CIN",
-      "CLE"
-     ],
-     "title": "Joe Burrow listed as limited in practice, expects to feel great Sunday"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joe-burrow-practicing-wednesday-tee-higgins-is-not",
-     "players": [
-      "Joe Burrow",
-      "Tee Higgins"
-     ],
-     "published": "2026-12-02T18:43:55Z",
-     "source": "ProFootballTalk",
-     "summary": "Bengals quarterback Joe Burrow was a bit hobbled by an ankle injury during Sunday's victory over the Saints, but it will not cost him practice time.",
-     "teams": [
-      "CIN"
-     ],
-     "title": "Joe Burrow practicing Wednesday, Tee Higgins is not"
     }
    ],
    "pick": "CIN",
-   "pick_prob": 0.753376,
+   "pick_prob": 0.754039,
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
@@ -3952,7 +3963,7 @@
      "kind": "small",
      "legs": [],
      "pick": "CIN",
-     "pick_prob": 0.753376,
+     "pick_prob": 0.754039,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -3968,7 +3979,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "CIN",
-     "pick_prob": 0.753376,
+     "pick_prob": 0.754039,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -3984,7 +3995,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "CIN",
-     "pick_prob": 0.753376,
+     "pick_prob": 0.754039,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -4000,7 +4011,7 @@
      "kind": "large",
      "legs": [],
      "pick": "CIN",
-     "pick_prob": 0.753376,
+     "pick_prob": 0.754039,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -4011,8 +4022,8 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 1.980398,
-    "line": 42.0,
+    "edge": 1.528353,
+    "line": 42.5,
     "side": "OVER"
    },
    "week": 13
@@ -5643,12 +5654,12 @@
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
+    "as_of": "2026-12-04T08:00:28Z",
     "away_ml": -240.0,
     "best_away_book": "BetMGM",
     "best_away_ml": -235.0,
     "best_home_book": "BetRivers",
-    "best_home_ml": 210.0,
+    "best_home_ml": 215.0,
     "books": 9,
     "home_ml": 200.0,
     "home_prob": 0.320755,
@@ -5656,9 +5667,9 @@
     "opening_total": 50.5,
     "source": "the-odds-api",
     "spread": -5.0,
-    "spread_price_away": -108.0,
-    "spread_price_books": 7,
-    "spread_price_home": -110.0,
+    "spread_price_away": -110.0,
+    "spread_price_books": 6,
+    "spread_price_home": -109.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 55.0,
@@ -5674,9 +5685,22 @@
    "market_total": 55.0,
    "model_prob": 0.308427,
    "model_spread": -6.389368,
-   "model_total": 50.081595,
+   "model_total": 50.12955,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.cbssports.com/nfl/news/2026-nfl-mvp-chase-jahmyr-gibbs-looking-to-make-history-in-more-ways-than-one/",
+     "players": [
+      "Jahmyr Gibbs"
+     ],
+     "published": "2026-12-03T12:15:27Z",
+     "source": "CBS Sports",
+     "summary": "Gibbs has a chance to have an historic season that could disrupt the MVP norm",
+     "teams": [],
+     "title": "2026 NFL MVP chase: Jahmyr Gibbs looking to make history in more ways than one"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -5783,19 +5807,6 @@
       "DET"
      ],
      "title": "T.J. Edwards: Fourth down pass to Jahmyr Gibbs a look we saw all week"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-11-27T22:05:06Z",
-     "link": "https://www.cbssports.com/nfl/news/nfl-thanksgiving-overreactions-bears-a-shoo-in-nfc-north-title-joe-milton-full-time-qb1/",
-     "players": [
-      "Jahmyr Gibbs"
-     ],
-     "published": "2026-11-27T05:07:38Z",
-     "source": "CBS Sports",
-     "summary": "Plus, is Jahmyr Gibbs truly an MVP candidate?",
-     "teams": [],
-     "title": "NFL Thanksgiving overreactions: Bears a shoo-in for NFC North title? Should Joe Milton be a full-time QB1?"
     }
    ],
    "pick": "DET",
@@ -5978,11 +5989,11 @@
     },
     {
      "built": true,
-     "chance": 0.073925,
+     "chance": 0.074413,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 8.581338,
+     "est_payout": 8.506326,
      "est_payout_reason": null,
      "kind": "large",
      "legs": [
@@ -6031,9 +6042,9 @@
        "team": "DET"
       },
       {
-       "american": -108.0,
-       "chance": 0.497805,
-       "decimal": 1.925926,
+       "american": -110.0,
+       "chance": 0.50109,
+       "decimal": 1.909091,
        "est": true,
        "key": "SPREAD:DET",
        "kind": "SPREAD",
@@ -6069,7 +6080,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 4.918405,
+    "edge": 4.87045,
     "line": 55.0,
     "side": "UNDER"
    },
@@ -7099,7 +7110,7 @@
      }
     ]
    },
-   "home_prob": 0.280378,
+   "home_prob": 0.28061,
    "home_qb": {
     "change": true,
     "id": "00-0039376",
@@ -7773,40 +7784,146 @@
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": -278.0,
-    "best_away_book": "LowVig.ag",
-    "best_away_ml": -270.0,
-    "best_home_book": "BetUS",
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": -272.0,
+    "best_away_book": "DraftKings",
+    "best_away_ml": -269.0,
+    "best_home_book": "FanDuel",
     "best_home_ml": 235.0,
     "books": 9,
-    "home_ml": 225.0,
-    "home_prob": 0.295567,
+    "home_ml": 222.0,
+    "home_prob": 0.296649,
     "opening_spread": -5.5,
     "opening_total": 46.0,
     "source": "the-odds-api",
     "spread": -6.0,
-    "spread_price_away": -106.5,
+    "spread_price_away": -105.0,
     "spread_price_books": 6,
-    "spread_price_home": -111.0,
+    "spread_price_home": -112.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 43.5,
-    "total_price_books": 7,
+    "total_price_books": 6,
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
     "total_price_under": -110.0
    },
-   "market_prob": 0.295567,
+   "market_prob": 0.296649,
    "market_source": "the-odds-api",
    "market_spread": -6.0,
    "market_total": 43.5,
    "model_prob": 0.276023,
    "model_spread": -6.938526,
-   "model_total": 45.121108,
+   "model_total": 45.169062,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/no-practice-tyler-shough-thursday-024204267.html",
+     "players": [
+      "Tyler Shough"
+     ],
+     "published": "2026-12-04T02:42:04Z",
+     "source": "Yahoo Sports",
+     "summary": "New Orleans Saints QB Tyler Shough remains sidelined Thursday",
+     "teams": [
+      "NO"
+     ],
+     "title": "No practice for Tyler Shough on Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/limited-practice-juwan-johnson-023426487.html",
+     "players": [
+      "Juwan Johnson"
+     ],
+     "published": "2026-12-04T02:34:26Z",
+     "source": "Yahoo Sports",
+     "summary": "New Orleans Saints TE Juwan Johnson limited at Thursday's practice",
+     "teams": [
+      "NO"
+     ],
+     "title": "Limited practice for Juwan Johnson"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/christian-watson-remained-limited-thursday-021333825.html",
+     "players": [
+      "Christian Watson"
+     ],
+     "published": "2026-12-04T02:13:33Z",
+     "source": "Yahoo Sports",
+     "summary": "Green Bay Packers WR Christian Watson logs limited practice",
+     "teams": [
+      "GB"
+     ],
+     "title": "Christian Watson remained limited Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/limited-practice-josh-jacobs-thursday-020903659.html",
+     "players": [
+      "Josh Jacobs"
+     ],
+     "published": "2026-12-04T02:09:03Z",
+     "source": "Yahoo Sports",
+     "summary": "Green Bay Packers RB Josh Jacobs limited by finger injury",
+     "teams": [
+      "GB"
+     ],
+     "title": "Limited practice for Josh Jacobs Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/matthew-golden-limited-thursday-020312542.html",
+     "players": [
+      "Matthew Golden"
+     ],
+     "published": "2026-12-04T02:03:12Z",
+     "source": "Yahoo Sports",
+     "summary": "Green Bay Packers WR Matthew Golden logs limited practice Thursday",
+     "teams": [
+      "GB"
+     ],
+     "title": "Matthew Golden limited Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/josh-jacobs-trying-out-protective-glove-working-to-try-to-be-able-to-play-sunday",
+     "players": [
+      "Josh Jacobs"
+     ],
+     "published": "2026-12-03T22:28:38Z",
+     "source": "ProFootballTalk",
+     "summary": "Packers running back Josh Jacobs is trying out something new in practice this week with the hope that he can return to the lineup against the Saints this weekend.",
+     "teams": [
+      "GB",
+      "NO"
+     ],
+     "title": "Josh Jacobs trying out protective glove, \"working to try to be able to play\" Sunday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/saints-will-not-place-tyler-shough-on-ir",
+     "players": [
+      "Tyler Shough"
+     ],
+     "published": "2026-12-03T15:00:57Z",
+     "source": "Pro Football Rumors",
+     "summary": "Tyler Shough suffered an AC joint injury on Sunday, and missed time is in store. The second-year Saints quarterback could return late in the season, ...",
+     "teams": [
+      "NO"
+     ],
+     "title": "Saints Will Not Place Tyler Shough On IR"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -7821,114 +7938,10 @@
       "GB"
      ],
      "title": "Limited practice for Christian Watson"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://sports.yahoo.com/nfl/articles/josh-jacobs-limited-wednesdays-practice-031906899.html",
-     "players": [
-      "Josh Jacobs"
-     ],
-     "published": "2026-12-03T03:19:06Z",
-     "source": "Yahoo Sports",
-     "summary": "Green Bay Packers RB Josh Jacobs still limited by finger injury",
-     "teams": [
-      "GB"
-     ],
-     "title": "Josh Jacobs limited at Wednesday's practice"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/josh-jacobs-remains-limited-in-practice-but-could-return-this-week",
-     "players": [
-      "Josh Jacobs"
-     ],
-     "published": "2026-12-03T03:16:28Z",
-     "source": "ProFootballTalk",
-     "summary": "Packers running back Josh Jacobs had surgery on his broken ring finger two weeks ago.",
-     "teams": [
-      "GB"
-     ],
-     "title": "Josh Jacobs remains limited in practice but could return this week"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://sports.yahoo.com/nfl/articles/matthew-golden-limited-wednesday-031423049.html",
-     "players": [
-      "Matthew Golden"
-     ],
-     "published": "2026-12-03T03:14:23Z",
-     "source": "Yahoo Sports",
-     "summary": "Green Bay Packers WR Matthew Golden logs limited practice Wednesday",
-     "teams": [
-      "GB"
-     ],
-     "title": "Matthew Golden limited Wednesday"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/tyler-shough-not-going-on-ir-but-hes-unsure-if-hell-return-in-2026",
-     "players": [
-      "Tyler Shough"
-     ],
-     "published": "2026-12-02T22:07:24Z",
-     "source": "ProFootballTalk",
-     "summary": "Saints quarterback Tyler Shough will miss at least a few weeks with the AC joint injury he suffered during Sunday's loss to the Bengals.",
-     "teams": [
-      "NO"
-     ],
-     "title": "Tyler Shough not going on IR, but he's unsure if he'll return in 2026"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://www.profootballrumors.com/2026/12/shoulder-injury-to-shut-down-saints-tyler-shough",
-     "players": [
-      "Tyler Shough"
-     ],
-     "published": "2026-12-02T04:12:08Z",
-     "source": "Pro Football Rumors",
-     "summary": "Tyler Shough\u2019s second season has not brought the growth the Saints had hoped, and it is now possible it has already ended. The Saints ...",
-     "teams": [
-      "NO"
-     ],
-     "title": "Shoulder Injury To Shut Down Saints QB Tyler Shough"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://sports.yahoo.com/article/32-teams-32-fantasy-football-facts-to-bully-week-13-022434564.html",
-     "players": [
-      "Matthew Golden"
-     ],
-     "published": "2026-12-02T02:24:34Z",
-     "source": "Yahoo Sports",
-     "summary": "Josh Norris and Hayden Winks are joined by Matt Harmon to serve up the FIRST Stats vs. Film of the 2026 NFL season. How many times will you hear \"Jalen Coker\" and \"Matthew Golden\"? Who is the most Franchise Altering player of the 2026 fantasy season? Get ready for Week 13 with us.",
-     "teams": [],
-     "title": "32 Teams. 32 fantasy football facts to bully week 13"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://www.cbssports.com/nfl/news/tyler-shough-injury-update-saints-qb-spencer-rattler/",
-     "players": [
-      "Spencer Rattler",
-      "Tyler Shough"
-     ],
-     "published": "2026-12-01T19:21:43Z",
-     "source": "CBS Sports",
-     "summary": "Shough sustained a significant AC joint injury in his throwing shoulder, leaving Rattler to take over for the 3-8 Saints",
-     "teams": [
-      "NO"
-     ],
-     "title": "Tyler Shough injury update: Saints QB reportedly out indefinitely, Spencer Rattler to start"
     }
    ],
    "pick": "GB",
-   "pick_prob": 0.719622,
+   "pick_prob": 0.71939,
    "roof": "dome",
    "season": 2026,
    "spread_pick": {
@@ -7976,7 +7989,7 @@
      "kind": "small",
      "legs": [],
      "pick": "GB",
-     "pick_prob": 0.719622,
+     "pick_prob": 0.71939,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -7992,7 +8005,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "GB",
-     "pick_prob": 0.719622,
+     "pick_prob": 0.71939,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -8008,7 +8021,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "GB",
-     "pick_prob": 0.719622,
+     "pick_prob": 0.71939,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -8024,7 +8037,7 @@
      "kind": "large",
      "legs": [],
      "pick": "GB",
-     "pick_prob": 0.719622,
+     "pick_prob": 0.71939,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -8035,7 +8048,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.621108,
+    "edge": 1.669062,
     "line": 43.5,
     "side": "OVER"
    },
@@ -8121,21 +8134,21 @@
      "name": "Trevor Lawrence",
      "position": "QB",
      "status": "active",
-     "yards": 228.958747
+     "yards": 225.140889
     },
     "receiving": {
      "gsis_id": "00-0038606",
      "name": "Parker Washington",
      "position": "WR",
      "status": "active",
-     "yards": 62.342537
+     "yards": 62.02948
     },
     "rushing": {
      "gsis_id": "00-0040719",
      "name": "Bhayshul Tuten",
      "position": "RB",
      "status": "active",
-     "yards": 53.191126
+     "yards": 53.137349
     }
    },
    "away_name": "Jacksonville Jaguars",
@@ -8172,9 +8185,9 @@
       "name": "Trevor Lawrence",
       "position": "QB",
       "proj": {
-       "pass_yds": 228.958747,
+       "pass_yds": 225.140889,
        "rec_yds": null,
-       "rush_yds": 8.408522
+       "rush_yds": 8.428775
       },
       "rank": 1,
       "reason": null,
@@ -8189,8 +8202,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 62.342537,
-       "rush_yds": 0.021772
+       "rec_yds": 62.02948,
+       "rush_yds": 0.021473
       },
       "rank": 2,
       "reason": null,
@@ -8205,7 +8218,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 28.070914,
+       "rec_yds": 27.859904,
        "rush_yds": null
       },
       "rank": 3,
@@ -8256,11 +8269,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.394922,
+     "prob": 0.386873,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 10.437092,
-      "rush_yds": 53.191126
+      "rec_yds": 10.214265,
+      "rush_yds": 53.137349
      },
      "status": "active",
      "tds_season": 8
@@ -8295,11 +8308,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.373046,
+     "prob": 0.36614,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 62.342537,
-      "rush_yds": 0.021772
+      "rec_yds": 62.02948,
+      "rush_yds": 0.021473
      },
      "status": "active",
      "tds_season": 6
@@ -8334,11 +8347,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.255744,
+     "prob": 0.251042,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 2.88206,
-      "rush_yds": 25.603129
+      "rec_yds": 2.77462,
+      "rush_yds": 25.596857
      },
      "status": "active",
      "tds_season": 7
@@ -8376,7 +8389,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.394922,
+     "prob": 0.386873,
      "rank": 1,
      "status": "active",
      "tds_season": 8
@@ -8412,7 +8425,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.373046,
+     "prob": 0.36614,
      "rank": 2,
      "status": "active",
      "tds_season": 6
@@ -8448,7 +8461,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.255744,
+     "prob": 0.251042,
      "rank": 3,
      "status": "active",
      "tds_season": 7
@@ -8484,7 +8497,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.238266,
+     "prob": 0.233441,
      "rank": 4,
      "status": "active",
      "tds_season": 2
@@ -8520,7 +8533,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.188612,
+     "prob": 0.18532,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -8556,7 +8569,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.182873,
+     "prob": 0.179569,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -8592,7 +8605,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.148871,
+     "prob": 0.146614,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -8628,7 +8641,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.130328,
+     "prob": 0.128148,
      "rank": 8,
      "status": "active",
      "tds_season": 3
@@ -8664,7 +8677,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.121365,
+     "prob": 0.119528,
      "rank": 9,
      "status": "active",
      "tds_season": 2
@@ -8700,7 +8713,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.09929,
+     "prob": 0.097468,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -8736,7 +8749,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.072382,
+     "prob": 0.071219,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -9007,21 +9020,21 @@
      "name": "Caleb Williams",
      "position": "QB",
      "status": "active",
-     "yards": 236.974318
+     "yards": 233.109431
     },
     "receiving": {
      "gsis_id": "00-0039919",
      "name": "Rome Odunze",
      "position": "WR",
      "status": "active",
-     "yards": 48.357329
+     "yards": 48.085024
     },
     "rushing": {
      "gsis_id": "00-0036275",
      "name": "D'Andre Swift",
      "position": "RB",
      "status": "active",
-     "yards": 46.281693
+     "yards": 46.237161
     }
    },
    "home_name": "Chicago Bears",
@@ -9058,9 +9071,9 @@
       "name": "Caleb Williams",
       "position": "QB",
       "proj": {
-       "pass_yds": 236.974318,
+       "pass_yds": 233.109431,
        "rec_yds": null,
-       "rush_yds": 12.689973
+       "rush_yds": 12.713038
       },
       "rank": 1,
       "reason": null,
@@ -9075,8 +9088,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 48.357329,
-       "rush_yds": 0.053696
+       "rec_yds": 48.085024,
+       "rush_yds": 0.054266
       },
       "rank": 2,
       "reason": null,
@@ -9091,8 +9104,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 23.058406,
-       "rush_yds": 0.789832
+       "rec_yds": 22.853255,
+       "rush_yds": 0.792408
       },
       "rank": 3,
       "reason": null,
@@ -9143,11 +9156,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.471243,
+     "prob": 0.463241,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 14.485051,
-      "rush_yds": 46.281693
+      "rec_yds": 14.238532,
+      "rush_yds": 46.237161
      },
      "status": "active",
      "tds_season": 12
@@ -9182,11 +9195,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.305578,
+     "prob": 0.30061,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 48.357329,
-      "rush_yds": 0.053696
+      "rec_yds": 48.085024,
+      "rush_yds": 0.054266
      },
      "status": "active",
      "tds_season": 3
@@ -9221,11 +9234,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.300701,
+     "prob": 0.295454,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 5.471433,
-      "rush_yds": 33.66213
+      "rec_yds": 5.324719,
+      "rush_yds": 33.652066
      },
      "status": "active",
      "tds_season": 5
@@ -9263,7 +9276,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.471243,
+     "prob": 0.463241,
      "rank": 1,
      "status": "active",
      "tds_season": 12
@@ -9299,7 +9312,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.305578,
+     "prob": 0.30061,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -9335,7 +9348,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.300701,
+     "prob": 0.295454,
      "rank": 3,
      "status": "active",
      "tds_season": 5
@@ -9371,7 +9384,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.277808,
+     "prob": 0.272893,
      "rank": 4,
      "status": "active",
      "tds_season": 4
@@ -9407,7 +9420,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.238931,
+     "prob": 0.234938,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -9443,7 +9456,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.167572,
+     "prob": 0.164665,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -9479,7 +9492,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.157931,
+     "prob": 0.155299,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -9515,7 +9528,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.149977,
+     "prob": 0.147739,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -9551,7 +9564,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.126386,
+     "prob": 0.124385,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -9587,7 +9600,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.112295,
+     "prob": 0.110672,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -9623,7 +9636,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.085596,
+     "prob": 0.084288,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -9659,7 +9672,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.082713,
+     "prob": 0.081564,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -9695,7 +9708,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.067536,
+     "prob": 0.066612,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -9731,7 +9744,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.062899,
+     "prob": 0.062063,
      "rank": 14,
      "status": "active",
      "tds_season": 1
@@ -9775,11 +9788,11 @@
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
+    "as_of": "2026-12-04T08:00:28Z",
     "away_ml": 138.0,
     "best_away_book": "Bovada",
     "best_away_ml": 143.0,
-    "best_home_book": "DraftKings",
+    "best_home_book": "MyBookie.ag",
     "best_home_ml": -157.0,
     "books": 9,
     "home_ml": -160.0,
@@ -9790,25 +9803,54 @@
     "spread": 3.0,
     "spread_price_away": -110.0,
     "spread_price_books": 9,
-    "spread_price_home": -110.0,
+    "spread_price_home": -109.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 45.5,
-    "total_price_books": 6,
+    "total": 44.5,
+    "total_price_books": 9,
     "total_price_missing": null,
-    "total_price_over": -114.0,
+    "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -105.5
+    "total_price_under": -110.0
    },
    "market_prob": 0.594257,
    "market_source": "the-odds-api",
    "market_spread": 3.0,
-   "market_total": 45.5,
+   "market_total": 44.5,
    "model_prob": 0.542963,
    "model_spread": 1.478238,
-   "model_total": 48.521794,
+   "model_total": 48.569749,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/eagles-want-to-re-sign-dl-moro-ojomo",
+     "players": [
+      "Jordan Davis"
+     ],
+     "published": "2026-12-03T23:44:56Z",
+     "source": "Pro Football Rumors",
+     "summary": "Rebuffing trade interest in Moro Ojomo at the deadline, the Eagles instead made the rare move of trading a player (Jordan Davis) who had ...",
+     "teams": [],
+     "title": "Eagles Want To Re-Sign DL Moro Ojomo"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/parker-washington-bhayshul-tuten-remain-out-of-jaguars-practice",
+     "players": [
+      "Bhayshul Tuten",
+      "Parker Washington"
+     ],
+     "published": "2026-12-03T21:03:04Z",
+     "source": "ProFootballTalk",
+     "summary": "The Jaguars remained without wide receiver Parker Washington and running back Bhayshul Tuten at practice on Thursday.",
+     "teams": [
+      "JAX"
+     ],
+     "title": "Parker Washington, Bhayshul Tuten remain out of Jaguars practice"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -9900,38 +9942,6 @@
       "CHI"
      ],
      "title": "Bears optimistic that Coby Bryant will play this season"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bears-open-21-day-practice-window-for-te-hayden-large",
-     "players": [
-      "Hayden Large"
-     ],
-     "published": "2026-12-01T19:02:37Z",
-     "source": "ProFootballTalk",
-     "summary": "The Bears are getting some help back at tight end.",
-     "teams": [
-      "CHI"
-     ],
-     "title": "Bears open 21-day practice window for TE Hayden Large"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-01T05:57:10Z",
-     "link": "https://www.profootballrumors.com/2026/11/jaguars-cb-jarrian-jones-out-for-season",
-     "players": [
-      "Anton Harrison",
-      "Jarrian Jones",
-      "Walker Little"
-     ],
-     "published": "2026-11-30T22:25:07Z",
-     "source": "Pro Football Rumors",
-     "summary": "Already down starting left tackle Anton Harrison for the season, the Jaguars\u2019 fears about Walker Little have been confirmed. The team\u2019s replacement LT will ...",
-     "teams": [
-      "JAX"
-     ],
-     "title": "Jaguars CB Jarrian Jones Out For Season"
     }
    ],
    "pick": "CHI",
@@ -10042,8 +10052,8 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 3.021794,
-    "line": 45.5,
+    "edge": 4.069749,
+    "line": 44.5,
     "side": "OVER"
    },
    "week": 13
@@ -10128,21 +10138,21 @@
      "name": "DJ Uiagalelei",
      "position": "QB",
      "status": "active",
-     "yards": 179.558049
+     "yards": 182.102695
     },
     "receiving": {
      "gsis_id": "00-0039915",
      "name": "Ladd McConkey",
      "position": "WR",
      "status": "active",
-     "yards": 35.434628
+     "yards": 35.547522
     },
     "rushing": {
      "gsis_id": "00-0040666",
      "name": "Omarion Hampton",
      "position": "RB",
      "status": "active",
-     "yards": 53.543902
+     "yards": 53.647894
     }
    },
    "away_name": "Los Angeles Chargers",
@@ -10180,8 +10190,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 35.434628,
-       "rush_yds": 0.000503
+       "rec_yds": 35.547522,
+       "rush_yds": 0.000637
       },
       "rank": 1,
       "reason": null,
@@ -10196,8 +10206,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 35.391519,
-       "rush_yds": 0.048844
+       "rec_yds": 35.507455,
+       "rush_yds": 0.050187
       },
       "rank": 2,
       "reason": null,
@@ -10212,8 +10222,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 23.121012,
-       "rush_yds": 0.120347
+       "rec_yds": 23.245753,
+       "rush_yds": 0.121897
       },
       "rank": 3,
       "reason": null,
@@ -10263,11 +10273,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.307804,
+     "prob": 0.315214,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 6.150739,
-      "rush_yds": 53.543902
+      "rec_yds": 6.280815,
+      "rush_yds": 53.647894
      },
      "status": "active",
      "tds_season": 5
@@ -10302,11 +10312,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.194337,
+     "prob": 0.198724,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 35.434628,
-      "rush_yds": 0.000503
+      "rec_yds": 35.547522,
+      "rush_yds": 0.000637
      },
      "status": "active",
      "tds_season": 3
@@ -10341,11 +10351,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.159308,
+     "prob": 0.163079,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 7.332937,
-      "rush_yds": 15.194955
+      "rec_yds": 7.439168,
+      "rush_yds": 15.235689
      },
      "status": "active",
      "tds_season": 2
@@ -10383,7 +10393,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.307804,
+     "prob": 0.315214,
      "rank": 1,
      "status": "active",
      "tds_season": 5
@@ -10419,7 +10429,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.194337,
+     "prob": 0.198724,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -10455,7 +10465,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.159308,
+     "prob": 0.163079,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -10491,7 +10501,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.155102,
+     "prob": 0.158806,
      "rank": 4,
      "status": "active",
      "tds_season": 0
@@ -10527,7 +10537,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.149716,
+     "prob": 0.152612,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -10563,7 +10573,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.141846,
+     "prob": 0.144722,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -10599,7 +10609,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.110442,
+     "prob": 0.112933,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -10635,7 +10645,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.104842,
+     "prob": 0.106952,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -10671,7 +10681,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.096303,
+     "prob": 0.098294,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -10707,7 +10717,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.087164,
+     "prob": 0.088837,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -10743,7 +10753,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.084165,
+     "prob": 0.08565,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -10779,7 +10789,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.080301,
+     "prob": 0.081905,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -10815,7 +10825,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.070593,
+     "prob": 0.071959,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -10851,7 +10861,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.069152,
+     "prob": 0.070441,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -10887,7 +10897,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.047242,
+     "prob": 0.048123,
      "rank": 15,
      "status": "active",
      "tds_season": 1
@@ -11050,21 +11060,21 @@
      "name": "Baker Mayfield",
      "position": "QB",
      "status": "active",
-     "yards": 217.157118
+     "yards": 218.097219
     },
     "receiving": {
      "gsis_id": "00-0040129",
      "name": "Emeka Egbuka",
      "position": "WR",
      "status": "active",
-     "yards": 46.697362
+     "yards": 46.824767
     },
     "rushing": {
      "gsis_id": "00-0039361",
      "name": "Bucky Irving",
      "position": "RB",
      "status": "active",
-     "yards": 82.762062
+     "yards": 82.708329
     }
    },
    "home_name": "Tampa Bay Buccaneers",
@@ -11102,8 +11112,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 14.707242,
-       "rush_yds": 0.281473
+       "rec_yds": 14.778781,
+       "rush_yds": 0.278348
       },
       "rank": 1,
       "reason": null,
@@ -11118,8 +11128,8 @@
       "position": "RB",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 12.650379,
-       "rush_yds": 82.762062
+       "rec_yds": 12.716733,
+       "rush_yds": 82.708329
       },
       "rank": 2,
       "reason": null,
@@ -11134,8 +11144,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 21.156393,
-       "rush_yds": 0.063174
+       "rec_yds": 21.242177,
+       "rush_yds": 0.061698
       },
       "rank": 3,
       "reason": null,
@@ -11144,7 +11154,7 @@
      }
     ]
    },
-   "home_prob": 0.717888,
+   "home_prob": 0.704038,
    "home_qb": {
     "change": false,
     "id": "00-0034855",
@@ -11189,8 +11199,8 @@
      "prob": 0.605595,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 12.650379,
-      "rush_yds": 82.762062
+      "rec_yds": 12.716733,
+      "rush_yds": 82.708329
      },
      "status": "active",
      "tds_season": 11
@@ -11228,8 +11238,8 @@
      "prob": 0.313308,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 46.697362,
-      "rush_yds": 0.306875
+      "rec_yds": 46.824767,
+      "rush_yds": 0.303611
      },
      "status": "active",
      "tds_season": 4
@@ -11267,8 +11277,8 @@
      "prob": 0.226805,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 36.265147,
-      "rush_yds": 0.610836
+      "rec_yds": 36.377434,
+      "rush_yds": 0.606228
      },
      "status": "active",
      "tds_season": 0
@@ -11782,40 +11792,85 @@
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": 250.0,
-    "best_away_book": "BetRivers",
-    "best_away_ml": 255.0,
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": 237.0,
+    "best_away_book": "FanDuel",
+    "best_away_ml": 245.0,
     "best_home_book": "BetUS",
-    "best_home_ml": -290.0,
+    "best_home_ml": -280.0,
     "books": 9,
-    "home_ml": -308.0,
-    "home_prob": 0.725437,
+    "home_ml": -290.0,
+    "home_prob": 0.714766,
     "opening_spread": 5.5,
     "opening_total": 40.5,
     "source": "the-odds-api",
-    "spread": 6.5,
-    "spread_price_away": -110.0,
-    "spread_price_books": 9,
+    "spread": 6.0,
+    "spread_price_away": -109.5,
+    "spread_price_books": 8,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 40.5,
-    "total_price_books": 9,
+    "total": 41.0,
+    "total_price_books": 4,
     "total_price_missing": null,
-    "total_price_over": -110.0,
+    "total_price_over": -114.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -110.0
+    "total_price_under": -105.0
    },
-   "market_prob": 0.725437,
+   "market_prob": 0.714766,
    "market_source": "the-odds-api",
-   "market_spread": 6.5,
-   "market_total": 40.5,
+   "market_spread": 6.0,
+   "market_total": 41.0,
    "model_prob": 0.739489,
    "model_spread": 7.969691,
-   "model_total": 40.175428,
+   "model_total": 40.223383,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/bucs-olb-yaya-diaby-to-seek-20mm-per-year-on-next-deal",
+     "players": [
+      "YaYa Diaby"
+     ],
+     "published": "2026-12-04T03:25:56Z",
+     "source": "Pro Football Rumors",
+     "summary": "Seventeen edge defenders are currently earning between $20MM and $50MM per season. Buccaneers impending free agent YaYa Diaby hopes to join that group in ...",
+     "teams": [
+      "TB"
+     ],
+     "title": "Bucs OLB YaYa Diaby To Seek $20MM Per Year On Next Deal?"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/justin-herbert-upgraded-to-full-participant-thursday",
+     "players": [
+      "Justin Herbert"
+     ],
+     "published": "2026-12-03T22:20:27Z",
+     "source": "ProFootballTalk",
+     "summary": "Chargers quarterback Justin Herbert returned to full participation in Thursday's practice, moving him a step closer to clearing concussion protocol.",
+     "teams": [
+      "LAC"
+     ],
+     "title": "Justin Herbert upgraded to full participant Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/chargers-olb-tuli-tuipulotu-likely-to-hit-market",
+     "players": [
+      "Tuli Tuipulotu"
+     ],
+     "published": "2026-12-03T20:39:40Z",
+     "source": "Pro Football Rumors",
+     "summary": "As the Chargers enter the homestretch of perhaps the most disappointing season in franchise history, they have some decisions to make in the near ...",
+     "teams": [
+      "LAC"
+     ],
+     "title": "Bolts\u2019 Tuli Tuipulotu Likely To Hit Market?"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -11850,12 +11905,12 @@
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/justin-herbert-returns-to-practice-as-a-limited-participant",
+     "link": "https://sports.yahoo.com/nfl/articles/justin-herbert-returns-practice-limited-233249733.html",
      "players": [
       "Justin Herbert"
      ],
      "published": "2026-12-02T23:32:49Z",
-     "source": "ProFootballTalk",
+     "source": "Yahoo Sports",
      "summary": "Chargers quarterback Justin Herbert is moving closer to clearing the concussion protocol.",
      "teams": [
       "LAC"
@@ -11889,60 +11944,15 @@
      "summary": "Mayfield has been one of the NFL's worst starters this season but will remain in the role",
      "teams": [],
      "title": "Will Bucs stick with Baker Mayfield as starter? QB cites field conditions for 'MNF' struggles"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-01T05:57:10Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bucky-irving-opens-second-half-with-69-yard-touchdown-run",
-     "players": [
-      "Bucky Irving"
-     ],
-     "published": "2026-12-01T03:05:50Z",
-     "source": "ProFootballTalk",
-     "summary": "The Panthers led the Buccaneers 17-0 with fewer than 30 seconds remaining in the first half.",
-     "teams": [
-      "TB"
-     ],
-     "title": "Bucky Irving opens second half with 69-yard touchdown run"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-01T05:57:10Z",
-     "link": "https://www.profootballrumors.com/2026/11/chargers-claim-rb-jaleel-mclaughlin",
-     "players": [
-      "Jaleel McLaughlin"
-     ],
-     "published": "2026-12-01T01:31:35Z",
-     "source": "Pro Football Rumors",
-     "summary": "Jaleel McLaughlin may finish his fourth season back in the AFC West. The former Broncos running back, waived by the Browns on Saturday, is ...",
-     "teams": [
-      "LAC"
-     ],
-     "title": "Chargers Claim RB Jaleel McLaughlin"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-01T05:57:10Z",
-     "link": "https://sports.yahoo.com/nfl/articles/chargers-rb-kimani-vidal-miss-002459752.html",
-     "players": [
-      "Kimani Vidal"
-     ],
-     "published": "2026-12-01T00:24:59Z",
-     "source": "Yahoo Sports",
-     "summary": "Chargers running back Kimani Vidal will miss multiple weeks with a knee injury.",
-     "teams": [
-      "LAC"
-     ],
-     "title": "Chargers RB Kimani Vidal will miss a couple weeks with sprained knee"
     }
    ],
    "pick": "TB",
-   "pick_prob": 0.717888,
+   "pick_prob": 0.704038,
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
-    "edge": 1.469691,
-    "line": -6.5,
+    "edge": 1.969691,
+    "line": -6.0,
     "team": "TB"
    },
    "stadium": "Raymond James Stadium",
@@ -11976,11 +11986,11 @@
    "tickets": [
     {
      "built": true,
-     "chance": 0.43475,
+     "chance": 0.426362,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 1.955473,
+     "est_payout": 1.985222,
      "est_payout_reason": null,
      "kind": "small",
      "legs": [
@@ -12007,9 +12017,9 @@
        "team": "TB"
       },
       {
-       "american": -308.0,
-       "chance": 0.717888,
-       "decimal": 1.324675,
+       "american": -290.0,
+       "chance": 0.704038,
+       "decimal": 1.344828,
        "est": true,
        "key": "WIN:TB",
        "kind": "WIN",
@@ -12020,7 +12030,7 @@
       }
      ],
      "pick": "TB",
-     "pick_prob": 0.717888,
+     "pick_prob": 0.704038,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -12036,18 +12046,18 @@
      "kind": "rookie",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.717888,
+     "pick_prob": 0.704038,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.217375,
+     "chance": 0.217367,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 3.733176,
+     "est_payout": 3.726644,
      "est_payout_reason": null,
      "kind": "medium",
      "legs": [
@@ -12074,9 +12084,9 @@
        "team": "TB"
       },
       {
-       "american": -308.0,
-       "chance": 0.717888,
-       "decimal": 1.324675,
+       "american": -290.0,
+       "chance": 0.704038,
+       "decimal": 1.344828,
        "est": true,
        "key": "WIN:TB",
        "kind": "WIN",
@@ -12086,21 +12096,21 @@
        "team": "TB"
       },
       {
-       "american": -110.0,
-       "chance": 0.5,
-       "decimal": 1.909091,
+       "american": -114.0,
+       "chance": 0.509817,
+       "decimal": 1.877193,
        "est": true,
        "key": "TOTAL:OVER",
        "kind": "TOTAL",
-       "label": "Over 40.5",
-       "line": 40.5,
+       "label": "Over 41",
+       "line": 41.0,
        "price_missing": null,
        "price_source": "the-odds-api",
        "side": "OVER"
       }
      ],
      "pick": "TB",
-     "pick_prob": 0.717888,
+     "pick_prob": 0.704038,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -12116,7 +12126,7 @@
      "kind": "large",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.717888,
+     "pick_prob": 0.704038,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -12127,8 +12137,8 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 0.324572,
-    "line": 40.5,
+    "edge": 0.776617,
+    "line": 41.0,
     "side": "UNDER"
    },
    "week": 13
@@ -12223,21 +12233,21 @@
      "name": "Brock Purdy",
      "position": "QB",
      "status": "active",
-     "yards": 240.970759
+     "yards": 241.923718
     },
     "receiving": {
      "gsis_id": "00-0033288",
      "name": "George Kittle",
      "position": "TE",
      "status": "active",
-     "yards": 52.504101
+     "yards": 52.509825
     },
     "rushing": {
      "gsis_id": "00-0033280",
      "name": "Christian McCaffrey",
      "position": "RB",
      "status": "active",
-     "yards": 44.537564
+     "yards": 44.600182
     }
    },
    "away_name": "San Francisco 49ers",
@@ -12274,9 +12284,9 @@
       "name": "Brock Purdy",
       "position": "QB",
       "proj": {
-       "pass_yds": 240.970759,
+       "pass_yds": 241.923718,
        "rec_yds": null,
-       "rush_yds": 11.868464
+       "rush_yds": 11.875424
       },
       "rank": 1,
       "reason": null,
@@ -12291,7 +12301,7 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 47.231594,
+       "rec_yds": 47.235895,
        "rush_yds": 0.0
       },
       "rank": 2,
@@ -12307,8 +12317,8 @@
       "position": "RB",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 34.630881,
-       "rush_yds": 44.537564
+       "rec_yds": 34.70493,
+       "rush_yds": 44.600182
       },
       "rank": 3,
       "reason": null,
@@ -12358,11 +12368,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.549923,
+     "prob": 0.554007,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 34.630881,
-      "rush_yds": 44.537564
+      "rec_yds": 34.70493,
+      "rush_yds": 44.600182
      },
      "status": "active",
      "tds_season": 15
@@ -12397,10 +12407,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.380859,
+     "prob": 0.383793,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 52.504101,
+      "rec_yds": 52.509825,
       "rush_yds": null
      },
      "status": "active",
@@ -12436,10 +12446,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.333628,
+     "prob": 0.33646,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 47.231594,
+      "rec_yds": 47.235895,
       "rush_yds": 0.0
      },
      "status": "active",
@@ -12478,7 +12488,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.549923,
+     "prob": 0.554007,
      "rank": 1,
      "status": "active",
      "tds_season": 15
@@ -12514,7 +12524,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.380859,
+     "prob": 0.383793,
      "rank": 2,
      "status": "active",
      "tds_season": 8
@@ -12550,7 +12560,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.333628,
+     "prob": 0.33646,
      "rank": 3,
      "status": "active",
      "tds_season": 4
@@ -12586,7 +12596,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.325418,
+     "prob": 0.328091,
      "rank": 4,
      "status": "active",
      "tds_season": 5
@@ -12622,7 +12632,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.211764,
+     "prob": 0.213548,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -12658,7 +12668,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.192461,
+     "prob": 0.194202,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -12694,7 +12704,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.155821,
+     "prob": 0.156968,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -12730,7 +12740,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.1534,
+     "prob": 0.154424,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -12766,7 +12776,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.117666,
+     "prob": 0.118529,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -12802,7 +12812,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.083018,
+     "prob": 0.083581,
      "rank": 10,
      "status": "active",
      "tds_season": 2
@@ -12838,7 +12848,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.077363,
+     "prob": 0.077957,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -12874,7 +12884,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.077255,
+     "prob": 0.077772,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -12910,7 +12920,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.060698,
+     "prob": 0.061082,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -13109,21 +13119,21 @@
      "name": "J.J. McCarthy",
      "position": "QB",
      "status": "active",
-     "yards": 215.026711
+     "yards": 214.067032
     },
     "receiving": {
      "gsis_id": "00-0039337",
      "name": "Malik Nabers",
      "position": "WR",
      "status": "active",
-     "yards": 67.077972
+     "yards": 67.08047
     },
     "rushing": {
      "gsis_id": "00-0040715",
      "name": "Cam Skattebo",
      "position": "RB",
      "status": "active",
-     "yards": 46.570502
+     "yards": 46.504961
     }
    },
    "home_name": "New York Giants",
@@ -13161,7 +13171,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 45.587972,
+       "rec_yds": 45.58338,
        "rush_yds": null
       },
       "rank": 1,
@@ -13188,8 +13198,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 43.994952,
-       "rush_yds": 0.050205
+       "rec_yds": 43.991817,
+       "rush_yds": 0.049016
       },
       "rank": 3,
       "reason": null,
@@ -13198,7 +13208,7 @@
      }
     ]
    },
-   "home_prob": 0.281779,
+   "home_prob": 0.268793,
    "home_qb": {
     "change": false,
     "id": "00-0039923",
@@ -13240,11 +13250,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.338276,
+     "prob": 0.334595,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 11.963752,
-      "rush_yds": 46.570502
+      "rec_yds": 11.91109,
+      "rush_yds": 46.504961
      },
      "status": "active",
      "tds_season": 4
@@ -13279,11 +13289,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.303173,
+     "prob": 0.299982,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 67.077972,
-      "rush_yds": 0.002761
+      "rec_yds": 67.08047,
+      "rush_yds": 0.002429
      },
      "status": "active",
      "tds_season": 3
@@ -13318,11 +13328,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.272467,
+     "prob": 0.269893,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 43.994952,
-      "rush_yds": 0.050205
+      "rec_yds": 43.991817,
+      "rush_yds": 0.049016
      },
      "status": "active",
      "tds_season": 2
@@ -13360,7 +13370,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.338276,
+     "prob": 0.334595,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -13396,7 +13406,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.303173,
+     "prob": 0.299982,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -13432,7 +13442,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.272467,
+     "prob": 0.269893,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -13468,7 +13478,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.268335,
+     "prob": 0.265877,
      "rank": 4,
      "status": "active",
      "tds_season": 7
@@ -13504,7 +13514,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.150041,
+     "prob": 0.148507,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -13540,7 +13550,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.131552,
+     "prob": 0.130422,
      "rank": 6,
      "status": "active",
      "tds_season": 0
@@ -13576,7 +13586,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.108231,
+     "prob": 0.107186,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -13612,7 +13622,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.096716,
+     "prob": 0.095939,
      "rank": 8,
      "status": "active",
      "tds_season": 3
@@ -13648,7 +13658,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.082835,
+     "prob": 0.082152,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -13684,44 +13694,8 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075936,
+     "prob": 0.07532,
      "rank": 10,
-     "status": "active",
-     "tds_season": 0
-    },
-    {
-     "games_season": 0,
-     "group": "1-3",
-     "gsis_id": "00-0038998",
-     "meters": {
-      "rest": {
-       "n": 0,
-       "no_td": 0,
-       "rate": null
-      },
-      "top3": {
-       "n": 0,
-       "rate": null,
-       "scored": 0
-      }
-     },
-     "name": "Jake Haener",
-     "position": "QB",
-     "price": {
-      "american": null,
-      "as_of": null,
-      "best_american": null,
-      "best_book": null,
-      "books": null,
-      "decimal": null,
-      "est": true,
-      "implied": null,
-      "match": null,
-      "missing": "no anytime-TD price under his name",
-      "source": null
-     },
-     "prob": 0.036134,
-     "rank": 11,
      "status": "active",
      "tds_season": 0
     },
@@ -13757,7 +13731,7 @@
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 12,
+     "rank": 11,
      "status": "active",
      "tds_season": 1
     },
@@ -13793,7 +13767,7 @@
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 13,
+     "rank": 12,
      "status": "active",
      "tds_season": 0
     },
@@ -13829,7 +13803,7 @@
       "source": null
      },
      "prob": null,
-     "rank": 14,
+     "rank": 13,
      "status": "active",
      "tds_season": 0
     },
@@ -13865,7 +13839,7 @@
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 15,
+     "rank": 14,
      "status": "active",
      "tds_season": 0
     },
@@ -13901,47 +13875,126 @@
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 16,
+     "rank": 15,
      "status": "active",
      "tds_season": 0
     }
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": -285.0,
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": -300.0,
     "best_away_book": "BetRivers",
     "best_away_ml": -278.0,
     "best_home_book": "FanDuel",
-    "best_home_ml": 245.0,
+    "best_home_ml": 260.0,
     "books": 9,
-    "home_ml": 235.0,
-    "home_prob": 0.287367,
+    "home_ml": 245.0,
+    "home_prob": 0.278746,
     "opening_spread": -6.5,
     "opening_total": 47.5,
     "source": "the-odds-api",
-    "spread": -6.0,
-    "spread_price_away": -114.0,
-    "spread_price_books": 5,
+    "spread": -6.5,
+    "spread_price_away": -113.0,
+    "spread_price_books": 9,
     "spread_price_home": -105.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 46.0,
-    "total_price_books": 5,
+    "total_price_books": 3,
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
     "total_price_under": -110.0
    },
-   "market_prob": 0.287367,
+   "market_prob": 0.278746,
    "market_source": "the-odds-api",
-   "market_spread": -6.0,
+   "market_spread": -6.5,
    "market_total": 46.0,
    "model_prob": 0.336943,
    "model_spread": -4.606798,
-   "model_total": 48.746175,
+   "model_total": 48.79413,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/von-miller-ive-got-some-gas-left-in-the-tank",
+     "players": [
+      "Von Miller"
+     ],
+     "published": "2026-12-04T01:51:09Z",
+     "source": "ProFootballTalk",
+     "summary": "Von Miller didn't ask the Cowboys for his release and was surprised when they did Tuesday, but it worked out for the edge rusher.",
+     "teams": [],
+     "title": "Von Miller: I've got some gas left in the tank"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/deforest-buckner-returns-to-49ers-practice-brock-purdy-limited-again",
+     "players": [
+      "Brock Purdy",
+      "DeForest Buckner"
+     ],
+     "published": "2026-12-03T22:58:03Z",
+     "source": "ProFootballTalk",
+     "summary": "49ers defensive tackle DeForest Buckner was able to get on the field Thursday.",
+     "teams": [
+      "SF"
+     ],
+     "title": "DeForest Buckner returns to 49ers practice, Brock Purdy limited again"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/mac-jones-dealing-with-ankle-injury-latest-on-brock-purdy-dezhaun-stribling",
+     "players": [
+      "Brock Purdy",
+      "Mac Jones"
+     ],
+     "published": "2026-12-03T22:54:31Z",
+     "source": "Pro Football Rumors",
+     "summary": "Mac Jones came through once again in a fill-in spot for the 49ers, leading the team to a comeback win over the defending Super ...",
+     "teams": [
+      "SF"
+     ],
+     "title": "Mac Jones Dealing With Ankle Injury; Latest On Brock Purdy, De\u2019Zhaun Stribling"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/giants-practiced-without-malik-nabers-abdul-carter-cam-skattebo-again-on-thursday",
+     "players": [
+      "Abdul Carter",
+      "Cam Skattebo",
+      "Malik Nabers"
+     ],
+     "published": "2026-12-03T22:18:16Z",
+     "source": "ProFootballTalk",
+     "summary": "There was no change in status for three Giants stars on Thursday's injury report.",
+     "teams": [
+      "NYG"
+     ],
+     "title": "Giants practiced without Malik Nabers, Abdul Carter, Cam Skattebo again on Thursday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.cbssports.com/nfl/news/giants-kayvon-thibodeaux-49ers-kyle-juszczyk-target-on-back-complaining-trash-talk-nick-emmanwori/",
+     "players": [
+      "Kayvon Thibodeaux",
+      "Kyle Juszczyk"
+     ],
+     "published": "2026-12-03T16:02:50Z",
+     "source": "CBS Sports",
+     "summary": "Thibodeaux says Juszczyk violated a 'code.' Now, players know how to get under his skin",
+     "teams": [
+      "NYG",
+      "SF"
+     ],
+     "title": "Giants' Kayvon Thibodeaux says 49ers' Kyle Juszczyk put target on his back by complaining about trash talk"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -13989,90 +14042,15 @@
       "SF"
      ],
      "title": "Giants facing mounting injury concerns ahead of tough 49ers test"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://sports.yahoo.com/nfl/articles/kyle-shanahan-ids-date-49ers-011120599.html",
-     "players": [
-      "De'Zhaun Stribling"
-     ],
-     "published": "2026-12-03T01:11:20Z",
-     "source": "Yahoo Sports",
-     "summary": "For the first time since De'Zhaun Stribling tore the deltoid ligament in his foot in his debut game, Shanahan provided a potential timeline for the 33rd overall pick to get back on the field.",
-     "teams": [
-      "SF"
-     ],
-     "title": "Kyle Shanahan IDs date 49ers could boost WR corps with injured rookie"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.cbssports.com/nfl/news/nfl-week-13-injury-updates-chiefs-kenneth-walker-iii-returns/",
-     "players": [
-      "Brock Purdy"
-     ],
-     "published": "2026-12-03T00:59:21Z",
-     "source": "CBS Sports",
-     "summary": "Get the latest Week 13 injury updates on Kenneth Walker III, Brock Purdy, Joe Burrow, Will Anderson Jr. and other notable NFL players",
-     "teams": [
-      "SF"
-     ],
-     "title": "NFL Week 13 injury update: Chiefs' Kenneth Walker III returns vs. Rams; 49ers' Brock Purdy practices"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.profootballrumors.com/2026/12/mutual-extension-interest-between-49ers-dt-deforest-buckner",
-     "players": [
-      "DeForest Buckner"
-     ],
-     "published": "2026-12-03T00:36:38Z",
-     "source": "Pro Football Rumors",
-     "summary": "DeForest Buckner was part of the 49ers\u2019 Week 12 pass-rush onslaught against the Seahawks, registering 1.5 of the team\u2019s nine sacks. That nine-sack total ...",
-     "teams": [
-      "SF"
-     ],
-     "title": "Mutual Extension Interest Between 49ers, DT DeForest Buckner"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.cbssports.com/nfl/news/giants-claim-von-miller-off-waivers/",
-     "players": [
-      "Von Miller"
-     ],
-     "published": "2026-12-02T22:49:27Z",
-     "source": "CBS Sports",
-     "summary": "The Giants add a future Hall of Famer to their NFC East division title push",
-     "teams": [
-      "NYG"
-     ],
-     "title": "Giants claim Von Miller off waivers; Future Hall of Famer joins NFC East leader to bolster pass rush"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/giants-claim-von-miller-off-waivers",
-     "players": [
-      "Von Miller"
-     ],
-     "published": "2026-12-02T22:07:18Z",
-     "source": "ProFootballTalk",
-     "summary": "Miller, the veteran pass rusher, is a Giant today, after he was cut by the Cowboys yesterday.",
-     "teams": [
-      "NYG"
-     ],
-     "title": "Giants claim Von Miller off waivers"
     }
    ],
    "pick": "SF",
-   "pick_prob": 0.718221,
+   "pick_prob": 0.731207,
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
-    "edge": 1.393202,
-    "line": 6.0,
+    "edge": 1.893202,
+    "line": 6.5,
     "team": "NYG"
    },
    "stadium": "MetLife Stadium",
@@ -14106,11 +14084,11 @@
    "tickets": [
     {
      "built": true,
-     "chance": 0.394966,
+     "chance": 0.405094,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 1.896686,
+     "est_payout": 1.872054,
      "est_payout_reason": null,
      "kind": "small",
      "legs": [
@@ -14119,7 +14097,7 @@
        "best_american": -245.0,
        "best_book": "DraftKings",
        "books": 2,
-       "chance": 0.549923,
+       "chance": 0.554007,
        "decimal": 1.40404,
        "est": true,
        "gsis_id": "00-0033280",
@@ -14137,9 +14115,9 @@
        "team": "SF"
       },
       {
-       "american": -285.0,
-       "chance": 0.718221,
-       "decimal": 1.350877,
+       "american": -300.0,
+       "chance": 0.731207,
+       "decimal": 1.333333,
        "est": true,
        "key": "WIN:SF",
        "kind": "WIN",
@@ -14150,7 +14128,7 @@
       }
      ],
      "pick": "SF",
-     "pick_prob": 0.718221,
+     "pick_prob": 0.731207,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -14166,18 +14144,18 @@
      "kind": "rookie",
      "legs": [],
      "pick": "SF",
-     "pick_prob": 0.718221,
+     "pick_prob": 0.731207,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.197483,
+     "chance": 0.202547,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 3.620946,
+     "est_payout": 3.573921,
      "est_payout_reason": null,
      "kind": "medium",
      "legs": [
@@ -14186,7 +14164,7 @@
        "best_american": -245.0,
        "best_book": "DraftKings",
        "books": 2,
-       "chance": 0.549923,
+       "chance": 0.554007,
        "decimal": 1.40404,
        "est": true,
        "gsis_id": "00-0033280",
@@ -14204,9 +14182,9 @@
        "team": "SF"
       },
       {
-       "american": -285.0,
-       "chance": 0.718221,
-       "decimal": 1.350877,
+       "american": -300.0,
+       "chance": 0.731207,
+       "decimal": 1.333333,
        "est": true,
        "key": "WIN:SF",
        "kind": "WIN",
@@ -14230,7 +14208,7 @@
       }
      ],
      "pick": "SF",
-     "pick_prob": 0.718221,
+     "pick_prob": 0.731207,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -14246,7 +14224,7 @@
      "kind": "large",
      "legs": [],
      "pick": "SF",
-     "pick_prob": 0.718221,
+     "pick_prob": 0.731207,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -14257,7 +14235,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 2.746175,
+    "edge": 2.79413,
     "line": 46.0,
     "side": "OVER"
    },
@@ -14343,21 +14321,21 @@
      "name": "Jayden Daniels",
      "position": "QB",
      "status": "active",
-     "yards": 220.231251
+     "yards": 213.483512
     },
     "receiving": {
      "gsis_id": "00-0031588",
      "name": "Stefon Diggs",
      "position": "WR",
      "status": "active",
-     "yards": 42.545761
+     "yards": 42.1657
     },
     "rushing": {
      "gsis_id": "00-0040242",
      "name": "Jacory Croskey-Merritt",
      "position": "RB",
      "status": "active",
-     "yards": 36.829612
+     "yards": 36.739275
     }
    },
    "away_name": "Washington Commanders",
@@ -14395,8 +14373,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 42.432956,
-       "rush_yds": 0.06283
+       "rec_yds": 42.042968,
+       "rush_yds": 0.062665
       },
       "rank": 1,
       "reason": null,
@@ -14410,9 +14388,9 @@
       "name": "Jayden Daniels",
       "position": "QB",
       "proj": {
-       "pass_yds": 220.231251,
+       "pass_yds": 213.483512,
        "rec_yds": null,
-       "rush_yds": 24.483841
+       "rush_yds": 24.50537
       },
       "rank": 2,
       "reason": null,
@@ -14427,13 +14405,13 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 42.545761,
+       "rec_yds": 42.1657,
        "rush_yds": 0.0
       },
       "rank": 3,
       "reason": null,
       "status": "active",
-      "value": 13.605171
+      "value": 13.605168
      }
     ]
    },
@@ -14478,11 +14456,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.373627,
+     "prob": 0.360141,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 4.6944,
-      "rush_yds": 36.829612
+      "rec_yds": 4.456587,
+      "rush_yds": 36.739275
      },
      "status": "active",
      "tds_season": 5
@@ -14517,10 +14495,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.264831,
+     "prob": 0.255098,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 42.545761,
+      "rec_yds": 42.1657,
       "rush_yds": 0.0
      },
      "status": "active",
@@ -14556,11 +14534,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.256026,
+     "prob": 0.247274,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 42.432956,
-      "rush_yds": 0.06283
+      "rec_yds": 42.042968,
+      "rush_yds": 0.062665
      },
      "status": "active",
      "tds_season": 2
@@ -14598,7 +14576,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.373627,
+     "prob": 0.360141,
      "rank": 1,
      "status": "active",
      "tds_season": 5
@@ -14634,7 +14612,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.264831,
+     "prob": 0.255098,
      "rank": 2,
      "status": "active",
      "tds_season": 6
@@ -14670,7 +14648,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.256026,
+     "prob": 0.247274,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -14706,7 +14684,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.210055,
+     "prob": 0.202146,
      "rank": 4,
      "status": "active",
      "tds_season": 0
@@ -14742,7 +14720,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.205464,
+     "prob": 0.198046,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -14778,7 +14756,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.198622,
+     "prob": 0.190687,
      "rank": 6,
      "status": "active",
      "tds_season": 0
@@ -14814,7 +14792,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.191985,
+     "prob": 0.185916,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -14850,7 +14828,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.155743,
+     "prob": 0.150637,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -14886,7 +14864,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.14453,
+     "prob": 0.140233,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -14922,7 +14900,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.074171,
+     "prob": 0.07213,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -14958,7 +14936,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.071434,
+     "prob": 0.069332,
      "rank": 11,
      "status": "active",
      "tds_season": 1
@@ -14994,7 +14972,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.071361,
+     "prob": 0.069216,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -15229,21 +15207,21 @@
      "name": "Cam Ward",
      "position": "QB",
      "status": "active",
-     "yards": 217.498555
+     "yards": 212.766786
     },
     "receiving": {
      "gsis_id": "00-0041438",
      "name": "Carnell Tate",
      "position": "WR",
      "status": "active",
-     "yards": 64.314393
+     "yards": 63.866875
     },
     "rushing": {
      "gsis_id": "00-0035261",
      "name": "Tony Pollard",
      "position": "RB",
      "status": "active",
-     "yards": 72.597166
+     "yards": 72.554511
     }
    },
    "home_name": "Tennessee Titans",
@@ -15281,8 +15259,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 64.314393,
-       "rush_yds": 0.081369
+       "rec_yds": 63.866875,
+       "rush_yds": 0.083027
       },
       "rank": 1,
       "reason": null,
@@ -15297,7 +15275,7 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 10.932555,
+       "rec_yds": 10.734216,
        "rush_yds": 0.0
       },
       "rank": 2,
@@ -15313,8 +15291,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 22.882758,
-       "rush_yds": 0.009585
+       "rec_yds": 22.605193,
+       "rush_yds": 0.010473
       },
       "rank": 3,
       "reason": null,
@@ -15323,7 +15301,7 @@
      }
     ]
    },
-   "home_prob": 0.340902,
+   "home_prob": 0.355491,
    "home_qb": {
     "change": false,
     "id": "00-0040676",
@@ -15365,11 +15343,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.437409,
+     "prob": 0.42771,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 14.140717,
-      "rush_yds": 72.597166
+      "rec_yds": 13.802165,
+      "rush_yds": 72.554511
      },
      "status": "active",
      "tds_season": 7
@@ -15404,11 +15382,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.302955,
+     "prob": 0.297012,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 64.314393,
-      "rush_yds": 0.081369
+      "rec_yds": 63.866875,
+      "rush_yds": 0.083027
      },
      "status": "active",
      "tds_season": 2
@@ -15443,11 +15421,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.215309,
+     "prob": 0.211961,
      "proj": {
-      "pass_yds": 217.498555,
+      "pass_yds": 212.766786,
       "rec_yds": null,
-      "rush_yds": 13.516718
+      "rush_yds": 13.559201
      },
      "status": "active",
      "tds_season": 4
@@ -15485,7 +15463,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.437409,
+     "prob": 0.42771,
      "rank": 1,
      "status": "active",
      "tds_season": 7
@@ -15521,7 +15499,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.302955,
+     "prob": 0.297012,
      "rank": 2,
      "status": "active",
      "tds_season": 2
@@ -15557,7 +15535,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.215309,
+     "prob": 0.211961,
      "rank": 3,
      "status": "active",
      "tds_season": 4
@@ -15593,7 +15571,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.180005,
+     "prob": 0.176618,
      "rank": 4,
      "status": "active",
      "tds_season": 2
@@ -15629,7 +15607,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.175943,
+     "prob": 0.172497,
      "rank": 5,
      "status": "active",
      "tds_season": 1
@@ -15665,7 +15643,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.153659,
+     "prob": 0.150863,
      "rank": 6,
      "status": "active",
      "tds_season": 0
@@ -15701,7 +15679,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.1042,
+     "prob": 0.102454,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -15737,7 +15715,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.10034,
+     "prob": 0.09856,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -15773,7 +15751,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075751,
+     "prob": 0.07453,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -15809,7 +15787,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.074337,
+     "prob": 0.073105,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -15845,7 +15823,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.044426,
+     "prob": 0.043718,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -15881,7 +15859,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.040991,
+     "prob": 0.040355,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -15961,40 +15939,55 @@
    ],
    "kickoff": "2026-12-06T18:00:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": -220.0,
-    "best_away_book": "DraftKings",
-    "best_away_ml": -209.0,
-    "best_home_book": "FanDuel",
-    "best_home_ml": 188.0,
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": -210.0,
+    "best_away_book": "FanDuel",
+    "best_away_ml": -190.0,
+    "best_home_book": "BetUS",
+    "best_home_ml": 180.0,
     "books": 9,
-    "home_ml": 180.0,
-    "home_prob": 0.34188,
+    "home_ml": 171.0,
+    "home_prob": 0.351938,
     "opening_spread": -4.5,
     "opening_total": 46.5,
     "source": "the-odds-api",
-    "spread": -4.0,
-    "spread_price_away": -109.5,
-    "spread_price_books": 6,
+    "spread": -3.5,
+    "spread_price_away": -110.0,
+    "spread_price_books": 8,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 44.5,
-    "total_price_books": 7,
+    "total": 43.0,
+    "total_price_books": 5,
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
     "total_price_under": -110.0
    },
-   "market_prob": 0.34188,
+   "market_prob": 0.351938,
    "market_source": "the-odds-api",
-   "market_spread": -4.0,
-   "market_total": 44.5,
+   "market_spread": -3.5,
+   "market_total": 43.0,
    "model_prob": 0.338205,
    "model_spread": -5.025688,
-   "model_total": 46.694615,
+   "model_total": 46.74257,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/article/the-1-10-titans-shouldnt-give-up-on-cam-ward-even-with-no-1-pick-of-2027-nfl-draft-in-play-052743698.html",
+     "players": [
+      "Cam Ward"
+     ],
+     "published": "2026-12-04T05:27:43Z",
+     "source": "Yahoo Sports",
+     "summary": "He might not be the freaky, perennial-MVP type, but there's a quarterback who is developing here that a rebuilding franchise should love to continue working with. It's not a QB a team moves on from to chase the next thing.",
+     "teams": [
+      "TEN"
+     ],
+     "title": "The 1-10 Titans shouldn't give up on Cam Ward, even with No. 1 pick of 2027 NFL Draft in play"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -16100,28 +16093,15 @@
       "WAS"
      ],
      "title": "Treylon Burks questionable to return with hip injury"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-11-29T22:20:42Z",
-     "link": "https://sports.yahoo.com/fantasy/articles/best-week-12-waiver-wire-214216306.html",
-     "players": [
-      "Cam Ward"
-     ],
-     "published": "2026-11-29T21:42:16Z",
-     "source": "Yahoo Sports",
-     "summary": "Cam Ward, Joe Milton, Samaje Perine highlight the top early waiver wire fantasy football targets entering Week 13.",
-     "teams": [],
-     "title": "Best Week 12 waiver wire pickups after the Sunday early slate"
     }
    ],
    "pick": "WAS",
-   "pick_prob": 0.659098,
+   "pick_prob": 0.644509,
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
-    "edge": 1.025688,
-    "line": -4.0,
+    "edge": 1.525688,
+    "line": -3.5,
     "team": "WAS"
    },
    "stadium": "Nissan Stadium",
@@ -16157,66 +16137,15 @@
      "built": false,
      "chance": null,
      "confident": 0.65,
-     "confident_game": true,
+     "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "small",
      "legs": [],
      "pick": "WAS",
-     "pick_prob": 0.659098,
-     "reason": "no TD leg with a chance of 45% or more available",
-     "td_floor": 0.45,
-     "version": "sgp-v2"
-    },
-    {
-     "built": true,
-     "chance": 0.168746,
-     "confident": 0.65,
-     "confident_game": true,
-     "est": true,
-     "est_payout": 4.218182,
-     "est_payout_reason": null,
-     "kind": "rookie",
-     "legs": [
-      {
-       "american": 190.0,
-       "best_american": 190.0,
-       "best_book": "BetOnline.ag",
-       "books": 1,
-       "chance": 0.256026,
-       "decimal": 2.9,
-       "est": true,
-       "gsis_id": "00-0041040",
-       "implied": 0.344828,
-       "key": "TD:00-0041040",
-       "kind": "TD",
-       "label": "Antonio Williams anytime TD",
-       "name": "Antonio Williams",
-       "position": "WR",
-       "price_as_of": "2026-12-01T05:57:21Z",
-       "price_match": "exact",
-       "price_missing": null,
-       "price_source": "the-odds-api",
-       "rookie": true,
-       "team": "WAS"
-      },
-      {
-       "american": -220.0,
-       "chance": 0.659098,
-       "decimal": 1.454545,
-       "est": true,
-       "key": "WIN:WAS",
-       "kind": "WIN",
-       "label": "WAS to win",
-       "price_missing": null,
-       "price_source": "the-odds-api",
-       "team": "WAS"
-      }
-     ],
-     "pick": "WAS",
-     "pick_prob": 0.659098,
-     "reason": null,
+     "pick_prob": 0.644509,
+     "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
@@ -16224,15 +16153,31 @@
      "built": false,
      "chance": null,
      "confident": 0.65,
-     "confident_game": true,
+     "confident_game": false,
+     "est": true,
+     "est_payout": null,
+     "est_payout_reason": "no ticket",
+     "kind": "rookie",
+     "legs": [],
+     "pick": "WAS",
+     "pick_prob": 0.644509,
+     "reason": "not a confident game: the pick's chance is below 65%",
+     "td_floor": 0.45,
+     "version": "sgp-v2"
+    },
+    {
+     "built": false,
+     "chance": null,
+     "confident": 0.65,
+     "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "medium",
      "legs": [],
      "pick": "WAS",
-     "pick_prob": 0.659098,
-     "reason": "no TD leg with a chance of 45% or more available",
+     "pick_prob": 0.644509,
+     "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
@@ -16240,26 +16185,26 @@
      "built": false,
      "chance": null,
      "confident": 0.65,
-     "confident_game": true,
+     "confident_game": false,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
      "legs": [],
      "pick": "WAS",
-     "pick_prob": 0.659098,
-     "reason": "no TD leg with a chance of 45% or more available",
+     "pick_prob": 0.644509,
+     "reason": "not a confident game: the pick's chance is below 65%",
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
    ],
-   "tickets_reason": null,
+   "tickets_reason": "not a confident game: the pick's chance is below 65%",
    "tickets_v1": null,
-   "tier": "SOLID",
-   "tier_hit_rate": 0.725974,
+   "tier": "LEAN",
+   "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 2.194615,
-    "line": 44.5,
+    "edge": 3.74257,
+    "line": 43.0,
     "side": "OVER"
    },
    "week": 13
@@ -18003,7 +17948,7 @@
    ],
    "kickoff": "2026-12-06T21:05:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
+    "as_of": "2026-12-04T08:00:28Z",
     "away_ml": 945.0,
     "best_away_book": "FanDuel",
     "best_away_ml": 1100.0,
@@ -18018,11 +17963,11 @@
     "spread": 16.5,
     "spread_price_away": -108.0,
     "spread_price_books": 9,
-    "spread_price_home": -110.0,
+    "spread_price_home": -112.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 36.0,
-    "total_price_books": 4,
+    "total_price_books": 5,
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
@@ -18034,9 +17979,39 @@
    "market_total": 36.0,
    "model_prob": 0.867697,
    "model_spread": 14.150252,
-   "model_total": 39.100997,
+   "model_total": 39.148952,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/broncos-cb-jaquan-mcmillian-agree-on-extension",
+     "players": [
+      "Riley Moss"
+     ],
+     "published": "2026-12-04T05:11:11Z",
+     "source": "Pro Football Rumors",
+     "summary": "The Broncos are keeping the band together at cornerback. Not long after extending Riley Moss, the team has a deal in place with standout ...",
+     "teams": [
+      "DEN"
+     ],
+     "title": "Broncos, CB Ja\u2019Quan McMillian Agree On Extension"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.cbssports.com/nfl/news/broncos-extend-cornerback-jaquan-mcmillian-4-year-52-million-top-three-cbs-through-2029/",
+     "players": [
+      "Ja'Quan McMillian"
+     ],
+     "published": "2026-12-03T21:30:49Z",
+     "source": "CBS Sports",
+     "summary": "McMillian is the second highest-paid nickel in the NFL",
+     "teams": [
+      "DEN"
+     ],
+     "title": "Broncos extend cornerback Ja'Quan McMillian on 4-year, $52 million deal, locking in top three CBs through 2029"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -18055,12 +18030,12 @@
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/broncos-rb-rj-harvey-a-full-participant-in-his-return-to-practice",
+     "link": "https://sports.yahoo.com/nfl/articles/broncos-rb-rj-harvey-full-005549639.html",
      "players": [
       "RJ Harvey"
      ],
      "published": "2026-12-03T00:55:49Z",
-     "source": "ProFootballTalk",
+     "source": "Yahoo Sports",
      "summary": "Broncos running back RJ Harvey was a full participant in his return to practice.",
      "teams": [
       "DEN"
@@ -18126,35 +18101,6 @@
      "summary": "Joe Burrow returns to the top of the rankings after Brock Purdy's absence, while Joe Milton III surges 11 spots and Bo Nix suffers the week's steepest fall",
      "teams": [],
      "title": "NFL Week 13 QB Power Rankings: Why Joe Burrow reclaims No. 1 spot"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.rotowire.com//football/player/rj-harvey-18522",
-     "players": [
-      "RJ Harvey"
-     ],
-     "published": "2026-12-02T03:50:00Z",
-     "source": "RotoWire",
-     "summary": "Harvey (knee) practiced fully Wednesday. Visit RotoWire.com for more analysis on this update.",
-     "teams": [],
-     "title": "RJ Harvey: Logs full practice Wednesday"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://sports.yahoo.com/nfl/articles/dolphins-place-two-players-ir-011000616.html",
-     "players": [
-      "Malik Washington",
-      "Ronnie Harrison"
-     ],
-     "published": "2026-12-02T01:10:00Z",
-     "source": "Yahoo Sports",
-     "summary": "Malik Washington and Ronnie Harrison Jr. placed on injured reserve by Dolphins.",
-     "teams": [
-      "MIA"
-     ],
-     "title": "Dolphins place two players on IR"
     }
    ],
    "pick": "DEN",
@@ -18348,7 +18294,7 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 3.100997,
+    "edge": 3.148952,
     "line": 36.0,
     "side": "OVER"
    },
@@ -19391,7 +19337,7 @@
      }
     ]
    },
-   "home_prob": 0.327377,
+   "home_prob": 0.328225,
    "home_qb": {
     "change": true,
     "id": "00-0041561",
@@ -20065,21 +20011,21 @@
    ],
    "kickoff": "2026-12-06T21:05:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": -230.0,
-    "best_away_book": "BetRivers",
-    "best_away_ml": -210.0,
-    "best_home_book": "BetUS",
-    "best_home_ml": 195.0,
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": -220.0,
+    "best_away_book": "DraftKings",
+    "best_away_ml": -207.0,
+    "best_home_book": "BetRivers",
+    "best_home_ml": 190.0,
     "books": 9,
-    "home_ml": 188.0,
-    "home_prob": 0.334018,
+    "home_ml": 184.0,
+    "home_prob": 0.337909,
     "opening_spread": -3.0,
     "opening_total": 36.5,
     "source": "the-odds-api",
     "spread": -4.5,
     "spread_price_away": -110.0,
-    "spread_price_books": 9,
+    "spread_price_books": 8,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
@@ -20088,17 +20034,78 @@
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -109.0
+    "total_price_under": -110.0
    },
-   "market_prob": 0.334018,
+   "market_prob": 0.337909,
    "market_source": "the-odds-api",
    "market_spread": -4.5,
    "market_total": 38.0,
    "model_prob": 0.345009,
    "model_spread": -4.71548,
-   "model_total": 42.965918,
+   "model_total": 43.013873,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/devonta-smith-sees-limited-practice-020400711.html",
+     "players": [
+      "DeVonta Smith"
+     ],
+     "published": "2026-12-04T02:04:00Z",
+     "source": "Yahoo Sports",
+     "summary": "Eagles WR DeVonta Smith should have good chance to play in Week 13 after another limited practice",
+     "teams": [
+      "PHI"
+     ],
+     "title": "DeVonta Smith sees limited work at practice"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/carson-beck-remains-out-of-practice-jeremiyah-love-limited-in-his-return",
+     "players": [
+      "Carson Beck",
+      "Jeremiyah Love"
+     ],
+     "published": "2026-12-04T01:04:01Z",
+     "source": "ProFootballTalk",
+     "summary": "Cardinals running back Jeremiyah Love practiced for the first time on Thursday.",
+     "teams": [
+      "ARI"
+     ],
+     "title": "Carson Beck remains out of practice; Jeremiyah Love limited in his return"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/eagles-want-to-re-sign-dl-moro-ojomo",
+     "players": [
+      "Moro Ojomo"
+     ],
+     "published": "2026-12-03T23:44:56Z",
+     "source": "Pro Football Rumors",
+     "summary": "Rebuffing trade interest in Moro Ojomo at the deadline, the Eagles instead made the rare move of trading a player (Jordan Davis) who had ...",
+     "teams": [
+      "PHI"
+     ],
+     "title": "Eagles Want To Re-Sign DL Moro Ojomo"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/devonta-smith-returns-to-practice-as-a-limited-participant",
+     "players": [
+      "DeVonta Smith"
+     ],
+     "published": "2026-12-03T22:50:44Z",
+     "source": "ProFootballTalk",
+     "summary": "The Eagles had their top wide receiver back on the practice field on Thursday.",
+     "teams": [
+      "PHI"
+     ],
+     "title": "DeVonta Smith returns to practice as a limited participant"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -20159,69 +20166,10 @@
       "PHI"
      ],
      "title": "Eagles designate RB Tank Bigsby for return, sign S Cole Wisniewski to active roster"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jeremiyah-love-will-practice-wednesday-carson-beck-will-not",
-     "players": [
-      "Carson Beck",
-      "Jeremiyah Love"
-     ],
-     "published": "2026-12-02T19:06:09Z",
-     "source": "ProFootballTalk",
-     "summary": "The Cardinals will have running back Jeremiyah Love back at practice on Wednesday, but quarterback Carson Beck will remain on the sidelines due to a back injury.",
-     "teams": [
-      "ARI"
-     ],
-     "title": "Jeremiyah Love will practice Wednesday, Carson Beck will not"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.cbssports.com/nfl/news/nfl-week-13-qb-power-rankings-joe-burrow-2026/",
-     "players": [
-      "Joe Milton III"
-     ],
-     "published": "2026-12-02T13:23:34Z",
-     "source": "CBS Sports",
-     "summary": "Joe Burrow returns to the top of the rankings after Brock Purdy's absence, while Joe Milton III surges 11 spots and Bo Nix suffers the week's steepest fall",
-     "teams": [],
-     "title": "NFL Week 13 QB Power Rankings: Why Joe Burrow reclaims No. 1 spot"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.rotowire.com//football/player/devonta-smith-15406",
-     "players": [
-      "DeVonta Smith"
-     ],
-     "published": "2026-12-02T03:07:00Z",
-     "source": "RotoWire",
-     "summary": "Smith (glute/elbow) was listed as a non-participant on Wednesday's injury report for the Eagles. Visit RotoWire.com for more analysis on this update.",
-     "teams": [
-      "PHI"
-     ],
-     "title": "DeVonta Smith: Misses Wednesday's practice"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://sports.yahoo.com/nfl/articles/eagles-snap-counts-adjusting-dallas-070000271.html",
-     "players": [
-      "Dallas Goedert"
-     ],
-     "published": "2026-12-02T00:06:55Z",
-     "source": "Yahoo Sports",
-     "summary": "Here's a complete look at Eagles' snap counts from their 39-38 win over the Cowboys on Thanksgiving.",
-     "teams": [
-      "PHI"
-     ],
-     "title": "Eagles snap counts: Adjusting after Dallas Goedert left Thanksgiving game"
     }
    ],
    "pick": "PHI",
-   "pick_prob": 0.672623,
+   "pick_prob": 0.671775,
    "roof": "retractable",
    "season": 2026,
    "spread_pick": {
@@ -20269,18 +20217,18 @@
      "kind": "small",
      "legs": [],
      "pick": "PHI",
-     "pick_prob": 0.672623,
+     "pick_prob": 0.671775,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.16845,
+     "chance": 0.168237,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 5.057609,
+     "est_payout": 5.127273,
      "est_payout_reason": null,
      "kind": "rookie",
      "legs": [
@@ -20307,9 +20255,9 @@
        "team": "PHI"
       },
       {
-       "american": -230.0,
-       "chance": 0.672623,
-       "decimal": 1.434783,
+       "american": -220.0,
+       "chance": 0.671775,
+       "decimal": 1.454545,
        "est": true,
        "key": "WIN:PHI",
        "kind": "WIN",
@@ -20320,7 +20268,7 @@
       }
      ],
      "pick": "PHI",
-     "pick_prob": 0.672623,
+     "pick_prob": 0.671775,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -20336,7 +20284,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "PHI",
-     "pick_prob": 0.672623,
+     "pick_prob": 0.671775,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -20352,7 +20300,7 @@
      "kind": "large",
      "legs": [],
      "pick": "PHI",
-     "pick_prob": 0.672623,
+     "pick_prob": 0.671775,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -20363,7 +20311,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 4.965918,
+    "edge": 5.013873,
     "line": 38.0,
     "side": "OVER"
    },
@@ -20449,21 +20397,21 @@
      "name": "Josh Allen",
      "position": "QB",
      "status": "active",
-     "yards": 217.799474
+     "yards": 220.51579
     },
     "receiving": {
      "gsis_id": "00-0037261",
      "name": "Khalil Shakir",
      "position": "WR",
      "status": "active",
-     "yards": 42.022421
+     "yards": 42.288213
     },
     "rushing": {
      "gsis_id": "00-0037248",
      "name": "James Cook",
      "position": "RB",
      "status": "active",
-     "yards": 86.043439
+     "yards": 86.014154
     }
    },
    "away_name": "Buffalo Bills",
@@ -20500,9 +20448,9 @@
       "name": "Josh Allen",
       "position": "QB",
       "proj": {
-       "pass_yds": 217.799474,
+       "pass_yds": 220.51579,
        "rec_yds": null,
-       "rush_yds": 13.924881
+       "rush_yds": 13.89153
       },
       "rank": 1,
       "reason": null,
@@ -20517,8 +20465,8 @@
       "position": "RB",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 6.351527,
-       "rush_yds": 86.043439
+       "rec_yds": 6.487664,
+       "rush_yds": 86.014154
       },
       "rank": 2,
       "reason": null,
@@ -20533,7 +20481,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 26.159252,
+       "rec_yds": 26.358676,
        "rush_yds": null
       },
       "rank": 3,
@@ -20584,11 +20532,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.5932,
+     "prob": 0.597246,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 6.351527,
-      "rush_yds": 86.043439
+      "rec_yds": 6.487664,
+      "rush_yds": 86.014154
      },
      "status": "active",
      "tds_season": 11
@@ -20623,11 +20571,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.318268,
+     "prob": 0.321023,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 36.835723,
-      "rush_yds": 0.210701
+      "rec_yds": 37.078331,
+      "rush_yds": 0.20801
      },
      "status": "active",
      "tds_season": 4
@@ -20662,11 +20610,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.293845,
+     "prob": 0.295617,
      "proj": {
-      "pass_yds": 217.799474,
+      "pass_yds": 220.51579,
       "rec_yds": null,
-      "rush_yds": 13.924881
+      "rush_yds": 13.89153
      },
      "status": "active",
      "tds_season": 11
@@ -20704,7 +20652,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.5932,
+     "prob": 0.597246,
      "rank": 1,
      "status": "active",
      "tds_season": 11
@@ -20740,7 +20688,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.318268,
+     "prob": 0.321023,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -20776,7 +20724,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.293845,
+     "prob": 0.295617,
      "rank": 3,
      "status": "active",
      "tds_season": 11
@@ -20812,7 +20760,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.2612,
+     "prob": 0.263563,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -20848,7 +20796,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.212027,
+     "prob": 0.213722,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -20884,7 +20832,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.200961,
+     "prob": 0.20249,
      "rank": 6,
      "status": "active",
      "tds_season": 3
@@ -20920,7 +20868,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.167488,
+     "prob": 0.168843,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -20956,7 +20904,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.150434,
+     "prob": 0.151563,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -20992,7 +20940,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.096566,
+     "prob": 0.09729,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -21028,7 +20976,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075387,
+     "prob": 0.075885,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -21064,7 +21012,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.042645,
+     "prob": 0.042928,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -21299,21 +21247,21 @@
      "name": "Tommy DeVito",
      "position": "QB",
      "status": "active",
-     "yards": 182.008219
+     "yards": 186.284649
     },
     "receiving": {
      "gsis_id": "00-0033555",
      "name": "Mack Hollins",
      "position": "WR",
      "status": "active",
-     "yards": 35.822203
+     "yards": 36.054774
     },
     "rushing": {
      "gsis_id": "00-0036875",
      "name": "Rhamondre Stevenson",
      "position": "RB",
      "status": "active",
-     "yards": 38.446239
+     "yards": 38.575445
     }
    },
    "home_name": "New England Patriots",
@@ -21352,7 +21300,7 @@
       "proj": {
        "pass_yds": null,
        "rec_yds": null,
-       "rush_yds": 11.640851
+       "rush_yds": 11.633535
       },
       "rank": 1,
       "reason": null,
@@ -21367,7 +21315,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 22.274908,
+       "rec_yds": 22.458903,
        "rush_yds": null
       },
       "rank": 2,
@@ -21383,8 +21331,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 31.19435,
-       "rush_yds": 0.066408
+       "rec_yds": 31.443126,
+       "rush_yds": 0.068032
       },
       "rank": 3,
       "reason": null,
@@ -21393,7 +21341,7 @@
      }
     ]
    },
-   "home_prob": 0.1865,
+   "home_prob": 0.195975,
    "home_qb": {
     "change": true,
     "id": "00-0038476",
@@ -21435,11 +21383,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.324566,
+     "prob": 0.336295,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 16.402145,
-      "rush_yds": 38.446239
+      "rec_yds": 16.725769,
+      "rush_yds": 38.575445
      },
      "status": "active",
      "tds_season": 8
@@ -21474,11 +21422,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.180996,
+     "prob": 0.18703,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 35.822203,
-      "rush_yds": 0.000803
+      "rec_yds": 36.054774,
+      "rush_yds": 0.00094
      },
      "status": "active",
      "tds_season": 2
@@ -21513,11 +21461,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.170023,
+     "prob": 0.175649,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 31.19435,
-      "rush_yds": 0.066408
+      "rec_yds": 31.443126,
+      "rush_yds": 0.068032
      },
      "status": "active",
      "tds_season": 4
@@ -21555,7 +21503,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.324566,
+     "prob": 0.336295,
      "rank": 1,
      "status": "active",
      "tds_season": 8
@@ -21591,7 +21539,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.180996,
+     "prob": 0.18703,
      "rank": 2,
      "status": "active",
      "tds_season": 2
@@ -21627,7 +21575,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.170023,
+     "prob": 0.175649,
      "rank": 3,
      "status": "active",
      "tds_season": 4
@@ -21663,7 +21611,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.168767,
+     "prob": 0.174354,
      "rank": 4,
      "status": "active",
      "tds_season": 2
@@ -21699,7 +21647,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.160198,
+     "prob": 0.165121,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -21735,7 +21683,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.135406,
+     "prob": 0.139977,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -21771,7 +21719,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.11534,
+     "prob": 0.118666,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -21807,7 +21755,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.114865,
+     "prob": 0.118101,
      "rank": 8,
      "status": "active",
      "tds_season": 3
@@ -21843,7 +21791,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.091271,
+     "prob": 0.093884,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -21879,7 +21827,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.09111,
+     "prob": 0.09358,
      "rank": 10,
      "status": "active",
      "tds_season": 2
@@ -21915,7 +21863,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.070105,
+     "prob": 0.071991,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -21951,7 +21899,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.049619,
+     "prob": 0.051007,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -22031,40 +21979,70 @@
    ],
    "kickoff": "2026-12-06T21:25:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
+    "as_of": "2026-12-04T08:00:28Z",
     "away_ml": -500.0,
-    "best_away_book": "BetOnline.ag",
-    "best_away_ml": -480.0,
+    "best_away_book": "Bovada",
+    "best_away_ml": -460.0,
     "best_home_book": "BetRivers",
-    "best_home_ml": 430.0,
+    "best_home_ml": 410.0,
     "books": 9,
-    "home_ml": 378.0,
-    "home_prob": 0.201781,
+    "home_ml": 370.0,
+    "home_prob": 0.204161,
     "opening_spread": -13.5,
     "opening_total": 44.5,
     "source": "the-odds-api",
-    "spread": -9.5,
+    "spread": -9.0,
     "spread_price_away": -110.0,
-    "spread_price_books": 6,
-    "spread_price_home": -109.0,
+    "spread_price_books": 3,
+    "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 43.0,
-    "total_price_books": 7,
+    "total": 44.0,
+    "total_price_books": 6,
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -110.0
+    "total_price_under": -108.0
    },
-   "market_prob": 0.201781,
+   "market_prob": 0.204161,
    "market_source": "the-odds-api",
-   "market_spread": -9.5,
-   "market_total": 43.0,
+   "market_spread": -9.0,
+   "market_total": 44.0,
    "model_prob": 0.206398,
    "model_spread": -9.735618,
-   "model_total": 44.247604,
+   "model_total": 44.295559,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/james-cook-missed-thursdays-practice-with-an-illness",
+     "players": [
+      "James Cook"
+     ],
+     "published": "2026-12-03T22:36:32Z",
+     "source": "ProFootballTalk",
+     "summary": "Bills running back James Cook was not at practice on Thursday.",
+     "teams": [
+      "BUF"
+     ],
+     "title": "James Cook missed Thursday's practice with an illness"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/will-campbell-returns-to-patriots-practice",
+     "players": [
+      "Will Campbell"
+     ],
+     "published": "2026-12-03T22:09:49Z",
+     "source": "ProFootballTalk",
+     "summary": "Patriots left tackle Will Campbell saw an uptick in his practice work on Thursday.",
+     "teams": [
+      "NE"
+     ],
+     "title": "Will Campbell returns to Patriots practice"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -22148,45 +22126,15 @@
       "NE"
      ],
      "title": "Chargers QB DJ Uiagalelei loses two fumbles, Rhamondre Stevenson scores two Patriots TDs"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-11-29T22:20:42Z",
-     "link": "https://www.cbssports.com/nfl/news/a-j-brown-injured-reserve-patriots-pro-bowl-wr-latest-whiff-aging-receiver-bad-trade/",
-     "players": [
-      "A.J. Brown"
-     ],
-     "published": "2026-11-29T18:16:28Z",
-     "source": "CBS Sports",
-     "summary": "The three-time Pro Bowl receiver is set to post career lows in receiving, joining a long list of regrettable WR trades.",
-     "teams": [
-      "NE"
-     ],
-     "title": "A.J. Brown to injured reserve again: Patriots join list of bad trades for aging receivers"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-11-29T15:40:29Z",
-     "link": "https://sports.yahoo.com/nfl/articles/sunday-patriots-notes-drake-maye-152238629.html",
-     "players": [
-      "Drake Maye"
-     ],
-     "published": "2026-11-29T15:22:38Z",
-     "source": "Yahoo Sports",
-     "summary": "Notes and thoughts on the Patriots ahead of Week 12.",
-     "teams": [
-      "NE"
-     ],
-     "title": "Sunday Patriots Notes: Drake Maye staying engaged despite injury"
     }
    ],
    "pick": "BUF",
-   "pick_prob": 0.8135,
+   "pick_prob": 0.804025,
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
-    "edge": 0.235618,
-    "line": -9.5,
+    "edge": 0.735618,
+    "line": -9.0,
     "team": "BUF"
    },
    "stadium": "Gillette Stadium",
@@ -22220,7 +22168,7 @@
    "tickets": [
     {
      "built": true,
-     "chance": 0.482568,
+     "chance": 0.480201,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
@@ -22233,7 +22181,7 @@
        "best_american": -185.0,
        "best_book": "DraftKings",
        "books": 2,
-       "chance": 0.5932,
+       "chance": 0.597246,
        "decimal": 1.520021,
        "est": true,
        "gsis_id": "00-0037248",
@@ -22252,7 +22200,7 @@
       },
       {
        "american": -500.0,
-       "chance": 0.8135,
+       "chance": 0.804025,
        "decimal": 1.2,
        "est": true,
        "key": "WIN:BUF",
@@ -22264,7 +22212,7 @@
       }
      ],
      "pick": "BUF",
-     "pick_prob": 0.8135,
+     "pick_prob": 0.804025,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -22280,14 +22228,14 @@
      "kind": "rookie",
      "legs": [],
      "pick": "BUF",
-     "pick_prob": 0.8135,
+     "pick_prob": 0.804025,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.241284,
+     "chance": 0.241154,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
@@ -22300,7 +22248,7 @@
        "best_american": -185.0,
        "best_book": "DraftKings",
        "books": 2,
-       "chance": 0.5932,
+       "chance": 0.597246,
        "decimal": 1.520021,
        "est": true,
        "gsis_id": "00-0037248",
@@ -22319,7 +22267,7 @@
       },
       {
        "american": -500.0,
-       "chance": 0.8135,
+       "chance": 0.804025,
        "decimal": 1.2,
        "est": true,
        "key": "WIN:BUF",
@@ -22331,20 +22279,20 @@
       },
       {
        "american": -110.0,
-       "chance": 0.5,
+       "chance": 0.502195,
        "decimal": 1.909091,
        "est": true,
        "key": "TOTAL:OVER",
        "kind": "TOTAL",
-       "label": "Over 43",
-       "line": 43.0,
+       "label": "Over 44",
+       "line": 44.0,
        "price_missing": null,
        "price_source": "the-odds-api",
        "side": "OVER"
       }
      ],
      "pick": "BUF",
-     "pick_prob": 0.8135,
+     "pick_prob": 0.804025,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -22360,7 +22308,7 @@
      "kind": "large",
      "legs": [],
      "pick": "BUF",
-     "pick_prob": 0.8135,
+     "pick_prob": 0.804025,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -22371,8 +22319,8 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 1.247604,
-    "line": 43.0,
+    "edge": 0.295559,
+    "line": 44.0,
     "side": "OVER"
    },
    "week": 13
@@ -22457,21 +22405,21 @@
      "name": "Bryce Young",
      "position": "QB",
      "status": "active",
-     "yards": 215.277143
+     "yards": 217.07541
     },
     "receiving": {
      "gsis_id": "00-0040124",
      "name": "Tetairoa McMillan",
      "position": "WR",
      "status": "active",
-     "yards": 59.609996
+     "yards": 59.752683
     },
     "rushing": {
      "gsis_id": "00-0036555",
      "name": "Chuba Hubbard",
      "position": "RB",
      "status": "active",
-     "yards": 92.748718
+     "yards": 92.812256
     }
    },
    "away_name": "Carolina Panthers",
@@ -22509,8 +22457,8 @@
       "position": "RB",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 15.274768,
-       "rush_yds": 92.748718
+       "rec_yds": 15.421362,
+       "rush_yds": 92.812256
       },
       "rank": 1,
       "reason": null,
@@ -22525,8 +22473,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 59.609996,
-       "rush_yds": 0.017845
+       "rec_yds": 59.752683,
+       "rush_yds": 0.017883
       },
       "rank": 2,
       "reason": null,
@@ -22540,9 +22488,9 @@
       "name": "Bryce Young",
       "position": "QB",
       "proj": {
-       "pass_yds": 215.277143,
+       "pass_yds": 217.07541,
        "rec_yds": null,
-       "rush_yds": 3.322116
+       "rush_yds": 3.313816
       },
       "rank": 3,
       "reason": null,
@@ -22592,11 +22540,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.587368,
+     "prob": 0.592609,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 15.274768,
-      "rush_yds": 92.748718
+      "rec_yds": 15.421362,
+      "rush_yds": 92.812256
      },
      "status": "active",
      "tds_season": 14
@@ -22631,11 +22579,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.272426,
+     "prob": 0.275321,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 59.609996,
-      "rush_yds": 0.017845
+      "rec_yds": 59.752683,
+      "rush_yds": 0.017883
      },
      "status": "active",
      "tds_season": 4
@@ -22670,11 +22618,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.25745,
+     "prob": 0.260065,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 48.43557,
-      "rush_yds": 0.049443
+      "rec_yds": 48.580931,
+      "rush_yds": 0.049577
      },
      "status": "active",
      "tds_season": 4
@@ -22712,7 +22660,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.587368,
+     "prob": 0.592609,
      "rank": 1,
      "status": "active",
      "tds_season": 14
@@ -22748,7 +22696,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.272426,
+     "prob": 0.275321,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -22784,7 +22732,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.25745,
+     "prob": 0.260065,
      "rank": 3,
      "status": "active",
      "tds_season": 4
@@ -22820,7 +22768,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.147936,
+     "prob": 0.14939,
      "rank": 4,
      "status": "active",
      "tds_season": 4
@@ -22856,7 +22804,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.14028,
+     "prob": 0.141576,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -22892,7 +22840,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.139082,
+     "prob": 0.140373,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -22928,7 +22876,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.113974,
+     "prob": 0.115167,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -22964,7 +22912,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.081281,
+     "prob": 0.082033,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -23000,7 +22948,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.079526,
+     "prob": 0.080228,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -23036,7 +22984,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.07804,
+     "prob": 0.078605,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -23072,7 +23020,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.074956,
+     "prob": 0.075668,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -23343,21 +23291,21 @@
      "name": "Kirk Cousins",
      "position": "QB",
      "status": "active",
-     "yards": 252.431036
+     "yards": 254.433395
     },
     "receiving": {
      "gsis_id": "00-0036322",
      "name": "Justin Jefferson",
      "position": "WR",
      "status": "active",
-     "yards": 73.173549
+     "yards": 73.345922
     },
     "rushing": {
      "gsis_id": "00-0037525",
      "name": "Jordan Mason",
      "position": "RB",
      "status": "active",
-     "yards": 44.971132
+     "yards": 44.979394
     }
    },
    "home_name": "Minnesota Vikings",
@@ -23394,9 +23342,9 @@
       "name": "Kirk Cousins",
       "position": "QB",
       "proj": {
-       "pass_yds": 252.431036,
+       "pass_yds": 254.433395,
        "rec_yds": null,
-       "rush_yds": 1.363734
+       "rush_yds": 1.359407
       },
       "rank": 1,
       "reason": null,
@@ -23411,7 +23359,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 32.371901,
+       "rec_yds": 32.484786,
        "rush_yds": null
       },
       "rank": 2,
@@ -23427,8 +23375,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 73.173549,
-       "rush_yds": 0.004926
+       "rec_yds": 73.345922,
+       "rush_yds": 0.005008
       },
       "rank": 3,
       "reason": null,
@@ -23437,7 +23385,7 @@
      }
     ]
    },
-   "home_prob": 0.730504,
+   "home_prob": 0.729674,
    "home_qb": {
     "change": false,
     "id": "00-0029604",
@@ -23479,11 +23427,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.391247,
+     "prob": 0.394923,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 73.173549,
-      "rush_yds": 0.004926
+      "rec_yds": 73.345922,
+      "rush_yds": 0.005008
      },
      "status": "active",
      "tds_season": 4
@@ -23518,11 +23466,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.357561,
+     "prob": 0.360696,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 7.329473,
-      "rush_yds": 35.437019
+      "rec_yds": 7.415458,
+      "rush_yds": 35.44681
      },
      "status": "active",
      "tds_season": 5
@@ -23557,11 +23505,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.316461,
+     "prob": 0.319438,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 3.132182,
-      "rush_yds": 44.971132
+      "rec_yds": 3.191341,
+      "rush_yds": 44.979394
      },
      "status": "active",
      "tds_season": 2
@@ -23599,7 +23547,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.391247,
+     "prob": 0.394923,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -23635,7 +23583,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.357561,
+     "prob": 0.360696,
      "rank": 2,
      "status": "active",
      "tds_season": 5
@@ -23671,7 +23619,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.316461,
+     "prob": 0.319438,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -23707,7 +23655,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.299479,
+     "prob": 0.301897,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -23743,7 +23691,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.259672,
+     "prob": 0.261919,
      "rank": 5,
      "status": "active",
      "tds_season": 4
@@ -23779,7 +23727,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.177965,
+     "prob": 0.179324,
      "rank": 6,
      "status": "active",
      "tds_season": 0
@@ -23815,7 +23763,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.136983,
+     "prob": 0.137948,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -23851,7 +23799,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.132271,
+     "prob": 0.133345,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -23887,7 +23835,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.107385,
+     "prob": 0.108137,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -23923,7 +23871,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.106966,
+     "prob": 0.107785,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -23959,7 +23907,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.086986,
+     "prob": 0.087604,
      "rank": 11,
      "status": "active",
      "tds_season": 3
@@ -23995,7 +23943,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.071334,
+     "prob": 0.071828,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -24183,40 +24131,68 @@
    ],
    "kickoff": "2026-12-06T21:25:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
-    "away_ml": 270.0,
-    "best_away_book": "BetUS",
-    "best_away_ml": 270.0,
-    "best_home_book": "Bovada",
-    "best_home_ml": -320.0,
+    "as_of": "2026-12-04T08:00:28Z",
+    "away_ml": 260.0,
+    "best_away_book": "FanDuel",
+    "best_away_ml": 265.0,
+    "best_home_book": "BetUS",
+    "best_home_ml": -310.0,
     "books": 9,
-    "home_ml": -330.0,
-    "home_prob": 0.738863,
+    "home_ml": -325.0,
+    "home_prob": 0.735161,
     "opening_spread": 4.5,
     "opening_total": 42.0,
     "source": "the-odds-api",
     "spread": 7.0,
     "spread_price_away": -110.0,
     "spread_price_books": 8,
-    "spread_price_home": -110.0,
+    "spread_price_home": -109.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 44.0,
-    "total_price_books": 5,
+    "total": 44.5,
+    "total_price_books": 9,
     "total_price_missing": null,
     "total_price_over": -108.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -110.0
+    "total_price_under": -112.0
    },
-   "market_prob": 0.738863,
+   "market_prob": 0.735161,
    "market_source": "the-odds-api",
    "market_spread": 7.0,
-   "market_total": 44.0,
+   "market_total": 44.5,
    "model_prob": 0.71036,
    "model_spread": 6.769776,
-   "model_total": 45.978023,
+   "model_total": 46.025977,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kyler-murray-accepts-his-benching-by-pointing-to-his-injury",
+     "players": [
+      "Kyler Murray"
+     ],
+     "published": "2026-12-04T02:28:03Z",
+     "source": "ProFootballTalk",
+     "summary": "Quarterback Kyler Murray's second act in Minnesota hasn't gone as planned.",
+     "teams": [],
+     "title": "Kyler Murray accepts his benching, by pointing to his injury"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/vikings-returner-myles-price-downgraded-to-out-of-practice",
+     "players": [
+      "Myles Price"
+     ],
+     "published": "2026-12-03T22:46:42Z",
+     "source": "ProFootballTalk",
+     "summary": "Vikings wide receiver Myles Price, who earned NFC special teams player of the month for November, did not practice Thursday.",
+     "teams": [
+      "MIN"
+     ],
+     "title": "Vikings returner Myles Price downgraded to out of practice"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -24307,41 +24283,10 @@
       "CAR"
      ],
      "title": "Jalen Coker has 162 yards, and his TD gives Panthers 31-14 lead"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-01T05:57:10Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jalen-coker-chuba-hubbard-answer-for-panthers-who-now-lead-24-14",
-     "players": [
-      "Chuba Hubbard",
-      "Jalen Coker"
-     ],
-     "published": "2026-12-01T03:20:38Z",
-     "source": "ProFootballTalk",
-     "summary": "The Panthers lost the momentum briefly, allowing touchdowns on back-to-back plays to close the first half and open the second half.",
-     "teams": [
-      "CAR"
-     ],
-     "title": "Jalen Coker, Chuba Hubbard answer for Panthers, who now lead 24-14"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-01T05:57:10Z",
-     "link": "https://sports.yahoo.com/nfl/articles/monday-night-football-panthers-run-025416370.html",
-     "players": [
-      "Chuba Hubbard"
-     ],
-     "published": "2026-12-01T02:54:16Z",
-     "source": "Yahoo Sports",
-     "summary": "Panthers running back Chuba Hubbard had 97 yards and a touchdown on 13 carries in the first half.",
-     "teams": [
-      "CAR"
-     ],
-     "title": "Monday Night Football: Panthers run past Bucs in first half, lead 17-7 at halftime"
     }
    ],
    "pick": "MIN",
-   "pick_prob": 0.730504,
+   "pick_prob": 0.729674,
    "roof": "dome",
    "season": 2026,
    "spread_pick": {
@@ -24380,11 +24325,11 @@
    "tickets": [
     {
      "built": true,
-     "chance": 0.429075,
+     "chance": 0.432412,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 2.325015,
+     "est_payout": 2.333333,
      "est_payout_reason": null,
      "kind": "small",
      "legs": [
@@ -24393,7 +24338,7 @@
        "best_american": -120.0,
        "best_book": "BetMGM",
        "books": 6,
-       "chance": 0.587368,
+       "chance": 0.592609,
        "decimal": 1.784314,
        "est": true,
        "gsis_id": "00-0036555",
@@ -24411,9 +24356,9 @@
        "team": "CAR"
       },
       {
-       "american": -330.0,
-       "chance": 0.730504,
-       "decimal": 1.30303,
+       "american": -325.0,
+       "chance": 0.729674,
+       "decimal": 1.307692,
        "est": true,
        "key": "WIN:MIN",
        "kind": "WIN",
@@ -24424,7 +24369,7 @@
       }
      ],
      "pick": "MIN",
-     "pick_prob": 0.730504,
+     "pick_prob": 0.729674,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -24440,18 +24385,18 @@
      "kind": "rookie",
      "legs": [],
      "pick": "MIN",
-     "pick_prob": 0.730504,
+     "pick_prob": 0.729674,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.215479,
+     "chance": 0.218078,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 4.438665,
+     "est_payout": 4.416667,
      "est_payout_reason": null,
      "kind": "medium",
      "legs": [
@@ -24460,7 +24405,7 @@
        "best_american": -120.0,
        "best_book": "BetMGM",
        "books": 6,
-       "chance": 0.587368,
+       "chance": 0.592609,
        "decimal": 1.784314,
        "est": true,
        "gsis_id": "00-0036555",
@@ -24478,9 +24423,9 @@
        "team": "CAR"
       },
       {
-       "american": -330.0,
-       "chance": 0.730504,
-       "decimal": 1.30303,
+       "american": -325.0,
+       "chance": 0.729674,
+       "decimal": 1.307692,
        "est": true,
        "key": "WIN:MIN",
        "kind": "WIN",
@@ -24490,21 +24435,21 @@
        "team": "MIN"
       },
       {
-       "american": -110.0,
-       "chance": 0.502195,
-       "decimal": 1.909091,
+       "american": -112.0,
+       "chance": 0.50433,
+       "decimal": 1.892857,
        "est": true,
        "key": "TOTAL:UNDER",
        "kind": "TOTAL",
-       "label": "Under 44",
-       "line": 44.0,
+       "label": "Under 44.5",
+       "line": 44.5,
        "price_missing": null,
        "price_source": "the-odds-api",
        "side": "UNDER"
       }
      ],
      "pick": "MIN",
-     "pick_prob": 0.730504,
+     "pick_prob": 0.729674,
      "reason": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -24520,7 +24465,7 @@
      "kind": "large",
      "legs": [],
      "pick": "MIN",
-     "pick_prob": 0.730504,
+     "pick_prob": 0.729674,
      "reason": "no TD leg with a chance of 45% or more available",
      "td_floor": 0.45,
      "version": "sgp-v2"
@@ -24531,8 +24476,8 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.978023,
-    "line": 44.0,
+    "edge": 1.525977,
+    "line": 44.5,
     "side": "OVER"
    },
    "week": 13
@@ -24627,21 +24572,21 @@
      "name": "C.J. Stroud",
      "position": "QB",
      "status": "active",
-     "yards": 216.199049
+     "yards": 214.317795
     },
     "receiving": {
      "gsis_id": "00-0036554",
      "name": "Nico Collins",
      "position": "WR",
      "status": "active",
-     "yards": 58.685662
+     "yards": 58.533104
     },
     "rushing": {
      "gsis_id": "00-0035685",
      "name": "David Montgomery",
      "position": "RB",
      "status": "active",
-     "yards": 38.188701
+     "yards": 38.169695
     }
    },
    "away_name": "Houston Texans",
@@ -24678,9 +24623,9 @@
       "name": "C.J. Stroud",
       "position": "QB",
       "proj": {
-       "pass_yds": 216.199049,
+       "pass_yds": 214.317795,
        "rec_yds": null,
-       "rush_yds": 11.703349
+       "rush_yds": 11.71395
       },
       "rank": 1,
       "reason": null,
@@ -24695,8 +24640,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 58.685662,
-       "rush_yds": 0.143466
+       "rec_yds": 58.533104,
+       "rush_yds": 0.143355
       },
       "rank": 2,
       "reason": null,
@@ -24757,11 +24702,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.304106,
+     "prob": 0.30122,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 58.685662,
-      "rush_yds": 0.143466
+      "rec_yds": 58.533104,
+      "rush_yds": 0.143355
      },
      "status": "active",
      "tds_season": 6
@@ -24796,11 +24741,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.269231,
+     "prob": 0.266016,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 8.023144,
-      "rush_yds": 37.32879
+      "rec_yds": 7.928757,
+      "rush_yds": 37.306265
      },
      "status": "active",
      "tds_season": 2
@@ -24835,11 +24780,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.268711,
+     "prob": 0.265628,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 6.943484,
-      "rush_yds": 38.188701
+      "rec_yds": 6.854421,
+      "rush_yds": 38.169695
      },
      "status": "active",
      "tds_season": 3
@@ -24877,7 +24822,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.304106,
+     "prob": 0.30122,
      "rank": 1,
      "status": "active",
      "tds_season": 6
@@ -24913,7 +24858,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.269231,
+     "prob": 0.266016,
      "rank": 2,
      "status": "active",
      "tds_season": 2
@@ -24949,7 +24894,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.268711,
+     "prob": 0.265628,
      "rank": 3,
      "status": "active",
      "tds_season": 3
@@ -24985,7 +24930,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.178231,
+     "prob": 0.176486,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -25021,7 +24966,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.168437,
+     "prob": 0.166965,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -25057,7 +25002,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.165812,
+     "prob": 0.164207,
      "rank": 6,
      "status": "active",
      "tds_season": 3
@@ -25093,7 +25038,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.159476,
+     "prob": 0.158136,
      "rank": 7,
      "status": "active",
      "tds_season": 3
@@ -25129,7 +25074,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.134001,
+     "prob": 0.132766,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -25165,7 +25110,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.121739,
+     "prob": 0.120722,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -25201,7 +25146,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.108072,
+     "prob": 0.107059,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -25237,7 +25182,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.089371,
+     "prob": 0.088672,
      "rank": 11,
      "status": "active",
      "tds_season": 1
@@ -25273,7 +25218,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.058062,
+     "prob": 0.057605,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -25508,21 +25453,21 @@
      "name": "Mason Rudolph",
      "position": "QB",
      "status": "active",
-     "yards": 168.666285
+     "yards": 167.09214
     },
     "receiving": {
      "gsis_id": "00-0041489",
      "name": "Germie Bernard",
      "position": "WR",
      "status": "active",
-     "yards": 37.880006
+     "yards": 37.751164
     },
     "rushing": {
      "gsis_id": "00-0037228",
      "name": "Jaylen Warren",
      "position": "RB",
      "status": "active",
-     "yards": 54.24751
+     "yards": 54.206661
     }
    },
    "home_name": "Pittsburgh Steelers",
@@ -25560,7 +25505,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 18.13981,
+       "rec_yds": 18.04339,
        "rush_yds": null
       },
       "rank": 1,
@@ -25576,7 +25521,7 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 16.033504,
+       "rec_yds": 15.953352,
        "rush_yds": 0.0
       },
       "rank": 2,
@@ -25592,7 +25537,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 15.129814,
+       "rec_yds": 15.050058,
        "rush_yds": null
       },
       "rank": 3,
@@ -25644,11 +25589,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.318553,
+     "prob": 0.314458,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 14.516862,
-      "rush_yds": 54.24751
+      "rec_yds": 14.385815,
+      "rush_yds": 54.206661
      },
      "status": "active",
      "tds_season": 3
@@ -25683,11 +25628,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.221296,
+     "prob": 0.218835,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 37.688346,
-      "rush_yds": 0.080106
+      "rec_yds": 37.568688,
+      "rush_yds": 0.079946
      },
      "status": "active",
      "tds_season": 3
@@ -25722,11 +25667,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.205469,
+     "prob": 0.20302,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 7.753392,
-      "rush_yds": 28.432351
+      "rec_yds": 7.665431,
+      "rush_yds": 28.416042
      },
      "status": "active",
      "tds_season": 1
@@ -25764,7 +25709,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.318553,
+     "prob": 0.314458,
      "rank": 1,
      "status": "active",
      "tds_season": 3
@@ -25800,7 +25745,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.221296,
+     "prob": 0.218835,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -25836,7 +25781,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.205469,
+     "prob": 0.20302,
      "rank": 3,
      "status": "active",
      "tds_season": 1
@@ -25872,7 +25817,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.199013,
+     "prob": 0.196907,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -25908,7 +25853,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.18165,
+     "prob": 0.179939,
      "rank": 5,
      "status": "active",
      "tds_season": 6
@@ -25944,7 +25889,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.140269,
+     "prob": 0.138904,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -25980,7 +25925,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.132799,
+     "prob": 0.131414,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -26016,7 +25961,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.124578,
+     "prob": 0.123433,
      "rank": 8,
      "status": "active",
      "tds_season": 3
@@ -26052,7 +25997,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.120455,
+     "prob": 0.119375,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -26088,7 +26033,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.058836,
+     "prob": 0.058365,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -26384,12 +26329,12 @@
    ],
    "kickoff": "2026-12-07T01:20:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
+    "as_of": "2026-12-04T08:00:28Z",
     "away_ml": -135.0,
     "best_away_book": "Bovada",
     "best_away_ml": -132.0,
-    "best_home_book": "FanDuel",
-    "best_home_ml": 124.0,
+    "best_home_book": "DraftKings",
+    "best_home_ml": 116.0,
     "books": 9,
     "home_ml": 115.0,
     "home_prob": 0.447406,
@@ -26397,27 +26342,56 @@
     "opening_total": 42.5,
     "source": "the-odds-api",
     "spread": -2.5,
-    "spread_price_away": -110.0,
+    "spread_price_away": -108.0,
     "spread_price_books": 7,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 38.5,
-    "total_price_books": 7,
+    "total": 38.0,
+    "total_price_books": 6,
     "total_price_missing": null,
-    "total_price_over": -110.0,
+    "total_price_over": -109.0,
     "total_price_source": "the-odds-api",
     "total_price_under": -110.0
    },
    "market_prob": 0.447406,
    "market_source": "the-odds-api",
    "market_spread": -2.5,
-   "market_total": 38.5,
+   "market_total": 38.0,
    "model_prob": 0.543903,
    "model_spread": 1.653448,
-   "model_total": 43.293483,
+   "model_total": 43.341437,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dk-metcalf-gives-lukewarm-asessment-of-mason-rudolph",
+     "players": [
+      "DK Metcalf",
+      "Mason Rudolph"
+     ],
+     "published": "2026-12-04T04:29:45Z",
+     "source": "ProFootballTalk",
+     "summary": "Aaron Rodgers is out, Mason Rudolph is in.",
+     "teams": [],
+     "title": "DK Metcalf gives lukewarm asessment of Mason Rudolph"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/wr-dk-metcalf-limited-in-thursdays-practice-by-a-groin-injury",
+     "players": [
+      "DK Metcalf"
+     ],
+     "published": "2026-12-03T22:36:22Z",
+     "source": "ProFootballTalk",
+     "summary": "The Steelers added wide receiver DK Metcalf to the injury report Thursday.",
+     "teams": [
+      "PIT"
+     ],
+     "title": "WR DK Metcalf limited in Thursday's practice by a groin injury"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
@@ -26505,36 +26479,6 @@
       "HOU"
      ],
      "title": "C.J. Stroud, Marvin Harrison TD makes it 23-23 in Houston"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-11-29T22:20:42Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/texans-miss-fg-before-halftime-trail-ravens-13-6",
-     "players": [
-      "Ka'imi Fairbairn"
-     ],
-     "published": "2026-11-29T19:38:10Z",
-     "source": "ProFootballTalk",
-     "summary": "Texans kicker Ka'imi Fairbairn had a streak of 57 straight field goals inside of 50 yards after hitting a pair of them in the first half on Sunday, but the run came to an end just before halftime.",
-     "teams": [
-      "HOU"
-     ],
-     "title": "Texans miss FG before halftime, trail Ravens 13-6"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-11-29T22:20:42Z",
-     "link": "https://www.profootballrumors.com/2026/11/texans-intend-to-finalize-c-j-stroud-extension-as-soon-as-season-is-over",
-     "players": [
-      "C.J. Stroud"
-     ],
-     "published": "2026-11-29T16:05:46Z",
-     "source": "Pro Football Rumors",
-     "summary": "After an 0-4 start to the season, the Texans have won four of their last six to put themselves on the fringe of the ...",
-     "teams": [
-      "HOU"
-     ],
-     "title": "Texans Intend To Finalize C.J. Stroud Extension As Soon As Season Is Over"
     }
    ],
    "pick": "HOU",
@@ -26645,8 +26589,8 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 4.793483,
-    "line": 38.5,
+    "edge": 5.341437,
+    "line": 38.0,
     "side": "OVER"
    },
    "week": 13
@@ -28318,10 +28262,10 @@
    ],
    "kickoff": "2026-12-08T01:15:00Z",
    "market": {
-    "as_of": "2026-12-03T07:40:25Z",
+    "as_of": "2026-12-04T08:00:28Z",
     "away_ml": 241.0,
     "best_away_book": "FanDuel",
-    "best_away_ml": 265.0,
+    "best_away_ml": 270.0,
     "best_home_book": "DraftKings",
     "best_home_ml": -290.0,
     "books": 9,
@@ -28331,17 +28275,17 @@
     "opening_total": 50.5,
     "source": "the-odds-api",
     "spread": 6.5,
-    "spread_price_away": -108.0,
+    "spread_price_away": -106.0,
     "spread_price_books": 9,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 51.5,
-    "total_price_books": 7,
+    "total_price_books": 8,
     "total_price_missing": null,
     "total_price_over": -112.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -106.0
+    "total_price_under": -107.0
    },
    "market_prob": 0.718048,
    "market_source": "the-odds-api",
@@ -28349,130 +28293,131 @@
    "market_total": 51.5,
    "model_prob": 0.680256,
    "model_spread": 5.347052,
-   "model_total": 49.896693,
+   "model_total": 49.944647,
    "neutral": false,
    "news": [
     {
      "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.profootballrumors.com/2026/12/seahawks-qb-drew-lock-likely-out-for-season",
+     "players": [
+      "Drew Lock",
+      "Jalen Milroe"
+     ],
+     "published": "2026-12-04T04:54:25Z",
+     "source": "Pro Football Rumors",
+     "summary": "The bout of elbow tendinitis Drew Lock ran into led him to IR, with Mike Macdonald indicating the issue worsened after the Seahawks\u2019 Week ...",
+     "teams": [
+      "SEA"
+     ],
+     "title": "Seahawks QB Drew Lock Likely Out For Season; Jalen Milroe To Be QB2"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://sports.yahoo.com/nfl/articles/day-off-jaxon-smith-njigba-031229227.html",
+     "players": [
+      "Jaxon Smith-Njigba"
+     ],
+     "published": "2026-12-04T03:12:29Z",
+     "source": "Yahoo Sports",
+     "summary": "Seattle Seahawks WR Jaxon Smith-Njigba resting Thursday",
+     "teams": [
+      "SEA"
+     ],
+     "title": "Day off for Jaxon Smith-Njigba"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.cbssports.com/nfl/news/will-joey-porter-jr-break-tendency-shadow-jaxon-smith-njigba-cowboys-playoff-hopes/",
+     "players": [
+      "Jaxon Smith-Njigba"
+     ],
+     "published": "2026-12-03T23:33:44Z",
+     "source": "CBS Sports",
+     "summary": "Porter Jr. hasn't chased down an individual wide receiver this season in Dallas, but the NFL's best wide receiver might demand it",
+     "teams": [
+      "DAL"
+     ],
+     "title": "Will Joey Porter Jr. have to shadow Jaxon Smith-Njigba to keep Cowboys' playoff hopes alive?"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/wr-kavontae-turpin-sat-out-practice-thursday-but-og-tyler-booker-returned-to-limited-work",
+     "players": [
+      "KaVontae Turpin",
+      "Tyler Booker"
+     ],
+     "published": "2026-12-03T21:48:00Z",
+     "source": "ProFootballTalk",
+     "summary": "Cowboys returner KaVontae Turpin did not practice Thursday as the team began preparations for their Monday night game against the Seahawks.",
+     "teams": [
+      "DAL",
+      "SEA"
+     ],
+     "title": "WR KaVontae Turpin sat out practice Thursday, but OG Tyler Booker returned to limited work"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/seahawks-place-ls-chris-stoll-on-ir-to-make-room-for-qb-nick-mullens",
+     "players": [
+      "Chris Stoll"
+     ],
+     "published": "2026-12-03T20:59:22Z",
+     "source": "ProFootballTalk",
+     "summary": "The Seahawks officially signed quarterback Nick Mullens off the Jaguars' practice squad on Thursday.",
+     "teams": [
+      "SEA"
+     ],
+     "title": "Seahawks place LS Chris Stoll on IR to make room for QB Nick Mullens"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/drew-lock-is-unlikely-to-return-this-season",
+     "players": [
+      "Drew Lock"
+     ],
+     "published": "2026-12-03T20:53:39Z",
+     "source": "ProFootballTalk",
+     "summary": "The Seahawks went into the week considering a quarterback change, but that option went off the table when they placed Drew Lock on injured reserve on Tuesday.",
+     "teams": [
+      "SEA"
+     ],
+     "title": "Drew Lock is unlikely to return this season"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-04T08:00:18Z",
+     "link": "https://www.cbssports.com/nfl/news/it-wouldnt-shock-me-if-nfl-week-13-sam-darnold-bounces-back/",
+     "players": [
+      "Sam Darnold"
+     ],
+     "published": "2026-12-03T13:00:35Z",
+     "source": "CBS Sports",
+     "summary": "Our five bold calls for Week 13 include more struggles for Chiefs' kicking game and a sluggish showing from Joe Burrow",
+     "teams": [
+      "DAL"
+     ],
+     "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
+    },
+    {
+     "dated_by_feed": true,
      "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joey-porter-jr-asks-cowboys-to-let-him-travel-with-jaxon-smith-njigba",
+     "link": "https://sports.yahoo.com/nfl/articles/joey-porter-jr-asks-cowboys-033954092.html",
      "players": [
       "Jaxon Smith-Njigba"
      ],
      "published": "2026-12-03T03:39:54Z",
-     "source": "ProFootballTalk",
+     "source": "Yahoo Sports",
      "summary": "No one has stopped Jaxon Smith-Njigba this season.",
      "teams": [
       "DAL"
      ],
      "title": "Joey Porter Jr. asks Cowboys to let him travel with Jaxon Smith-Njigba"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://sports.yahoo.com/nfl/articles/seahawks-reportedly-never-really-wavered-234558679.html",
-     "players": [
-      "Sam Darnold"
-     ],
-     "published": "2026-12-02T23:45:58Z",
-     "source": "Yahoo Sports",
-     "summary": "Questions about a quarterback change were raised after Seattle\u2019s Week 12 loss to the 49ers.",
-     "teams": [
-      "DAL",
-      "SEA"
-     ],
-     "title": "Seahawks reportedly \u2018never really wavered\u2019 from starting Sam Darnold vs Cowboys"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://sports.yahoo.com/nfl/articles/seahawks-sign-velus-jones-jr-231414187.html",
-     "players": [
-      "Drew Lock"
-     ],
-     "published": "2026-12-02T23:14:14Z",
-     "source": "Yahoo Sports",
-     "summary": "The team kept it in house to replace Drew Lock\u2019s roster spot.",
-     "teams": [
-      "SEA"
-     ],
-     "title": "Seahawks sign Velus Jones Jr. back to active roster, add long snapper"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.profootballrumors.com/2026/12/seahawks-sign-qb-nick-mullens-off-jaguars-practice-squad",
-     "players": [
-      "Drew Lock"
-     ],
-     "published": "2026-12-02T22:10:44Z",
-     "source": "Pro Football Rumors",
-     "summary": "Drew Lock\u2019s IR placement buried any notion of a quarterback controversy in Seattle; it also left the Seahawks a man down at the game\u2019s ...",
-     "teams": [
-      "SEA"
-     ],
-     "title": "Seahawks Sign QB Nick Mullens Off Jaguars\u2019 Practice Squad"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jaxon-smith-njigba-in-uncharted-territory-with-53-of-seahawks-receiving-yards",
-     "players": [
-      "Jaxon Smith-Njigba"
-     ],
-     "published": "2026-12-02T21:42:40Z",
-     "source": "ProFootballTalk",
-     "summary": "Jaxon Smith-Njigba has more receiving yards this season than everyone else on the Seahawks combined, an achievement unlike any in living memory for a wide receiver.",
-     "teams": [
-      "SEA"
-     ],
-     "title": "Jaxon Smith-Njigba in uncharted territory with 53% of Seahawks' receiving yards"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-03T07:40:14Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/seahawks-to-sign-nick-mullens-off-of-jaguars-practice-squad",
-     "players": [
-      "Drew Lock"
-     ],
-     "published": "2026-12-02T19:50:17Z",
-     "source": "ProFootballTalk",
-     "summary": "The Seahawks are adding some more help at quarterback with Drew Lock set to miss at least the next four games while on injured reserve.",
-     "teams": [
-      "SEA"
-     ],
-     "title": "Seahawks to sign Nick Mullens off of Jaguars practice squad"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://www.profootballrumors.com/2026/12/seahawks-to-place-drew-lock-on-ir",
-     "players": [
-      "Drew Lock",
-      "Sam Darnold"
-     ],
-     "published": "2026-12-02T04:04:31Z",
-     "source": "Pro Football Rumors",
-     "summary": "Mike Macdonald declared Sam Darnold his Week 13 starter Monday, after pausing on the matter a day earlier, but the third-year Seahawks HC did ...",
-     "teams": [
-      "SEA"
-     ],
-     "title": "Seahawks To Place QB Drew Lock On IR"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-02T08:07:24Z",
-     "link": "https://sports.yahoo.com/nfl/articles/nfl-roster-news-seahawks-3-234101417.html",
-     "players": [
-      "Chris Stoll"
-     ],
-     "published": "2026-12-01T23:41:01Z",
-     "source": "Yahoo Sports",
-     "summary": "Could Chris Stoll\u2019s injury be a larger injury than originally anticipated?",
-     "teams": [
-      "SEA"
-     ],
-     "title": "NFL roster news: Seahawks work out 3 defensive backs and a long snapper"
     }
    ],
    "pick": "SEA",
@@ -28617,7 +28562,7 @@
     },
     {
      "built": true,
-     "chance": 0.157873,
+     "chance": 0.158583,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
@@ -28649,7 +28594,7 @@
       },
       {
        "american": -110.0,
-       "chance": 0.502195,
+       "chance": 0.504452,
        "decimal": 1.909091,
        "est": true,
        "key": "SPREAD:SEA",
@@ -28691,7 +28636,7 @@
     },
     {
      "built": true,
-     "chance": 0.058536,
+     "chance": 0.058667,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
@@ -28745,7 +28690,7 @@
       },
       {
        "american": -110.0,
-       "chance": 0.502195,
+       "chance": 0.504452,
        "decimal": 1.909091,
        "est": true,
        "key": "SPREAD:SEA",
@@ -28758,7 +28703,7 @@
       },
       {
        "american": -112.0,
-       "chance": 0.506587,
+       "chance": 0.50545,
        "decimal": 1.892857,
        "est": true,
        "key": "TOTAL:OVER",
@@ -28782,14 +28727,14 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.603307,
+    "edge": 1.555353,
     "line": 51.5,
     "side": "UNDER"
    },
    "week": 13
   }
  ],
- "generated": "2026-12-03T07:42:05Z",
+ "generated": "2026-12-04T08:01:52Z",
  "label": "Week 13",
  "schema": 1,
  "season": 2026,
@@ -33256,10 +33201,10 @@
    "small": 2
   },
   "live": {
-   "confident_games": 21,
+   "confident_games": 20,
    "first_kickoff": "2026-11-26T01:00:00Z",
    "games": 30,
-   "graded_games": 16,
+   "graded_games": 17,
    "kinds": {
     "large": {
      "graded": 0,
@@ -33270,9 +33215,9 @@
      "mean_chance_graded": null,
      "not_built": 28,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 17,
+      "no TD leg with a chance of 45% or more available": 16,
       "no TD leg with a chance of 45% or more on a second player available": 2,
-      "not a confident game: the pick's chance is below 65%": 9
+      "not a confident game: the pick's chance is below 65%": 10
      },
      "pending": 2,
      "profit": null,
@@ -33294,8 +33239,8 @@
      "mean_chance_graded": 0.194912,
      "not_built": 19,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 10,
-      "not a confident game: the pick's chance is below 65%": 9
+      "no TD leg with a chance of 45% or more available": 9,
+      "not a confident game: the pick's chance is below 65%": 10
      },
      "pending": 7,
      "profit": -40.0,
@@ -33315,20 +33260,20 @@
      "lost": 2,
      "mean_chance": 0.204234,
      "mean_chance_graded": 0.204234,
-     "not_built": 25,
+     "not_built": 26,
      "not_built_why": {
       "no rookie TD leg on the pick's team with a chance of 25% or more available": 14,
-      "not a confident game: the pick's chance is below 65%": 9,
+      "not a confident game: the pick's chance is below 65%": 10,
       "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 2
      },
-     "pending": 3,
+     "pending": 2,
      "profit": -20.0,
      "roi": -1.0,
      "roi_note": null,
      "roi_reason": null,
      "roi_tickets": 2,
      "stake": 10.0,
-     "tickets": 5,
+     "tickets": 4,
      "void": 0,
      "won": 0
     },
@@ -33341,8 +33286,8 @@
      "mean_chance_graded": 0.383219,
      "not_built": 19,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 10,
-      "not a confident game: the pick's chance is below 65%": 9
+      "no TD leg with a chance of 45% or more available": 9,
+      "not a confident game: the pick's chance is below 65%": 10
      },
      "pending": 7,
      "profit": -40.0,
