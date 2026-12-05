@@ -14222,7 +14222,7 @@
      },
      "price_source": "average price",
      "dog": true,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "Soccer",
@@ -15483,7 +15483,7 @@
    "day": "2026-12-05",
    "kind": "underdog_v2",
    "built_at": "2026-12-05T14:27:29Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.565,
    "p": 0.247024,
    "p_market": 0.245291,
@@ -15602,7 +15602,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "Soccer",
@@ -15687,6 +15687,90 @@
    "bets": [
     "1X2",
     "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-05",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-05T16:34:09Z",
+   "status": "pending",
+   "multiplier": 3.565,
+   "p": 0.247024,
+   "p_market": 0.245291,
+   "first_start": "2026-12-05T17:45:00Z",
+   "last_start": "2026-12-05T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:N1-20261205-spartarotterdam-nijmegen",
+     "event": "Sparta Rotterdam v Nijmegen",
+     "pick": "Sparta Rotterdam",
+     "opponent": "N1",
+     "kickoff": "2026-12-05T17:45:00Z",
+     "decimal": 3.1,
+     "p": 0.2896370599892963,
+     "p_model": null,
+     "p_market": 0.29978831433786873,
+     "names": {
+      "match_id": "N1-20261205-spartarotterdam-nijmegen",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "N1-20261205-spartarotterdam-nijmegen",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261205-barcelona-celta",
+     "event": "Barcelona v Celta Vigo",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-12-05T20:00:00Z",
+     "decimal": 1.15,
+     "p": 0.8528733161593475,
+     "p_model": null,
+     "p_market": 0.8182137525248091,
+     "names": {
+      "match_id": "SP1-20261205-barcelona-celta",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:N1-20261205-spartarotterdam-nijmegen",
+    "pick": "Sparta Rotterdam",
+    "lot_key": "N1-20261205-spartarotterdam-nijmegen",
+    "rank": 0,
+    "candidates": 19,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
    ],
    "estimated": false,
    "paid": null,
