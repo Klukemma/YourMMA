@@ -14695,7 +14695,7 @@
    "day": "2026-12-06",
    "kind": "underdog",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.053,
    "p": 0.285269,
    "p_market": 0.295127,
@@ -15775,6 +15775,72 @@
    "estimated": false,
    "paid": 0.0,
    "profit": -1.0
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "underdog",
+   "built_at": "2026-12-06T14:29:37Z",
+   "status": "pending",
+   "multiplier": 3.053,
+   "p": 0.285269,
+   "p_market": 0.295127,
+   "first_start": "2026-12-06T17:00:00Z",
+   "last_start": "2026-12-07T01:20:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_HOU_PIT",
+     "event": "HOU @ PIT",
+     "pick": "PIT",
+     "opponent": "HOU",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "decimal": 2.15,
+     "p": 0.41285799999999995,
+     "p_model": 0.543903,
+     "p_market": 0.447405997144217,
+     "names": {
+      "game_id": "2026_13_HOU_PIT",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261206-juventus-udinese",
+     "event": "Juventus v Udinese",
+     "pick": "Juventus",
+     "opponent": "I1",
+     "kickoff": "2026-12-06T17:00:00Z",
+     "decimal": 1.42,
+     "p": 0.6909606933226538,
+     "p_model": null,
+     "p_market": 0.6596405893887707,
+     "names": {
+      "match_id": "I1-20261206-juventus-udinese",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_13_HOU_PIT",
+    "pick": "PIT",
+    "lot_key": "2026_13_HOU_PIT",
+    "rank": 0,
+    "candidates": 15,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
   }
  ]
 }
