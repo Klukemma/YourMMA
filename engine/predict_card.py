@@ -72,7 +72,10 @@ EVENT_DATE = "2026-12-12"  # Format: YYYY-MM-DD
 # Shanelle Dyer, Chase Hooper vs. Chris Padilla and Roque Conceicao vs.
 # Nilson Rojas later, dates not stated (AgentMMA, Heavy, MMA Sucka, Tapology,
 # UFC.com); Chris Gutierrez vs. Cody Haddon less than three weeks out (SI,
-# UFC.com). Jacqueline Cavalcanti vs. Michelle Montague, announced Oct. 30
+# UFC.com), announced Nov. 28 as featherweight (MMA Junkie via Yahoo Sports)
+# but listed at bantamweight by UFC.com, UFCStats and Tapology - both
+# fighters' division, which the engine uses; the Dec. 11 weigh-in settles it
+# (146 would mean featherweight). Jacqueline Cavalcanti vs. Michelle Montague, announced Oct. 30
 # for UFC Qatar, moved here, date not stated (AgentMMA citing Bloody Elbow;
 # UFC.com now lists it on the early prelims). Kyler Phillips vs. Ethyn Ewing
 # and Baisangur Susurkaev vs. Damian Pinas went on the main card Nov. 15 via
@@ -81,12 +84,13 @@ EVENT_DATE = "2026-12-12"  # Format: YYYY-MM-DD
 # foot (reported Nov. 28, confirmed Nov. 29: AgentMMA, MMA Mania, Sherdog),
 # and Christopher Ewert took the bout on 12 days' notice, about Nov. 30, at
 # light heavyweight (MMA Mania, Sherdog citing Jacque Enriquez, AgentMMA,
-# Heavy, UFC.com's event page; Bloody Elbow's Dec. 6 list still says
+# Heavy, UFC.com's event page; Bloody Elbow's Dec. 6 list and ESPN still say
 # middleweight, the weight of the original booking, against UFC.com's event
 # page seen the same day). King Green vs. Jared Gordon (165-lb catchweight
 # rematch of their April 2023 no contest) and Malcolm Wellmaker vs. John
 # Yannis (bantamweight per Heavy, Yahoo Sports and Rotowire; one Wikipedia
-# summary and Tapology say featherweight) were added Dec. 4 (MMA Junkie, as
+# summary and Tapology's bout page, 145 lbs, say featherweight; the weigh-in
+# settles it) were added Dec. 4 (MMA Junkie, as
 # cited by MMA Mania, Heavy and EssentiallySports). On Dec. 6 Green vs.
 # Gordon moved onto the main card and Phillips vs. Ewing dropped to the
 # featured prelim (Bloody Elbow; MMA Mania and Matrix News agree); older
