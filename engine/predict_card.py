@@ -50,8 +50,8 @@ RUN_OPTUNA = False
 # ==============================================================================
 # 2. EVENT DETAILS
 # ==============================================================================
-EVENT_NAME = "UFC Fight Night: Prochazka vs. Stirling"
-EVENT_DATE = "2026-11-21"  # Format: YYYY-MM-DD
+EVENT_NAME = "UFC 335: Oliveira vs. Lopes"
+EVENT_DATE = "2026-12-12"  # Format: YYYY-MM-DD
 
 # ==============================================================================
 # 3. FIGHT CARD
@@ -60,54 +60,90 @@ EVENT_DATE = "2026-11-21"  # Format: YYYY-MM-DD
 # - is_5_rounds: True for main events and title fights
 # - is_title_fight: True if fighting for a championship
 #
-# Bout list reconciled 2026-11-19 (fight week) over UFC.com (event page and
-# fight-by-fight preview), ESPN FightCenter, Sherdog, Tapology, Wikipedia,
-# bet365 News, MMA Mania, Yahoo Sports, Heavy, Boxing News, Cageside Press,
-# AgentMMA and UFCalendar: 12 bouts, each on two outlets or more. Five-round
-# non-title main event. Nine bouts were announced Sept. 29 (Cageside Press,
-# Sherdog); Nikolas Motta vs. Dom Mar Fan joined Oct. 30 (Cageside Press,
-# AgentMMA); Diyar Nurgozhay vs. Alik Lorenz later (Cageside Press, AgentMMA,
-# UFC.com preview). Jake Matthews was first announced against Akbar Abdullaev
-# and now meets Tahir Abdullayev (Wikipedia, Tapology, MMA Mania; AgentMMA
-# says the first announcement reportedly contained an error). John Mitchell
-# vs. Shoaib Yousaf was added four days out, on Nov. 17 (Heavy, Boxing News,
-# Yahoo Sports, AgentMMA); Wikipedia carries it as announced but outside its
-# card table, so it is listed last. Off the card: Jacqueline Cavalcanti vs.
-# Michelle Montague, announced Oct. 30, moved to UFC 335 on Dec. 12
-# (AgentMMA; GidStats lists it cancelled for Qatar), and Magomed Zaynukov
-# vs. Manoel Sousa, reported for the card, never signed - Zaynukov says he
-# is out until 2027 after surgery (Low Kick MMA, Boxing News, AgentMMA).
-# Alik Lorenz, John Mitchell and Shoaib Yousaf make their UFC debuts. No
-# source states corners: the first-billed fighter is listed first, and the
-# order within each segment follows Wikipedia's and bet365's listings
-# (Tapology puts Matthews vs. Abdullayev third of the night, under Albazi
-# vs. Costa, consistent with it).
+# Bout list reconciled 2026-12-06 (six days out) over UFC.com (event page
+# and news), ESPN FightCenter, Wikipedia, Tapology, Sherdog, BestFightOdds,
+# Bloody Elbow, MMA Mania, Heavy, MMA Sucka, AgentMMA, Cageside Press, Yahoo
+# Sports / MMA Junkie, EssentiallySports, SI, Forbes, Rotowire, The Scrap
+# and UFCalendar: 13 bouts, each on two outlets or more. Oliveira vs. Lopes
+# (BMF belt) and Pereira vs. Pavlovich (five-round co-main) were announced
+# Oct. 3 (Cageside Press, Bloody Elbow, UFC.com); Moreno vs. Johnson was the
+# card's first bout (AgentMMA, EssentiallySports). Quentin Pasley vs. Junior
+# Tafa joined in mid-October (Heavy, Yahoo Sports / Forbes); Angela Hill vs.
+# Shanelle Dyer, Chase Hooper vs. Chris Padilla and Roque Conceicao vs.
+# Nilson Rojas later, dates not stated (AgentMMA, Heavy, MMA Sucka, Tapology,
+# UFC.com); Chris Gutierrez vs. Cody Haddon less than three weeks out (SI,
+# UFC.com). Jacqueline Cavalcanti vs. Michelle Montague, announced Oct. 30
+# for UFC Qatar, moved here, date not stated (AgentMMA citing Bloody Elbow;
+# UFC.com now lists it on the early prelims). Kyler Phillips vs. Ethyn Ewing
+# and Baisangur Susurkaev vs. Damian Pinas went on the main card Nov. 15 via
+# the released bout order (Bloody Elbow, AgentMMA); Pinas had replaced Ryan
+# Gandra against Susurkaev (Wikipedia only, undated). Susurkaev broke his
+# foot (reported Nov. 28, confirmed Nov. 29: AgentMMA, MMA Mania, Sherdog),
+# and Christopher Ewert took the bout on 12 days' notice, about Nov. 30, at
+# light heavyweight (MMA Mania, Sherdog citing Jacque Enriquez, AgentMMA,
+# Heavy, UFC.com's event page; Bloody Elbow's Dec. 6 list still says
+# middleweight, the weight of the original booking, against UFC.com's event
+# page seen the same day). King Green vs. Jared Gordon (165-lb catchweight
+# rematch of their April 2023 no contest) and Malcolm Wellmaker vs. John
+# Yannis (bantamweight per Heavy, Yahoo Sports and Rotowire; one Wikipedia
+# summary and Tapology say featherweight) were added Dec. 4 (MMA Junkie, as
+# cited by MMA Mania, Heavy and EssentiallySports). On Dec. 6 Green vs.
+# Gordon moved onto the main card and Phillips vs. Ewing dropped to the
+# featured prelim (Bloody Elbow; MMA Mania and Matrix News agree); older
+# Tapology and UFC.com listings with the previous split lose to that latest
+# report. Off the card: Bo Nickal vs. Joe Pyfer, added in early October and
+# pulled Oct. 16 to headline Cleveland on Feb. 13, 2027 (Bloody Elbow,
+# Cageside Press, MMA Mania, AgentMMA); Yair Rodriguez vs. Steve Garcia,
+# added Nov. 6 and moved to headline Dallas on Jan. 16, 2027 (Bloody Elbow,
+# Wikipedia, Yahoo Sports); Maycee Barber vs. Carli Judice, added in
+# mid-October, off when Barber withdrew, to be rebooked (Heavy, AgentMMA,
+# MMA Sucka, Boxing News); Nikolay Veretennikov vs. Ronald Humphrey,
+# cancelled Nov. 30 when Veretennikov withdrew injured and no replacement was
+# found (MMA Sucka, AgentMMA, EssentiallySports); Ian Machado Garry vs.
+# Yaroslav Amosov, moved to Dec. 5 (Wikipedia; the dataset has it there);
+# and a Sean Strickland vs. Nassourdine Imavov rematch, rumoured and never
+# booked (Low Kick MMA, EssentiallySports). Christopher Ewert (Wikipedia,
+# Sherdog: promotional newcomer; MMA Mania says the UFC cut him earlier
+# after a weight miss, but he has no UFC bout on record), Quentin Pasley
+# (Heavy, MMA Sucka) and Roque Conceicao (MMA Sucka, AgentMMA) make their
+# UFC debuts; Diego Lopes has his first lightweight bout and Damian Pinas
+# his first at light heavyweight. Oliveira vs. Lopes is for the symbolic
+# BMF belt, not a championship: five rounds as the main event, is_title
+# False, as the dataset files every earlier BMF bout. No source states
+# corners: the first-billed fighter is listed first, following UFC.com and
+# then Wikipedia where outlets differ (Tapology bills Pavlovich, Rojas and
+# Yannis first). The main card and the featured prelim follow Bloody Elbow's
+# Dec. 6 order; the rest follows UFC.com's and Wikipedia's listings, with
+# Hill vs. Dyer and Wellmaker vs. Yannis, which Wikipedia carries as
+# announced but outside its card table, listed last of the prelims (Tapology
+# has both there). No source gives the order within the prelims or the
+# early prelims with confidence, and The Scrap and StatSniper put some of
+# those bouts a segment lower.
 #
-# Weigh-ins, Friday 2026-11-20 (Doha, 9 a.m. local), checked by two
-# independent sweeps and agreeing for all 24 fighters: every fighter weighed
-# in and all 12 bouts go ahead. One miss: Tahir Abdullayev weighed 172 against
-# the 171 non-title welterweight limit, forfeits 20% of his purse to Jake
-# Matthews (170), and the bout goes ahead at a catchweight (Yahoo Sports /
-# MMA Junkie, Bloody Elbow, EssentiallySports, MMA Insight, News.az, HITC).
-# The division stays welterweight for the engine. No bout changed since
-# Nov 19.
+# Weigh-ins are Friday 2026-12-11 (Las Vegas) and have not been checked yet.
+# Health news, no card change: Oliveira was cut above the eye less than two
+# weeks out and needed a minor dental procedure (AgentMMA, MMA Mania, MMA
+# Sucka, EssentiallySports); Forbes, Dec. 6: the fight is still on.
 
 FIGHT_CARD = [
     # Main Card
-    ("Jiri Prochazka", "Navajo Stirling", True, False),        # 0 - Main Event, Light Heavyweight (5 rounds)
-    ("Aljamain Sterling", "Kevin Vallejos"),                   # 1 - Co-Main, Featherweight
-    ("Dan Hooker", "Brian Ortega"),                            # 2 - Lightweight
-    ("Kyoji Horiguchi", "Asu Almabayev"),                      # 3 - Flyweight
-    ("Jared Cannonier", "Ikram Aliskerov"),                    # 4 - Middleweight
+    ("Charles Oliveira", "Diego Lopes", True, False),          # 0 - Main Event, Lightweight, BMF belt (5 rounds; Lopes' first lightweight bout)
+    ("Alex Pereira", "Sergei Pavlovich", True, False),         # 1 - Co-Main, Heavyweight (5 rounds)
+    ("Brandon Moreno", "Charles Johnson"),                     # 2 - Flyweight
+    ("King Green", "Jared Gordon"),                            # 3 - Lightweight, 165-lb catchweight (rematch of the 2023 no contest; added Dec. 4)
+    ("Damian Pinas", "Christopher Ewert"),                     # 4 - Light Heavyweight (Ewert: UFC debut, replaced Susurkaev on 12 days' notice)
 
     # Preliminary Card
-    ("Aleksandre Topuria", "Santiago Luna"),                   # 5 - Bantamweight
-    ("Shamil Gaziev", "Tallison Teixeira"),                    # 6 - Heavyweight
-    ("Amir Albazi", "Alessandro Costa"),                       # 7 - Flyweight (rematch)
-    ("Jake Matthews", "Tahir Abdullayev"),                     # 8 - Welterweight, catchweight after Abdullayev missed (172) (first announced vs. Akbar Abdullaev)
-    ("Nikolas Motta", "Dom Mar Fan"),                          # 9 - Lightweight
-    ("Diyar Nurgozhay", "Alik Lorenz"),                        # 10 - Light Heavyweight (Lorenz: UFC debut)
-    ("John Mitchell", "Shoaib Yousaf"),                        # 11 - Lightweight (added four days out; both UFC debuts)
+    ("Kyler Phillips", "Ethyn Ewing"),                         # 5 - Bantamweight (featured prelim; off the main card Dec. 6)
+    ("Chase Hooper", "Chris Padilla"),                         # 6 - Lightweight
+    ("Chris Gutierrez", "Cody Haddon"),                        # 7 - Bantamweight
+    ("Angela Hill", "Shanelle Dyer"),                          # 8 - Women's Strawweight
+    ("Malcolm Wellmaker", "John Yannis"),                      # 9 - Bantamweight (added Dec. 4 on a week's notice)
+
+    # Early Preliminary Card
+    ("Jacqueline Cavalcanti", "Michelle Montague"),            # 10 - Women's Bantamweight (moved from UFC Qatar)
+    ("Quentin Pasley", "Junior Tafa"),                         # 11 - Light Heavyweight (Pasley: UFC debut)
+    ("Roque Conceicao", "Nilson Rojas"),                       # 12 - Flyweight (Conceicao: UFC debut)
 ]
 
 # ==============================================================================
@@ -116,10 +152,10 @@ FIGHT_CARD = [
 # Home advantage only counts when ONE fighter is home and the other is NOT.
 # If both fighters are "home" (e.g., both USA-based), no advantage.
 #
-# UFC Fight Night: Prochazka vs. Stirling - ABHA Arena (Ali Bin Hamad
-# al-Attiyah Arena), Doha, Qatar: an arena show on the standard Octagon, so
-# no cage_size (that key is for cages smaller or larger than standard, e.g.
-# 'small' at the Apex). No source found states the cage size either way.
+# UFC 335: Oliveira vs. Lopes - T-Mobile Arena, Las Vegas (Paradise),
+# Nevada: an arena show on the standard Octagon, so no cage_size (that key
+# is for cages smaller or larger than standard, e.g. 'small' at the Apex).
+# No source found states the cage size either way.
 #
 # Home flags are left off this card: nobody's base was checked fight by
 # fight, and a guessed flag is worse than none.
@@ -130,18 +166,21 @@ FIGHT_CARD = [
 # is wrong whenever one of them is changing class.
 
 FIGHT_CONTEXTS = {
-    0: {"division": "light heavyweight"},
-    1: {"division": "featherweight"},
-    2: {"division": "lightweight"},
-    3: {"division": "flyweight"},
-    4: {"division": "middleweight"},
+    0: {"division": "lightweight"},
+    1: {"division": "heavyweight"},
+    2: {"division": "flyweight"},
+    # 165-lb catchweight: kept at lightweight, both fighters' division and
+    # the heaviest at or under 165 (the rule sync_wiki files catchweights by).
+    3: {"division": "lightweight"},
+    4: {"division": "light heavyweight"},
     5: {"division": "bantamweight"},
-    6: {"division": "heavyweight"},
-    7: {"division": "flyweight"},
-    8: {"division": "welterweight"},
-    9: {"division": "lightweight"},
-    10: {"division": "light heavyweight"},
-    11: {"division": "lightweight"},
+    6: {"division": "lightweight"},
+    7: {"division": "bantamweight"},
+    8: {"division": "women's strawweight"},
+    9: {"division": "bantamweight"},
+    10: {"division": "women's bantamweight"},
+    11: {"division": "light heavyweight"},
+    12: {"division": "flyweight"},
 }
 
 # ==============================================================================
