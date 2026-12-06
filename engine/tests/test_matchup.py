@@ -693,11 +693,19 @@ def test_the_league_striking_rates_match_the_dataset(ufc):
 
 
 def test_the_league_control_rate_matches_the_dataset(ufc):
+    """Pooled over the fights that have control time on file, as the constant
+    was. The provisional rows read off Wikipedia (sync_wiki.py) carry a
+    result and a duration but no strike statistics: counting their minutes
+    with no control beside them diluted the rate by every new card until
+    Kaggle caught up, and at 193 of them it crossed the tolerance and held
+    the Monday sync back (2026-11-23 and 11-30)."""
+    ctrl = {c: pd.to_numeric(ufc[f"{c}_ctrl"], errors="coerce") for c in ("r", "b")}
+    has = ctrl["r"].notna() & ctrl["b"].notna()
+    rows = ufc[has]
     minutes = 2.0 * sum(
         mu.fight_duration_seconds(t, r) for t, r in
-        zip(ufc["match_time_sec"], ufc["finish_round"])) / mu.SECONDS_PER_MINUTE
-    control = sum(pd.to_numeric(ufc[f"{c}_ctrl"], errors="coerce").sum()
-                  for c in ("r", "b"))
+        zip(rows["match_time_sec"], rows["finish_round"])) / mu.SECONDS_PER_MINUTE
+    control = ctrl["r"][has].sum() + ctrl["b"][has].sum()
     assert control / minutes == pytest.approx(mu.LEAGUE_CTRL_SEC_PER_MIN, rel=0.02)
 
 

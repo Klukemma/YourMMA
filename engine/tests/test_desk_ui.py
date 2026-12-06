@@ -77,14 +77,21 @@ def test_the_mma_search_does_not_rely_on_a_datalist():
 
 def test_the_tab_bars_have_the_same_shape():
     """Every tab is an icon in a pill over a word, in every app. Four tabs,
-    or five where an app has earned one (the NFL app's Touchdowns tab: its
-    touchdown lists were three taps deep and nobody found them); more than
-    five no longer fits a 320px phone."""
+    or more where an app has earned them (the NFL app's Touchdowns tab: its
+    touchdown lists were three taps deep and nobody found them; its Parlays
+    tab, the same-game tickets). Five was the cap on the guess that a sixth
+    would not fit a 320px phone; measured with six (2026-12-06, the NFL bar
+    in Chromium at 320px) each tab is 47px, the bar does not scroll and no
+    word is cut - with words of at most seven letters. So six is the cap,
+    and at six every word stays that short."""
     for app in APPS.values():
         html = (app / "index.html").read_text()
         tabs = re.findall(r'<button role="tab" id="tab-(\w+)"', html)
-        assert 4 <= len(tabs) <= 5
+        assert 4 <= len(tabs) <= 6
         assert html.count('<span class="pill"><svg') == len(tabs)
+        if len(tabs) == 6:
+            words = re.findall(r'<button role="tab"[^>]*>.*?</span>([^<]+)</button>', html, flags=re.S)
+            assert len(words) == 6 and all(len(w.strip()) <= 7 for w in words), words
 
 
 def test_every_script_parses_as_the_phone_runs_them():
