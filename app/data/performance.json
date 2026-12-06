@@ -85,9 +85,9 @@
    "year": 2026
   }
  ],
- "bouts": 8768,
- "dataset_end": "2026-11-14",
- "generated": "2026-11-21T11:38:07Z",
+ "bouts": 8794,
+ "dataset_end": "2026-12-05",
+ "generated": "2026-12-06T18:01:03Z",
  "notes": {
   "leak": "Figures published before 2026-09-18 came from a model that could see each fighter's final career record, which inflated historical accuracy to 78% and backtests to +16.2%. Those numbers were fiction and are not shown here.",
   "which_number_counts": "The confirm period is 2020 onward. Anything before it was used to choose how the strategies work, so its +6.1% is not a forecast. The confirm number is."
@@ -830,26 +830,26 @@
      "legs": [
       {
        "decimal": 2.1,
-       "outcome": null,
+       "outcome": "lost",
        "pick": "Aljamain Sterling"
       },
       {
        "decimal": 1.350877,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Ikram Aliskerov"
       },
       {
        "decimal": 1.636943,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Dom Mar Fan"
       }
      ],
      "multiplier": 4.643748,
      "prob": 0.225821,
      "profile": "steady",
-     "profit": null,
+     "profit": -1.0,
      "rule": "mixed_else@steady",
-     "status": "pending"
+     "status": "lost"
     },
     {
      "event_date": "2026-11-21",
@@ -857,26 +857,26 @@
      "legs": [
       {
        "decimal": 2.7,
-       "outcome": null,
+       "outcome": "lost",
        "pick": "Brian Ortega"
       },
       {
        "decimal": 1.350877,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Ikram Aliskerov"
       },
       {
        "decimal": 2.65,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Tallison Teixeira"
       }
      ],
      "multiplier": 9.665526,
      "prob": 0.136778,
      "profile": "risker",
-     "profit": null,
+     "profit": -1.0,
      "rule": "risker",
-     "status": "pending"
+     "status": "lost"
     },
     {
      "event_date": "2026-11-14",
@@ -985,25 +985,25 @@
     },
     "risker": {
      "label": "Risker",
-     "lost": 1,
+     "lost": 2,
      "none": 0,
-     "pending": 1,
+     "pending": 0,
      "roi": -1.0,
-     "settled": 1,
+     "settled": 2,
      "target": "~10x",
-     "units": -1.0,
+     "units": -2.0,
      "void": 0,
      "won": 0
     },
     "steady": {
      "label": "Steady",
-     "lost": 1,
+     "lost": 2,
      "none": 0,
-     "pending": 1,
+     "pending": 0,
      "roi": -1.0,
-     "settled": 1,
+     "settled": 2,
      "target": "~5x",
-     "units": -1.0,
+     "units": -2.0,
      "void": 0,
      "won": 0
     }
@@ -1234,9 +1234,15 @@
   ]
  },
  "track_record": {
-  "accuracy": 0.6119,
+  "accuracy": 0.6114,
   "accuracy_basis": "unique bouts",
   "by_event": [
+   {
+    "correct": 6,
+    "date": "2026-11-21",
+    "event": "UFC Fight Night: Prochazka vs. Stirling",
+    "graded": 10
+   },
    {
     "correct": 9,
     "date": "2026-11-14",
@@ -1290,19 +1296,13 @@
     "date": "2026-06-14",
     "event": "UFC Freedom 250: Topuria vs. Gaethje (White House)",
     "graded": 7
-   },
-   {
-    "correct": 8,
-    "date": "2026-06-06",
-    "event": "UFC Fight Night: Muhammad vs. Bonfim",
-    "graded": 11
    }
   ],
-  "correct": 273,
-  "graded": 448,
-  "pending": 103,
+  "correct": 291,
+  "graded": 478,
+  "pending": 73,
   "predictions": 551,
-  "unique_bouts": 201,
-  "upcoming": 10
+  "unique_bouts": 211,
+  "upcoming": 0
  }
 }
