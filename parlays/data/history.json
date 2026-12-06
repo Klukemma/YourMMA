@@ -14600,7 +14600,7 @@
    "day": "2026-12-06",
    "kind": "likeliest",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0118,
    "p": 0.305384,
    "p_market": 0.271414,
@@ -15104,7 +15104,7 @@
    "day": "2026-12-07",
    "kind": "likeliest",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.1372,
    "p": 0.291745,
    "p_market": 0.269189,
@@ -15180,7 +15180,7 @@
    "day": "2026-12-07",
    "kind": "underdog",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.2312,
    "p": 0.206582,
    "p_market": 0.212766,
@@ -15246,7 +15246,7 @@
    "day": "2026-12-07",
    "kind": "likeliest_v2",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0267,
    "p": 0.29381,
    "p_market": 0.27396,
@@ -15321,7 +15321,7 @@
    "day": "2026-12-07",
    "kind": "underdog_v2",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.7534,
    "p": 0.182361,
    "p_market": 0.183643,
@@ -15780,7 +15780,7 @@
    "day": "2026-12-06",
    "kind": "underdog",
    "built_at": "2026-12-06T14:29:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.053,
    "p": 0.285269,
    "p_market": 0.295127,
@@ -15839,6 +15839,514 @@
     "salt": "sameday-dog-v1",
     "version": 1
    },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "likeliest",
+   "built_at": "2026-12-06T15:48:42Z",
+   "status": "pending",
+   "multiplier": 3.0175,
+   "p": 0.300465,
+   "p_market": 0.27083,
+   "first_start": "2026-12-06T17:00:00Z",
+   "last_start": "2026-12-06T21:25:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261206-juventus-udinese",
+     "event": "Juventus v Udinese",
+     "pick": "Juventus",
+     "opponent": "I1",
+     "kickoff": "2026-12-06T17:00:00Z",
+     "decimal": 1.42,
+     "p": 0.6909606933226538,
+     "p_model": null,
+     "p_market": 0.6596405893887707,
+     "names": {
+      "match_id": "I1-20261206-juventus-udinese",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_DET_ATL",
+     "event": "DET @ ATL",
+     "pick": "DET",
+     "opponent": "ATL",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.3278688524590163,
+     "p": 0.73328,
+     "p_model": 0.691573,
+     "p_market": 0.724387,
+     "names": {
+      "game_id": "2026_13_DET_ATL",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261206-milan-parma",
+     "event": "Milan v Parma",
+     "pick": "Milan",
+     "opponent": "I1",
+     "kickoff": "2026-12-06T19:45:00Z",
+     "decimal": 1.21,
+     "p": 0.8147688875950596,
+     "p_model": null,
+     "p_market": 0.7797446590822766,
+     "names": {
+      "match_id": "I1-20261206-milan-parma",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_CAR_MIN",
+     "event": "CAR @ MIN",
+     "pick": "MIN",
+     "opponent": "CAR",
+     "kickoff": "2026-12-06T21:25:00Z",
+     "decimal": 1.3225806451612903,
+     "p": 0.72784,
+     "p_model": 0.71036,
+     "p_market": 0.726885,
+     "names": {
+      "game_id": "2026_13_CAR_MIN",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "underdog",
+   "built_at": "2026-12-06T15:48:42Z",
+   "status": "pending",
+   "multiplier": 3.0011,
+   "p": 0.286728,
+   "p_market": 0.297266,
+   "first_start": "2026-12-06T18:00:00Z",
+   "last_start": "2026-12-07T01:20:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_HOU_PIT",
+     "event": "HOU @ PIT",
+     "pick": "PIT",
+     "opponent": "HOU",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "decimal": 2.1100000000000003,
+     "p": 0.427909,
+     "p_model": 0.543903,
+     "p_market": 0.4560777315090223,
+     "names": {
+      "game_id": "2026_13_HOU_PIT",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_GB_NO",
+     "event": "GB @ NO",
+     "pick": "GB",
+     "opponent": "NO",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.3546099290780143,
+     "p": 0.721179,
+     "p_model": 0.723977,
+     "p_market": 0.711684,
+     "names": {
+      "game_id": "2026_13_GB_NO",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_MIA_DEN",
+     "event": "MIA @ DEN",
+     "pick": "DEN",
+     "opponent": "MIA",
+     "kickoff": "2026-12-06T21:05:00Z",
+     "decimal": 1.05,
+     "p": 0.929128,
+     "p_model": 0.867697,
+     "p_market": 0.915838,
+     "names": {
+      "game_id": "2026_13_MIA_DEN",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_13_HOU_PIT",
+    "pick": "PIT",
+    "lot_key": "2026_13_HOU_PIT",
+    "rank": 0,
+    "candidates": 15,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-07",
+   "kind": "likeliest",
+   "built_at": "2026-12-06T15:48:42Z",
+   "status": "pending",
+   "multiplier": 3.0639,
+   "p": 0.297927,
+   "p_market": 0.275604,
+   "first_start": "2026-12-07T19:45:00Z",
+   "last_start": "2026-12-08T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261207-fiorentina-cagliari",
+     "event": "Fiorentina v Cagliari",
+     "pick": "Fiorentina",
+     "opponent": "I1",
+     "kickoff": "2026-12-07T19:45:00Z",
+     "decimal": 1.65,
+     "p": 0.5930421712499993,
+     "p_model": null,
+     "p_market": 0.5691931540342299,
+     "names": {
+      "match_id": "I1-20261207-fiorentina-cagliari",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261207-sevilla-malaga",
+     "event": "Sevilla v M\u00e1laga",
+     "pick": "Sevilla",
+     "opponent": "SP1",
+     "kickoff": "2026-12-07T20:00:00Z",
+     "decimal": 1.42,
+     "p": 0.6899355615595756,
+     "p_model": null,
+     "p_market": 0.6586338491409252,
+     "names": {
+      "match_id": "SP1-20261207-sevilla-malaga",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_DAL_SEA",
+     "event": "DAL @ SEA",
+     "pick": "SEA",
+     "opponent": "DAL",
+     "kickoff": "2026-12-08T01:15:00Z",
+     "decimal": 1.3076923076923077,
+     "p": 0.728141,
+     "p_model": 0.680256,
+     "p_market": 0.735161,
+     "names": {
+      "game_id": "2026_13_DAL_SEA",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-07",
+   "kind": "underdog",
+   "built_at": "2026-12-06T15:48:42Z",
+   "status": "pending",
+   "multiplier": 4.1323,
+   "p": 0.210959,
+   "p_market": 0.217837,
+   "first_start": "2026-12-07T17:30:00Z",
+   "last_start": "2026-12-08T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261207-venezia-sassuolo",
+     "event": "Venezia v Sassuolo",
+     "pick": "Sassuolo",
+     "opponent": "I1",
+     "kickoff": "2026-12-07T17:30:00Z",
+     "decimal": 3.16,
+     "p": 0.2897230536301372,
+     "p_model": null,
+     "p_market": 0.2963115860338832,
+     "names": {
+      "match_id": "I1-20261207-venezia-sassuolo",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_DAL_SEA",
+     "event": "DAL @ SEA",
+     "pick": "SEA",
+     "opponent": "DAL",
+     "kickoff": "2026-12-08T01:15:00Z",
+     "decimal": 1.3076923076923077,
+     "p": 0.728141,
+     "p_model": 0.680256,
+     "p_market": 0.735161,
+     "names": {
+      "game_id": "2026_13_DAL_SEA",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:I1-20261207-venezia-sassuolo",
+    "pick": "Sassuolo",
+    "lot_key": "I1-20261207-venezia-sassuolo",
+    "rank": 0,
+    "candidates": 2,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-07",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-06T15:48:42Z",
+   "status": "pending",
+   "multiplier": 3.0639,
+   "p": 0.297927,
+   "p_market": 0.275604,
+   "first_start": "2026-12-07T19:45:00Z",
+   "last_start": "2026-12-08T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261207-fiorentina-cagliari",
+     "event": "Fiorentina v Cagliari",
+     "pick": "Fiorentina",
+     "opponent": "I1",
+     "kickoff": "2026-12-07T19:45:00Z",
+     "decimal": 1.65,
+     "p": 0.5930421712499993,
+     "p_model": null,
+     "p_market": 0.5691931540342299,
+     "names": {
+      "match_id": "I1-20261207-fiorentina-cagliari",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261207-sevilla-malaga",
+     "event": "Sevilla v M\u00e1laga",
+     "pick": "Sevilla",
+     "opponent": "SP1",
+     "kickoff": "2026-12-07T20:00:00Z",
+     "decimal": 1.42,
+     "p": 0.6899355615595756,
+     "p_model": null,
+     "p_market": 0.6586338491409252,
+     "names": {
+      "match_id": "SP1-20261207-sevilla-malaga",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_DAL_SEA",
+     "event": "DAL @ SEA",
+     "pick": "SEA",
+     "opponent": "DAL",
+     "kickoff": "2026-12-08T01:15:00Z",
+     "decimal": 1.3076923076923077,
+     "p": 0.728141,
+     "p_model": 0.680256,
+     "p_market": 0.735161,
+     "names": {
+      "game_id": "2026_13_DAL_SEA",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-07",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-06T15:48:42Z",
+   "status": "pending",
+   "multiplier": 4.6423,
+   "p": 0.186225,
+   "p_market": 0.18802,
+   "first_start": "2026-12-07T18:00:00Z",
+   "last_start": "2026-12-08T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:POL-20261207-wislaplock-slaskwroclaw",
+     "event": "Wisla Plock v Slask Wroclaw",
+     "pick": "Slask Wroclaw",
+     "opponent": "POL",
+     "kickoff": "2026-12-07T18:00:00Z",
+     "decimal": 3.55,
+     "p": 0.2557537686512721,
+     "p_model": null,
+     "p_market": 0.2557537686512721,
+     "names": {
+      "match_id": "POL-20261207-wislaplock-slaskwroclaw",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "POL-20261207-wislaplock-slaskwroclaw",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_DAL_SEA",
+     "event": "DAL @ SEA",
+     "pick": "SEA",
+     "opponent": "DAL",
+     "kickoff": "2026-12-08T01:15:00Z",
+     "decimal": 1.3076923076923077,
+     "p": 0.728141,
+     "p_model": 0.680256,
+     "p_market": 0.735161,
+     "names": {
+      "game_id": "2026_13_DAL_SEA",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:POL-20261207-wislaplock-slaskwroclaw",
+    "pick": "Slask Wroclaw",
+    "lot_key": "POL-20261207-wislaplock-slaskwroclaw",
+    "rank": 0,
+    "candidates": 9,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
    "paid": null,
    "profit": null
   }
