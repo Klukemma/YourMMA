@@ -14796,7 +14796,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "Soccer",
@@ -14822,7 +14822,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "NFL",
@@ -14889,7 +14889,7 @@
    "day": "2026-12-06",
    "kind": "underdog_v2",
    "built_at": "2026-12-04T21:47:37Z",
-   "status": "pending",
+   "status": "lost",
    "multiplier": 3.8435,
    "p": 0.228538,
    "p_market": 0.234596,
@@ -14924,7 +14924,7 @@
      "error_pct": null,
      "lot_key": "SP1-20261206-osasuna-elche",
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "lost"
     },
     {
      "sport": "NFL",
@@ -14967,8 +14967,8 @@
     "1X2"
    ],
    "estimated": false,
-   "paid": null,
-   "profit": null
+   "paid": 0.0,
+   "profit": -1.0
   },
   {
    "day": "2026-12-06",
@@ -15009,7 +15009,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "Soccer",
@@ -15941,7 +15941,7 @@
    "day": "2026-12-06",
    "kind": "underdog",
    "built_at": "2026-12-06T15:48:42Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0011,
    "p": 0.286728,
    "p_market": 0.297266,
@@ -16347,6 +16347,90 @@
     "1X2"
    ],
    "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-06",
+   "kind": "underdog",
+   "built_at": "2026-12-06T16:33:41Z",
+   "status": "pending",
+   "multiplier": 3.0011,
+   "p": 0.286728,
+   "p_market": 0.297266,
+   "first_start": "2026-12-06T18:00:00Z",
+   "last_start": "2026-12-07T01:20:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_HOU_PIT",
+     "event": "HOU @ PIT",
+     "pick": "PIT",
+     "opponent": "HOU",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "decimal": 2.1100000000000003,
+     "p": 0.427909,
+     "p_model": 0.543903,
+     "p_market": 0.4560777315090223,
+     "names": {
+      "game_id": "2026_13_HOU_PIT",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_GB_NO",
+     "event": "GB @ NO",
+     "pick": "GB",
+     "opponent": "NO",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "decimal": 1.3546099290780143,
+     "p": 0.721179,
+     "p_model": 0.723977,
+     "p_market": 0.711684,
+     "names": {
+      "game_id": "2026_13_GB_NO",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_MIA_DEN",
+     "event": "MIA @ DEN",
+     "pick": "DEN",
+     "opponent": "MIA",
+     "kickoff": "2026-12-06T21:05:00Z",
+     "decimal": 1.05,
+     "p": 0.929128,
+     "p_model": 0.867697,
+     "p_market": 0.915838,
+     "names": {
+      "game_id": "2026_13_MIA_DEN",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_13_HOU_PIT",
+    "pick": "PIT",
+    "lot_key": "2026_13_HOU_PIT",
+    "rank": 0,
+    "candidates": 12,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
    "paid": null,
    "profit": null
   }

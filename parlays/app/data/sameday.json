@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T15:48:42Z",
+ "generated": "2026-12-06T16:33:41Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -238,7 +238,7 @@
     ],
     "first_start": "2026-12-06T18:00:00Z",
     "last_start": "2026-12-07T01:20:00Z",
-    "built_at": "2026-12-06T15:48:42Z",
+    "built_at": "2026-12-06T16:33:41Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -248,7 +248,7 @@
      "event": "HOU @ PIT",
      "sport": "NFL",
      "rank": 0,
-     "candidates": 15,
+     "candidates": 12,
      "salt": "sameday-dog-v1",
      "version": 1
     },
@@ -261,7 +261,7 @@
    "ufc_day": false,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 14
+     "no over/under 2.5 price posted": 9
     }
    },
    "likeliest_v2": {
@@ -282,7 +282,7 @@
       "price_source": "average price",
       "american": -385,
       "reason": "Soccer: chance 76%, market 73%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -306,7 +306,7 @@
       "price_source": "average price",
       "american": -323,
       "reason": "Soccer: chance 74%, market 71%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -389,7 +389,7 @@
    "underdog_v2": {
     "day": "2026-12-06",
     "kind": "underdog_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -404,7 +404,7 @@
       "price_source": "average price",
       "american": 263,
       "reason": "Soccer: chance 25%, market 26%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": true,
       "bet": "1X2",
@@ -450,8 +450,8 @@
     "first_start": "2026-12-06T13:00:00Z",
     "last_start": "2026-12-06T21:05:00Z",
     "built_at": "2026-12-04T21:47:37Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -491,7 +491,7 @@
       "price_source": "average price",
       "american": -323,
       "reason": "Soccer: chance 74%, market 71%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -1678,26 +1678,14 @@
    ]
   },
   "underdog_v2": {
-   "settled": 13,
+   "settled": 14,
    "won": 4,
-   "units": 2.74,
-   "roi": 0.2108,
-   "implied_roi": -0.1145,
+   "units": 1.74,
+   "roi": 0.1243,
+   "implied_roi": -0.1133,
    "estimated": 0,
-   "pending": 2,
+   "pending": 1,
    "last": [
-    {
-     "day": "2026-11-22",
-     "status": "lost",
-     "multiplier": 3.15,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "NFL",
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-23",
      "status": "lost",
@@ -1795,6 +1783,18 @@
      "paid": 0.0,
      "profit": -1.0,
      "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-06",
+     "status": "lost",
+     "multiplier": 3.8435,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "NFL",
       "Soccer"
      ],
      "estimated": false
