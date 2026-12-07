@@ -16269,7 +16269,7 @@
    "day": "2026-12-07",
    "kind": "underdog_v2",
    "built_at": "2026-12-06T15:48:42Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.6423,
    "p": 0.186225,
    "p_market": 0.18802,
@@ -16940,6 +16940,91 @@
     ],
     "price_key": "decimal"
    },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-07",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-07T17:09:07Z",
+   "status": "pending",
+   "multiplier": 4.6423,
+   "p": 0.186225,
+   "p_market": 0.18802,
+   "first_start": "2026-12-07T18:00:00Z",
+   "last_start": "2026-12-08T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:POL-20261207-wislaplock-slaskwroclaw",
+     "event": "Wisla Plock v Slask Wroclaw",
+     "pick": "Slask Wroclaw",
+     "opponent": "POL",
+     "kickoff": "2026-12-07T18:00:00Z",
+     "decimal": 3.55,
+     "p": 0.2557537686512721,
+     "p_model": null,
+     "p_market": 0.2557537686512721,
+     "names": {
+      "match_id": "POL-20261207-wislaplock-slaskwroclaw",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "POL-20261207-wislaplock-slaskwroclaw",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_13_DAL_SEA",
+     "event": "DAL @ SEA",
+     "pick": "SEA",
+     "opponent": "DAL",
+     "kickoff": "2026-12-08T01:15:00Z",
+     "decimal": 1.3076923076923077,
+     "p": 0.728141,
+     "p_model": 0.680256,
+     "p_market": 0.735161,
+     "names": {
+      "game_id": "2026_13_DAL_SEA",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:POL-20261207-wislaplock-slaskwroclaw",
+    "pick": "Slask Wroclaw",
+    "lot_key": "POL-20261207-wislaplock-slaskwroclaw",
+    "rank": 0,
+    "candidates": 6,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
    "paid": null,
    "profit": null
   }

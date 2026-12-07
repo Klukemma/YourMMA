@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T03:35:50Z",
+ "generated": "2026-12-07T17:09:07Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,8 +82,8 @@
  "days": [
   {
    "day": "2026-12-06",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-06",
     "kind": "likeliest",
@@ -594,11 +594,11 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-12-07",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-07",
@@ -744,7 +744,7 @@
    "ufc_day": false,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 4
+     "no over/under 2.5 price posted": 3
     }
    },
    "likeliest_v2": {
@@ -908,7 +908,7 @@
     ],
     "first_start": "2026-12-07T18:00:00Z",
     "last_start": "2026-12-08T01:15:00Z",
-    "built_at": "2026-12-06T15:48:42Z",
+    "built_at": "2026-12-07T17:09:07Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -923,7 +923,7 @@
      "event": "Wisla Plock v Slask Wroclaw",
      "sport": "Soccer",
      "rank": 0,
-     "candidates": 9,
+     "candidates": 6,
      "salt": "sameday-dog-v2",
      "version": 2
     },
@@ -935,7 +935,7 @@
    "mixed": {
     "day": "2026-12-07",
     "kind": "mixed",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -1507,95 +1507,6 @@
   }
  ],
  "tickets": [
-  {
-   "day": "2026-12-06",
-   "kind": "likeliest",
-   "status": "locked",
-   "legs": [
-    {
-     "sport": "Soccer",
-     "event": "Juventus v Udinese",
-     "pick": "Juventus",
-     "opponent": "I1",
-     "kickoff": "2026-12-06T17:00:00Z",
-     "decimal": 1.42,
-     "p": 0.6909606933226538,
-     "p_model": null,
-     "p_market": 0.6596405893887707,
-     "price_source": "average price",
-     "american": -238,
-     "reason": "Soccer: chance 69%, market 66%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "event": "DET @ ATL",
-     "pick": "DET",
-     "opponent": "ATL",
-     "kickoff": "2026-12-06T18:00:00Z",
-     "decimal": 1.3278688524590163,
-     "p": 0.73328,
-     "p_model": 0.691573,
-     "p_market": 0.724387,
-     "price_source": "consensus moneyline",
-     "american": -305,
-     "reason": "NFL: chance 73%, model 69%, market 72%",
-     "outcome": "won",
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "Soccer",
-     "event": "Milan v Parma",
-     "pick": "Milan",
-     "opponent": "I1",
-     "kickoff": "2026-12-06T19:45:00Z",
-     "decimal": 1.21,
-     "p": 0.8147688875950596,
-     "p_model": null,
-     "p_market": 0.7797446590822766,
-     "price_source": "average price",
-     "american": -476,
-     "reason": "Soccer: chance 81%, market 78%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "event": "CAR @ MIN",
-     "pick": "MIN",
-     "opponent": "CAR",
-     "kickoff": "2026-12-06T21:25:00Z",
-     "decimal": 1.3225806451612903,
-     "p": 0.72784,
-     "p_model": 0.71036,
-     "p_market": 0.726885,
-     "price_source": "consensus moneyline",
-     "american": -310,
-     "reason": "NFL: chance 73%, model 71%, market 73%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.0175,
-   "p": 0.300465,
-   "p_market": 0.27083,
-   "sports": [
-    "NFL",
-    "Soccer"
-   ],
-   "first_start": "2026-12-06T17:00:00Z",
-   "last_start": "2026-12-06T21:25:00Z",
-   "built_at": "2026-12-06T15:48:42Z",
-   "paid": null,
-   "profit": null,
-   "missing_reason": null,
-   "none_reason": null
-  },
   {
    "day": "2026-12-07",
    "kind": "likeliest",
