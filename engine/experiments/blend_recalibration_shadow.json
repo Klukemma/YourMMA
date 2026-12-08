@@ -1,0 +1,19 @@
+{
+ "cutoff": "2026-12-12",
+ "b_S": 1.3374011181762493,
+ "b_SP": 1.2710123756476035,
+ "fitted_on": 5897,
+ "date_range": [
+  "2011-01-01",
+  "2026-08-01"
+ ],
+ "written": "2026-12-08T17:08:32Z",
+ "inputs_sha256": {
+  "model_compare_baseline_symmetric.csv": "c0f09849dae741c55e065df9baecf98b70e6cc9b1836e6c8fc0d9dbf188caa64",
+  "odds.csv": "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+  "opening_odds.csv": "8cc2d183ccf9ab5524ddd72774315ac071a108729618be5ab1258d9e638e57c0"
+ },
+ "plan_sha256": "62c1ffb5bd521e2ec80353ab7cc833fa29842e6c4cc8f9f131c78767bf83e9d1",
+ "use": "after UFC 335, shadow p = clip(sigmoid(b_S * logit(logged win_prob)), 0.01, 0.99); never shown in the app, never graded as a pick",
+ "note": "fitted at registration, before any walk-forward comparison was run; a fit, not a test"
+}
