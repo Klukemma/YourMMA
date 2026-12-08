@@ -1068,6 +1068,32 @@ def upcoming(history, today=None):
     return len(bouts)
 
 
+def _clean_tree(value):
+    """_clean over every number in nested dicts and lists; a count stays an
+    integer."""
+    if isinstance(value, dict):
+        return {str(k): _clean_tree(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_clean_tree(v) for v in value]
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    return _clean(value)
+
+
+def by_engine(summary):
+    """The live record per engine version with the market beside it, as
+    grade.py wrote it into the history's summary (grade.engine_record): one
+    row per bout, the market's own price on the same bouts, the difference
+    with its 95% interval, and segments under 100 bouts flagged. Read, never
+    recomputed here, so the app shows what grading measured. Missing - a
+    log not yet graded by a grade.py that splits by version - it says so."""
+    record = (summary or {}).get("by_engine")
+    if not record:
+        return {"versions": [], "reason": "the log has not been graded since grading "
+                                          "began splitting the record by engine version"}
+    return _clean_tree(record)
+
+
 def performance_payload(history, auc_by_year=None, backtest=None,
                         strategies=None):
     """The track record and what the strategies actually returned.
@@ -1075,6 +1101,12 @@ def performance_payload(history, auc_by_year=None, backtest=None,
     The confirm-period figures are the ones that mean anything and the payload
     says so, because the tune-period +6.1% is exactly the number that would
     otherwise get screenshotted.
+
+    THE LIVE ACCURACY POOLS EVERY ENGINE VERSION, and the first of them could
+    see each fighter's final career record. by_engine splits it, with the
+    market's own price on the same bouts beside each version; void rows -
+    picks that can never be graded - are counted with their reasons, not left
+    to read as still to come.
     """
     summary = (history or {}).get("summary", {})
     graded = summary.get("graded") or 0
@@ -1094,6 +1126,10 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             "unique_bouts": summary.get("unique_bouts_graded"),
             "accuracy": _clean(summary.get("accuracy")),
             "accuracy_basis": "unique bouts",
+            "accuracy_scope": "every engine version pooled; see by_engine",
+            "void": summary.get("void"),
+            "void_reasons": summary.get("void_reasons"),
+            "by_engine": by_engine(summary),
             "by_event": by_event(history),
             "upcoming": upcoming(history),
         },
@@ -1110,6 +1146,13 @@ def performance_payload(history, auc_by_year=None, backtest=None,
                 "could see each fighter's final career record, which inflated "
                 "historical accuracy to 78% and backtests to +16.2%. Those "
                 "numbers were fiction and are not shown here.",
+            "market":
+                "The benchmark is the market's own price, and it is hard to "
+                "beat. Each engine version's record is shown beside the "
+                "market's on the same bouts, with an interval on the "
+                "difference; where that interval spans zero, the picks have "
+                "not been shown to beat the market, and a segment flagged as "
+                "a small sample is too small to say either way.",
         },
     }
 
