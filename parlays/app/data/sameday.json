@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T22:08:01Z",
+ "generated": "2026-12-08T22:42:16Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -328,7 +328,7 @@
    "underdog_v2": {
     "day": "2026-12-07",
     "kind": "underdog_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -343,7 +343,7 @@
       "price_source": "average price",
       "american": 255,
       "reason": "Soccer: chance 26%, market 26%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": true,
       "bet": "1X2",
@@ -389,8 +389,8 @@
     "first_start": "2026-12-07T18:00:00Z",
     "last_start": "2026-12-08T01:15:00Z",
     "built_at": "2026-12-07T17:56:49Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -488,7 +488,7 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": true
+   "in_play": false
   },
   {
    "day": "2026-12-08",
@@ -530,10 +530,10 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Saturday, Dec 12.",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Wednesday, Dec 9.",
     "version": 2,
     "estimated": false,
-    "next_day": "2026-12-12"
+    "next_day": "2026-12-09"
    },
    "underdog_v2": {
     "day": "2026-12-08",
@@ -544,10 +544,10 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_dog",
-    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Saturday, Dec 12.",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Wednesday, Dec 9.",
     "version": 2,
     "estimated": false,
-    "next_day": "2026-12-12"
+    "next_day": "2026-12-09"
    },
    "mixed": {
     "day": "2026-12-08",
@@ -558,10 +558,304 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_other",
-    "missing_reason": "No mixed ticket: no over/under, spread, total or method leg is on offer this day (each but a method leg needs at least a 50% chance). The next mixed ticket is on Saturday, Dec 12.",
+    "missing_reason": "No mixed ticket: no over/under, spread, total or method leg is on offer this day (each but a method leg needs at least a 50% chance). The next mixed ticket is on Wednesday, Dec 9.",
     "version": 2,
     "estimated": false,
-    "next_day": "2026-12-12"
+    "next_day": "2026-12-09"
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-09",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-09",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   },
+   "underdog": {
+    "day": "2026-12-09",
+    "kind": "underdog",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance."
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 1
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-09",
+    "kind": "likeliest_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "event": "Hellas Verona v Avellino",
+      "pick": "Hellas Verona",
+      "opponent": "I2",
+      "kickoff": "2026-12-09T18:00:00Z",
+      "decimal": 1.72,
+      "p": 0.5535580867458231,
+      "p_model": null,
+      "p_market": 0.5337717739068609,
+      "price_source": "average price",
+      "american": -139,
+      "reason": "Soccer: chance 55%, market 53%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Hellas Verona to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "event": "Palermo v Cremonese",
+      "pick": "Palermo",
+      "opponent": "I2",
+      "kickoff": "2026-12-09T19:00:00Z",
+      "decimal": 1.82,
+      "p": 0.520627688694514,
+      "p_model": null,
+      "p_market": 0.5042239230650462,
+      "price_source": "average price",
+      "american": -122,
+      "reason": "Soccer: chance 52%, market 50%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Palermo to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.1304,
+    "p": 0.288198,
+    "p_market": 0.26914,
+    "sports": [
+     "Soccer"
+    ],
+    "first_start": "2026-12-09T18:00:00Z",
+    "last_start": "2026-12-09T19:00:00Z",
+    "built_at": "2026-12-08T22:42:16Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-09",
+    "kind": "underdog_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "event": "Arezzo v Cesena",
+      "pick": "Arezzo",
+      "opponent": "I2",
+      "kickoff": "2026-12-09T19:00:00Z",
+      "decimal": 2.88,
+      "p": 0.31154879870038915,
+      "p_model": null,
+      "p_market": 0.31894694751505925,
+      "price_source": "average price",
+      "american": 188,
+      "reason": "Soccer: chance 31%, market 32%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true,
+      "bet": "1X2",
+      "bet_detail": null,
+      "label": "Arezzo to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "event": "Gateshead v Halifax",
+      "pick": "Halifax",
+      "opponent": "EC",
+      "kickoff": "2026-12-09T19:45:00Z",
+      "decimal": 1.55,
+      "p": 0.613971579220353,
+      "p_model": null,
+      "p_market": 0.5845671060423828,
+      "price_source": "average price",
+      "american": -182,
+      "reason": "Soccer: chance 61%, market 58%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Halifax to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 4.464,
+    "p": 0.191282,
+    "p_market": 0.186446,
+    "sports": [
+     "Soccer"
+    ],
+    "first_start": "2026-12-09T19:00:00Z",
+    "last_start": "2026-12-09T19:45:00Z",
+    "built_at": "2026-12-08T22:42:16Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false,
+    "dog": {
+     "pick": "Arezzo",
+     "event": "Arezzo v Cesena",
+     "sport": "Soccer",
+     "rank": 0,
+     "candidates": 12,
+     "salt": "sameday-dog-v2",
+     "version": 2
+    },
+    "lands_1_in": 5,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "mixed": {
+    "day": "2026-12-09",
+    "kind": "mixed",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "event": "Gateshead v Halifax",
+      "pick": "Halifax",
+      "opponent": "EC",
+      "kickoff": "2026-12-09T19:45:00Z",
+      "decimal": 1.55,
+      "p": 0.613971579220353,
+      "p_model": null,
+      "p_market": 0.5845671060423828,
+      "price_source": "average price",
+      "american": -182,
+      "reason": "Soccer: chance 61%, market 58%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Halifax to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "event": "Scunthorpe v Fylde",
+      "pick": "Over 2.5 goals",
+      "opponent": "EC",
+      "kickoff": "2026-12-09T19:45:00Z",
+      "decimal": 1.3,
+      "p": 0.7149122807017544,
+      "p_model": null,
+      "p_market": 0.7149122807017544,
+      "price_source": "average price",
+      "american": -333,
+      "reason": "Soccer: chance 71%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "OU25",
+      "bet_detail": "Over 2.5 goals",
+      "label": "Over 2.5 goals",
+      "market": "Over/under",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "event": "Southampton v Burnley",
+      "pick": "Over 2.5 goals",
+      "opponent": "E1",
+      "kickoff": "2026-12-09T20:00:00Z",
+      "decimal": 1.49,
+      "p": 0.6265664160401002,
+      "p_model": null,
+      "p_market": 0.6265664160401002,
+      "price_source": "average price",
+      "american": -204,
+      "reason": "Soccer: chance 63%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "OU25",
+      "bet_detail": "Over 2.5 goals",
+      "label": "Over 2.5 goals",
+      "market": "Over/under",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0024,
+    "p": 0.275022,
+    "p_market": 0.261851,
+    "sports": [
+     "Soccer"
+    ],
+    "first_start": "2026-12-09T19:45:00Z",
+    "last_start": "2026-12-09T20:00:00Z",
+    "built_at": "2026-12-08T22:42:16Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2",
+     "OU25"
+    ],
+    "estimated": false
    },
    "props": null,
    "v2_cannot_both_win": false,
@@ -597,7 +891,7 @@
    "ufc_day": false,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 2
+     "no over/under 2.5 price posted": 1
     }
    },
    "likeliest_v2": {
@@ -616,27 +910,163 @@
    "underdog_v2": {
     "day": "2026-12-10",
     "kind": "underdog_v2",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "no_fill",
-    "missing_reason": "No underdog ticket: there is an underdog priced 2.00-4.00 (+100 to +300), but no favourites on other events bring it to 3-5x.",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "event": "Cruz Azul v Guadalajara Chivas",
+      "pick": "Guadalajara Chivas",
+      "opponent": "MEX",
+      "kickoff": "2026-12-11T02:00:00Z",
+      "decimal": 3.18,
+      "p": 0.27940781663497827,
+      "p_model": null,
+      "p_market": 0.2876344086021505,
+      "price_source": "average price",
+      "american": 218,
+      "reason": "Soccer: chance 28%, market 29%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true,
+      "bet": "1X2",
+      "bet_detail": null,
+      "label": "Guadalajara Chivas to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "MIN @ NE",
+      "pick": "MIN",
+      "opponent": "NE",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "decimal": 1.3745318352059925,
+      "p": 0.721445,
+      "p_model": 0.558587,
+      "p_market": 0.697885,
+      "price_source": "consensus moneyline",
+      "american": -267,
+      "reason": "NFL: chance 72%, model 56%, market 70%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "MIN to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 4.371,
+    "p": 0.201577,
+    "p_market": 0.200736,
+    "sports": [
+     "NFL",
+     "Soccer"
+    ],
+    "first_start": "2026-12-11T01:15:00Z",
+    "last_start": "2026-12-11T02:00:00Z",
+    "built_at": "2026-12-08T22:42:16Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
     "version": 2,
-    "estimated": false
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false,
+    "dog": {
+     "pick": "Guadalajara Chivas",
+     "event": "Cruz Azul v Guadalajara Chivas",
+     "sport": "Soccer",
+     "rank": 1,
+     "candidates": 2,
+     "salt": "sameday-dog-v2",
+     "version": 2
+    },
+    "lands_1_in": 5,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
    },
    "mixed": {
     "day": "2026-12-10",
     "kind": "mixed",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "no_fit",
-    "missing_reason": "No mixed ticket: no combination holding an over/under, spread, total or method leg pays 3-5x with 6 legs or fewer.",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "event": "Leicester City v Sheffield Weds",
+      "pick": "Leicester City",
+      "opponent": "E2",
+      "kickoff": "2026-12-10T20:00:00Z",
+      "decimal": 1.68,
+      "p": 0.5756198276246158,
+      "p_model": null,
+      "p_market": 0.55312149317578,
+      "price_source": "average price",
+      "american": -147,
+      "reason": "Soccer: chance 58%, market 55%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Leicester City to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "MIN @ NE",
+      "pick": "NE +6.5",
+      "opponent": "MIN",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "decimal": 1.8771929824561404,
+      "p": 0.508093758093758,
+      "p_model": null,
+      "p_market": 0.508093758093758,
+      "price_source": "consensus price at the consensus line",
+      "american": -114,
+      "reason": "NFL: chance 51%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "SPREAD",
+      "bet_detail": "NE +6.5",
+      "label": "NE +6.5",
+      "market": "Spread",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.1537,
+    "p": 0.292469,
+    "p_market": 0.281038,
+    "sports": [
+     "NFL",
+     "Soccer"
+    ],
+    "first_start": "2026-12-10T20:00:00Z",
+    "last_start": "2026-12-11T01:15:00Z",
+    "built_at": "2026-12-08T22:42:16Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
     "version": 2,
+    "bets": [
+     "1X2",
+     "SPREAD"
+    ],
     "estimated": false
    },
    "props": null,
@@ -1663,6 +2093,17 @@
    "next_day": "2026-12-12"
   },
   {
+   "day": "2026-12-09",
+   "kind": "likeliest",
+   "status": "none",
+   "legs": [],
+   "multiplier": null,
+   "p": null,
+   "p_market": null,
+   "none_reason": "no_fit",
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+  },
+  {
    "day": "2026-12-10",
    "kind": "likeliest",
    "status": "none",
@@ -2212,7 +2653,7 @@
    "roi": 0.5793,
    "implied_roi": -0.1645,
    "estimated": 0,
-   "pending": 2,
+   "pending": 3,
    "last": [
     {
      "day": "2026-11-25",
@@ -2332,25 +2773,14 @@
    ]
   },
   "underdog_v2": {
-   "settled": 14,
+   "settled": 15,
    "won": 4,
-   "units": 1.74,
-   "roi": 0.1243,
-   "implied_roi": -0.1133,
+   "units": 0.74,
+   "roi": 0.0493,
+   "implied_roi": -0.1143,
    "estimated": 0,
-   "pending": 3,
+   "pending": 4,
    "last": [
-    {
-     "day": "2026-11-23",
-     "status": "lost",
-     "multiplier": 3.286,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-25",
      "status": "lost",
@@ -2452,6 +2882,18 @@
       "Soccer"
      ],
      "estimated": false
+    },
+    {
+     "day": "2026-12-07",
+     "status": "lost",
+     "multiplier": 4.6423,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "NFL",
+      "Soccer"
+     ],
+     "estimated": false
     }
    ]
   },
@@ -2462,7 +2904,7 @@
    "roi": 0.2193,
    "implied_roi": -0.1585,
    "estimated": 0,
-   "pending": 2,
+   "pending": 4,
    "last": [
     {
      "day": "2026-11-25",

@@ -17032,7 +17032,7 @@
    "day": "2026-12-07",
    "kind": "underdog_v2",
    "built_at": "2026-12-07T17:56:49Z",
-   "status": "pending",
+   "status": "lost",
    "multiplier": 4.6423,
    "p": 0.186225,
    "p_market": 0.18802,
@@ -17067,7 +17067,7 @@
      "error_pct": null,
      "lot_key": "POL-20261207-wislaplock-slaskwroclaw",
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "lost"
     },
     {
      "sport": "NFL",
@@ -17110,8 +17110,8 @@
     "1X2"
    ],
    "estimated": false,
-   "paid": null,
-   "profit": null
+   "paid": 0.0,
+   "profit": -1.0
   },
   {
    "day": "2026-12-13",
@@ -17536,6 +17536,432 @@
    "bets": [
     "1X2",
     "TOTAL"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-09",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-08T22:42:16Z",
+   "status": "pending",
+   "multiplier": 3.1304,
+   "p": 0.288198,
+   "p_market": 0.26914,
+   "first_start": "2026-12-09T18:00:00Z",
+   "last_start": "2026-12-09T19:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I2-20261209-verona-avellino",
+     "event": "Hellas Verona v Avellino",
+     "pick": "Hellas Verona",
+     "opponent": "I2",
+     "kickoff": "2026-12-09T18:00:00Z",
+     "decimal": 1.72,
+     "p": 0.5535580867458231,
+     "p_model": null,
+     "p_market": 0.5337717739068609,
+     "names": {
+      "match_id": "I2-20261209-verona-avellino",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I2-20261209-palermo-cremonese",
+     "event": "Palermo v Cremonese",
+     "pick": "Palermo",
+     "opponent": "I2",
+     "kickoff": "2026-12-09T19:00:00Z",
+     "decimal": 1.82,
+     "p": 0.520627688694514,
+     "p_model": null,
+     "p_market": 0.5042239230650462,
+     "names": {
+      "match_id": "I2-20261209-palermo-cremonese",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-09",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-08T22:42:16Z",
+   "status": "pending",
+   "multiplier": 4.464,
+   "p": 0.191282,
+   "p_market": 0.186446,
+   "first_start": "2026-12-09T19:00:00Z",
+   "last_start": "2026-12-09T19:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I2-20261209-arezzo-cesena",
+     "event": "Arezzo v Cesena",
+     "pick": "Arezzo",
+     "opponent": "I2",
+     "kickoff": "2026-12-09T19:00:00Z",
+     "decimal": 2.88,
+     "p": 0.31154879870038915,
+     "p_model": null,
+     "p_market": 0.31894694751505925,
+     "names": {
+      "match_id": "I2-20261209-arezzo-cesena",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "I2-20261209-arezzo-cesena",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:EC-20261209-gateshead-halifax",
+     "event": "Gateshead v Halifax",
+     "pick": "Halifax",
+     "opponent": "EC",
+     "kickoff": "2026-12-09T19:45:00Z",
+     "decimal": 1.55,
+     "p": 0.613971579220353,
+     "p_model": null,
+     "p_market": 0.5845671060423828,
+     "names": {
+      "match_id": "EC-20261209-gateshead-halifax",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:I2-20261209-arezzo-cesena",
+    "pick": "Arezzo",
+    "lot_key": "I2-20261209-arezzo-cesena",
+    "rank": 0,
+    "candidates": 12,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-09",
+   "kind": "mixed",
+   "built_at": "2026-12-08T22:42:16Z",
+   "status": "pending",
+   "multiplier": 3.0024,
+   "p": 0.275022,
+   "p_market": 0.261851,
+   "first_start": "2026-12-09T19:45:00Z",
+   "last_start": "2026-12-09T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:EC-20261209-gateshead-halifax",
+     "event": "Gateshead v Halifax",
+     "pick": "Halifax",
+     "opponent": "EC",
+     "kickoff": "2026-12-09T19:45:00Z",
+     "decimal": 1.55,
+     "p": 0.613971579220353,
+     "p_model": null,
+     "p_market": 0.5845671060423828,
+     "names": {
+      "match_id": "EC-20261209-gateshead-halifax",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:EC-20261209-scunthorpe-fylde",
+     "event": "Scunthorpe v Fylde",
+     "pick": "Over 2.5 goals",
+     "opponent": "EC",
+     "kickoff": "2026-12-09T19:45:00Z",
+     "decimal": 1.3,
+     "p": 0.7149122807017544,
+     "p_model": null,
+     "p_market": 0.7149122807017544,
+     "names": {
+      "match_id": "EC-20261209-scunthorpe-fylde",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E1-20261209-southampton-burnley",
+     "event": "Southampton v Burnley",
+     "pick": "Over 2.5 goals",
+     "opponent": "E1",
+     "kickoff": "2026-12-09T20:00:00Z",
+     "decimal": 1.49,
+     "p": 0.6265664160401002,
+     "p_model": null,
+     "p_market": 0.6265664160401002,
+     "names": {
+      "match_id": "E1-20261209-southampton-burnley",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-10",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-08T22:42:16Z",
+   "status": "pending",
+   "multiplier": 4.371,
+   "p": 0.201577,
+   "p_market": 0.200736,
+   "first_start": "2026-12-11T01:15:00Z",
+   "last_start": "2026-12-11T02:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:MEX-20261211-cruzazul-guadalajarachivas",
+     "event": "Cruz Azul v Guadalajara Chivas",
+     "pick": "Guadalajara Chivas",
+     "opponent": "MEX",
+     "kickoff": "2026-12-11T02:00:00Z",
+     "decimal": 3.18,
+     "p": 0.27940781663497827,
+     "p_model": null,
+     "p_market": 0.2876344086021505,
+     "names": {
+      "match_id": "MEX-20261211-cruzazul-guadalajarachivas",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "MEX-20261211-cruzazul-guadalajarachivas",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_MIN_NE",
+     "event": "MIN @ NE",
+     "pick": "MIN",
+     "opponent": "NE",
+     "kickoff": "2026-12-11T01:15:00Z",
+     "decimal": 1.3745318352059925,
+     "p": 0.721445,
+     "p_model": 0.558587,
+     "p_market": 0.697885,
+     "names": {
+      "game_id": "2026_14_MIN_NE",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:MEX-20261211-cruzazul-guadalajarachivas",
+    "pick": "Guadalajara Chivas",
+    "lot_key": "MEX-20261211-cruzazul-guadalajarachivas",
+    "rank": 1,
+    "candidates": 2,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-10",
+   "kind": "mixed",
+   "built_at": "2026-12-08T22:42:16Z",
+   "status": "pending",
+   "multiplier": 3.1537,
+   "p": 0.292469,
+   "p_market": 0.281038,
+   "first_start": "2026-12-10T20:00:00Z",
+   "last_start": "2026-12-11T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261210-leicester-sheffieldweds",
+     "event": "Leicester City v Sheffield Weds",
+     "pick": "Leicester City",
+     "opponent": "E2",
+     "kickoff": "2026-12-10T20:00:00Z",
+     "decimal": 1.68,
+     "p": 0.5756198276246158,
+     "p_model": null,
+     "p_market": 0.55312149317578,
+     "names": {
+      "match_id": "E2-20261210-leicester-sheffieldweds",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_MIN_NE",
+     "event": "MIN @ NE",
+     "pick": "NE +6.5",
+     "opponent": "MIN",
+     "kickoff": "2026-12-11T01:15:00Z",
+     "decimal": 1.8771929824561404,
+     "p": 0.508093758093758,
+     "p_model": null,
+     "p_market": 0.508093758093758,
+     "names": {
+      "game_id": "2026_14_MIN_NE",
+      "home": true,
+      "line": -6.5
+     },
+     "price_source": "consensus price at the consensus line",
+     "dog": null,
+     "bet": "SPREAD",
+     "bet_detail": "NE +6.5",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "SPREAD"
    ],
    "estimated": false,
    "paid": null,
