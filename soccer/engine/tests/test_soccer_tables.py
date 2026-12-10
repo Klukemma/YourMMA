@@ -307,4 +307,14 @@ def test_arg_2025_keeps_river_v_velez_and_arg_2026_still_cuts_its_knock_outs():
     assert late.sum() == 1 and keep[late].all() and (~keep).sum() == 30   # the two halves' knock-outs
     apertura = sf.table(m[m["date"] < "2025-07-01"], "ARG", 2025)
     assert {r["played"] for r in apertura} == {16}
-    assert (~sf.regular_season(done[done["season"] == 2026])).sum() == 15
+    # 2026: the Apertura's 15 knock-outs are cut, and so is every Clausura
+    # knock-out played so far, all after its last regular round. (This said
+    # `== 15` while only the Apertura's had been played; the Clausura's began on
+    # 2026-11-20 - 14 by 2026-12-07, 15 once its final is played.)
+    s26 = done[done["season"] == 2026]
+    keep26 = np.asarray(sf.regular_season(s26))
+    first_half = (s26["date"] < "2026-07-01").to_numpy()
+    assert (~keep26 & first_half).sum() == 15
+    assert 14 <= (~keep26 & ~first_half).sum() <= 15
+    second = s26["date"].to_numpy()[~first_half]
+    assert second[~keep26[~first_half]].min() > second[keep26[~first_half]].max()
