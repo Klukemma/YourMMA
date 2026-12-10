@@ -7,15 +7,34 @@ Predictions are logged on every run of predict_card.py, so the same bout can
 appear several times. Grading counts each bout once - its most recent
 prediction - otherwise a card that happened to be re-run three times would
 carry three times the weight in the accuracy figure.
+
+A BOUT IS FOUND BY WHO FOUGHT, NOT BY HOW A NAME WAS SPELLED. The archive
+gives every fighter an id (r_id / b_id; a sync's placeholder 'new_<hex>' is
+the same fighter as '<hex>'), and one id can carry two spellings: "Zachary
+Reese" and "Zach Reese", "Michael Aswell" and "Michael Aswell Jr.". Matched
+on normalised names alone, three bouts (four logged rows) were never graded.
+
+A ROW THAT CAN NEVER BE GRADED IS VOID, WITH ITS REASON, not pending for
+ever: a pick logged after its card and matching no bout, and a pick whose
+fighter the engine of early 2026 resolved to somebody else (its old fuzzy
+resolver read "Ty Miller" as "Cole Miller"). Everything else that is not
+graded stays pending, and the report says why.
+
+THE RECORD IS SPLIT BY ENGINE VERSION AND SET BESIDE THE MARKET. The log
+holds picks from engines that were not the same model (ENGINE_VERSIONS), so
+one pooled accuracy describes none of them; and the market's own price on the
+same bouts is the bar that matters.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict, namedtuple
 from datetime import timedelta
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -28,10 +47,54 @@ ENGINE_DIR = Path(__file__).resolve().parent
 DATA_DIR = ENGINE_DIR / "data"
 UFC_CSV = Path(os.environ.get("UFC_CSV", DATA_DIR / "UFC_with_mmr_rebuilt_dedup.csv"))
 HISTORY = Path(os.environ.get("PREDICTIONS_LOG", DATA_DIR / "prediction_history.json"))
+FIGHTER_ALIASES = DATA_DIR / "fighter_aliases.json"
+ODDS_CSV = DATA_DIR / "odds.csv"
+ODDS_CACHE = DATA_DIR / "odds_cache.json"
 
 # How far a logged event date may sit from the recorded one and still match.
 # Cards get rescheduled; names plus a nearby date is a safer key than the date.
 DATE_TOLERANCE = timedelta(days=10)
+
+# How far a price's date may sit from the bout's. The feed dates a bout by its
+# UTC start, a day after a US evening card; 3 days is what the live audit
+# (2026-12-07) used, so its market figures reproduce.
+MARKET_DATE_TOLERANCE = timedelta(days=3)
+
+# WHICH ENGINE MADE A PICK, by when it was logged (UTC, ISO text compared as
+# text). A version starts at "from" and runs to the next one's.
+#
+#   leak  - the model could see each fighter's final career record. Dated by
+#           the app's own note: "Figures published before 2026-09-18 came
+#           from a model that could see each fighter's final career record".
+#   model - the leak fixed, the logged number still the model alone. One
+#           card: 2026-09-26, logged 2026-09-26T20:39.
+#   blend - the logged number is the model blended with the market's price
+#           (market_blend.blend). The first blended card is 2026-10-10,
+#           logged 2026-10-09T20:40; nothing was logged between that and the
+#           2026-09-26 run, so any start in that window splits the log the
+#           same way. This clone's git history begins 2026-11-10 and cannot
+#           date the change more closely.
+#
+# A NEW VERSION IS A NEW ENTRY HERE, added by the change that ships it (a
+# refit, a recalibration, a new blend weight). Every pick logged since this
+# change also carries a code_hash, so a version can be checked against the
+# code that produced it.
+ENGINE_VERSIONS = (
+    {"key": "leak", "from": None,
+     "label": "Model alone, before the career-record leak was fixed"},
+    {"key": "model", "from": "2026-09-18",
+     "label": "Model alone, leak fixed"},
+    {"key": "blend", "from": "2026-10-01",
+     "label": "Model blended with the market's price"},
+)
+
+# Below this many bouts a segment is flagged as too small to conclude from.
+SMALL_SAMPLE = 100
+BOOTSTRAP_DRAWS = 4000
+INTERVAL = 0.95
+
+# The suffix tokens that say nothing about who a fighter is.
+_SUFFIX_TOKENS = {"jr", "sr", "ii", "iii", "iv", "v"}
 
 
 def picks_may_be_logged(event_date, now=None, first_start=None):
@@ -79,6 +142,64 @@ def made_before_the_card(pred):
     return picks_may_be_logged(event, now=when, first_start=pred.get('first_start'))
 
 
+def engine_code_hash(directory=ENGINE_DIR):
+    """The first 16 hex of a sha256 over the engine's own Python: every *.py
+    directly in engine/, by name and content, in name order. The same code
+    gives the same hash on any machine and in any checkout. The models are
+    refitted from the archive on every run, so a logged pick is the code at
+    this hash run on the data on file at its timestamp."""
+    digest = hashlib.sha256()
+    for path in sorted(Path(directory).glob('*.py')):
+        digest.update(path.name.encode())
+        digest.update(b'\0')
+        digest.update(path.read_bytes())
+        digest.update(b'\0')
+    return digest.hexdigest()[:16]
+
+
+def pick_record(pred, event_name, event_date, first_start=None,
+                market_fetched_at=None, code_hash=None, commit=None):
+    """The row predict_card logs for one pick (its status and timestamp are
+    added as it is saved).
+
+    BESIDE THE NUMBER SHOWN, WHAT IT WAS MADE OF. win_probability is the
+    shipped number, the one graded; once the market is blended in it cannot
+    be split back into model and market (the 2026-12-07 audit backed the
+    model out of the odds cache and erred by up to 0.28: the cache keeps a
+    line's first and latest prices, not the one a run used). So every pick
+    also logs, for the pick's own side:
+      win_prob_model     the model alone (predict_fight's win_prob_model);
+      market_prob        the de-vigged market price it was blended with,
+                         None when the bout had no price;
+      market_fetched_at  when that price was fetched (the odds cache's time
+                         for the line served), None with no price;
+      code_hash          engine_code_hash() of the code that ran;
+      commit             the git commit, where the run knows it (GITHUB_SHA).
+    """
+    market = pred.get('market_prob')
+    if market is not None:
+        # predict_fight's market_prob is the red corner's; the pick may be blue.
+        market = float(market) if pred.get('winner') == pred.get('red') else 1.0 - float(market)
+    model = pred.get('win_prob_model')
+    return {
+        'fight_id': f"{event_date}_{pred['red']}_{pred['blue']}",
+        'event_name': event_name,
+        'event_date': event_date,
+        'first_start': first_start,
+        'red_corner': pred['red'],
+        'blue_corner': pred['blue'],
+        'predicted_winner': pred['winner'],
+        'win_probability': pred['win_prob'],
+        'confidence': pred['confidence'],
+        'method_predicted': pred.get('method', 'Unknown'),
+        'win_prob_model': None if model is None else float(model),
+        'market_prob': market,
+        'market_fetched_at': market_fetched_at if market is not None else None,
+        'code_hash': code_hash,
+        'commit': commit,
+    }
+
+
 def categorise_method(method):
     """Dataset method text -> the three classes the model predicts.
 
@@ -99,34 +220,167 @@ def categorise_method(method):
     return None            # Overturned, Could Not Continue, DQ
 
 
-def load_results(csv_path):
-    """{(norm_a, norm_b): [(date, winner, method)]} for both corner orders."""
+def fighter_id(raw):
+    """An archive fighter id as grading compares it, or None.
+
+    A sync that could not place a fighter wrote a placeholder 'new_<hex>';
+    the archive holds the same fighter as '<hex>' once matched (Zach Reese is
+    'new_23dec7c47cb418f8' in 2025-11 and '23dec7c47cb418f8' after)."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    raw = raw.strip()
+    return raw[4:] if raw.startswith('new_') else raw
+
+
+def load_fighter_ids(path=FIGHTER_ALIASES):
+    """{norm name: {fighter id}} from the "_fighter_ids" block of
+    fighter_aliases.json: the ids the archive holds under two spellings.
+
+    The archive itself links both spellings to the id today. The block keeps
+    the logged spelling linked when a re-sync rewrites the archive's (a
+    provisional row replaced by its UFCStats row), and it is under a key
+    starting with "_", which name_resolution.load_aliases skips - so the
+    engine's name resolver, and with it every prediction, is unchanged."""
+    try:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = defaultdict(set)
+    for fid, names in (raw.get('_fighter_ids') or {}).items():
+        if str(fid).startswith('_') or not isinstance(names, list):
+            continue
+        for name in names:
+            if fighter_id(fid) and norm_name(name):
+                out[norm_name(name)].add(fighter_id(fid))
+    return dict(out)
+
+
+# One archive bout: when, who won (as the archive spells it), how, its
+# fight_id, both corners as spelled there, their ids and the winner's id.
+Bout = namedtuple('Bout', 'date winner method fight_id red blue red_id blue_id winner_id')
+
+
+class Results(defaultdict):
+    """load_results' index.
+
+    As a dict it is what it always was, {(norm_a, norm_b): [(date, winner,
+    method)]} for both corner orders, which every caller reads. Beside that
+    it knows every fighter's ids, the bouts between two ids, and each id's
+    bouts, so find_result can match on who fought."""
+
+    def __init__(self, *_):
+        super().__init__(list)
+        self.name_ids = defaultdict(set)      # norm name -> {id}
+        self.by_names = defaultdict(list)     # (norm_a, norm_b) -> [Bout]
+        self.by_ids = defaultdict(list)       # (id_a, id_b) -> [Bout]
+        self.by_fighter = defaultdict(list)   # id -> [Bout]
+
+    def ids_of(self, name):
+        return self.name_ids.get(norm_name(name), set())
+
+    def spellings(self, name):
+        """Every spelling the archive (or the alias block) holds for the
+        fighter(s) this name names, the name itself first."""
+        if not hasattr(self, '_id_names'):
+            self._id_names = defaultdict(set)
+            for n, ids in self.name_ids.items():
+                for i in ids:
+                    self._id_names[i].add(n)
+        out = [norm_name(name)]
+        others = set().union(*(self._id_names.get(i, set()) for i in self.ids_of(name)))
+        return out + sorted(others - {out[0]})
+
+    def bouts_between(self, red, blue):
+        """Every archive bout between the two logged fighters: by name, then
+        by id. One archive row is returned once."""
+        found, seen = [], set()
+        for bout in self.by_names.get((norm_name(red), norm_name(blue)), ()):
+            seen.add(id(bout))
+            found.append(bout)
+        for a in sorted(self.ids_of(red)):
+            for b in sorted(self.ids_of(blue)):
+                for bout in self.by_ids.get((a, b), ()):
+                    if id(bout) not in seen:
+                        seen.add(id(bout))
+                        found.append(bout)
+        return found
+
+    def entry(self, bout, red, blue):
+        """(date, winner, method) for a logged bout, the winner spelled as
+        the LOG spells that fighter when the archive spells them otherwise:
+        "Zach Reese" won the bout logged as "Zachary Reese vs Mickey Gall",
+        and the pick "Zachary Reese" is right. Everything that reads the
+        result - the pick's grade, a parlay leg's corner - compares names."""
+        winner = bout.winner
+        if isinstance(winner, str) and winner.strip() and bout.winner_id:
+            if norm_name(winner) not in (norm_name(red), norm_name(blue)):
+                if bout.winner_id in self.ids_of(red):
+                    winner = red
+                elif bout.winner_id in self.ids_of(blue):
+                    winner = blue
+        return (bout.date, winner, bout.method)
+
+
+def load_results(csv_path, aliases_path=FIGHTER_ALIASES):
+    """{(norm_a, norm_b): [(date, winner, method)]} for both corner orders,
+    as a Results index that also matches on fighter ids."""
     df = pd.read_csv(csv_path, low_memory=False)
     df['date'] = pd.to_datetime(df['date'], errors='coerce')
-    index = defaultdict(list)
-    for row in df.itertuples(index=False):
-        red, blue = row.r_name, row.b_name
+    index = Results()
+    has_ids = 'r_id' in df.columns and 'b_id' in df.columns
+    for row in df.to_dict('records'):
+        red, blue = row.get('r_name'), row.get('b_name')
         if not isinstance(red, str) or not isinstance(blue, str):
             continue
-        entry = (row.date, row.winner, row.method)
-        index[(norm_name(red), norm_name(blue))].append(entry)
-        index[(norm_name(blue), norm_name(red))].append(entry)
+        rn, bn = norm_name(red), norm_name(blue)
+        rid = fighter_id(row.get('r_id')) if has_ids else None
+        bid = fighter_id(row.get('b_id')) if has_ids else None
+        winner = row.get('winner')
+        wn = norm_name(winner) if isinstance(winner, str) else ''
+        winner_id = rid if wn and wn == rn else bid if wn and wn == bn else None
+        bout = Bout(row['date'], winner, row.get('method'), row.get('fight_id'),
+                    red, blue, rid, bid, winner_id)
+        entry = (row['date'], winner, row.get('method'))
+        index[(rn, bn)].append(entry)
+        index[(bn, rn)].append(entry)
+        index.by_names[(rn, bn)].append(bout)
+        index.by_names[(bn, rn)].append(bout)
+        for name, fid in ((rn, rid), (bn, bid)):
+            if fid:
+                index.name_ids[name].add(fid)
+                index.by_fighter[fid].append(bout)
+        if rid and bid:
+            index.by_ids[(rid, bid)].append(bout)
+            index.by_ids[(bid, rid)].append(bout)
+    for name, ids in load_fighter_ids(aliases_path).items():
+        index.name_ids[name] |= ids
     return index
 
 
-def find_result(prediction, index):
-    """The recorded outcome for a prediction, or None."""
-    key = (norm_name(prediction['red_corner']), norm_name(prediction['blue_corner']))
-    candidates = index.get(key)
+def _match(prediction, index):
+    """(entry, bout) for the archive bout a logged prediction is, or
+    (None, None). bout is None for a plain dict index (no ids known)."""
+    red, blue = prediction.get('red_corner'), prediction.get('blue_corner')
+    if isinstance(index, Results):
+        candidates = [(index.entry(b, red, blue), b) for b in index.bouts_between(red, blue)]
+    else:
+        candidates = [(e, None) for e in index.get((norm_name(red), norm_name(blue))) or ()]
     if not candidates:
-        return None
-    predicted_date = pd.to_datetime(prediction['event_date'], errors='coerce')
+        return None, None
+    predicted_date = pd.to_datetime(prediction.get('event_date'), errors='coerce')
     if pd.isna(predicted_date):
         return candidates[0]
-    within = [c for c in candidates if abs(c[0] - predicted_date) <= DATE_TOLERANCE]
+    within = [c for c in candidates if abs(c[0][0] - predicted_date) <= DATE_TOLERANCE]
     if not within:
-        return None
-    return min(within, key=lambda c: abs(c[0] - predicted_date))
+        return None, None
+    return min(within, key=lambda c: abs(c[0][0] - predicted_date))
+
+
+def find_result(prediction, index):
+    """The recorded outcome for a prediction, or None: the bout between the
+    same two fighters - by name or by fighter id - nearest the logged date
+    within DATE_TOLERANCE."""
+    return _match(prediction, index)[0]
 
 
 def deduplicate(predictions):
@@ -157,12 +411,17 @@ def deduplicate_graded(graded):
     The same fight was logged under both "UFC 325 - Australia" and
     "UFC 325 - Sydney, Australia" with different event dates, so keying on
     what was logged leaves duplicates. Keying on the matched bout - its actual
-    date and the two fighters - cannot.
+    date and the two fighters - cannot. Where grading knows the archive row it
+    matched (actual_fight_id), that row is the key: the same bout logged
+    under two spellings of one fighter is still one bout.
     """
     latest = {}
     for row in graded:
-        pair = tuple(sorted((norm_name(row['red_corner']), norm_name(row['blue_corner']))))
-        key = (str(row['actual_date'])[:10], pair)
+        if row.get('actual_fight_id'):
+            key = ('fight', str(row['actual_fight_id']))
+        else:
+            pair = tuple(sorted((norm_name(row['red_corner']), norm_name(row['blue_corner']))))
+            key = (str(row['actual_date'])[:10], pair)
         stamp = row.get('timestamp') or ''
         if key not in latest or stamp > (latest[key].get('timestamp') or ''):
             latest[key] = row
@@ -173,7 +432,7 @@ def grade(predictions, index):
     """Attach outcomes. Returns (graded, ungraded)."""
     graded, ungraded = [], []
     for pred in predictions:
-        result = find_result(pred, index)
+        result, bout = _match(pred, index)
         if result is None:
             ungraded.append((pred, 'no matching bout in the dataset'))
             continue
@@ -186,8 +445,101 @@ def grade(predictions, index):
         row['actual_method'] = categorise_method(method)
         row['actual_date'] = date
         row['correct'] = norm_name(winner) == norm_name(pred['predicted_winner'])
+        if bout is not None and isinstance(bout.fight_id, str) and bout.fight_id:
+            row['actual_fight_id'] = bout.fight_id
         graded.append(row)
     return graded, ungraded
+
+
+# ------------------------------------------------------------ rows never graded
+
+def _near_name(a, b):
+    """Whether two names are close enough that the early-2026 resolver could
+    have read one as the other: the same surname (suffixes aside), or a
+    SequenceMatcher ratio of 0.60 or more - the bar at which that resolver
+    took the first fuzzy candidate (name_resolution.py's docstring: "Leon
+    Shahbazyan" became "Cameron Saaiman" at 0.60). A shared first name alone
+    is not enough (review, 2026-12-10): "Chris Johnson" for "Chris Padilla"
+    is a replacement, not a misreading."""
+    a, b = norm_name(a), norm_name(b)
+    if not a or not b:
+        return False
+    ta = [t for t in a.split() if t not in _SUFFIX_TOKENS]
+    tb = [t for t in b.split() if t not in _SUFFIX_TOKENS]
+    if ta and tb and ta[-1] == tb[-1]:
+        return True
+    return SequenceMatcher(None, a, b).ratio() >= 0.6
+
+
+def _fought_instead(pred, index):
+    """[(logged fighter, real opponent, date, logged opponent)] for each bout
+    either logged fighter (by id) has within DATE_TOLERANCE of the card
+    against somebody who is not the logged opponent."""
+    when = pd.to_datetime(pred.get('event_date'), errors='coerce')
+    if pd.isna(when) or not isinstance(index, Results):
+        return []
+    out = []
+    for me, them in (('red_corner', 'blue_corner'), ('blue_corner', 'red_corner')):
+        mine, theirs = index.ids_of(pred.get(me)), index.ids_of(pred.get(them))
+        seen = set()
+        for fid in sorted(mine):
+            for bout in index.by_fighter.get(fid, ()):
+                if id(bout) in seen or pd.isna(bout.date) or abs(bout.date - when) > DATE_TOLERANCE:
+                    continue
+                seen.add(id(bout))
+                opp, opp_id = ((bout.blue, bout.blue_id) if bout.red_id == fid
+                               else (bout.red, bout.red_id))
+                if opp_id in theirs:
+                    continue
+                out.append((pred.get(me), opp, str(bout.date)[:10], pred.get(them)))
+    return out
+
+
+def not_graded(pred, index):
+    """(status, kind, reason) for a logged pick no decided bout matches.
+
+    status "void" - it can never be graded:
+      "logged after the card"  - not a prediction (made_before_the_card);
+      "misresolved fighter"    - a logged fighter fought, near the card, a
+                                 near namesake of the logged opponent: the
+                                 engine predicted the wrong person.
+    status "pending" - it may yet be, or a person has to look:
+      "draw or no contest", "bout changed" (a logged fighter fought somebody
+      else), "no result on file" (neither fighter has a bout near the card:
+      cancelled, or the result is not in the archive yet).
+    """
+    result = find_result(pred, index)
+    if result is not None and isinstance(result[1], str) and result[1].strip():
+        return (None, None, None)
+    if not made_before_the_card(pred):
+        start = pred.get('first_start')
+        cutoff = f"its first start ({start})" if start else f"its date ({pred.get('event_date')})"
+        return ('void', 'logged after the card',
+                f"logged {pred.get('timestamp')}, after {cutoff}: not a prediction")
+    if result is not None:
+        return ('pending', 'draw or no contest',
+                f"the bout on {_day(result[0])} has no winner on file "
+                f"(a draw, a no contest, or a winner not recorded)")
+    instead = _fought_instead(pred, index)
+    # Misresolved only when the logged opponent is a fighter the archive knows
+    # (ids) and not the one who fought (_fought_instead checks the ids): an
+    # opponent the archive does not know may be the same man under a spelling
+    # it later dropped, which is a bout to look at, not a void (review,
+    # 2026-12-10).
+    near = [x for x in instead if index.ids_of(x[3]) and _near_name(x[1], x[3])]
+    if near:
+        who, real, day, logged = near[0]
+        return ('void', 'misresolved fighter',
+                f"{who} fought {real} on {day}, not {logged}, a different fighter "
+                f"with a near name: the engine's name resolution most likely read "
+                f"{real} as {logged}, so the pick was made for the wrong fighter")
+    if instead:
+        who, real, day, logged = instead[0]
+        return ('pending', 'bout changed',
+                f"{who} fought {real} on {day}, not {logged}")
+    return ('pending', 'no result on file',
+            f"neither fighter has a bout on file within {DATE_TOLERANCE.days} days "
+            f"of {pred.get('event_date')}: cancelled, or the result is not in yet")
 
 
 def _brier(rows):
@@ -202,7 +554,202 @@ def _log_loss(rows):
         for r in rows]))
 
 
-def report(graded, ungraded, total_logged):
+# ------------------------------------------- engine versions, and the market
+
+def engine_version(pred):
+    """The ENGINE_VERSIONS key of the engine that logged a pick, by its
+    timestamp; None when the timestamp is unreadable."""
+    stamp = str(pred.get('timestamp') or '')
+    if not re.match(r'\d{4}-\d{2}-\d{2}', stamp):
+        return None
+    key = None
+    for version in ENGINE_VERSIONS:
+        if version['from'] is None or stamp >= version['from']:
+            key = version['key']
+    return key
+
+
+def load_market(odds_csv=ODDS_CSV, cache_path=ODDS_CACHE):
+    """{(norm_a, norm_b): [(date, price_a, price_b)]}, both orders, under
+    "close" (odds.csv: a settled bout's last pre-fight line is flushed there)
+    and "cache" (odds_cache.json: the line it serves, for a bout not flushed
+    yet). American prices; a missing file is an empty book."""
+    book = {'close': defaultdict(list), 'cache': defaultdict(list)}
+    try:
+        odds = pd.read_csv(odds_csv)
+    except (OSError, ValueError):
+        odds = pd.DataFrame(columns=['date', 'fighter_a', 'fighter_b', 'odds_a', 'odds_b'])
+    for r in odds.to_dict('records'):
+        when = pd.to_datetime(r.get('date'), errors='coerce')
+        a, b = norm_name(r.get('fighter_a')), norm_name(r.get('fighter_b'))
+        book['close'][(a, b)].append((when, r.get('odds_a'), r.get('odds_b')))
+        book['close'][(b, a)].append((when, r.get('odds_b'), r.get('odds_a')))
+    try:
+        cache = json.loads(Path(cache_path).read_text())
+    except (OSError, ValueError):
+        cache = {}
+    if (cache.get('fights') or {}):
+        import odds_cache                   # imports roi, which imports this module
+        for entry in cache['fights'].values():
+            when = pd.to_datetime(entry.get('date'), errors='coerce')
+            a, b = norm_name(entry.get('fighter_a')), norm_name(entry.get('fighter_b'))
+            pa, pb = odds_cache._served(entry)
+            book['cache'][(a, b)].append((when, pa, pb))
+            book['cache'][(b, a)].append((when, pb, pa))
+    return book
+
+
+def market_probability(row, book, index=None):
+    """The market's chance for the pick, margin removed (market_blend.devig),
+    from the last pre-fight price on file for the bout, or None.
+
+    Looked up under every spelling the archive holds for each fighter (the
+    feed may spell "Michael Aswell Jr." where the log says "Michael
+    Aswell"), at the bout's real date within MARKET_DATE_TOLERANCE."""
+    import market_blend
+    pick = row.get('predicted_winner')
+    red, blue = row.get('red_corner'), row.get('blue_corner')
+    opp = blue if norm_name(pick) == norm_name(red) else red
+    when = pd.to_datetime(row.get('actual_date', row.get('event_date')), errors='coerce')
+    if pd.isna(when):
+        return None
+    spell = (index.spellings if isinstance(index, Results) else lambda n: [norm_name(n)])
+    for source in ('close', 'cache'):
+        found = [x for a in spell(pick) for b in spell(opp)
+                 for x in book[source].get((a, b), ())
+                 if not pd.isna(x[0]) and abs(x[0] - when) <= MARKET_DATE_TOLERANCE]
+        if found:
+            _, mine, theirs = min(found, key=lambda x: abs(x[0] - when))
+            try:
+                return market_blend.devig(float(mine), float(theirs))
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def _scores(won, prob):
+    """Per bout: log loss, Brier and accuracy of `prob`, the chance given to
+    the pick, when the pick won (`won` 1) or lost (0). A 0.5 scores half a
+    correct call."""
+    y = np.asarray(won, float)
+    p = np.clip(np.asarray(prob, float), 1e-15, 1 - 1e-15)
+    loss = -(y * np.log(p) + (1 - y) * np.log(1 - p))
+    brier = (p - y) ** 2
+    acc = np.where(p == 0.5, 0.5, ((p > 0.5) == (y > 0.5)).astype(float))
+    return {'log_loss': loss, 'brier': brier, 'accuracy': acc}
+
+
+def card_interval(values, cards, draws=BOOTSTRAP_DRAWS, seed=0):
+    """(low, high), the INTERVAL (95%) interval of the mean of per-bout `values`,
+    resampling whole cards - bouts on one card share its night. None, None
+    with fewer than two cards."""
+    v = np.asarray(values, float)
+    groups = pd.factorize(np.asarray(cards, dtype=object))[0]
+    n = int(groups.max()) + 1 if len(groups) else 0
+    if n < 2:
+        return None, None
+    sums = np.bincount(groups, weights=v, minlength=n)
+    counts = np.bincount(groups, minlength=n).astype(float)
+    weights = np.random.default_rng(seed).multinomial(n, np.full(n, 1.0 / n), size=draws)
+    means = (weights @ sums) / np.maximum(weights @ counts, 1e-12)
+    tail = 100 * (1 - INTERVAL) / 2
+    return float(np.percentile(means, tail)), float(np.percentile(means, 100 - tail))
+
+
+def _metrics(scores):
+    return {k: float(np.mean(v)) for k, v in scores.items()}
+
+
+def engine_record(graded, index=None, book=None):
+    """Per engine version, one row per bout: what the logged number scored,
+    and the market's own price on the same bouts beside it.
+
+    {"versions": [...], plus how the market and the interval were taken}.
+    Each version: bouts, correct, accuracy, log loss, Brier and, under
+    "market", the same three for the shipped number and for the market on
+    the bouts that have a price, the per-bout difference (shipped minus
+    market: below zero is better for log loss and Brier, above zero for
+    accuracy) with its 95% card-resampled interval, and how many bouts had
+    no price. "model_alone" is the model's own number where it is known: the
+    logged number itself for a model-alone version, the logged
+    win_prob_model for a blended one. A number that cannot be given is None
+    beside its reason. A segment under SMALL_SAMPLE bouts is flagged."""
+    book = load_market() if book is None else book
+    keys = [v['key'] for v in ENGINE_VERSIONS]
+    versions = []
+    for i, version in enumerate(list(ENGINE_VERSIONS) + [{'key': None, 'from': None,
+                                                          'label': 'Unreadable timestamp'}]):
+        rows = [r for r in graded if engine_version(r) == version['key']]
+        if version['key'] is None and not rows:
+            continue
+        nxt = ENGINE_VERSIONS[i + 1]['from'] if version['key'] and i + 1 < len(keys) else None
+        entry = {'key': version['key'], 'label': version['label'],
+                 'logged_from': version['from'], 'logged_to': nxt,
+                 'bouts': len(rows), 'small_sample': len(rows) < SMALL_SAMPLE}
+        if not rows:
+            entry.update({'correct': 0, 'accuracy': None, 'log_loss': None, 'brier': None,
+                          'reason': 'no graded bout from this version',
+                          'market': None, 'model_alone': None})
+            versions.append(entry)
+            continue
+        won = [1.0 if r['correct'] else 0.0 for r in rows]
+        shipped = _scores(won, [r['win_probability'] for r in rows])
+        entry.update({'correct': int(sum(won)), **_metrics(shipped)})
+
+        market = [market_probability(r, book, index) for r in rows]
+        priced = [k for k, m in enumerate(market) if m is not None]
+        block = {'bouts': len(priced), 'unpriced': len(rows) - len(priced),
+                 'small_sample': len(priced) < SMALL_SAMPLE}
+        if priced:
+            y = [won[k] for k in priced]
+            s = _scores(y, [rows[k]['win_probability'] for k in priced])
+            m = _scores(y, [market[k] for k in priced])
+            cards = [_day(rows[k].get('actual_date')) for k in priced]
+            diff = {}
+            for name in ('log_loss', 'brier', 'accuracy'):
+                d = s[name] - m[name]
+                low, high = card_interval(d, cards)
+                diff[name] = {'mean': float(np.mean(d)), 'low': low, 'high': high,
+                              'reason': None if low is not None else
+                              'one card only: no interval can be taken by resampling cards'}
+            block.update({'shipped': _metrics(s), 'market': _metrics(m),
+                          'difference': diff, 'cards': len(set(cards)), 'reason': None})
+        else:
+            block.update({'shipped': None, 'market': None, 'difference': None,
+                          'cards': 0, 'reason': 'no bout of this version has a price on file'})
+        entry['market'] = block
+
+        if version['key'] in ('leak', 'model'):
+            entry['model_alone'] = {'bouts': len(rows), **_metrics(shipped), 'reason': None,
+                                    'basis': 'the logged number is the model alone'}
+        else:
+            known = [k for k, r in enumerate(rows) if r.get('win_prob_model') is not None]
+            unknown = ("picks logged before grading asked for it did not record the "
+                       "model's own number (win_prob_model)")
+            if known:
+                alone = _scores([won[k] for k in known],
+                                [rows[k]['win_prob_model'] for k in known])
+                entry['model_alone'] = {'bouts': len(known), 'unknown': len(rows) - len(known),
+                                        **_metrics(alone),
+                                        'reason': unknown if len(known) < len(rows) else None,
+                                        'basis': 'win_prob_model, logged with the pick'}
+            else:
+                entry['model_alone'] = {'bouts': 0, 'unknown': len(rows), 'accuracy': None,
+                                        'log_loss': None, 'brier': None, 'basis': None,
+                                        'reason': unknown}
+        versions.append(entry)
+    return {
+        'versions': versions,
+        'counted': 'one row per bout: its newest pick logged before the card',
+        'market_source': ("the last pre-fight price on file for the bout (odds.csv, "
+                          "else the odds cache), margin removed"),
+        'difference': 'shipped minus market, per bout',
+        'interval': f'{INTERVAL:.0%}, resampling whole cards, {BOOTSTRAP_DRAWS} draws',
+        'small_sample_below': SMALL_SAMPLE,
+    }
+
+
+def report(graded, ungraded, total_logged, index=None, book=None):
     n = len(graded)
     if n == 0:
         print("Nothing could be graded.")
@@ -223,6 +770,9 @@ def report(graded, ungraded, total_logged):
 
     # A coin flip and always-take-the-favourite are the bars worth clearing.
     print(f"\n  vs coin flip       : {acc - 0.5:+.1%}")
+    print("  (pooled over every engine version - see BY ENGINE VERSION)")
+
+    report_engines(engine_record(graded, index, book))
 
     print("\n" + "-" * 66)
     print("CALIBRATION - does a stated 70% actually win 70% of the time?")
@@ -265,13 +815,60 @@ def report(graded, ungraded, total_logged):
         print("\n" + "-" * 66)
         print(f"NOT GRADED ({len(ungraded)})")
         print("-" * 66)
-        reasons = defaultdict(int)
-        for _, reason in ungraded:
-            reasons[reason] += 1
-        for reason, count in reasons.items():
-            print(f"  {count:>3}  {reason}")
-        for pred, reason in ungraded[:10]:
-            print(f"       {pred['event_date']}  {pred['red_corner']} vs {pred['blue_corner']}")
+        # Each bout with the reason it is not graded, and whether it ever
+        # can be (void) or may yet be (pending).
+        classified = [(pred, not_graded(pred, index) if index is not None
+                       else ('pending', reason, '')) for pred, reason in ungraded]
+        reasons = Counter((c[0], c[1]) for _, c in classified)
+        for (status, kind), count in sorted(reasons.items(),
+                                            key=lambda kv: (str(kv[0][0]), -kv[1])):
+            print(f"  {count:>3}  {status:<8} {kind}")
+        for pred, (status, kind, _) in classified:
+            print(f"       {pred['event_date']}  {pred['red_corner']} vs "
+                  f"{pred['blue_corner']}  [{status}: {kind}]")
+
+
+def _fmt(x, spec='.4f'):
+    return 'n/a' if x is None else format(x, spec)
+
+
+def report_engines(record):
+    """The BY ENGINE VERSION section of the report: engine_record, printed."""
+    below = record['small_sample_below']
+    print("\n" + "-" * 66)
+    print("BY ENGINE VERSION - one row per bout, the market's price beside it")
+    print("-" * 66)
+    print(f"  market: {record['market_source']}")
+    print(f"  difference: {record['difference']}; interval {record['interval']}")
+    for v in record['versions']:
+        span = f"{v['logged_from'] or 'the start'} to {v['logged_to'] or 'now'}"
+        flag = f"  (under {below} bouts: too few to conclude)" if v['small_sample'] else ''
+        print(f"\n  [{v['key']}] {v['label']}, logged {span}{flag}")
+        if not v['bouts']:
+            print(f"    {v.get('reason')}")
+            continue
+        print(f"    {v['bouts']} bouts  {v['correct']} correct  accuracy {v['accuracy']:.1%}"
+              f"  log loss {v['log_loss']:.4f}  Brier {v['brier']:.4f}")
+        m = v['market']
+        if m['bouts']:
+            print(f"    priced {m['bouts']} of {v['bouts']} bouts "
+                  f"({m['cards']} card{'' if m['cards'] == 1 else 's'})"
+                  + (f"  (under {below})" if m['small_sample'] else ''))
+            for who in ('shipped', 'market'):
+                print(f"      {who:<8} accuracy {m[who]['accuracy']:.1%}  log loss "
+                      f"{m[who]['log_loss']:.4f}  Brier {m[who]['brier']:.4f}")
+            for name in ('log_loss', 'brier', 'accuracy'):
+                x = m['difference'][name]
+                print(f"      {name:<9} difference {x['mean']:+.4f} "
+                      f"[{_fmt(x['low'], '+.4f')}, {_fmt(x['high'], '+.4f')}]")
+        else:
+            print(f"    market: n/a - {m['reason']}")
+        a = v['model_alone']
+        if a['bouts']:
+            print(f"    model alone: {a['bouts']} bouts, log loss {a['log_loss']:.4f}"
+                  f" ({a['basis']})")
+        else:
+            print(f"    model alone: n/a - {a['reason']}")
 
 
 def write_back(graded, ungraded, path, index, now=None):
@@ -284,27 +881,45 @@ def write_back(graded, ungraded, path, index, now=None):
     would have been graded before the fight. Now every row is matched by the
     same date-tolerant rule grade() uses, judged by its own predicted winner,
     and left pending when no bout matches it.
+
+    A row no bout matches is set "void", with its void_reason, when it can
+    never be graded (not_graded); a row that was void and no longer is goes
+    back to pending, and a void row that a result later settles is graded.
     """
     history = json.loads(Path(path).read_text())
+    void_kinds = Counter()
     for pred in history['predictions']:
         result = find_result(pred, index)
-        if result is None:
-            continue
-        _, winner, _ = result
-        if not isinstance(winner, str) or not winner.strip():
+        winner = result[1] if result is not None else None
+        if result is None or not isinstance(winner, str) or not winner.strip():
+            status, kind, reason = not_graded(pred, index)
+            if status == 'void':
+                pred['status'] = 'void'
+                pred['void_reason'] = f"{kind}: {reason}"
+                for stale in ('correct', 'actual_winner'):
+                    pred.pop(stale, None)
+                void_kinds[kind] += 1
+            elif pred.get('status') == 'void':
+                pred['status'] = 'pending'
+                pred.pop('void_reason', None)
             continue
         correct = norm_name(winner) == norm_name(pred.get('predicted_winner'))
         pred['actual_winner'] = winner
         pred['correct'] = bool(correct)
         pred['status'] = 'correct' if correct else 'incorrect'
+        pred.pop('void_reason', None)
     graded_rows = [p for p in history['predictions'] if p.get('status') in ('correct', 'incorrect')]
+    void_rows = sum(p.get('status') == 'void' for p in history['predictions'])
     history['summary'] = {
         'total': len(history['predictions']),
         'graded': len(graded_rows),
         'correct': sum(p['correct'] for p in graded_rows),
-        'pending': len(history['predictions']) - len(graded_rows),
+        'pending': len(history['predictions']) - len(graded_rows) - void_rows,
+        'void': void_rows,
+        'void_reasons': dict(sorted(void_kinds.items())),
         'unique_bouts_graded': len(graded),
         'accuracy': round(sum(r['correct'] for r in graded) / len(graded), 4) if graded else None,
+        'by_engine': engine_record(graded, index),
     }
     report_parlays(grade_parlays(history, index, now=now), history)
     Path(path).write_text(json.dumps(history, indent=2))
@@ -588,7 +1203,7 @@ def main():
     if len(graded) != before:
         print(f"collapsed {before - len(graded)} bouts logged twice under "
               f"different event names\n")
-    report(graded, ungraded, len(predictions))
+    report(graded, ungraded, len(predictions), index)
     if args.write:
         # The parlay tickets are settled inside write_back, on the history it
         # writes, so one write carries the picks and the tickets together.

@@ -1,4 +1,27 @@
 {
   "_comment": "Map names you type to the exact name in the dataset. Keys starting with _ are ignored. Example: \"Bones Jones\": \"Jon Jones\"",
-  "_example": "Add real mappings below this line"
+  "_example": "Add real mappings below this line",
+  "_fighter_ids_comment": "Read by grade.py only (load_aliases skips keys starting with _, so name resolution and every prediction are unchanged). Archive fighter ids (r_id/b_id, 'new_' prefix stripped) the archive holds under more than one spelling, generated from UFC_with_mmr_rebuilt_dedup.csv on 2026-12-08. Grading matches a logged bout on these ids, so it stays matched if a re-sync drops one spelling from the archive.",
+  "_fighter_ids": {
+    "01c9e4013afce141": [
+      "Michael Aswell",
+      "Michael Aswell Jr."
+    ],
+    "23dec7c47cb418f8": [
+      "Zach Reese",
+      "Zachary Reese"
+    ],
+    "98a58c26c5b1ed17": [
+      "Patricio Freire",
+      "Patricio Pitbull"
+    ],
+    "baa9be02c3e3e038": [
+      "Jose Daniel Medina",
+      "Jose Medina"
+    ],
+    "eee0ef3e2b14816b": [
+      "Kai Kamaka",
+      "Kai Kamaka III"
+    ]
+  }
 }
