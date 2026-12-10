@@ -357,7 +357,14 @@ def test_a_play_off_club_filed_after_the_season_is_unknown_to_the_earlier_matche
     upto = sr.predict_leagues(f[before], ["FIN", "NOR"], **SMALL)
     a = full.loc[before, ["p_h", "p_d", "p_a", "p_o25"]].to_numpy()
     assert np.isfinite(a[late[before].to_numpy()]).all()
-    assert np.array_equal(a, upto[["p_h", "p_d", "p_a", "p_o25"]].to_numpy(), equal_nan=True)
+    # Equal to the last bit on this machine every time, but on some of GitHub's
+    # runner CPUs the two fits (one on more rows) round differently in the last
+    # bits, and the exact comparison failed about one scheduled run in five,
+    # each time costing that run its picks. A leak moves a chance by far more
+    # than 1e-9, so the NaN pattern must match exactly and the values to 1e-9.
+    b = upto[["p_h", "p_d", "p_a", "p_o25"]].to_numpy()
+    assert np.array_equal(np.isnan(a), np.isnan(b))
+    assert np.allclose(a, b, rtol=0, atol=1e-9, equal_nan=True)
     # A second spelling that reaches 5 matches only later (NOR 2023's HamKam):
     # cut at its 4th, it is from outside on the day - and so, read on the day,
     # it is in the full frame too. Read from the whole season it was in the
