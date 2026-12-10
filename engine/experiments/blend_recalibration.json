@@ -1,0 +1,4365 @@
+{
+ "generated": "2026-12-08T17:28:06Z",
+ "plan_sha256": "62c1ffb5bd521e2ec80353ab7cc833fa29842e6c4cc8f9f131c78767bf83e9d1",
+ "plan_registered_at": "2026-12-08T17:08:31Z",
+ "inputs_sha256": {
+  "model_compare_baseline_symmetric.csv": "c0f09849dae741c55e065df9baecf98b70e6cc9b1836e6c8fc0d9dbf188caa64",
+  "odds.csv": "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+  "opening_odds.csv": "8cc2d183ccf9ab5524ddd72774315ac071a108729618be5ab1258d9e638e57c0"
+ },
+ "inputs_identical_to_registration": true,
+ "family": 3,
+ "alpha": 0.016666666666666666,
+ "draws": 4000,
+ "arms_described": {
+  "S": "slope on the shipped blend",
+  "P": "power de-vig inside the blend",
+  "SP": "power de-vig, then a slope"
+ },
+ "shadow_ufc335": {
+  "cutoff": "2026-12-12",
+  "b_S": 1.3374011181762493,
+  "b_SP": 1.2710123756476035,
+  "fitted_on": 5897,
+  "date_range": [
+   "2011-01-01",
+   "2026-08-01"
+  ]
+ },
+ "primary": {
+  "label": "PRIMARY (i) - decision set, closing line",
+  "snapshot": "close",
+  "n": 3186,
+  "events": 303,
+  "years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2026
+  ],
+  "decides": true,
+  "shipped": {
+   "n": 3186,
+   "log_loss": 0.6093070644327002,
+   "brier": 0.21067076311133803,
+   "accuracy": 0.6754551161330823
+  },
+  "arms": {
+   "S": {
+    "n": 3186,
+    "alpha": 0.016666666666666666,
+    "events": 303,
+    "shipped": {
+     "n": 3186,
+     "log_loss": 0.6093070644327002,
+     "brier": 0.21067076311133803,
+     "accuracy": 0.6754551161330823
+    },
+    "S": {
+     "n": 3186,
+     "log_loss": 0.6048447735962703,
+     "brier": 0.2092670899857002,
+     "accuracy": 0.6754551161330823
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.004462290836429924,
+      "event_low": -0.008245133561730402,
+      "event_high": -0.0008424129307630279,
+      "fighter_low": -0.007111745020255955,
+      "fighter_high": -0.0016707423340465845,
+      "low": -0.008245133561730402,
+      "high": -0.0008424129307630279
+     },
+     "brier": {
+      "mean": -0.001403673125637819,
+      "event_low": -0.002804241525077358,
+      "event_high": -4.518994001129902e-06,
+      "fighter_low": -0.0024233073617253346,
+      "fighter_high": -0.00032873582774805963,
+      "low": -0.002804241525077358,
+      "high": -4.518994001129902e-06
+     },
+     "accuracy": {
+      "mean": 0.0,
+      "event_low": 0.0,
+      "event_high": 0.0,
+      "fighter_low": 0.0,
+      "fighter_high": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     }
+    },
+    "passes": true
+   },
+   "P": {
+    "n": 3186,
+    "alpha": 0.016666666666666666,
+    "events": 303,
+    "shipped": {
+     "n": 3186,
+     "log_loss": 0.6093070644327002,
+     "brier": 0.21067076311133803,
+     "accuracy": 0.6754551161330823
+    },
+    "P": {
+     "n": 3186,
+     "log_loss": 0.6075104200113538,
+     "brier": 0.21002555310395093,
+     "accuracy": 0.6757689893283113
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.0017966444213464556,
+      "event_low": -0.00254911207642718,
+      "event_high": -0.0010489304026838667,
+      "fighter_low": -0.002323936403905528,
+      "fighter_high": -0.0012508774862892947,
+      "low": -0.00254911207642718,
+      "high": -0.0010489304026838667
+     },
+     "brier": {
+      "mean": -0.0006452100073870627,
+      "event_low": -0.000940307899931362,
+      "event_high": -0.00035343295115482427,
+      "fighter_low": -0.0008574476513897168,
+      "fighter_high": -0.000435156200613412,
+      "low": -0.000940307899931362,
+      "high": -0.00035343295115482427
+     },
+     "accuracy": {
+      "mean": 0.00031387319522912746,
+      "event_low": -0.001898343861840367,
+      "event_high": 0.0025399649826117394,
+      "fighter_low": -0.0012498938981949522,
+      "fighter_high": 0.0019169500389931106,
+      "low": -0.001898343861840367,
+      "high": 0.0025399649826117394
+     }
+    },
+    "passes": true
+   },
+   "SP": {
+    "n": 3186,
+    "alpha": 0.016666666666666666,
+    "events": 303,
+    "shipped": {
+     "n": 3186,
+     "log_loss": 0.6093070644327002,
+     "brier": 0.21067076311133803,
+     "accuracy": 0.6754551161330823
+    },
+    "SP": {
+     "n": 3186,
+     "log_loss": 0.6046428601978601,
+     "brier": 0.2091927497365483,
+     "accuracy": 0.6757689893283113
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.004664204234840224,
+      "event_low": -0.008662905509570032,
+      "event_high": -0.0008133771796066383,
+      "fighter_low": -0.007505791213977595,
+      "fighter_high": -0.001816321109700414,
+      "low": -0.008662905509570032,
+      "high": -0.0008133771796066383
+     },
+     "brier": {
+      "mean": -0.0014780133747897346,
+      "event_low": -0.002977180020748151,
+      "event_high": -4.624719468984499e-06,
+      "fighter_low": -0.0025566003323439224,
+      "fighter_high": -0.0003599410941394094,
+      "low": -0.002977180020748151,
+      "high": -4.624719468984499e-06
+     },
+     "accuracy": {
+      "mean": 0.00031387319522912746,
+      "event_low": -0.001898343861840367,
+      "event_high": 0.0025399649826117394,
+      "fighter_low": -0.0012498938981949522,
+      "fighter_high": 0.0019169500389931106,
+      "low": -0.001898343861840367,
+      "high": 0.0025399649826117394
+     }
+    },
+    "passes": true
+   }
+  }
+ },
+ "gate_ii_opening": {
+  "label": "GATE (ii) - primary fights priced at the opening line (arm on the opening pair, b from closing lines)",
+  "snapshot": "open",
+  "n": 2239,
+  "events": 248,
+  "years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "decides": false,
+  "shipped": {
+   "n": 2239,
+   "log_loss": 0.6297894106995042,
+   "brier": 0.21986234044070022,
+   "accuracy": 0.6426976328718178
+  },
+  "arms": {
+   "S": {
+    "n": 2239,
+    "alpha": 0.016666666666666666,
+    "events": 248,
+    "shipped": {
+     "n": 2239,
+     "log_loss": 0.6297894106995042,
+     "brier": 0.21986234044070022,
+     "accuracy": 0.6426976328718178
+    },
+    "S": {
+     "n": 2239,
+     "log_loss": 0.6263656578732313,
+     "brier": 0.21871991618860318,
+     "accuracy": 0.6426976328718178
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.003423752826272905,
+      "event_low": -0.00749930100006195,
+      "event_high": 0.0005289661769460812,
+      "fighter_low": -0.00644823604061138,
+      "fighter_high": -0.0003274248643824947,
+      "low": -0.00749930100006195,
+      "high": 0.0005289661769460812
+     },
+     "brier": {
+      "mean": -0.0011424242520970034,
+      "event_low": -0.002829110615105055,
+      "event_high": 0.0004969239780427334,
+      "fighter_low": -0.0023635336757508118,
+      "fighter_high": 0.00012155699925848337,
+      "low": -0.002829110615105055,
+      "high": 0.0004969239780427334
+     },
+     "accuracy": {
+      "mean": 0.0,
+      "event_low": 0.0,
+      "event_high": 0.0,
+      "fighter_low": 0.0,
+      "fighter_high": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     }
+    },
+    "passes": true
+   },
+   "P": {
+    "n": 2239,
+    "alpha": 0.016666666666666666,
+    "events": 248,
+    "shipped": {
+     "n": 2239,
+     "log_loss": 0.6297894106995042,
+     "brier": 0.21986234044070022,
+     "accuracy": 0.6426976328718178
+    },
+    "P": {
+     "n": 2239,
+     "log_loss": 0.6285231417925852,
+     "brier": 0.2193952232940324,
+     "accuracy": 0.6422510049129075
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.0012662689069189786,
+      "event_low": -0.0021858508865370612,
+      "event_high": -0.00038780053836045837,
+      "fighter_low": -0.0019604094019820295,
+      "fighter_high": -0.0005778896276071041,
+      "low": -0.0021858508865370612,
+      "high": -0.00038780053836045837
+     },
+     "brier": {
+      "mean": -0.00046711714666779685,
+      "event_low": -0.0008573307207830036,
+      "event_high": -0.00010556806430399186,
+      "fighter_low": -0.0007584553151583247,
+      "fighter_high": -0.00018630170653595243,
+      "low": -0.0008573307207830036,
+      "high": -0.00010556806430399186
+     },
+     "accuracy": {
+      "mean": -0.00044662795891022776,
+      "event_low": -0.0031732013457556937,
+      "event_high": 0.0026106928671685613,
+      "fighter_low": -0.0024181138711804793,
+      "fighter_high": 0.0015742899742906724,
+      "low": -0.0031732013457556937,
+      "high": 0.0026106928671685613
+     }
+    },
+    "passes": true
+   },
+   "SP": {
+    "n": 2239,
+    "alpha": 0.016666666666666666,
+    "events": 248,
+    "shipped": {
+     "n": 2239,
+     "log_loss": 0.6297894106995042,
+     "brier": 0.21986234044070022,
+     "accuracy": 0.6426976328718178
+    },
+    "SP": {
+     "n": 2239,
+     "log_loss": 0.6265498961820825,
+     "brier": 0.2188261426947586,
+     "accuracy": 0.6422510049129075
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.003239514517421785,
+      "event_low": -0.007616060249070805,
+      "event_high": 0.0010162529317149557,
+      "fighter_low": -0.0064837861815765455,
+      "fighter_high": 0.0001140521661521186,
+      "low": -0.007616060249070805,
+      "high": 0.0010162529317149557
+     },
+     "brier": {
+      "mean": -0.0010361977459415824,
+      "event_low": -0.002845611184647211,
+      "event_high": 0.0007273566634590962,
+      "fighter_low": -0.0023603251258506527,
+      "fighter_high": 0.0003498136978733213,
+      "low": -0.002845611184647211,
+      "high": 0.0007273566634590962
+     },
+     "accuracy": {
+      "mean": -0.00044662795891022776,
+      "event_low": -0.0031732013457556937,
+      "event_high": 0.0026106928671685613,
+      "fighter_low": -0.0024181138711804793,
+      "fighter_high": 0.0015742899742906724,
+      "low": -0.0031732013457556937,
+      "high": 0.0026106928671685613
+     }
+    },
+    "passes": true
+   }
+  }
+ },
+ "gate_iii_parlays": {
+  "rows_file": "parlay_legs.csv.gz",
+  "rows_sha256": "8a7107fdc882578cf83fc89e246d047b2ce4390c82f79b2b65a1350c99d21c9d",
+  "shipped_rerun_reproduces_committed_json": true,
+  "gated_profiles": [
+   "steady",
+   "risker",
+   "risk_lover",
+   "risk_lover_method",
+   "mixed@steady",
+   "mixed@risker",
+   "mixed@risk_lover",
+   "mixed_else@steady",
+   "mixed_else@risker",
+   "mixed_else@risk_lover"
+  ],
+  "control_profiles": [
+   "market_only@steady",
+   "market_only@risker",
+   "market_only@risk_lover"
+  ],
+  "pooled": {
+   "shipped": {
+    "steady": {
+     "tickets": 258,
+     "roi": -0.09020686455076832
+    },
+    "risker": {
+     "tickets": 354,
+     "roi": 0.11970643009838089
+    },
+    "risk_lover": {
+     "tickets": 133,
+     "roi": -0.6235851816409024
+    },
+    "risk_lover_method": {
+     "tickets": 151,
+     "roi": 1.1572897106432902
+    },
+    "mixed@steady": {
+     "tickets": 383,
+     "roi": 0.13390736219030547
+    },
+    "mixed@risker": {
+     "tickets": 378,
+     "roi": 0.09159521311405995
+    },
+    "mixed@risk_lover": {
+     "tickets": 104,
+     "roi": 0.5459845510862428
+    },
+    "market_only@steady": {
+     "tickets": 384,
+     "roi": -0.3253845692698523
+    },
+    "market_only@risker": {
+     "tickets": 375,
+     "roi": -0.10196148142289199
+    },
+    "market_only@risk_lover": {
+     "tickets": 70,
+     "roi": -0.2570098771088104
+    },
+    "mixed_else@steady": {
+     "tickets": 383,
+     "roi": 0.13390736219030547
+    },
+    "mixed_else@risker": {
+     "tickets": 378,
+     "roi": 0.09159521311405995
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 226,
+     "roi": -0.06705502586402995
+    }
+   },
+   "S": {
+    "steady": {
+     "tickets": 307,
+     "roi": 0.02301438799501163
+    },
+    "risker": {
+     "tickets": 332,
+     "roi": 0.11115327911586377
+    },
+    "risk_lover": {
+     "tickets": 226,
+     "roi": -0.4846087892590944
+    },
+    "risk_lover_method": {
+     "tickets": 209,
+     "roi": 0.2621575388723192
+    },
+    "mixed@steady": {
+     "tickets": 382,
+     "roi": 0.12326642532283008
+    },
+    "mixed@risker": {
+     "tickets": 373,
+     "roi": 0.04024122544868519
+    },
+    "mixed@risk_lover": {
+     "tickets": 94,
+     "roi": 0.6778753264257734
+    },
+    "market_only@steady": {
+     "tickets": 384,
+     "roi": -0.3253845692698523
+    },
+    "market_only@risker": {
+     "tickets": 375,
+     "roi": -0.10196148142289199
+    },
+    "market_only@risk_lover": {
+     "tickets": 70,
+     "roi": -0.2570098771088104
+    },
+    "mixed_else@steady": {
+     "tickets": 382,
+     "roi": 0.12326642532283008
+    },
+    "mixed_else@risker": {
+     "tickets": 373,
+     "roi": 0.04024122544868519
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 292,
+     "roi": -0.25572927519628474
+    }
+   },
+   "P": {
+    "steady": {
+     "tickets": 264,
+     "roi": -0.054727302285797905
+    },
+    "risker": {
+     "tickets": 345,
+     "roi": 0.10555325389515016
+    },
+    "risk_lover": {
+     "tickets": 152,
+     "roi": -0.6706370339357896
+    },
+    "risk_lover_method": {
+     "tickets": 159,
+     "roi": 1.0344478195571498
+    },
+    "mixed@steady": {
+     "tickets": 382,
+     "roi": 0.14592054153699083
+    },
+    "mixed@risker": {
+     "tickets": 377,
+     "roi": 0.14240723990589582
+    },
+    "mixed@risk_lover": {
+     "tickets": 96,
+     "roi": 0.10184521773520687
+    },
+    "market_only@steady": {
+     "tickets": 384,
+     "roi": -0.18764177612279043
+    },
+    "market_only@risker": {
+     "tickets": 374,
+     "roi": -0.2325824885562249
+    },
+    "market_only@risk_lover": {
+     "tickets": 66,
+     "roi": -1.0
+    },
+    "mixed_else@steady": {
+     "tickets": 382,
+     "roi": 0.14592054153699083
+    },
+    "mixed_else@risker": {
+     "tickets": 377,
+     "roi": 0.14240723990589582
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 237,
+     "roi": -0.34244594200700496
+    }
+   },
+   "SP": {
+    "steady": {
+     "tickets": 304,
+     "roi": -0.015394995280246728
+    },
+    "risker": {
+     "tickets": 331,
+     "roi": 0.05537986142427745
+    },
+    "risk_lover": {
+     "tickets": 231,
+     "roi": -0.4957644431712352
+    },
+    "risk_lover_method": {
+     "tickets": 212,
+     "roi": 0.23357255956021095
+    },
+    "mixed@steady": {
+     "tickets": 381,
+     "roi": 0.1145946143451789
+    },
+    "mixed@risker": {
+     "tickets": 373,
+     "roi": 0.013219338452491253
+    },
+    "mixed@risk_lover": {
+     "tickets": 90,
+     "roi": 0.7065895634199437
+    },
+    "market_only@steady": {
+     "tickets": 384,
+     "roi": -0.18764177612279043
+    },
+    "market_only@risker": {
+     "tickets": 374,
+     "roi": -0.2325824885562249
+    },
+    "market_only@risk_lover": {
+     "tickets": 66,
+     "roi": -1.0
+    },
+    "mixed_else@steady": {
+     "tickets": 381,
+     "roi": 0.1145946143451789
+    },
+    "mixed_else@risker": {
+     "tickets": 373,
+     "roi": 0.013219338452491253
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 293,
+     "roi": -0.2723555233226721
+    }
+   }
+  },
+  "by_period": {
+   "shipped": {
+    "dev": {
+     "steady": {
+      "tickets": 202,
+      "wins": 43,
+      "hit_rate": 0.2129,
+      "expected_hit_rate": 0.1826,
+      "market_hit_rate": 0.1791,
+      "mean_multiplier": 4.73,
+      "mean_legs": 4.43,
+      "profit": 0.37,
+      "roi": 0.0018,
+      "roi_low": -0.2552,
+      "roi_high": 0.2599,
+      "biggest_win": 4.85
+     },
+     "risker": {
+      "tickets": 279,
+      "wins": 32,
+      "hit_rate": 0.1147,
+      "expected_hit_rate": 0.1149,
+      "market_hit_rate": 0.0887,
+      "mean_multiplier": 9.88,
+      "mean_legs": 3.46,
+      "profit": 36.01,
+      "roi": 0.1291,
+      "roi_low": -0.2242,
+      "roi_high": 0.4925,
+      "biggest_win": 9.91
+     },
+     "risk_lover": {
+      "tickets": 97,
+      "wins": 1,
+      "hit_rate": 0.0103,
+      "expected_hit_rate": 0.0241,
+      "market_hit_rate": 0.0155,
+      "mean_multiplier": 53.44,
+      "mean_legs": 4.93,
+      "profit": -46.94,
+      "roi": -0.4839,
+      "roi_low": -1.0,
+      "roi_high": 0.5483,
+      "biggest_win": 49.06
+     },
+     "risk_lover_method": {
+      "tickets": 130,
+      "wins": 6,
+      "hit_rate": 0.0462,
+      "expected_hit_rate": 0.0117,
+      "market_hit_rate": 0.0105,
+      "mean_multiplier": 62.69,
+      "mean_legs": 4.39,
+      "profit": 195.75,
+      "roi": 1.5058,
+      "roi_low": -0.1779,
+      "roi_high": 3.6322,
+      "biggest_win": 55.73
+     },
+     "mixed@steady": {
+      "tickets": 293,
+      "wins": 82,
+      "hit_rate": 0.2799,
+      "expected_hit_rate": 0.2177,
+      "market_hit_rate": 0.192,
+      "mean_multiplier": 4.63,
+      "mean_legs": 2.97,
+      "profit": 85.93,
+      "roi": 0.2933,
+      "roi_low": 0.0583,
+      "roi_high": 0.5346,
+      "biggest_win": 4.21
+     },
+     "mixed@risker": {
+      "tickets": 292,
+      "wins": 37,
+      "hit_rate": 0.1267,
+      "expected_hit_rate": 0.1002,
+      "market_hit_rate": 0.0863,
+      "mean_multiplier": 9.75,
+      "mean_legs": 4.38,
+      "profit": 69.26,
+      "roi": 0.2372,
+      "roi_low": -0.1071,
+      "roi_high": 0.6138,
+      "biggest_win": 9.67
+     },
+     "mixed@risk_lover": {
+      "tickets": 78,
+      "wins": 3,
+      "hit_rate": 0.0385,
+      "expected_hit_rate": 0.0185,
+      "market_hit_rate": 0.0148,
+      "mean_multiplier": 51.91,
+      "mean_legs": 6.62,
+      "profit": 82.78,
+      "roi": 1.0613,
+      "roi_low": -1.0,
+      "roi_high": 3.7749,
+      "biggest_win": 54.01
+     },
+     "market_only@steady": {
+      "tickets": 293,
+      "wins": 41,
+      "hit_rate": 0.1399,
+      "expected_hit_rate": 0.1895,
+      "market_hit_rate": 0.1967,
+      "mean_multiplier": 4.54,
+      "mean_legs": 2.98,
+      "profit": -106.5,
+      "roi": -0.3635,
+      "roi_low": -0.5357,
+      "roi_high": -0.1769,
+      "biggest_win": 3.73
+     },
+     "market_only@risker": {
+      "tickets": 292,
+      "wins": 29,
+      "hit_rate": 0.0993,
+      "expected_hit_rate": 0.0836,
+      "market_hit_rate": 0.0881,
+      "mean_multiplier": 9.58,
+      "mean_legs": 4.4,
+      "profit": -12.92,
+      "roi": -0.0442,
+      "roi_low": -0.3743,
+      "roi_high": 0.3134,
+      "biggest_win": 9.48
+     },
+     "market_only@risk_lover": {
+      "tickets": 50,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0145,
+      "market_hit_rate": 0.0151,
+      "mean_multiplier": 50.98,
+      "mean_legs": 6.64,
+      "profit": -50.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed_else@steady": {
+      "tickets": 293,
+      "wins": 82,
+      "hit_rate": 0.2799,
+      "expected_hit_rate": 0.2177,
+      "market_hit_rate": 0.192,
+      "mean_multiplier": 4.63,
+      "mean_legs": 2.97,
+      "profit": 85.93,
+      "roi": 0.2933,
+      "roi_low": 0.0583,
+      "roi_high": 0.5346,
+      "biggest_win": 4.21
+     },
+     "mixed_else@risker": {
+      "tickets": 292,
+      "wins": 37,
+      "hit_rate": 0.1267,
+      "expected_hit_rate": 0.1002,
+      "market_hit_rate": 0.0863,
+      "mean_multiplier": 9.75,
+      "mean_legs": 4.38,
+      "profit": 69.26,
+      "roi": 0.2372,
+      "roi_low": -0.1071,
+      "roi_high": 0.6138,
+      "biggest_win": 9.67
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 166,
+      "wins": 4,
+      "hit_rate": 0.0241,
+      "expected_hit_rate": 0.0216,
+      "market_hit_rate": 0.0152,
+      "mean_multiplier": 52.7,
+      "mean_legs": 5.73,
+      "profit": 44.85,
+      "roi": 0.2702,
+      "roi_low": -0.6984,
+      "roi_high": 1.59,
+      "biggest_win": 54.01
+     }
+    },
+    "window": {
+     "steady": {
+      "tickets": 56,
+      "wins": 7,
+      "hit_rate": 0.125,
+      "expected_hit_rate": 0.1746,
+      "market_hit_rate": 0.1727,
+      "mean_multiplier": 4.7,
+      "mean_legs": 4.57,
+      "profit": -23.64,
+      "roi": -0.4222,
+      "roi_low": -0.7583,
+      "roi_high": -0.0015,
+      "biggest_win": 4.02
+     },
+     "risker": {
+      "tickets": 75,
+      "wins": 8,
+      "hit_rate": 0.1067,
+      "expected_hit_rate": 0.111,
+      "market_hit_rate": 0.0857,
+      "mean_multiplier": 9.93,
+      "mean_legs": 3.43,
+      "profit": 6.37,
+      "roi": 0.0849,
+      "roi_low": -0.5836,
+      "roi_high": 0.8434,
+      "biggest_win": 10.66
+     },
+     "risk_lover": {
+      "tickets": 36,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0243,
+      "market_hit_rate": 0.0151,
+      "mean_multiplier": 53.23,
+      "mean_legs": 4.86,
+      "profit": -36.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "risk_lover_method": {
+      "tickets": 21,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0132,
+      "market_hit_rate": 0.0112,
+      "mean_multiplier": 62.96,
+      "mean_legs": 4.52,
+      "profit": -21.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed@steady": {
+      "tickets": 90,
+      "wins": 12,
+      "hit_rate": 0.1333,
+      "expected_hit_rate": 0.2142,
+      "market_hit_rate": 0.1874,
+      "mean_multiplier": 4.68,
+      "mean_legs": 2.79,
+      "profit": -34.64,
+      "roi": -0.3849,
+      "roi_low": -0.6926,
+      "roi_high": -0.0716,
+      "biggest_win": 3.82
+     },
+     "mixed@risker": {
+      "tickets": 86,
+      "wins": 5,
+      "hit_rate": 0.0581,
+      "expected_hit_rate": 0.0997,
+      "market_hit_rate": 0.0836,
+      "mean_multiplier": 9.87,
+      "mean_legs": 4.12,
+      "profit": -34.63,
+      "roi": -0.4027,
+      "roi_low": -0.8769,
+      "roi_high": 0.1561,
+      "biggest_win": 10.86
+     },
+     "mixed@risk_lover": {
+      "tickets": 26,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0191,
+      "market_hit_rate": 0.0142,
+      "mean_multiplier": 53.37,
+      "mean_legs": 5.77,
+      "profit": -26.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "market_only@steady": {
+      "tickets": 91,
+      "wins": 16,
+      "hit_rate": 0.1758,
+      "expected_hit_rate": 0.1858,
+      "market_hit_rate": 0.1909,
+      "mean_multiplier": 4.6,
+      "mean_legs": 2.81,
+      "profit": -18.45,
+      "roi": -0.2027,
+      "roi_low": -0.5515,
+      "roi_high": 0.1952,
+      "biggest_win": 3.6
+     },
+     "market_only@risker": {
+      "tickets": 83,
+      "wins": 6,
+      "hit_rate": 0.0723,
+      "expected_hit_rate": 0.0837,
+      "market_hit_rate": 0.0855,
+      "mean_multiplier": 9.65,
+      "mean_legs": 4.2,
+      "profit": -25.32,
+      "roi": -0.305,
+      "roi_low": -0.7694,
+      "roi_high": 0.2752,
+      "biggest_win": 8.75
+     },
+     "market_only@risk_lover": {
+      "tickets": 20,
+      "wins": 1,
+      "hit_rate": 0.05,
+      "expected_hit_rate": 0.0146,
+      "market_hit_rate": 0.0146,
+      "mean_multiplier": 51.7,
+      "mean_legs": 5.75,
+      "profit": 32.01,
+      "roi": 1.6005,
+      "roi_low": -1.0,
+      "roi_high": 6.8014,
+      "biggest_win": 51.01
+     },
+     "mixed_else@steady": {
+      "tickets": 90,
+      "wins": 12,
+      "hit_rate": 0.1333,
+      "expected_hit_rate": 0.2142,
+      "market_hit_rate": 0.1874,
+      "mean_multiplier": 4.68,
+      "mean_legs": 2.79,
+      "profit": -34.64,
+      "roi": -0.3849,
+      "roi_low": -0.6926,
+      "roi_high": -0.0716,
+      "biggest_win": 3.82
+     },
+     "mixed_else@risker": {
+      "tickets": 86,
+      "wins": 5,
+      "hit_rate": 0.0581,
+      "expected_hit_rate": 0.0997,
+      "market_hit_rate": 0.0836,
+      "mean_multiplier": 9.87,
+      "mean_legs": 4.12,
+      "profit": -34.63,
+      "roi": -0.4027,
+      "roi_low": -0.8769,
+      "roi_high": 0.1561,
+      "biggest_win": 10.86
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 60,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0221,
+      "market_hit_rate": 0.0147,
+      "mean_multiplier": 53.31,
+      "mean_legs": 5.22,
+      "profit": -60.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     }
+    }
+   },
+   "S": {
+    "dev": {
+     "steady": {
+      "tickets": 247,
+      "wins": 57,
+      "hit_rate": 0.2308,
+      "expected_hit_rate": 0.2498,
+      "market_hit_rate": 0.18,
+      "mean_multiplier": 4.71,
+      "mean_legs": 4.36,
+      "profit": 20.85,
+      "roi": 0.0844,
+      "roi_low": -0.1583,
+      "roi_high": 0.3392,
+      "biggest_win": 4.85
+     },
+     "risker": {
+      "tickets": 266,
+      "wins": 34,
+      "hit_rate": 0.1278,
+      "expected_hit_rate": 0.1265,
+      "market_hit_rate": 0.0859,
+      "mean_multiplier": 9.77,
+      "mean_legs": 4.61,
+      "profit": 64.0,
+      "roi": 0.2406,
+      "roi_low": -0.128,
+      "roi_high": 0.6434,
+      "biggest_win": 9.33
+     },
+     "risk_lover": {
+      "tickets": 173,
+      "wins": 2,
+      "hit_rate": 0.0116,
+      "expected_hit_rate": 0.0203,
+      "market_hit_rate": 0.0151,
+      "mean_multiplier": 52.84,
+      "mean_legs": 5.99,
+      "profit": -56.52,
+      "roi": -0.3267,
+      "roi_low": -1.0,
+      "roi_high": 0.6911,
+      "biggest_win": 58.61
+     },
+     "risk_lover_method": {
+      "tickets": 182,
+      "wins": 5,
+      "hit_rate": 0.0275,
+      "expected_hit_rate": 0.0144,
+      "market_hit_rate": 0.0119,
+      "mean_multiplier": 56.57,
+      "mean_legs": 5.06,
+      "profit": 81.79,
+      "roi": 0.4494,
+      "roi_low": -0.6991,
+      "roi_high": 1.8838,
+      "biggest_win": 53.9
+     },
+     "mixed@steady": {
+      "tickets": 293,
+      "wins": 75,
+      "hit_rate": 0.256,
+      "expected_hit_rate": 0.2575,
+      "market_hit_rate": 0.1865,
+      "mean_multiplier": 4.63,
+      "mean_legs": 3.79,
+      "profit": 52.99,
+      "roi": 0.1809,
+      "roi_low": -0.0431,
+      "roi_high": 0.4159,
+      "biggest_win": 3.98
+     },
+     "mixed@risker": {
+      "tickets": 291,
+      "wins": 35,
+      "hit_rate": 0.1203,
+      "expected_hit_rate": 0.1264,
+      "market_hit_rate": 0.0837,
+      "mean_multiplier": 9.72,
+      "mean_legs": 5.3,
+      "profit": 48.05,
+      "roi": 0.1651,
+      "roi_low": -0.1732,
+      "roi_high": 0.5298,
+      "biggest_win": 9.67
+     },
+     "mixed@risk_lover": {
+      "tickets": 73,
+      "wins": 3,
+      "hit_rate": 0.0411,
+      "expected_hit_rate": 0.0218,
+      "market_hit_rate": 0.0147,
+      "mean_multiplier": 51.9,
+      "mean_legs": 6.82,
+      "profit": 84.72,
+      "roi": 1.1606,
+      "roi_low": -1.0,
+      "roi_high": 4.0238,
+      "biggest_win": 54.01
+     },
+     "market_only@steady": {
+      "tickets": 293,
+      "wins": 41,
+      "hit_rate": 0.1399,
+      "expected_hit_rate": 0.2093,
+      "market_hit_rate": 0.1967,
+      "mean_multiplier": 4.54,
+      "mean_legs": 2.98,
+      "profit": -106.5,
+      "roi": -0.3635,
+      "roi_low": -0.5357,
+      "roi_high": -0.1769,
+      "biggest_win": 3.73
+     },
+     "market_only@risker": {
+      "tickets": 292,
+      "wins": 29,
+      "hit_rate": 0.0993,
+      "expected_hit_rate": 0.0962,
+      "market_hit_rate": 0.0881,
+      "mean_multiplier": 9.58,
+      "mean_legs": 4.4,
+      "profit": -12.92,
+      "roi": -0.0442,
+      "roi_low": -0.3743,
+      "roi_high": 0.3134,
+      "biggest_win": 9.48
+     },
+     "market_only@risk_lover": {
+      "tickets": 50,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0154,
+      "market_hit_rate": 0.0151,
+      "mean_multiplier": 50.98,
+      "mean_legs": 6.64,
+      "profit": -50.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed_else@steady": {
+      "tickets": 293,
+      "wins": 75,
+      "hit_rate": 0.256,
+      "expected_hit_rate": 0.2575,
+      "market_hit_rate": 0.1865,
+      "mean_multiplier": 4.63,
+      "mean_legs": 3.79,
+      "profit": 52.99,
+      "roi": 0.1809,
+      "roi_low": -0.0431,
+      "roi_high": 0.4159,
+      "biggest_win": 3.98
+     },
+     "mixed_else@risker": {
+      "tickets": 291,
+      "wins": 35,
+      "hit_rate": 0.1203,
+      "expected_hit_rate": 0.1264,
+      "market_hit_rate": 0.0837,
+      "mean_multiplier": 9.72,
+      "mean_legs": 5.3,
+      "profit": 48.05,
+      "roi": 0.1651,
+      "roi_low": -0.1732,
+      "roi_high": 0.5298,
+      "biggest_win": 9.67
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 225,
+      "wins": 4,
+      "hit_rate": 0.0178,
+      "expected_hit_rate": 0.021,
+      "market_hit_rate": 0.015,
+      "mean_multiplier": 52.41,
+      "mean_legs": 6.32,
+      "profit": -7.67,
+      "roi": -0.0341,
+      "roi_low": -0.772,
+      "roi_high": 0.9687,
+      "biggest_win": 58.61
+     }
+    },
+    "window": {
+     "steady": {
+      "tickets": 60,
+      "wins": 10,
+      "hit_rate": 0.1667,
+      "expected_hit_rate": 0.2433,
+      "market_hit_rate": 0.174,
+      "mean_multiplier": 4.68,
+      "mean_legs": 4.5,
+      "profit": -13.78,
+      "roi": -0.2297,
+      "roi_low": -0.6183,
+      "roi_high": 0.2307,
+      "biggest_win": 3.75
+     },
+     "risker": {
+      "tickets": 66,
+      "wins": 4,
+      "hit_rate": 0.0606,
+      "expected_hit_rate": 0.1177,
+      "market_hit_rate": 0.0811,
+      "mean_multiplier": 9.92,
+      "mean_legs": 4.7,
+      "profit": -27.1,
+      "roi": -0.4106,
+      "roi_low": -0.8555,
+      "roi_high": 0.1818,
+      "biggest_win": 8.87
+     },
+     "risk_lover": {
+      "tickets": 53,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0189,
+      "market_hit_rate": 0.0145,
+      "mean_multiplier": 52.99,
+      "mean_legs": 5.77,
+      "profit": -53.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "risk_lover_method": {
+      "tickets": 27,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0139,
+      "market_hit_rate": 0.0121,
+      "mean_multiplier": 56.73,
+      "mean_legs": 4.85,
+      "profit": -27.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed@steady": {
+      "tickets": 89,
+      "wins": 18,
+      "hit_rate": 0.2022,
+      "expected_hit_rate": 0.2427,
+      "market_hit_rate": 0.1812,
+      "mean_multiplier": 4.66,
+      "mean_legs": 3.63,
+      "profit": -5.9,
+      "roi": -0.0663,
+      "roi_low": -0.4325,
+      "roi_high": 0.3413,
+      "biggest_win": 3.95
+     },
+     "mixed@risker": {
+      "tickets": 82,
+      "wins": 5,
+      "hit_rate": 0.061,
+      "expected_hit_rate": 0.1185,
+      "market_hit_rate": 0.0805,
+      "mean_multiplier": 9.75,
+      "mean_legs": 5.2,
+      "profit": -33.04,
+      "roi": -0.4029,
+      "roi_low": -0.8809,
+      "roi_high": 0.1811,
+      "biggest_win": 9.18
+     },
+     "mixed@risk_lover": {
+      "tickets": 21,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.018,
+      "market_hit_rate": 0.0141,
+      "mean_multiplier": 52.16,
+      "mean_legs": 6.29,
+      "profit": -21.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "market_only@steady": {
+      "tickets": 91,
+      "wins": 16,
+      "hit_rate": 0.1758,
+      "expected_hit_rate": 0.1944,
+      "market_hit_rate": 0.1909,
+      "mean_multiplier": 4.6,
+      "mean_legs": 2.81,
+      "profit": -18.45,
+      "roi": -0.2027,
+      "roi_low": -0.5515,
+      "roi_high": 0.1952,
+      "biggest_win": 3.6
+     },
+     "market_only@risker": {
+      "tickets": 83,
+      "wins": 6,
+      "hit_rate": 0.0723,
+      "expected_hit_rate": 0.0907,
+      "market_hit_rate": 0.0855,
+      "mean_multiplier": 9.65,
+      "mean_legs": 4.2,
+      "profit": -25.32,
+      "roi": -0.305,
+      "roi_low": -0.7694,
+      "roi_high": 0.2752,
+      "biggest_win": 8.75
+     },
+     "market_only@risk_lover": {
+      "tickets": 20,
+      "wins": 1,
+      "hit_rate": 0.05,
+      "expected_hit_rate": 0.0123,
+      "market_hit_rate": 0.0146,
+      "mean_multiplier": 51.7,
+      "mean_legs": 5.75,
+      "profit": 32.01,
+      "roi": 1.6005,
+      "roi_low": -1.0,
+      "roi_high": 6.8014,
+      "biggest_win": 51.01
+     },
+     "mixed_else@steady": {
+      "tickets": 89,
+      "wins": 18,
+      "hit_rate": 0.2022,
+      "expected_hit_rate": 0.2427,
+      "market_hit_rate": 0.1812,
+      "mean_multiplier": 4.66,
+      "mean_legs": 3.63,
+      "profit": -5.9,
+      "roi": -0.0663,
+      "roi_low": -0.4325,
+      "roi_high": 0.3413,
+      "biggest_win": 3.95
+     },
+     "mixed_else@risker": {
+      "tickets": 82,
+      "wins": 5,
+      "hit_rate": 0.061,
+      "expected_hit_rate": 0.1185,
+      "market_hit_rate": 0.0805,
+      "mean_multiplier": 9.75,
+      "mean_legs": 5.2,
+      "profit": -33.04,
+      "roi": -0.4029,
+      "roi_low": -0.8809,
+      "roi_high": 0.1811,
+      "biggest_win": 9.18
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 67,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0187,
+      "market_hit_rate": 0.0144,
+      "mean_multiplier": 52.77,
+      "mean_legs": 5.96,
+      "profit": -67.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     }
+    }
+   },
+   "P": {
+    "dev": {
+     "steady": {
+      "tickets": 206,
+      "wins": 46,
+      "hit_rate": 0.2233,
+      "expected_hit_rate": 0.1926,
+      "market_hit_rate": 0.1918,
+      "mean_multiplier": 4.72,
+      "mean_legs": 4.41,
+      "profit": 11.0,
+      "roi": 0.0534,
+      "roi_low": -0.2169,
+      "roi_high": 0.3127,
+      "biggest_win": 4.85
+     },
+     "risker": {
+      "tickets": 273,
+      "wins": 35,
+      "hit_rate": 0.1282,
+      "expected_hit_rate": 0.114,
+      "market_hit_rate": 0.0883,
+      "mean_multiplier": 9.83,
+      "mean_legs": 3.62,
+      "profit": 69.41,
+      "roi": 0.2542,
+      "roi_low": -0.1077,
+      "roi_high": 0.6537,
+      "biggest_win": 9.51
+     },
+     "risk_lover": {
+      "tickets": 110,
+      "wins": 1,
+      "hit_rate": 0.0091,
+      "expected_hit_rate": 0.022,
+      "market_hit_rate": 0.0133,
+      "mean_multiplier": 53.15,
+      "mean_legs": 5.08,
+      "profit": -59.94,
+      "roi": -0.5449,
+      "roi_low": -1.0,
+      "roi_high": 0.3654,
+      "biggest_win": 49.06
+     },
+     "risk_lover_method": {
+      "tickets": 137,
+      "wins": 6,
+      "hit_rate": 0.0438,
+      "expected_hit_rate": 0.0118,
+      "market_hit_rate": 0.0113,
+      "mean_multiplier": 62.03,
+      "mean_legs": 4.43,
+      "profit": 186.48,
+      "roi": 1.3611,
+      "roi_low": -0.2328,
+      "roi_high": 3.3398,
+      "biggest_win": 55.73
+     },
+     "mixed@steady": {
+      "tickets": 293,
+      "wins": 82,
+      "hit_rate": 0.2799,
+      "expected_hit_rate": 0.2206,
+      "market_hit_rate": 0.1957,
+      "mean_multiplier": 4.63,
+      "mean_legs": 3.04,
+      "profit": 84.94,
+      "roi": 0.2899,
+      "roi_low": 0.0546,
+      "roi_high": 0.5286,
+      "biggest_win": 3.98
+     },
+     "mixed@risker": {
+      "tickets": 292,
+      "wins": 39,
+      "hit_rate": 0.1336,
+      "expected_hit_rate": 0.1019,
+      "market_hit_rate": 0.0888,
+      "mean_multiplier": 9.73,
+      "mean_legs": 4.54,
+      "profit": 88.24,
+      "roi": 0.3022,
+      "roi_low": -0.061,
+      "roi_high": 0.6766,
+      "biggest_win": 9.67
+     },
+     "mixed@risk_lover": {
+      "tickets": 71,
+      "wins": 2,
+      "hit_rate": 0.0282,
+      "expected_hit_rate": 0.0185,
+      "market_hit_rate": 0.0151,
+      "mean_multiplier": 51.74,
+      "mean_legs": 6.7,
+      "profit": 34.78,
+      "roi": 0.4898,
+      "roi_low": -1.0,
+      "roi_high": 2.7529,
+      "biggest_win": 53.9
+     },
+     "market_only@steady": {
+      "tickets": 293,
+      "wins": 44,
+      "hit_rate": 0.1502,
+      "expected_hit_rate": 0.1885,
+      "market_hit_rate": 0.2018,
+      "mean_multiplier": 4.52,
+      "mean_legs": 3.45,
+      "profit": -94.14,
+      "roi": -0.3213,
+      "roi_low": -0.4912,
+      "roi_high": -0.1353,
+      "biggest_win": 3.56
+     },
+     "market_only@risker": {
+      "tickets": 292,
+      "wins": 26,
+      "hit_rate": 0.089,
+      "expected_hit_rate": 0.0823,
+      "market_hit_rate": 0.0913,
+      "mean_multiplier": 9.54,
+      "mean_legs": 5.08,
+      "profit": -43.14,
+      "roi": -0.1477,
+      "roi_low": -0.4449,
+      "roi_high": 0.1827,
+      "biggest_win": 9.48
+     },
+     "market_only@risk_lover": {
+      "tickets": 50,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0146,
+      "market_hit_rate": 0.0154,
+      "mean_multiplier": 50.88,
+      "mean_legs": 6.76,
+      "profit": -50.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed_else@steady": {
+      "tickets": 293,
+      "wins": 82,
+      "hit_rate": 0.2799,
+      "expected_hit_rate": 0.2206,
+      "market_hit_rate": 0.1957,
+      "mean_multiplier": 4.63,
+      "mean_legs": 3.04,
+      "profit": 84.94,
+      "roi": 0.2899,
+      "roi_low": 0.0546,
+      "roi_high": 0.5286,
+      "biggest_win": 3.98
+     },
+     "mixed_else@risker": {
+      "tickets": 292,
+      "wins": 39,
+      "hit_rate": 0.1336,
+      "expected_hit_rate": 0.1019,
+      "market_hit_rate": 0.0888,
+      "mean_multiplier": 9.73,
+      "mean_legs": 4.54,
+      "profit": 88.24,
+      "roi": 0.3022,
+      "roi_low": -0.061,
+      "roi_high": 0.6766,
+      "biggest_win": 9.67
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 172,
+      "wins": 3,
+      "hit_rate": 0.0174,
+      "expected_hit_rate": 0.0206,
+      "market_hit_rate": 0.0141,
+      "mean_multiplier": 52.52,
+      "mean_legs": 5.77,
+      "profit": -16.16,
+      "roi": -0.094,
+      "roi_low": -1.0,
+      "roi_high": 1.1032,
+      "biggest_win": 53.9
+     }
+    },
+    "window": {
+     "steady": {
+      "tickets": 58,
+      "wins": 7,
+      "hit_rate": 0.1207,
+      "expected_hit_rate": 0.1861,
+      "market_hit_rate": 0.1883,
+      "mean_multiplier": 4.7,
+      "mean_legs": 4.57,
+      "profit": -25.45,
+      "roi": -0.4388,
+      "roi_low": -0.7653,
+      "roi_high": -0.0298,
+      "biggest_win": 4.02
+     },
+     "risker": {
+      "tickets": 72,
+      "wins": 4,
+      "hit_rate": 0.0556,
+      "expected_hit_rate": 0.1091,
+      "market_hit_rate": 0.0849,
+      "mean_multiplier": 9.83,
+      "mean_legs": 3.67,
+      "profit": -32.99,
+      "roi": -0.4582,
+      "roi_low": -0.8676,
+      "roi_high": 0.0871,
+      "biggest_win": 9.04
+     },
+     "risk_lover": {
+      "tickets": 42,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0217,
+      "market_hit_rate": 0.0124,
+      "mean_multiplier": 52.79,
+      "mean_legs": 4.93,
+      "profit": -42.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "risk_lover_method": {
+      "tickets": 22,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0129,
+      "market_hit_rate": 0.012,
+      "mean_multiplier": 62.74,
+      "mean_legs": 4.5,
+      "profit": -22.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed@steady": {
+      "tickets": 89,
+      "wins": 13,
+      "hit_rate": 0.1461,
+      "expected_hit_rate": 0.2164,
+      "market_hit_rate": 0.1905,
+      "mean_multiplier": 4.64,
+      "mean_legs": 2.93,
+      "profit": -29.2,
+      "roi": -0.3281,
+      "roi_low": -0.6398,
+      "roi_high": -0.0124,
+      "biggest_win": 3.75
+     },
+     "mixed@risker": {
+      "tickets": 85,
+      "wins": 5,
+      "hit_rate": 0.0588,
+      "expected_hit_rate": 0.1011,
+      "market_hit_rate": 0.0851,
+      "mean_multiplier": 9.81,
+      "mean_legs": 4.34,
+      "profit": -34.56,
+      "roi": -0.4065,
+      "roi_low": -0.8851,
+      "roi_high": 0.1827,
+      "biggest_win": 10.86
+     },
+     "mixed@risk_lover": {
+      "tickets": 25,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0178,
+      "market_hit_rate": 0.0135,
+      "mean_multiplier": 53.51,
+      "mean_legs": 5.84,
+      "profit": -25.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "market_only@steady": {
+      "tickets": 91,
+      "wins": 25,
+      "hit_rate": 0.2747,
+      "expected_hit_rate": 0.1826,
+      "market_hit_rate": 0.1949,
+      "mean_multiplier": 4.56,
+      "mean_legs": 3.35,
+      "profit": 22.09,
+      "roi": 0.2427,
+      "roi_low": -0.1555,
+      "roi_high": 0.6882,
+      "biggest_win": 3.58
+     },
+     "market_only@risker": {
+      "tickets": 82,
+      "wins": 4,
+      "hit_rate": 0.0488,
+      "expected_hit_rate": 0.0819,
+      "market_hit_rate": 0.0881,
+      "mean_multiplier": 9.56,
+      "mean_legs": 4.91,
+      "profit": -43.84,
+      "roi": -0.5347,
+      "roi_low": -0.8839,
+      "roi_high": -0.0691,
+      "biggest_win": 8.58
+     },
+     "market_only@risk_lover": {
+      "tickets": 16,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0145,
+      "market_hit_rate": 0.0144,
+      "mean_multiplier": 50.96,
+      "mean_legs": 6.19,
+      "profit": -16.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed_else@steady": {
+      "tickets": 89,
+      "wins": 13,
+      "hit_rate": 0.1461,
+      "expected_hit_rate": 0.2164,
+      "market_hit_rate": 0.1905,
+      "mean_multiplier": 4.64,
+      "mean_legs": 2.93,
+      "profit": -29.2,
+      "roi": -0.3281,
+      "roi_low": -0.6398,
+      "roi_high": -0.0124,
+      "biggest_win": 3.75
+     },
+     "mixed_else@risker": {
+      "tickets": 85,
+      "wins": 5,
+      "hit_rate": 0.0588,
+      "expected_hit_rate": 0.1011,
+      "market_hit_rate": 0.0851,
+      "mean_multiplier": 9.81,
+      "mean_legs": 4.34,
+      "profit": -34.56,
+      "roi": -0.4065,
+      "roi_low": -0.8851,
+      "roi_high": 0.1827,
+      "biggest_win": 10.86
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 65,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0203,
+      "market_hit_rate": 0.0128,
+      "mean_multiplier": 53.07,
+      "mean_legs": 5.28,
+      "profit": -65.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     }
+    }
+   },
+   "SP": {
+    "dev": {
+     "steady": {
+      "tickets": 244,
+      "wins": 56,
+      "hit_rate": 0.2295,
+      "expected_hit_rate": 0.251,
+      "market_hit_rate": 0.1928,
+      "mean_multiplier": 4.69,
+      "mean_legs": 4.39,
+      "profit": 18.49,
+      "roi": 0.0758,
+      "roi_low": -0.1655,
+      "roi_high": 0.3184,
+      "biggest_win": 4.85
+     },
+     "risker": {
+      "tickets": 265,
+      "wins": 32,
+      "hit_rate": 0.1208,
+      "expected_hit_rate": 0.1256,
+      "market_hit_rate": 0.0889,
+      "mean_multiplier": 9.75,
+      "mean_legs": 4.68,
+      "profit": 45.43,
+      "roi": 0.1714,
+      "roi_low": -0.1967,
+      "roi_high": 0.5735,
+      "biggest_win": 9.33
+     },
+     "risk_lover": {
+      "tickets": 177,
+      "wins": 2,
+      "hit_rate": 0.0113,
+      "expected_hit_rate": 0.0194,
+      "market_hit_rate": 0.014,
+      "mean_multiplier": 52.97,
+      "mean_legs": 6.01,
+      "profit": -60.52,
+      "roi": -0.3419,
+      "roi_low": -1.0,
+      "roi_high": 0.6529,
+      "biggest_win": 58.61
+     },
+     "risk_lover_method": {
+      "tickets": 185,
+      "wins": 5,
+      "hit_rate": 0.027,
+      "expected_hit_rate": 0.0141,
+      "market_hit_rate": 0.0126,
+      "mean_multiplier": 56.65,
+      "mean_legs": 5.01,
+      "profit": 76.52,
+      "roi": 0.4136,
+      "roi_low": -0.719,
+      "roi_high": 1.8156,
+      "biggest_win": 53.77
+     },
+     "mixed@steady": {
+      "tickets": 293,
+      "wins": 75,
+      "hit_rate": 0.256,
+      "expected_hit_rate": 0.2573,
+      "market_hit_rate": 0.1955,
+      "mean_multiplier": 4.62,
+      "mean_legs": 3.86,
+      "profit": 53.25,
+      "roi": 0.1817,
+      "roi_low": -0.0507,
+      "roi_high": 0.4213,
+      "biggest_win": 3.98
+     },
+     "mixed@risker": {
+      "tickets": 291,
+      "wins": 34,
+      "hit_rate": 0.1168,
+      "expected_hit_rate": 0.1259,
+      "market_hit_rate": 0.0886,
+      "mean_multiplier": 9.72,
+      "mean_legs": 5.4,
+      "profit": 38.56,
+      "roi": 0.1325,
+      "roi_low": -0.2012,
+      "roi_high": 0.4984,
+      "biggest_win": 9.67
+     },
+     "mixed@risk_lover": {
+      "tickets": 69,
+      "wins": 3,
+      "hit_rate": 0.0435,
+      "expected_hit_rate": 0.0213,
+      "market_hit_rate": 0.0151,
+      "mean_multiplier": 51.85,
+      "mean_legs": 6.86,
+      "profit": 84.59,
+      "roi": 1.226,
+      "roi_low": -1.0,
+      "roi_high": 4.1911,
+      "biggest_win": 50.42
+     },
+     "market_only@steady": {
+      "tickets": 293,
+      "wins": 44,
+      "hit_rate": 0.1502,
+      "expected_hit_rate": 0.2172,
+      "market_hit_rate": 0.2018,
+      "mean_multiplier": 4.52,
+      "mean_legs": 3.45,
+      "profit": -94.14,
+      "roi": -0.3213,
+      "roi_low": -0.4912,
+      "roi_high": -0.1353,
+      "biggest_win": 3.56
+     },
+     "market_only@risker": {
+      "tickets": 292,
+      "wins": 26,
+      "hit_rate": 0.089,
+      "expected_hit_rate": 0.1011,
+      "market_hit_rate": 0.0913,
+      "mean_multiplier": 9.54,
+      "mean_legs": 5.08,
+      "profit": -43.14,
+      "roi": -0.1477,
+      "roi_low": -0.4449,
+      "roi_high": 0.1827,
+      "biggest_win": 9.48
+     },
+     "market_only@risk_lover": {
+      "tickets": 50,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0156,
+      "market_hit_rate": 0.0154,
+      "mean_multiplier": 50.88,
+      "mean_legs": 6.76,
+      "profit": -50.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed_else@steady": {
+      "tickets": 293,
+      "wins": 75,
+      "hit_rate": 0.256,
+      "expected_hit_rate": 0.2573,
+      "market_hit_rate": 0.1955,
+      "mean_multiplier": 4.62,
+      "mean_legs": 3.86,
+      "profit": 53.25,
+      "roi": 0.1817,
+      "roi_low": -0.0507,
+      "roi_high": 0.4213,
+      "biggest_win": 3.98
+     },
+     "mixed_else@risker": {
+      "tickets": 291,
+      "wins": 34,
+      "hit_rate": 0.1168,
+      "expected_hit_rate": 0.1259,
+      "market_hit_rate": 0.0886,
+      "mean_multiplier": 9.72,
+      "mean_legs": 5.4,
+      "profit": 38.56,
+      "roi": 0.1325,
+      "roi_low": -0.2012,
+      "roi_high": 0.4984,
+      "biggest_win": 9.67
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 225,
+      "wins": 4,
+      "hit_rate": 0.0178,
+      "expected_hit_rate": 0.0203,
+      "market_hit_rate": 0.0144,
+      "mean_multiplier": 52.47,
+      "mean_legs": 6.34,
+      "profit": -11.8,
+      "roi": -0.0524,
+      "roi_low": -0.7739,
+      "roi_high": 0.931,
+      "biggest_win": 58.61
+     }
+    },
+    "window": {
+     "steady": {
+      "tickets": 60,
+      "wins": 8,
+      "hit_rate": 0.1333,
+      "expected_hit_rate": 0.2461,
+      "market_hit_rate": 0.1889,
+      "mean_multiplier": 4.68,
+      "mean_legs": 4.65,
+      "profit": -23.17,
+      "roi": -0.3861,
+      "roi_low": -0.7689,
+      "roi_high": 0.0029,
+      "biggest_win": 3.7
+     },
+     "risker": {
+      "tickets": 66,
+      "wins": 4,
+      "hit_rate": 0.0606,
+      "expected_hit_rate": 0.1174,
+      "market_hit_rate": 0.0843,
+      "mean_multiplier": 9.91,
+      "mean_legs": 4.82,
+      "profit": -27.1,
+      "roi": -0.4106,
+      "roi_low": -0.8555,
+      "roi_high": 0.1809,
+      "biggest_win": 8.87
+     },
+     "risk_lover": {
+      "tickets": 54,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0179,
+      "market_hit_rate": 0.0129,
+      "mean_multiplier": 52.99,
+      "mean_legs": 5.83,
+      "profit": -54.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "risk_lover_method": {
+      "tickets": 27,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0136,
+      "market_hit_rate": 0.013,
+      "mean_multiplier": 56.85,
+      "mean_legs": 4.81,
+      "profit": -27.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed@steady": {
+      "tickets": 88,
+      "wins": 17,
+      "hit_rate": 0.1932,
+      "expected_hit_rate": 0.2446,
+      "market_hit_rate": 0.1899,
+      "mean_multiplier": 4.65,
+      "mean_legs": 3.82,
+      "profit": -9.59,
+      "roi": -0.109,
+      "roi_low": -0.477,
+      "roi_high": 0.2641,
+      "biggest_win": 3.95
+     },
+     "mixed@risker": {
+      "tickets": 82,
+      "wins": 5,
+      "hit_rate": 0.061,
+      "expected_hit_rate": 0.1189,
+      "market_hit_rate": 0.0853,
+      "mean_multiplier": 9.75,
+      "mean_legs": 5.38,
+      "profit": -33.63,
+      "roi": -0.4101,
+      "roi_low": -0.8825,
+      "roi_high": 0.1733,
+      "biggest_win": 8.87
+     },
+     "mixed@risk_lover": {
+      "tickets": 21,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0178,
+      "market_hit_rate": 0.014,
+      "mean_multiplier": 51.98,
+      "mean_legs": 6.33,
+      "profit": -21.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "market_only@steady": {
+      "tickets": 91,
+      "wins": 25,
+      "hit_rate": 0.2747,
+      "expected_hit_rate": 0.2029,
+      "market_hit_rate": 0.1949,
+      "mean_multiplier": 4.56,
+      "mean_legs": 3.35,
+      "profit": 22.09,
+      "roi": 0.2427,
+      "roi_low": -0.1555,
+      "roi_high": 0.6882,
+      "biggest_win": 3.58
+     },
+     "market_only@risker": {
+      "tickets": 82,
+      "wins": 4,
+      "hit_rate": 0.0488,
+      "expected_hit_rate": 0.0959,
+      "market_hit_rate": 0.0881,
+      "mean_multiplier": 9.56,
+      "mean_legs": 4.91,
+      "profit": -43.84,
+      "roi": -0.5347,
+      "roi_low": -0.8839,
+      "roi_high": -0.0691,
+      "biggest_win": 8.58
+     },
+     "market_only@risk_lover": {
+      "tickets": 16,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0135,
+      "market_hit_rate": 0.0144,
+      "mean_multiplier": 50.96,
+      "mean_legs": 6.19,
+      "profit": -16.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     },
+     "mixed_else@steady": {
+      "tickets": 88,
+      "wins": 17,
+      "hit_rate": 0.1932,
+      "expected_hit_rate": 0.2446,
+      "market_hit_rate": 0.1899,
+      "mean_multiplier": 4.65,
+      "mean_legs": 3.82,
+      "profit": -9.59,
+      "roi": -0.109,
+      "roi_low": -0.477,
+      "roi_high": 0.2641,
+      "biggest_win": 3.95
+     },
+     "mixed_else@risker": {
+      "tickets": 82,
+      "wins": 5,
+      "hit_rate": 0.061,
+      "expected_hit_rate": 0.1189,
+      "market_hit_rate": 0.0853,
+      "mean_multiplier": 9.75,
+      "mean_legs": 5.38,
+      "profit": -33.63,
+      "roi": -0.4101,
+      "roi_low": -0.8825,
+      "roi_high": 0.1733,
+      "biggest_win": 8.87
+     },
+     "mixed_else@risk_lover": {
+      "tickets": 68,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "expected_hit_rate": 0.0179,
+      "market_hit_rate": 0.0132,
+      "mean_multiplier": 52.72,
+      "mean_legs": 6.01,
+      "profit": -68.0,
+      "roi": -1.0,
+      "roi_low": -1.0,
+      "roi_high": -1.0,
+      "biggest_win": -1.0
+     }
+    }
+   }
+  },
+  "cards": {
+   "dev": 293,
+   "window": 118
+  },
+  "window_end": "2026-08-08",
+  "arms": {
+   "S": {
+    "worse": [
+     "risker",
+     "risk_lover_method",
+     "mixed@steady",
+     "mixed@risker",
+     "mixed_else@steady",
+     "mixed_else@risker",
+     "mixed_else@risk_lover"
+    ],
+    "passes": false
+   },
+   "P": {
+    "worse": [
+     "risker",
+     "risk_lover",
+     "risk_lover_method",
+     "mixed@risk_lover",
+     "mixed_else@risk_lover"
+    ],
+    "passes": false
+   },
+   "SP": {
+    "worse": [
+     "risker",
+     "risk_lover_method",
+     "mixed@steady",
+     "mixed@risker",
+     "mixed_else@steady",
+     "mixed_else@risker",
+     "mixed_else@risk_lover"
+    ],
+    "passes": false
+   }
+  }
+ },
+ "gate_iv_devig": {
+  "pairs": 89380,
+  "max_gap_failure_model_vs_devig": 0.0,
+  "max_gap_failure_model_vs_power": 0.15441628518614625,
+  "one_rule_in_current_code": true,
+  "arms": {
+   "S": {
+    "status": "met",
+    "passes": true
+   },
+   "P": {
+    "status": "required at ship",
+    "passes": null
+   },
+   "SP": {
+    "status": "required at ship",
+    "passes": null
+   }
+  }
+ },
+ "secondary": {
+  "all_priced_years": {
+   "label": "SECONDARY - every closing-priced fight with a b",
+   "snapshot": "close",
+   "n": 5694,
+   "events": 542,
+   "years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "decides": false,
+   "shipped": {
+    "n": 5694,
+    "log_loss": 0.6042951277228918,
+    "brier": 0.20841780015518951,
+    "accuracy": 0.6761503336845802
+   },
+   "arms": {
+    "S": {
+     "n": 5694,
+     "alpha": 0.016666666666666666,
+     "events": 542,
+     "shipped": {
+      "n": 5694,
+      "log_loss": 0.6042951277228918,
+      "brier": 0.20841780015518951,
+      "accuracy": 0.6761503336845802
+     },
+     "S": {
+      "n": 5694,
+      "log_loss": 0.6002998239870174,
+      "brier": 0.2072016450125402,
+      "accuracy": 0.6761503336845802
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.0039953037358743575,
+       "event_low": -0.007849707218227262,
+       "event_high": 0.00016240632377482076,
+       "fighter_low": -0.006563829959651196,
+       "fighter_high": -0.0014054347182357616,
+       "low": -0.007849707218227262,
+       "high": 0.00016240632377482076
+      },
+      "brier": {
+       "mean": -0.0012161551426492505,
+       "event_low": -0.002606616204785112,
+       "event_high": 0.00025215112831748814,
+       "fighter_low": -0.0021610190505405506,
+       "fighter_high": -0.00025882741864343035,
+       "low": -0.002606616204785112,
+       "high": 0.00025215112831748814
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    },
+    "P": {
+     "n": 5694,
+     "alpha": 0.016666666666666666,
+     "events": 542,
+     "shipped": {
+      "n": 5694,
+      "log_loss": 0.6042951277228918,
+      "brier": 0.20841780015518951,
+      "accuracy": 0.6761503336845802
+     },
+     "P": {
+      "n": 5694,
+      "log_loss": 0.602904575729082,
+      "brier": 0.20794214963480998,
+      "accuracy": 0.6765015806111696
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.001390551993809888,
+       "event_low": -0.0019113624382946118,
+       "event_high": -0.0008465167872421501,
+       "fighter_low": -0.0017605114598494415,
+       "fighter_high": -0.0010214819719262494,
+       "low": -0.0019113624382946118,
+       "high": -0.0008465167872421501
+      },
+      "brier": {
+       "mean": -0.00047565052037952245,
+       "event_low": -0.0006707126765335725,
+       "event_high": -0.0002754303976761853,
+       "fighter_low": -0.0006100787442957998,
+       "fighter_high": -0.00033638237882299796,
+       "low": -0.0006707126765335725,
+       "high": -0.0002754303976761853
+      },
+      "accuracy": {
+       "mean": 0.00035124692658939234,
+       "event_low": -0.001233996816760818,
+       "event_high": 0.0019520851818988466,
+       "fighter_low": -0.0007801313034062454,
+       "fighter_high": 0.0014707076581320195,
+       "low": -0.001233996816760818,
+       "high": 0.0019520851818988466
+      }
+     },
+     "passes": null
+    },
+    "SP": {
+     "n": 5694,
+     "alpha": 0.016666666666666666,
+     "events": 542,
+     "shipped": {
+      "n": 5694,
+      "log_loss": 0.6042951277228918,
+      "brier": 0.20841780015518951,
+      "accuracy": 0.6761503336845802
+     },
+     "SP": {
+      "n": 5694,
+      "log_loss": 0.6003705442740659,
+      "brier": 0.20724255254831678,
+      "accuracy": 0.6765015806111696
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.003924583448826043,
+       "event_low": -0.007820497199148391,
+       "event_high": 0.00028368722701626475,
+       "fighter_low": -0.0065117473992546875,
+       "fighter_high": -0.001296136527047194,
+       "low": -0.007820497199148391,
+       "high": 0.00028368722701626475
+      },
+      "brier": {
+       "mean": -0.0011752476068727163,
+       "event_low": -0.0026045553097872693,
+       "event_high": 0.0003136576599085866,
+       "fighter_low": -0.0021312804361066128,
+       "fighter_high": -0.00021687634408919723,
+       "low": -0.0026045553097872693,
+       "high": 0.0003136576599085866
+      },
+      "accuracy": {
+       "mean": 0.00035124692658939234,
+       "event_low": -0.001233996816760818,
+       "event_high": 0.0019520851818988466,
+       "fighter_low": -0.0007801313034062454,
+       "fighter_high": 0.0014707076581320195,
+       "low": -0.001233996816760818,
+       "high": 0.0019520851818988466
+      }
+     },
+     "passes": null
+    }
+   }
+  },
+  "2020+": {
+   "label": "SECONDARY - 2020 onward",
+   "snapshot": "close",
+   "n": 2293,
+   "events": 222,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "decides": false,
+   "shipped": {
+    "n": 2293,
+    "log_loss": 0.6054156268123196,
+    "brier": 0.20876602827920326,
+    "accuracy": 0.6846925425207152
+   },
+   "arms": {
+    "S": {
+     "n": 2293,
+     "alpha": 0.016666666666666666,
+     "events": 222,
+     "shipped": {
+      "n": 2293,
+      "log_loss": 0.6054156268123196,
+      "brier": 0.20876602827920326,
+      "accuracy": 0.6846925425207152
+     },
+     "S": {
+      "n": 2293,
+      "log_loss": 0.6000695237642119,
+      "brier": 0.2069146098642864,
+      "accuracy": 0.6846925425207152
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.005346103048107791,
+       "event_low": -0.009466290960582527,
+       "event_high": -0.0007097077946369406,
+       "fighter_low": -0.008565450030539422,
+       "fighter_high": -0.0019911409727697456,
+       "low": -0.009466290960582527,
+       "high": -0.0007097077946369406
+      },
+      "brier": {
+       "mean": -0.0018514184149168702,
+       "event_low": -0.0034623101842765373,
+       "event_high": -0.00018199058959197492,
+       "fighter_low": -0.003062992690366552,
+       "fighter_high": -0.0005090444394931543,
+       "low": -0.0034623101842765373,
+       "high": -0.00018199058959197492
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    },
+    "P": {
+     "n": 2293,
+     "alpha": 0.016666666666666666,
+     "events": 222,
+     "shipped": {
+      "n": 2293,
+      "log_loss": 0.6054156268123196,
+      "brier": 0.20876602827920326,
+      "accuracy": 0.6846925425207152
+     },
+     "P": {
+      "n": 2293,
+      "log_loss": 0.6034788728937348,
+      "brier": 0.2080558168065781,
+      "accuracy": 0.6846925425207152
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.0019367539185847734,
+       "event_low": -0.002891629265321486,
+       "event_high": -0.0008841244085066068,
+       "fighter_low": -0.002614396553030549,
+       "fighter_high": -0.0011774175330621034,
+       "low": -0.002891629265321486,
+       "high": -0.0008841244085066068
+      },
+      "brier": {
+       "mean": -0.0007102114726252027,
+       "event_low": -0.001076915714500329,
+       "event_high": -0.00032552972894191255,
+       "fighter_low": -0.0009659914257402178,
+       "fighter_high": -0.000422140128311441,
+       "low": -0.001076915714500329,
+       "high": -0.00032552972894191255
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": -0.0030373380583261058,
+       "event_high": 0.003022316383078623,
+       "fighter_low": -0.0021016669971847097,
+       "fighter_high": 0.002045342299217388,
+       "low": -0.0030373380583261058,
+       "high": 0.003022316383078623
+      }
+     },
+     "passes": null
+    },
+    "SP": {
+     "n": 2293,
+     "alpha": 0.016666666666666666,
+     "events": 222,
+     "shipped": {
+      "n": 2293,
+      "log_loss": 0.6054156268123196,
+      "brier": 0.20876602827920326,
+      "accuracy": 0.6846925425207152
+     },
+     "SP": {
+      "n": 2293,
+      "log_loss": 0.5999469464714551,
+      "brier": 0.20686699339718112,
+      "accuracy": 0.6846925425207152
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.005468680340864493,
+       "event_low": -0.009923501337596594,
+       "event_high": -0.0004620492985332147,
+       "fighter_low": -0.008806339783055867,
+       "fighter_high": -0.001867881549564107,
+       "low": -0.009923501337596594,
+       "high": -0.0004620492985332147
+      },
+      "brier": {
+       "mean": -0.0018990348820221486,
+       "event_low": -0.0035894044574759994,
+       "event_high": -0.00011693885117582505,
+       "fighter_low": -0.003179890762076555,
+       "fighter_high": -0.0005079095357747937,
+       "low": -0.0035894044574759994,
+       "high": -0.00011693885117582505
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": -0.0030373380583261058,
+       "event_high": 0.003022316383078623,
+       "fighter_low": -0.0021016669971847097,
+       "fighter_high": 0.002045342299217388,
+       "low": -0.0030373380583261058,
+       "high": 0.003022316383078623
+      }
+     },
+     "passes": null
+    }
+   }
+  },
+  "2023+": {
+   "label": "SECONDARY - 2023 onward",
+   "snapshot": "close",
+   "n": 939,
+   "events": 96,
+   "years": [
+    2023,
+    2024,
+    2026
+   ],
+   "decides": false,
+   "shipped": {
+    "n": 939,
+    "log_loss": 0.5880419627478918,
+    "brier": 0.20089654015867198,
+    "accuracy": 0.7050053248136315
+   },
+   "arms": {
+    "S": {
+     "n": 939,
+     "alpha": 0.016666666666666666,
+     "events": 96,
+     "shipped": {
+      "n": 939,
+      "log_loss": 0.5880419627478918,
+      "brier": 0.20089654015867198,
+      "accuracy": 0.7050053248136315
+     },
+     "S": {
+      "n": 939,
+      "log_loss": 0.5804055906160792,
+      "brier": 0.19821895469741424,
+      "accuracy": 0.7050053248136315
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.007636372131812799,
+       "event_low": -0.014665595723790456,
+       "event_high": -0.0001667731184143877,
+       "fighter_low": -0.013203249188084082,
+       "fighter_high": -0.0021550080744290527,
+       "low": -0.014665595723790456,
+       "high": -0.0001667731184143877
+      },
+      "brier": {
+       "mean": -0.0026775854612577405,
+       "event_low": -0.005282765338500351,
+       "event_high": 7.719687094609301e-05,
+       "fighter_low": -0.0047494332715241625,
+       "fighter_high": -0.0006146927529062118,
+       "low": -0.005282765338500351,
+       "high": 7.719687094609301e-05
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    },
+    "P": {
+     "n": 939,
+     "alpha": 0.016666666666666666,
+     "events": 96,
+     "shipped": {
+      "n": 939,
+      "log_loss": 0.5880419627478918,
+      "brier": 0.20089654015867198,
+      "accuracy": 0.7050053248136315
+     },
+     "P": {
+      "n": 939,
+      "log_loss": 0.5853643675092978,
+      "brier": 0.19992619745727455,
+      "accuracy": 0.7071352502662407
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.002677595238593936,
+       "event_low": -0.00433028941063602,
+       "event_high": -0.0008771042328851728,
+       "fighter_low": -0.003844879222289361,
+       "fighter_high": -0.0015145647342894226,
+       "low": -0.00433028941063602,
+       "high": -0.0008771042328851728
+      },
+      "brier": {
+       "mean": -0.0009703427013974084,
+       "event_low": -0.0015863226036693869,
+       "event_high": -0.0002928336063834004,
+       "fighter_low": -0.0014167337047190924,
+       "fighter_high": -0.0005340840331514799,
+       "low": -0.0015863226036693869,
+       "high": -0.0002928336063834004
+      },
+      "accuracy": {
+       "mean": 0.002129925452609159,
+       "event_low": 0.0,
+       "event_high": 0.006396588486140725,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0051282735366602475,
+       "low": 0.0,
+       "high": 0.006396588486140725
+      }
+     },
+     "passes": null
+    },
+    "SP": {
+     "n": 939,
+     "alpha": 0.016666666666666666,
+     "events": 96,
+     "shipped": {
+      "n": 939,
+      "log_loss": 0.5880419627478918,
+      "brier": 0.20089654015867198,
+      "accuracy": 0.7050053248136315
+     },
+     "SP": {
+      "n": 939,
+      "log_loss": 0.5800181515212791,
+      "brier": 0.19807697999443358,
+      "accuracy": 0.7071352502662407
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.008023811226612707,
+       "event_low": -0.015558355500284123,
+       "event_high": 0.0003413412493460099,
+       "fighter_low": -0.013914972794092604,
+       "fighter_high": -0.002202826631348709,
+       "low": -0.015558355500284123,
+       "high": 0.0003413412493460099
+      },
+      "brier": {
+       "mean": -0.002819560164238389,
+       "event_low": -0.00553529837040185,
+       "event_high": 0.0001557049982242551,
+       "fighter_low": -0.0049469066985518995,
+       "fighter_high": -0.0006897033294657252,
+       "low": -0.00553529837040185,
+       "high": 0.0001557049982242551
+      },
+      "accuracy": {
+       "mean": 0.002129925452609159,
+       "event_low": 0.0,
+       "event_high": 0.006396588486140725,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0051282735366602475,
+       "low": 0.0,
+       "high": 0.006396588486140725
+      }
+     },
+     "passes": null
+    }
+   }
+  },
+  "per_quarter_b_primary": {
+   "label": "SECONDARY - per-quarter b (robustness), primary set",
+   "snapshot": "close",
+   "n": 3186,
+   "events": 303,
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "decides": false,
+   "shipped": {
+    "n": 3186,
+    "log_loss": 0.6093070644327002,
+    "brier": 0.21067076311133803,
+    "accuracy": 0.6754551161330823
+   },
+   "arms": {
+    "S": {
+     "n": 3186,
+     "alpha": 0.016666666666666666,
+     "events": 303,
+     "shipped": {
+      "n": 3186,
+      "log_loss": 0.6093070644327002,
+      "brier": 0.21067076311133803,
+      "accuracy": 0.6754551161330823
+     },
+     "S": {
+      "n": 3186,
+      "log_loss": 0.6048198291493697,
+      "brier": 0.2092589830548681,
+      "accuracy": 0.6754551161330823
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.004487235283330525,
+       "event_low": -0.008286013386232628,
+       "event_high": -0.0008865624843911843,
+       "fighter_low": -0.0071313758968231805,
+       "fighter_high": -0.0016945042179809789,
+       "low": -0.008286013386232628,
+       "high": -0.0008865624843911843
+      },
+      "brier": {
+       "mean": -0.0014117800564699113,
+       "event_low": -0.002813972023367772,
+       "event_high": -1.786179979530189e-05,
+       "fighter_low": -0.0024297987017876657,
+       "fighter_high": -0.00033889566953008553,
+       "low": -0.002813972023367772,
+       "high": -1.786179979530189e-05
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    },
+    "SP": {
+     "n": 3186,
+     "alpha": 0.016666666666666666,
+     "events": 303,
+     "shipped": {
+      "n": 3186,
+      "log_loss": 0.6093070644327002,
+      "brier": 0.21067076311133803,
+      "accuracy": 0.6754551161330823
+     },
+     "SP": {
+      "n": 3186,
+      "log_loss": 0.6046173537052334,
+      "brier": 0.20918472549425046,
+      "accuracy": 0.6757689893283113
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.004689710727466748,
+       "event_low": -0.008681603431242966,
+       "event_high": -0.0008430023521381785,
+       "fighter_low": -0.007530086795238781,
+       "fighter_high": -0.0018398194278716822,
+       "low": -0.008681603431242966,
+       "high": -0.0008430023521381785
+      },
+      "brier": {
+       "mean": -0.0014860376170875466,
+       "event_low": -0.0029813624991475093,
+       "event_high": -1.648170745566377e-05,
+       "fighter_low": -0.002564351628039905,
+       "fighter_high": -0.00037115394310785563,
+       "low": -0.0029813624991475093,
+       "high": -1.648170745566377e-05
+      },
+      "accuracy": {
+       "mean": 0.00031387319522912746,
+       "event_low": -0.001898343861840367,
+       "event_high": 0.0025399649826117394,
+       "fighter_low": -0.0012498938981949522,
+       "fighter_high": 0.0019169500389931106,
+       "low": -0.001898343861840367,
+       "high": 0.0025399649826117394
+      }
+     },
+     "passes": null
+    }
+   }
+  },
+  "2025_opening_only": {
+   "label": "SECONDARY - 2025, opening line only",
+   "snapshot": "open",
+   "n": 217,
+   "events": 40,
+   "years": [
+    2025
+   ],
+   "decides": false,
+   "shipped": {
+    "n": 217,
+    "log_loss": 0.6038460969463707,
+    "brier": 0.2078976386584108,
+    "accuracy": 0.6820276497695853
+   },
+   "arms": {
+    "S": {
+     "n": 217,
+     "alpha": 0.016666666666666666,
+     "events": 40,
+     "shipped": {
+      "n": 217,
+      "log_loss": 0.6038460969463707,
+      "brier": 0.2078976386584108,
+      "accuracy": 0.6820276497695853
+     },
+     "S": {
+      "n": 217,
+      "log_loss": 0.5983018651399876,
+      "brier": 0.20616292594500174,
+      "accuracy": 0.6820276497695853
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.005544231806383059,
+       "event_low": -0.022192106327698857,
+       "event_high": 0.01344350063513379,
+       "fighter_low": -0.015823641091052956,
+       "fighter_high": 0.005610521215958802,
+       "low": -0.022192106327698857,
+       "high": 0.01344350063513379
+      },
+      "brier": {
+       "mean": -0.0017347127134090849,
+       "event_low": -0.007975933033515294,
+       "event_high": 0.0055348906037593695,
+       "fighter_low": -0.005929905650250246,
+       "fighter_high": 0.0027739316126096413,
+       "low": -0.007975933033515294,
+       "high": 0.0055348906037593695
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    },
+    "P": {
+     "n": 217,
+     "alpha": 0.016666666666666666,
+     "events": 40,
+     "shipped": {
+      "n": 217,
+      "log_loss": 0.6038460969463707,
+      "brier": 0.2078976386584108,
+      "accuracy": 0.6820276497695853
+     },
+     "P": {
+      "n": 217,
+      "log_loss": 0.6014879664434801,
+      "brier": 0.20708732911202063,
+      "accuracy": 0.6820276497695853
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.002358130502890617,
+       "event_low": -0.006686795612170331,
+       "event_high": 0.0023346157045028362,
+       "fighter_low": -0.004897910620995491,
+       "fighter_high": 0.00030593791010453654,
+       "low": -0.006686795612170331,
+       "high": 0.0023346157045028362
+      },
+      "brier": {
+       "mean": -0.0008103095463901309,
+       "event_low": -0.002604467148721177,
+       "event_high": 0.001116507378645816,
+       "fighter_low": -0.001858911801711282,
+       "fighter_high": 0.00030275051608438395,
+       "low": -0.002604467148721177,
+       "high": 0.001116507378645816
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    },
+    "SP": {
+     "n": 217,
+     "alpha": 0.016666666666666666,
+     "events": 40,
+     "shipped": {
+      "n": 217,
+      "log_loss": 0.6038460969463707,
+      "brier": 0.2078976386584108,
+      "accuracy": 0.6820276497695853
+     },
+     "SP": {
+      "n": 217,
+      "log_loss": 0.5981094055693337,
+      "brier": 0.20619407167323087,
+      "accuracy": 0.6820276497695853
+     },
+     "delta": {
+      "log_loss": {
+       "mean": -0.005736691377037039,
+       "event_low": -0.024510991069333726,
+       "event_high": 0.015254144397733062,
+       "fighter_low": -0.01716278721522708,
+       "fighter_high": 0.006390553392297495,
+       "low": -0.024510991069333726,
+       "high": 0.015254144397733062
+      },
+      "brier": {
+       "mean": -0.0017035669851799163,
+       "event_low": -0.008734675018358342,
+       "event_high": 0.006220548040809817,
+       "fighter_low": -0.00620764413454695,
+       "fighter_high": 0.003170980655659942,
+       "low": -0.008734675018358342,
+       "high": 0.006220548040809817
+      },
+      "accuracy": {
+       "mean": 0.0,
+       "event_low": 0.0,
+       "event_high": 0.0,
+       "fighter_low": 0.0,
+       "fighter_high": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "passes": null
+    }
+   }
+  },
+  "log_loss_by_year": {
+   "2011": {
+    "n": 81,
+    "ship": 0.6015466354980534,
+    "S": 0.6022286962924477,
+    "P": 0.6009492269247927,
+    "SP": 0.6022177602473091
+   },
+   "2012": {
+    "n": 324,
+    "ship": 0.5945546147613305,
+    "S": 0.5879981751552248,
+    "P": 0.5936165036449047,
+    "SP": 0.5882828759658927
+   },
+   "2013": {
+    "n": 356,
+    "ship": 0.5711890321381051,
+    "S": 0.5596629763754865,
+    "P": 0.5697921417266799,
+    "SP": 0.5598157885365498
+   },
+   "2014": {
+    "n": 461,
+    "ship": 0.5874182252800485,
+    "S": 0.5884307484179805,
+    "P": 0.58670660905347,
+    "SP": 0.5885362324845119
+   },
+   "2015": {
+    "n": 432,
+    "ship": 0.6075137164415838,
+    "S": 0.6095878263247525,
+    "P": 0.607210145312054,
+    "SP": 0.6106251916664986
+   },
+   "2016": {
+    "n": 448,
+    "ship": 0.6143436333563349,
+    "S": 0.6112089222145044,
+    "P": 0.6135980811762328,
+    "SP": 0.6118253574602807
+   },
+   "2017": {
+    "n": 406,
+    "ship": 0.6069660265317239,
+    "S": 0.601255377388242,
+    "P": 0.6056092342691008,
+    "SP": 0.6015688898439965
+   },
+   "2018": {
+    "n": 436,
+    "ship": 0.6041951615493021,
+    "S": 0.597827388529156,
+    "P": 0.6020173159671744,
+    "SP": 0.5972427841931033
+   },
+   "2019": {
+    "n": 457,
+    "ship": 0.6337093754189026,
+    "S": 0.6354995389226863,
+    "P": 0.6329794154248385,
+    "SP": 0.6352646617574236
+   },
+   "2020": {
+    "n": 409,
+    "ship": 0.616885342821987,
+    "S": 0.6110733408984242,
+    "P": 0.6151554051596327,
+    "SP": 0.6111900096752796
+   },
+   "2021": {
+    "n": 469,
+    "ship": 0.6300785687577855,
+    "S": 0.6306425028088615,
+    "P": 0.629616961198167,
+    "SP": 0.6310428708767919
+   },
+   "2022": {
+    "n": 476,
+    "ship": 0.605532931299967,
+    "S": 0.5992820129370332,
+    "P": 0.6034264683652794,
+    "SP": 0.5989610999625224
+   },
+   "2023": {
+    "n": 413,
+    "ship": 0.5874706242734331,
+    "S": 0.5781702295836036,
+    "P": 0.5846498327231167,
+    "SP": 0.5776706398770418
+   },
+   "2024": {
+    "n": 367,
+    "ship": 0.5941149352732253,
+    "S": 0.5888966599442725,
+    "P": 0.5920967526861225,
+    "SP": 0.5889560857468824
+   },
+   "2026": {
+    "n": 159,
+    "ship": 0.5755085154092384,
+    "S": 0.5666130224586288,
+    "P": 0.5716808298162052,
+    "SP": 0.5654854499380947
+   }
+  },
+  "calibration_slope_primary": {
+   "ship": {
+    "slope": 1.328818688315159,
+    "intercept": -0.0030567736389546787,
+    "slope_low95": 1.2121369332688223,
+    "slope_high95": 1.457213659649932
+   },
+   "S": {
+    "slope": 0.9971637112322812,
+    "intercept": -0.0023472264597777896,
+    "slope_low95": 0.9093030485333594,
+    "slope_high95": 1.0941137611892662
+   },
+   "P": {
+    "slope": 1.252030046802747,
+    "intercept": -6.905193659664669e-05,
+    "slope_low95": 1.1404791314015237,
+    "slope_high95": 1.3724044727579678
+   },
+   "SP": {
+    "slope": 0.9845683691000369,
+    "intercept": 0.0005722436449641484,
+    "slope_low95": 0.8966142776777458,
+    "slope_high95": 1.0794060140690807
+   }
+  },
+  "calibration_by_decile_primary": {
+   "ship": [
+    {
+     "decile": 1,
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 15,
+     "predicted": 0.18039278011177978,
+     "observed": 0.2
+    },
+    {
+     "decile": 2,
+     "lo": 0.2,
+     "hi": 0.30000000000000004,
+     "n": 150,
+     "predicted": 0.2603071157519083,
+     "observed": 0.23333333333333334
+    },
+    {
+     "decile": 3,
+     "lo": 0.30000000000000004,
+     "hi": 0.4,
+     "n": 410,
+     "predicted": 0.3563288485503786,
+     "observed": 0.3195121951219512
+    },
+    {
+     "decile": 4,
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 589,
+     "predicted": 0.451330754965107,
+     "observed": 0.4142614601018676
+    },
+    {
+     "decile": 5,
+     "lo": 0.5,
+     "hi": 0.6000000000000001,
+     "n": 652,
+     "predicted": 0.5522632597760362,
+     "observed": 0.5874233128834356
+    },
+    {
+     "decile": 6,
+     "lo": 0.6000000000000001,
+     "hi": 0.7000000000000001,
+     "n": 755,
+     "predicted": 0.6473681565796496,
+     "observed": 0.6622516556291391
+    },
+    {
+     "decile": 7,
+     "lo": 0.7000000000000001,
+     "hi": 0.8,
+     "n": 475,
+     "predicted": 0.742293025221221,
+     "observed": 0.8210526315789474
+    },
+    {
+     "decile": 8,
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 140,
+     "predicted": 0.8320348503899926,
+     "observed": 0.9142857142857143
+    }
+   ],
+   "S": [
+    {
+     "decile": 1,
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 83,
+     "predicted": 0.16305255898293508,
+     "observed": 0.13253012048192772
+    },
+    {
+     "decile": 2,
+     "lo": 0.2,
+     "hi": 0.30000000000000004,
+     "n": 222,
+     "predicted": 0.2539298264490631,
+     "observed": 0.28378378378378377
+    },
+    {
+     "decile": 3,
+     "lo": 0.30000000000000004,
+     "hi": 0.4,
+     "n": 392,
+     "predicted": 0.34999645305436006,
+     "observed": 0.37755102040816324
+    },
+    {
+     "decile": 4,
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 467,
+     "predicted": 0.44870626788412055,
+     "observed": 0.4089935760171306
+    },
+    {
+     "decile": 5,
+     "lo": 0.5,
+     "hi": 0.6000000000000001,
+     "n": 485,
+     "predicted": 0.5529829674294952,
+     "observed": 0.5855670103092784
+    },
+    {
+     "decile": 6,
+     "lo": 0.6000000000000001,
+     "hi": 0.7000000000000001,
+     "n": 616,
+     "predicted": 0.6527687683006685,
+     "observed": 0.625
+    },
+    {
+     "decile": 7,
+     "lo": 0.7000000000000001,
+     "hi": 0.8,
+     "n": 539,
+     "predicted": 0.7489521809028052,
+     "observed": 0.725417439703154
+    },
+    {
+     "decile": 8,
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 330,
+     "predicted": 0.8412056492799769,
+     "observed": 0.8848484848484849
+    },
+    {
+     "decile": 9,
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 52,
+     "predicted": 0.9189100634627715,
+     "observed": 0.9423076923076923
+    }
+   ],
+   "P": [
+    {
+     "decile": 1,
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 27,
+     "predicted": 0.1772407320255136,
+     "observed": 0.14814814814814814
+    },
+    {
+     "decile": 2,
+     "lo": 0.2,
+     "hi": 0.30000000000000004,
+     "n": 168,
+     "predicted": 0.25938700163190376,
+     "observed": 0.25
+    },
+    {
+     "decile": 3,
+     "lo": 0.30000000000000004,
+     "hi": 0.4,
+     "n": 402,
+     "predicted": 0.3551230415344908,
+     "observed": 0.3208955223880597
+    },
+    {
+     "decile": 4,
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 576,
+     "predicted": 0.45086325390094273,
+     "observed": 0.4201388888888889
+    },
+    {
+     "decile": 5,
+     "lo": 0.5,
+     "hi": 0.6000000000000001,
+     "n": 608,
+     "predicted": 0.5524230413372161,
+     "observed": 0.5904605263157895
+    },
+    {
+     "decile": 6,
+     "lo": 0.6000000000000001,
+     "hi": 0.7000000000000001,
+     "n": 726,
+     "predicted": 0.6473199610699326,
+     "observed": 0.6460055096418733
+    },
+    {
+     "decile": 7,
+     "lo": 0.7000000000000001,
+     "hi": 0.8,
+     "n": 507,
+     "predicted": 0.7445992351713023,
+     "observed": 0.8106508875739645
+    },
+    {
+     "decile": 8,
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 167,
+     "predicted": 0.8400613092913637,
+     "observed": 0.9161676646706587
+    },
+    {
+     "decile": 9,
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 5,
+     "predicted": 0.9097690257038547,
+     "observed": 1.0
+    }
+   ],
+   "SP": [
+    {
+     "decile": 0,
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 2,
+     "predicted": 0.09558576802988322,
+     "observed": 0.0
+    },
+    {
+     "decile": 1,
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 87,
+     "predicted": 0.16236999701887275,
+     "observed": 0.13793103448275862
+    },
+    {
+     "decile": 2,
+     "lo": 0.2,
+     "hi": 0.30000000000000004,
+     "n": 226,
+     "predicted": 0.25471313735090695,
+     "observed": 0.27876106194690264
+    },
+    {
+     "decile": 3,
+     "lo": 0.30000000000000004,
+     "hi": 0.4,
+     "n": 392,
+     "predicted": 0.35112363714772316,
+     "observed": 0.38010204081632654
+    },
+    {
+     "decile": 4,
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 466,
+     "predicted": 0.4496890807535925,
+     "observed": 0.41416309012875535
+    },
+    {
+     "decile": 5,
+     "lo": 0.5,
+     "hi": 0.6000000000000001,
+     "n": 477,
+     "predicted": 0.5536255100387825,
+     "observed": 0.589098532494759
+    },
+    {
+     "decile": 6,
+     "lo": 0.6000000000000001,
+     "hi": 0.7000000000000001,
+     "n": 607,
+     "predicted": 0.652049348967481,
+     "observed": 0.6210873146622735
+    },
+    {
+     "decile": 7,
+     "lo": 0.7000000000000001,
+     "hi": 0.8,
+     "n": 542,
+     "predicted": 0.7492418323029972,
+     "observed": 0.7343173431734318
+    },
+    {
+     "decile": 8,
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 329,
+     "predicted": 0.8433264331190679,
+     "observed": 0.8723404255319149
+    },
+    {
+     "decile": 9,
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 58,
+     "predicted": 0.9244774941502837,
+     "observed": 0.9310344827586207
+    }
+   ]
+  },
+  "b_first_event_of_year": {
+   "S": {
+    "2011": {
+     "first_cutoff": "2011-10-08",
+     "b": 1.830832269284616,
+     "fitted_on": 203
+    },
+    "2012": {
+     "first_cutoff": "2012-01-14",
+     "b": 1.6765755508122913,
+     "fitted_on": 284
+    },
+    "2013": {
+     "first_cutoff": "2013-01-19",
+     "b": 1.560267856394064,
+     "fitted_on": 608
+    },
+    "2014": {
+     "first_cutoff": "2014-01-04",
+     "b": 1.5406218360445143,
+     "fitted_on": 964
+    },
+    "2015": {
+     "first_cutoff": "2015-01-03",
+     "b": 1.420560831238283,
+     "fitted_on": 1425
+    },
+    "2016": {
+     "first_cutoff": "2016-01-02",
+     "b": 1.3539151164391594,
+     "fitted_on": 1857
+    },
+    "2017": {
+     "first_cutoff": "2017-01-15",
+     "b": 1.3430725099917085,
+     "fitted_on": 2305
+    },
+    "2018": {
+     "first_cutoff": "2018-01-14",
+     "b": 1.3479287503534112,
+     "fitted_on": 2711
+    },
+    "2019": {
+     "first_cutoff": "2019-01-19",
+     "b": 1.3546190169512318,
+     "fitted_on": 3147
+    },
+    "2020": {
+     "first_cutoff": "2020-01-18",
+     "b": 1.3256848149609477,
+     "fitted_on": 3604
+    },
+    "2021": {
+     "first_cutoff": "2021-01-16",
+     "b": 1.3330050777041922,
+     "fitted_on": 4013
+    },
+    "2022": {
+     "first_cutoff": "2022-01-15",
+     "b": 1.3140907438367624,
+     "fitted_on": 4482
+    },
+    "2023": {
+     "first_cutoff": "2023-01-14",
+     "b": 1.3219227767864008,
+     "fitted_on": 4958
+    },
+    "2024": {
+     "first_cutoff": "2024-01-13",
+     "b": 1.3347724483669388,
+     "fitted_on": 5371
+    },
+    "2025": {
+     "first_cutoff": "2025-01-11",
+     "b": 1.3343113132289186,
+     "fitted_on": 5738
+    },
+    "2026": {
+     "first_cutoff": "2026-01-24",
+     "b": 1.3343113132289186,
+     "fitted_on": 5738
+    }
+   },
+   "SP": {
+    "2011": {
+     "first_cutoff": "2011-10-08",
+     "b": 1.7567580653665185,
+     "fitted_on": 203
+    },
+    "2012": {
+     "first_cutoff": "2012-01-14",
+     "b": 1.6147835503157066,
+     "fitted_on": 284
+    },
+    "2013": {
+     "first_cutoff": "2013-01-19",
+     "b": 1.5078059062206621,
+     "fitted_on": 608
+    },
+    "2014": {
+     "first_cutoff": "2014-01-04",
+     "b": 1.4912564415596519,
+     "fitted_on": 964
+    },
+    "2015": {
+     "first_cutoff": "2015-01-03",
+     "b": 1.3753308909104793,
+     "fitted_on": 1425
+    },
+    "2016": {
+     "first_cutoff": "2016-01-02",
+     "b": 1.3034488188079643,
+     "fitted_on": 1857
+    },
+    "2017": {
+     "first_cutoff": "2017-01-15",
+     "b": 1.2895181212490918,
+     "fitted_on": 2305
+    },
+    "2018": {
+     "first_cutoff": "2018-01-14",
+     "b": 1.2917676486190828,
+     "fitted_on": 2711
+    },
+    "2019": {
+     "first_cutoff": "2019-01-19",
+     "b": 1.2970417123098656,
+     "fitted_on": 3147
+    },
+    "2020": {
+     "first_cutoff": "2020-01-18",
+     "b": 1.2681880312259564,
+     "fitted_on": 3604
+    },
+    "2021": {
+     "first_cutoff": "2021-01-16",
+     "b": 1.2726991317920004,
+     "fitted_on": 4013
+    },
+    "2022": {
+     "first_cutoff": "2022-01-15",
+     "b": 1.2526956955281843,
+     "fitted_on": 4482
+    },
+    "2023": {
+     "first_cutoff": "2023-01-14",
+     "b": 1.259129883904083,
+     "fitted_on": 4958
+    },
+    "2024": {
+     "first_cutoff": "2024-01-13",
+     "b": 1.2706412219530652,
+     "fitted_on": 5371
+    },
+    "2025": {
+     "first_cutoff": "2025-01-11",
+     "b": 1.2686844829707953,
+     "fitted_on": 5738
+    },
+    "2026": {
+     "first_cutoff": "2026-01-24",
+     "b": 1.2686844829707953,
+     "fitted_on": 5738
+    }
+   }
+  },
+  "b_first_quarter_of_year": {
+   "S": {
+    "2012": {
+     "first_cutoff": "2012-01-01",
+     "b": 1.6765755508122913,
+     "fitted_on": 284
+    },
+    "2013": {
+     "first_cutoff": "2013-01-01",
+     "b": 1.560267856394064,
+     "fitted_on": 608
+    },
+    "2014": {
+     "first_cutoff": "2014-01-01",
+     "b": 1.5406218360445143,
+     "fitted_on": 964
+    },
+    "2015": {
+     "first_cutoff": "2015-01-01",
+     "b": 1.420560831238283,
+     "fitted_on": 1425
+    },
+    "2016": {
+     "first_cutoff": "2016-01-01",
+     "b": 1.3539151164391594,
+     "fitted_on": 1857
+    },
+    "2017": {
+     "first_cutoff": "2017-01-01",
+     "b": 1.3430725099917085,
+     "fitted_on": 2305
+    },
+    "2018": {
+     "first_cutoff": "2018-01-01",
+     "b": 1.3479287503534112,
+     "fitted_on": 2711
+    },
+    "2019": {
+     "first_cutoff": "2019-01-01",
+     "b": 1.3546190169512318,
+     "fitted_on": 3147
+    },
+    "2020": {
+     "first_cutoff": "2020-01-01",
+     "b": 1.3256848149609477,
+     "fitted_on": 3604
+    },
+    "2021": {
+     "first_cutoff": "2021-01-01",
+     "b": 1.3330050777041922,
+     "fitted_on": 4013
+    },
+    "2022": {
+     "first_cutoff": "2022-01-01",
+     "b": 1.3140907438367624,
+     "fitted_on": 4482
+    },
+    "2023": {
+     "first_cutoff": "2023-01-01",
+     "b": 1.3219227767864008,
+     "fitted_on": 4958
+    },
+    "2024": {
+     "first_cutoff": "2024-01-01",
+     "b": 1.3347724483669388,
+     "fitted_on": 5371
+    },
+    "2025": {
+     "first_cutoff": "2025-01-01",
+     "b": 1.3343113132289186,
+     "fitted_on": 5738
+    },
+    "2026": {
+     "first_cutoff": "2026-01-01",
+     "b": 1.3343113132289186,
+     "fitted_on": 5738
+    }
+   },
+   "SP": {
+    "2012": {
+     "first_cutoff": "2012-01-01",
+     "b": 1.6147835503157066,
+     "fitted_on": 284
+    },
+    "2013": {
+     "first_cutoff": "2013-01-01",
+     "b": 1.5078059062206621,
+     "fitted_on": 608
+    },
+    "2014": {
+     "first_cutoff": "2014-01-01",
+     "b": 1.4912564415596519,
+     "fitted_on": 964
+    },
+    "2015": {
+     "first_cutoff": "2015-01-01",
+     "b": 1.3753308909104793,
+     "fitted_on": 1425
+    },
+    "2016": {
+     "first_cutoff": "2016-01-01",
+     "b": 1.3034488188079643,
+     "fitted_on": 1857
+    },
+    "2017": {
+     "first_cutoff": "2017-01-01",
+     "b": 1.2895181212490918,
+     "fitted_on": 2305
+    },
+    "2018": {
+     "first_cutoff": "2018-01-01",
+     "b": 1.2917676486190828,
+     "fitted_on": 2711
+    },
+    "2019": {
+     "first_cutoff": "2019-01-01",
+     "b": 1.2970417123098656,
+     "fitted_on": 3147
+    },
+    "2020": {
+     "first_cutoff": "2020-01-01",
+     "b": 1.2681880312259564,
+     "fitted_on": 3604
+    },
+    "2021": {
+     "first_cutoff": "2021-01-01",
+     "b": 1.2726991317920004,
+     "fitted_on": 4013
+    },
+    "2022": {
+     "first_cutoff": "2022-01-01",
+     "b": 1.2526956955281843,
+     "fitted_on": 4482
+    },
+    "2023": {
+     "first_cutoff": "2023-01-01",
+     "b": 1.259129883904083,
+     "fitted_on": 4958
+    },
+    "2024": {
+     "first_cutoff": "2024-01-01",
+     "b": 1.2706412219530652,
+     "fitted_on": 5371
+    },
+    "2025": {
+     "first_cutoff": "2025-01-01",
+     "b": 1.2686844829707953,
+     "fitted_on": 5738
+    },
+    "2026": {
+     "first_cutoff": "2026-01-01",
+     "b": 1.2686844829707953,
+     "fitted_on": 5738
+    }
+   }
+  }
+ },
+ "verdict": {
+  "S": {
+   "i_primary": "PASS",
+   "ii_opening": "PASS",
+   "iii_parlays": "FAIL",
+   "iv_one_devig": "met",
+   "eligible_to_ship": false
+  },
+  "P": {
+   "i_primary": "PASS",
+   "ii_opening": "PASS",
+   "iii_parlays": "FAIL",
+   "iv_one_devig": "required at ship",
+   "eligible_to_ship": false
+  },
+  "SP": {
+   "i_primary": "PASS",
+   "ii_opening": "PASS",
+   "iii_parlays": "FAIL",
+   "iv_one_devig": "required at ship",
+   "eligible_to_ship": false
+  }
+ },
+ "eligible": [],
+ "ship_arm": null,
+ "summary": "NO ARM IS ELIGIBLE: the shipped blend is unchanged; market_blend.py and the shipped path are not touched.",
+ "post_hoc_parlay_noise": {
+  "note": "post hoc, added after the first run; never a bar",
+  "roi_delta": {
+   "S": {
+    "steady": {
+     "mean": 0.11322125254577994,
+     "low95": -0.04937065745920731,
+     "high95": 0.28670279865413023,
+     "cards": 307,
+     "same_ticket_cards": 162
+    },
+    "risker": {
+     "mean": -0.008553150982517119,
+     "low95": -0.3191976059100553,
+     "high95": 0.30890496649562227,
+     "cards": 359,
+     "same_ticket_cards": 71
+    },
+    "risk_lover": {
+     "mean": 0.13897639238180798,
+     "low95": -0.9283014006398181,
+     "high95": 1.158087036550159,
+     "cards": 226,
+     "same_ticket_cards": 35
+    },
+    "risk_lover_method": {
+     "mean": -0.895132171770971,
+     "low95": -2.17120801279569,
+     "high95": 0.2085530011762046,
+     "cards": 209,
+     "same_ticket_cards": 77
+    },
+    "mixed@steady": {
+     "mean": -0.010640936867475387,
+     "low95": -0.2067870805223603,
+     "high95": 0.1843455146701701,
+     "cards": 383,
+     "same_ticket_cards": 141
+    },
+    "mixed@risker": {
+     "mean": -0.05135398766537476,
+     "low95": -0.3413275550224268,
+     "high95": 0.22890908526880477,
+     "cards": 378,
+     "same_ticket_cards": 114
+    },
+    "mixed@risk_lover": {
+     "mean": 0.13189077533953064,
+     "low95": -1.392236892794467,
+     "high95": 1.6797301307905426,
+     "cards": 104,
+     "same_ticket_cards": 77
+    },
+    "mixed_else@steady": {
+     "mean": -0.010640936867475387,
+     "low95": -0.2067870805223603,
+     "high95": 0.1843455146701701,
+     "cards": 383,
+     "same_ticket_cards": 141
+    },
+    "mixed_else@risker": {
+     "mean": -0.05135398766537476,
+     "low95": -0.3413275550224268,
+     "high95": 0.22890908526880477,
+     "cards": 378,
+     "same_ticket_cards": 114
+    },
+    "mixed_else@risk_lover": {
+     "mean": -0.1886742493322548,
+     "low95": -1.0472566092450315,
+     "high95": 0.6274922172006296,
+     "cards": 299,
+     "same_ticket_cards": 107
+    }
+   },
+   "P": {
+    "steady": {
+     "mean": 0.03547956226497041,
+     "low95": -0.04896543984629084,
+     "high95": 0.12093879673009102,
+     "cards": 264,
+     "same_ticket_cards": 241
+    },
+    "risker": {
+     "mean": -0.014153176203230727,
+     "low95": -0.20274049716078674,
+     "high95": 0.16750364229369968,
+     "cards": 355,
+     "same_ticket_cards": 268
+    },
+    "risk_lover": {
+     "mean": -0.047051852294887175,
+     "low95": -0.16721504430952222,
+     "high95": 0.0,
+     "cards": 152,
+     "same_ticket_cards": 113
+    },
+    "risk_lover_method": {
+     "mean": -0.12284189108614041,
+     "low95": -0.28315224045147364,
+     "high95": -0.021639950363978113,
+     "cards": 160,
+     "same_ticket_cards": 135
+    },
+    "mixed@steady": {
+     "mean": 0.01201317934668536,
+     "low95": -0.07842277051230598,
+     "high95": 0.10629107937562023,
+     "cards": 383,
+     "same_ticket_cards": 337
+    },
+    "mixed@risker": {
+     "mean": 0.05081202679183587,
+     "low95": -0.08452800539063439,
+     "high95": 0.20518484655710206,
+     "cards": 378,
+     "same_ticket_cards": 306
+    },
+    "mixed@risk_lover": {
+     "mean": -0.4441393333510359,
+     "low95": -1.5866899733766169,
+     "high95": 0.2097278777161538,
+     "cards": 104,
+     "same_ticket_cards": 90
+    },
+    "mixed_else@steady": {
+     "mean": 0.01201317934668536,
+     "low95": -0.07842277051230598,
+     "high95": 0.10629107937562023,
+     "cards": 383,
+     "same_ticket_cards": 337
+    },
+    "mixed_else@risker": {
+     "mean": 0.05081202679183587,
+     "low95": -0.08452800539063439,
+     "high95": 0.20518484655710206,
+     "cards": 378,
+     "same_ticket_cards": 306
+    },
+    "mixed_else@risk_lover": {
+     "mean": -0.275390916142975,
+     "low95": -0.8268774946184055,
+     "high95": -0.003964114924357619,
+     "cards": 243,
+     "same_ticket_cards": 194
+    }
+   },
+   "SP": {
+    "steady": {
+     "mean": 0.0748118692705216,
+     "low95": -0.08807675970662074,
+     "high95": 0.23824380154709793,
+     "cards": 304,
+     "same_ticket_cards": 157
+    },
+    "risker": {
+     "mean": -0.06432656867410344,
+     "low95": -0.37851247240249974,
+     "high95": 0.2584961800709911,
+     "cards": 359,
+     "same_ticket_cards": 63
+    },
+    "risk_lover": {
+     "mean": 0.12782073846966718,
+     "low95": -0.9003310379549908,
+     "high95": 1.1217403539449415,
+     "cards": 231,
+     "same_ticket_cards": 35
+    },
+    "risk_lover_method": {
+     "mean": -0.9237171510830793,
+     "low95": -2.2949702555200915,
+     "high95": 0.13564194335184288,
+     "cards": 213,
+     "same_ticket_cards": 76
+    },
+    "mixed@steady": {
+     "mean": -0.01931274784512657,
+     "low95": -0.22250412166594663,
+     "high95": 0.18022582436065146,
+     "cards": 383,
+     "same_ticket_cards": 117
+    },
+    "mixed@risker": {
+     "mean": -0.0783758746615687,
+     "low95": -0.38662828076193145,
+     "high95": 0.2232456865746614,
+     "cards": 378,
+     "same_ticket_cards": 94
+    },
+    "mixed@risk_lover": {
+     "mean": 0.16060501233370095,
+     "low95": -1.4543746333565772,
+     "high95": 1.7860577858186972,
+     "cards": 104,
+     "same_ticket_cards": 70
+    },
+    "mixed_else@steady": {
+     "mean": -0.01931274784512657,
+     "low95": -0.22250412166594663,
+     "high95": 0.18022582436065146,
+     "cards": 383,
+     "same_ticket_cards": 117
+    },
+    "mixed_else@risker": {
+     "mean": -0.0783758746615687,
+     "low95": -0.38662828076193145,
+     "high95": 0.2232456865746614,
+     "cards": 378,
+     "same_ticket_cards": 94
+    },
+    "mixed_else@risk_lover": {
+     "mean": -0.20530049745864215,
+     "low95": -1.0424991836884825,
+     "high95": 0.5917426852234531,
+     "cards": 302,
+     "same_ticket_cards": 100
+    }
+   }
+  },
+  "ticket_log_loss": {
+   "shipped": {
+    "steady": {
+     "tickets": 258,
+     "log_loss": 0.4920963001860171,
+     "hit_rate": 0.1937984496124031,
+     "expected": 0.18085532558139536
+    },
+    "risker": {
+     "tickets": 354,
+     "log_loss": 0.34914191302343717,
+     "hit_rate": 0.11299435028248588,
+     "expected": 0.11409526271186442
+    },
+    "risk_lover": {
+     "tickets": 133,
+     "log_loss": 0.05145537345768401,
+     "hit_rate": 0.007518796992481203,
+     "expected": 0.024169375939849625
+    },
+    "risk_lover_method": {
+     "tickets": 151,
+     "log_loss": 0.1796441188536167,
+     "hit_rate": 0.039735099337748346,
+     "expected": 0.011900013245033115
+    },
+    "mixed@steady": {
+     "tickets": 383,
+     "log_loss": 0.55641143385305,
+     "hit_rate": 0.2454308093994778,
+     "expected": 0.21689921409921673
+    },
+    "mixed@risker": {
+     "tickets": 378,
+     "log_loss": 0.34776894471949593,
+     "hit_rate": 0.1111111111111111,
+     "expected": 0.1000986693121693
+    },
+    "mixed@risk_lover": {
+     "tickets": 104,
+     "log_loss": 0.1311388452778574,
+     "hit_rate": 0.028846153846153848,
+     "expected": 0.01861625
+    },
+    "mixed_else@steady": {
+     "tickets": 383,
+     "log_loss": 0.55641143385305,
+     "hit_rate": 0.2454308093994778,
+     "expected": 0.21689921409921673
+    },
+    "mixed_else@risker": {
+     "tickets": 378,
+     "log_loss": 0.34776894471949593,
+     "hit_rate": 0.1111111111111111,
+     "expected": 0.1000986693121693
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 226,
+     "log_loss": 0.08955858125072658,
+     "hit_rate": 0.017699115044247787,
+     "expected": 0.021732747787610616
+    }
+   },
+   "S": {
+    "steady": {
+     "tickets": 307,
+     "log_loss": 0.5227909081679605,
+     "hit_rate": 0.2182410423452769,
+     "expected": 0.24855799022801303
+    },
+    "risker": {
+     "tickets": 332,
+     "log_loss": 0.35014780709201737,
+     "hit_rate": 0.1144578313253012,
+     "expected": 0.1247491265060241
+    },
+    "risk_lover": {
+     "tickets": 226,
+     "log_loss": 0.05589379172356452,
+     "hit_rate": 0.008849557522123894,
+     "expected": 0.02000571238938053
+    },
+    "risk_lover_method": {
+     "tickets": 209,
+     "log_loss": 0.11281044050635267,
+     "hit_rate": 0.023923444976076555,
+     "expected": 0.014359516746411482
+    },
+    "mixed@steady": {
+     "tickets": 382,
+     "log_loss": 0.551335623590382,
+     "hit_rate": 0.24345549738219896,
+     "expected": 0.2540668115183246
+    },
+    "mixed@risker": {
+     "tickets": 373,
+     "log_loss": 0.3406932489078765,
+     "hit_rate": 0.10723860589812333,
+     "expected": 0.12463005898123326
+    },
+    "mixed@risk_lover": {
+     "tickets": 94,
+     "log_loss": 0.13519345578563197,
+     "hit_rate": 0.031914893617021274,
+     "expected": 0.020923999999999998
+    },
+    "mixed_else@steady": {
+     "tickets": 382,
+     "log_loss": 0.551335623590382,
+     "hit_rate": 0.24345549738219896,
+     "expected": 0.2540668115183246
+    },
+    "mixed_else@risker": {
+     "tickets": 373,
+     "log_loss": 0.3406932489078765,
+     "hit_rate": 0.10723860589812333,
+     "expected": 0.12463005898123326
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 292,
+     "log_loss": 0.07058882793235668,
+     "hit_rate": 0.0136986301369863,
+     "expected": 0.02046788698630137
+    }
+   },
+   "P": {
+    "steady": {
+     "tickets": 264,
+     "log_loss": 0.5023415696627731,
+     "hit_rate": 0.20075757575757575,
+     "expected": 0.19114561742424244
+    },
+    "risker": {
+     "tickets": 345,
+     "log_loss": 0.34965347304026995,
+     "hit_rate": 0.11304347826086956,
+     "expected": 0.11294423768115941
+    },
+    "risk_lover": {
+     "tickets": 152,
+     "log_loss": 0.04642399623838513,
+     "hit_rate": 0.006578947368421052,
+     "expected": 0.02190041447368421
+    },
+    "risk_lover_method": {
+     "tickets": 159,
+     "log_loss": 0.17156363195379426,
+     "hit_rate": 0.03773584905660377,
+     "expected": 0.01195582389937107
+    },
+    "mixed@steady": {
+     "tickets": 382,
+     "log_loss": 0.5607089434278822,
+     "hit_rate": 0.2486910994764398,
+     "expected": 0.21962227748691102
+    },
+    "mixed@risker": {
+     "tickets": 377,
+     "log_loss": 0.3608374866033128,
+     "hit_rate": 0.11671087533156499,
+     "expected": 0.10167940053050398
+    },
+    "mixed@risk_lover": {
+     "tickets": 96,
+     "log_loss": 0.09734029486247425,
+     "hit_rate": 0.020833333333333332,
+     "expected": 0.0183050625
+    },
+    "mixed_else@steady": {
+     "tickets": 382,
+     "log_loss": 0.5607089434278822,
+     "hit_rate": 0.2486910994764398,
+     "expected": 0.21962227748691102
+    },
+    "mixed_else@risker": {
+     "tickets": 377,
+     "log_loss": 0.3608374866033128,
+     "hit_rate": 0.11671087533156499,
+     "expected": 0.10167940053050398
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 237,
+     "log_loss": 0.06825363113587984,
+     "hit_rate": 0.012658227848101266,
+     "expected": 0.020521244725738394
+    }
+   },
+   "SP": {
+    "steady": {
+     "tickets": 304,
+     "log_loss": 0.5156714073797228,
+     "hit_rate": 0.21052631578947367,
+     "expected": 0.2500216875
+    },
+    "risker": {
+     "tickets": 331,
+     "log_loss": 0.3415456946358116,
+     "hit_rate": 0.10876132930513595,
+     "expected": 0.12398570392749242
+    },
+    "risk_lover": {
+     "tickets": 231,
+     "log_loss": 0.05421751691767569,
+     "hit_rate": 0.008658008658008658,
+     "expected": 0.019048264069264065
+    },
+    "risk_lover_method": {
+     "tickets": 212,
+     "log_loss": 0.11122430772298604,
+     "hit_rate": 0.02358490566037736,
+     "expected": 0.01399695283018868
+    },
+    "mixed@steady": {
+     "tickets": 381,
+     "log_loss": 0.5488594905784615,
+     "hit_rate": 0.24146981627296588,
+     "expected": 0.2543962782152231
+    },
+    "mixed@risker": {
+     "tickets": 373,
+     "log_loss": 0.3353581438372495,
+     "hit_rate": 0.10455764075067024,
+     "expected": 0.12436379892761396
+    },
+    "mixed@risk_lover": {
+     "tickets": 90,
+     "log_loss": 0.1381515784896902,
+     "hit_rate": 0.03333333333333333,
+     "expected": 0.020470055555555554
+    },
+    "mixed_else@steady": {
+     "tickets": 381,
+     "log_loss": 0.5488594905784615,
+     "hit_rate": 0.24146981627296588,
+     "expected": 0.2543962782152231
+    },
+    "mixed_else@risker": {
+     "tickets": 373,
+     "log_loss": 0.3353581438372495,
+     "hit_rate": 0.10455764075067024,
+     "expected": 0.12436379892761396
+    },
+    "mixed_else@risk_lover": {
+     "tickets": 293,
+     "log_loss": 0.0692025235695772,
+     "hit_rate": 0.013651877133105802,
+     "expected": 0.01971948805460751
+    }
+   }
+  }
+ },
+ "post_hoc_vs_market": {
+  "note": "post hoc, never a bar; 95%, wider of event/fighter",
+  "market_close": {
+   "n": 3186,
+   "log_loss": 0.6067506788247456,
+   "brier": 0.20978535167729961,
+   "accuracy": 0.6672944130571249
+  },
+  "ship": {
+   "n": 3186,
+   "alpha": 0.05,
+   "events": 303,
+   "market": {
+    "n": 3186,
+    "log_loss": 0.6067506788247456,
+    "brier": 0.20978535167729961,
+    "accuracy": 0.6672944130571249
+   },
+   "ship": {
+    "n": 3186,
+    "log_loss": 0.6093070644327002,
+    "brier": 0.21067076311133803,
+    "accuracy": 0.6754551161330823
+   },
+   "delta": {
+    "log_loss": {
+     "mean": 0.0025563856079546276,
+     "event_low": 0.00020047801141001527,
+     "event_high": 0.004778547825526896,
+     "fighter_low": 0.0008616470948034553,
+     "fighter_high": 0.00429475330916155,
+     "low": 0.00020047801141001527,
+     "high": 0.004778547825526896
+    },
+    "brier": {
+     "mean": 0.0008854114340383867,
+     "event_low": -0.0001486773287099353,
+     "event_high": 0.001881505349052412,
+     "fighter_low": 0.00013752260835130285,
+     "fighter_high": 0.0016540787166041805,
+     "low": -0.0001486773287099353,
+     "high": 0.001881505349052412
+    },
+    "accuracy": {
+     "mean": 0.008160703075957313,
+     "event_low": 0.0009371924926286012,
+     "event_high": 0.016049858909031857,
+     "fighter_low": 0.0032307195571955718,
+     "fighter_high": 0.012930907416821446,
+     "low": 0.0009371924926286012,
+     "high": 0.016049858909031857
+    }
+   }
+  },
+  "S": {
+   "n": 3186,
+   "alpha": 0.05,
+   "events": 303,
+   "market": {
+    "n": 3186,
+    "log_loss": 0.6067506788247456,
+    "brier": 0.20978535167729961,
+    "accuracy": 0.6672944130571249
+   },
+   "S": {
+    "n": 3186,
+    "log_loss": 0.6048447735962703,
+    "brier": 0.2092670899857002,
+    "accuracy": 0.6754551161330823
+   },
+   "delta": {
+    "log_loss": {
+     "mean": -0.0019059052284752978,
+     "event_low": -0.005064510375898927,
+     "event_high": 0.001236731674178435,
+     "fighter_low": -0.00429848792175589,
+     "fighter_high": 0.0004720522181141791,
+     "low": -0.005064510375898927,
+     "high": 0.001236731674178435
+    },
+    "brier": {
+     "mean": -0.0005182616915994322,
+     "event_low": -0.0018717549731990333,
+     "event_high": 0.0008047712994879855,
+     "fighter_low": -0.0015252511287262608,
+     "fighter_high": 0.00048499745033063474,
+     "low": -0.0018717549731990333,
+     "high": 0.0008047712994879855
+    },
+    "accuracy": {
+     "mean": 0.008160703075957313,
+     "event_low": 0.0009371924926286012,
+     "event_high": 0.016049858909031857,
+     "fighter_low": 0.0032307195571955718,
+     "fighter_high": 0.012930907416821446,
+     "low": 0.0009371924926286012,
+     "high": 0.016049858909031857
+    }
+   }
+  },
+  "P": {
+   "n": 3186,
+   "alpha": 0.05,
+   "events": 303,
+   "market": {
+    "n": 3186,
+    "log_loss": 0.6067506788247456,
+    "brier": 0.20978535167729961,
+    "accuracy": 0.6672944130571249
+   },
+   "P": {
+    "n": 3186,
+    "log_loss": 0.6075104200113538,
+    "brier": 0.21002555310395093,
+    "accuracy": 0.6757689893283113
+   },
+   "delta": {
+    "log_loss": {
+     "mean": 0.0007597411866081725,
+     "event_low": -0.0013748872840916011,
+     "event_high": 0.0028269953650933654,
+     "fighter_low": -0.0007686896573050516,
+     "fighter_high": 0.0023375208873295315,
+     "low": -0.0013748872840916011,
+     "high": 0.0028269953650933654
+    },
+    "brier": {
+     "mean": 0.00024020142665132435,
+     "event_low": -0.0007156224521729117,
+     "event_high": 0.0011737401719726557,
+     "fighter_low": -0.00044661518900821823,
+     "fighter_high": 0.0009530316739758723,
+     "low": -0.0007156224521729117,
+     "high": 0.0011737401719726557
+    },
+    "accuracy": {
+     "mean": 0.00847457627118644,
+     "event_low": 0.0015478206014055958,
+     "event_high": 0.016024728369032664,
+     "fighter_low": 0.0036703460113524356,
+     "fighter_high": 0.01323885963275106,
+     "low": 0.0015478206014055958,
+     "high": 0.016024728369032664
+    }
+   }
+  },
+  "SP": {
+   "n": 3186,
+   "alpha": 0.05,
+   "events": 303,
+   "market": {
+    "n": 3186,
+    "log_loss": 0.6067506788247456,
+    "brier": 0.20978535167729961,
+    "accuracy": 0.6672944130571249
+   },
+   "SP": {
+    "n": 3186,
+    "log_loss": 0.6046428601978601,
+    "brier": 0.2091927497365483,
+    "accuracy": 0.6757689893283113
+   },
+   "delta": {
+    "log_loss": {
+     "mean": -0.0021078186268855973,
+     "event_low": -0.005304128099442025,
+     "event_high": 0.0010599089890134506,
+     "fighter_low": -0.004503980853562724,
+     "fighter_high": 0.00027353281966623316,
+     "low": -0.005304128099442025,
+     "high": 0.0010599089890134506
+    },
+    "brier": {
+     "mean": -0.0005926019407513478,
+     "event_low": -0.0019321443226458688,
+     "event_high": 0.0007188997260454061,
+     "fighter_low": -0.0015943031015784575,
+     "fighter_high": 0.000398064346884673,
+     "low": -0.0019321443226458688,
+     "high": 0.0007188997260454061
+    },
+    "accuracy": {
+     "mean": 0.00847457627118644,
+     "event_low": 0.0015478206014055958,
+     "event_high": 0.016024728369032664,
+     "fighter_low": 0.0036703460113524356,
+     "fighter_high": 0.01323885963275106,
+     "low": 0.0015478206014055958,
+     "high": 0.016024728369032664
+    }
+   }
+  }
+ },
+ "plan": "Plan item 11: does a recalibration of the shipped MMA blend beat it?\n\nThe app's headline MMA probability is market_blend.blend: 0.25 * model +\n0.75 * the closing line de-vigged in proportion (market_blend.devig),\nclipped to [0.01, 0.99]. The audit of 2026-12-07 found that number\nUNDERCONFIDENT: on 3,186 priced 2018+ walk-forward fights its calibration\nslope is 1.33 [1.21, 1.44], and picks it rated 75-80% won 88.3% (n=239).\nTwo mechanisms could produce that, and they are tested here as one family.\nAveraging two forecasts in probability space pulls every number toward a\nhalf, which a slope on the logit undoes after the fact. And a proportional\nde-vig leaves the favourite-longshot bias in the market term, which a power\nde-vig removes by taking more of the margin from the longshot.\n\nPRE-REGISTERED PLAN - written 2026-12-08, before the first run, and reported\nunchanged.\n\nWhat the audit already saw. This is a re-test of results the audit has\nalready looked at, not an independent discovery, and is read as such:\n  * a slope on the shipped blend, p' = sigmoid(b * logit(p)), with b\n    refitted YEARLY on earlier priced fights: -0.0045 [-0.0075, -0.0014]\n    log loss against the shipped blend on 2018+ priced fights (95%,\n    event-resampled), family-wise over the audit's 10 candidates\n    [-0.0090, -0.0001]; -0.0054 on 2020+ and -0.0077 on 2023+; b between\n    1.31 and 1.35 every year since 2016;\n  * the market alone with a power de-vig: -0.0041 [-0.0069, -0.0013]\n    against the shipped blend on the same fights. The power-de-vigged\n    market INSIDE the blend (arms P and SP below) was not scored;\n  * live, weakly the other way: +0.021 [-0.006, +0.056] for the slope on 63\n    current-engine blended picks, during an upset-heavy run. Live is not a\n    bar here: confirming a 0.0045 effect live needs about 2,650 fights;\n  * the blend scores +0.0167 [+0.0110, +0.0225] worse log loss on opening\n    lines than on closing lines (2,239 fights), and the live card prices\n    from a line fetched days before the bell.\nWhat is new here: b refitted PER EVENT instead of per year, the power-de-vig\narms, the family-wise bar on the wider of two bootstrap intervals, and the\nthree secondary gates.\n\nRows. experiments/model_compare_baseline_symmetric.csv, the shipped\nrecipe's walk-forward (year Y predicted by models fitted on fights of\nearlier years only; 7,184 decided fights, 2011-01-01 to 2026-08-08, fitted\n2026-10-02), read from the CSV as experiments/parlay_legs.py reads it: the\ncache is the measured artefact, and model_compare.predictions() would\nre-hash the feature matrix and refit sixteen years after any archive\nchange. No model is fitted in this file. The closing line is odds.csv,\nmatched exactly as model_compare.market_probabilities matches it\n(normalised names, exact date, either corner order); the opening line is\nopening_odds.csv (open_a/open_b), matched the same way. The sha256 of the\ncache, odds.csv and opening_odds.csv at registration are recorded in\nblend_recalibration_shadow.json; a run on different bytes says so.\n\nBaseline arm (the shipped blend). p0 = market_blend.blend(p_model,\nmarket_blend.devig(red price, blue price)), weight 0.75, clipped to\n[0.01, 0.99]. Nothing is fitted.\n\nCandidate arms - a family of three, so alpha = 0.05 / 3:\n\n  S   slope        p = clip(sigmoid(b_e * logit(p0)), 0.01, 0.99)\n  P   power        p = market_blend.blend(p_model, power(red price,\n                   blue price)), weight 0.75, clipped as shipped\n  SP  power+slope  p = clip(sigmoid(b'_e * logit(P's p)), 0.01, 0.99)\n\npower(): the implied probabilities of the two prices (margin included,\nmarket_blend.implied_probability) are ia and ib; k > 0 solves\nia**k + ib**k = 1 (brentq) and the red corner's chance is ia**k. It refuses\nexactly the pairs market_blend.devig refuses (a missing side, a total\nimplied probability <= 0, a margin above market_blend.MAX_MARGIN), so every\narm and the baseline are scored on the same fights. logit() clips to\n[0.001, 0.999] first (model_compare's EPS); the blend's own [0.01, 0.99]\nrange means the clip never binds on p0.\n\nFitting b - walk-forward PER EVENT. For an event dated d, b_e (arm S) and\nb'_e (arm SP) minimise the mean Bernoulli log loss of sigmoid(b *\nlogit(p)) on every closing-priced fight in the cache dated STRICTLY before d\n(expanding window from 2011), p being the arm's pre-slope probability (p0\nfor S, P's p for SP), with y the red corner's result. No intercept: a slope\nalone keeps p(A beats B) = 1 - p(B beats A) under a corner swap. Bounded\nscalar search over b in [0.25, 4.0] (scipy minimize_scalar, method\n\"bounded\", xatol 1e-6). At least 200 such fights, or the event has no b and\nno arm value. The model probabilities b is fitted on are themselves\nwalk-forward, so no parameter applied to an event has seen its result.\n\nPRIMARY (i). The decision set (model_compare.decision_set: training sets of\n4,000+ fights, 2018 onward) intersected with the closing-priced fights - the\naudit counted 3,186. Metric: mean paired log loss, arm minus baseline\n(model_compare.log_loss_rows). Bar: model_compare.compare with alpha =\n0.05/3, 4,000 draws, seed 0; the wider of the event-resampled and the\nfighter-resampled intervals; the arm PASSES (i) only if that interval's\nupper bound is below 0. Nothing else is a pass of (i).\n\nSecondary gates. Each is required before an arm may ship; none can rescue an\narm that fails (i).\n\n  (ii)  Opening lines. The fights of the primary set that opening_odds.csv\n        also prices with a pair market_blend.devig accepts (the audit\n        counted 2,239). The arm is built from the OPENING pair with the\n        SAME b_e / b'_e as in (i) - fitted on closing lines, as live would\n        have to - and compared with the shipped blend built from the same\n        opening pair. Passes if the mean paired log loss\n        difference (arm minus baseline) is <= 0.\n\n  (iii) Parlay profiles. experiments/parlay_profiles.py's protocol v2 is\n        re-run through its own run() on the committed rows\n        (experiments/parlay_legs.csv.gz, the rows behind the committed\n        parlay_profiles.json; read, never rewritten), once as shipped and\n        once per arm. Under an arm every fight's blended probability is the\n        arm's, computed from the card's own snapshot price (the protocol's\n        one-snapshot rule: closing or opening) and, for S and SP, the b\n        fitted for the card's date exactly as in (i). Under P and SP,\n        parlay_profiles.devig is replaced by the power rule for that re-run\n        (same refusals: a missing side, an overround below 0 or above\n        0.15), so the legs' market chances, edges, favourite flags and the\n        market_only control move as a shipped power de-vig would move them.\n        A profile is WORSE under an arm when its flat-stake ROI over every\n        settled ticket of DEV and WINDOW together is lower than the same\n        profile's ROI in the shipped re-run (point estimates; equal is not\n        worse). Gated profiles: every one that reads the blended\n        probability - steady, risker, risk_lover, risk_lover_method,\n        mixed@{steady,risker,risk_lover} and mixed_else@{steady,risker,\n        risk_lover}. market_only@* is the control: reported, not gated.\n        Passes if no gated profile is worse. These ROIs are noisy (95%\n        intervals of +-0.25 to +-3 per profile and period), so a real gain\n        can fail this gate by chance; that is accepted, not adjusted.\n\n  (iv)  One de-vig rule. market_blend.devig and failure_model.features must\n        use one de-vig rule. Checked on a grid of American price pairs\n        (each side from -1000 to -105 and from +100 to +1000 in steps of\n        5, every pair market_blend.devig accepts): failure_model's\n        market_fair must equal market_blend.devig to 1e-12. Arm S keeps the proportional\n        rule, so (iv) holds for S if it holds for the code today. A power\n        arm meets (iv) only in a ship commit that moves market_blend.devig\n        AND failure_model (and parlay_profiles.devig and edge.devig, so the\n        app keeps one rule) to the power rule, with a test; the run reports\n        \"required at ship\" for P and SP.\n\nVerdict. Each arm is reported PASS or FAIL on (i), (ii), (iii) and (iv)\nseparately. An arm is ELIGIBLE TO SHIP only if it passes (i), (ii) and\n(iii) and (iv) is met (or, for a power arm, can only be met at ship). If\nmore than one is eligible, the one with the lowest primary log loss is\ntaken.\n\nReported, never a bar: the same table on every priced fight with a b (all\nyears), on 2020+ and on 2023+; log loss by year; accuracy and Brier deltas\n(a slope never moves a probability across a half, so accuracy cannot move\nunder S, and under P and SP only where the de-vig flips a side); each arm's\nown calibration slope on the primary set; calibration by decile; b_e and b'_e at the first event of each year; a\nPER-QUARTER variant of S and SP (b fitted on fights dated before the first\nday of the event's calendar quarter) as a robustness check; the 2025 fights\npriced by opening lines only (odds.csv has no 2025 closing lines), each arm\nagainst the shipped blend on the opening pair with the per-event b; the\nparlay re-runs per period (ROI, hit rate, the tickets' expected hit rate,\ntickets per profile) and the market_only control; and whether the shipped\nre-run reproduces the committed parlay_profiles.json.\n\nShadow for UFC 335. Recorded in the plan commit, before any run:\nb fitted on every closing-priced fight in the cache before 2026-12-12 (the\ncache ends 2026-08-08, so: all of them), for S, and b' for SP, in\nblend_recalibration_shadow.json. After the card, the shadow number for each\nbout is clip(sigmoid(b * logit(win_prob)), 0.01, 0.99) on the logged\nwin_prob. It is never shown in the app and never graded as a pick.\n\nShipping. Nothing in this experiment reaches UFC 335 (Saturday 2026-12-12):\nplan item 11 says not before Friday, and an eligible arm would move every\npriced number and every parlay days before the card. An ELIGIBLE arm is\nimplemented in the shipped path (market_blend.py and every place the blend\nis applied, failure_model.py if the de-vig changes, the parlay code that\nreads the probabilities, app_export.py) behind ONE constant that ships OFF,\nwith tests; the repo's parlay-profile backtest is re-run (its committed\nrecord must not move while the constant is off - the record with it on is\ngate (iii)); and the commit lists each UFC 335 bout's shipped probability\nbefore and after (from app/data/card.json). The production b is the shadow\nb above, its fitting range stated, refitted whenever the walk-forward cache\nis refitted. Turning the constant on is the owner's decision after review. If no arm is\neligible, the shipped path is not touched and this file says so.\n\nCaveats stated before the run. The harness models are up to a year staler\nthan production (model_compare docstring), the same for every arm. The 0.75\nweight was chosen on the whole priced history, so the baseline is not\npoint-in-time; that favours the baseline and cannot manufacture a pass. b is\nfitted on closing lines, while the live card prices from lines fetched days\nearlier - gate (ii) is the check, and it is a point estimate. A pass means\nthe transform beats the shipped blend in the backtest; it does not mean the\nblend beats the market, which it does not (+0.0026 [+0.0002, +0.0048] on\nthe 2018+ priced fights).\n\nPOST-REGISTRATION NOTES - added after the first run; nothing above this line\nchanged (its sha256 is in blend_recalibration_plan.sha256 and main() refuses\nto run if it moves).\n\n  * Order. The plan, its sha256 (registered 2026-12-08T17:08:31Z) and the\n    UFC 335 shadow (b = 1.3374, b' = 1.2710, fitted on 5,897 closing-priced\n    fights 2011-01-01..2026-08-01) were committed before any comparison was\n    run. Every run read the registered input bytes (the cache, odds.csv,\n    opening_odds.csv: sha256 identical to the shadow file's).\n  * The first run crashed. It printed (i) and (ii), then died in gate (iii)\n    with a RecursionError: power_devig_decimal asked parlay_profiles.devig\n    for the refusal after run_parlays had swapped that function for\n    power_devig_decimal itself. The fix captures the proportional function\n    at import (_PP_DEVIG); no plan text, metric or gate moved. The complete\n    second run printed (i) and (ii) digit for digit as the first. Later\n    runs only added the two POST HOC blocks below (the parlay noise, the\n    market comparison) and this text; every registered field of the JSON\n    is identical to the second run's.\n\n  * RESULT (i), primary, 3,186 decision-set closing-priced fights, 303\n    events, 2018-2026; shipped blend 0.6093 log loss, 67.5% accuracy.\n    Wider of event/fighter interval at 1 - 0.05/3:\n        S   0.6048  -0.0045  [-0.0082, -0.0008]  PASS\n        P   0.6075  -0.0018  [-0.0025, -0.0010]  PASS\n        SP  0.6046  -0.0047  [-0.0087, -0.0008]  PASS\n    (event and fighter intervals: S [-0.0082, -0.0008] / [-0.0071,\n    -0.0017]; P [-0.0025, -0.0010] / [-0.0023, -0.0013]; SP [-0.0087,\n    -0.0008] / [-0.0075, -0.0018].) Accuracy 67.5% for S, 67.6% for P and\n    SP. The per-event slope reproduces the audit's yearly -0.0045; it was\n    seen before, and this is a re-test, not a discovery.\n  * RESULT (ii), opening lines, 2,239 fights, 248 events; shipped blend on\n    the opening pair 0.6298. S -0.0034 [-0.0075, +0.0005], P -0.0013\n    [-0.0022, -0.0004], SP -0.0032 [-0.0076, +0.0010]. All three PASS (the\n    gate is the point estimate <= 0); the slope arms' intervals cross zero\n    here, so on stale prices the gain is not established, only not\n    negative.\n  * RESULT (iii), parlay profiles: ALL THREE FAIL. The shipped re-run\n    reproduces the committed parlay_profiles.json exactly (tickets, wins,\n    ROI per profile and period). Pooled DEV+WINDOW ROI, shipped -> arm,\n    worse profiles only:\n        S   risker +0.120 -> +0.111, risk_lover_method +1.157 -> +0.262,\n            mixed@steady (= mixed_else@steady) +0.134 -> +0.123,\n            mixed@risker (= mixed_else@risker) +0.092 -> +0.040,\n            mixed_else@risk_lover -0.067 -> -0.256   (7 of 10 worse)\n        P   risker -> +0.106, risk_lover -0.624 -> -0.671,\n            risk_lover_method -> +1.034, mixed@risk_lover +0.546 -> +0.102,\n            mixed_else@risk_lover -> -0.342          (5 of 10 worse)\n        SP  the same seven profiles as S             (7 of 10 worse)\n    The slope moves which legs qualify (the pool thresholds are on the\n    blended probability): risk_lover tickets go from 133 to 226 under S.\n  * RESULT (iv): 89,380 price pairs; failure_model's market_fair equals\n    market_blend.devig exactly (max gap 0), so S keeps one rule. The power\n    rule differs from failure_model's by up to 0.154, so P and SP would\n    need failure_model, parlay_profiles.devig and edge.devig moved with\n    market_blend at ship (\"required at ship\").\n\n  * VERDICT. S: (i) PASS, (ii) PASS, (iii) FAIL, (iv) met. P: PASS, PASS,\n    FAIL, required at ship. SP: PASS, PASS, FAIL, required at ship. NO ARM\n    IS ELIGIBLE. market_blend.py, failure_model.py, the parlay code and\n    app_export.py are not touched, and nothing reaches UFC 335. The verdict\n    is the pre-registered rule applied as written.\n\n  * How to read the failure - post hoc, never a bar. The plan said gate\n    (iii) is a point-estimate check on noisy ROIs that a real gain can fail\n    by chance. A paired bootstrap over cards (POST HOC block in the JSON)\n    says that is what happened for S and SP: every pooled ROI difference's\n    95% interval crosses zero (e.g. S risk_lover_method -0.895 [-2.171,\n    +0.209], S mixed@risker -0.051 [-0.341, +0.229]). P is different: on\n    three long-shot profiles its intervals sit at or below zero\n    (risk_lover_method -0.123 [-0.283, -0.022], mixed_else@risk_lover\n    -0.275 [-0.827, -0.004], risk_lover -0.047 [-0.167, +0.000]) - weak\n    evidence that the power de-vig hurts the long-shot tickets. The\n    ticket-level log loss of the combined chance a ticket shows is mixed\n    for the slope: better for mixed (steady band 0.5564 -> 0.5513 under S,\n    risker band 0.3478 -> 0.3407) and worse for steady (0.4921 -> 0.5228).\n    None of this re-decides anything. A slope that ships would need a NEW\n    experiment, under a new name, with a parlay criterion written before\n    its run (e.g. ticket-level log loss, or a paired interval) - and it\n    would be a re-test, because these numbers are now seen.\n\n  * Secondaries (never a bar). Every closing-priced fight with a b (5,694,\n    2011-2026): S -0.0040 [-0.0078, +0.0002], P -0.0014 [-0.0019, -0.0008],\n    SP -0.0039 [-0.0078, +0.0003]. 2020+ (2,293): S -0.0053, P -0.0019, SP\n    -0.0055. 2023+ (939): S -0.0076, P -0.0027, SP -0.0080. Per-quarter b\n    on the primary set: S -0.0045, SP -0.0047, the same as per event. 2025\n    opening-only fights (217): S -0.0055 [-0.0222, +0.0134], P -0.0024, SP\n    -0.0057. By year the slope is worse in 2011, 2014, 2015, 2019 and 2021\n    (by at most 0.0021) and better in the other ten priced years.\n    Calibration slope on the primary set: shipped 1.329 [1.212, 1.457], S\n    0.997, P 1.252, SP 0.985. b at the first event of each year: 1.83 in\n    2011, falling to 1.35 by 2016, then 1.31-1.36 every year to 2026.\n\n  * The market is still the benchmark - post hoc, never a bar. On the\n    primary set the closing market alone scores 0.6068. Arm minus market\n    (95%, wider of event/fighter): shipped +0.0026 [+0.0002, +0.0048], S\n    -0.0019 [-0.0051, +0.0012], P +0.0008 [-0.0014, +0.0028], SP -0.0021\n    [-0.0053, +0.0011]. A recalibrated blend would be level with the\n    market, not measurably better; this experiment did not register that\n    comparison and claims nothing from it.\n  * What stays. The shipped blend is underconfident (calibration slope\n    1.33) and every arm corrects part of that on closing lines; the\n    correction is real on the registered bar and fails the parlay gate.\n    The UFC 335 shadow b (1.3374) stays recorded for the after-card check\n    on the logged win_prob.\n\n    nice -n 10 python engine/experiments/blend_recalibration.py\n"
+}
