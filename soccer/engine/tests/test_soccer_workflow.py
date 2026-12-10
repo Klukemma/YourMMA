@@ -42,6 +42,16 @@ def _crons(text):
     return re.findall(r'- cron: "([^"]+)"', text)
 
 
+def _hours(cron):
+    """The hours a cron line fires at: its hour field, a number or a range
+    ("14-18") or a list of them."""
+    out = []
+    for part in cron.split()[1].split(","):
+        lo, _, hi = part.partition("-")
+        out += range(int(lo), int(hi or lo) + 1)
+    return out
+
+
 def test_the_feeds_bring_results_the_evening_they_happen_and_the_next_round_early():
     """The free feeds have each score that evening and the next rounds all
     week: a run on Saturday and Sunday evenings, and one on Wednesday
@@ -52,8 +62,9 @@ def test_the_feeds_bring_results_the_evening_they_happen_and_the_next_round_earl
     for cron in ("17 22 * * SAT", "17 22 * * SUN", "17 7 * * WED"):
         assert cron in crons, cron
     for cron in crons:
-        minute, hour, *_ = cron.split()
-        assert not (int(hour) == 21 or (int(hour) == 22 and int(minute) < 10)), cron   # never before full time
+        minute = int(cron.split()[0])
+        for hour in _hours(cron):
+            assert not (hour == 21 or (hour == 22 and minute < 10)), cron   # never before full time
     before = ["47 13 * * FRI", "47 16 * * FRI", "17 7 * * SAT", "17 7 * * SUN", "17 9 * * MON", "47 13 * * TUE",
               "47 16 * * TUE", "17 9 * * THU", "17 8 20-31 12 *", "17 8 1-3 1 *"]
     assert set(before) <= set(crons) and len(crons) == len(set(crons))
@@ -166,3 +177,29 @@ def test_the_friday_and_tuesday_slots_are_set_for_a_half_past_four_kickoff():
     for day in ("FRI", "TUE"):
         assert f'"47 13 * * {day}"' in soccer, day
     assert '"17 8 20-31 12 *"' in soccer
+
+
+def test_tuesday_and_friday_afternoons_run_hourly_for_the_priced_picks():
+    """A pick logged on the model alone becomes the market's only if a run
+    starts between football-data.co.uk's Tuesday/Friday posting and the
+    pick's close (soccer_log: a closed pick is never logged again). So
+    hourly 14:17-18:17 UTC on both days, beside 13:47 and 16:47, which stay -
+    ten runs a week more - and the workflow says, with the numbers, what
+    they can price and what no slot can (the picks closed at 00:00 UK on
+    their own match day, before the posting)."""
+    text = (WF / "soccer.yml").read_text()
+    crons = _crons(text)
+    weekly = [c for c in crons if c.split()[2:4] == ["*", "*"]]
+    for day in ("TUE", "FRI"):
+        for cron in (f"17 14-18 * * {day}", f"47 13 * * {day}", f"47 16 * * {day}"):
+            assert cron in crons, cron
+        afternoon = sorted(h * 60 + int(c.split()[0]) for c in weekly if c.split()[4] in (day, "*")
+                           for h in _hours(c) if 13 <= h <= 18)
+        assert afternoon == [13 * 60 + 47, 14 * 60 + 17, 15 * 60 + 17, 16 * 60 + 17, 16 * 60 + 47,
+                             17 * 60 + 17, 17 * 60 + 37, 18 * 60 + 17], day
+    assert sum(len(_hours(c)) * (7 if c.split()[4] == "*" else 1) for c in weekly) == 25 + 10
+    flat = " ".join(line.lstrip("# ").strip() for line in text.splitlines())
+    for said in ("3.0 to 18.4 hours late", "35 of the 84 (42%) logged nothing",
+                 "63 closed at 00:00 UK on their own match day", "No slot can price them",
+                 "For 65 of them a run did start", "the midnight close stays", "about 67 Actions minutes"):
+        assert said in flat, said

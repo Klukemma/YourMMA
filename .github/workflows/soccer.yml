@@ -27,7 +27,8 @@ name: Soccer predictions
 # twice on Friday and Tuesday afternoons for the priced picks (the early slot
 # was set for a 16:30 UTC Friday kickoff in Serie A, which GitHub's delays
 # below have made it miss so far; the later one catches prices posted after
-# it), Saturday and Sunday mornings to refresh before the day's games,
+# it) and hourly between them, 14:17-18:17 UTC (TUESDAY AND FRIDAY
+# AFTERNOONS below), Saturday and Sunday mornings to refresh before the day's games,
 # Saturday and Sunday evenings for the day's results (provisional) and the
 # next round, Monday, Wednesday and Thursday mornings for the round just
 # played and the next one (model-alone picks until its prices land), and
@@ -67,6 +68,40 @@ name: Soccer predictions
 # it. A predict run over every league takes a few minutes (soccer/README.md,
 # The runner).
 #
+# Measured again over Nov 14 - Dec 8 (the 84 scheduled runs, matched to
+# their slots in order; 2 of 86 slots never ran): 3.0 to 18.4 hours late,
+# median 7.8 - the daily 11:37 slot 3.0-13.1 h (median 7.9), 17:37 4.0-18.4 h
+# (median 6.5: after 00:00 UK as often as not), Tuesday's and Friday's 13:47
+# 7.8-9.5 h, 16:47 6.0-16.6 h. And 35 of the 84 (42%) logged nothing: every
+# one failed its Tests step on one point-in-time test whose two arrays
+# differed by at most 1.1e-16 on some of GitHub's processors (the BLAS
+# kernel numpy picks for them; test_soccer_league_picks, which since
+# 2026-12-10 allows 1e-9).
+#
+# TUESDAY AND FRIDAY AFTERNOONS, hourly 14:17-18:17 UTC beside 13:47 and
+# 16:47: a pick logged on the model alone becomes the market's only if a
+# run starts after football-data.co.uk posts the prices and before the pick
+# closes - a closed pick is never logged again, so a run after that changes
+# nothing, and the midnight close stays. Of the 164 settled picks logged on
+# the model alone whose match football-data.co.uk priced before kickoff
+# (the log of 2026-12-08, out of 1020 settled):
+#   - 63 closed at 00:00 UK on their own match day - Tuesday's and Friday's
+#     matches in leagues only ESPN covers (League One and Two, the National
+#     League, Serie B, the 2. Bundesliga, ...) - before that day's prices
+#     were posted. No slot can price them.
+#   - 101 closed later that day: Tuesday and Friday kickoffs at 17:00-20:59
+#     UTC (40) and the 00:00 UK close of Wednesday's and Saturday's matches
+#     (61). For 65 of them a run did start between 14:00 UTC that day and the
+#     close, and failed its Tests step (above); for 36 none started.
+# At the delays above a 14:17 slot starts at 17:17 at best and at 22:05 at
+# the median: these slots add chances of a priced pick - mostly for the
+# 00:00 UK closes, seldom before a 19:45 kickoff - and no slot can
+# guarantee one. They add 10 runs a week, about 67 Actions minutes (6.67
+# billed minutes a successful run, rounded up per job, since Nov 14; the
+# repository is public, and GitHub bills it none). Overlapping runs share
+# the concurrency group below: one runs, one waits, and a newer one
+# replaces the waiting one, which never starts.
+#
 # A run where nothing but the stamps changed (when it ran: "generated", each
 # feed request's answer time, an open pick's last re-log) commits nothing:
 # soccer/engine/only_stamps.py puts such files back before the commit step
@@ -93,6 +128,8 @@ on:
     - cron: "17 9 * * MON"    # grade the weekend
     - cron: "47 13 * * TUE"   # the midweek fixtures and prices
     - cron: "47 16 * * TUE"   # ...and prices posted later in the afternoon
+    - cron: "17 14-18 * * TUE" # hourly between: priced picks before the evening kickoffs and 00:00 UK - see above
+    - cron: "17 14-18 * * FRI" # the same on Friday
     - cron: "17 7 * * WED"    # Tuesday's results; the weekend's round early
     - cron: "17 9 * * THU"    # grade the midweek round
     - cron: "37 11 * * *"     # the Americas' evenings (22:00-04:00 UTC kickoffs): margin, not a guarantee - see above
