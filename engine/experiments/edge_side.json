@@ -1,0 +1,31 @@
+{
+ "against_favourite": {
+  "fights": 794,
+  "won": 0.41183879093198994
+ },
+ "events": 303,
+ "fights": 3186,
+ "first": "2018-01-14",
+ "generated": "2026-12-10T18:10:28Z",
+ "interval": "95%, the wider of resampling whole events and resampling fighters, 4,000 draws each",
+ "last": "2026-08-01",
+ "model_above_market": {
+  "fights": 3186,
+  "market": 0.42643872205447625,
+  "model": 0.533193165725047,
+  "vs_market": {
+   "high": 0.006877385042193225,
+   "low": -0.024163070811567475,
+   "mean": -0.008987372399736808
+  },
+  "vs_model": {
+   "high": -0.09931914212261587,
+   "low": -0.13148379250474942,
+   "mean": -0.11574181607030759
+  },
+  "won": 0.4174513496547395
+ },
+ "set": "decision set: each year's models fitted on 4,000+ fights",
+ "source": "walk-forward model (experiments/model_compare_baseline_symmetric.csv) against the closing line (data/odds.csv), margin removed",
+ "tied": 0
+}

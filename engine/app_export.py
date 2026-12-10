@@ -96,6 +96,205 @@ INTEL_CAVEAT = (
 
 PARLAY_CAVEAT = parlay_caveat()
 
+# WHAT THE GAP BETWEEN THE MODEL AND THE MARKET HAS BEEN WORTH, measured by
+# experiments/edge_side.py and READ from the file it writes, like the
+# strategies' returns above: a missing file is a missing figure with its
+# reason, never a literal typed here or in the app.
+EDGE_MEASURED = Path(__file__).resolve().parent / "experiments" / "edge_side.json"
+
+
+def load_edge_measured(path=None):
+    try:
+        return json.loads(Path(path or EDGE_MEASURED).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _gap_words(block):
+    """A won-minus-forecast difference in words: "11.6 points below (9.9 to
+    13.1 below)", "0.9 points below (2.4 below to 0.7 above)"."""
+    def side(x):
+        return "below" if x < 0 else "above"
+
+    def pts(x):
+        return f"{abs(x) * 100:.1f}"
+    text = f"{pts(block['mean'])} points {side(block['mean'])}"
+    low, high = block.get("low"), block.get("high")
+    if low is None or high is None:
+        return text
+    near, far = sorted((low, high), key=abs)
+    if side(low) == side(high):
+        return text + f" ({pts(near)} to {pts(far)} {side(low)})"
+    return text + f" ({pts(low)} {side(low)} to {pts(high)} {side(high)})"
+
+
+def edge_evidence(measured):
+    """edge_side.json's figures for the card, or None beside the reason
+    (`reason`) when the measurement is not on file or is incomplete."""
+    above = (measured or {}).get("model_above_market") or {}
+    vs_model, vs_market = above.get("vs_model") or {}, above.get("vs_market") or {}
+    needed = (above.get("won"), above.get("model"), above.get("market"),
+              vs_model.get("mean"), vs_market.get("mean"))
+    if not measured or any(v is None for v in needed):
+        return {"fights": None, "reason": (
+            "not measured: experiments/edge_side.json is missing or incomplete "
+            "(python engine/experiments/edge_side.py writes it)")}
+    against = measured.get("against_favourite") or {}
+    return _clean_tree({
+        "fights": measured.get("fights"), "events": measured.get("events"),
+        "first": measured.get("first"), "last": measured.get("last"),
+        "won": above["won"], "model": above["model"], "market": above["market"],
+        "vs_model": {k: vs_model.get(k) for k in ("mean", "low", "high")},
+        "vs_market": {k: vs_market.get(k) for k in ("mean", "low", "high")},
+        "against_favourite": {"fights": against.get("fights"), "won": against.get("won")},
+        "source": measured.get("source"), "set": measured.get("set"),
+        "interval": measured.get("interval"), "generated": measured.get("generated"),
+        "reason": None})
+
+
+def edge_caveat(measured):
+    """Beside the edge: what it is (the model's opinion, not betting value)
+    and, from edge_side.json, what it has been worth."""
+    text = ("Edge is the model's own chance minus the market's (the price with "
+            "the bookmaker's cut removed). It is the model's opinion, not betting "
+            "value.")
+    ev = edge_evidence(measured)
+    if ev.get("fights") is None:
+        return text + " What that gap has been worth is " + ev["reason"] + "."
+
+    years = (f", {str(ev['first'])[:4]}-{str(ev['last'])[:4]}"
+             if ev.get("first") and ev.get("last") else "")
+    nearer = ("market's" if abs(ev["vs_market"]["mean"]) < abs(ev["vs_model"]["mean"])
+              else "model's")
+    text += (f" Walk-forward on {ev['fights']:,} priced fights{years}, against the "
+             f"closing line: on the side the model rated above the market, fighters "
+             f"won {ev['won'] * 100:.1f}%, {_gap_words(ev['vs_model'])} the model's "
+             f"chance and {_gap_words(ev['vs_market'])} the market's. The {nearer} "
+             f"number was the nearer.")
+    fav = ev.get("against_favourite") or {}
+    if fav.get("fights") and fav.get("won") is not None:
+        text += (f" Where the model's pick was the market's underdog, it won "
+                 f"{fav['won'] * 100:.1f}% of {fav['fights']:,} fights.")
+    return text
+
+
+def model_minus_market(fight):
+    """The pick's model-alone chance minus the market's de-vigged chance, or
+    None without both: the gap the two rows above it show, and what
+    edge_side.py measured. Not `edge`, which is taken against the price's
+    implied chance with the bookmaker's cut left in."""
+    model, market = _clean(fight.get("win_prob_model")), _clean(fight.get("market_prob"))
+    if model is None or market is None:
+        return None
+    return _clean(model - market)
+
+
+# A bout the model refused is shown with the market's own chance for each
+# side: the price on file for it, through market_blend.devig - the one de-vig
+# rule the blend and failure_model use. Labelled as the market's, never the
+# model's: it is not a pick, it is never graded and never in a parlay.
+MARKET_ONLY_CAVEAT = (
+    "A bout the model refused - a fighter it has no data on, or no row it can "
+    "build for the bout - "
+    "shows the market's chance for each side instead: the betting price on "
+    "file with the bookmaker's cut removed, the same rule the picks are "
+    "blended with. It is the market's number, not the model's: not a pick, "
+    "never graded, never in a parlay.")
+
+
+def _record_price(record):
+    """(best American price, its book, when it was seen) of one matcher
+    record (predict_card.match_fighter_to_odds), or Nones."""
+    if not isinstance(record, dict):
+        return None, None, None
+    price = _american_int(record.get("best_odds"))
+    book = next((o.get("book") for o in record.get("odds") or []
+                 if isinstance(o, dict) and _american_int(o.get("odds")) == price), None)
+    return price, book, record.get("cached_at")
+
+
+def _named_in(reason, names):
+    return [n for n in names if n and reason and str(n) in str(reason)]
+
+
+def skipped_market(red, blue, red_odds=None, blue_odds=None, unmeasured=None,
+                   reason=None):
+    """The market's chance for each side of a refused bout, or None beside
+    the reason (`missing_reason`).
+
+    `red_odds` / `blue_odds` are the matcher records the card's own fights
+    are priced from (match_fighter_to_odds over the card's odds); both must
+    come from one bout on file - each names the other as its opponent - or
+    neither is used, because a wrong price is worse than none. `unmeasured`
+    names the fighter(s) the model has no data on; absent, it is read off
+    the refusal's `reason` (a corner whose name it quotes)."""
+    from name_resolution import norm_name
+    names = (list(unmeasured) if unmeasured is not None
+             else _named_in(reason, (red, blue)))
+    who = " and ".join(str(n) for n in names)
+    out = {
+        "source": "market only",
+        "label": (f"Market only: the model has no data on {who}." if who else
+                  "Market only: the model made no prediction for this bout."),
+        "unmeasured": names,
+        "red_prob": None, "blue_prob": None,
+        "red_odds": None, "blue_odds": None, "red_book": None, "blue_book": None,
+        "seen": None, "margin": None,
+        "graded": False, "in_parlays": False,
+        "missing_reason": None,
+    }
+    red_price, red_book, red_seen = _record_price(red_odds)
+    blue_price, blue_book, blue_seen = _record_price(blue_odds)
+    out.update({"red_odds": red_price, "blue_odds": blue_price,
+                "red_book": red_book, "blue_book": blue_book,
+                "seen": red_seen or blue_seen})
+    unpriced = [n for n, p in ((red, red_price), (blue, blue_price)) if p is None]
+    if len(unpriced) == 2:
+        out["missing_reason"] = "no price on file for this bout"
+        return out
+    if unpriced:
+        out["missing_reason"] = (f"no price on file for {unpriced[0]}, and one side's "
+                                 "price cannot take the bookmaker's cut out")
+        return out
+    sides = [norm_name(red_odds.get("name")), norm_name(red_odds.get("opponent")),
+             norm_name(blue_odds.get("name")), norm_name(blue_odds.get("opponent"))]
+    if not all(sides) or sides[1] != sides[2] or sides[3] != sides[0]:
+        out.update({"red_odds": None, "blue_odds": None, "red_book": None,
+                    "blue_book": None, "seen": None,
+                    "missing_reason": "the two prices on file are not from one bout, "
+                                      "so neither is shown"})
+        return out
+    import market_blend
+    p_red = market_blend.devig(red_price, blue_price)
+    total = (market_blend.implied_probability(red_price)
+             + market_blend.implied_probability(blue_price))
+    out["margin"] = _clean(total - 1.0)
+    if p_red is None:
+        out["missing_reason"] = (
+            f"the pair implies a bookmaker's margin over "
+            f"{market_blend.MAX_MARGIN:.0%}: a stale or mistyped line, not a market view")
+        return out
+    out["red_prob"], out["blue_prob"] = _clean(p_red), _clean(1.0 - p_red)
+    return out
+
+
+def _skipped_payload(s):
+    # A reader's aid: a failure here must never cost the card, so it is a
+    # missing number with its reason.
+    try:
+        market = skipped_market(s.get("red"), s.get("blue"), s.get("red_odds"),
+                                s.get("blue_odds"), s.get("unmeasured"), s.get("reason"))
+    except Exception as err:                                   # noqa: BLE001
+        market = {"source": "market only", "label": "Market only.",
+                  "red_prob": None, "blue_prob": None, "graded": False,
+                  "in_parlays": False,
+                  "missing_reason": f"not computed on this run ({type(err).__name__})"}
+    return {"fight": s.get("fight"), "reason": s.get("reason"),
+            "red": s.get("red"), "blue": s.get("blue"),
+            "red_form": _form_payload(s.get("red_form")),
+            "blue_form": _form_payload(s.get("blue_form")),
+            "market": market}
+
 
 def _clean(value):
     """JSON has no NaN. A missing number must read as missing, never as 0."""
@@ -206,21 +405,28 @@ _ON_DISK = object()
 
 def card_payload(event_name, event_date, fights, skipped=(), parlays=None,
                  dataset_end=None, trained_on=None, parlay_profiles=None,
-                 profiles_measured=_ON_DISK):
+                 profiles_measured=_ON_DISK, edge_measured=_ON_DISK):
     """The card: one entry per fight, with the model and the simulation.
 
     `fights` entries carry whatever the pipeline has; anything absent comes out
     as null rather than as a confident zero. A fight the model refused belongs
     in `skipped` and keeps its reason, because "no data" is an answer the app
-    has to be able to show.
+    has to be able to show; with its two matcher records (`red_odds`,
+    `blue_odds`) and `unmeasured` it also carries the market's chance for
+    each side (skipped_market).
 
     `parlay_profiles` is parlay_profiles_payload's three tickets, and
     `profiles_measured` the backtest they are read against (by default
     experiments/parlay_profiles.json; None when it has not been run), which
-    the caveat beside them quotes.
+    the caveat beside them quotes. `edge_measured` is what the gap between
+    the model and the market has been worth (by default
+    experiments/edge_side.json; None when it has not been run), which the
+    edge's caveat quotes.
     """
     measured_pp = (load_parlay_profiles() if profiles_measured is _ON_DISK
                    else profiles_measured)
+    measured_edge = (load_edge_measured() if edge_measured is _ON_DISK
+                     else edge_measured)
     out = []
     for fight in fights:
         simulation = fight.get("simulation")
@@ -267,6 +473,10 @@ def card_payload(event_name, event_date, fights, skipped=(), parlays=None,
             "odds_seen": fight.get("odds_seen"),
             "odds_other_seen": fight.get("odds_other_seen"),
             "edge": _clean(fight.get("edge")),
+            # What the app shows as the edge: the two rows it sits under,
+            # model alone minus market, both margin-free. Labelled the
+            # model's opinion, with caveats["edge"] beside it.
+            "model_minus_market": model_minus_market(fight),
             # The second layer. Absent, never 0.5, when it could not run: the
             # app must be able to tell a safe-looking pick from an unscored one.
             "p_fail": _clean(fight.get("p_fail")),
@@ -295,14 +505,16 @@ def card_payload(event_name, event_date, fights, skipped=(), parlays=None,
         "dataset_end": dataset_end,
         "trained_on": trained_on,
         "fights": out,
-        "skipped": [{"fight": s.get("fight"), "reason": s.get("reason"),
-                     "red": s.get("red"), "blue": s.get("blue"),
-                     "red_form": _form_payload(s.get("red_form")),
-                     "blue_form": _form_payload(s.get("blue_form"))}
-                    for s in skipped],
+        # A refused bout keeps its reason and both records, and carries the
+        # market's own chance for each side (skipped_market), labelled as
+        # the market's - it is not a pick and never graded.
+        "skipped": [_skipped_payload(s) for s in skipped],
+        "edge_evidence": edge_evidence(measured_edge),
         "caveats": {"model": model_caveat(), "simulation": SIMULATION_CAVEAT,
                     "parlay": parlay_caveat(), "flag": FLAG_CAVEAT,
                     "intel": INTEL_CAVEAT,
+                    "edge": edge_caveat(measured_edge),
+                    "market_only": MARKET_ONLY_CAVEAT,
                     "parlay_profiles": parlay_profiles_caveat(measured_pp),
                     # The backtest's own caveats, carried whole: a caveat is
                     # never dropped on the way to the phone.

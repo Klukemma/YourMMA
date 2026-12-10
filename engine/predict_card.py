@@ -1429,16 +1429,20 @@ print(f"    Available adjustments: {list(CONTEXT_ADJUSTMENTS.keys())}")
 # ============================================================================
 # SECTION 13: PREDICTION FUNCTION (WITH BAYESIAN SKILL MODEL)
 # ============================================================================
-def _no_data_result(red_name, blue_name, problems):
+def _no_data_result(red_name, blue_name, problems, unmeasured=None):
     """A refusal, shaped like a prediction so callers can pass it around safely.
 
     Every probability is None on purpose. There is no number to report when we
     do not know who the fighter is - a plausible-looking 50% would be a lie.
+    `unmeasured` names the corner(s) the model has no data on, where the
+    refusal is about a fighter (None where it is not known), so the card can
+    say whose record is missing beside the market's number for the bout.
     """
     return {
         'status': 'NO_DATA',
         'red': str(red_name), 'blue': str(blue_name),
         'problems': problems,
+        'unmeasured': None if unmeasured is None else [str(n) for n in unmeasured],
         'reason': "; ".join(problems),
         'red_win_prob': None, 'blue_win_prob': None,
         'winner': None, 'win_prob': None, 'confidence': None,
@@ -1481,6 +1485,13 @@ def _check_fighters(red_name, blue_name):
         problems.append(f"SAME FIGHTER: both corners resolve to "
                         f"'{resolved['red'][0]}'.")
     return resolved, problems, warnings
+
+
+def _unmeasured(red_name, blue_name, resolved):
+    """The card names of the corners _check_fighters could not resolve to a
+    usable record: the fighters a refusal is about (none for SAME FIGHTER)."""
+    return [str(name) for corner, name in (('red', red_name), ('blue', blue_name))
+            if corner not in resolved]
 
 
 # ============================================================================
@@ -1553,7 +1564,8 @@ def predict_fight(red_name, blue_name, event_date=None, is_5rnd=False, is_title=
     if problems:
         for msg in problems:
             print(f"    {msg}")
-        return _no_data_result(red_name, blue_name, problems)
+        return _no_data_result(red_name, blue_name, problems,
+                               _unmeasured(red_name, blue_name, resolved))
 
     r_resolved, r = resolved['red']
     b_resolved, b = resolved['blue']
@@ -1594,7 +1606,9 @@ def predict_fight(red_name, blue_name, event_date=None, is_5rnd=False, is_title=
     except _live_rows.NoLiveRow as err:
         problems = [f"NO DATA: {err}"]
         print(f"    {problems[0]}")
-        return _no_data_result(red_name, blue_name, problems)
+        # no live row for the bout: not one fighter's missing record, so the
+        # card says the model made no prediction rather than naming anyone
+        return _no_data_result(red_name, blue_name, problems, unmeasured=[])
     X_pred_s = scaler.transform(X_pred)
     X_pred_swap_s = scaler.transform(X_pred_swap)
 
@@ -2507,7 +2521,8 @@ def predict_fight_prod(red_name, blue_name, event_date=None, is_5rnd=False, is_t
         if verbose:
             for msg in problems:
                 print(f"    {msg}")
-        return _no_data_result(red_name, blue_name, problems)
+        return _no_data_result(red_name, blue_name, problems,
+                               _unmeasured(red_name, blue_name, resolved))
 
     r_resolved, r = resolved['red']
     b_resolved, b = resolved['blue']
@@ -2531,7 +2546,7 @@ def predict_fight_prod(red_name, blue_name, event_date=None, is_5rnd=False, is_t
         problems = [f"NO DATA: {err}"]
         if verbose:
             print(f"    {problems[0]}")
-        return _no_data_result(red_name, blue_name, problems)
+        return _no_data_result(red_name, blue_name, problems, unmeasured=[])
     X_pred = _feat_frame[feature_cols]
     X_pred_winner = _feat_frame[feature_cols_winner]
     X_pred_winner_swap = _feat_frame_swap[feature_cols_winner]
@@ -3803,6 +3818,23 @@ bet_analysis = []
 parlay_candidates = []
 skipped_fights = []
 
+
+def _skipped_odds(name):
+    """A refused bout's price for one corner: the matcher record the card's
+    own fights are priced from, or None. Read only for the card's display of
+    the market's chance (app_export.skipped_market): a refused bout is never
+    a pick, never logged, graded or put in a parlay. A failure here must
+    never cost the card, so it is a missing price with a warning."""
+    if not CURRENT_ODDS:
+        return None
+    try:
+        return match_fighter_to_odds(name, CURRENT_ODDS)
+    except Exception as _err:                                  # noqa: BLE001
+        print(f"::warning::price for refused bout not read ({name}): "
+              f"{type(_err).__name__}: {_err}")
+        return None
+
+
 for i, fight in enumerate(FIGHT_CARD):
     red = fight[0]
     blue = fight[1]
@@ -3816,7 +3848,10 @@ for i, fight in enumerate(FIGHT_CARD):
     if pred.get('status') == 'NO_DATA':
         skipped_fights.append({'fight_num': i + 1, 'matchup': f"{red} vs {blue}",
                                'red': red, 'blue': blue,
-                               'problems': pred['problems']})
+                               'problems': pred['problems'],
+                               'unmeasured': pred.get('unmeasured'),
+                               'red_odds': _skipped_odds(red),
+                               'blue_odds': _skipped_odds(blue)})
         print(f"\nFight {i+1}: {red} vs {blue}")
         for msg in pred['problems']:
             print(f"  {msg}")
@@ -4355,11 +4390,17 @@ _app_card = _app_export.card_payload(
     # it - the reason is usually a misspelling the user can fix.
     # A refused bout still shows both fighters' pro records: for a UFC
     # debutant that record is all there is to go on.
+    # And the market's own chance for each side, from the bout's prices on
+    # file (red_odds/blue_odds), labelled as the market's: for a debutant the
+    # model has no number, and inventing one would be worse than showing
+    # whose number this is. Never logged, graded or put in a parlay.
     skipped=[{'fight': _s.get('matchup'),
               'reason': ' '.join(_s.get('problems') or []) or None,
               'red': _s.get('red'), 'blue': _s.get('blue'),
               'red_form': _form_of(_s.get('red')) if _s.get('red') else None,
-              'blue_form': _form_of(_s.get('blue')) if _s.get('blue') else None}
+              'blue_form': _form_of(_s.get('blue')) if _s.get('blue') else None,
+              'unmeasured': _s.get('unmeasured'),
+              'red_odds': _s.get('red_odds'), 'blue_odds': _s.get('blue_odds')}
              for _s in skipped_fights],
     parlays=_app_export.parlay_payload(parlay_candidates),
     dataset_end=str(ufc_valid['date'].max().date()),

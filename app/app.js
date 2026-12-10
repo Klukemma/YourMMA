@@ -606,6 +606,8 @@ const LEGEND = `<dl class="gloss">
   <dt><span class="factline">Finish 61%</span></dt><dd>The model's call on whether the fight ends early or goes the distance.</dd>
   <dt><span class="last5"><span class="res w">DC</span><span class="res l">K1</span></span></dt><dd>The last five fights, newest first; open a fight for opponents and dates.</dd>
   <dt><b>Market</b></dt><dd>The betting price turned into a chance, with the bookmaker's cut removed.</dd>
+  <dt><b>Edge</b></dt><dd>The model alone minus the market: the model's opinion, not betting value.</dd>
+  <dt><b>Market only</b></dt><dd>A bout the model refused, with the market's chances instead: not a pick, never graded, never in a parlay.</dd>
   <dt><b>Walk-forward</b></dt><dd>Judged only on fights after the ones the model learned from.</dd>
   <dt><b>AUC</b></dt><dd>How often the winner is rated above the loser; 0.50 is a coin toss.</dd>
   <dt><b>Return</b></dt><dd>Profit per unit staked, one unit a bet.</dd>
@@ -752,8 +754,10 @@ function boutRow(f, i) {
           f.win_prob_model < 0.5 ? ` <span class="mini">the model alone would pick ${esc(other)}; the market carries the pick</span>` : ""}</dd>` : ""}
         <dt>Market</dt><dd>${f.market_prob == null ? `<span class="mini">no price</span>`
           : `<span class="num">${pct(f.market_prob, 1)}</span> <span class="mini">the price (${esc(odds(f.odds))}) with the bookmaker's cut removed</span>`}</dd>
+        ${f.model_minus_market != null ? `<dt>Edge</dt><dd><span class="num">${signed(f.model_minus_market * 100, 1)}&nbsp;pts</span> <span class="mini">model alone minus market: the model's opinion, not betting value</span></dd>` : ""}
         ${f.p_fail != null ? `<dt>Doubt</dt><dd><span class="num">${pct(f.p_fail)}</span> <span class="mini">a second model's chance this pick loses; flagged at ${pct(DOUBT_FLAG)}</span></dd>` : ""}
       </dl>
+      ${f.model_minus_market != null && CARD ? fold(CARD.caveats.edge) : ""}
     </div>`;
 
   const forms = formDetail(f.red, f.red_form) + formDetail(f.blue, f.blue_form);
@@ -915,6 +919,30 @@ function parlayTickets(d) {
   </div>`;
 }
 
+// A refused bout's market chances: the betting price with the bookmaker's cut
+// removed, from the engine (skipped_market), labelled as the market's and
+// never the model's - no pick, no bar, no grading, no parlay. A card written
+// before the engine exported it says so; a bout with no usable price shows
+// the engine's reason.
+function marketOnly(s) {
+  const m = s.market;
+  if (m === undefined) {
+    return `<div class="mini">No market chance on this card: it was written before refused bouts
+      carried one; the next engine run adds it.</div>`;
+  }
+  if (!m) return "";
+  const head = `<div class="mini"><b>${esc(m.label || "Market only.")}</b></div>`;
+  if (m.red_prob == null || m.blue_prob == null) {
+    return `${head}<div class="mini">No market chance: ${esc(m.missing_reason || "no price on file")}.</div>`;
+  }
+  const row = (name, p, o, book) => `<dt>${esc(name)}</dt><dd><span class="num">${pct(p, 1)}</span>
+      <span class="mini">market, from ${esc(odds(o))}${book ? ` at ${esc(book)}` : ""}</span></dd>`;
+  return `${head}
+    <dl class="kv">${row(s.red, m.red_prob, m.red_odds, m.red_book)}${row(s.blue, m.blue_prob, m.blue_odds, m.blue_book)}</dl>
+    <div class="mini">The market's number, not a model pick: never graded, never in a parlay.${
+      m.seen ? ` Price seen ${esc(DESK.ago(m.seen))}.` : ""}</div>`;
+}
+
 const BOOT = {};
 let CARD = null;
 BOOT.card = async () => {
@@ -936,6 +964,7 @@ BOOT.card = async () => {
            ${side("b", s.blue, formLine(s.blue_form), null, false)}
          </div>
          <div class="mini">${esc(s.reason)}</div>
+         ${marketOnly(s)}
        </div>`
     : `<div class="mini">${esc(s.fight)} — ${esc(s.reason)}</div>`;
   const skipped = d.skipped?.length
@@ -943,6 +972,7 @@ BOOT.card = async () => {
         <div class="mini">${d.skipped.length} of ${d.fights.length + d.skipped.length} fights: the model
           refuses a fighter it cannot measure rather than guessing.</div>
         ${d.skipped.map(skipRow).join("")}
+        ${d.skipped.some((s) => s.market) ? fold(d.caveats.market_only) : ""}
        </div>` : "";
 
   const about = [d.caveats.intel, d.caveats.simulation].filter(Boolean)
