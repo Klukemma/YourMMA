@@ -126,6 +126,37 @@ def test_a_pick_frozen_at_midnight_stays_frozen_when_its_time_is_confirmed_later
     assert log["picks"]["E0-20261031-arsenal-chelsea"]["pick"] == "H"
 
 
+def test_an_afternoon_run_prices_an_open_model_pick_and_never_a_frozen_one():
+    """Tuesday's prices land in the afternoon. A 19:45 kickoff whose time is
+    confirmed is still open at 18:17: the run logs the priced pick over the
+    model-alone one (first_logged kept). One whose time no second source
+    confirmed closed at 00:00 UK that day: the same run leaves it as it is.
+    From kickoff on, nothing changes either."""
+    log = {"schema": sl.SCHEMA, "picks": {}}
+    alone = dict(market=None, basis="model", price_source=None, kickoff="2026-12-08T19:45:00Z")
+    priced = dict(market={"p_h": 0.47, "p_d": 0.27, "p_a": 0.26}, basis="recalibrated",
+                  price_source="football-data.co.uk", price_kind="pre", pick_prob=0.47, p_h=0.47,
+                  kickoff="2026-12-08T19:45:00Z", freeze_at="2026-12-08T19:45:00Z", time_confirmed=True)
+    open_id, shut_id = "E1-20261208-hull-stoke", "E2-20261208-wigan-bolton"
+    hull = dict(match_id=open_id, league="E1", home="Hull", away="Stoke")
+    wigan = dict(match_id=shut_id, league="E2", home="Wigan", away="Bolton")
+    assert sl.log_pick(log, _match(**alone, **hull, freeze_at="2026-12-08T19:45:00Z", time_confirmed=True),
+                       pd.Timestamp("2026-12-07 09:20"))
+    assert sl.log_pick(log, _match(**alone, **wigan, freeze_at="2026-12-08T00:00:00Z", time_confirmed=False),
+                       pd.Timestamp("2026-12-07 09:20"))
+    first = log["picks"][open_id]["first_logged"]
+    afternoon = pd.Timestamp("2026-12-08 18:17")
+    assert sl.log_pick(log, _match(**dict(priced, **hull)), afternoon)
+    p = log["picks"][open_id]
+    assert p["basis"] == "recalibrated" and p["market"] and p["first_logged"] == first
+    assert p["last_logged"] == "2026-12-08T18:17:00Z"
+    before = dict(log["picks"][shut_id])
+    assert not sl.log_pick(log, _match(**dict(priced, **wigan)), afternoon)
+    assert log["picks"][shut_id] == before and before["basis"] == "model" and before["market"] is None
+    assert not sl.log_pick(log, _match(**dict(priced, **hull, pick="A")), pd.Timestamp("2026-12-08 19:45"))
+    assert log["picks"][open_id]["pick"] == "H" and len(log["picks"]) == 2
+
+
 def test_a_pick_logged_after_the_real_kickoff_is_never_graded():
     """Brought forward to Friday 17:00, which no source had said by the
     Friday 18:00 run: whatever the result, that pick is void."""

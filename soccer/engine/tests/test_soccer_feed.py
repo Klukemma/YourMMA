@@ -463,6 +463,35 @@ def test_an_unmapped_club_is_skipped_with_a_warning():
     assert renamed["home"] == "Arsenal" and renamed["home_name"] == "Arsenal FC" and warnings
 
 
+def test_the_clubs_fixturedownload_renamed_in_december_map_under_both_spellings():
+    """Between the runs of 2026-12-06 03:20 and 16:32 UTC fixturedownload
+    renamed Ligue 1's Troyes and Ligue 2's Guingamp and Reims (feed.json's
+    last_run.unmapped): their matches were skipped, so no second source
+    confirmed their time. Both spellings map, one to one with the club."""
+    renamed = {("F1", "Estac Troyes", "ESTAC Troyes"): "Troyes",
+               ("F2", "EN Avant Guingamp", "En Avant Guingamp"): "Guingamp",
+               ("F2", "Stade DE Reims", "Stade de Reims"): "Reims"}
+    for (league, old, new), club in renamed.items():
+        warnings = []
+        assert sf.fd_club(league, old, log=warnings.append) == sf.fd_club(league, new, log=warnings.append) == club
+        assert not warnings
+        assert sorted(n for n, c in sf.FD_CLUBS[league].items() if c == club) == sorted([old, new])
+    missing = set()
+    rows = sf.parse_fixturedownload([fd("ESTAC Troyes", "Toulouse FC", "2026-12-12 16:00:00Z", number=150, rnd=15)],
+                                    "F1", 2026, request="fixturedownload:F1:2026", seen_at="2026-12-08T13:00:00Z",
+                                    log=lambda *_: None, missing=missing)
+    assert not missing and only(rows)["home"] == "Troyes" and only(rows)["home_name"] == "ESTAC Troyes"
+
+
+@pytest.mark.snapshot
+def test_every_club_the_last_run_could_not_map_from_fixturedownload_maps_now():
+    """last_run.unmapped of the snapshot on file: a club fixturedownload
+    names that the table does not (a rename, a promoted club). Reported,
+    never a gate: the snapshot is whatever the last run fetched."""
+    names = [u.split(":", 2) for u in sf.load()["last_run"].get("unmapped", []) if u.startswith("fixturedownload:")]
+    assert [n for n in names if sf.fd_club(n[1], n[2], log=lambda *_: None) is None] == []
+
+
 def test_an_unknown_or_inconsistent_espn_status_is_never_final():
     warnings = []
     say = lambda **kw: sf.espn_status(kw, log=warnings.append)

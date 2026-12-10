@@ -699,7 +699,15 @@ ESPN_CLUBS = {
 # league: {fixturedownload name: football-data.co.uk name}. The 2025-26 and
 # 2026-27 clubs; fixturedownload renamed one between them (Serie A's "Inter"
 # is "Internazionale" from 2026), so two names may point at one club - within
-# a season the table is one to one.
+# a season the table is one to one. It renamed three more in mid-season,
+# between the runs of 2026-12-06 03:20 and 16:32 UTC (feed.json's
+# last_run.unmapped, from then on): Ligue 1's "Estac Troyes" became "ESTAC
+# Troyes", Ligue 2's "EN Avant Guingamp" "En Avant Guingamp" and "Stade DE
+# Reims" "Stade de Reims". Until mapped, those clubs' matches still to play
+# had no fixturedownload row, so until football-data.co.uk posted one no
+# second source confirmed its time and its pick closed at 00:00 UK
+# (soccer_schedule, CLOSE). Both spellings stay: the 2026-27 samples in
+# tests/fixtures/feeds have the old ones.
 FD_CLUBS = {
     "E0": {
         "Arsenal": "Arsenal", "Aston Villa": "Aston Villa", "Bournemouth": "Bournemouth",
@@ -738,6 +746,7 @@ FD_CLUBS = {
     },
     "F1": {
         "AJ Auxerre": "Auxerre", "AS Monaco": "Monaco", "Angers SCO": "Angers", "Estac Troyes": "Troyes",
+        "ESTAC Troyes": "Troyes",
         "FC Lorient": "Lorient", "FC Metz": "Metz", "FC Nantes": "Nantes", "Havre Athletic Club": "Le Havre",
         "LOSC Lille": "Lille", "Le Mans FC": "Le Mans", "OGC Nice": "Nice", "Olympique Lyonnais": "Lyon",
         "Olympique de Marseille": "Marseille", "Paris FC": "Paris FC", "Paris Saint-Germain": "Paris SG",
@@ -759,10 +768,12 @@ FD_CLUBS = {
     },
     "F2": {
         "AS Nancy Lorraine": "Nancy", "AS Saint-Étienne": "St Etienne", "Clermont Foot 63": "Clermont",
-        "Dijon FCO": "Dijon", "EN Avant Guingamp": "Guingamp", "FC Annecy": "Annecy", "FC Metz": "Metz",
+        "Dijon FCO": "Dijon", "EN Avant Guingamp": "Guingamp", "En Avant Guingamp": "Guingamp",
+        "FC Annecy": "Annecy", "FC Metz": "Metz",
         "FC Nantes": "Nantes", "FC Sochaux-Montbéliard": "Sochaux", "Grenoble Foot 38": "Grenoble",
         "Montpellier Hérault SC": "Montpellier", "Pau FC": "Pau FC", "Red Star FC": "Red Star",
-        "Rodez Aveyron Football": "Rodez", "Stade DE Reims": "Reims", "Stade Lavallois MFC": "Laval",
+        "Rodez Aveyron Football": "Rodez", "Stade DE Reims": "Reims", "Stade de Reims": "Reims",
+        "Stade Lavallois MFC": "Laval",
         "US Boulogne CO": "Boulogne", "USL Dunkerque": "Dunkerque",
     },
     "SC0": {
