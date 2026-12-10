@@ -3474,7 +3474,10 @@ def get_tracking_summary():
     """Get summary of prediction accuracy."""
     history = load_prediction_history()
     summary = history['summary']
-    verified = summary['total'] - summary['pending']
+    # A void row (grade.py: logged after its card, or made for the wrong
+    # fighter) is neither pending nor graded.
+    verified = summary.get('graded',
+                           summary['total'] - summary['pending'] - summary.get('void', 0))
     accuracy = summary['correct'] / verified if verified > 0 else 0
     return {
         'total_predictions': summary['total'],
@@ -3485,22 +3488,33 @@ def get_tracking_summary():
         'accuracy_pct': f"{accuracy*100:.1f}%"
     }
 
+def _market_fetched_at(pred):
+    """When the price a pick was blended with was fetched: the odds cache's
+    time for the line it served (cached_at), the older of the two sides if
+    they differ. None for an unpriced pick or a price with no time on file."""
+    if pred.get('market_prob') is None or not CURRENT_ODDS:
+        return None
+    seen = [(match_fighter_to_odds(name, CURRENT_ODDS) or {}).get('cached_at')
+            for name in (pred['red'], pred['blue'])]
+    seen = [s for s in seen if s]
+    return min(seen) if seen else None
+
+
 def log_card_predictions(predictions_list, event_name, event_date, first_start=None):
-    """Log all predictions for a fight card."""
+    """Log all predictions for a fight card.
+
+    Each row also records what the engine said beside the shipped number -
+    the model alone, the market price and when it was fetched - and a hash
+    of the code that ran (grade.pick_record), so a later check of the model
+    against the market, or of one engine version against another, reads
+    what was logged rather than reconstructing it."""
     logged = 0
+    code_hash = _grade.engine_code_hash()
+    commit = os.environ.get('GITHUB_SHA') or None
     for pred in predictions_list:
-        record = {
-            'fight_id': f"{event_date}_{pred['red']}_{pred['blue']}",
-            'event_name': event_name,
-            'event_date': event_date,
-            'first_start': first_start,
-            'red_corner': pred['red'],
-            'blue_corner': pred['blue'],
-            'predicted_winner': pred['winner'],
-            'win_probability': pred['win_prob'],
-            'confidence': pred['confidence'],
-            'method_predicted': pred.get('method', 'Unknown')
-        }
+        record = _grade.pick_record(pred, event_name, event_date, first_start=first_start,
+                                    market_fetched_at=_market_fetched_at(pred),
+                                    code_hash=code_hash, commit=commit)
         save_prediction(record)
         logged += 1
     print(f"[Tracking] Logged {logged} predictions for {event_name}")

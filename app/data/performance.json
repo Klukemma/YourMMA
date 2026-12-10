@@ -87,9 +87,10 @@
  ],
  "bouts": 8794,
  "dataset_end": "2026-12-05",
- "generated": "2026-12-10T15:31:59Z",
+ "generated": "2026-12-10T15:45:38Z",
  "notes": {
   "leak": "Figures published before 2026-09-18 came from a model that could see each fighter's final career record, which inflated historical accuracy to 78% and backtests to +16.2%. Those numbers were fiction and are not shown here.",
+  "market": "The benchmark is the market's own price, and it is hard to beat. Each engine version's record is shown beside the market's on the same bouts, with an interval on the difference; where that interval spans zero, the picks have not been shown to beat the market, and a segment flagged as a small sample is too small to say either way.",
   "which_number_counts": "The confirm period is 2020 onward. Anything before it was used to choose how the strategies work, so its +6.1% is not a forecast. The confirm number is."
  },
  "parlay_profiles": {
@@ -1288,8 +1289,190 @@
   ]
  },
  "track_record": {
-  "accuracy": 0.6114,
+  "accuracy": 0.6075,
   "accuracy_basis": "unique bouts",
+  "accuracy_scope": "every engine version pooled; see by_engine",
+  "by_engine": {
+   "counted": "one row per bout: its newest pick logged before the card",
+   "difference": "shipped minus market, per bout",
+   "interval": "95%, resampling whole cards, 4000 draws",
+   "market_source": "the last pre-fight price on file for the bout (odds.csv, else the odds cache), margin removed",
+   "small_sample_below": 100,
+   "versions": [
+    {
+     "accuracy": 0.575758,
+     "bouts": 132,
+     "brier": 0.275696,
+     "correct": 76,
+     "key": "leak",
+     "label": "Model alone, before the career-record leak was fixed",
+     "log_loss": 0.774467,
+     "logged_from": null,
+     "logged_to": "2026-09-18",
+     "market": {
+      "bouts": 65,
+      "cards": 8,
+      "difference": {
+       "accuracy": {
+        "high": 0.0,
+        "low": -0.208955,
+        "mean": -0.092308,
+        "reason": null
+       },
+       "brier": {
+        "high": 0.087056,
+        "low": 0.035233,
+        "mean": 0.060387,
+        "reason": null
+       },
+       "log_loss": {
+        "high": 0.202679,
+        "low": 0.084303,
+        "mean": 0.14233,
+        "reason": null
+       }
+      },
+      "market": {
+       "accuracy": 0.661538,
+       "brier": 0.205726,
+       "log_loss": 0.599331
+      },
+      "reason": null,
+      "shipped": {
+       "accuracy": 0.569231,
+       "brier": 0.266112,
+       "log_loss": 0.741661
+      },
+      "small_sample": true,
+      "unpriced": 67
+     },
+     "model_alone": {
+      "accuracy": 0.575758,
+      "basis": "the logged number is the model alone",
+      "bouts": 132,
+      "brier": 0.275696,
+      "log_loss": 0.774467,
+      "reason": null
+     },
+     "small_sample": false
+    },
+    {
+     "accuracy": 0.666667,
+     "bouts": 9,
+     "brier": 0.200637,
+     "correct": 6,
+     "key": "model",
+     "label": "Model alone, leak fixed",
+     "log_loss": 0.58794,
+     "logged_from": "2026-09-18",
+     "logged_to": "2026-10-01",
+     "market": {
+      "bouts": 1,
+      "cards": 1,
+      "difference": {
+       "accuracy": {
+        "high": null,
+        "low": null,
+        "mean": 0.0,
+        "reason": "one card only: no interval can be taken by resampling cards"
+       },
+       "brier": {
+        "high": null,
+        "low": null,
+        "mean": -0.100369,
+        "reason": "one card only: no interval can be taken by resampling cards"
+       },
+       "log_loss": {
+        "high": null,
+        "low": null,
+        "mean": -0.229244,
+        "reason": "one card only: no interval can be taken by resampling cards"
+       }
+      },
+      "market": {
+       "accuracy": 1.0,
+       "brier": 0.162645,
+       "log_loss": 0.516328
+      },
+      "reason": null,
+      "shipped": {
+       "accuracy": 1.0,
+       "brier": 0.062276,
+       "log_loss": 0.287084
+      },
+      "small_sample": true,
+      "unpriced": 8
+     },
+     "model_alone": {
+      "accuracy": 0.666667,
+      "basis": "the logged number is the model alone",
+      "bouts": 9,
+      "brier": 0.200637,
+      "log_loss": 0.58794,
+      "reason": null
+     },
+     "small_sample": true
+    },
+    {
+     "accuracy": 0.657534,
+     "bouts": 73,
+     "brier": 0.235425,
+     "correct": 48,
+     "key": "blend",
+     "label": "Model blended with the market's price",
+     "log_loss": 0.665434,
+     "logged_from": "2026-10-01",
+     "logged_to": null,
+     "market": {
+      "bouts": 60,
+      "cards": 7,
+      "difference": {
+       "accuracy": {
+        "high": 0.048387,
+        "low": 0.0,
+        "mean": 0.016667,
+        "reason": null
+       },
+       "brier": {
+        "high": 0.004246,
+        "low": -0.01694,
+        "mean": -0.00606,
+        "reason": null
+       },
+       "log_loss": {
+        "high": 0.008763,
+        "low": -0.043503,
+        "mean": -0.017266,
+        "reason": null
+       }
+      },
+      "market": {
+       "accuracy": 0.616667,
+       "brier": 0.255282,
+       "log_loss": 0.71311
+      },
+      "reason": null,
+      "shipped": {
+       "accuracy": 0.633333,
+       "brier": 0.249222,
+       "log_loss": 0.695844
+      },
+      "small_sample": true,
+      "unpriced": 13
+     },
+     "model_alone": {
+      "accuracy": null,
+      "basis": null,
+      "bouts": 0,
+      "brier": null,
+      "log_loss": null,
+      "reason": "picks logged before grading asked for it did not record the model's own number (win_prob_model)",
+      "unknown": 73
+     },
+     "small_sample": true
+    }
+   ]
+  },
   "by_event": [
    {
     "correct": 6,
@@ -1310,10 +1493,10 @@
     "graded": 11
    },
    {
-    "correct": 5,
+    "correct": 6,
     "date": "2026-10-31",
     "event": "UFC Fight Night: Moicano vs. Nolan",
-    "graded": 9
+    "graded": 10
    },
    {
     "correct": 10,
@@ -1352,11 +1535,16 @@
     "graded": 7
    }
   ],
-  "correct": 291,
-  "graded": 478,
-  "pending": 93,
+  "correct": 293,
+  "graded": 482,
+  "pending": 46,
   "predictions": 571,
-  "unique_bouts": 211,
-  "upcoming": 10
+  "unique_bouts": 214,
+  "upcoming": 10,
+  "void": 43,
+  "void_reasons": {
+   "logged after the card": 6,
+   "misresolved fighter": 37
+  }
  }
 }
