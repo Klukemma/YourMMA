@@ -124,7 +124,19 @@ EVENT_DATE = "2026-12-12"  # Format: YYYY-MM-DD
 # early prelims with confidence, and The Scrap and StatSniper put some of
 # those bouts a segment lower.
 #
-# Weigh-ins are Friday 2026-12-11 (Las Vegas) and have not been checked yet.
+# Weigh-ins, Friday 2026-12-11 (Las Vegas): all 26 fighters weighed in and
+# no bout changed (Yahoo Sports / MMA Junkie, Sherdog, bet365 News, UFC.com's
+# official results). Oliveira 155.5 and Lopes 156 (the one-pound non-title
+# allowance: the Nevada commission does not recognise the BMF belt). Junior
+# Tafa weighed 221.5 against the 205 light heavyweight limit; the bout with
+# Quentin Pasley (214.5) goes ahead at a 222-lb catchweight and Tafa forfeits
+# 40% of his purse (Sherdog, Heavy, SI) - the engine has no pick on it
+# (Pasley: UFC debut) and keeps the booked division. Green and Gordon made
+# the 165-lb catchweight (164.5 each). Gutierrez and Haddon weighed 136 each:
+# bantamweight, as entered. Wellmaker and Yannis weighed 146 (hottakes;
+# UFC.com's results list the bout at 146): featherweight, so bout 9's
+# division moves from bantamweight to featherweight. Pinas 204.5 and Ewert
+# 206: light heavyweight, as entered.
 # Health news, no card change: Oliveira was cut above the eye less than two
 # weeks out and needed a minor dental procedure (AgentMMA, MMA Mania, MMA
 # Sucka, EssentiallySports); Forbes, Dec. 6: the fight is still on.
@@ -142,11 +154,11 @@ FIGHT_CARD = [
     ("Chase Hooper", "Chris Padilla"),                         # 6 - Lightweight
     ("Chris Gutierrez", "Cody Haddon"),                        # 7 - Bantamweight
     ("Angela Hill", "Shanelle Dyer"),                          # 8 - Women's Strawweight
-    ("Malcolm Wellmaker", "John Yannis"),                      # 9 - Bantamweight (added Dec. 4 on a week's notice)
+    ("Malcolm Wellmaker", "John Yannis"),                      # 9 - Featherweight per the Dec. 11 weigh-in (146; added Dec. 4 on a week's notice)
 
     # Early Preliminary Card
     ("Jacqueline Cavalcanti", "Michelle Montague"),            # 10 - Women's Bantamweight (moved from UFC Qatar)
-    ("Quentin Pasley", "Junior Tafa"),                         # 11 - Light Heavyweight (Pasley: UFC debut)
+    ("Quentin Pasley", "Junior Tafa"),                         # 11 - Light Heavyweight, 222-lb catchweight after Tafa missed (221.5) (Pasley: UFC debut)
     ("Roque Conceicao", "Nilson Rojas"),                       # 12 - Flyweight (Conceicao: UFC debut)
 ]
 
@@ -181,7 +193,7 @@ FIGHT_CONTEXTS = {
     6: {"division": "lightweight"},
     7: {"division": "bantamweight"},
     8: {"division": "women's strawweight"},
-    9: {"division": "bantamweight"},
+    9: {"division": "featherweight"},
     10: {"division": "women's bantamweight"},
     11: {"division": "light heavyweight"},
     12: {"division": "flyweight"},
