@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-10T15:35:42Z",
+ "generated": "2026-12-11T02:45:12Z",
  "leagues": [
   {
    "caveats": [
@@ -13477,8 +13477,8 @@
    "label": "League One (England)",
    "model_through": "2026-12-05",
    "name": "League One",
-   "provisional": 0,
-   "results_through": "2026-12-05",
+   "provisional": 1,
+   "results_through": "2026-12-10",
    "rows": [
     {
      "club": {
@@ -13750,6 +13750,74 @@
     },
     {
      "club": {
+      "bg": "#003090",
+      "code": "LEI",
+      "fg": "#FDBE11",
+      "name": "Leicester City"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-10",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "E2",
+       "opponent": "Sheffield Weds",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-01",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "E2",
+       "opponent": "Cambridge",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-28",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "E2",
+       "opponent": "Mansfield",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-24",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "E2",
+       "opponent": "Blackpool",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "E2",
+       "opponent": "Huddersfield",
+       "result": "W"
+      }
+     ],
+     "ga": 23,
+     "gd": 4,
+     "gf": 27,
+     "lost": 5,
+     "played": 18,
+     "points": 29,
+     "position": 5,
+     "provisional": 1,
+     "rating": 0.014961860496413903,
+     "team": "Leicester",
+     "won": 8
+    },
+    {
+     "club": {
       "bg": "#5B6170",
       "code": "BRA",
       "fg": "#FFFFFF",
@@ -13809,7 +13877,7 @@
      "lost": 3,
      "played": 17,
      "points": 28,
-     "position": 5,
+     "position": 6,
      "provisional": 0,
      "rating": 0.09051745966768077,
      "team": "Bradford",
@@ -13824,6 +13892,16 @@
      },
      "drawn": 6,
      "form": [
+      {
+       "date": "2026-12-10",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "E2",
+       "opponent": "Leicester",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-01",
        "ga": 2,
@@ -13859,25 +13937,16 @@
        "league": "E2",
        "opponent": "Barnsley",
        "result": "W"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 0,
-       "gf": 3,
-       "home": true,
-       "league": "E2",
-       "opponent": "Plymouth",
-       "result": "W"
       }
      ],
-     "ga": 21,
-     "gd": 8,
+     "ga": 23,
+     "gd": 6,
      "gf": 29,
-     "lost": 5,
-     "played": 18,
+     "lost": 6,
+     "played": 19,
      "points": 27,
-     "position": 6,
-     "provisional": 0,
+     "position": 7,
+     "provisional": 1,
      "rating": 0.0551153817848109,
      "team": "Sheffield Weds",
      "won": 7
@@ -13943,7 +14012,7 @@
      "lost": 4,
      "played": 17,
      "points": 27,
-     "position": 7,
+     "position": 8,
      "provisional": 0,
      "rating": -0.02445562116957345,
      "team": "Cambridge",
@@ -14010,78 +14079,11 @@
      "lost": 6,
      "played": 16,
      "points": 26,
-     "position": 8,
+     "position": 9,
      "provisional": 0,
      "rating": -0.040225343115535495,
      "team": "Leyton Orient",
      "won": 8
-    },
-    {
-     "club": {
-      "bg": "#003090",
-      "code": "LEI",
-      "fg": "#FDBE11",
-      "name": "Leicester City"
-     },
-     "drawn": 5,
-     "form": [
-      {
-       "date": "2026-12-01",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "E2",
-       "opponent": "Cambridge",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-28",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "E2",
-       "opponent": "Mansfield",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-24",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "E2",
-       "opponent": "Blackpool",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "E2",
-       "opponent": "Huddersfield",
-       "result": "W"
-      },
-      {
-       "date": "2026-10-31",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "E2",
-       "opponent": "Stevenage",
-       "result": "D"
-      }
-     ],
-     "ga": 23,
-     "gd": 2,
-     "gf": 25,
-     "lost": 5,
-     "played": 17,
-     "points": 26,
-     "position": 9,
-     "provisional": 0,
-     "rating": 0.014961860496413903,
-     "team": "Leicester",
-     "won": 7
     },
     {
      "club": {
