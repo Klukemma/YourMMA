@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T20:58:32Z",
+ "generated": "2026-12-11T02:48:45Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -104,17 +104,13 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_fill",
-    "missing_reason": "No underdog ticket: there is an underdog priced 2.00-4.00 (+100 to +300), but no favourites on other events bring it to 3-5x. The next underdog ticket is on Saturday, Dec 12.",
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Saturday, Dec 12.",
     "next_day": "2026-12-12"
    },
    "cannot_both_win": false,
    "ufc_day": false,
-   "missing": {
-    "OU25": {
-     "no over/under 2.5 price posted": 1
-    }
-   },
+   "missing": {},
    "likeliest_v2": {
     "day": "2026-12-10",
     "kind": "likeliest_v2",
@@ -171,7 +167,7 @@
       "price_source": "average price",
       "american": -147,
       "reason": "Soccer: chance 58%, market 55%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -234,7 +230,7 @@
       "price_source": "average price",
       "american": -147,
       "reason": "Soccer: chance 58%, market 55%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
