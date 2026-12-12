@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T20:50:19Z",
+ "generated": "2026-12-12T23:17:55Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -87,7 +87,7 @@
    "likeliest": {
     "day": "2026-12-12",
     "kind": "likeliest",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "UFC",
@@ -158,7 +158,7 @@
    "underdog": {
     "day": "2026-12-12",
     "kind": "underdog",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "UFC",
@@ -226,13 +226,13 @@
    "ufc_day": true,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 4
+     "no over/under 2.5 price posted": 3
     }
    },
    "likeliest_v2": {
     "day": "2026-12-12",
     "kind": "likeliest_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "UFC",
@@ -329,7 +329,7 @@
    "underdog_v2": {
     "day": "2026-12-12",
     "kind": "underdog_v2",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -344,7 +344,7 @@
       "price_source": "average price",
       "american": 210,
       "reason": "Soccer: chance 30%, market 30%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": true,
       "bet": "1X2",
@@ -368,7 +368,7 @@
       "price_source": "average price",
       "american": -909,
       "reason": "Soccer: chance 88%, market 85%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -389,8 +389,8 @@
     "first_start": "2026-12-12T15:00:00Z",
     "last_start": "2026-12-12T17:30:00Z",
     "built_at": "2026-12-12T04:35:02Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.4410000000000003,
+    "profit": 2.4410000000000003,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -430,7 +430,7 @@
       "price_source": "average price",
       "american": -278,
       "reason": "Soccer: chance 69%, the market's (no-vig)",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "OU25",
@@ -454,7 +454,7 @@
       "price_source": "average price",
       "american": -909,
       "reason": "Soccer: chance 88%, market 85%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -577,7 +577,7 @@
       "price_source": "average price",
       "american": -769,
       "reason": "Soccer: chance 86%, market 82%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -601,7 +601,7 @@
       "price_source": "average price",
       "american": -909,
       "reason": "Soccer: chance 88%, market 85%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -1475,7 +1475,7 @@
   {
    "day": "2026-12-12",
    "kind": "likeliest",
-   "status": "open",
+   "status": "locked",
    "legs": [
     {
      "sport": "UFC",
@@ -2174,25 +2174,14 @@
    ]
   },
   "underdog_v2": {
-   "settled": 17,
-   "won": 4,
-   "units": -1.26,
-   "roi": -0.0741,
-   "implied_roi": -0.1169,
+   "settled": 18,
+   "won": 5,
+   "units": 1.18,
+   "roi": 0.0656,
+   "implied_roi": -0.1168,
    "estimated": 0,
-   "pending": 3,
+   "pending": 2,
    "last": [
-    {
-     "day": "2026-11-28",
-     "status": "lost",
-     "multiplier": 3.1248,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-29",
      "status": "won",
@@ -2293,6 +2282,17 @@
      "profit": -1.0,
      "sports": [
       "NFL",
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-12",
+     "status": "won",
+     "multiplier": 3.441,
+     "paid": 3.4410000000000003,
+     "profit": 2.4410000000000003,
+     "sports": [
       "Soccer"
      ],
      "estimated": false
