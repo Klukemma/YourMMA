@@ -2286,8 +2286,8 @@
    "blend": {
     "2006-2015": {
      "accuracy": 0.5259324168903007,
-     "brier": 0.5849145214407315,
-     "log_loss": 0.9808168979698635,
+     "brier": 0.5849145214414093,
+     "log_loss": 0.9808168979709372,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
@@ -2304,16 +2304,16 @@
    "model": {
     "2006-2015": {
      "accuracy": 0.5205652007229311,
-     "brier": 0.5897579969695496,
-     "log_loss": 0.9878265555926677,
+     "brier": 0.5897579969695463,
+     "log_loss": 0.9878265555926603,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
     },
     "2016-2025": {
      "accuracy": 0.5334522747546833,
-     "brier": 0.5800638617302333,
-     "log_loss": 0.9753568321809263,
+     "brier": 0.5800638617302322,
+     "log_loss": 0.9753568321809251,
      "market_accuracy": 0.5408675289919714,
      "market_log_loss": 0.9651619270661266,
      "matches": 17936
@@ -2594,12 +2594,12 @@
   }
  },
  "basis": "market",
- "generated": "2026-12-11T04:42:49Z",
- "model_through": "2026-12-09",
+ "generated": "2026-12-12T04:31:25Z",
+ "model_through": "2026-12-11",
  "schema": 1,
  "track_record": {
-  "btts_correct": 451,
-  "btts_settled": 790,
+  "btts_correct": 457,
+  "btts_settled": 800,
   "by_basis": {
    "before every league": {
     "btts_correct": 54,
@@ -2613,15 +2613,15 @@
     "settled": 108
    },
    "model": {
-    "btts_correct": 105,
-    "btts_settled": 176,
-    "correct": 112,
+    "btts_correct": 111,
+    "btts_settled": 186,
+    "correct": 118,
     "corrected": 0,
-    "ou_correct": 118,
-    "ou_settled": 219,
-    "pending": 391,
-    "provisional": 0,
-    "settled": 225
+    "ou_correct": 130,
+    "ou_settled": 237,
+    "pending": 250,
+    "provisional": 18,
+    "settled": 243
    },
    "raw": {
     "btts_correct": 83,
@@ -2630,7 +2630,7 @@
     "corrected": 0,
     "ou_correct": 91,
     "ou_settled": 153,
-    "pending": 2,
+    "pending": 40,
     "provisional": 0,
     "settled": 175
    },
@@ -2641,44 +2641,44 @@
     "corrected": 0,
     "ou_correct": 295,
     "ou_settled": 524,
-    "pending": 1,
-    "provisional": 2,
+    "pending": 121,
+    "provisional": 1,
     "settled": 571
    }
   },
   "by_group": {
    "europe": {
-    "btts_correct": 210,
-    "btts_settled": 367,
-    "correct": 290,
+    "btts_correct": 213,
+    "btts_settled": 372,
+    "correct": 294,
     "corrected": 0,
-    "ou_correct": 301,
-    "ou_settled": 525,
-    "pending": 264,
-    "provisional": 1,
-    "settled": 540
+    "ou_correct": 308,
+    "ou_settled": 538,
+    "pending": 265,
+    "provisional": 14,
+    "settled": 553
    },
    "extra": {
     "btts_correct": 109,
-    "btts_settled": 189,
-    "correct": 139,
+    "btts_settled": 190,
+    "correct": 140,
     "corrected": 0,
-    "ou_correct": 107,
-    "ou_settled": 215,
-    "pending": 45,
+    "ou_correct": 108,
+    "ou_settled": 216,
+    "pending": 63,
     "provisional": 1,
-    "settled": 275
+    "settled": 276
    },
    "top": {
-    "btts_correct": 132,
-    "btts_settled": 234,
-    "correct": 146,
+    "btts_correct": 135,
+    "btts_settled": 238,
+    "correct": 147,
     "corrected": 0,
-    "ou_correct": 156,
-    "ou_settled": 264,
-    "pending": 85,
-    "provisional": 0,
-    "settled": 264
+    "ou_correct": 160,
+    "ou_settled": 268,
+    "pending": 83,
+    "provisional": 4,
+    "settled": 268
    }
   },
   "by_league": {
@@ -2695,25 +2695,25 @@
    },
    "AUT": {
     "btts_correct": 11,
-    "btts_settled": 18,
-    "correct": 10,
+    "btts_settled": 19,
+    "correct": 11,
     "corrected": 0,
-    "ou_correct": 10,
-    "ou_settled": 18,
-    "pending": 6,
-    "provisional": 0,
-    "settled": 18
+    "ou_correct": 11,
+    "ou_settled": 19,
+    "pending": 5,
+    "provisional": 1,
+    "settled": 19
    },
    "B1": {
     "btts_correct": 2,
-    "btts_settled": 6,
+    "btts_settled": 7,
     "correct": 9,
     "corrected": 0,
     "ou_correct": 9,
-    "ou_settled": 18,
-    "pending": 18,
-    "provisional": 0,
-    "settled": 18
+    "ou_settled": 19,
+    "pending": 17,
+    "provisional": 1,
+    "settled": 19
    },
    "BRA": {
     "btts_correct": 0,
@@ -2727,26 +2727,26 @@
     "settled": 41
    },
    "D1": {
-    "btts_correct": 28,
-    "btts_settled": 45,
+    "btts_correct": 29,
+    "btts_settled": 46,
     "correct": 25,
     "corrected": 0,
-    "ou_correct": 29,
-    "ou_settled": 45,
-    "pending": 18,
-    "provisional": 0,
-    "settled": 45
+    "ou_correct": 30,
+    "ou_settled": 46,
+    "pending": 17,
+    "provisional": 1,
+    "settled": 46
    },
    "D2": {
-    "btts_correct": 14,
-    "btts_settled": 27,
+    "btts_correct": 16,
+    "btts_settled": 29,
     "correct": 15,
     "corrected": 0,
-    "ou_correct": 17,
-    "ou_settled": 27,
-    "pending": 18,
-    "provisional": 0,
-    "settled": 27
+    "ou_correct": 18,
+    "ou_settled": 29,
+    "pending": 16,
+    "provisional": 2,
+    "settled": 29
    },
    "DNK": {
     "btts_correct": 10,
@@ -2766,20 +2766,20 @@
     "corrected": 0,
     "ou_correct": 29,
     "ou_settled": 60,
-    "pending": 19,
+    "pending": 20,
     "provisional": 0,
     "settled": 60
    },
    "E1": {
     "btts_correct": 32,
-    "btts_settled": 60,
-    "correct": 29,
+    "btts_settled": 61,
+    "correct": 30,
     "corrected": 0,
-    "ou_correct": 29,
-    "ou_settled": 60,
-    "pending": 24,
-    "provisional": 0,
-    "settled": 60
+    "ou_correct": 30,
+    "ou_settled": 61,
+    "pending": 23,
+    "provisional": 1,
+    "settled": 61
    },
    "E2": {
     "btts_correct": 30,
@@ -2815,26 +2815,26 @@
     "settled": 66
    },
    "F1": {
-    "btts_correct": 25,
-    "btts_settled": 45,
+    "btts_correct": 26,
+    "btts_settled": 46,
     "correct": 27,
     "corrected": 0,
-    "ou_correct": 23,
-    "ou_settled": 46,
-    "pending": 9,
-    "provisional": 0,
-    "settled": 46
+    "ou_correct": 24,
+    "ou_settled": 47,
+    "pending": 8,
+    "provisional": 1,
+    "settled": 47
    },
    "F2": {
     "btts_correct": 0,
     "btts_settled": 0,
-    "correct": 10,
+    "correct": 12,
     "corrected": 0,
-    "ou_correct": 6,
-    "ou_settled": 18,
-    "pending": 9,
-    "provisional": 0,
-    "settled": 18
+    "ou_correct": 8,
+    "ou_settled": 23,
+    "pending": 4,
+    "provisional": 5,
+    "settled": 23
    },
    "G1": {
     "btts_correct": 2,
@@ -2848,15 +2848,15 @@
     "settled": 20
    },
    "I1": {
-    "btts_correct": 16,
-    "btts_settled": 32,
-    "correct": 38,
+    "btts_correct": 17,
+    "btts_settled": 33,
+    "correct": 39,
     "corrected": 0,
-    "ou_correct": 39,
-    "ou_settled": 60,
-    "pending": 20,
-    "provisional": 0,
-    "settled": 60
+    "ou_correct": 40,
+    "ou_settled": 61,
+    "pending": 19,
+    "provisional": 1,
+    "settled": 61
    },
    "I2": {
     "btts_correct": 0,
@@ -2888,7 +2888,7 @@
     "ou_correct": 9,
     "ou_settled": 23,
     "pending": 1,
-    "provisional": 1,
+    "provisional": 0,
     "settled": 23
    },
    "N1": {
@@ -2914,15 +2914,15 @@
     "settled": 24
    },
    "P1": {
-    "btts_correct": 10,
-    "btts_settled": 18,
+    "btts_correct": 11,
+    "btts_settled": 19,
     "correct": 9,
     "corrected": 0,
-    "ou_correct": 7,
-    "ou_settled": 18,
-    "pending": 14,
-    "provisional": 0,
-    "settled": 18
+    "ou_correct": 8,
+    "ou_settled": 19,
+    "pending": 15,
+    "provisional": 1,
+    "settled": 19
    },
    "POL": {
     "btts_correct": 0,
@@ -2931,7 +2931,7 @@
     "corrected": 0,
     "ou_correct": 0,
     "ou_settled": 0,
-    "pending": 0,
+    "pending": 7,
     "provisional": 0,
     "settled": 22
    },
@@ -2942,7 +2942,7 @@
     "corrected": 0,
     "ou_correct": 7,
     "ou_settled": 19,
-    "pending": 0,
+    "pending": 6,
     "provisional": 0,
     "settled": 19
    },
@@ -2960,13 +2960,13 @@
    "SC1": {
     "btts_correct": 5,
     "btts_settled": 11,
-    "correct": 11,
+    "correct": 12,
     "corrected": 0,
     "ou_correct": 8,
-    "ou_settled": 14,
-    "pending": 13,
-    "provisional": 0,
-    "settled": 14
+    "ou_settled": 15,
+    "pending": 12,
+    "provisional": 1,
+    "settled": 15
    },
    "SC2": {
     "btts_correct": 8,
@@ -2975,7 +2975,7 @@
     "corrected": 0,
     "ou_correct": 0,
     "ou_settled": 0,
-    "pending": 0,
+    "pending": 5,
     "provisional": 0,
     "settled": 15
    },
@@ -2986,31 +2986,31 @@
     "corrected": 0,
     "ou_correct": 9,
     "ou_settled": 13,
-    "pending": 1,
+    "pending": 6,
     "provisional": 0,
     "settled": 13
    },
    "SP1": {
     "btts_correct": 30,
-    "btts_settled": 52,
+    "btts_settled": 53,
     "correct": 29,
     "corrected": 0,
-    "ou_correct": 36,
-    "ou_settled": 53,
+    "ou_correct": 37,
+    "ou_settled": 54,
     "pending": 19,
-    "provisional": 0,
-    "settled": 53
+    "provisional": 1,
+    "settled": 54
    },
    "SP2": {
     "btts_correct": 0,
     "btts_settled": 0,
     "correct": 27,
     "corrected": 0,
-    "ou_correct": 22,
-    "ou_settled": 46,
+    "ou_correct": 23,
+    "ou_settled": 47,
     "pending": 21,
-    "provisional": 0,
-    "settled": 46
+    "provisional": 1,
+    "settled": 47
    },
    "SWE": {
     "btts_correct": 6,
@@ -3030,7 +3030,7 @@
     "corrected": 0,
     "ou_correct": 10,
     "ou_settled": 18,
-    "pending": 0,
+    "pending": 6,
     "provisional": 0,
     "settled": 18
    },
@@ -3039,11 +3039,11 @@
     "btts_settled": 0,
     "correct": 17,
     "corrected": 0,
-    "ou_correct": 16,
-    "ou_settled": 27,
+    "ou_correct": 17,
+    "ou_settled": 28,
     "pending": 17,
-    "provisional": 0,
-    "settled": 27
+    "provisional": 1,
+    "settled": 28
    },
    "USA": {
     "btts_correct": 14,
@@ -3095,18 +3095,18 @@
     "settled": 276
    },
    {
-    "correct": 30,
+    "correct": 36,
     "label": "Week of Dec 7",
-    "provisional": 2,
-    "settled": 55
+    "provisional": 19,
+    "settled": 73
    }
   ],
-  "correct": 575,
+  "correct": 581,
   "corrected": 0,
-  "ou_correct": 564,
-  "ou_settled": 1004,
-  "pending": 394,
-  "provisional": 2,
-  "settled": 1079
+  "ou_correct": 576,
+  "ou_settled": 1022,
+  "pending": 411,
+  "provisional": 19,
+  "settled": 1097
  }
 }
