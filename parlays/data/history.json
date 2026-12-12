@@ -19656,7 +19656,7 @@
    "day": "2026-12-13",
    "kind": "likeliest",
    "built_at": "2026-12-11T06:00:18Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0056,
    "p": 0.306608,
    "p_market": 0.284305,
@@ -19750,7 +19750,7 @@
    "day": "2026-12-13",
    "kind": "underdog",
    "built_at": "2026-12-11T06:00:18Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0367,
    "p": 0.284643,
    "p_market": 0.290429,
@@ -19834,7 +19834,7 @@
    "day": "2026-12-13",
    "kind": "likeliest_v2",
    "built_at": "2026-12-11T06:00:18Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0056,
    "p": 0.306608,
    "p_market": 0.284305,
@@ -19961,7 +19961,7 @@
    "day": "2026-12-13",
    "kind": "underdog_v2",
    "built_at": "2026-12-11T06:00:18Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0587,
    "p": 0.27716,
    "p_market": 0.289883,
@@ -20071,7 +20071,7 @@
    "day": "2026-12-13",
    "kind": "mixed",
    "built_at": "2026-12-11T06:00:18Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0026,
    "p": 0.313934,
    "p_market": 0.306083,
@@ -20226,7 +20226,7 @@
    "day": "2026-12-12",
    "kind": "underdog",
    "built_at": "2026-12-11T19:37:07Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.528,
    "p": 0.275392,
    "p_market": 0.271956,
@@ -20293,7 +20293,7 @@
    "day": "2026-12-12",
    "kind": "likeliest_v2",
    "built_at": "2026-12-11T19:37:07Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.1561,
    "p": 0.319898,
    "p_market": 0.299258,
@@ -20397,7 +20397,7 @@
    "day": "2026-12-12",
    "kind": "underdog_v2",
    "built_at": "2026-12-11T19:37:07Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.62,
    "p": 0.236189,
    "p_market": 0.2075,
@@ -20483,7 +20483,7 @@
    "day": "2026-12-12",
    "kind": "mixed",
    "built_at": "2026-12-11T19:37:07Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0219,
    "p": 0.287306,
    "p_market": 0.270365,
@@ -20563,7 +20563,7 @@
    "day": "2026-12-12",
    "kind": "props",
    "built_at": "2026-12-11T19:37:07Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.8559,
    "p": 0.22504,
    "p_market": 0.211723,
@@ -20677,6 +20677,1344 @@
     ],
     "price_key": "decimal"
    },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-12",
+   "kind": "underdog",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.528,
+   "p": 0.275392,
+   "p_market": 0.271956,
+   "first_start": "2026-12-12T22:15:00Z",
+   "last_start": "2026-12-12T22:15:00Z",
+   "sports": [
+    "UFC"
+   ],
+   "legs": [
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Alex Pereira:Sergei Pavlovich",
+     "event": "Alex Pereira vs Sergei Pavlovich",
+     "pick": "Alex Pereira",
+     "opponent": "Sergei Pavlovich",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 2.52,
+     "p": 0.37866500000000003,
+     "p_model": 0.363549,
+     "p_market": 0.38167945674160775,
+     "names": {
+      "red": "Alex Pereira",
+      "blue": "Sergei Pavlovich",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "median of 5 books",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Angela Hill:Shanelle Dyer",
+     "event": "Angela Hill vs Shanelle Dyer",
+     "pick": "Shanelle Dyer",
+     "opponent": "Angela Hill",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.4,
+     "p": 0.727271,
+     "p_model": 0.771506,
+     "p_market": 0.7125256673511293,
+     "names": {
+      "red": "Angela Hill",
+      "blue": "Shanelle Dyer",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "UFC:2026-12-12:Alex Pereira:Sergei Pavlovich",
+    "pick": "Alex Pereira",
+    "lot_key": "alex pereira|sergei pavlovich",
+    "rank": 0,
+    "candidates": 21,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-12",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.1457,
+   "p": 0.31561,
+   "p_market": 0.272791,
+   "first_start": "2026-12-12T17:30:00Z",
+   "last_start": "2026-12-12T22:15:00Z",
+   "sports": [
+    "Soccer",
+    "UFC"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261212-malaga-barcelona",
+     "event": "M\u00e1laga v Barcelona",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-12-12T17:30:00Z",
+     "decimal": 1.11,
+     "p": 0.8848541725815071,
+     "p_model": null,
+     "p_market": 0.8509907517930829,
+     "names": {
+      "match_id": "SP1-20261212-malaga-barcelona",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261212-betis-santander",
+     "event": "Real Betis v Racing Santander",
+     "pick": "Real Betis",
+     "opponent": "SP1",
+     "kickoff": "2026-12-12T20:00:00Z",
+     "decimal": 1.42,
+     "p": 0.6927780533337492,
+     "p_model": null,
+     "p_market": 0.6601595207471925,
+     "names": {
+      "match_id": "SP1-20261212-betis-santander",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Angela Hill:Shanelle Dyer",
+     "event": "Angela Hill vs Shanelle Dyer",
+     "pick": "Shanelle Dyer",
+     "opponent": "Angela Hill",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.4,
+     "p": 0.727271,
+     "p_model": 0.771506,
+     "p_market": 0.7125256673511293,
+     "names": {
+      "red": "Angela Hill",
+      "blue": "Shanelle Dyer",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Brandon Moreno:Charles Johnson",
+     "event": "Brandon Moreno vs Charles Johnson",
+     "pick": "Brandon Moreno",
+     "opponent": "Charles Johnson",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.425532,
+     "p": 0.707928,
+     "p_model": 0.787261,
+     "p_market": 0.6814832292563208,
+     "names": {
+      "red": "Brandon Moreno",
+      "blue": "Charles Johnson",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-12",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.441,
+   "p": 0.26716,
+   "p_market": 0.256936,
+   "first_start": "2026-12-12T15:00:00Z",
+   "last_start": "2026-12-12T17:30:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E1-20261212-blackburn-derby",
+     "event": "Blackburn v Derby",
+     "pick": "Derby",
+     "opponent": "E1",
+     "kickoff": "2026-12-12T15:00:00Z",
+     "decimal": 3.1,
+     "p": 0.30192577765581363,
+     "p_model": null,
+     "p_market": 0.30192577765581363,
+     "names": {
+      "match_id": "E1-20261212-blackburn-derby",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "E1-20261212-blackburn-derby",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261212-malaga-barcelona",
+     "event": "M\u00e1laga v Barcelona",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-12-12T17:30:00Z",
+     "decimal": 1.11,
+     "p": 0.8848541725815071,
+     "p_model": null,
+     "p_market": 0.8509907517930829,
+     "names": {
+      "match_id": "SP1-20261212-malaga-barcelona",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E1-20261212-blackburn-derby",
+    "pick": "Derby",
+    "lot_key": "E1-20261212-blackburn-derby",
+    "rank": 0,
+    "candidates": 44,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-12",
+   "kind": "mixed",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.0128,
+   "p": 0.313792,
+   "p_market": 0.28462,
+   "first_start": "2026-12-12T14:30:00Z",
+   "last_start": "2026-12-12T22:15:00Z",
+   "sports": [
+    "Soccer",
+    "UFC"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:D1-20261212-stuttgart-unionberlin",
+     "event": "Stuttgart v Union Berlin",
+     "pick": "Over 2.5 goals",
+     "opponent": "D1",
+     "kickoff": "2026-12-12T14:30:00Z",
+     "decimal": 1.36,
+     "p": 0.688787185354691,
+     "p_model": null,
+     "p_market": 0.688787185354691,
+     "names": {
+      "match_id": "D1-20261212-stuttgart-unionberlin",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261212-malaga-barcelona",
+     "event": "M\u00e1laga v Barcelona",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-12-12T17:30:00Z",
+     "decimal": 1.11,
+     "p": 0.8848541725815071,
+     "p_model": null,
+     "p_market": 0.8509907517930829,
+     "names": {
+      "match_id": "SP1-20261212-malaga-barcelona",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Angela Hill:Shanelle Dyer",
+     "event": "Angela Hill vs Shanelle Dyer",
+     "pick": "Shanelle Dyer",
+     "opponent": "Angela Hill",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.4,
+     "p": 0.727271,
+     "p_model": 0.771506,
+     "p_market": 0.7125256673511293,
+     "names": {
+      "red": "Angela Hill",
+      "blue": "Shanelle Dyer",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Brandon Moreno:Charles Johnson",
+     "event": "Brandon Moreno vs Charles Johnson",
+     "pick": "Brandon Moreno",
+     "opponent": "Charles Johnson",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.425532,
+     "p": 0.707928,
+     "p_model": 0.787261,
+     "p_market": 0.6814832292563208,
+     "names": {
+      "red": "Brandon Moreno",
+      "blue": "Charles Johnson",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-12",
+   "kind": "props",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.6984,
+   "p": 0.23573,
+   "p_market": 0.197442,
+   "first_start": "2026-12-12T16:00:00Z",
+   "last_start": "2026-12-12T22:15:00Z",
+   "sports": [
+    "Soccer",
+    "UFC"
+   ],
+   "legs": [
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Brandon Moreno:Charles Johnson",
+     "event": "Brandon Moreno vs Charles Johnson",
+     "pick": "Brandon Moreno by Decision",
+     "opponent": "Charles Johnson",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 2.106147,
+     "p": 0.428407,
+     "p_model": null,
+     "p_market": 0.39755,
+     "names": {
+      "red": "Brandon Moreno",
+      "blue": "Charles Johnson",
+      "event_date": "2026-12-12",
+      "corner": "red",
+      "type": "Decision"
+     },
+     "price_source": "estimated",
+     "dog": null,
+     "bet": "METHOD",
+     "bet_detail": "Decision",
+     "estimated": true,
+     "est_decimal": 2.106147,
+     "error_pct": 16.4,
+     "lot_key": "brandon moreno|charles johnson|brandon moreno|Decision",
+     "moneyline_source": "median of 6 books",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:T1-20261212-eyupspor-galatasaray",
+     "event": "Eyupspor v Galatasaray",
+     "pick": "Galatasaray",
+     "opponent": "T1",
+     "kickoff": "2026-12-12T16:00:00Z",
+     "decimal": 1.13,
+     "p": 0.8550481203415574,
+     "p_model": null,
+     "p_market": 0.8190730497256608,
+     "names": {
+      "match_id": "T1-20261212-eyupspor-galatasaray",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261212-malaga-barcelona",
+     "event": "M\u00e1laga v Barcelona",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-12-12T17:30:00Z",
+     "decimal": 1.11,
+     "p": 0.8848541725815071,
+     "p_model": null,
+     "p_market": 0.8509907517930829,
+     "names": {
+      "match_id": "SP1-20261212-malaga-barcelona",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Angela Hill:Shanelle Dyer",
+     "event": "Angela Hill vs Shanelle Dyer",
+     "pick": "Shanelle Dyer",
+     "opponent": "Angela Hill",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.4,
+     "p": 0.727271,
+     "p_model": 0.771506,
+     "p_market": 0.7125256673511293,
+     "names": {
+      "red": "Angela Hill",
+      "blue": "Shanelle Dyer",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "METHOD"
+   ],
+   "estimated": true,
+   "props": {
+    "key": "UFC:2026-12-12:Brandon Moreno:Charles Johnson",
+    "pick": "Brandon Moreno by Decision",
+    "lot_key": "brandon moreno|charles johnson|brandon moreno|Decision",
+    "rank": 1,
+    "candidates": 19,
+    "salt": "sameday-props-v1",
+    "version": 2,
+    "band": [
+     3.6,
+     4.2
+    ],
+    "price_key": "decimal"
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-13",
+   "kind": "likeliest",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.0224,
+   "p": 0.315182,
+   "p_market": 0.280745,
+   "first_start": "2026-12-13T14:00:00Z",
+   "last_start": "2026-12-13T18:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261213-inter-torino",
+     "event": "Inter v Torino",
+     "pick": "Inter",
+     "opponent": "I1",
+     "kickoff": "2026-12-13T14:00:00Z",
+     "decimal": 1.23,
+     "p": 0.7997257032376488,
+     "p_model": null,
+     "p_market": 0.7638475704774047,
+     "names": {
+      "match_id": "I1-20261213-inter-torino",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261213-sociedad-getafe",
+     "event": "Real Sociedad v Getafe",
+     "pick": "Real Sociedad",
+     "opponent": "SP1",
+     "kickoff": "2026-12-13T17:30:00Z",
+     "decimal": 1.53,
+     "p": 0.641299982336394,
+     "p_model": null,
+     "p_market": 0.6134045284337332,
+     "names": {
+      "match_id": "SP1-20261213-sociedad-getafe",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_HOU_WAS",
+     "event": "HOU @ WAS",
+     "pick": "HOU",
+     "opponent": "WAS",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "decimal": 1.606060606060606,
+     "p": 0.614552,
+     "p_model": 0.538586,
+     "p_market": 0.599182,
+     "names": {
+      "game_id": "2026_14_HOU_WAS",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-13",
+   "kind": "underdog",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.1309,
+   "p": 0.289033,
+   "p_market": 0.287626,
+   "first_start": "2026-12-13T13:00:00Z",
+   "last_start": "2026-12-13T18:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_HOU_WAS",
+     "event": "HOU @ WAS",
+     "pick": "WAS",
+     "opponent": "HOU",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "decimal": 2.3899999999999997,
+     "p": 0.385448,
+     "p_model": 0.461414,
+     "p_market": 0.4019109729278835,
+     "names": {
+      "game_id": "2026_14_HOU_WAS",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261213-athmadrid-valencia",
+     "event": "Atl\u00e9tico Madrid v Valencia",
+     "pick": "Atl\u00e9tico Madrid",
+     "opponent": "SP1",
+     "kickoff": "2026-12-13T13:00:00Z",
+     "decimal": 1.31,
+     "p": 0.7498634350658102,
+     "p_model": null,
+     "p_market": 0.7156459537860438,
+     "names": {
+      "match_id": "SP1-20261213-athmadrid-valencia",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_14_HOU_WAS",
+    "pick": "WAS",
+    "lot_key": "2026_14_HOU_WAS",
+    "rank": 0,
+    "candidates": 22,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-13",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "none",
+   "multiplier": null,
+   "legs": [],
+   "none_reason": "no_fit",
+   "version": 2
+  },
+  {
+   "day": "2026-12-13",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.9918,
+   "p": 0.21277,
+   "p_market": 0.221396,
+   "first_start": "2026-12-13T13:00:00Z",
+   "last_start": "2026-12-13T18:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:T1-20261213-goztep-konyaspor",
+     "event": "Goztep v Konyaspor",
+     "pick": "Konyaspor",
+     "opponent": "T1",
+     "kickoff": "2026-12-13T13:00:00Z",
+     "decimal": 3.77,
+     "p": 0.2315518716870636,
+     "p_model": null,
+     "p_market": 0.24382813796015626,
+     "names": {
+      "match_id": "T1-20261213-goztep-konyaspor",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "T1-20261213-goztep-konyaspor",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_CHI_MIA",
+     "event": "CHI @ MIA",
+     "pick": "CHI",
+     "opponent": "MIA",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "decimal": 1.0588235294117647,
+     "p": 0.918887,
+     "p_model": 0.830849,
+     "p_market": 0.907999,
+     "names": {
+      "game_id": "2026_14_CHI_MIA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:T1-20261213-goztep-konyaspor",
+    "pick": "Konyaspor",
+    "lot_key": "T1-20261213-goztep-konyaspor",
+    "rank": 0,
+    "candidates": 55,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-13",
+   "kind": "mixed",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.0051,
+   "p": 0.270018,
+   "p_market": 0.22536,
+   "first_start": "2026-12-13T14:00:00Z",
+   "last_start": "2026-12-13T20:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261213-inter-torino",
+     "event": "Inter v Torino",
+     "pick": "Inter",
+     "opponent": "I1",
+     "kickoff": "2026-12-13T14:00:00Z",
+     "decimal": 1.23,
+     "p": 0.7997257032376488,
+     "p_model": null,
+     "p_market": 0.7638475704774047,
+     "names": {
+      "match_id": "I1-20261213-inter-torino",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:B1-20261213-clubbrugge-westerlo",
+     "event": "Club Brugge v Westerlo",
+     "pick": "Club Brugge",
+     "opponent": "B1",
+     "kickoff": "2026-12-13T15:00:00Z",
+     "decimal": 1.19,
+     "p": 0.8156150581468591,
+     "p_model": null,
+     "p_market": 0.7792611591803164,
+     "names": {
+      "match_id": "B1-20261213-clubbrugge-westerlo",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:N1-20261213-azalkmaar-nijmegen",
+     "event": "AZ Alkmaar v Nijmegen",
+     "pick": "Over 2.5 goals",
+     "opponent": "N1",
+     "kickoff": "2026-12-13T15:45:00Z",
+     "decimal": 1.34,
+     "p": 0.6954545454545454,
+     "p_model": null,
+     "p_market": 0.6954545454545454,
+     "names": {
+      "match_id": "N1-20261213-azalkmaar-nijmegen",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_TEN_DET",
+     "event": "TEN @ DET",
+     "pick": "DET",
+     "opponent": "TEN",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "decimal": 1.2,
+     "p": 0.80366,
+     "p_model": 0.871564,
+     "p_market": 0.795839,
+     "names": {
+      "game_id": "2026_14_TEN_DET",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261213-realmadrid-osasuna",
+     "event": "Real Madrid v Osasuna",
+     "pick": "Real Madrid",
+     "opponent": "SP1",
+     "kickoff": "2026-12-13T20:00:00Z",
+     "decimal": 1.12,
+     "p": 0.871162067327575,
+     "p_model": null,
+     "p_market": 0.837991420965762,
+     "names": {
+      "match_id": "SP1-20261213-realmadrid-osasuna",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:P1-20261213-porto-estrela",
+     "event": "Porto v Estrela",
+     "pick": "Porto",
+     "opponent": "P1",
+     "kickoff": "2026-12-13T20:30:00Z",
+     "decimal": 1.14,
+     "p": 0.8502102737662347,
+     "p_model": null,
+     "p_market": 0.8163079848655259,
+     "names": {
+      "match_id": "P1-20261213-porto-estrela",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-14",
+   "kind": "likeliest",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.1146,
+   "p": 0.305475,
+   "p_market": 0.282259,
+   "first_start": "2026-12-14T17:30:00Z",
+   "last_start": "2026-12-14T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261214-atalanta-genoa",
+     "event": "Atalanta v Genoa",
+     "pick": "Atalanta",
+     "opponent": "I1",
+     "kickoff": "2026-12-14T17:30:00Z",
+     "decimal": 1.79,
+     "p": 0.5431825306774577,
+     "p_model": null,
+     "p_market": 0.524254892527562,
+     "names": {
+      "match_id": "I1-20261214-atalanta-genoa",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261214-hull-tottenham",
+     "event": "Hull City v Tottenham Hotspur",
+     "pick": "Tottenham Hotspur",
+     "opponent": "E0",
+     "kickoff": "2026-12-14T20:00:00Z",
+     "decimal": 1.74,
+     "p": 0.5623802041066677,
+     "p_model": null,
+     "p_market": 0.538400318344608,
+     "names": {
+      "match_id": "E0-20261214-hull-tottenham",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-14",
+   "kind": "underdog",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.7333,
+   "p": 0.237558,
+   "p_market": 0.24147,
+   "first_start": "2026-12-14T20:00:00Z",
+   "last_start": "2026-12-15T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261214-espanol-celta",
+     "event": "Espanyol v Celta Vigo",
+     "pick": "Celta Vigo",
+     "opponent": "SP1",
+     "kickoff": "2026-12-14T20:00:00Z",
+     "decimal": 2.8,
+     "p": 0.33292089656504753,
+     "p_model": null,
+     "p_market": 0.3347921225382932,
+     "names": {
+      "match_id": "SP1-20261214-espanol-celta",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_PIT_JAX",
+     "event": "PIT @ JAX",
+     "pick": "JAX",
+     "opponent": "PIT",
+     "kickoff": "2026-12-15T01:15:00Z",
+     "decimal": 1.3333333333333333,
+     "p": 0.713557,
+     "p_model": 0.676515,
+     "p_market": 0.721254,
+     "names": {
+      "game_id": "2026_14_PIT_JAX",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:SP1-20261214-espanol-celta",
+    "pick": "Celta Vigo",
+    "lot_key": "SP1-20261214-espanol-celta",
+    "rank": 0,
+    "candidates": 2,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-14",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.1146,
+   "p": 0.305475,
+   "p_market": 0.282259,
+   "first_start": "2026-12-14T17:30:00Z",
+   "last_start": "2026-12-14T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261214-atalanta-genoa",
+     "event": "Atalanta v Genoa",
+     "pick": "Atalanta",
+     "opponent": "I1",
+     "kickoff": "2026-12-14T17:30:00Z",
+     "decimal": 1.79,
+     "p": 0.5431825306774577,
+     "p_model": null,
+     "p_market": 0.524254892527562,
+     "names": {
+      "match_id": "I1-20261214-atalanta-genoa",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261214-hull-tottenham",
+     "event": "Hull City v Tottenham Hotspur",
+     "pick": "Tottenham Hotspur",
+     "opponent": "E0",
+     "kickoff": "2026-12-14T20:00:00Z",
+     "decimal": 1.74,
+     "p": 0.5623802041066677,
+     "p_model": null,
+     "p_market": 0.538400318344608,
+     "names": {
+      "match_id": "E0-20261214-hull-tottenham",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-14",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.76,
+   "p": 0.228691,
+   "p_market": 0.23348,
+   "first_start": "2026-12-14T19:30:00Z",
+   "last_start": "2026-12-15T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP2-20261214-eldense-andorra",
+     "event": "Eldense v Andorra",
+     "pick": "Andorra",
+     "opponent": "SP2",
+     "kickoff": "2026-12-14T19:30:00Z",
+     "decimal": 2.82,
+     "p": 0.3204946058534878,
+     "p_model": null,
+     "p_market": 0.32371461282264774,
+     "names": {
+      "match_id": "SP2-20261214-eldense-andorra",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "SP2-20261214-eldense-andorra",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_PIT_JAX",
+     "event": "PIT @ JAX",
+     "pick": "JAX",
+     "opponent": "PIT",
+     "kickoff": "2026-12-15T01:15:00Z",
+     "decimal": 1.3333333333333333,
+     "p": 0.713557,
+     "p_model": 0.676515,
+     "p_market": 0.721254,
+     "names": {
+      "game_id": "2026_14_PIT_JAX",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:SP2-20261214-eldense-andorra",
+    "pick": "Andorra",
+    "lot_key": "SP2-20261214-eldense-andorra",
+    "rank": 0,
+    "candidates": 7,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-14",
+   "kind": "mixed",
+   "built_at": "2026-12-12T04:35:02Z",
+   "status": "pending",
+   "multiplier": 3.0072,
+   "p": 0.302405,
+   "p_market": 0.291867,
+   "first_start": "2026-12-14T17:30:00Z",
+   "last_start": "2026-12-14T19:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261214-atalanta-genoa",
+     "event": "Atalanta v Genoa",
+     "pick": "Atalanta",
+     "opponent": "I1",
+     "kickoff": "2026-12-14T17:30:00Z",
+     "decimal": 1.79,
+     "p": 0.5431825306774577,
+     "p_model": null,
+     "p_market": 0.524254892527562,
+     "names": {
+      "match_id": "I1-20261214-atalanta-genoa",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261214-juventus-monza",
+     "event": "Juventus v Monza",
+     "pick": "Over 2.5 goals",
+     "opponent": "I1",
+     "kickoff": "2026-12-14T19:45:00Z",
+     "decimal": 1.68,
+     "p": 0.5567282321899736,
+     "p_model": null,
+     "p_market": 0.5567282321899736,
+     "names": {
+      "match_id": "I1-20261214-juventus-monza",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
    "paid": null,
    "profit": null
   }
