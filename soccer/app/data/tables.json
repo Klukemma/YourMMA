@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-12T06:55:40Z",
+ "generated": "2026-12-12T07:13:11Z",
  "leagues": [
   {
    "caveats": [
@@ -34812,7 +34812,7 @@
    "label": "J1 League",
    "model_through": "2026-12-06",
    "name": "J1 League",
-   "provisional": 1,
+   "provisional": 2,
    "results_through": "2026-12-12",
    "rows": [
     {
@@ -35027,6 +35027,16 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-12-12",
+       "ga": 3,
+       "gf": 2,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Shimizu S-Pulse",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-06",
        "ga": 0,
        "gf": 1,
@@ -35061,25 +35071,16 @@
        "league": "JPN",
        "opponent": "Urawa Reds",
        "result": "D"
-      },
-      {
-       "date": "2026-10-31",
-       "ga": 1,
-       "gf": 3,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Nagoya Grampus",
-       "result": "W"
       }
      ],
-     "ga": 17,
-     "gd": 11,
-     "gf": 28,
-     "lost": 4,
-     "played": 17,
+     "ga": 20,
+     "gd": 10,
+     "gf": 30,
+     "lost": 5,
+     "played": 18,
      "points": 33,
      "position": 4,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.42169673840218347,
      "team": "Vissel Kobe",
      "won": 10
@@ -35623,6 +35624,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "SHI",
+      "fg": "#FFFFFF",
+      "name": "Shimizu S-Pulse"
+     },
+     "drawn": 4,
+     "form": [
+      {
+       "date": "2026-12-12",
+       "ga": 2,
+       "gf": 3,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Vissel Kobe",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 2,
+       "gf": 2,
+       "home": false,
+       "league": "JPN",
+       "opponent": "V-Varen Nagasaki",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-28",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Urawa Reds",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-25",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Okayama",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-20",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Kashima Antlers",
+       "result": "D"
+      }
+     ],
+     "ga": 30,
+     "gd": -13,
+     "gf": 17,
+     "lost": 9,
+     "played": 19,
+     "points": 22,
+     "position": 13,
+     "provisional": 1,
+     "rating": -0.41726977446715896,
+     "team": "Shimizu S-Pulse",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "CHI",
       "fg": "#FFFFFF",
       "name": "Chiba"
@@ -35681,7 +35750,7 @@
      "lost": 9,
      "played": 18,
      "points": 19,
-     "position": 13,
+     "position": 14,
      "provisional": 0,
      "rating": -0.3164577312742496,
      "team": "Chiba",
@@ -35748,77 +35817,10 @@
      "lost": 9,
      "played": 18,
      "points": 19,
-     "position": 14,
+     "position": 15,
      "provisional": 0,
      "rating": -0.3375762257392435,
      "team": "Mito",
-     "won": 5
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "SHI",
-      "fg": "#FFFFFF",
-      "name": "Shimizu S-Pulse"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-12-05",
-       "ga": 2,
-       "gf": 2,
-       "home": false,
-       "league": "JPN",
-       "opponent": "V-Varen Nagasaki",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-28",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Urawa Reds",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-25",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Okayama",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-20",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Kashima Antlers",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 1,
-       "gf": 0,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Verdy",
-       "result": "L"
-      }
-     ],
-     "ga": 28,
-     "gd": -14,
-     "gf": 14,
-     "lost": 9,
-     "played": 18,
-     "points": 19,
-     "position": 15,
-     "provisional": 0,
-     "rating": -0.41726977446715896,
-     "team": "Shimizu S-Pulse",
      "won": 5
     },
     {
