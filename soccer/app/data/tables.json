@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-12T08:30:44Z",
+ "generated": "2026-12-12T08:59:32Z",
  "leagues": [
   {
    "caveats": [
@@ -34812,7 +34812,7 @@
    "label": "J1 League",
    "model_through": "2026-12-06",
    "name": "J1 League",
-   "provisional": 2,
+   "provisional": 3,
    "results_through": "2026-12-12",
    "rows": [
     {
@@ -35692,6 +35692,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "GAM",
+      "fg": "#FFFFFF",
+      "name": "Gamba Osaka"
+     },
+     "drawn": 7,
+     "form": [
+      {
+       "date": "2026-12-12",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Verdy",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-06",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Yokohama F. Marinos",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Kawasaki Frontale",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Okayama",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "ga": 3,
+       "gf": 2,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Cerezo Osaka",
+       "result": "L"
+      }
+     ],
+     "ga": 26,
+     "gd": -7,
+     "gf": 19,
+     "lost": 7,
+     "played": 18,
+     "points": 19,
+     "position": 14,
+     "provisional": 1,
+     "rating": -0.13427095187920401,
+     "team": "Gamba Osaka",
+     "won": 4
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "CHI",
       "fg": "#FFFFFF",
       "name": "Chiba"
@@ -35750,7 +35818,7 @@
      "lost": 9,
      "played": 18,
      "points": 19,
-     "position": 14,
+     "position": 15,
      "provisional": 0,
      "rating": -0.3164577312742496,
      "team": "Chiba",
@@ -35817,7 +35885,7 @@
      "lost": 9,
      "played": 18,
      "points": 19,
-     "position": 15,
+     "position": 16,
      "provisional": 0,
      "rating": -0.3375762257392435,
      "team": "Mito",
@@ -35885,7 +35953,7 @@
      "lost": 8,
      "played": 19,
      "points": 19,
-     "position": 16,
+     "position": 17,
      "provisional": 1,
      "rating": -0.35592572068822403,
      "team": "Cerezo Osaka",
@@ -35900,6 +35968,16 @@
      },
      "drawn": 6,
      "form": [
+      {
+       "date": "2026-12-12",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Gamba Osaka",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-05",
        "ga": 0,
@@ -35935,95 +36013,19 @@
        "league": "JPN",
        "opponent": "Nagoya Grampus",
        "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Shimizu S-Pulse",
-       "result": "W"
       }
      ],
-     "ga": 27,
-     "gd": -13,
+     "ga": 28,
+     "gd": -14,
      "gf": 14,
-     "lost": 8,
-     "played": 18,
+     "lost": 9,
+     "played": 19,
      "points": 18,
-     "position": 17,
-     "provisional": 0,
+     "position": 18,
+     "provisional": 1,
      "rating": -0.3974926704859232,
      "team": "Verdy",
      "won": 4
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "GAM",
-      "fg": "#FFFFFF",
-      "name": "Gamba Osaka"
-     },
-     "drawn": 7,
-     "form": [
-      {
-       "date": "2026-12-06",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Yokohama F. Marinos",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-29",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Kawasaki Frontale",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 0,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Okayama",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 3,
-       "gf": 2,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Cerezo Osaka",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Machida",
-       "result": "D"
-      }
-     ],
-     "ga": 26,
-     "gd": -8,
-     "gf": 18,
-     "lost": 7,
-     "played": 17,
-     "points": 16,
-     "position": 18,
-     "provisional": 0,
-     "rating": -0.13427095187920401,
-     "team": "Gamba Osaka",
-     "won": 3
     },
     {
      "club": {
