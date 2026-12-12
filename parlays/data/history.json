@@ -22100,7 +22100,7 @@
    "day": "2026-12-12",
    "kind": "underdog",
    "built_at": "2026-12-12T17:05:49Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.1122,
    "p": 0.280762,
    "p_market": 0.299105,
@@ -22264,6 +22264,73 @@
     "1X2"
    ],
    "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-12",
+   "kind": "underdog",
+   "built_at": "2026-12-12T20:50:19Z",
+   "status": "pending",
+   "multiplier": 3.1122,
+   "p": 0.280762,
+   "p_market": 0.299105,
+   "first_start": "2026-12-12T22:15:00Z",
+   "last_start": "2026-12-12T22:15:00Z",
+   "sports": [
+    "UFC"
+   ],
+   "legs": [
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Alex Pereira:Sergei Pavlovich",
+     "event": "Alex Pereira vs Sergei Pavlovich",
+     "pick": "Alex Pereira",
+     "opponent": "Sergei Pavlovich",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 2.45,
+     "p": 0.38083599999999995,
+     "p_model": 0.363549,
+     "p_market": 0.3897840383444766,
+     "names": {
+      "red": "Alex Pereira",
+      "blue": "Sergei Pavlovich",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "median of 5 books",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "UFC",
+     "key": "UFC:2026-12-12:Chris Gutierrez:Cody Haddon",
+     "event": "Chris Gutierrez vs Cody Haddon",
+     "pick": "Cody Haddon",
+     "opponent": "Chris Gutierrez",
+     "kickoff": "2026-12-12T22:15:00Z",
+     "decimal": 1.27027,
+     "p": 0.737226,
+     "p_model": 0.646819,
+     "p_market": 0.7673613209603187,
+     "names": {
+      "red": "Chris Gutierrez",
+      "blue": "Cody Haddon",
+      "event_date": "2026-12-12"
+     },
+     "price_source": "best of books",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "UFC:2026-12-12:Alex Pereira:Sergei Pavlovich",
+    "pick": "Alex Pereira",
+    "lot_key": "alex pereira|sergei pavlovich",
+    "rank": 0,
+    "candidates": 9,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
    "paid": null,
    "profit": null
   }
