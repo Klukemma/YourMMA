@@ -22338,7 +22338,7 @@
    "day": "2026-12-13",
    "kind": "underdog_v2",
    "built_at": "2026-12-13T05:23:29Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.9918,
    "p": 0.21277,
    "p_market": 0.221396,
@@ -22408,6 +22408,91 @@
     "lot_key": "T1-20261213-goztep-konyaspor",
     "rank": 0,
     "candidates": 52,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-13",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-13T06:05:35Z",
+   "status": "pending",
+   "multiplier": 3.9918,
+   "p": 0.21277,
+   "p_market": 0.221396,
+   "first_start": "2026-12-13T13:00:00Z",
+   "last_start": "2026-12-13T18:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:T1-20261213-goztep-konyaspor",
+     "event": "Goztep v Konyaspor",
+     "pick": "Konyaspor",
+     "opponent": "T1",
+     "kickoff": "2026-12-13T13:00:00Z",
+     "decimal": 3.77,
+     "p": 0.2315518716870636,
+     "p_model": null,
+     "p_market": 0.24382813796015626,
+     "names": {
+      "match_id": "T1-20261213-goztep-konyaspor",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "T1-20261213-goztep-konyaspor",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_14_CHI_MIA",
+     "event": "CHI @ MIA",
+     "pick": "CHI",
+     "opponent": "MIA",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "decimal": 1.0588235294117647,
+     "p": 0.918887,
+     "p_model": 0.830849,
+     "p_market": 0.907999,
+     "names": {
+      "game_id": "2026_14_CHI_MIA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:T1-20261213-goztep-konyaspor",
+    "pick": "Konyaspor",
+    "lot_key": "T1-20261213-goztep-konyaspor",
+    "rank": 0,
+    "candidates": 51,
     "salt": "sameday-dog-v2",
     "version": 2
    },
