@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T20:00:31Z",
+ "generated": "2026-12-13T21:45:59Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -676,7 +676,7 @@
    "likeliest": {
     "day": "2026-12-13",
     "kind": "likeliest",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -725,7 +725,7 @@
       "price_source": "consensus moneyline",
       "american": -165,
       "reason": "NFL: chance 61%, model 54%, market 60%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false
      }
@@ -740,8 +740,8 @@
     "first_start": "2026-12-13T14:00:00Z",
     "last_start": "2026-12-13T18:00:00Z",
     "built_at": "2026-12-12T04:35:02Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null
    },
@@ -763,7 +763,7 @@
       "price_source": "consensus moneyline",
       "american": 139,
       "reason": "NFL: chance 39%, model 46%, market 40%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": true
      },
@@ -823,7 +823,7 @@
    "likeliest_v2": {
     "day": "2026-12-13",
     "kind": "likeliest_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -960,7 +960,7 @@
       "price_source": "consensus moneyline",
       "american": -1700,
       "reason": "NFL: chance 92%, model 83%, market 91%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -1095,7 +1095,7 @@
       "price_source": "consensus moneyline",
       "american": -500,
       "reason": "NFL: chance 80%, model 87%, market 80%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -1556,7 +1556,7 @@
   {
    "day": "2026-12-13",
    "kind": "likeliest",
-   "status": "locked",
+   "status": "lost",
    "legs": [
     {
      "sport": "Soccer",
@@ -1605,7 +1605,7 @@
      "price_source": "consensus moneyline",
      "american": -165,
      "reason": "NFL: chance 61%, model 54%, market 60%",
-     "outcome": null,
+     "outcome": "lost",
      "void_reason": null,
      "dog": false
     }
@@ -1620,8 +1620,8 @@
    "first_start": "2026-12-13T14:00:00Z",
    "last_start": "2026-12-13T18:00:00Z",
    "built_at": "2026-12-12T04:35:02Z",
-   "paid": null,
-   "profit": null,
+   "paid": 0.0,
+   "profit": -1.0,
    "missing_reason": null,
    "none_reason": null
   },
@@ -1681,26 +1681,14 @@
   }
  ],
  "record": {
-  "settled": 13,
+  "settled": 14,
   "won": 6,
-  "units": 5.32,
-  "roi": 0.4092,
-  "implied_roi": -0.136,
+  "units": 4.32,
+  "roi": 0.3086,
+  "implied_roi": -0.1371,
   "estimated": 0,
-  "pending": 3,
+  "pending": 2,
   "last": [
-   {
-    "day": "2026-11-22",
-    "status": "lost",
-    "multiplier": 3.0204,
-    "paid": 0.0,
-    "profit": -1.0,
-    "sports": [
-     "NFL",
-     "Soccer"
-    ],
-    "estimated": false
-   },
    {
     "day": "2026-11-26",
     "status": "won",
@@ -1803,31 +1791,31 @@
      "Soccer"
     ],
     "estimated": false
+   },
+   {
+    "day": "2026-12-13",
+    "status": "lost",
+    "multiplier": 3.0224,
+    "paid": 0.0,
+    "profit": -1.0,
+    "sports": [
+     "NFL",
+     "Soccer"
+    ],
+    "estimated": false
    }
   ]
  },
  "records": {
   "likeliest": {
-   "settled": 13,
+   "settled": 14,
    "won": 6,
-   "units": 5.32,
-   "roi": 0.4092,
-   "implied_roi": -0.136,
+   "units": 4.32,
+   "roi": 0.3086,
+   "implied_roi": -0.1371,
    "estimated": 0,
-   "pending": 3,
+   "pending": 2,
    "last": [
-    {
-     "day": "2026-11-22",
-     "status": "lost",
-     "multiplier": 3.0204,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "NFL",
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-26",
      "status": "won",
@@ -1925,6 +1913,18 @@
      "multiplier": 3.0639,
      "paid": 3.0639230769230767,
      "profit": 2.0639230769230767,
+     "sports": [
+      "NFL",
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-13",
+     "status": "lost",
+     "multiplier": 3.0224,
+     "paid": 0.0,
+     "profit": -1.0,
      "sports": [
       "NFL",
       "Soccer"
