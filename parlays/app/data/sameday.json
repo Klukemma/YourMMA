@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T09:49:22Z",
+ "generated": "2026-12-13T20:00:31Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -676,7 +676,7 @@
    "likeliest": {
     "day": "2026-12-13",
     "kind": "likeliest",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -748,7 +748,7 @@
    "underdog": {
     "day": "2026-12-13",
     "kind": "underdog",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "NFL",
@@ -817,27 +817,111 @@
    "ufc_day": false,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 20
+     "no over/under 2.5 price posted": 1
     }
    },
    "likeliest_v2": {
     "day": "2026-12-13",
     "kind": "likeliest_v2",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Monday, Dec 14.",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "event": "Porto v Estrela",
+      "pick": "Porto",
+      "opponent": "P1",
+      "kickoff": "2026-12-13T20:30:00Z",
+      "decimal": 1.14,
+      "p": 0.8502102737662347,
+      "p_model": null,
+      "p_market": 0.8163079848655259,
+      "price_source": "average price",
+      "american": -714,
+      "reason": "Soccer: chance 85%, market 82%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Porto to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "LAC @ LV",
+      "pick": "LV",
+      "opponent": "LAC",
+      "kickoff": "2026-12-13T21:05:00Z",
+      "decimal": 1.6024096385542168,
+      "p": 0.597745,
+      "p_model": 0.631753,
+      "p_market": 0.599092,
+      "price_source": "consensus moneyline",
+      "american": -166,
+      "reason": "NFL: chance 60%, model 63%, market 60%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "LV to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "BUF @ GB",
+      "pick": "BUF",
+      "opponent": "GB",
+      "kickoff": "2026-12-14T01:20:00Z",
+      "decimal": 1.6896551724137931,
+      "p": 0.597442,
+      "p_model": 0.574769,
+      "p_market": 0.571116,
+      "price_source": "consensus moneyline",
+      "american": -145,
+      "reason": "NFL: chance 60%, model 57%, market 57%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "BUF to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0866,
+    "p": 0.303625,
+    "p_market": 0.279301,
+    "sports": [
+     "NFL",
+     "Soccer"
+    ],
+    "first_start": "2026-12-13T20:30:00Z",
+    "last_start": "2026-12-14T01:20:00Z",
+    "built_at": "2026-12-13T20:00:31Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
     "version": 2,
-    "estimated": false,
-    "next_day": "2026-12-14"
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false
    },
    "underdog_v2": {
     "day": "2026-12-13",
     "kind": "underdog_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -924,7 +1008,7 @@
    "mixed": {
     "day": "2026-12-13",
     "kind": "mixed",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -1472,7 +1556,7 @@
   {
    "day": "2026-12-13",
    "kind": "likeliest",
-   "status": "open",
+   "status": "locked",
    "legs": [
     {
      "sport": "Soccer",
@@ -1981,7 +2065,7 @@
    "roi": 0.474,
    "implied_roi": -0.164,
    "estimated": 0,
-   "pending": 2,
+   "pending": 3,
    "last": [
     {
      "day": "2026-11-26",
