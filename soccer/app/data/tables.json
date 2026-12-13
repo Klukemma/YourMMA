@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-13T07:06:10Z",
+ "generated": "2026-12-13T09:45:54Z",
  "leagues": [
   {
    "caveats": [
@@ -35002,7 +35002,7 @@
    "label": "J1 League",
    "model_through": "2026-12-06",
    "name": "J1 League",
-   "provisional": 7,
+   "provisional": 10,
    "results_through": "2026-12-13",
    "rows": [
     {
@@ -35014,6 +35014,16 @@
      },
      "drawn": 5,
      "form": [
+      {
+       "date": "2026-12-13",
+       "ga": 1,
+       "gf": 3,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Avispa Fukuoka",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-04",
        "ga": 0,
@@ -35049,28 +35059,19 @@
        "league": "JPN",
        "opponent": "Cerezo Osaka",
        "result": "W"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Kashima Antlers",
-       "result": "W"
       }
      ],
-     "ga": 11,
-     "gd": 29,
-     "gf": 40,
+     "ga": 12,
+     "gd": 31,
+     "gf": 43,
      "lost": 1,
-     "played": 18,
-     "points": 41,
+     "played": 19,
+     "points": 44,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.6073741815169951,
      "team": "FC Tokyo",
-     "won": 12
+     "won": 13
     },
     {
      "club": {
@@ -35422,6 +35423,16 @@
      "drawn": 4,
      "form": [
       {
+       "date": "2026-12-13",
+       "ga": 0,
+       "gf": 3,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Urawa Reds",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-12-04",
        "ga": 1,
        "gf": 0,
@@ -35456,28 +35467,19 @@
        "league": "JPN",
        "opponent": "Avispa Fukuoka",
        "result": "W"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Kashiwa Reysol",
-       "result": "L"
       }
      ],
      "ga": 28,
-     "gd": 4,
-     "gf": 32,
+     "gd": 7,
+     "gf": 35,
      "lost": 6,
-     "played": 18,
-     "points": 28,
+     "played": 19,
+     "points": 31,
      "position": 7,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.19740997619607703,
      "team": "Kawasaki Frontale",
-     "won": 8
+     "won": 9
     },
     {
      "club": {
@@ -35625,6 +35627,16 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-12-13",
+       "ga": 3,
+       "gf": 0,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Kawasaki Frontale",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-05",
        "ga": 0,
        "gf": 0,
@@ -35659,28 +35671,87 @@
        "league": "JPN",
        "opponent": "Kyoto",
        "result": "L"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 2,
-       "gf": 2,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Vissel Kobe",
-       "result": "D"
       }
      ],
-     "ga": 34,
-     "gd": -8,
+     "ga": 37,
+     "gd": -11,
      "gf": 26,
-     "lost": 8,
-     "played": 18,
+     "lost": 9,
+     "played": 19,
      "points": 24,
      "position": 10,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.10128840729187671,
      "team": "Urawa Reds",
      "won": 7
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
+      "code": "NAG",
+      "fg": "#FFFFFF",
+      "name": "Nagoya Grampus"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-13",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Mito",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 0,
+       "gf": 0,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Urawa Reds",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Avispa Fukuoka",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-25",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Chiba",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 0,
+       "gf": 0,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Verdy",
+       "result": "D"
+      }
+     ],
+     "ga": 25,
+     "gd": -6,
+     "gf": 19,
+     "lost": 8,
+     "played": 19,
+     "points": 23,
+     "position": 11,
+     "provisional": 1,
+     "rating": -0.184011886256923,
+     "team": "Nagoya Grampus",
+     "won": 6
     },
     {
      "club": {
@@ -35744,77 +35815,10 @@
      "lost": 8,
      "played": 18,
      "points": 22,
-     "position": 11,
+     "position": 12,
      "provisional": 1,
      "rating": 0.16059769483161634,
      "team": "Kyoto",
-     "won": 6
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "NAG",
-      "fg": "#FFFFFF",
-      "name": "Nagoya Grampus"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-12-05",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Urawa Reds",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-29",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Avispa Fukuoka",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-25",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Chiba",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Verdy",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 2,
-       "gf": 0,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Kyoto",
-       "result": "L"
-      }
-     ],
-     "ga": 24,
-     "gd": -6,
-     "gf": 18,
-     "lost": 8,
-     "played": 18,
-     "points": 22,
-     "position": 12,
-     "provisional": 0,
-     "rating": -0.184011886256923,
-     "team": "Nagoya Grampus",
      "won": 6
     },
     {
@@ -35956,6 +35960,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "MIT",
+      "fg": "#FFFFFF",
+      "name": "Mito"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-13",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Nagoya Grampus",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Cerezo Osaka",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-29",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "V-Varen Nagasaki",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-25",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "Verdy",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-20",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "JPN",
+       "opponent": "Vissel Kobe",
+       "result": "W"
+      }
+     ],
+     "ga": 29,
+     "gd": -11,
+     "gf": 18,
+     "lost": 9,
+     "played": 19,
+     "points": 20,
+     "position": 15,
+     "provisional": 1,
+     "rating": -0.3375762257392435,
+     "team": "Mito",
+     "won": 5
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "GAM",
       "fg": "#FFFFFF",
       "name": "Gamba Osaka"
@@ -36015,78 +36087,11 @@
      "lost": 7,
      "played": 18,
      "points": 19,
-     "position": 15,
+     "position": 16,
      "provisional": 1,
      "rating": -0.13427095187920401,
      "team": "Gamba Osaka",
      "won": 4
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "MIT",
-      "fg": "#FFFFFF",
-      "name": "Mito"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-12-05",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Cerezo Osaka",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-29",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "JPN",
-       "opponent": "V-Varen Nagasaki",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-25",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "JPN",
-       "opponent": "Verdy",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-20",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Vissel Kobe",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "JPN",
-       "opponent": "Chiba",
-       "result": "L"
-      }
-     ],
-     "ga": 28,
-     "gd": -11,
-     "gf": 17,
-     "lost": 9,
-     "played": 18,
-     "points": 19,
-     "position": 16,
-     "provisional": 0,
-     "rating": -0.3375762257392435,
-     "team": "Mito",
-     "won": 5
     },
     {
      "club": {
@@ -36302,6 +36307,16 @@
      "drawn": 2,
      "form": [
       {
+       "date": "2026-12-13",
+       "ga": 3,
+       "gf": 1,
+       "home": true,
+       "league": "JPN",
+       "opponent": "FC Tokyo",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-06",
        "ga": 1,
        "gf": 0,
@@ -36336,25 +36351,16 @@
        "league": "JPN",
        "opponent": "Kawasaki Frontale",
        "result": "L"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "JPN",
-       "opponent": "V-Varen Nagasaki",
-       "result": "D"
       }
      ],
-     "ga": 30,
-     "gd": -15,
-     "gf": 15,
-     "lost": 14,
-     "played": 18,
+     "ga": 33,
+     "gd": -17,
+     "gf": 16,
+     "lost": 15,
+     "played": 19,
      "points": 8,
      "position": 20,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.3290461660923647,
      "team": "Avispa Fukuoka",
      "won": 2
