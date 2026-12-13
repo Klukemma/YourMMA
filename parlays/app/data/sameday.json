@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T03:19:24Z",
+ "generated": "2026-12-13T05:23:29Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,8 +82,8 @@
  "days": [
   {
    "day": "2026-12-12",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-12",
     "kind": "likeliest",
@@ -224,11 +224,7 @@
    },
    "cannot_both_win": true,
    "ufc_day": true,
-   "missing": {
-    "OU25": {
-     "no over/under 2.5 price posted": 1
-    }
-   },
+   "missing": {},
    "likeliest_v2": {
     "day": "2026-12-12",
     "kind": "likeliest_v2",
@@ -671,11 +667,11 @@
     "only_one": false
    },
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-12-13",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-13",
@@ -821,7 +817,7 @@
    "ufc_day": false,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 26
+     "no over/under 2.5 price posted": 23
     }
    },
    "likeliest_v2": {
@@ -833,9 +829,10 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Monday, Dec 14.",
     "version": 2,
-    "estimated": false
+    "estimated": false,
+    "next_day": "2026-12-14"
    },
    "underdog_v2": {
     "day": "2026-12-13",
@@ -900,7 +897,7 @@
     ],
     "first_start": "2026-12-13T13:00:00Z",
     "last_start": "2026-12-13T18:00:00Z",
-    "built_at": "2026-12-12T04:35:02Z",
+    "built_at": "2026-12-13T05:23:29Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -915,7 +912,7 @@
      "event": "Goztep v Konyaspor",
      "sport": "Soccer",
      "rank": 0,
-     "candidates": 55,
+     "candidates": 52,
      "salt": "sameday-dog-v2",
      "version": 2
     },
@@ -1472,77 +1469,6 @@
   }
  ],
  "tickets": [
-  {
-   "day": "2026-12-12",
-   "kind": "likeliest",
-   "status": "locked",
-   "legs": [
-    {
-     "sport": "UFC",
-     "event": "Alex Pereira vs Sergei Pavlovich",
-     "pick": "Sergei Pavlovich",
-     "opponent": "Alex Pereira",
-     "kickoff": "2026-12-12T22:15:00Z",
-     "decimal": 1.588235,
-     "p": 0.619164,
-     "p_model": 0.636451,
-     "p_market": 0.6134021057704829,
-     "price_source": "best of books",
-     "american": -170,
-     "reason": "UFC: chance 62%, model 64%, market 61%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "UFC",
-     "event": "Angela Hill vs Shanelle Dyer",
-     "pick": "Shanelle Dyer",
-     "opponent": "Angela Hill",
-     "kickoff": "2026-12-12T22:15:00Z",
-     "decimal": 1.357143,
-     "p": 0.732015,
-     "p_model": 0.771506,
-     "p_market": 0.718851710007348,
-     "price_source": "best of books",
-     "american": -280,
-     "reason": "UFC: chance 73%, model 77%, market 72%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "UFC",
-     "event": "Brandon Moreno vs Charles Johnson",
-     "pick": "Brandon Moreno",
-     "opponent": "Charles Johnson",
-     "kickoff": "2026-12-12T22:15:00Z",
-     "decimal": 1.425532,
-     "p": 0.707928,
-     "p_model": 0.787261,
-     "p_market": 0.6814832292563208,
-     "price_source": "best of books",
-     "american": -235,
-     "reason": "UFC: chance 71%, model 79%, market 68%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.0727,
-   "p": 0.320859,
-   "p_market": 0.300497,
-   "sports": [
-    "UFC"
-   ],
-   "first_start": "2026-12-12T22:15:00Z",
-   "last_start": "2026-12-12T22:15:00Z",
-   "built_at": "2026-12-12T17:05:49Z",
-   "paid": null,
-   "profit": null,
-   "missing_reason": null,
-   "none_reason": null
-  },
   {
    "day": "2026-12-13",
    "kind": "likeliest",
