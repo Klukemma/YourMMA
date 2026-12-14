@@ -85,9 +85,9 @@
    "year": 2026
   }
  ],
- "bouts": 8794,
- "dataset_end": "2026-12-05",
- "generated": "2026-12-12T17:04:22Z",
+ "bouts": 8807,
+ "dataset_end": "2026-12-12",
+ "generated": "2026-12-14T12:29:35Z",
  "notes": {
   "leak": "Figures published before 2026-09-18 came from a model that could see each fighter's final career record, which inflated historical accuracy to 78% and backtests to +16.2%. Those numbers were fiction and are not shown here.",
   "market": "The benchmark is the market's own price, and it is hard to beat. Each engine version's record is shown beside the market's on the same bouts, with an interval on the difference; where that interval spans zero, the picks have not been shown to beat the market, and a segment flagged as a small sample is too small to say either way.",
@@ -831,26 +831,26 @@
      "legs": [
       {
        "decimal": 2.36,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Diego Lopes"
       },
       {
        "decimal": 1.425532,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Brandon Moreno"
       },
       {
        "decimal": 1.357143,
-       "outcome": null,
+       "outcome": "lost",
        "pick": "Shanelle Dyer"
       }
      ],
      "multiplier": 4.565775,
      "prob": 0.243287,
      "profile": "steady",
-     "profit": null,
+     "profit": -1.0,
      "rule": "mixed_else@steady",
-     "status": "pending"
+     "status": "lost"
     },
     {
      "event_date": "2026-12-12",
@@ -858,31 +858,31 @@
      "legs": [
       {
        "decimal": 2.36,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Diego Lopes"
       },
       {
        "decimal": 1.27027,
-       "outcome": null,
+       "outcome": "won",
        "pick": "Cody Haddon"
       },
       {
        "decimal": 1.357143,
-       "outcome": null,
+       "outcome": "lost",
        "pick": "Shanelle Dyer"
       },
       {
        "decimal": 2.45,
-       "outcome": null,
+       "outcome": "lost",
        "pick": "Jacqueline Cavalcanti"
       }
      ],
      "multiplier": 9.967811,
      "prob": 0.116588,
      "profile": "risker",
-     "profit": null,
+     "profit": -1.0,
      "rule": "risker",
-     "status": "pending"
+     "status": "lost"
     },
     {
      "event_date": "2026-11-21",
@@ -1045,25 +1045,25 @@
     },
     "risker": {
      "label": "Risker",
-     "lost": 2,
+     "lost": 3,
      "none": 0,
-     "pending": 1,
+     "pending": 0,
      "roi": -1.0,
-     "settled": 2,
+     "settled": 3,
      "target": "~10x",
-     "units": -2.0,
+     "units": -3.0,
      "void": 0,
      "won": 0
     },
     "steady": {
      "label": "Steady",
-     "lost": 2,
+     "lost": 3,
      "none": 0,
-     "pending": 1,
+     "pending": 0,
      "roi": -1.0,
-     "settled": 2,
+     "settled": 3,
      "target": "~5x",
-     "units": -2.0,
+     "units": -3.0,
      "void": 0,
      "won": 0
     }
@@ -1294,7 +1294,7 @@
   ]
  },
  "track_record": {
-  "accuracy": 0.6075,
+  "accuracy": 0.6009,
   "accuracy_basis": "unique bouts",
   "accuracy_scope": "every engine version pooled; see by_engine",
   "by_engine": {
@@ -1419,58 +1419,58 @@
      "small_sample": true
     },
     {
-     "accuracy": 0.657534,
-     "bouts": 73,
-     "brier": 0.235425,
-     "correct": 48,
+     "accuracy": 0.634146,
+     "bouts": 82,
+     "brier": 0.238973,
+     "correct": 52,
      "key": "blend",
      "label": "Model blended with the market's price",
-     "log_loss": 0.665434,
+     "log_loss": 0.672555,
      "logged_from": "2026-10-01",
      "logged_to": null,
      "market": {
-      "bouts": 60,
-      "cards": 7,
+      "bouts": 68,
+      "cards": 8,
       "difference": {
        "accuracy": {
-        "high": 0.048387,
+        "high": 0.042857,
         "low": 0.0,
-        "mean": 0.016667,
+        "mean": 0.014706,
         "reason": null
        },
        "brier": {
-        "high": 0.004246,
-        "low": -0.01694,
-        "mean": -0.00606,
+        "high": 0.002976,
+        "low": -0.015355,
+        "mean": -0.005749,
         "reason": null
        },
        "log_loss": {
-        "high": 0.008763,
-        "low": -0.043503,
-        "mean": -0.017266,
+        "high": 0.006421,
+        "low": -0.039012,
+        "mean": -0.015774,
         "reason": null
        }
       },
       "market": {
-       "accuracy": 0.616667,
-       "brier": 0.255282,
-       "log_loss": 0.71311
+       "accuracy": 0.602941,
+       "brier": 0.255451,
+       "log_loss": 0.712216
       },
       "reason": null,
       "shipped": {
-       "accuracy": 0.633333,
-       "brier": 0.249222,
-       "log_loss": 0.695844
+       "accuracy": 0.617647,
+       "brier": 0.249702,
+       "log_loss": 0.696442
       },
       "small_sample": true,
-      "unpriced": 13
+      "unpriced": 14
      },
      "model_alone": {
-      "accuracy": null,
-      "basis": null,
-      "bouts": 0,
-      "brier": null,
-      "log_loss": null,
+      "accuracy": 0.555556,
+      "basis": "win_prob_model, logged with the pick",
+      "bouts": 9,
+      "brier": 0.2761,
+      "log_loss": 0.752172,
       "reason": "picks logged before grading asked for it did not record the model's own number (win_prob_model)",
       "unknown": 73
      },
@@ -1479,6 +1479,12 @@
    ]
   },
   "by_event": [
+   {
+    "correct": 4,
+    "date": "2026-12-12",
+    "event": "UFC 335: Oliveira vs. Lopes",
+    "graded": 9
+   },
    {
     "correct": 6,
     "date": "2026-11-21",
@@ -1532,20 +1538,14 @@
     "date": "2026-06-20",
     "event": "UFC Fight Night: Kape vs. Horiguchi",
     "graded": 9
-   },
-   {
-    "correct": 5,
-    "date": "2026-06-14",
-    "event": "UFC Freedom 250: Topuria vs. Gaethje (White House)",
-    "graded": 7
    }
   ],
-  "correct": 293,
-  "graded": 482,
-  "pending": 66,
+  "correct": 309,
+  "graded": 518,
+  "pending": 30,
   "predictions": 591,
-  "unique_bouts": 214,
-  "upcoming": 10,
+  "unique_bouts": 223,
+  "upcoming": 0,
   "void": 43,
   "void_reasons": {
    "logged after the card": 6,
