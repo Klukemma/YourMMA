@@ -840,9 +840,12 @@ def test_the_pooled_finish_rates_reproduce_the_league_constants(ufc):
     mis-parsed method string could not agree to four decimal places.
     """
     import matchup as mu
-    # Measured on the archive proper: provisional results added since
-    # (sync_wiki.py) are new bouts, not a second route to the same number.
-    proper = ufc[~ufc["fight_id"].astype(str).str.startswith("wiki_")]
+    import sync_greco
+    # Measured on the archive proper, the Kaggle rows: bouts added since -
+    # provisional results (sync_wiki.py) and the full-statistics rows that
+    # replaced some of them (sync_greco.py) - are new bouts, not a second
+    # route to the same number.
+    proper = ufc[sync_greco.kaggle_rows(ufc)]
     final = cs.final_stats(proper.sort_values("date").reset_index(drop=True))
     minutes = final["cd_minutes"]
     for column, league in (("cd_ko_for_per15", mu.LEAGUE_KO_FOR_PER_MIN),
