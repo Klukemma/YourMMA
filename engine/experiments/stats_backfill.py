@@ -99,8 +99,42 @@ margin is wide against the gains this project usually measures (0.002 to
 0.005), so a pass says the statistics do not measurably hurt, not that they
 help. The pilot was seen before this plan was written.
 
-POST-REGISTRATION NOTES - none yet; added after the first run, below this
-line, without changing anything above it.
+POST-REGISTRATION NOTES - added after the first run. Nothing above this line
+changed: its sha256 is in stats_backfill_plan.sha256, and main() refuses to
+run if it moves.
+
+  * Order. The plan and its sha256 (registered 2026-12-14T19:32:14Z) were
+    committed and pushed alone (2360e6c) before the replay was written. The
+    replay was committed (6ea592c) before its first and only run. The run
+    read the registered archive bytes (sha256 f93370ef..., taken from git
+    at 7498fe8), because the working copy held the dry-run backfill at the
+    time. It took 526 s.
+  * RESULT. 914 affected fights over 114 events: 269 (2023), 268 (2024),
+    269 (2025) and 108 (2026), the sizing counts. Log loss is 0.6410 intact
+    and 0.6426 blanked. Intact minus blanked is -0.0016 [-0.0083, +0.0050]
+    (event bootstrap, 4,000 draws, seed 0). The mean is <= 0 and the upper
+    bound, +0.0050, is <= +0.010. VERDICT: SHIP, by the rule as written.
+  * Secondaries, never a bar. Fighter interval [-0.0064, +0.0032]. Brier
+    -0.0007 [-0.0039, +0.0024]. Accuracy +0.9 points [-1.1, +2.8]. Mean
+    absolute probability shift 0.033.
+  * By block (event intervals): 2023 +0.0010 [-0.0139, +0.0150]; 2024
+    -0.0049 [-0.0156, +0.0061]; 2025 -0.0065 [-0.0189, +0.0053]; 2026
+    +0.0121 [-0.0001, +0.0271], fighter interval [+0.0006, +0.0244]. The
+    2026 block points the other way. It is the shortest block (108 fights,
+    18 events) and the nearest to the outage being backfilled, and on it the
+    statistics made the predictions worse by about as much as the pooled
+    margin allows. It is one of four blocks read after the fact and
+    re-decides nothing. It does mean the pass says only what the plan said
+    it would: the statistics do not measurably hurt on the pooled bar, not
+    that they help. The graded live picks (grade.py) on cards that read the
+    backfilled rows are the place to watch it.
+  * Counts. Fights affected but with no earlier bout in the block under the
+    same normalised name, so moved through another fighter's history: 4, 3,
+    1 and 1 by block. Fights with such a bout that did not move: 1, 1, 0 and
+    0. Later fights the blanking moved outside its own block, not scored by
+    design: 1,148, 737, 291 and 0.
+  * The 16-week pilot read +0.0008 [-0.0138, +0.0152] on 119 fights. This
+    replay's pooled interval is about half as wide.
 
     nice -n 10 python engine/experiments/stats_backfill.py
 """
