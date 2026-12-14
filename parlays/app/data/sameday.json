@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T05:54:01Z",
+ "generated": "2026-12-14T06:02:40Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -819,7 +819,7 @@
    "likeliest_v2": {
     "day": "2026-12-13",
     "kind": "likeliest_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -858,7 +858,7 @@
       "price_source": "consensus moneyline",
       "american": -166,
       "reason": "NFL: chance 60%, model 63%, market 60%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -882,7 +882,7 @@
       "price_source": "consensus moneyline",
       "american": -145,
       "reason": "NFL: chance 60%, model 57%, market 57%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -904,8 +904,8 @@
     "first_start": "2026-12-13T20:30:00Z",
     "last_start": "2026-12-14T01:20:00Z",
     "built_at": "2026-12-13T20:00:31Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -1174,7 +1174,7 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": true
+   "in_play": false
   },
   {
    "day": "2026-12-14",
@@ -1257,33 +1257,32 @@
       "dog": true
      },
      {
-      "sport": "NFL",
-      "event": "PIT @ JAX",
-      "pick": "JAX",
-      "opponent": "PIT",
-      "kickoff": "2026-12-15T01:15:00Z",
-      "decimal": 1.3333333333333333,
-      "p": 0.713557,
-      "p_model": 0.676515,
-      "p_market": 0.721254,
-      "price_source": "consensus moneyline",
-      "american": -300,
-      "reason": "NFL: chance 71%, model 68%, market 72%",
+      "sport": "Soccer",
+      "event": "Juventus v Monza",
+      "pick": "Juventus",
+      "opponent": "I1",
+      "kickoff": "2026-12-14T19:45:00Z",
+      "decimal": 1.41,
+      "p": 0.7002246468826032,
+      "p_model": null,
+      "p_market": 0.6680165491744336,
+      "price_source": "average price",
+      "american": -244,
+      "reason": "Soccer: chance 70%, market 67%",
       "outcome": null,
       "void_reason": null,
       "dog": false
      }
     ],
-    "multiplier": 3.7333,
-    "p": 0.237558,
-    "p_market": 0.24147,
+    "multiplier": 3.948,
+    "p": 0.233119,
+    "p_market": 0.223647,
     "sports": [
-     "NFL",
      "Soccer"
     ],
-    "first_start": "2026-12-14T20:00:00Z",
-    "last_start": "2026-12-15T01:15:00Z",
-    "built_at": "2026-12-12T04:35:02Z",
+    "first_start": "2026-12-14T19:45:00Z",
+    "last_start": "2026-12-14T20:00:00Z",
+    "built_at": "2026-12-14T06:02:40Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -1412,40 +1411,39 @@
       "moneyline_source": null
      },
      {
-      "sport": "NFL",
-      "event": "PIT @ JAX",
-      "pick": "JAX",
-      "opponent": "PIT",
-      "kickoff": "2026-12-15T01:15:00Z",
-      "decimal": 1.3333333333333333,
-      "p": 0.713557,
-      "p_model": 0.676515,
-      "p_market": 0.721254,
-      "price_source": "consensus moneyline",
-      "american": -300,
-      "reason": "NFL: chance 71%, model 68%, market 72%",
+      "sport": "Soccer",
+      "event": "Juventus v Monza",
+      "pick": "Juventus",
+      "opponent": "I1",
+      "kickoff": "2026-12-14T19:45:00Z",
+      "decimal": 1.41,
+      "p": 0.7002246468826032,
+      "p_model": null,
+      "p_market": 0.6680165491744336,
+      "price_source": "average price",
+      "american": -244,
+      "reason": "Soccer: chance 70%, market 67%",
       "outcome": null,
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
       "bet_detail": "winner",
-      "label": "JAX to win",
-      "market": "Moneyline",
+      "label": "Juventus to win",
+      "market": "1X2",
       "estimated": false,
       "error_pct": null,
       "moneyline_source": null
      }
     ],
-    "multiplier": 3.76,
-    "p": 0.228691,
-    "p_market": 0.23348,
+    "multiplier": 3.9762,
+    "p": 0.224418,
+    "p_market": 0.216247,
     "sports": [
-     "NFL",
      "Soccer"
     ],
     "first_start": "2026-12-14T19:30:00Z",
-    "last_start": "2026-12-15T01:15:00Z",
-    "built_at": "2026-12-12T04:35:02Z",
+    "last_start": "2026-12-14T19:45:00Z",
+    "built_at": "2026-12-14T06:02:40Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -1464,7 +1462,7 @@
      "salt": "sameday-dog-v2",
      "version": 2
     },
-    "lands_1_in": 4,
+    "lands_1_in": 5,
     "only_one": false,
     "best_of_books": false,
     "price_note": null
@@ -1983,25 +1981,14 @@
    ]
   },
   "likeliest_v2": {
-   "settled": 15,
+   "settled": 16,
    "won": 7,
-   "units": 7.11,
-   "roi": 0.474,
-   "implied_roi": -0.164,
+   "units": 6.11,
+   "roi": 0.3819,
+   "implied_roi": -0.1624,
    "estimated": 0,
-   "pending": 3,
+   "pending": 2,
    "last": [
-    {
-     "day": "2026-11-26",
-     "status": "won",
-     "multiplier": 3.0202,
-     "paid": 3.02020202020202,
-     "profit": 2.02020202020202,
-     "sports": [
-      "NFL"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-28",
      "status": "lost",
@@ -2101,6 +2088,18 @@
      "paid": 0.0,
      "profit": -1.0,
      "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-13",
+     "status": "lost",
+     "multiplier": 3.0866,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "NFL",
       "Soccer"
      ],
      "estimated": false
