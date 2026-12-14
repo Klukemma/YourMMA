@@ -186,15 +186,26 @@ def test_the_same_fighter_in_both_corners_is_refused_by_the_pipeline(last_event)
 # --- the division ----------------------------------------------------------
 
 def test_division_is_inferred_when_both_fighters_last_fought_in_it(last_event):
+    """The first bout of the last card whose two fighters both last fought in
+    one division - not simply the card's first bout: UFC 335 (2026-12-12)
+    opened with Oliveira vs. Lopes, Lopes's first lightweight bout after
+    featherweight, and the sync's test gate failed on it (2026-12-14). The
+    other case, last bouts that differ, is the next test's."""
     when, before, event = last_event
-    f = _buildable(before, _fights(event, when))[0]
     divs = pending_rows.last_division(before)
-    f["division"] = None
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", UserWarning)     # none allowed here
-        pend = pending_rows.build_pending(before, [f])
-    assert divs[pend["r_id"].iloc[0]] == divs[pend["b_id"].iloc[0]]
-    assert pend["division"].iloc[0] == divs[pend["r_id"].iloc[0]]
+    tried = 0
+    for f in _buildable(before, _fights(event, when)):
+        f = dict(f, division=None)
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter("always", UserWarning)
+            pend = pending_rows.build_pending(before, [f])
+        r, b = pend["r_id"].iloc[0], pend["b_id"].iloc[0]
+        tried += 1
+        if r in divs and b in divs and divs[r] == divs[b]:
+            assert not [w for w in seen if issubclass(w.category, UserWarning)], f   # none allowed here
+            assert pend["division"].iloc[0] == divs[r]
+            return
+    pytest.fail(f"none of the last card's {tried} buildable bouts has both fighters last in one division")
 
 
 def test_division_is_left_empty_with_a_warning_when_their_last_bouts_differ(last_event):
