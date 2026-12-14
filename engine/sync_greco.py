@@ -1058,6 +1058,23 @@ def _same_fighter(a, b):
     return a[0] == b[0] or (a[1] != "" and a[1] == b[1])
 
 
+def _moved(before, after):
+    """Columns whose value differs between two rows: blank equals blank,
+    numbers compare as numbers, anything else as text."""
+    out = []
+    for col in before.index:
+        a, b = before[col], after.get(col)
+        if pd.isna(a) and pd.isna(b):
+            continue
+        x, y = pd.to_numeric(pd.Series([a, b]), errors="coerce")
+        if pd.notna(x) and pd.notna(y):
+            if x != y:
+                out.append(col)
+        elif str(a) != str(b):
+            out.append(col)
+    return out
+
+
 def cover(rows, full, manifest):
     """Put the full rows back among provisional rows sync_wiki has just
     rebuilt, so that no bout is held twice.
@@ -1121,7 +1138,7 @@ def cover(rows, full, manifest):
                 continue
             new = full_row(r, f, swapped)
             new["date"] = f["date"]
-            if not new.equals(f):
+            if _moved(f, new):
                 report["refreshed"] += 1
             out.append(new)
         elif partial is not None:
