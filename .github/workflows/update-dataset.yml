@@ -97,6 +97,9 @@ jobs:
           # existed. Free key at https://the-odds-api.com/
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           PREDICTIONS_LOG: /tmp/experiment_scratch.json
+          # Passed as data, never spliced into the script; sync_greco refuses
+          # anything but latest, pinned or a 40-hex commit.
+          GRECO_REF: ${{ inputs.greco_ref || 'latest' }}
         # pipefail matters: without it the step's status is tee's, so a failing
         # sync reports green.
         run: |
@@ -258,7 +261,7 @@ jobs:
             # and gate (b) run first; on its own a failed gate or an
             # unreachable source fails this run, visibly, with nothing
             # written. The regular sync below carries on instead.
-            python engine/sync_greco.py sync --ref "${{ inputs.greco_ref || 'latest' }}" \
+            python engine/sync_greco.py sync --ref "$GRECO_REF" \
               ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee sync.log
           # A SCHEDULED RUN HAS NO INPUTS. The Monday cron arrives with an
           # empty mode, and this branch used to send it to
@@ -276,7 +279,7 @@ jobs:
             # a failed gate writes nothing and keeps the provisional rows,
             # and the sync goes on. It runs before the Wikipedia step, so a
             # card that step adds today gets its statistics on the next run.
-            python engine/sync_greco.py sync --ref "${{ inputs.greco_ref || 'latest' }}" \
+            python engine/sync_greco.py sync --ref "$GRECO_REF" \
               ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee -a sync.log \
               || echo "::warning::sync_greco wrote nothing (source unreachable or a gate failed); provisional rows kept."
             # THEN WHAT KAGGLE STILL LACKS. The Kaggle dataset stopped at
