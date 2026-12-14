@@ -593,3 +593,19 @@ def test_a_bout_with_no_live_row_names_nobody_as_unmeasured():
     out = ax.skipped_market("Jon Jones", "Tom Aspinall", unmeasured=[],
                             reason="NO DATA: no live row for 'Jon Jones' vs 'Tom Aspinall' on 2026-12-12")
     assert "no prediction" in out["label"] and "Jon Jones" not in out["label"]
+
+
+def test_a_fighters_display_name_is_from_their_latest_bout_in_either_corner():
+    """The newest spelling wins wherever the fighter stood. Reading every red
+    corner and then every blue one let an old blue bout outrank a newer red
+    one."""
+    import build_app_data as bad
+    df = pd.DataFrame({
+        "date": ["2025-07-19", "2026-04-11", "2026-09-19"],
+        "r_id": ["x1", "p1", "p1"], "r_name": ["Dan Ige", "Patricio Pitbull", "Patricio Pitbull"],
+        "b_id": ["p1", "x2", "x3"], "b_name": ["Patricio Freire", "Aaron Pico", "Dooho Choi"],
+    })
+    assert bad.latest_names(df)["p1"] == "Patricio Pitbull"
+    swapped = df.assign(r_id=["p1", "x2", "x3"], r_name=["Patricio Freire", "Aaron Pico", "Dooho Choi"],
+                        b_id=["x1", "p1", "p1"], b_name=["Dan Ige", "Patricio Pitbull", "Patricio Pitbull"])
+    assert bad.latest_names(swapped)["p1"] == "Patricio Pitbull"
