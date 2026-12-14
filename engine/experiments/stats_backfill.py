@@ -105,11 +105,16 @@ line, without changing anything above it.
     nice -n 10 python engine/experiments/stats_backfill.py
 """
 
+import argparse
 import hashlib
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
 
 ENGINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ENGINE))
@@ -165,10 +170,199 @@ def check_plan(path=PLAN_FILE, doc=None):
     return stored
 
 
+# --------------------------------------------------------------------------
+# rows
+# --------------------------------------------------------------------------
+
+def blanked_columns():
+    """The 72 columns of the plan: sync_greco.STAT_COLUMNS."""
+    import sync_greco
+    cols = list(sync_greco.STAT_COLUMNS)
+    if len(cols) != 72:
+        raise RuntimeError(f"the plan blanks 72 columns, sync_greco names {len(cols)}")
+    return cols
+
+
+def load_archive(path=ARCHIVE, expected=ARCHIVE_SHA256):
+    """The registered archive's Kaggle rows. Refuses other bytes."""
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if expected and digest != expected:
+        raise SystemExit(f"{Path(path).name} is not the registered archive "
+                         f"({digest[:12]} against {expected[:12]}): check out commit 7498fe8's "
+                         f"copy and pass it with --archive")
+    raw = pd.read_csv(path, low_memory=False)
+    return raw[~raw["fight_id"].astype(str).str.startswith("wiki_")].reset_index(drop=True)
+
+
+def blank(raw, year, columns):
+    """The archive with every bout of `year` stripped of its statistics."""
+    out = raw.copy()
+    out.loc[pd.to_datetime(out["date"]).dt.year == year, columns] = np.nan
+    return out
+
+
+def frame(raw, centres=None):
+    """Valid rows, both orientations of the winner features (model_compare
+    .paired) and the labels - symmetry.frames' frame, with the interaction
+    centres frozen when `centres` is given."""
+    import corner_swap
+    import feature_frame
+    from experiments import model_compare as mc
+    built = feature_frame.build(raw, centres=centres, verbose=False)
+    cols = built["feature_cols_winner"]
+    ufc = built["ufc"].copy()
+    valid = ufc["target_win"].notna().to_numpy()
+    X = pd.DataFrame(built["X"][cols]).loc[valid].reset_index(drop=True).astype(float)
+    X_swap = corner_swap.swapped_matrix(raw, built)[cols]
+    X_swap = X_swap.loc[valid].reset_index(drop=True).astype(float)
+    ufc = ufc.loc[valid].reset_index(drop=True)
+    ufc["date"] = pd.to_datetime(ufc["date"])
+    return {"ufc": ufc, "X": mc.paired(X, X_swap), "y": ufc["target_win"].to_numpy(float),
+            "centres": built["INTERACTION_CENTRES"], "features": list(cols)}
+
+
+def changed_rows(a, b):
+    """Rows of two paired matrices that differ anywhere (NaN equal to NaN)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    return ~np.isclose(a, b, rtol=RTOL, atol=ATOL, equal_nan=True).all(axis=1)
+
+
+def structural(ufc, mask):
+    """Fights of the block (`mask`) where a corner had an earlier bout in it."""
+    from name_resolution import norm_name
+    seen, out = {}, np.zeros(len(ufc), dtype=bool)
+    dates = ufc["date"].to_numpy()
+    for i in np.flatnonzero(mask):
+        for c in "rb":
+            seen.setdefault(norm_name(ufc.at[i, f"{c}_name"]), []).append(dates[i])
+    for i in np.flatnonzero(mask):
+        out[i] = any(any(d < dates[i] for d in seen[norm_name(ufc.at[i, f"{c}_name"])])
+                     for c in "rb")
+    return out
+
+
+# --------------------------------------------------------------------------
+# the replay
+# --------------------------------------------------------------------------
+
+def replay(raw, *, blocks=BLOCKS, verbose=True, fit=None, predict=None):
+    """Per-fight rows for every affected fight of every block:
+    block, fight_id, event, red, blue, y, p_intact, p_blanked."""
+    from experiments import model_compare as mc
+    fit = fit or mc.fit_symmetric
+    predict = predict or mc.predict_symmetric
+    columns = blanked_columns()
+    t0 = time.time()
+    intact = frame(raw)
+    if verbose:
+        print(f"  intact frame: {len(intact['ufc']):,} valid fights x "
+              f"{len(intact['features'])} features x 2 ({time.time() - t0:.0f}s)", flush=True)
+    years = intact["ufc"]["date"].dt.year.to_numpy()
+    X = intact["X"].to_numpy(float)
+    rows, blocks_out = [], {}
+    for year in blocks:
+        t1 = time.time()
+        train, test = years < year, years == year
+        models = fit(X[train], intact["y"][train], intact["ufc"]["date"][train])
+        _, p_intact = predict(models, X[test])
+        blanked = frame(blank(raw, year, columns), centres=intact["centres"])
+        if not np.array_equal(blanked["ufc"]["fight_id"].astype(str).to_numpy(),
+                              intact["ufc"]["fight_id"].astype(str).to_numpy()):
+            raise RuntimeError("the blanked frame's rows are not the intact frame's")
+        if not np.array_equal(blanked["y"], intact["y"]):
+            raise RuntimeError("blanking moved a label")
+        XB = blanked["X"].to_numpy(float)
+        _, p_blanked = predict(models, XB[test])
+        moved = changed_rows(X, XB)
+        outside = int((moved & ~test).sum())
+        idx = np.flatnonzero(test)
+        affected = moved[idx]
+        block = intact["ufc"].iloc[idx]
+        struct = structural(intact["ufc"], test)[idx]
+        part = pd.DataFrame({
+            "block": year, "fight_id": block["fight_id"].astype(str).to_numpy(),
+            "date": block["date"].to_numpy(), "event": block["event_name"].to_numpy(),
+            "red": block["r_name"].to_numpy(), "blue": block["b_name"].to_numpy(),
+            "y": intact["y"][idx], "p_intact": np.asarray(p_intact, float),
+            "p_blanked": np.asarray(p_blanked, float), "affected": affected,
+            "structural": struct})
+        rows.append(part)
+        blocks_out[year] = {"fights": int(len(idx)), "affected": int(affected.sum()),
+                            "structural": int(struct.sum()),
+                            "structural_and_affected": int((struct & affected).sum()),
+                            "moved_outside_block": outside,
+                            "train_fights": int(train.sum()),
+                            "seconds": round(time.time() - t1, 1)}
+        if verbose:
+            print(f"  {year}: trained on {train.sum():,}, {len(idx)} fights, "
+                  f"{int(affected.sum())} affected ({time.time() - t1:.0f}s)", flush=True)
+    return pd.concat(rows, ignore_index=True), blocks_out
+
+
+def score(rows):
+    """The registered comparison on the affected fights: intact minus
+    blanked (model_compare.compare, the blanked arm as baseline)."""
+    from experiments import model_compare as mc
+    hit = rows[rows["affected"]]
+    out = mc.compare(hit["y"], hit["p_blanked"], hit["p_intact"], hit["event"],
+                     red=hit["red"], blue=hit["blue"], alpha=ALPHA, draws=DRAWS, seed=SEED,
+                     label_base="blanked", label_cand="intact")
+    out["mean_abs_shift"] = float(np.mean(np.abs(hit["p_intact"] - hit["p_blanked"])))
+    return out
+
+
+def verdict(primary, n_affected):
+    ll = primary["delta"]["log_loss"]
+    if n_affected < MIN_AFFECTED:
+        return "INCONCLUSIVE"
+    return "SHIP" if (ll["mean"] <= 0 and ll["event_high"] <= MARGIN) else "DO NOT SHIP"
+
+
 def main(argv=None):
-    check_plan()
-    raise SystemExit("the replay is not implemented yet: only the plan is registered")
+    parser = argparse.ArgumentParser(description="stats backfill ship test")
+    parser.add_argument("--archive", default=str(ARCHIVE),
+                        help="the registered archive's bytes (sha256 checked)")
+    args = parser.parse_args(argv)
+    registered = check_plan()
+    print(f"plan sha256 {registered['sha256'][:12]} registered {registered['registered_at']}")
+    raw = load_archive(Path(args.archive))
+    print(f"archive: {len(raw):,} Kaggle rows through {pd.to_datetime(raw['date']).max().date()}")
+    t0 = time.time()
+    rows, blocks = replay(raw)
+    primary = score(rows)
+    for year in BLOCKS:
+        part = rows[rows["block"] == year]
+        if part["affected"].any():
+            blocks[year]["compare"] = score(part)
+    n = int(rows["affected"].sum())
+    ruling = verdict(primary, n)
+    ll = primary["delta"]["log_loss"]
+    print(f"\nPRIMARY: {n} affected fights, {primary['events']} events")
+    print(f"  log loss intact {primary['intact']['log_loss']:.4f}, blanked "
+          f"{primary['blanked']['log_loss']:.4f}")
+    print(f"  intact - blanked {ll['mean']:+.4f} [{ll['event_low']:+.4f}, {ll['event_high']:+.4f}] "
+          f"(event bootstrap, {DRAWS} draws); fighter [{ll['fighter_low']:+.4f}, "
+          f"{ll['fighter_high']:+.4f}]")
+    for year in BLOCKS:
+        b = blocks[year]
+        c = b.get("compare")
+        if c:
+            d = c["delta"]["log_loss"]
+            print(f"  {year}: {b['affected']} affected of {b['fights']}: {d['mean']:+.4f} "
+                  f"[{d['event_low']:+.4f}, {d['event_high']:+.4f}]")
+    print(f"\nVERDICT: {ruling}  (ship if mean <= 0 and upper 95% <= +{MARGIN:.3f}, "
+          f"with {MIN_AFFECTED}+ affected fights)")
+    OUT.write_text(json.dumps({
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "plan": __doc__, "plan_sha256": registered["sha256"],
+        "plan_registered_at": registered["registered_at"],
+        "archive_sha256": ARCHIVE_SHA256, "blocks": {str(k): v for k, v in blocks.items()},
+        "draws": DRAWS, "seed": SEED, "alpha": ALPHA, "margin": MARGIN,
+        "min_affected": MIN_AFFECTED, "affected": n, "primary": primary,
+        "verdict": ruling, "seconds": round(time.time() - t0, 1)}, indent=1, default=float) + "\n")
+    print(f"wrote {OUT.name}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
