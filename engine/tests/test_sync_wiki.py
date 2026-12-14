@@ -233,10 +233,13 @@ def test_the_kaggle_sync_drops_provisional_rows_before_it_merges():
 
 
 def test_the_workflow_runs_the_wiki_sync_after_the_kaggle_one():
+    """Kaggle, then the statistics backfill (sync_greco.py), then Wikipedia,
+    each appending to the same log."""
     text = (ENGINE.parent / ".github" / "workflows" / "update-dataset.yml").read_text()
     sync = text[text.rindex("python engine/sync_kaggle.py sync"):]
-    assert "python engine/sync_wiki.py sync" in sync[:800]
-    assert "tee -a sync.log" in sync[:800]
+    wiki = sync.index("python engine/sync_wiki.py sync")
+    assert wiki < 2500
+    assert "tee -a sync.log" in sync[wiki:wiki + 200]
 
 
 def test_fetch_keeps_finished_ufc_events_after_the_archive(monkeypatch):

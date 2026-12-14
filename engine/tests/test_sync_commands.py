@@ -87,6 +87,7 @@ MODES_RUN_AS_THEIR_OWN_SCRIPT = {
     "probe-ufcstats": "probe_ufcstats.py",
     "verify-intel-dates": "verify_intel_dates.py",
     "describe-odds": "describe_odds_api.py",
+    "sync-greco": "sync_greco.py",
 }
 MODES_NOT_HANDLED_BY_SYNC_KAGGLE = set(MODES_RUN_AS_THEIR_OWN_SCRIPT)
 

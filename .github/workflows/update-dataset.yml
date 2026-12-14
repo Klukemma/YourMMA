@@ -8,12 +8,16 @@ on:
       mode:
         description: "inspect = report upstream schema only; sync = merge new fights"
         type: choice
-        options: [sync, predict, check-odds, check-markets, check-line-history, check-fight-changes, fetch-fight-changes, harvest-injuries, harvest-world, harvest-weights, harvest-sherdog, harvest-sherdog-ufc, harvest-sherdog-card, probe-sherdog, probe-ufcstats, probe-world, verify-intel-dates, fetch-method-odds, describe-odds, backtest, repair, inspect, propose-map, search-odds, inspect-odds, fetch-odds, fetch-odds-history, fetch-opening-odds, fetch-rounds, search-mma, search-rounds, inspect-fighter, experiment]
+        options: [sync, sync-greco, predict, check-odds, check-markets, check-line-history, check-fight-changes, fetch-fight-changes, harvest-injuries, harvest-world, harvest-weights, harvest-sherdog, harvest-sherdog-ufc, harvest-sherdog-card, probe-sherdog, probe-ufcstats, probe-world, verify-intel-dates, fetch-method-odds, describe-odds, backtest, repair, inspect, propose-map, search-odds, inspect-odds, fetch-odds, fetch-odds-history, fetch-opening-odds, fetch-rounds, search-mma, search-rounds, inspect-fighter, experiment]
         default: sync
       dry_run:
-        description: "sync only: report what would change without committing"
+        description: "sync / sync-greco / repair: report what would change without committing"
         type: boolean
         default: false
+      greco_ref:
+        description: "sync / sync-greco: commit of Greco1899/scrape_ufc_stats to read - latest (its newest commit, resolved to a SHA) or pinned (sync_greco.PINNED_SHA) or a 40-hex SHA"
+        type: string
+        default: latest
       refresh_odds:
         description: "predict only: buy today's prices even if every fight already has one on file (fight week; one API credit)"
         type: boolean
@@ -42,6 +46,7 @@ on:
           - size_edge
           - true_fight_weight_edge
           - live_parity
+          - stats_backfill
         default: stale_form
   schedule:
     - cron: "0 6 * * MON"   # Mondays 06:00 UTC, after the weekend's cards
@@ -243,6 +248,18 @@ jobs:
           elif [ "${{ inputs.mode }}" = "repair" ]; then
             python engine/sync_kaggle.py repair \
               ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee sync.log
+          elif [ "${{ inputs.mode }}" = "sync-greco" ]; then
+            # Per-fight statistics for the provisional rows and the 2025
+            # rows whose breakdown never arrived, from Greco1899/
+            # scrape_ufc_stats (GPL-3.0; engine/README.md, "Data sources and
+            # licences"). The files are read at one commit, the one named
+            # here or the source's newest, resolved to a SHA and recorded
+            # beside every row in engine/data/greco_backfill.json. Gate (a)
+            # and gate (b) run first; on its own a failed gate or an
+            # unreachable source fails this run, visibly, with nothing
+            # written. The regular sync below carries on instead.
+            python engine/sync_greco.py sync --ref "${{ inputs.greco_ref || 'latest' }}" \
+              ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee sync.log
           # A SCHEDULED RUN HAS NO INPUTS. The Monday cron arrives with an
           # empty mode, and this branch used to send it to
           # `sync_kaggle.py ""` - every scheduled sync failed in seconds and
@@ -252,6 +269,16 @@ jobs:
           else
             python engine/sync_kaggle.py sync \
               ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee sync.log
+            # THEN THE STATISTICS KAGGLE LACKS. Greco1899/scrape_ufc_stats
+            # scrapes UFCStats daily: where it covers a provisional row, the
+            # row becomes a full-statistics one (sync_greco.py, gates (a)
+            # and (b) on every run). It FAILS SOFT: an unreachable source or
+            # a failed gate writes nothing and keeps the provisional rows,
+            # and the sync goes on. It runs before the Wikipedia step, so a
+            # card that step adds today gets its statistics on the next run.
+            python engine/sync_greco.py sync --ref "${{ inputs.greco_ref || 'latest' }}" \
+              ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee -a sync.log \
+              || echo "::warning::sync_greco wrote nothing (source unreachable or a gate failed); provisional rows kept."
             # THEN WHAT KAGGLE STILL LACKS. The Kaggle dataset stopped at
             # 2026-08-08 and UFCStats answers scripts with a JavaScript
             # challenge, so every event since is read off its Wikipedia page
@@ -273,13 +300,13 @@ jobs:
           fi
 
       - name: Verify the dataset still loads and ratings are consistent
-        if: ${{ (inputs.mode == 'sync' || github.event_name == 'schedule' || inputs.mode == 'repair' || inputs.mode == 'fetch-odds' || inputs.mode == 'fetch-odds-history') && !inputs.dry_run }}
+        if: ${{ (inputs.mode == 'sync' || github.event_name == 'schedule' || inputs.mode == 'repair' || inputs.mode == 'sync-greco' || inputs.mode == 'fetch-odds' || inputs.mode == 'fetch-odds-history') && !inputs.dry_run }}
         run: |
           pip install pytest
           python -m pytest engine/tests/ -q
 
       - name: Commit the updated dataset
-        if: ${{ (inputs.mode == 'sync' || github.event_name == 'schedule' || inputs.mode == 'repair' || inputs.mode == 'fetch-odds' || inputs.mode == 'fetch-odds-history') && !inputs.dry_run }}
+        if: ${{ (inputs.mode == 'sync' || github.event_name == 'schedule' || inputs.mode == 'repair' || inputs.mode == 'sync-greco' || inputs.mode == 'fetch-odds' || inputs.mode == 'fetch-odds-history') && !inputs.dry_run }}
         run: |
           # --porcelain sees untracked files; `git diff` does not, so a
           # brand-new file (data/odds.csv) reported "nothing to commit" and
@@ -299,10 +326,15 @@ jobs:
             FILLED=$(grep -oP 'Cells filled\s+: \K[0-9,]+' sync.log || echo "?")
             ROWS=$(grep -oP 'Fully repaired\s+: \K[0-9,]+' sync.log || echo "?")
             git commit -m "Repair ${ROWS} bouts with missing statistics (${FILLED} cells)"
+          elif [ "${{ inputs.mode }}" = "sync-greco" ]; then
+            ROWS=$(grep -oP 'greco_backfill.json: \K[0-9,]+' sync.log || echo "?")
+            SHA=$(grep -oP 'Source: \S+ @ \K[0-9a-f]{12}' sync.log || echo "?")
+            git commit -m "Backfill per-fight statistics: ${ROWS} rows from Greco1899/scrape_ufc_stats@${SHA} (GPL-3.0)"
           else
             NEW=$(grep -oP 'New fights: \K[0-9,]+' sync.log || echo "?")
             WIKI=$(grep -oP 'Provisional fights: \K[0-9,]+' sync.log || echo "0")
-            git commit -m "Update UFC dataset: +${NEW} fights, ${WIKI} provisional from Wikipedia, through ${THROUGH}"
+            GRECO=$(grep -oP 'greco_backfill.json: \K[0-9,]+' sync.log || echo "0")
+            git commit -m "Update UFC dataset: +${NEW} fights, ${WIKI} provisional from Wikipedia, ${GRECO} rows of statistics from Greco1899, through ${THROUGH}"
           fi
           # REBASE, THEN PUSH, AND TRY AGAIN. A run that takes four minutes
           # can easily be overtaken by a push to the same branch, and a
