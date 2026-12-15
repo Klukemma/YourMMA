@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T01:31:06Z",
+ "generated": "2026-12-15T06:46:24Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,12 +82,12 @@
  "days": [
   {
    "day": "2026-12-14",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-14",
     "kind": "likeliest",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -102,7 +102,7 @@
       "price_source": "average price",
       "american": -127,
       "reason": "Soccer: chance 54%, market 52%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false
      },
@@ -119,7 +119,7 @@
       "price_source": "average price",
       "american": -135,
       "reason": "Soccer: chance 56%, market 54%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false
      }
@@ -133,15 +133,15 @@
     "first_start": "2026-12-14T17:30:00Z",
     "last_start": "2026-12-14T20:00:00Z",
     "built_at": "2026-12-12T04:35:02Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null
    },
    "underdog": {
     "day": "2026-12-14",
     "kind": "underdog",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -156,7 +156,7 @@
       "price_source": "average price",
       "american": 180,
       "reason": "Soccer: chance 33%, market 33%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": true
      },
@@ -173,7 +173,7 @@
       "price_source": "average price",
       "american": -244,
       "reason": "Soccer: chance 70%, market 67%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false
      }
@@ -187,8 +187,8 @@
     "first_start": "2026-12-14T19:45:00Z",
     "last_start": "2026-12-14T20:00:00Z",
     "built_at": "2026-12-14T06:02:40Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "dog": {
@@ -211,7 +211,7 @@
    "likeliest_v2": {
     "day": "2026-12-14",
     "kind": "likeliest_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -226,7 +226,7 @@
       "price_source": "average price",
       "american": -127,
       "reason": "Soccer: chance 54%, market 52%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -250,7 +250,7 @@
       "price_source": "average price",
       "american": -135,
       "reason": "Soccer: chance 56%, market 54%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -271,8 +271,8 @@
     "first_start": "2026-12-14T17:30:00Z",
     "last_start": "2026-12-14T20:00:00Z",
     "built_at": "2026-12-12T04:35:02Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -284,7 +284,7 @@
    "underdog_v2": {
     "day": "2026-12-14",
     "kind": "underdog_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -299,7 +299,7 @@
       "price_source": "average price",
       "american": 182,
       "reason": "Soccer: chance 32%, market 32%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": true,
       "bet": "1X2",
@@ -323,7 +323,7 @@
       "price_source": "average price",
       "american": -244,
       "reason": "Soccer: chance 70%, market 67%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -344,8 +344,8 @@
     "first_start": "2026-12-14T19:30:00Z",
     "last_start": "2026-12-14T19:45:00Z",
     "built_at": "2026-12-14T06:02:40Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -370,7 +370,7 @@
    "mixed": {
     "day": "2026-12-14",
     "kind": "mixed",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -385,7 +385,7 @@
       "price_source": "average price",
       "american": -127,
       "reason": "Soccer: chance 54%, market 52%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -409,7 +409,7 @@
       "price_source": "average price",
       "american": -147,
       "reason": "Soccer: chance 56%, the market's (no-vig)",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "OU25",
@@ -430,8 +430,8 @@
     "first_start": "2026-12-14T17:30:00Z",
     "last_start": "2026-12-14T19:45:00Z",
     "built_at": "2026-12-12T04:35:02Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.0072,
+    "profit": 2.0072,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -444,84 +444,112 @@
    "props": null,
    "v2_cannot_both_win": false,
    "in_play": false
+  },
+  {
+   "day": "2026-12-15",
+   "today": true,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-15",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
+    "next_day": null
+   },
+   "underdog": {
+    "day": "2026-12-15",
+    "kind": "underdog",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. No underdog ticket in the next 7 days yet.",
+    "next_day": null
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 6
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-15",
+    "kind": "likeliest_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. No likeliest ticket in the next 7 days yet.",
+    "version": 2,
+    "estimated": false,
+    "next_day": null
+   },
+   "underdog_v2": {
+    "day": "2026-12-15",
+    "kind": "underdog_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. No underdog ticket in the next 7 days yet.",
+    "version": 2,
+    "estimated": false,
+    "next_day": null
+   },
+   "mixed": {
+    "day": "2026-12-15",
+    "kind": "mixed",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_other",
+    "missing_reason": "No mixed ticket: no over/under, spread, total or method leg is on offer this day (each but a method leg needs at least a 50% chance). No mixed ticket in the next 7 days yet.",
+    "version": 2,
+    "estimated": false,
+    "next_day": null
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
   }
  ],
  "tickets": [
   {
-   "day": "2026-12-14",
+   "day": "2026-12-15",
    "kind": "likeliest",
-   "status": "locked",
-   "legs": [
-    {
-     "sport": "Soccer",
-     "event": "Atalanta v Genoa",
-     "pick": "Atalanta",
-     "opponent": "I1",
-     "kickoff": "2026-12-14T17:30:00Z",
-     "decimal": 1.79,
-     "p": 0.5431825306774577,
-     "p_model": null,
-     "p_market": 0.524254892527562,
-     "price_source": "average price",
-     "american": -127,
-     "reason": "Soccer: chance 54%, market 52%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "Soccer",
-     "event": "Hull City v Tottenham Hotspur",
-     "pick": "Tottenham Hotspur",
-     "opponent": "E0",
-     "kickoff": "2026-12-14T20:00:00Z",
-     "decimal": 1.74,
-     "p": 0.5623802041066677,
-     "p_model": null,
-     "p_market": 0.538400318344608,
-     "price_source": "average price",
-     "american": -135,
-     "reason": "Soccer: chance 56%, market 54%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.1146,
-   "p": 0.305475,
-   "p_market": 0.282259,
-   "sports": [
-    "Soccer"
-   ],
-   "first_start": "2026-12-14T17:30:00Z",
-   "last_start": "2026-12-14T20:00:00Z",
-   "built_at": "2026-12-12T04:35:02Z",
-   "paid": null,
-   "profit": null,
-   "missing_reason": null,
-   "none_reason": null
+   "status": "none",
+   "legs": [],
+   "multiplier": null,
+   "p": null,
+   "p_market": null,
+   "none_reason": "no_fit",
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
+   "next_day": null
   }
  ],
  "record": {
-  "settled": 15,
+  "settled": 16,
   "won": 6,
-  "units": 3.32,
-  "roi": 0.2213,
-  "implied_roi": -0.1331,
+  "units": 2.32,
+  "roi": 0.145,
+  "implied_roi": -0.1323,
   "estimated": 0,
-  "pending": 1,
+  "pending": 0,
   "last": [
-   {
-    "day": "2026-11-28",
-    "status": "lost",
-    "multiplier": 3.0194,
-    "paid": 0.0,
-    "profit": -1.0,
-    "sports": [
-     "Soccer"
-    ],
-    "estimated": false
-   },
    {
     "day": "2026-11-29",
     "status": "lost",
@@ -625,30 +653,30 @@
      "Soccer"
     ],
     "estimated": false
+   },
+   {
+    "day": "2026-12-14",
+    "status": "lost",
+    "multiplier": 3.1146,
+    "paid": 0.0,
+    "profit": -1.0,
+    "sports": [
+     "Soccer"
+    ],
+    "estimated": false
    }
   ]
  },
  "records": {
   "likeliest": {
-   "settled": 15,
+   "settled": 16,
    "won": 6,
-   "units": 3.32,
-   "roi": 0.2213,
-   "implied_roi": -0.1331,
+   "units": 2.32,
+   "roi": 0.145,
+   "implied_roi": -0.1323,
    "estimated": 0,
-   "pending": 1,
+   "pending": 0,
    "last": [
-    {
-     "day": "2026-11-28",
-     "status": "lost",
-     "multiplier": 3.0194,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-29",
      "status": "lost",
@@ -752,29 +780,29 @@
       "Soccer"
      ],
      "estimated": false
-    }
-   ]
-  },
-  "underdog": {
-   "settled": 17,
-   "won": 4,
-   "units": -3.52,
-   "roi": -0.2071,
-   "implied_roi": -0.1018,
-   "estimated": 0,
-   "pending": 1,
-   "last": [
+    },
     {
-     "day": "2026-11-28",
+     "day": "2026-12-14",
      "status": "lost",
-     "multiplier": 3.4496,
+     "multiplier": 3.1146,
      "paid": 0.0,
      "profit": -1.0,
      "sports": [
       "Soccer"
      ],
      "estimated": false
-    },
+    }
+   ]
+  },
+  "underdog": {
+   "settled": 18,
+   "won": 4,
+   "units": -4.52,
+   "roi": -0.2511,
+   "implied_roi": -0.1026,
+   "estimated": 0,
+   "pending": 0,
+   "last": [
     {
      "day": "2026-11-29",
      "status": "lost",
@@ -877,30 +905,29 @@
       "Soccer"
      ],
      "estimated": false
+    },
+    {
+     "day": "2026-12-14",
+     "status": "lost",
+     "multiplier": 3.948,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "Soccer"
+     ],
+     "estimated": false
     }
    ]
   },
   "likeliest_v2": {
-   "settled": 17,
+   "settled": 18,
    "won": 7,
-   "units": 5.11,
-   "roi": 0.3006,
-   "implied_roi": -0.1573,
+   "units": 4.11,
+   "roi": 0.2283,
+   "implied_roi": -0.1553,
    "estimated": 0,
-   "pending": 1,
+   "pending": 0,
    "last": [
-    {
-     "day": "2026-11-29",
-     "status": "lost",
-     "multiplier": 3.0004,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "NFL",
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-11-30",
      "status": "won",
@@ -1003,29 +1030,29 @@
       "Soccer"
      ],
      "estimated": false
-    }
-   ]
-  },
-  "underdog_v2": {
-   "settled": 19,
-   "won": 5,
-   "units": 0.18,
-   "roi": 0.0095,
-   "implied_roi": -0.1168,
-   "estimated": 0,
-   "pending": 1,
-   "last": [
+    },
     {
-     "day": "2026-11-30",
-     "status": "won",
-     "multiplier": 4.0131,
-     "paid": 4.0131,
-     "profit": 3.0130999999999997,
+     "day": "2026-12-14",
+     "status": "lost",
+     "multiplier": 3.1146,
+     "paid": 0.0,
+     "profit": -1.0,
      "sports": [
       "Soccer"
      ],
      "estimated": false
-    },
+    }
+   ]
+  },
+  "underdog_v2": {
+   "settled": 20,
+   "won": 5,
+   "units": -0.82,
+   "roi": -0.041,
+   "implied_roi": -0.1179,
+   "estimated": 0,
+   "pending": 0,
+   "last": [
     {
      "day": "2026-12-02",
      "status": "lost",
@@ -1129,29 +1156,29 @@
       "Soccer"
      ],
      "estimated": false
-    }
-   ]
-  },
-  "mixed": {
-   "settled": 19,
-   "won": 7,
-   "units": 2.49,
-   "roi": 0.1311,
-   "implied_roi": -0.1668,
-   "estimated": 0,
-   "pending": 1,
-   "last": [
+    },
     {
-     "day": "2026-11-30",
-     "status": "won",
-     "multiplier": 3.077,
-     "paid": 3.077,
-     "profit": 2.077,
+     "day": "2026-12-14",
+     "status": "lost",
+     "multiplier": 3.9762,
+     "paid": 0.0,
+     "profit": -1.0,
      "sports": [
       "Soccer"
      ],
      "estimated": false
-    },
+    }
+   ]
+  },
+  "mixed": {
+   "settled": 20,
+   "won": 8,
+   "units": 4.5,
+   "roi": 0.225,
+   "implied_roi": -0.1645,
+   "estimated": 0,
+   "pending": 0,
+   "last": [
     {
      "day": "2026-12-02",
      "status": "won",
@@ -1252,6 +1279,17 @@
      "profit": -1.0,
      "sports": [
       "NFL",
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-14",
+     "status": "won",
+     "multiplier": 3.0072,
+     "paid": 3.0072,
+     "profit": 2.0072,
+     "sports": [
       "Soccer"
      ],
      "estimated": false
