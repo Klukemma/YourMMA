@@ -104,6 +104,13 @@ PROVISIONAL = "wiki_"
 # Gate (a).
 OVERLAP_MIN_BOUTS = 300
 OVERLAP_MIN_RATE = 0.999
+# Gate (a) reads only bouts Kaggle also holds, and the source's scraper adds
+# new events without scraping old ones again, so a change that reaches only
+# new events would pass it. The source's newest bouts get a check of their
+# own on every run: gate (b) on each, and the unit guard on them as a set.
+# On the pinned commit every one of 5,100+ bouts since 2016 passes gate (b).
+RECENT_BOUTS = 200
+RECENT_MIN_RATE = 0.98
 # Exit codes: the workflow treats both as "keep the rows, carry on".
 EXIT_GATE = 2
 EXIT_SOURCE = 3
@@ -300,7 +307,9 @@ def per_corner(stats, bouts):
     for col, loc in PLAIN.items():
         long[loc] = pd.to_numeric(stats[col], errors="coerce").astype(float).to_numpy()
     long["ctrl"] = stats["CTRL"].map(_to_seconds).astype(float).to_numpy()
-    long = long[long["corner"] != ""]
+    # only "Round N" rows: a totals row, should the source add one, would
+    # double every count and still pass gate (b)
+    long = long[(long["corner"] != "") & long["round"].notna()]
     if long.empty:
         return pd.DataFrame()
     groups = long.groupby(["EVENT", "BOUT", "corner"], sort=False)
@@ -787,6 +796,22 @@ def run(archive, source, *, sha, manifest=None, min_bouts=OVERLAP_MIN_BOUTS,
     if not gate_a["passed"]:
         return None, manifest, report
 
+    recent = source.sort_values("date", kind="mergesort").tail(RECENT_BOUTS)
+    failing = [g["_bout"] for _, g in recent.iterrows()
+               if invariant_failures(g, {"r": g["_r_rounds"], "b": g["_b_rounds"]})]
+    rate = 1.0 - len(failing) / len(recent) if len(recent) else 0.0
+    checked = len(recent) >= sync_kaggle.MIN_ROWS_FOR_SHIFT
+    report["recent"] = {
+        "bouts": int(len(recent)),
+        "from": str(recent["date"].min().date()) if len(recent) else None,
+        "to": str(recent["date"].max().date()) if len(recent) else None,
+        "gate_b_failing": failing, "pass_rate": rate, "min_rate": RECENT_MIN_RATE,
+        "checked": checked,
+        "shift": sync_kaggle.distribution_shift(kaggle, recent[STAT_COLUMNS]) if checked else [],
+        "passed": (not checked) or rate >= RECENT_MIN_RATE}
+    if not report["recent"]["passed"]:
+        return None, manifest, report
+
     out = archive.copy()
     written = []
 
@@ -795,6 +820,10 @@ def run(archive, source, *, sha, manifest=None, min_bouts=OVERLAP_MIN_BOUTS,
     provisional = work[prov]
     later = source[source["date"] >= provisional["date"].min() - pd.Timedelta(days=1)] \
         if len(provisional) else source.iloc[0:0]
+    # a bout the archive already holds (a full row, or Kaggle's) is never
+    # written a second time, whatever provisional row it would pair with
+    held = later["fight_id"].astype(str).isin(set(archive["fight_id"].astype(str)))
+    later = later[~held]
     paired, reasons = pair(provisional, later, resolver)
     filled, left = [], []
     for pidx in provisional.index:
@@ -827,6 +856,7 @@ def run(archive, source, *, sha, manifest=None, min_bouts=OVERLAP_MIN_BOUTS,
         "left_rows": left,
         "source_bouts_unclaimed": [f"{d.date()} {b}" for d, b in
                                    zip(unclaimed["date"], unclaimed["_bout"])],
+        "source_bouts_held": int(held.sum()),
         "source_through": str(source["date"].max().date())}
     report["provisional"]["filled_rows"] = filled
 
@@ -869,6 +899,7 @@ def run(archive, source, *, sha, manifest=None, min_bouts=OVERLAP_MIN_BOUTS,
     changed = out.loc[written].assign(date=pd.to_datetime(out.loc[written, "date"]))
     shifts = sync_kaggle.distribution_shift(kaggle, changed) if len(changed) else []
     report["distribution_shift"] = shifts
+    report["distribution_shift_checked"] = len(changed) >= sync_kaggle.MIN_ROWS_FOR_SHIFT
     report["written_rows"] = len(written)
     manifest["commit"] = sha
     manifest["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -905,6 +936,21 @@ def print_report(report, log=print):
             log(f"    mismatched columns: {r['mismatched_columns']}")
         if not g["passed"]:
             return
+    n = report.get("recent")
+    if n:
+        if n["checked"]:
+            log(f"Newest {n['bouts']} source bouts ({n['from']} to {n['to']}): gate (b) passes "
+                f"{n['pass_rate']:.1%}, needs {n['min_rate']:.0%} -> "
+                f"{'PASS' if n['passed'] else 'FAIL'}; unit guard: "
+                + (f"{len(n['shift'])} column(s) {[x['column'] for x in n['shift']]}"
+                   if n["shift"] else "no shift"))
+            for bout in n["gate_b_failing"]:
+                log(f"    fails gate (b): {bout}")
+        else:
+            log(f"Newest source bouts: {n['bouts']}, too few to check (n<"
+                f"{sync_kaggle_min()})")
+        if not n["passed"]:
+            return
     p = report.get("provisional")
     if p:
         log(f"Provisional rows: {p['rows']}; filled {p['filled']} "
@@ -928,8 +974,17 @@ def print_report(report, log=print):
     if report.get("distribution_shift"):
         log(f"Distribution shift: {len(report['distribution_shift'])} column(s) "
             f"{[s['column'] for s in report['distribution_shift']]}")
-    elif "distribution_shift" in report:
+    elif report.get("distribution_shift_checked"):
         log("Distribution shift: none")
+    elif "distribution_shift" in report:
+        log(f"Distribution shift of the written rows: skipped "
+            f"({report.get('written_rows', 0)} rows, n<{sync_kaggle_min()}; the newest "
+            f"source bouts were checked above)")
+
+
+def sync_kaggle_min():
+    import sync_kaggle
+    return sync_kaggle.MIN_ROWS_FOR_SHIFT
 
 
 def _write_csv_atomic(frame, path):
@@ -937,6 +992,15 @@ def _write_csv_atomic(frame, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")     # .gitignore: engine/data/*.tmp
     frame.to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
+def write_manifest(manifest, path):
+    """The manifest through a temporary file and a rename: a reader sees the
+    old one or the new one, never half of either."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     os.replace(tmp, path)
 
 
@@ -982,13 +1046,18 @@ def cmd_sync(args):
     print_report(report)
     if args.report:
         Path(args.report).write_text(json.dumps(report, indent=1, default=str) + "\n")
-    if out is None:
+    if out is None and not report["gate_a"]["passed"]:
         print("::warning::Gate (a) failed: the source does not reproduce the archive's "
               "statistics. Nothing written; provisional rows kept.")
         return EXIT_GATE
-    if report["distribution_shift"] and not args.allow_shift:
-        print("::warning::the written rows differ distributionally from the archive "
-              "(sync_kaggle.distribution_shift). Nothing written; pass --allow-shift if expected.")
+    if out is None:
+        print("::warning::the source's newest bouts fail gate (b) too often. Nothing "
+              "written; provisional rows kept.")
+        return EXIT_GATE
+    if (report["distribution_shift"] or report["recent"]["shift"]) and not args.allow_shift:
+        print("::warning::the written rows or the source's newest bouts differ "
+              "distributionally from the archive (sync_kaggle.distribution_shift). Nothing "
+              "written; pass --allow-shift if expected.")
         return EXIT_GATE
     if args.dry_run:
         print("\n--dry-run: nothing written.")
@@ -1001,8 +1070,12 @@ def cmd_sync(args):
         backup = archive_path.with_suffix(".backup-before-greco.csv")
         if not backup.exists():
             shutil.copy2(archive_path, backup)
+    # The manifest first: it is what marks a row as full, and a manifest
+    # naming a row the archive does not hold yet marks nothing. The other
+    # order, stopped between the two, leaves full rows that read as Kaggle's
+    # and move sync_wiki's cutoff past every provisional bout.
+    write_manifest(manifest, manifest_path(target))
     _write_csv_atomic(out, target)
-    manifest_path(target).write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     print(f"Wrote {target} and {manifest_path(target).name}: {report['written_rows']} rows")
     return 0
 
@@ -1082,16 +1155,20 @@ def cover(rows, full, manifest):
     rows: the rebuilt provisional rows (every bout after the Kaggle date,
     rated in one sequence as before any full row existed). full: the
     archive's full rows. A full row keeps its provisional row's date and
-    fighters, so it covers the rebuilt row for the same date and the same
-    two fighters (by id or name), or the one whose fight_id it replaced:
+    fighters, so it covers the rebuilt row for the same two fighters (by id
+    or name), or the one whose fight_id it replaced, dated the same day or
+    one day either side (Wikipedia moving a card a day must not leave its
+    bouts held twice; the same day is tried first, and the full row takes
+    the rebuilt row's date):
       - it takes that row's place, its ratings, records and every other
         provisional column refreshed from the rebuilt row (so the rating
         series stays one sequence), its statistics and ids kept;
       - unless the results now differ: then gate (b) no longer holds, the
         rebuilt provisional row stays and the full row is dropped (and
         leaves the manifest; sync_greco.py will try it again).
-    A rebuilt row that shares one fighter with a full row on its date, but
-    not both, is left out: the full row holds that fighter's bout. A full
+    A rebuilt row that shares one fighter with a full row within that day
+    either side, but not both, is left out: the full row holds that
+    fighter's bout. A full
     row nothing covers (its page was not read this time) stays as it is.
 
     Returns (rows, report, manifest): rows with the full rows in place,
@@ -1108,7 +1185,9 @@ def cover(rows, full, manifest):
         r = rows.loc[ridx]
         rf = _fighters(r)
         exact, partial = None, None
-        for fidx in full.index[fday == day.loc[ridx]]:
+        gap = (fday - day.loc[ridx]).abs()
+        near = gap[gap <= pd.Timedelta(days=1)].sort_values(kind="mergesort")
+        for fidx in near.index:
             if fidx in used:
                 continue
             f = full.loc[fidx]
@@ -1120,7 +1199,8 @@ def cover(rows, full, manifest):
                 exact = (fidx, True)
             elif replaces and replaces == str(r["fight_id"]):
                 exact = (fidx, _same_fighter(rf["r"], ff["b"]) or _same_fighter(rf["b"], ff["r"]))
-            elif any(_same_fighter(rf[a], ff[b]) for a in "rb" for b in "rb"):
+            elif partial is None and any(_same_fighter(rf[a], ff[b])
+                                         for a in "rb" for b in "rb"):
                 partial = fidx
             if exact:
                 break
@@ -1137,7 +1217,9 @@ def cover(rows, full, manifest):
                 out.append(r)
                 continue
             new = full_row(r, f, swapped)
-            new["date"] = f["date"]
+            # same day: the full row's own value, so an unchanged archive is
+            # written back byte for byte; a moved card: the rebuilt row's
+            new["date"] = f["date"] if fday.loc[fidx] == day.loc[ridx] else r["date"]
             if _moved(f, new):
                 report["refreshed"] += 1
             out.append(new)

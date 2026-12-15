@@ -279,9 +279,24 @@ jobs:
             # a failed gate writes nothing and keeps the provisional rows,
             # and the sync goes on. It runs before the Wikipedia step, so a
             # card that step adds today gets its statistics on the next run.
-            python engine/sync_greco.py sync --ref "$GRECO_REF" \
-              ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee -a sync.log \
-              || echo "::warning::sync_greco wrote nothing (source unreachable or a gate failed); provisional rows kept."
+            # The archive and its manifest are copied first and put back on
+            # any failure, so a run that stopped after it began writing
+            # cannot leave one file ahead of the other for the steps below.
+            cp engine/data/UFC_with_mmr_rebuilt_dedup.csv "$RUNNER_TEMP/archive_before_greco.csv"
+            rm -f "$RUNNER_TEMP/manifest_before_greco.json"
+            if [ -f engine/data/greco_backfill.json ]; then
+              cp engine/data/greco_backfill.json "$RUNNER_TEMP/manifest_before_greco.json"
+            fi
+            if ! python engine/sync_greco.py sync --ref "$GRECO_REF" \
+                ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee -a sync.log; then
+              cp "$RUNNER_TEMP/archive_before_greco.csv" engine/data/UFC_with_mmr_rebuilt_dedup.csv
+              if [ -f "$RUNNER_TEMP/manifest_before_greco.json" ]; then
+                cp "$RUNNER_TEMP/manifest_before_greco.json" engine/data/greco_backfill.json
+              else
+                rm -f engine/data/greco_backfill.json
+              fi
+              echo "::warning::sync_greco wrote nothing (source unreachable, a gate failed or the run stopped); archive and manifest as they were, provisional rows kept."
+            fi
             # THEN WHAT KAGGLE STILL LACKS. The Kaggle dataset stopped at
             # 2026-08-08 and UFCStats answers scripts with a JavaScript
             # challenge, so every event since is read off its Wikipedia page

@@ -625,8 +625,9 @@ def cmd_sync(args):
         combined = combined.sort_values('date', kind='mergesort').reset_index(drop=True)
     combined.to_csv(LOCAL_CSV, index=False)
     print(f"Wrote {LOCAL_CSV}")
+    # The archive first, as in sync_wiki: the manifest only loses entries here.
     if replaced.any():
-        manifest_file.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+        sync_greco.write_manifest(manifest, manifest_file)
         print(f"Wrote {manifest_file.name}")
 
 

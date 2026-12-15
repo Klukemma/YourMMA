@@ -560,9 +560,13 @@ def cmd_sync(args):
         shutil.copy2(ARCHIVE, backup)
     combined.to_csv(ARCHIVE, index=False)
     print(f"Wrote {ARCHIVE}")
+    # The archive first: here the manifest only loses entries (demoted full
+    # rows), and an entry naming a row the archive no longer holds marks
+    # nothing. Stopped between the two the other way round, a full row the
+    # manifest no longer names would read as Kaggle's.
     if cover and report["manifest"] != manifest:
         path = sync_greco.manifest_path(ARCHIVE)
-        path.write_text(json.dumps(report["manifest"], indent=1, sort_keys=True) + "\n")
+        sync_greco.write_manifest(report["manifest"], path)
         print(f"Wrote {path.name}")
 
 

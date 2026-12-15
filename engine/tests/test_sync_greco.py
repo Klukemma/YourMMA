@@ -371,6 +371,35 @@ def test_a_second_run_changes_nothing(world):
     assert manifest2["full_rows"] == manifest["full_rows"]
 
 
+def test_a_bout_the_archive_already_holds_is_never_written_again(world):
+    src, arch = world
+    first, manifest, _ = run(src, arch)
+    # the same bout once more as a provisional row, a day later: what a card
+    # Wikipedia moved would leave if nothing put the full row back in place
+    again = arch[arch["fight_id"] == "wiki_p1"].iloc[0].copy()
+    again["fight_id"], again["date"] = "wiki_p1_again", "2026-09-06"
+    twice = pd.concat([first, again.to_frame().T], ignore_index=True)
+    second, _, report = run(src, twice, manifest=manifest)
+    assert second["fight_id"].is_unique
+    left = {r["fight_id"] for r in report["provisional"]["left_rows"]}
+    assert "wiki_p1_again" in left and report["provisional"]["filled"] == 0
+    assert report["provisional"]["source_bouts_held"] >= 3
+
+
+def test_the_newest_source_bouts_failing_gate_b_write_nothing(world, monkeypatch):
+    src, arch = world
+    monkeypatch.setattr(sg, "RECENT_MIN_RATE", 1.0)
+    import sync_kaggle
+    monkeypatch.setattr(sync_kaggle, "MIN_ROWS_FOR_SHIFT", 1)
+    bad = src.copy()
+    bad.loc[bad.index[-1], "r_ctrl"] = 10_000.0      # longer than the bout
+    out, _, report = run(bad, arch)
+    assert out is None and not report["recent"]["passed"]
+    assert report["recent"]["gate_b_failing"]
+    out, _, report = run(src, arch)
+    assert out is not None and report["recent"]["passed"]
+
+
 # --- the command line fails soft ------------------------------------------------------
 
 def _cli(tmp_path, arch, *extra):
@@ -495,6 +524,20 @@ def test_a_full_row_whose_result_no_longer_agrees_goes_back_to_provisional(wiki_
     assert "f" * 16 not in report["manifest"]["full_rows"]
 
 
+def test_a_card_wikipedia_moves_a_day_keeps_its_full_rows_once(wiki_world):
+    before, ufc300, names, first = wiki_world
+    full, manifest, i = _fill_one(first)
+    event, bouts = ufc300
+    day = (pd.Timestamp(event["date"]) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    moved = (dict(event, date=day), bouts)
+    again, rows, report = sw.merge(full, [moved], names, manifest=manifest)
+    assert len(again) == len(first)
+    assert (again["fight_id"] == "f" * 16).sum() == 1 and sw.is_provisional(again).sum() == 12
+    assert report["full_rows"]["covered"] == 1
+    kept = again[again["fight_id"] == "f" * 16].iloc[0]
+    assert pd.Timestamp(kept["date"]).normalize() == pd.Timestamp(moved[0]["date"]).normalize()
+
+
 def test_a_rebuilt_bout_sharing_a_fighter_with_a_full_row_is_left_out(wiki_world):
     before, ufc300, names, first = wiki_world
     full, manifest, i = _fill_one(first)
@@ -552,8 +595,13 @@ def test_the_regular_sync_runs_greco_after_kaggle_and_before_wikipedia_and_fails
     sync = text[text.rindex("python engine/sync_kaggle.py sync"):]
     greco, wiki = sync.index("python engine/sync_greco.py sync"), sync.index("python engine/sync_wiki.py sync")
     assert greco < wiki
-    step = sync[greco:wiki]
-    assert "|| echo \"::warning::" in step and "tee -a sync.log" in step
+    step = sync[sync.rindex("archive_before_greco", 0, greco) - 200:wiki]
+    # copied before, put back on any failure, and the sync goes on
+    assert "if ! python engine/sync_greco.py sync" in step and "tee -a sync.log" in step
+    assert step.index("cp engine/data/UFC_with_mmr_rebuilt_dedup.csv") < step.index("if ! python")
+    on_failure = step[step.index("if ! python"):]
+    assert 'engine/data/UFC_with_mmr_rebuilt_dedup.csv' in on_failure
+    assert "engine/data/greco_backfill.json" in on_failure and "::warning::" in on_failure
 
 
 def test_the_workflow_has_a_sync_greco_mode_with_a_dry_run():
@@ -582,9 +630,12 @@ def test_every_full_row_in_the_archive_is_whole_and_held_once():
     prov = a[sw.is_provisional(a)]
     for _, r in a[full].iterrows():
         assert sg.invariant_failures(r) == [], r["fight_id"]
-        same_day = prov[prov["date"] == r["date"]]
+        # a provisional row within a day either side holding either fighter
+        # would be the same bout held twice (Wikipedia moves cards a day)
+        gap = (pd.to_datetime(prov["date"]) - pd.Timestamp(r["date"])).abs()
+        near = prov[gap <= pd.Timedelta(days=1)]
         held = {r["r_id"], r["b_id"]}
-        assert not (same_day["r_id"].isin(held) | same_day["b_id"].isin(held)).any()
+        assert not (near["r_id"].isin(held) | near["b_id"].isin(held)).any()
     for fid in manifest["repaired_rows"]:
         r = a[a["fight_id"] == fid].iloc[0]
         assert r[sg.count_columns("r") + sg.count_columns("b")].notna().all()

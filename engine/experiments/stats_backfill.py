@@ -356,7 +356,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="stats backfill ship test")
     parser.add_argument("--archive", default=str(ARCHIVE),
                         help="the registered archive's bytes (sha256 checked)")
+    parser.add_argument("--out", default=str(OUT),
+                        help="where the result goes; the registered run's file is never replaced")
     args = parser.parse_args(argv)
+    out = Path(args.out)
+    if out.exists():
+        # the plan registers one run: its result is not written over
+        print(f"{out.name} already holds the registered run's result; nothing run.")
+        return 1
     registered = check_plan()
     print(f"plan sha256 {registered['sha256'][:12]} registered {registered['registered_at']}")
     raw = load_archive(Path(args.archive))
@@ -386,7 +393,7 @@ def main(argv=None):
                   f"[{d['event_low']:+.4f}, {d['event_high']:+.4f}]")
     print(f"\nVERDICT: {ruling}  (ship if mean <= 0 and upper 95% <= +{MARGIN:.3f}, "
           f"with {MIN_AFFECTED}+ affected fights)")
-    OUT.write_text(json.dumps({
+    out.write_text(json.dumps({
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "plan": __doc__, "plan_sha256": registered["sha256"],
         "plan_registered_at": registered["registered_at"],
@@ -394,7 +401,7 @@ def main(argv=None):
         "draws": DRAWS, "seed": SEED, "alpha": ALPHA, "margin": MARGIN,
         "min_affected": MIN_AFFECTED, "affected": n, "primary": primary,
         "verdict": ruling, "seconds": round(time.time() - t0, 1)}, indent=1, default=float) + "\n")
-    print(f"wrote {OUT.name}")
+    print(f"wrote {out.name}")
     return 0
 
 

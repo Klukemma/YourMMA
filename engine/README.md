@@ -251,6 +251,11 @@ python engine/sync_greco.py sync             # fill, back up, write
 - **Gate (a)** runs on every run. The source must reproduce the archive's own
   Kaggle statistics on 99.9% of the count cells, over the 300 or more most
   recent bouts that both hold. If it does not, nothing is written.
+- **The newest bouts.** Gate (a) reads only bouts Kaggle also holds, and the
+  scraper adds new events without scraping old ones again, so the source's
+  newest 200 bouts are checked on every run as well: gate (b) must pass on
+  98% of them, and their statistics must not shift from the archive's
+  (`sync_kaggle.distribution_shift`). If either fails, nothing is written.
 - **Gate (b)** checks each row before it is written:
   - control time fits inside the fight;
   - head + body + leg = distance + clinch + ground = significant strikes landed;
@@ -266,7 +271,13 @@ python engine/sync_greco.py sync             # fill, back up, write
   and event ids (so a Kaggle catch-up carries the same `fight_id` and replaces
   the row), the real UFC corners, the referee and the statistics. The 145
   Kaggle rows are filled through `sync_kaggle.repair_blank_stats`, which never
-  overwrites a value already present.
+  overwrites a value already present. A source bout the archive already holds
+  (by `fight_id`) is never written again, and `sync_wiki.py` puts a full row
+  back in its bout's place when Wikipedia moves a card by a day.
+- **Never half-written.** The manifest is written before the archive, each
+  through a temporary file and a rename. In the regular sync, the archive and
+  manifest are copied before this step and put back if it fails for any
+  reason.
 - **Two traps in the source.** When UFC renames a card, the scraper keeps the
   rows filed under the old name. That leaves 124 round rows and 27 result rows
   under three event names that no longer exist, and the step drops them so no
@@ -294,6 +305,18 @@ First run, at the pinned commit (2026-12-14):
   significant-attempt cells that the old sync rebuilt from a rounded accuracy,
   and these differ from UFCStats by up to 11 attempts. The repair never
   overwrites a value, so those cells stay as they are.
+- **Known fault, left as measured:** in these 145 rows the old sync also put
+  each position's accuracy (landed over attempted) in the
+  `*_landed_{head,body,leg,dist,clinch,ground}_per` columns, which should
+  hold the position's share of significant strikes landed (as they do on
+  every Kaggle row since 2020). Those columns were already wrong before this
+  step, and the repair does not change them, so they now disagree with the
+  filled counts, one corner or both more than a point off: for head on 143
+  of the 145 rows, and for clinch on 111. The grind feature reads the clinch
+  share. The ship
+  test below measured the archive in exactly this state, and recomputing the
+  shares would change features no test has measured, so they stay until a
+  test of their own does.
 - **Ship test** (`experiments/stats_backfill.py`, pre-registered): intact
   minus blanked log loss of −0.0016 [−0.0083, +0.0050] on 914 fights, so the
   verdict is SHIP. The 2026 block on its own went the other way: +0.0121
@@ -305,7 +328,7 @@ First run, at the pinned commit (2026-12-14):
 | --- | --- | --- |
 | [Kaggle: neelagiriaditya/ufc-datasets-1994-2025](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025) | the archive's bouts through 2026-08-08 | see the dataset page |
 | Wikipedia event pages | provisional results (`sync_wiki.py`) | see each page |
-| [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), pinned at [`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e) | per-fight statistics for the rows listed in `data/greco_backfill.json` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
+| [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), at the commit recorded beside each row in `data/greco_backfill.json` (the first run's: [`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e)) | per-fight statistics for the rows listed in `data/greco_backfill.json` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
 
 The statistics taken from Greco1899/scrape_ufc_stats, and the rows derived from
 them, are licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
