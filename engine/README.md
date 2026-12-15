@@ -274,6 +274,31 @@ python engine/sync_greco.py sync             # fill, back up, write
   provisional row puts the higher-rated fighter in red, so rows are paired by
   fighter, never by corner.
 
+First run, at the pinned commit (2026-12-14):
+
+- **Gate (a):** 12,684 of 12,684 cells equal on the 302 bouts of the last 24
+  Kaggle events (2026-02-07 to 2026-08-08), and 353,724 of 353,724 over all
+  8,422 bouts both hold.
+- **Provisional rows:** 211 of 220 filled. In 72 of them UFCStats' red corner
+  is the provisional row's blue. Gate (b) failed none of them. Nine stay
+  provisional, each because a name does not resolve:
+  - seven debutants whom Wikipedia and UFCStats spell differently, across
+    eight bouts: Stanley/Stan Dorsainvil, Cameron/Cam Nelson,
+    Joseph/Joe Kropschot, Christopher/Chris Ewert, Matthieu Letho
+    Duclos/Matthieu Duclos, Eduardo Henrique/Eduardo Chapolin, and
+    Mehemmedeli/Mahammadali Osmanli (twice, once against Ilimbek Akylbek
+    uulu/Akylbek);
+  - one bout of 2026-09-26, which Wikipedia records as Valesca Machado vs
+    Melissa Amaya and UFCStats as Melissa Amaya vs Tina Black.
+- **Kaggle rows:** 145 of 145 filled. They already held 244
+  significant-attempt cells that the old sync rebuilt from a rounded accuracy,
+  and these differ from UFCStats by up to 11 attempts. The repair never
+  overwrites a value, so those cells stay as they are.
+- **Ship test** (`experiments/stats_backfill.py`, pre-registered): intact
+  minus blanked log loss of −0.0016 [−0.0083, +0.0050] on 914 fights, so the
+  verdict is SHIP. The 2026 block on its own went the other way: +0.0121
+  [−0.0001, +0.0271] on 108 fights.
+
 ### Data sources and licences
 
 | source | what it supplies | terms |
