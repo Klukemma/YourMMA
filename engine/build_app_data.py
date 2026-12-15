@@ -55,12 +55,19 @@ def latest_names(df):
 
     Names change - a fighter drops a nickname, a scrape fixes a spelling - and
     the newest spelling is the one someone types into a phone.
+
+    Read bout by bout in date order, both corners together. It used to read
+    every red corner and then every blue one, so a fighter's last BLUE bout
+    won even when a later red one existed: once sync_greco turned a
+    provisional row to UFCStats' corners, Patricio Pitbull's latest bout
+    moved to red and the app went back to his 2025 spelling, Patricio Freire.
     """
     names = {}
-    for corner in cs.CORNERS:
-        block = df[[f"{corner}_id", f"{corner}_name"]].dropna()
-        for fighter_id, name in block.itertuples(index=False):
-            names[fighter_id] = name
+    pairs = df[[f"{c}_{k}" for c in cs.CORNERS for k in ("id", "name")]]
+    for row in pairs.itertuples(index=False):
+        for fighter_id, name in zip(row[0::2], row[1::2]):
+            if isinstance(fighter_id, str) and isinstance(name, str):
+                names[fighter_id] = name
     return names
 
 

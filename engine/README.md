@@ -226,6 +226,121 @@ Wikipedia, then compares the two:
 - fighters on their own id: 157, and the other 35 correctly treated as debutants;
 - pre-fight ratings: identical.
 
+### Statistics for the provisional rows
+
+`sync_greco.py` fills the strike, takedown and control columns that the
+provisional rows lack, and that 145 Kaggle rows of late 2025 never received.
+The figures come from [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats),
+which scrapes UFCStats into CSV files every day. The regular sync runs this
+step after Kaggle and before Wikipedia, so a card that the Wikipedia step adds
+gets its statistics on the next run.
+
+```bash
+python engine/sync_greco.py check            # gate (a) only, writes nothing (network)
+python engine/sync_greco.py sync --dry-run   # what would be filled, and why the rest is not
+python engine/sync_greco.py sync             # fill, back up, write
+```
+
+- **Pinned.** Each run reads all four files at a single commit of the source.
+  By default that is `sync_greco.PINNED_SHA`
+  ([`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e),
+  the source's data refresh of 2026-12-13). `--ref latest` resolves the
+  source's newest commit to a SHA instead. The workflow passes `latest` unless
+  its `greco_ref` input names a commit. Every row the step writes records the
+  commit it came from.
+- **Gate (a)** runs on every run. The source must reproduce the archive's own
+  Kaggle statistics on 99.9% of the count cells, over the 300 or more most
+  recent bouts that both hold. If it does not, nothing is written.
+- **The newest bouts.** Gate (a) reads only bouts Kaggle also holds, and the
+  scraper adds new events without scraping old ones again, so the source's
+  newest 200 bouts are checked on every run as well: gate (b) must pass on
+  98% of them, and their statistics must not shift from the archive's
+  (`sync_kaggle.distribution_shift`). If either fails, nothing is written.
+- **Gate (b)** checks each row before it is written:
+  - control time fits inside the fight;
+  - head + body + leg = distance + clinch + ground = significant strikes landed;
+  - nothing landed exceeds what was attempted;
+  - every round is present;
+  - the result equals the row being replaced.
+
+  A row that fails, or whose fighter does not resolve to the archive's fighter
+  id, stays as it was, with its reason in the report.
+- **What a filled row keeps.** A provisional row is replaced in place, and the
+  new row keeps the provisional row's fighters (names and ids), ratings,
+  records, result, date and event. From the source it takes the UFCStats fight
+  and event ids (so a Kaggle catch-up carries the same `fight_id` and replaces
+  the row), the real UFC corners, the referee and the statistics. The 145
+  Kaggle rows are filled through `sync_kaggle.repair_blank_stats`, which never
+  overwrites a value already present. A source bout the archive already holds
+  (by `fight_id`) is never written again, and `sync_wiki.py` puts a full row
+  back in its bout's place when Wikipedia moves a card by a day.
+- **Never half-written.** The manifest is written before the archive, each
+  through a temporary file and a rename. In the regular sync, the archive and
+  manifest are copied before this step and put back if it fails for any
+  reason.
+- **Two traps in the source.** When UFC renames a card, the scraper keeps the
+  rows filed under the old name. That leaves 124 round rows and 27 result rows
+  under three event names that no longer exist, and the step drops them so no
+  bout is counted twice. The source also keeps UFCStats' corners, while a
+  provisional row puts the higher-rated fighter in red, so rows are paired by
+  fighter, never by corner.
+
+First run, at the pinned commit (2026-12-14):
+
+- **Gate (a):** 12,684 of 12,684 cells equal on the 302 bouts of the last 24
+  Kaggle events (2026-02-07 to 2026-08-08), and 353,724 of 353,724 over all
+  8,422 bouts both hold.
+- **Provisional rows:** 211 of 220 filled. In 72 of them UFCStats' red corner
+  is the provisional row's blue. Gate (b) failed none of them. Nine stay
+  provisional, each because a name does not resolve:
+  - seven debutants whom Wikipedia and UFCStats spell differently, across
+    eight bouts: Stanley/Stan Dorsainvil, Cameron/Cam Nelson,
+    Joseph/Joe Kropschot, Christopher/Chris Ewert, Matthieu Letho
+    Duclos/Matthieu Duclos, Eduardo Henrique/Eduardo Chapolin, and
+    Mehemmedeli/Mahammadali Osmanli (twice, once against Ilimbek Akylbek
+    uulu/Akylbek);
+  - one bout of 2026-09-26, which Wikipedia records as Valesca Machado vs
+    Melissa Amaya and UFCStats as Melissa Amaya vs Tina Black.
+- **Kaggle rows:** 145 of 145 filled. They already held 244
+  significant-attempt cells that the old sync rebuilt from a rounded accuracy,
+  and these differ from UFCStats by up to 11 attempts. The repair never
+  overwrites a value, so those cells stay as they are.
+- **Known fault, left as measured:** in these 145 rows the old sync also put
+  each position's accuracy (landed over attempted) in the
+  `*_landed_{head,body,leg,dist,clinch,ground}_per` columns, which should
+  hold the position's share of significant strikes landed (as they do on
+  every Kaggle row since 2020). Those columns were already wrong before this
+  step, and the repair does not change them, so they now disagree with the
+  filled counts, one corner or both more than a point off: for head on 143
+  of the 145 rows, and for clinch on 111. The grind feature reads the clinch
+  share. The ship
+  test below measured the archive in exactly this state, and recomputing the
+  shares would change features no test has measured, so they stay until a
+  test of their own does.
+- **Ship test** (`experiments/stats_backfill.py`, pre-registered): intact
+  minus blanked log loss of −0.0016 [−0.0083, +0.0050] on 914 fights, so the
+  verdict is SHIP. The 2026 block on its own went the other way: +0.0121
+  [−0.0001, +0.0271] on 108 fights.
+
+### Data sources and licences
+
+| source | what it supplies | terms |
+| --- | --- | --- |
+| [Kaggle: neelagiriaditya/ufc-datasets-1994-2025](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025) | the archive's bouts through 2026-08-08 | see the dataset page |
+| Wikipedia event pages | provisional results (`sync_wiki.py`) | see each page |
+| [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), at the commit recorded beside each row in `data/greco_backfill.json` (the first run's: [`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e)) | per-fight statistics for the rows listed in `data/greco_backfill.json` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
+
+The statistics taken from Greco1899/scrape_ufc_stats, and the rows derived from
+them, are licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
+the source's own licence. The repository owner approved this licence on
+2026-12-14. `data/greco_backfill.json` lists every such row by `fight_id`,
+with the source commit it came from:
+
+- `full_rows`: provisional rows replaced by full-statistics rows;
+- `repaired_rows`: Kaggle rows whose blank cells were filled.
+
+A Kaggle catch-up that replaces one of these rows removes it from the list.
+
 ### Ratings
 
 Upstream has no rating columns, so new fights get them from `ratings.py`.

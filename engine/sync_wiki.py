@@ -31,6 +31,11 @@ the archive's last date as PROVISIONAL rows:
     Every run rebuilds them from scratch, and sync_kaggle.py drops them
     before it merges, so the day Kaggle catches up, its rows (with
     statistics) replace these.
+  - A bout sync_greco.py has filled from Greco1899/scrape_ufc_stats is a
+    full-statistics row, no longer provisional. The rebuild still rates
+    every bout after the Kaggle date in one sequence, then puts each full
+    row back in its bout's place (sync_greco.cover), so it is never added
+    twice; data/greco_backfill.json says which rows those are.
 
 CORNERS. Wikipedia lists the winner first and names no corner. Filed as
 listed, every provisional bout would be a red-corner win, in the most recent
@@ -63,6 +68,7 @@ only from earlier events, and compared bout by bout with the archive's rows.
 
 import argparse
 import hashlib
+import json
 import re
 import shutil
 import sys
@@ -419,15 +425,35 @@ def red_is_higher_rated(rows):
     return rows
 
 
-def merge(archive, events, names, log=print):
+def merge(archive, events, names, log=print, manifest=None):
     """The archive without its old provisional rows, plus fresh ones for every
-    event after its last real date. Returns (combined, rows, report)."""
-    base = archive[~is_provisional(archive)].reset_index(drop=True)
+    event after its last Kaggle date. Returns (combined, rows, report).
+
+    FULL ROWS. sync_greco.py replaces a provisional row with a full-statistics
+    row when its source covers the bout. Those rows are not Kaggle's, so the
+    cutoff and the rating sequence are still the Kaggle rows', and every bout
+    after it is rebuilt as before - then sync_greco.cover puts each full row
+    back in its bout's place (ratings refreshed from the rebuilt row), so a
+    bout a full row holds is never added again. `manifest` is
+    sync_greco.read_manifest()'s; report["full_rows"] says what happened to
+    them and report["manifest"] is the manifest to write back."""
+    import sync_greco
+    manifest = sync_greco.read_manifest() if manifest is None else manifest
+    full = sync_greco.is_full(archive, manifest)
+    base = archive[~is_provisional(archive) & ~full].reset_index(drop=True)
+    kept = archive[full].reset_index(drop=True)
     cutoff = pd.to_datetime(base["date"]).max()
     later = [(e, b) for e, b in events if e["date"] and pd.Timestamp(e["date"]) > cutoff and b]
     rows, report = bridge_rows(base, later, names)
     rows = canonical_winners(rows)
-    combined = pd.concat([base, rows], ignore_index=True)
+    if len(kept):
+        kept = kept.assign(date=pd.to_datetime(kept["date"]))
+        bridge, report["full_rows"], report["manifest"] = sync_greco.cover(rows, kept, manifest)
+        rows = bridge[is_provisional(bridge)].reset_index(drop=True)
+    else:
+        bridge = rows
+        report["full_rows"], report["manifest"] = None, manifest
+    combined = pd.concat([base, bridge], ignore_index=True)
     combined = combined.sort_values("date", kind="mergesort").reset_index(drop=True)
     # A whole-number column stays whole: written as 3.0 it would rewrite every
     # line of the file, and every row would look changed in its history.
@@ -491,16 +517,29 @@ def cmd_sync(args):
     archive = pd.read_csv(ARCHIVE, low_memory=False, dtype=pending_rows.TEXT_COLUMNS,
                           float_precision="round_trip")
     archive["date"] = pd.to_datetime(archive["date"])
+    import sync_greco
+    manifest = sync_greco.read_manifest(sync_greco.manifest_path(ARCHIVE))
+    full = sync_greco.is_full(archive, manifest)
     old = int(is_provisional(archive).sum())
-    base = archive[~is_provisional(archive)].reset_index(drop=True)
+    base = archive[~is_provisional(archive) & ~full].reset_index(drop=True)
     cutoff = base["date"].max()
     today = pd.Timestamp(datetime.now(timezone.utc).date())
     print(f"Archive: {len(base):,} fights through {cutoff.date()}"
-          + (f", plus {old} provisional" if old else ""))
+          + (f", plus {old} provisional" if old else "")
+          + (f" and {int(full.sum())} full rows from {sync_greco.SOURCE_REPO}" if full.any() else ""))
     events = fetch_events(cutoff, today)
     print(f"Wikipedia: {len(events)} UFC events after {cutoff.date()}")
     names = NameBridge(base, wiki_history())
-    combined, rows, report = merge(archive, events, names)
+    combined, rows, report = merge(archive, events, names, manifest=manifest)
+    cover = report.get("full_rows")
+    if cover:
+        print(f"Full rows: {cover['covered']} bouts held by a full-statistics row, not added "
+              f"again ({cover['refreshed']} refreshed from the rebuilt ratings); "
+              f"{cover['kept_uncovered']} not on the pages read, kept")
+        for line in cover["demoted"]:
+            print(f"    back to provisional (result differs): {line}")
+        for line in cover["overlaps"]:
+            print(f"    left out, a full row holds the fighter: {line}")
     print(f"Provisional fights: {len(rows)}")
     for (name, date), n in rows.groupby(["event_name", rows["date"].dt.date]).size().items():
         print(f"    {n:3d}  {date}  {name}")
@@ -512,7 +551,8 @@ def cmd_sync(args):
     if args.dry_run:
         print("\n--dry-run: nothing written.")
         return
-    if len(rows) == old and len(rows) == 0:
+    moved = cover and (cover["refreshed"] or cover["demoted"] or cover["overlaps"])
+    if len(rows) == old and len(rows) == 0 and not moved:
         print("Nothing to add.")
         return
     backup = ARCHIVE.with_suffix(f".backup-{cutoff.date()}.csv")
@@ -520,6 +560,14 @@ def cmd_sync(args):
         shutil.copy2(ARCHIVE, backup)
     combined.to_csv(ARCHIVE, index=False)
     print(f"Wrote {ARCHIVE}")
+    # The archive first: here the manifest only loses entries (demoted full
+    # rows), and an entry naming a row the archive no longer holds marks
+    # nothing. Stopped between the two the other way round, a full row the
+    # manifest no longer names would read as Kaggle's.
+    if cover and report["manifest"] != manifest:
+        path = sync_greco.manifest_path(ARCHIVE)
+        sync_greco.write_manifest(report["manifest"], path)
+        print(f"Wrote {path.name}")
 
 
 # --- measurement -------------------------------------------------------------
@@ -552,7 +600,8 @@ def _method_class(m):
 def measure(archive, wiki, events_back=8):
     """Cut the archive before its last `events_back` events, rebuild those
     from the Wikipedia snapshot, and compare with the rows the archive has."""
-    archive = archive[~is_provisional(archive)].copy()
+    import sync_greco
+    archive = archive[~is_provisional(archive) & ~sync_greco.is_full(archive)].copy()
     archive["date"] = pd.to_datetime(archive["date"])
     dates = sorted(archive["date"].unique())[-events_back:]
     start, end = pd.Timestamp(dates[0]), pd.Timestamp(dates[-1])

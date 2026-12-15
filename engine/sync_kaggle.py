@@ -536,6 +536,18 @@ def cmd_sync(args):
     if provisional.any():
         print(f"Dropping {int(provisional.sum())} provisional rows (sync_wiki.py rebuilds them)")
         local = local[~provisional].reset_index(drop=True)
+    # Full-statistics rows sync_greco.py wrote in place of provisional ones.
+    # They are not Kaggle's, so the cutoff is the Kaggle rows' own: Kaggle's
+    # row replaces each one it now has, and the others stay (sync_wiki.py
+    # puts them back in their bouts' places and refreshes their ratings).
+    import sync_greco
+    manifest_file = sync_greco.manifest_path(LOCAL_CSV)
+    manifest = sync_greco.read_manifest(manifest_file)
+    full = sync_greco.is_full(local, manifest)
+    greco_rows = local[full].reset_index(drop=True)
+    if full.any():
+        print(f"Setting aside {int(full.sum())} full rows from {sync_greco.SOURCE_REPO}")
+        local = local[~full].reset_index(drop=True)
     cutoff = local['date'].max()
     print(f"Local:  {len(local):,} fights through {cutoff.date()}")
 
@@ -563,6 +575,14 @@ def cmd_sync(args):
     if new.empty:
         print("Already up to date.")
         return
+    replaced = greco_rows['fight_id'].astype(str).isin(set(new['fight_id'].astype(str)))
+    if replaced.any():
+        agree, cells = sync_greco.agreement(greco_rows[replaced], new)
+        print(f"  Kaggle replaces {int(replaced.sum())} full rows from {sync_greco.SOURCE_REPO}: "
+              f"{agree:,} of {cells:,} statistic cells agree")
+        for fight_id in greco_rows.loc[replaced, 'fight_id'].astype(str):
+            manifest['full_rows'].pop(fight_id, None)
+    greco_rows = greco_rows[~replaced]
 
     print(f"  {new['date'].min().date()} -> {new['date'].max().date()}")
     counts = new.groupby('event_name').size().sort_values(ascending=False)
@@ -599,8 +619,16 @@ def cmd_sync(args):
         print(f"Backed up to {backup.name}")
     from name_resolution import canonical_winners
     combined = canonical_winners(combined)
+    if len(greco_rows):
+        combined = pd.concat([combined, greco_rows.reindex(columns=combined.columns)],
+                             ignore_index=True)
+        combined = combined.sort_values('date', kind='mergesort').reset_index(drop=True)
     combined.to_csv(LOCAL_CSV, index=False)
     print(f"Wrote {LOCAL_CSV}")
+    # The archive first, as in sync_wiki: the manifest only loses entries here.
+    if replaced.any():
+        sync_greco.write_manifest(manifest, manifest_file)
+        print(f"Wrote {manifest_file.name}")
 
 
 def cmd_search_odds(args):

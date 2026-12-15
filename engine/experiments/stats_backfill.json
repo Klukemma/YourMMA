@@ -1,0 +1,288 @@
+{
+ "generated": "2026-12-14T20:05:37Z",
+ "plan": "Ship test for the per-fight statistics backfill (sync_greco.py).\n\nThe Kaggle archive stopped at 2026-08-08. Every UFC bout since is a\nprovisional row from Wikipedia (sync_wiki.py): result only, NaN in every\nstrike, takedown and control column. sync_greco.py can fill those columns\nfrom Greco1899/scrape_ufc_stats, a GPL-3.0 scrape of UFCStats. Its own gates\ncheck that the numbers are right. This experiment asks the other question:\ndoes the model predict at least as well with a bout's statistics present as\nwith them blank? career_stats leaves a blank bout out of every rate, so a\nfighter's rates then describe their career before the outage. Filling the\nblanks moves the features of every later bout of every fighter who fought\nduring it, and nothing guarantees that helps.\n\nPRE-REGISTERED PLAN - written 2026-12-14, before any replay run, and reported\nunchanged.\n\nWhat was already seen. This is a re-test, read as such:\n  * A 16-week pilot of this replay, run by the audit of the source whose\n    files are gone: intact minus blanked log loss +0.0008 [-0.0138,\n    +0.0152] on 119 fights. Its numbers are not re-used.\n  * Sizing, before this plan, with no model fitted and no outcome read:\n    blanking each block below and counting the valid fights whose\n    as-listed winner features moved (centres frozen) gave 269 (2023), 268\n    (2024), 269 (2025) and 108 (2026), about 914 in all.\n\nArchive. engine/data/UFC_with_mmr_rebuilt_dedup.csv as committed at\nregistration, sha256 f93370eff7158f8a5293c05a1849fe89b0918614b724a98275ad344c8d184af1\n(commit 7498fe8), less every row whose fight_id starts 'wiki_': the 8,587\nKaggle rows, through 2026-08-08. A run on other bytes refuses. Nothing from\nGreco1899 enters this test: it measures what the archive's own statistics\nare worth, and the 145 bouts of 2025-09-13 to 2025-12-06 that never had a\nbreakdown stay exactly as they are in both arms.\n\nBlanked columns. The 72 per-bout statistic columns a provisional row lacks\nand sync_greco.py fills, for both corners: kd, sig_str_landed,\nsig_str_atmpted, total_str_landed, total_str_atmpted, td_landed,\ntd_atmpted, sub_att, ctrl; head, body, leg, dist, clinch and ground\nlanded and atmpted; and the derived percentages of schema_map\n(accuracy_columns, share_columns). Nothing else moves: results, ratings,\nrecords, profiles, division and dates stay as they are.\n\nBlocks and the outage. Four walk-forward blocks, the calendar years 2023,\n2024, 2025 and 2026 (2026 ends 2026-08-08). In block Y the simulated outage\nstarts on 1 January of Y and runs to the block's end. Every bout dated in\nY has its 72 columns set to NaN. That is an extended outage: 31 to 52 weeks,\nagainst the pilot's 16 and the real outage's 18 (2026-08-15 to\n2026-12-12). One blanked archive per block. The other blocks stay intact.\n\nFeatures. Intact: feature_frame.build on the archive rows. Blanked:\nfeature_frame.build on block Y's blanked rows with\ncentres = the intact build's INTERACTION_CENTRES, the way a live build\nfreezes them, so a feature moves only through the bouts that lost their\nstatistics. For each build, the winner features (feature_cols_winner) of\nthe valid rows (target_win present). The swapped orientation is\ncorner_swap.swapped_matrix on the same build. The two are joined by\nmodel_compare.paired.\n\nModel. The shipped recipe, model_compare.fit_symmetric and\npredict_symmetric. For block Y it is fitted once, on the INTACT paired\nrows of the valid fights dated before 1 January of Y (model_compare's\nwalk-forward split; seed 42). Both arms are scored by the same fitted\nmodels, so only the features differ. A real outage would also put blank\nrows into later years' training sets. That is not simulated.\n\nAffected fights. A valid fight of block Y whose paired feature row (either\norientation) differs between the two builds: numpy.isclose, rtol 1e-9,\natol 1e-12, NaN equal to NaN. An unaffected fight scores the same in both\narms and is left out. If fewer than 500 fights are affected over the four\nblocks, the verdict is INCONCLUSIVE and the backfill does not ship.\n\nMetric. For each affected fight, d = log loss(y, p_intact) - log loss(y,\np_blanked), from model_compare.log_loss_rows (probabilities clipped to\n[0.001, 0.999]). y is 1 when the red corner won and p is the red corner's\nprobability. The statistic is the mean of d over the affected fights of\nall four blocks, pooled. Negative means the statistics help.\n\nInterval. An event bootstrap: model_compare.bootstrap_interval with\ngroups = event_name, 4,000 draws, seed 0, alpha 0.05 (the 2.5th and 97.5th\npercentiles of the resampled mean).\n\nShip rule (non-inferiority, a single test with no family correction). SHIP\nif the mean of d is <= 0 AND the upper 95% bound is <= +0.010. Otherwise\nDO NOT SHIP. This rule only decides whether filled statistics may enter the\narchive. sync_greco.py's gate (a) (overlap with Kaggle) and gate (b)\n(per-row invariants) must pass as well, and a pass here does not waive\nthem.\n\nReported, never a bar: each block's own mean and interval; the\nfighter-resampled interval (model_compare.bootstrap_interval_fighters);\nBrier and accuracy deltas; the mean absolute probability shift; the\nstructural count of affected fights (a corner with an earlier bout in the\nblock) beside the feature-diff count.\n\nCaveats stated before the run. The models are up to a year staler than\nproduction, the same in both arms. Freezing the centres isolates the lost\nstatistics from a shift in the frame's means, which a production refit on\nblank rows would also see. The 2026 block is seven months long. The 0.010\nmargin is wide against the gains this project usually measures (0.002 to\n0.005), so a pass says the statistics do not measurably hurt, not that they\nhelp. The pilot was seen before this plan was written.\n\nPOST-REGISTRATION NOTES - none yet; added after the first run, below this\nline, without changing anything above it.\n\n    nice -n 10 python engine/experiments/stats_backfill.py\n",
+ "plan_sha256": "38ba336bb7f9d58e27cd982ece1ed29e0e2330add503951c9ecf6d32e8e60afb",
+ "plan_registered_at": "2026-12-14T19:32:14Z",
+ "archive_sha256": "f93370eff7158f8a5293c05a1849fe89b0918614b724a98275ad344c8d184af1",
+ "blocks": {
+  "2023": {
+   "fights": 504,
+   "affected": 269,
+   "structural": 266,
+   "structural_and_affected": 265,
+   "moved_outside_block": 1148,
+   "train_fights": 6552,
+   "seconds": 140.5,
+   "compare": {
+    "n": 269,
+    "alpha": 0.05,
+    "events": 33,
+    "blanked": {
+     "n": 269,
+     "log_loss": 0.6643952681290074,
+     "brier": 0.23517278870226277,
+     "accuracy": 0.6022304832713755
+    },
+    "intact": {
+     "n": 269,
+     "log_loss": 0.6653794442135987,
+     "brier": 0.23549560456560603,
+     "accuracy": 0.6171003717472119
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.0009841760845913001,
+      "event_low": -0.013861206043277091,
+      "event_high": 0.015004516767939848,
+      "fighter_low": -0.008903269780826605,
+      "fighter_high": 0.010858493347118007,
+      "low": -0.013861206043277091,
+      "high": 0.015004516767939848
+     },
+     "brier": {
+      "mean": 0.00032281586334332294,
+      "event_low": -0.006420331628462053,
+      "event_high": 0.0067259386277639535,
+      "fighter_low": -0.004220011454617255,
+      "fighter_high": 0.004874119674605764,
+      "low": -0.006420331628462053,
+      "high": 0.0067259386277639535
+     },
+     "accuracy": {
+      "mean": 0.01486988847583643,
+      "event_low": -0.021429337829552423,
+      "event_high": 0.05185313341022684,
+      "fighter_low": -0.007619411123227917,
+      "fighter_high": 0.038181818181818185,
+      "low": -0.021429337829552423,
+      "high": 0.05185313341022684
+     }
+    },
+    "mean_abs_shift": 0.036958592682653855
+   }
+  },
+  "2024": {
+   "fights": 513,
+   "affected": 268,
+   "structural": 266,
+   "structural_and_affected": 265,
+   "moved_outside_block": 737,
+   "train_fights": 7056,
+   "seconds": 90.1,
+   "compare": {
+    "n": 268,
+    "alpha": 0.05,
+    "events": 31,
+    "blanked": {
+     "n": 268,
+     "log_loss": 0.6162177850292713,
+     "brier": 0.21356395793589772,
+     "accuracy": 0.6791044776119403
+    },
+    "intact": {
+     "n": 268,
+     "log_loss": 0.611322022227285,
+     "brier": 0.21155032548259536,
+     "accuracy": 0.664179104477612
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.004895762801986237,
+      "event_low": -0.015605634353898591,
+      "event_high": 0.006077322791273168,
+      "fighter_low": -0.013309431061689476,
+      "fighter_high": 0.0033837242936413615,
+      "low": -0.015605634353898591,
+      "high": 0.006077322791273168
+     },
+     "brier": {
+      "mean": -0.0020136324533023458,
+      "event_low": -0.0070443891682644595,
+      "event_high": 0.003178113076766274,
+      "fighter_low": -0.005946811831242495,
+      "fighter_high": 0.0018692288743884465,
+      "low": -0.0070443891682644595,
+      "high": 0.003178113076766274
+     },
+     "accuracy": {
+      "mean": -0.014925373134328358,
+      "event_low": -0.0490596968759666,
+      "event_high": 0.020162308569566637,
+      "fighter_low": -0.04388173459511775,
+      "fighter_high": 0.012751620862928447,
+      "low": -0.0490596968759666,
+      "high": 0.020162308569566637
+     }
+    },
+    "mean_abs_shift": 0.03020748733654821
+   }
+  },
+  "2025": {
+   "fights": 513,
+   "affected": 269,
+   "structural": 268,
+   "structural_and_affected": 268,
+   "moved_outside_block": 291,
+   "train_fights": 7569,
+   "seconds": 121.5,
+   "compare": {
+    "n": 269,
+    "alpha": 0.05,
+    "events": 32,
+    "blanked": {
+     "n": 269,
+     "log_loss": 0.6757140128244229,
+     "brier": 0.2416030857580143,
+     "accuracy": 0.5464684014869888
+    },
+    "intact": {
+     "n": 269,
+     "log_loss": 0.669209854075375,
+     "brier": 0.23842037144076889,
+     "accuracy": 0.5799256505576208
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -0.006504158749047749,
+      "event_low": -0.01888378782071184,
+      "event_high": 0.005347455278606818,
+      "fighter_low": -0.016063537708023042,
+      "fighter_high": 0.002550396594834504,
+      "low": -0.01888378782071184,
+      "high": 0.005347455278606818
+     },
+     "brier": {
+      "mean": -0.0031827143172454353,
+      "event_low": -0.009185545328895314,
+      "event_high": 0.002539372493720069,
+      "fighter_low": -0.007729923930543077,
+      "fighter_high": 0.001181129505244683,
+      "low": -0.009185545328895314,
+      "high": 0.002539372493720069
+     },
+     "accuracy": {
+      "mean": 0.03345724907063197,
+      "event_low": 0.0,
+      "event_high": 0.0663735189486373,
+      "fighter_low": 0.011130185049531387,
+      "fighter_high": 0.056672760511883,
+      "low": 0.0,
+      "high": 0.0663735189486373
+     }
+    },
+    "mean_abs_shift": 0.03359250605435952
+   }
+  },
+  "2026": {
+   "fights": 341,
+   "affected": 108,
+   "structural": 107,
+   "structural_and_affected": 107,
+   "moved_outside_block": 0,
+   "train_fights": 8082,
+   "seconds": 146.1,
+   "compare": {
+    "n": 108,
+    "alpha": 0.05,
+    "events": 18,
+    "blanked": {
+     "n": 108,
+     "log_loss": 0.5715868586019776,
+     "brier": 0.19199422575257685,
+     "accuracy": 0.7407407407407407
+    },
+    "intact": {
+     "n": 108,
+     "log_loss": 0.5837057536414194,
+     "brier": 0.1980604487307738,
+     "accuracy": 0.7314814814814815
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.012118895039441803,
+      "event_low": -5.6943867524776896e-05,
+      "event_high": 0.027085548424220993,
+      "fighter_low": 0.0005561540883257562,
+      "fighter_high": 0.024446127229541554,
+      "low": -5.6943867524776896e-05,
+      "high": 0.027085548424220993
+     },
+     "brier": {
+      "mean": 0.006066222978196981,
+      "event_low": 0.00013429112401191435,
+      "event_high": 0.01334887290233627,
+      "fighter_low": 0.0007430880637123116,
+      "fighter_high": 0.011876698319266302,
+      "low": 0.00013429112401191435,
+      "high": 0.01334887290233627
+     },
+     "accuracy": {
+      "mean": -0.009259259259259259,
+      "event_low": -0.08695652173913043,
+      "event_high": 0.05435276679841899,
+      "fighter_low": -0.04206101092536527,
+      "fighter_high": 0.023367228291869605,
+      "low": -0.08695652173913043,
+      "high": 0.05435276679841899
+     }
+    },
+    "mean_abs_shift": 0.030904759306236224
+   }
+  }
+ },
+ "draws": 4000,
+ "seed": 0,
+ "alpha": 0.05,
+ "margin": 0.01,
+ "min_affected": 500,
+ "affected": 914,
+ "primary": {
+  "n": 914,
+  "alpha": 0.05,
+  "events": 114,
+  "blanked": {
+   "n": 914,
+   "log_loss": 0.6426336364259639,
+   "brier": 0.225627163389402,
+   "accuracy": 0.62472647702407
+  },
+  "intact": {
+   "n": 914,
+   "log_loss": 0.6410055192449886,
+   "brier": 0.22491183067612036,
+   "accuracy": 0.6334792122538293
+  },
+  "delta": {
+   "log_loss": {
+    "mean": -0.0016281171809752531,
+    "event_low": -0.008329979324866872,
+    "event_high": 0.004986664692216009,
+    "fighter_low": -0.006410444930493514,
+    "fighter_high": 0.003161173654263653,
+    "low": -0.008329979324866872,
+    "high": 0.004986664692216009
+   },
+   "brier": {
+    "mean": -0.0007153327132816441,
+    "event_low": -0.00386048776260365,
+    "event_high": 0.002399486676540651,
+    "fighter_low": -0.002952758325765402,
+    "fighter_high": 0.0015156388849519881,
+    "low": -0.00386048776260365,
+    "high": 0.002399486676540651
+   },
+   "accuracy": {
+    "mean": 0.0087527352297593,
+    "event_low": -0.01141090680005305,
+    "event_high": 0.028235768979640294,
+    "fighter_low": -0.003309431880860452,
+    "fighter_high": 0.021173160735469643,
+    "low": -0.01141090680005305,
+    "high": 0.028235768979640294
+   }
+  },
+  "mean_abs_shift": 0.03327304832770791
+ },
+ "verdict": "SHIP",
+ "seconds": 525.5
+}

@@ -1542,8 +1542,11 @@ BOOT.method = () => {
       <p class="lede">UFC fight statistics, through a public dataset of
         UFCStats. When that dataset falls behind, the latest results are read
         from each event's Wikipedia page and added as provisional bouts:
-        winner, method and round, but no strike counts. They are replaced the
-        day the full statistics arrive.</p>
+        winner, method and round, but no strike counts. Their strike counts
+        come from <a href="https://github.com/Greco1899/scrape_ufc_stats"
+        rel="noopener">Greco1899/scrape_ufc_stats</a>, another public scrape
+        of UFCStats (GPL-3.0), once it has them and they pass the same
+        checks; a bout it cannot match stays provisional.</p>
     </div>
     <div class="card">
       <h2>Every number is point-in-time</h2>
