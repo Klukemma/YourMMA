@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T13:34:10Z",
+ "generated": "2026-12-16T01:19:00Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -110,16 +110,11 @@
    },
    "cannot_both_win": false,
    "ufc_day": false,
-   "missing": {
-    "OU25": {
-     "no over/under 2.5 price posted": 6,
-     "the app does not ship this league's over 2.5 from the market": 1
-    }
-   },
+   "missing": {},
    "likeliest_v2": {
     "day": "2026-12-15",
     "kind": "likeliest_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -197,8 +192,8 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_fill",
-    "missing_reason": "No underdog ticket: there is 2 underdogs priced 2.00-4.00 (+100 to +300), but no favourites on other events bring any of them to 3-5x. The next underdog ticket is on Wednesday, Dec 16.",
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Wednesday, Dec 16.",
     "version": 2,
     "estimated": false,
     "next_day": "2026-12-16"
@@ -211,8 +206,8 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_fit",
-    "missing_reason": "No mixed ticket: no combination holding an over/under, spread, total or method leg pays 3-5x with 6 legs or fewer. The next mixed ticket is on Thursday, Dec 17.",
+    "none_reason": "no_other",
+    "missing_reason": "No mixed ticket: no over/under, spread, total or method leg is on offer this day (each but a method leg needs at least a 50% chance). The next mixed ticket is on Thursday, Dec 17.",
     "version": 2,
     "estimated": false,
     "next_day": "2026-12-17"
