@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:54:19Z",
+ "generated": "2026-12-16T05:18:48Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,8 +82,8 @@
  "days": [
   {
    "day": "2026-12-15",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-15",
     "kind": "likeliest",
@@ -92,9 +92,8 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Sunday, Dec 20.",
-    "next_day": "2026-12-20"
+    "none_reason": "not_logged",
+    "missing_reason": "No likeliest ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged."
    },
    "underdog": {
     "day": "2026-12-15",
@@ -104,9 +103,8 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_dog",
-    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Sunday, Dec 20.",
-    "next_day": "2026-12-20"
+    "none_reason": "not_logged",
+    "missing_reason": "No underdog ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged."
    },
    "cannot_both_win": false,
    "ufc_day": false,
@@ -192,11 +190,10 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_dog",
-    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Wednesday, Dec 16.",
+    "none_reason": "not_logged",
+    "missing_reason": "No underdog ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged.",
     "version": 2,
-    "estimated": false,
-    "next_day": "2026-12-16"
+    "estimated": false
    },
    "mixed": {
     "day": "2026-12-15",
@@ -206,19 +203,18 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_other",
-    "missing_reason": "No mixed ticket: no over/under, spread, total or method leg is on offer this day (each but a method leg needs at least a 50% chance). The next mixed ticket is on Thursday, Dec 17.",
+    "none_reason": "not_logged",
+    "missing_reason": "No mixed ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged.",
     "version": 2,
-    "estimated": false,
-    "next_day": "2026-12-17"
+    "estimated": false
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-12-16",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-16",
@@ -229,7 +225,8 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Sunday, Dec 20.",
+    "next_day": "2026-12-20"
    },
    "underdog": {
     "day": "2026-12-16",
@@ -240,7 +237,8 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_dog",
-    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance."
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Sunday, Dec 20.",
+    "next_day": "2026-12-20"
    },
    "cannot_both_win": false,
    "ufc_day": false,
@@ -258,9 +256,10 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Sunday, Dec 20.",
     "version": 2,
-    "estimated": false
+    "estimated": false,
+    "next_day": "2026-12-20"
    },
    "underdog_v2": {
     "day": "2026-12-16",
@@ -357,9 +356,10 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No mixed ticket: no combination holding an over/under, spread, total or method leg pays 3-5x with 6 legs or fewer.",
+    "missing_reason": "No mixed ticket: no combination holding an over/under, spread, total or method leg pays 3-5x with 6 legs or fewer. The next mixed ticket is on Thursday, Dec 17.",
     "version": 2,
-    "estimated": false
+    "estimated": false,
+    "next_day": "2026-12-17"
    },
    "props": null,
    "v2_cannot_both_win": false,
@@ -1162,7 +1162,7 @@
  ],
  "tickets": [
   {
-   "day": "2026-12-15",
+   "day": "2026-12-16",
    "kind": "likeliest",
    "status": "none",
    "legs": [],
@@ -1172,17 +1172,6 @@
    "none_reason": "no_fit",
    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Sunday, Dec 20.",
    "next_day": "2026-12-20"
-  },
-  {
-   "day": "2026-12-16",
-   "kind": "likeliest",
-   "status": "none",
-   "legs": [],
-   "multiplier": null,
-   "p": null,
-   "p_market": null,
-   "none_reason": "no_fit",
-   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
   },
   {
    "day": "2026-12-17",
