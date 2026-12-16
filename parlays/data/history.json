@@ -23268,7 +23268,7 @@
    "day": "2026-12-16",
    "kind": "underdog_v2",
    "built_at": "2026-12-15T13:34:10Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.7888,
    "p": 0.184214,
    "p_market": 0.175084,
@@ -23507,6 +23507,90 @@
    "bets": [
     "OU25",
     "TOTAL"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-16",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-16T16:03:19Z",
+   "status": "pending",
+   "multiplier": 4.7888,
+   "p": 0.184214,
+   "p_market": 0.175084,
+   "first_start": "2026-12-16T17:00:00Z",
+   "last_start": "2026-12-16T19:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:POL-20261216-jagiellonia-pogonszczecin",
+     "event": "Jagiellonia v Pogon Szczecin",
+     "pick": "Pogon Szczecin",
+     "opponent": "POL",
+     "kickoff": "2026-12-16T19:00:00Z",
+     "decimal": 3.28,
+     "p": 0.2792379021721055,
+     "p_model": null,
+     "p_market": 0.2792379021721055,
+     "names": {
+      "match_id": "POL-20261216-jagiellonia-pogonszczecin",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "POL-20261216-jagiellonia-pogonszczecin",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:G1-20261216-atromitos-aek",
+     "event": "Atromitos v AEK",
+     "pick": "AEK",
+     "opponent": "G1",
+     "kickoff": "2026-12-16T17:00:00Z",
+     "decimal": 1.46,
+     "p": 0.6597041291814859,
+     "p_model": null,
+     "p_market": 0.627005673845403,
+     "names": {
+      "match_id": "G1-20261216-atromitos-aek",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:POL-20261216-jagiellonia-pogonszczecin",
+    "pick": "Pogon Szczecin",
+    "lot_key": "POL-20261216-jagiellonia-pogonszczecin",
+    "rank": 0,
+    "candidates": 1,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
    ],
    "estimated": false,
    "paid": null,
