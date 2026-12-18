@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17T18:00:38Z",
+ "as_of": "2026-12-18T18:13:07Z",
  "byes": [],
  "caveats": {
   "injuries": "Injury report from the league's official practice reports via nflverse: shown, not applied. The model reads only who starts at quarterback.",
@@ -16,11 +16,21 @@
   "tiers": "STRONG, SOLID, LEAN and TOSS-UP are bands of the pick's probability. The percentage beside each is how often picks in that band won in 2016-2025 - measured, not promised.",
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
- "data_through": "2026-12-14",
+ "data_through": "2026-12-17",
  "game_type": "REG",
  "games": [
   {
-   "alerts": [],
+   "alerts": [
+    {
+     "name": "Tre Harris",
+     "position": "WR",
+     "reason": "did not play",
+     "role": "#3 on offence",
+     "side": "home",
+     "status": "out",
+     "team": "LAC"
+    }
+   ],
    "away": "SF",
    "away_form": {
     "last5": [
@@ -131,22 +141,28 @@
    "away_injuries_total": 5,
    "away_leaders": {
     "passing": {
+     "actual": 327.0,
      "gsis_id": "00-0037834",
      "name": "Brock Purdy",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 271.723743
     },
     "receiving": {
+     "actual": 38.0,
      "gsis_id": "00-0033288",
      "name": "George Kittle",
+     "over": false,
      "position": "TE",
      "status": "active",
      "yards": 50.285041
     },
     "rushing": {
+     "actual": 39.0,
      "gsis_id": "00-0033280",
      "name": "Christian McCaffrey",
+     "over": false,
      "position": "RB",
      "status": "active",
      "yards": 50.773469
@@ -185,11 +201,6 @@
       "line": "3,149 pass yds, 29 TD, 5 INT, 260 rush yds",
       "name": "Brock Purdy",
       "position": "QB",
-      "proj": {
-       "pass_yds": 271.723743,
-       "rec_yds": null,
-       "rush_yds": 14.011516
-      },
       "rank": 1,
       "reason": null,
       "status": "active",
@@ -201,14 +212,9 @@
       "line": "40 rec, 640 yds, 4 TD",
       "name": "Mike Evans",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 46.283234,
-       "rush_yds": 0.000718
-      },
       "rank": 2,
-      "reason": "Questionable on the injury report (achilles)",
-      "status": "questionable",
+      "reason": null,
+      "status": "active",
       "value": 44.364052
      },
      {
@@ -217,11 +223,6 @@
       "line": "787 rush yds, 550 rec yds, 16 TD",
       "name": "Christian McCaffrey",
       "position": "RB",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 37.230564,
-       "rush_yds": 50.773469
-      },
       "rank": 3,
       "reason": null,
       "status": "active",
@@ -250,9 +251,9 @@
        "rate": null
       },
       "top3": {
-       "n": 8,
-       "rate": 0.875,
-       "scored": 7
+       "n": 9,
+       "rate": 0.888889,
+       "scored": 8
       }
      },
      "name": "Christian McCaffrey",
@@ -276,6 +277,7 @@
       "rec_yds": 37.230564,
       "rush_yds": 50.773469
      },
+     "scored": true,
      "status": "active",
      "tds_season": 16
     },
@@ -289,9 +291,9 @@
        "rate": null
       },
       "top3": {
-       "n": 8,
-       "rate": 0.625,
-       "scored": 5
+       "n": 9,
+       "rate": 0.666667,
+       "scored": 6
       }
      },
      "name": "George Kittle",
@@ -315,6 +317,7 @@
       "rec_yds": 50.285041,
       "rush_yds": null
      },
+     "scored": true,
      "status": "active",
      "tds_season": 10
     },
@@ -328,7 +331,7 @@
        "rate": 0.666667
       },
       "top3": {
-       "n": 1,
+       "n": 2,
        "rate": 0.0,
        "scored": 0
       }
@@ -354,6 +357,7 @@
       "rec_yds": 36.683617,
       "rush_yds": 4.907395
      },
+     "scored": false,
      "status": "questionable",
      "tds_season": 5
     }
@@ -370,9 +374,9 @@
        "rate": null
       },
       "top3": {
-       "n": 8,
-       "rate": 0.875,
-       "scored": 7
+       "n": 9,
+       "rate": 0.888889,
+       "scored": 8
       }
      },
      "name": "Christian McCaffrey",
@@ -392,6 +396,7 @@
      },
      "prob": 0.646523,
      "rank": 1,
+     "scored": true,
      "status": "active",
      "tds_season": 16
     },
@@ -406,9 +411,9 @@
        "rate": null
       },
       "top3": {
-       "n": 8,
-       "rate": 0.625,
-       "scored": 5
+       "n": 9,
+       "rate": 0.666667,
+       "scored": 6
       }
      },
      "name": "George Kittle",
@@ -428,6 +433,7 @@
      },
      "prob": 0.411257,
      "rank": 2,
+     "scored": true,
      "status": "active",
      "tds_season": 10
     },
@@ -442,7 +448,7 @@
        "rate": 0.666667
       },
       "top3": {
-       "n": 1,
+       "n": 2,
        "rate": 0.0,
        "scored": 0
       }
@@ -464,6 +470,7 @@
      },
      "prob": 0.369781,
      "rank": 3,
+     "scored": false,
      "status": "questionable",
      "tds_season": 5
     },
@@ -473,8 +480,8 @@
      "gsis_id": "00-0031408",
      "meters": {
       "rest": {
-       "n": 1,
-       "no_td": 1,
+       "n": 2,
+       "no_td": 2,
        "rate": 1.0
       },
       "top3": {
@@ -500,6 +507,7 @@
      },
      "prob": 0.323058,
      "rank": 4,
+     "scored": false,
      "status": "questionable",
      "tds_season": 4
     },
@@ -509,9 +517,9 @@
      "gsis_id": "00-0041052",
      "meters": {
       "rest": {
-       "n": 6,
+       "n": 7,
        "no_td": 4,
-       "rate": 0.666667
+       "rate": 0.571429
       },
       "top3": {
        "n": 2,
@@ -536,6 +544,7 @@
      },
      "prob": 0.283418,
      "rank": 5,
+     "scored": true,
      "status": "active",
      "tds_season": 3
     },
@@ -545,9 +554,9 @@
      "gsis_id": "00-0030279",
      "meters": {
       "rest": {
-       "n": 7,
-       "no_td": 6,
-       "rate": 0.857143
+       "n": 8,
+       "no_td": 7,
+       "rate": 0.875
       },
       "top3": {
        "n": 1,
@@ -572,6 +581,7 @@
      },
      "prob": 0.231547,
      "rank": 6,
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -581,9 +591,9 @@
      "gsis_id": "00-0037834",
      "meters": {
       "rest": {
-       "n": 6,
-       "no_td": 5,
-       "rate": 0.833333
+       "n": 7,
+       "no_td": 6,
+       "rate": 0.857143
       },
       "top3": {
        "n": 1,
@@ -608,6 +618,7 @@
      },
      "prob": 0.201178,
      "rank": 7,
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -617,9 +628,9 @@
      "gsis_id": "00-0040172",
      "meters": {
       "rest": {
-       "n": 7,
-       "no_td": 6,
-       "rate": 0.857143
+       "n": 8,
+       "no_td": 7,
+       "rate": 0.875
       },
       "top3": {
        "n": 0,
@@ -644,6 +655,7 @@
      },
      "prob": 0.150344,
      "rank": 8,
+     "scored": false,
      "status": "active",
      "tds_season": 1
     },
@@ -664,6 +676,7 @@
       }
      },
      "name": "Brandin Cooks",
+     "played": false,
      "position": "WR",
      "price": {
       "american": 1300.0,
@@ -680,6 +693,7 @@
      },
      "prob": 0.124917,
      "rank": 9,
+     "scored": null,
      "status": "active",
      "tds_season": 1
     },
@@ -689,9 +703,9 @@
      "gsis_id": "00-0029892",
      "meters": {
       "rest": {
-       "n": 8,
+       "n": 9,
        "no_td": 6,
-       "rate": 0.75
+       "rate": 0.666667
       },
       "top3": {
        "n": 0,
@@ -716,6 +730,7 @@
      },
      "prob": 0.121949,
      "rank": 10,
+     "scored": true,
      "status": "active",
      "tds_season": 3
     },
@@ -725,8 +740,8 @@
      "gsis_id": "00-0032775",
      "meters": {
       "rest": {
-       "n": 4,
-       "no_td": 4,
+       "n": 5,
+       "no_td": 5,
        "rate": 1.0
       },
       "top3": {
@@ -752,6 +767,7 @@
      },
      "prob": 0.111854,
      "rank": 11,
+     "scored": false,
      "status": "active",
      "tds_season": 1
     },
@@ -761,8 +777,8 @@
      "gsis_id": "00-0036972",
      "meters": {
       "rest": {
-       "n": 3,
-       "no_td": 3,
+       "n": 4,
+       "no_td": 4,
        "rate": 1.0
       },
       "top3": {
@@ -788,6 +804,7 @@
      },
      "prob": 0.087111,
      "rank": 12,
+     "scored": false,
      "status": "active",
      "tds_season": 0
     },
@@ -797,9 +814,9 @@
      "gsis_id": "00-0036887",
      "meters": {
       "rest": {
-       "n": 8,
-       "no_td": 7,
-       "rate": 0.875
+       "n": 9,
+       "no_td": 8,
+       "rate": 0.888889
       },
       "top3": {
        "n": 0,
@@ -824,6 +841,7 @@
      },
      "prob": null,
      "rank": 13,
+     "scored": false,
      "status": "active",
      "tds_season": 1
     },
@@ -833,8 +851,8 @@
      "gsis_id": "00-0040177",
      "meters": {
       "rest": {
-       "n": 7,
-       "no_td": 7,
+       "n": 8,
+       "no_td": 8,
        "rate": 1.0
       },
       "top3": {
@@ -860,6 +878,7 @@
      },
      "prob": null,
      "rank": 14,
+     "scored": false,
      "status": "active",
      "tds_season": 0
     },
@@ -880,6 +899,7 @@
       }
      },
      "name": "Jacob Cowing",
+     "played": false,
      "position": "WR",
      "price": {
       "american": 2223.4,
@@ -896,6 +916,7 @@
      },
      "prob": null,
      "rank": 15,
+     "scored": null,
      "status": "active",
      "tds_season": 0
     },
@@ -905,8 +926,8 @@
      "gsis_id": "00-0038643",
      "meters": {
       "rest": {
-       "n": 8,
-       "no_td": 8,
+       "n": 9,
+       "no_td": 9,
        "rate": 1.0
       },
       "top3": {
@@ -932,6 +953,7 @@
      },
      "prob": null,
      "rank": 16,
+     "scored": false,
      "status": "active",
      "tds_season": 0
     },
@@ -952,6 +974,7 @@
       }
      },
      "name": "Kurtis Rourke",
+     "played": false,
      "position": "QB",
      "price": {
       "american": null,
@@ -968,6 +991,7 @@
      },
      "prob": null,
      "rank": 17,
+     "scored": null,
      "status": "active",
      "tds_season": 0
     }
@@ -1089,22 +1113,28 @@
    "home_injuries_total": 5,
    "home_leaders": {
     "passing": {
+     "actual": 291.0,
      "gsis_id": "00-0036355",
      "name": "Justin Herbert",
+     "over": true,
      "position": "QB",
      "status": "active",
      "yards": 218.173369
     },
     "receiving": {
+     "actual": 33.0,
      "gsis_id": "00-0039915",
      "name": "Ladd McConkey",
+     "over": false,
      "position": "WR",
      "status": "active",
      "yards": 49.365057
     },
     "rushing": {
+     "actual": 44.0,
      "gsis_id": "00-0040666",
      "name": "Omarion Hampton",
+     "over": false,
      "position": "RB",
      "status": "active",
      "yards": 57.419094
@@ -1143,11 +1173,6 @@
       "line": "36 rec, 533 yds, 4 TD",
       "name": "Ladd McConkey",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 49.365057,
-       "rush_yds": 0.007364
-      },
       "rank": 1,
       "reason": null,
       "status": "active",
@@ -1159,11 +1184,6 @@
       "line": "23 rec, 452 yds, 2 TD",
       "name": "Quentin Johnston",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 31.441367,
-       "rush_yds": 0.053588
-      },
       "rank": 2,
       "reason": null,
       "status": "active",
@@ -1175,14 +1195,9 @@
       "line": "36 rec, 442 yds, 0 TD",
       "name": "Tre Harris",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 33.948611,
-       "rush_yds": 0.049902
-      },
       "rank": 3,
-      "reason": "Questionable on the injury report (back)",
-      "status": "questionable",
+      "reason": "did not play",
+      "status": "out",
       "value": 8.299689
      }
     ]
@@ -1209,8 +1224,8 @@
        "rate": null
       },
       "top3": {
-       "n": 7,
-       "rate": 0.428571,
+       "n": 8,
+       "rate": 0.375,
        "scored": 3
       }
      },
@@ -1235,6 +1250,7 @@
       "rec_yds": 7.256687,
       "rush_yds": 57.419094
      },
+     "scored": false,
      "status": "active",
      "tds_season": 6
     },
@@ -1248,8 +1264,8 @@
        "rate": 0.5
       },
       "top3": {
-       "n": 3,
-       "rate": 0.333333,
+       "n": 4,
+       "rate": 0.25,
        "scored": 1
       }
      },
@@ -1274,6 +1290,7 @@
       "rec_yds": 49.365057,
       "rush_yds": 0.007364
      },
+     "scored": false,
      "status": "active",
      "tds_season": 4
     },
@@ -1287,8 +1304,8 @@
        "rate": 1.0
       },
       "top3": {
-       "n": 5,
-       "rate": 0.4,
+       "n": 6,
+       "rate": 0.333333,
        "scored": 2
       }
      },
@@ -1313,6 +1330,7 @@
       "rec_yds": 31.441367,
       "rush_yds": 0.053588
      },
+     "scored": false,
      "status": "active",
      "tds_season": 2
     }
@@ -1329,8 +1347,8 @@
        "rate": null
       },
       "top3": {
-       "n": 7,
-       "rate": 0.428571,
+       "n": 8,
+       "rate": 0.375,
        "scored": 3
       }
      },
@@ -1351,6 +1369,7 @@
      },
      "prob": 0.362439,
      "rank": 1,
+     "scored": false,
      "status": "active",
      "tds_season": 6
     },
@@ -1365,8 +1384,8 @@
        "rate": 0.5
       },
       "top3": {
-       "n": 3,
-       "rate": 0.333333,
+       "n": 4,
+       "rate": 0.25,
        "scored": 1
       }
      },
@@ -1387,6 +1406,7 @@
      },
      "prob": 0.276741,
      "rank": 2,
+     "scored": false,
      "status": "active",
      "tds_season": 4
     },
@@ -1401,8 +1421,8 @@
        "rate": 1.0
       },
       "top3": {
-       "n": 5,
-       "rate": 0.4,
+       "n": 6,
+       "rate": 0.333333,
        "scored": 2
       }
      },
@@ -1423,6 +1443,7 @@
      },
      "prob": 0.239057,
      "rank": 3,
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -1432,9 +1453,9 @@
      "gsis_id": "00-0036355",
      "meters": {
       "rest": {
-       "n": 6,
-       "no_td": 3,
-       "rate": 0.5
+       "n": 7,
+       "no_td": 4,
+       "rate": 0.571429
       },
       "top3": {
        "n": 0,
@@ -1459,6 +1480,7 @@
      },
      "prob": 0.193889,
      "rank": 4,
+     "scored": false,
      "status": "active",
      "tds_season": 3
     },
@@ -1479,6 +1501,7 @@
       }
      },
      "name": "Tre Harris",
+     "played": false,
      "position": "WR",
      "price": {
       "american": 350.0,
@@ -1495,6 +1518,7 @@
      },
      "prob": 0.171016,
      "rank": 5,
+     "scored": null,
      "status": "questionable",
      "tds_season": 0
     },
@@ -1504,8 +1528,8 @@
      "gsis_id": "00-0033885",
      "meters": {
       "rest": {
-       "n": 4,
-       "no_td": 4,
+       "n": 5,
+       "no_td": 5,
        "rate": 1.0
       },
       "top3": {
@@ -1531,6 +1555,7 @@
      },
      "prob": 0.131731,
      "rank": 6,
+     "scored": false,
      "status": "active",
      "tds_season": 0
     },
@@ -1540,8 +1565,8 @@
      "gsis_id": "00-0038454",
      "meters": {
       "rest": {
-       "n": 6,
-       "no_td": 6,
+       "n": 7,
+       "no_td": 7,
        "rate": 1.0
       },
       "top3": {
@@ -1567,6 +1592,7 @@
      },
      "prob": 0.126326,
      "rank": 7,
+     "scored": false,
      "status": "active",
      "tds_season": 1
     },
@@ -1576,9 +1602,9 @@
      "gsis_id": "00-0038046",
      "meters": {
       "rest": {
-       "n": 7,
+       "n": 8,
        "no_td": 7,
-       "rate": 1.0
+       "rate": 0.875
       },
       "top3": {
        "n": 0,
@@ -1603,6 +1629,7 @@
      },
      "prob": 0.119122,
      "rank": 8,
+     "scored": true,
      "status": "active",
      "tds_season": 0
     },
@@ -1612,9 +1639,9 @@
      "gsis_id": "00-0040189",
      "meters": {
       "rest": {
-       "n": 7,
-       "no_td": 6,
-       "rate": 0.857143
+       "n": 8,
+       "no_td": 7,
+       "rate": 0.875
       },
       "top3": {
        "n": 0,
@@ -1639,6 +1666,7 @@
      },
      "prob": 0.105763,
      "rank": 9,
+     "scored": false,
      "status": "active",
      "tds_season": 2
     },
@@ -1659,6 +1687,7 @@
       }
      },
      "name": "DJ Uiagalelei",
+     "played": false,
      "position": "QB",
      "price": {
       "american": null,
@@ -1675,6 +1704,7 @@
      },
      "prob": 0.098593,
      "rank": 10,
+     "scored": null,
      "status": "active",
      "tds_season": 0
     },
@@ -1695,6 +1725,7 @@
       }
      },
      "name": "Jake Browning",
+     "played": false,
      "position": "QB",
      "price": {
       "american": null,
@@ -1711,6 +1742,7 @@
      },
      "prob": 0.081862,
      "rank": 11,
+     "scored": null,
      "status": "active",
      "tds_season": 0
     },
@@ -1720,8 +1752,8 @@
      "gsis_id": "00-0040184",
      "meters": {
       "rest": {
-       "n": 6,
-       "no_td": 6,
+       "n": 7,
+       "no_td": 7,
        "rate": 1.0
       },
       "top3": {
@@ -1747,6 +1779,7 @@
      },
      "prob": 0.076189,
      "rank": 12,
+     "scored": false,
      "status": "active",
      "tds_season": 0
     },
@@ -1767,6 +1800,7 @@
       }
      },
      "name": "Gregory Desrosiers",
+     "played": false,
      "position": "RB",
      "price": {
       "american": null,
@@ -1783,6 +1817,7 @@
      },
      "prob": 0.057063,
      "rank": 13,
+     "scored": null,
      "status": "active",
      "tds_season": 0
     },
@@ -1803,6 +1838,7 @@
       }
      },
      "name": "Jaleel McLaughlin",
+     "played": false,
      "position": "RB",
      "price": {
       "american": 2800.0,
@@ -1819,6 +1855,7 @@
      },
      "prob": 0.055413,
      "rank": 14,
+     "scored": null,
      "status": "active",
      "tds_season": 1
     },
@@ -1828,9 +1865,9 @@
      "gsis_id": "00-0038573",
      "meters": {
       "rest": {
-       "n": 6,
+       "n": 7,
        "no_td": 5,
-       "rate": 0.833333
+       "rate": 0.714286
       },
       "top3": {
        "n": 0,
@@ -1855,6 +1892,7 @@
      },
      "prob": null,
      "rank": 15,
+     "scored": true,
      "status": "active",
      "tds_season": 1
     },
@@ -1864,8 +1902,8 @@
      "gsis_id": "00-0038614",
      "meters": {
       "rest": {
-       "n": 7,
-       "no_td": 7,
+       "n": 8,
+       "no_td": 8,
        "rate": 1.0
       },
       "top3": {
@@ -1891,11 +1929,13 @@
      },
      "prob": null,
      "rank": 16,
+     "scored": false,
      "status": "active",
      "tds_season": 0
     }
    ],
    "kickoff": "2026-12-18T01:15:00Z",
+   "logged_at": "2026-12-17T18:00:38Z",
    "market": {
     "as_of": "2026-12-17T18:00:48Z",
     "away_ml": -630.0,
@@ -2053,6 +2093,10 @@
    "pick": "SF",
    "pick_prob": 0.82953,
    "roof": "dome",
+   "score": {
+    "away": 31,
+    "home": 21
+   },
    "season": 2026,
    "spread_pick": {
     "edge": 1.302902,
@@ -2060,29 +2104,29 @@
     "team": "SF"
    },
    "stadium": "SoFi Stadium",
-   "status": "upcoming",
+   "status": "final",
    "td_meters": {
     "away": {
      "rest": {
-      "n": 78,
-      "no_td": 69,
-      "rate": 0.884615
+      "n": 89,
+      "no_td": 78,
+      "rate": 0.876404
      },
      "top3": {
-      "n": 24,
-      "rate": 0.583333,
-      "scored": 14
+      "n": 27,
+      "rate": 0.592593,
+      "scored": 16
      }
     },
     "home": {
      "rest": {
-      "n": 65,
-      "no_td": 59,
-      "rate": 0.907692
+      "n": 73,
+      "no_td": 65,
+      "rate": 0.890411
      },
      "top3": {
-      "n": 20,
-      "rate": 0.3,
+      "n": 23,
+      "rate": 0.26087,
       "scored": 6
      }
     }
@@ -2091,12 +2135,17 @@
     {
      "built": true,
      "chance": 0.53631,
+     "chance_graded": 0.53631,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": 1.508272,
      "est_payout_reason": null,
      "kind": "small",
+     "leg_results": {
+      "TD:00-0033280": "won",
+      "WIN:SF": "won"
+     },
      "legs": [
       {
        "american": -331.5,
@@ -2133,21 +2182,28 @@
        "team": "SF"
       }
      ],
+     "payout": 1.508271,
      "pick": "SF",
      "pick_prob": 0.82953,
      "reason": null,
+     "result": "won",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
      "chance": 0.235104,
+     "chance_graded": 0.235104,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": 4.31627,
      "est_payout_reason": null,
      "kind": "rookie",
+     "leg_results": {
+      "TD:00-0041052": "won",
+      "WIN:SF": "won"
+     },
      "legs": [
       {
        "american": 272.5,
@@ -2184,21 +2240,29 @@
        "team": "SF"
       }
      ],
+     "payout": 4.316269,
      "pick": "SF",
      "pick_prob": 0.82953,
      "reason": null,
+     "result": "won",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": true,
      "chance": 0.163053,
+     "chance_graded": 0.324681,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": 4.744063,
      "est_payout_reason": null,
      "kind": "medium",
+     "leg_results": {
+      "SPREAD:SF": "void",
+      "TD:00-0033280": "won",
+      "TOTAL:UNDER": "lost"
+     },
      "legs": [
       {
        "american": -331.5,
@@ -2249,25 +2313,31 @@
        "side": "UNDER"
       }
      ],
+     "payout": 2.484985,
      "pick": "SF",
      "pick_prob": 0.82953,
      "reason": null,
+     "result": "lost",
      "td_floor": 0.45,
      "version": "sgp-v2"
     },
     {
      "built": false,
      "chance": null,
+     "chance_graded": null,
      "confident": 0.65,
      "confident_game": true,
      "est": true,
      "est_payout": null,
      "est_payout_reason": "no ticket",
      "kind": "large",
+     "leg_results": {},
      "legs": [],
+     "payout": null,
      "pick": "SF",
      "pick_prob": 0.82953,
      "reason": "no TD leg with a chance of 45% or more available",
+     "result": null,
      "td_floor": 0.45,
      "version": "sgp-v2"
     }
@@ -2290,6 +2360,24 @@
      "position": "WR",
      "reason": "on a reserve list",
      "role": "most valuable player",
+     "side": "home",
+     "status": "out",
+     "team": "PHI"
+    },
+    {
+     "name": "Dallas Goedert",
+     "position": "TE",
+     "reason": "Out on the injury report (shoulder)",
+     "role": "#2 on offence",
+     "side": "home",
+     "status": "out",
+     "team": "PHI"
+    },
+    {
+     "name": "Darius Cooper",
+     "position": "WR",
+     "reason": "Out on the injury report (knee)",
+     "role": "#3 on offence",
      "side": "home",
      "status": "out",
      "team": "PHI"
@@ -2374,8 +2462,44 @@
      "wins": 8
     }
    },
-   "away_injuries": [],
-   "away_injuries_total": 0,
+   "away_injuries": [
+    {
+     "gsis_id": "00-0031411",
+     "injury": "Shoulder",
+     "name": "DeMarcus Lawrence",
+     "position": "LB",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0039795",
+     "injury": "Hamstring",
+     "name": "Nehemiah Pritchett",
+     "position": "CB",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0038765",
+     "injury": "Knee",
+     "name": "Ty Okada",
+     "position": "S",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0039165",
+     "injury": "Knee",
+     "name": "Zach Charbonnet",
+     "position": "RB",
+     "status": "Questionable"
+    },
+    {
+     "gsis_id": "00-0032387",
+     "injury": "Toe",
+     "name": "Jarran Reed",
+     "position": "DT",
+     "status": "Questionable"
+    }
+   ],
+   "away_injuries_total": 5,
    "away_leaders": {
     "passing": {
      "gsis_id": "00-0034869",
@@ -2395,7 +2519,7 @@
      "gsis_id": "00-0039165",
      "name": "Zach Charbonnet",
      "position": "RB",
-     "status": "active",
+     "status": "questionable",
      "yards": 55.69862
     }
    },
@@ -2500,14 +2624,14 @@
      "name": "Jaxon Smith-Njigba",
      "position": "WR",
      "price": {
-      "american": -125.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -120.0,
+      "american": -141.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -130.0,
       "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 1.8,
+      "books": 6,
+      "decimal": 1.706714,
       "est": true,
-      "implied": 0.555556,
+      "implied": 0.585921,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2539,14 +2663,14 @@
      "name": "Zach Charbonnet",
      "position": "RB",
      "price": {
-      "american": -165.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -160.0,
-      "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 1.606061,
+      "american": -141.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -140.0,
+      "best_book": "DraftKings",
+      "books": 6,
+      "decimal": 1.706714,
       "est": true,
-      "implied": 0.622642,
+      "implied": 0.585921,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2557,7 +2681,7 @@
       "rec_yds": 9.324159,
       "rush_yds": 55.69862
      },
-     "status": "active",
+     "status": "questionable",
      "tds_season": 3
     },
     {
@@ -2578,14 +2702,14 @@
      "name": "Emanuel Wilson",
      "position": "RB",
      "price": {
-      "american": 500.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 500.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 6.0,
+      "american": 409.8,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 480.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 5.098,
       "est": true,
-      "implied": 0.166667,
+      "implied": 0.196155,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2620,14 +2744,14 @@
      "name": "Jaxon Smith-Njigba",
      "position": "WR",
      "price": {
-      "american": -125.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -120.0,
+      "american": -141.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -130.0,
       "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 1.8,
+      "books": 6,
+      "decimal": 1.706714,
       "est": true,
-      "implied": 0.555556,
+      "implied": 0.585921,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2656,21 +2780,21 @@
      "name": "Zach Charbonnet",
      "position": "RB",
      "price": {
-      "american": -165.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -160.0,
-      "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 1.606061,
+      "american": -141.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -140.0,
+      "best_book": "DraftKings",
+      "books": 6,
+      "decimal": 1.706714,
       "est": true,
-      "implied": 0.622642,
+      "implied": 0.585921,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.440275,
      "rank": 2,
-     "status": "active",
+     "status": "questionable",
      "tds_season": 3
     },
     {
@@ -2692,14 +2816,14 @@
      "name": "Emanuel Wilson",
      "position": "RB",
      "price": {
-      "american": 500.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 500.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 6.0,
+      "american": 409.8,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 480.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 5.098,
       "est": true,
-      "implied": 0.166667,
+      "implied": 0.196155,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2728,14 +2852,14 @@
      "name": "AJ Barner",
      "position": "TE",
      "price": {
-      "american": 220.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 220.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 3.2,
+      "american": 145.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 160.0,
+      "best_book": "BetMGM",
+      "books": 6,
+      "decimal": 2.45,
       "est": true,
-      "implied": 0.3125,
+      "implied": 0.408163,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2764,14 +2888,14 @@
      "name": "Cooper Kupp",
      "position": "WR",
      "price": {
-      "american": 400.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 489.8,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 500.0,
-      "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 5.0,
+      "best_book": "DraftKings",
+      "books": 6,
+      "decimal": 5.898,
       "est": true,
-      "implied": 0.2,
+      "implied": 0.169549,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2800,14 +2924,14 @@
      "name": "Rashid Shaheed",
      "position": "WR",
      "price": {
-      "american": 420.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 425.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 5.2,
+      "american": 422.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 460.0,
+      "best_book": "BetRivers",
+      "books": 6,
+      "decimal": 5.225,
       "est": true,
-      "implied": 0.192308,
+      "implied": 0.191388,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2836,14 +2960,14 @@
      "name": "Velus Jones Jr.",
      "position": "RB",
      "price": {
-      "american": 1300.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1500.0,
+      "american": 1800.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2000.0,
       "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 14.0,
+      "books": 6,
+      "decimal": 19.0,
       "est": true,
-      "implied": 0.071429,
+      "implied": 0.052632,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2872,14 +2996,14 @@
      "name": "Sam Darnold",
      "position": "QB",
      "price": {
-      "american": 1200.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1300.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 13.0,
+      "american": 1148.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1400.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 12.48,
       "est": true,
-      "implied": 0.076923,
+      "implied": 0.080128,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -2944,14 +3068,14 @@
      "name": "Tory Horton",
      "position": "WR",
      "price": {
-      "american": 1200.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1200.0,
+      "american": 1393.3,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1600.0,
       "best_book": "DraftKings",
-      "books": 4,
-      "decimal": 13.0,
+      "books": 6,
+      "decimal": 14.933,
       "est": true,
-      "implied": 0.076923,
+      "implied": 0.066966,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -3016,14 +3140,14 @@
      "name": "Eric Saubert",
      "position": "TE",
      "price": {
-      "american": 1200.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1250.0,
-      "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 13.0,
+      "american": 1500.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2500.0,
+      "best_book": "BetRivers",
+      "books": 6,
+      "decimal": 16.0,
       "est": true,
-      "implied": 0.076923,
+      "implied": 0.0625,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -3052,14 +3176,14 @@
      "name": "Nick Kallerup",
      "position": "TE",
      "price": {
-      "american": 2800.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 2800.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 29.0,
+      "american": 2500.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 3000.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 26.0,
       "est": true,
-      "implied": 0.034483,
+      "implied": 0.038462,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -3089,7 +3213,7 @@
      "position": "FB",
      "price": {
       "american": 4000.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 4500.0,
       "best_book": "DraftKings",
       "books": 5,
@@ -3219,8 +3343,58 @@
      "wins": 4
     }
    },
-   "home_injuries": [],
-   "home_injuries_total": 0,
+   "home_injuries": [
+    {
+     "gsis_id": "00-0040024",
+     "injury": "Knee",
+     "name": "Darius Cooper",
+     "position": "WR",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0034351",
+     "injury": "Shoulder",
+     "name": "Dallas Goedert",
+     "position": "TE",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0039140",
+     "injury": "Hamstring",
+     "name": "Kelee Ringo",
+     "position": "CB",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0037079",
+     "injury": "Quadricep",
+     "name": "Riq Woolen",
+     "position": "CB",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0040587",
+     "injury": "Knee",
+     "name": "Drew Kendall",
+     "position": "C",
+     "status": "Questionable"
+    },
+    {
+     "gsis_id": "00-0032580",
+     "injury": "Ankle",
+     "name": "Jonathan Jones",
+     "position": "CB",
+     "status": "Questionable"
+    },
+    {
+     "gsis_id": "00-0040071",
+     "injury": "Ankle",
+     "name": "Mac McWilliams",
+     "position": "CB",
+     "status": "Questionable"
+    }
+   ],
+   "home_injuries_total": 7,
    "home_leaders": {
     "passing": {
      "gsis_id": "00-0039398",
@@ -3288,14 +3462,9 @@
       "line": "33 rec, 355 yds, 2 TD",
       "name": "Dallas Goedert",
       "position": "TE",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 21.765726,
-       "rush_yds": null
-      },
       "rank": 2,
-      "reason": null,
-      "status": "active",
+      "reason": "Out on the injury report (shoulder)",
+      "status": "out",
       "value": 11.718248
      },
      {
@@ -3304,14 +3473,9 @@
       "line": "22 rec, 305 yds, 5 TD",
       "name": "Darius Cooper",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 22.698303,
-       "rush_yds": 0.035201
-      },
       "rank": 3,
-      "reason": null,
-      "status": "active",
+      "reason": "Out on the injury report (knee)",
+      "status": "out",
       "value": 5.95688
      }
     ]
@@ -3346,14 +3510,14 @@
      "name": "DeVonta Smith",
      "position": "WR",
      "price": {
-      "american": 285.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 290.0,
-      "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 3.85,
+      "american": 270.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 275.0,
+      "best_book": "BetMGM",
+      "books": 6,
+      "decimal": 3.7,
       "est": true,
-      "implied": 0.25974,
+      "implied": 0.27027,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -3386,10 +3550,10 @@
      "position": "RB",
      "price": {
       "american": 185.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 200.0,
-      "best_book": "DraftKings",
-      "books": 5,
+      "best_book": "BetRivers",
+      "books": 6,
       "decimal": 2.85,
       "est": true,
       "implied": 0.350877,
@@ -3424,14 +3588,14 @@
      "name": "Makai Lemon",
      "position": "WR",
      "price": {
-      "american": 600.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 600.0,
+      "american": 556.6,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 650.0,
       "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 7.0,
+      "books": 6,
+      "decimal": 6.566,
       "est": true,
-      "implied": 0.142857,
+      "implied": 0.1523,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -3466,14 +3630,14 @@
      "name": "DeVonta Smith",
      "position": "WR",
      "price": {
-      "american": 285.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 290.0,
-      "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 3.85,
+      "american": 270.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 275.0,
+      "best_book": "BetMGM",
+      "books": 6,
+      "decimal": 3.7,
       "est": true,
-      "implied": 0.25974,
+      "implied": 0.27027,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -3503,10 +3667,10 @@
      "position": "RB",
      "price": {
       "american": 185.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 200.0,
-      "best_book": "DraftKings",
-      "books": 5,
+      "best_book": "BetRivers",
+      "books": 6,
       "decimal": 2.85,
       "est": true,
       "implied": 0.350877,
@@ -3538,92 +3702,20 @@
      "name": "Makai Lemon",
      "position": "WR",
      "price": {
-      "american": 600.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 600.0,
+      "american": 556.6,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 650.0,
       "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 7.0,
+      "books": 6,
+      "decimal": 6.566,
       "est": true,
-      "implied": 0.142857,
+      "implied": 0.1523,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.182647,
      "rank": 3,
-     "status": "active",
-     "tds_season": 2
-    },
-    {
-     "games_season": 13,
-     "group": "3+",
-     "gsis_id": "00-0040024",
-     "meters": {
-      "rest": {
-       "n": 7,
-       "no_td": 6,
-       "rate": 0.857143
-      },
-      "top3": {
-       "n": 0,
-       "rate": null,
-       "scored": 0
-      }
-     },
-     "name": "Darius Cooper",
-     "position": "WR",
-     "price": {
-      "american": 800.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 850.0,
-      "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 9.0,
-      "est": true,
-      "implied": 0.111111,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.166108,
-     "rank": 4,
-     "status": "active",
-     "tds_season": 5
-    },
-    {
-     "games_season": 9,
-     "group": "3+",
-     "gsis_id": "00-0034351",
-     "meters": {
-      "rest": {
-       "n": 0,
-       "no_td": 0,
-       "rate": null
-      },
-      "top3": {
-       "n": 5,
-       "rate": 0.0,
-       "scored": 0
-      }
-     },
-     "name": "Dallas Goedert",
-     "position": "TE",
-     "price": {
-      "american": 423.8,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 450.0,
-      "best_book": "BetOnline.ag",
-      "books": 2,
-      "decimal": 5.238,
-      "est": true,
-      "implied": 0.190913,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.147326,
-     "rank": 5,
      "status": "active",
      "tds_season": 2
     },
@@ -3646,20 +3738,20 @@
      "name": "Joe Milton III",
      "position": "QB",
      "price": {
-      "american": 512.2,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 550.0,
-      "best_book": "DraftKings",
-      "books": 4,
-      "decimal": 6.122,
+      "american": 467.4,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 525.0,
+      "best_book": "BetRivers",
+      "books": 6,
+      "decimal": 5.674,
       "est": true,
-      "implied": 0.163345,
+      "implied": 0.176243,
       "match": "normalised",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.115071,
-     "rank": 6,
+     "rank": 4,
      "status": "active",
      "tds_season": 1
     },
@@ -3682,20 +3774,20 @@
      "name": "Tank Bigsby",
      "position": "RB",
      "price": {
-      "american": 1000.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1100.0,
-      "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 11.0,
+      "american": 1100.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1250.0,
+      "best_book": "BetMGM",
+      "books": 6,
+      "decimal": 12.0,
       "est": true,
-      "implied": 0.090909,
+      "implied": 0.083333,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.105339,
-     "rank": 7,
+     "rank": 5,
      "status": "active",
      "tds_season": 1
     },
@@ -3718,20 +3810,20 @@
      "name": "Will Shipley",
      "position": "RB",
      "price": {
-      "american": 1700.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 1548.5,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 2000.0,
       "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 18.0,
+      "books": 6,
+      "decimal": 16.485,
       "est": true,
-      "implied": 0.055556,
+      "implied": 0.060661,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.102223,
-     "rank": 8,
+     "rank": 6,
      "status": "active",
      "tds_season": 1
     },
@@ -3754,20 +3846,20 @@
      "name": "Zach Ertz",
      "position": "TE",
      "price": {
-      "american": 1300.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1400.0,
-      "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 14.0,
+      "american": 1000.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1200.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 11.0,
       "est": true,
-      "implied": 0.071429,
+      "implied": 0.090909,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.080941,
-     "rank": 9,
+     "rank": 7,
      "status": "active",
      "tds_season": 0
     },
@@ -3790,20 +3882,20 @@
      "name": "Eli Stowers",
      "position": "TE",
      "price": {
-      "american": 1150.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1300.0,
+      "american": 924.4,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1000.0,
       "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 12.5,
+      "books": 6,
+      "decimal": 10.244,
       "est": true,
-      "implied": 0.08,
+      "implied": 0.097618,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.074809,
-     "rank": 10,
+     "rank": 8,
      "status": "active",
      "tds_season": 0
     },
@@ -3839,7 +3931,7 @@
       "source": null
      },
      "prob": 0.052857,
-     "rank": 11,
+     "rank": 9,
      "status": "active",
      "tds_season": 0
     },
@@ -3862,20 +3954,20 @@
      "name": "Elijah Moore",
      "position": "WR",
      "price": {
-      "american": 2000.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 2500.0,
+      "american": 1100.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1500.0,
       "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 21.0,
+      "books": 6,
+      "decimal": 12.0,
       "est": true,
-      "implied": 0.047619,
+      "implied": 0.083333,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.047989,
-     "rank": 12,
+     "rank": 10,
      "status": "active",
      "tds_season": 0
     },
@@ -3898,20 +3990,20 @@
      "name": "Britain Covey",
      "position": "WR",
      "price": {
-      "american": 3000.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 3300.0,
-      "best_book": "BetMGM",
-      "books": 5,
-      "decimal": 31.0,
+      "american": 2449.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 3000.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 25.49,
       "est": true,
-      "implied": 0.032258,
+      "implied": 0.039231,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 13,
+     "rank": 11,
      "status": "active",
      "tds_season": 0
     },
@@ -3935,10 +4027,10 @@
      "position": "TE",
      "price": {
       "american": 2200.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 2500.0,
-      "best_book": "FanDuel",
-      "books": 5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2800.0,
+      "best_book": "BetMGM",
+      "books": 6,
       "decimal": 23.0,
       "est": true,
       "implied": 0.043478,
@@ -3947,7 +4039,7 @@
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 14,
+     "rank": 12,
      "status": "active",
      "tds_season": 0
     },
@@ -3970,20 +4062,20 @@
      "name": "Grant Calcaterra",
      "position": "TE",
      "price": {
-      "american": 2500.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 2500.0,
-      "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 26.0,
+      "american": 2800.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 3000.0,
+      "best_book": "FanDuel",
+      "books": 6,
+      "decimal": 29.0,
       "est": true,
-      "implied": 0.038462,
+      "implied": 0.034483,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 15,
+     "rank": 13,
      "status": "active",
      "tds_season": 0
     },
@@ -4019,7 +4111,7 @@
       "source": null
      },
      "prob": null,
-     "rank": 16,
+     "rank": 14,
      "status": "active",
      "tds_season": 0
     }
@@ -4057,9 +4149,40 @@
    "market_total": 39.0,
    "model_prob": 0.23295,
    "model_spread": -8.802994,
-   "model_total": 41.55881,
+   "model_total": 41.546191,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/eagles-film-review-jalyx-hunt-173400302.html",
+     "players": [
+      "Jalyx Hunt"
+     ],
+     "published": "2026-12-18T17:34:00Z",
+     "source": "Yahoo Sports",
+     "summary": "All-22 analysis of Philadelphia\u2019s third-year edge rusher.",
+     "teams": [
+      "PHI"
+     ],
+     "title": "Eagles Film Review: Jalyx Hunt is a tough evaluation"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-15-preview-jaxon-smith-njigba-tries-to-keep-up-record-pace-as-seahawks-face-eagles-161012254.html",
+     "players": [
+      "Jaxon Smith-Njigba"
+     ],
+     "published": "2026-12-18T16:10:12Z",
+     "source": "Yahoo Sports",
+     "summary": "The Seahawks are chasing a playoff spot while the Eagles have already been eliminated.",
+     "teams": [
+      "PHI",
+      "SEA"
+     ],
+     "title": "NFL Saturday Week 15 preview: Jaxon Smith-Njigba tries to keep up record pace as Seahawks face Eagles"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-16T17:24:47Z",
@@ -4148,37 +4271,6 @@
       "SEA"
      ],
      "title": "Seahawks sign safety following Ty Okada injury"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/eagles-bring-back-a-j-epenesa-put-jalyx-hunt-on-ir",
-     "players": [
-      "A.J. Epenesa",
-      "Jalyx Hunt"
-     ],
-     "published": "2026-12-15T22:28:07Z",
-     "source": "ProFootballTalk",
-     "summary": "The Eagles waived linebacker A.J.",
-     "teams": [
-      "PHI"
-     ],
-     "title": "Eagles bring back A.J. Epenesa, put Jalyx Hunt on IR"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/eagles-lb-jonathan-greenard-out-for-season-will-have-ankle-surgery",
-     "players": [
-      "Jonathan Greenard"
-     ],
-     "published": "2026-12-15T21:56:54Z",
-     "source": "ProFootballTalk",
-     "summary": "Eagles head coach Nick Sirianni said that the team won't be changing their approach as they finish out a losing season, but their defensive approach will no longer include linebacker Jonathan Greenard.",
-     "teams": [
-      "PHI"
-     ],
-     "title": "Eagles LB Jonathan Greenard out for season, will have ankle surgery"
     }
    ],
    "pick": "SEA",
@@ -4225,26 +4317,26 @@
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 2.076923,
+     "est_payout": 1.969285,
      "est_payout_reason": null,
      "kind": "small",
      "legs": [
       {
-       "american": -125.0,
-       "best_american": -120.0,
+       "american": -141.5,
+       "best_american": -130.0,
        "best_book": "FanDuel",
-       "books": 5,
+       "books": 6,
        "chance": 0.511381,
-       "decimal": 1.8,
+       "decimal": 1.706714,
        "est": true,
        "gsis_id": "00-0038543",
-       "implied": 0.555556,
+       "implied": 0.585921,
        "key": "TD:00-0038543",
        "kind": "TD",
        "label": "Jaxon Smith-Njigba anytime TD",
        "name": "Jaxon Smith-Njigba",
        "position": "WR",
-       "price_as_of": "2026-12-15T12:08:56Z",
+       "price_as_of": "2026-12-18T18:13:17Z",
        "price_match": "exact",
        "price_missing": null,
        "price_source": "the-odds-api",
@@ -4292,26 +4384,26 @@
      "confident": 0.65,
      "confident_game": true,
      "est": true,
-     "est_payout": 3.965035,
+     "est_payout": 3.759544,
      "est_payout_reason": null,
      "kind": "medium",
      "legs": [
       {
-       "american": -125.0,
-       "best_american": -120.0,
+       "american": -141.5,
+       "best_american": -130.0,
        "best_book": "FanDuel",
-       "books": 5,
+       "books": 6,
        "chance": 0.511381,
-       "decimal": 1.8,
+       "decimal": 1.706714,
        "est": true,
        "gsis_id": "00-0038543",
-       "implied": 0.555556,
+       "implied": 0.585921,
        "key": "TD:00-0038543",
        "kind": "TD",
        "label": "Jaxon Smith-Njigba anytime TD",
        "name": "Jaxon Smith-Njigba",
        "position": "WR",
-       "price_as_of": "2026-12-15T12:08:56Z",
+       "price_as_of": "2026-12-18T18:13:17Z",
        "price_match": "exact",
        "price_missing": null,
        "price_source": "the-odds-api",
@@ -4372,7 +4464,7 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 2.55881,
+    "edge": 2.546191,
     "line": 39.0,
     "side": "OVER"
    },
@@ -4450,8 +4542,58 @@
      "wins": 11
     }
    },
-   "away_injuries": [],
-   "away_injuries_total": 0,
+   "away_injuries": [
+    {
+     "gsis_id": "00-0040126",
+     "injury": "Knee",
+     "name": "Colston Loveland",
+     "position": "TE",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0040740",
+     "injury": "Foot",
+     "name": "Ozzy Trapilo",
+     "position": "T",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0038568",
+     "injury": "Knee",
+     "name": "Clark Phillips III",
+     "position": "CB",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0035357",
+     "injury": "Ankle",
+     "name": "Cam Lewis",
+     "position": "S",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0041170",
+     "injury": "Abdomen",
+     "name": "Hayden Large",
+     "position": "TE",
+     "status": "Questionable"
+    },
+    {
+     "gsis_id": "00-0039840",
+     "injury": "Oblique",
+     "name": "Austin Booker",
+     "position": "DE",
+     "status": "Questionable"
+    },
+    {
+     "gsis_id": "00-0038136",
+     "injury": "Knee",
+     "name": "Coby Bryant",
+     "position": "S",
+     "status": "Questionable"
+    }
+   ],
+   "away_injuries_total": 7,
    "away_leaders": {
     "passing": {
      "gsis_id": "00-0039918",
@@ -4581,14 +4723,14 @@
      "name": "D'Andre Swift",
      "position": "RB",
      "price": {
-      "american": -117.5,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -115.0,
-      "best_book": "DraftKings",
+      "american": -121.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -118.0,
+      "best_book": "BetMGM",
       "books": 6,
-      "decimal": 1.851064,
+      "decimal": 1.826446,
       "est": true,
-      "implied": 0.54023,
+      "implied": 0.547511,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4620,14 +4762,14 @@
      "name": "Kyle Monangai",
      "position": "RB",
      "price": {
-      "american": -100.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 102.5,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 110.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 2.0,
+      "decimal": 2.025,
       "est": true,
-      "implied": 0.5,
+      "implied": 0.493827,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4659,14 +4801,14 @@
      "name": "Rome Odunze",
      "position": "WR",
      "price": {
-      "american": 120.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 115.0,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 130.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 2.2,
+      "decimal": 2.15,
       "est": true,
-      "implied": 0.454545,
+      "implied": 0.465116,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4701,14 +4843,14 @@
      "name": "D'Andre Swift",
      "position": "RB",
      "price": {
-      "american": -117.5,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -115.0,
-      "best_book": "DraftKings",
+      "american": -121.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -118.0,
+      "best_book": "BetMGM",
       "books": 6,
-      "decimal": 1.851064,
+      "decimal": 1.826446,
       "est": true,
-      "implied": 0.54023,
+      "implied": 0.547511,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4737,14 +4879,14 @@
      "name": "Kyle Monangai",
      "position": "RB",
      "price": {
-      "american": -100.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 102.5,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 110.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 2.0,
+      "decimal": 2.025,
       "est": true,
-      "implied": 0.5,
+      "implied": 0.493827,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4773,14 +4915,14 @@
      "name": "Rome Odunze",
      "position": "WR",
      "price": {
-      "american": 120.0,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 115.0,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 130.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 2.2,
+      "decimal": 2.15,
       "est": true,
-      "implied": 0.454545,
+      "implied": 0.465116,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4809,14 +4951,14 @@
      "name": "Luther Burden",
      "position": "WR",
      "price": {
-      "american": 160.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 165.0,
+      "american": 141.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 155.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 2.6,
+      "decimal": 2.415,
       "est": true,
-      "implied": 0.384615,
+      "implied": 0.414079,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -4825,42 +4967,6 @@
      "rank": 4,
      "status": "active",
      "tds_season": 5
-    },
-    {
-     "games_season": 11,
-     "group": "3+",
-     "gsis_id": "00-0040126",
-     "meters": {
-      "rest": {
-       "n": 1,
-       "no_td": 0,
-       "rate": 0.0
-      },
-      "top3": {
-       "n": 4,
-       "rate": 0.25,
-       "scored": 1
-      }
-     },
-     "name": "Colston Loveland",
-     "position": "TE",
-     "price": {
-      "american": 150.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 150.0,
-      "best_book": "BetOnline.ag",
-      "books": 1,
-      "decimal": 2.5,
-      "est": true,
-      "implied": 0.4,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.249741,
-     "rank": 5,
-     "status": "active",
-     "tds_season": 3
     },
     {
      "games_season": 13,
@@ -4881,20 +4987,20 @@
      "name": "Kalif Raymond",
      "position": "WR",
      "price": {
-      "american": 254.9,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 320.0,
+      "american": 260.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 280.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 3.549,
+      "decimal": 3.6,
       "est": true,
-      "implied": 0.28177,
+      "implied": 0.277778,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.212066,
-     "rank": 6,
+     "rank": 5,
      "status": "active",
      "tds_season": 2
     },
@@ -4917,20 +5023,20 @@
      "name": "Caleb Williams",
      "position": "QB",
      "price": {
-      "american": 495.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 500.0,
+      "american": 455.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 475.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 5.95,
+      "decimal": 5.55,
       "est": true,
-      "implied": 0.168067,
+      "implied": 0.18018,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.149113,
-     "rank": 7,
+     "rank": 6,
      "status": "active",
      "tds_season": 2
     },
@@ -4953,20 +5059,20 @@
      "name": "Salvon Ahmed",
      "position": "RB",
      "price": {
-      "american": 1324.6,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1900.0,
-      "best_book": "DraftKings",
+      "american": 1716.2,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2200.0,
+      "best_book": "FanDuel",
       "books": 6,
-      "decimal": 14.246,
+      "decimal": 18.162,
       "est": true,
-      "implied": 0.070195,
+      "implied": 0.05506,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.134219,
-     "rank": 8,
+     "rank": 7,
      "status": "active",
      "tds_season": 0
     },
@@ -4989,20 +5095,20 @@
      "name": "Sam Roush",
      "position": "TE",
      "price": {
-      "american": 330.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 410.0,
-      "best_book": "BetRivers",
+      "american": 309.8,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 333.0,
+      "best_book": "BetMGM",
       "books": 6,
-      "decimal": 4.3,
+      "decimal": 4.098,
       "est": true,
-      "implied": 0.232558,
+      "implied": 0.244021,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.11873,
-     "rank": 9,
+     "rank": 8,
      "status": "active",
      "tds_season": 0
     },
@@ -5025,20 +5131,20 @@
      "name": "Zavion Thomas",
      "position": "WR",
      "price": {
-      "american": 637.3,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 650.0,
+      "american": 747.1,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 800.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 7.373,
+      "decimal": 8.471,
       "est": true,
-      "implied": 0.13563,
+      "implied": 0.11805,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.102282,
-     "rank": 10,
+     "rank": 9,
      "status": "active",
      "tds_season": 1
     },
@@ -5061,20 +5167,20 @@
      "name": "Roschon Johnson",
      "position": "RB",
      "price": {
-      "american": 1100.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1300.0,
-      "best_book": "FanDuel",
+      "american": 2200.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2200.0,
+      "best_book": "DraftKings",
       "books": 5,
-      "decimal": 12.0,
+      "decimal": 23.0,
       "est": true,
-      "implied": 0.083333,
+      "implied": 0.043478,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": 0.099686,
-     "rank": 11,
+     "rank": 10,
      "status": "active",
      "tds_season": 1
     },
@@ -5110,7 +5216,7 @@
       "source": null
      },
      "prob": 0.083723,
-     "rank": 12,
+     "rank": 11,
      "status": "active",
      "tds_season": 0
     },
@@ -5146,7 +5252,7 @@
       "source": null
      },
      "prob": 0.063143,
-     "rank": 13,
+     "rank": 12,
      "status": "active",
      "tds_season": 1
     },
@@ -5169,20 +5275,20 @@
      "name": "Qadir Ismail",
      "position": "TE",
      "price": {
-      "american": 924.4,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 1500.0,
-      "best_book": "BetRivers",
+      "american": 1174.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1200.0,
+      "best_book": "DraftKings",
       "books": 6,
-      "decimal": 10.244,
+      "decimal": 12.745,
       "est": true,
-      "implied": 0.097618,
+      "implied": 0.078462,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 14,
+     "rank": 13,
      "status": "active",
      "tds_season": 0
     },
@@ -5205,20 +5311,20 @@
      "name": "Jahdae Walker",
      "position": "WR",
      "price": {
-      "american": 1900.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 2700.0,
-      "best_book": "FanDuel",
+      "american": 2223.4,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2500.0,
+      "best_book": "DraftKings",
       "books": 6,
-      "decimal": 20.0,
+      "decimal": 23.234,
       "est": true,
-      "implied": 0.05,
+      "implied": 0.04304,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 15,
+     "rank": 14,
      "status": "active",
      "tds_season": 1
     }
@@ -5300,8 +5406,23 @@
      "wins": 11
     }
    },
-   "home_injuries": [],
-   "home_injuries_total": 0,
+   "home_injuries": [
+    {
+     "gsis_id": "00-0040363",
+     "injury": "Thumb",
+     "name": "Keleki Latu",
+     "position": "TE",
+     "status": "Out"
+    },
+    {
+     "gsis_id": "00-0036914",
+     "injury": "Knee",
+     "name": "Greg Rousseau",
+     "position": "LB",
+     "status": "Questionable"
+    }
+   ],
+   "home_injuries_total": 2,
    "home_leaders": {
     "passing": {
      "gsis_id": "00-0034857",
@@ -5335,8 +5456,8 @@
       "name": "Greg Rousseau",
       "position": "LB",
       "rank": 1,
-      "reason": null,
-      "status": "active",
+      "reason": "Questionable on the injury report (knee)",
+      "status": "questionable",
       "value": 22.25
      },
      {
@@ -5432,14 +5553,14 @@
      "name": "James Cook",
      "position": "RB",
      "price": {
-      "american": -196.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -155.0,
+      "american": -216.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -200.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 1.510204,
+      "decimal": 1.461894,
       "est": true,
-      "implied": 0.662162,
+      "implied": 0.684044,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5471,14 +5592,14 @@
      "name": "Josh Allen",
      "position": "QB",
      "price": {
-      "american": -175.5,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -165.0,
+      "american": -196.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -175.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 1.569801,
+      "decimal": 1.510204,
       "est": true,
-      "implied": 0.637024,
+      "implied": 0.662162,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5510,14 +5631,14 @@
      "name": "D.J. Moore",
      "position": "WR",
      "price": {
-      "american": 135.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 145.0,
+      "american": 129.9,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 143.0,
       "best_book": "BetRivers",
       "books": 6,
-      "decimal": 2.35,
+      "decimal": 2.299,
       "est": true,
-      "implied": 0.425532,
+      "implied": 0.434972,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5552,14 +5673,14 @@
      "name": "James Cook",
      "position": "RB",
      "price": {
-      "american": -196.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -155.0,
+      "american": -216.5,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -200.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 1.510204,
+      "decimal": 1.461894,
       "est": true,
-      "implied": 0.662162,
+      "implied": 0.684044,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5588,14 +5709,14 @@
      "name": "Josh Allen",
      "position": "QB",
      "price": {
-      "american": -175.5,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": -165.0,
+      "american": -196.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": -175.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 1.569801,
+      "decimal": 1.510204,
       "est": true,
-      "implied": 0.637024,
+      "implied": 0.662162,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5624,14 +5745,14 @@
      "name": "D.J. Moore",
      "position": "WR",
      "price": {
-      "american": 135.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 145.0,
+      "american": 129.9,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 143.0,
       "best_book": "BetRivers",
       "books": 6,
-      "decimal": 2.35,
+      "decimal": 2.299,
       "est": true,
-      "implied": 0.425532,
+      "implied": 0.434972,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5660,14 +5781,14 @@
      "name": "Khalil Shakir",
      "position": "WR",
      "price": {
-      "american": 254.4,
-      "as_of": "2026-12-15T12:08:56Z",
+      "american": 259.7,
+      "as_of": "2026-12-18T18:13:17Z",
       "best_american": 270.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 3.544,
+      "decimal": 3.597,
       "est": true,
-      "implied": 0.282167,
+      "implied": 0.278009,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5696,14 +5817,14 @@
      "name": "Dalton Kincaid",
      "position": "TE",
      "price": {
-      "american": 229.7,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 255.0,
-      "best_book": "DraftKings",
+      "american": 225.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 240.0,
+      "best_book": "FanDuel",
       "books": 6,
-      "decimal": 3.297,
+      "decimal": 3.25,
       "est": true,
-      "implied": 0.303306,
+      "implied": 0.307692,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5732,14 +5853,14 @@
      "name": "Keon Coleman",
      "position": "WR",
      "price": {
-      "american": 473.9,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 500.0,
+      "american": 500.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 550.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 5.739,
+      "decimal": 6.0,
       "est": true,
-      "implied": 0.174246,
+      "implied": 0.166667,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5768,14 +5889,14 @@
      "name": "Dawson Knox",
      "position": "TE",
      "price": {
-      "american": 495.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 575.0,
-      "best_book": "BetMGM",
+      "american": 475.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 500.0,
+      "best_book": "FanDuel",
       "books": 6,
-      "decimal": 5.95,
+      "decimal": 5.75,
       "est": true,
-      "implied": 0.168067,
+      "implied": 0.173913,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5804,14 +5925,14 @@
      "name": "Ty Johnson",
      "position": "RB",
      "price": {
-      "american": 612.3,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 650.0,
-      "best_book": "DraftKings",
+      "american": 637.3,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 700.0,
+      "best_book": "FanDuel",
       "books": 6,
-      "decimal": 7.123,
+      "decimal": 7.373,
       "est": true,
-      "implied": 0.14039,
+      "implied": 0.13563,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5840,14 +5961,14 @@
      "name": "Tyrell Shavers",
      "position": "WR",
      "price": {
-      "american": 747.1,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 950.0,
+      "american": 800.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1000.0,
       "best_book": "BetMGM",
-      "books": 6,
-      "decimal": 8.471,
+      "books": 5,
+      "decimal": 9.0,
       "est": true,
-      "implied": 0.11805,
+      "implied": 0.111111,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5876,14 +5997,14 @@
      "name": "Ray Davis",
      "position": "RB",
      "price": {
-      "american": 1900.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 2000.0,
+      "american": 1748.6,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 1900.0,
       "best_book": "FanDuel",
       "books": 6,
-      "decimal": 20.0,
+      "decimal": 18.486,
       "est": true,
-      "implied": 0.05,
+      "implied": 0.054095,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5948,14 +6069,14 @@
      "name": "Skyler Bell",
      "position": "WR",
      "price": {
-      "american": 3000.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 3500.0,
+      "american": 2000.0,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 2800.0,
       "best_book": "DraftKings",
       "books": 5,
-      "decimal": 31.0,
+      "decimal": 21.0,
       "est": true,
-      "implied": 0.032258,
+      "implied": 0.047619,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
@@ -5964,42 +6085,6 @@
      "rank": 12,
      "status": "active",
      "tds_season": 0
-    },
-    {
-     "games_season": 13,
-     "group": "under 0.5",
-     "gsis_id": "00-0040363",
-     "meters": {
-      "rest": {
-       "n": 7,
-       "no_td": 6,
-       "rate": 0.857143
-      },
-      "top3": {
-       "n": 0,
-       "rate": null,
-       "scored": 0
-      }
-     },
-     "name": "Keleki Latu",
-     "position": "TE",
-     "price": {
-      "american": 2800.0,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 3000.0,
-      "best_book": "DraftKings",
-      "books": 6,
-      "decimal": 29.0,
-      "est": true,
-      "implied": 0.034483,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": null,
-     "rank": 13,
-     "status": "active",
-     "tds_season": 1
     },
     {
      "games_season": 13,
@@ -6020,20 +6105,20 @@
      "name": "Jackson Hawes",
      "position": "TE",
      "price": {
-      "american": 3030.2,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 4500.0,
-      "best_book": "FanDuel",
+      "american": 2585.2,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 3000.0,
+      "best_book": "BetMGM",
       "books": 6,
-      "decimal": 31.302,
+      "decimal": 26.852,
       "est": true,
-      "implied": 0.031947,
+      "implied": 0.037241,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 14,
+     "rank": 13,
      "status": "active",
      "tds_season": 0
     },
@@ -6056,20 +6141,20 @@
      "name": "Greg Dortch",
      "position": "WR",
      "price": {
-      "american": 2585.2,
-      "as_of": "2026-12-15T12:08:56Z",
-      "best_american": 3000.0,
+      "american": 2896.7,
+      "as_of": "2026-12-18T18:13:17Z",
+      "best_american": 3300.0,
       "best_book": "FanDuel",
       "books": 6,
-      "decimal": 26.852,
+      "decimal": 29.967,
       "est": true,
-      "implied": 0.037241,
+      "implied": 0.03337,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
      "prob": null,
-     "rank": 15,
+     "rank": 14,
      "status": "active",
      "tds_season": 0
     }
@@ -6107,9 +6192,119 @@
    "market_total": 56.5,
    "model_prob": 0.658608,
    "model_spread": 5.049519,
-   "model_total": 49.399029,
+   "model_total": 49.38641,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/betting/articles/bears-bills-3-props-play-180000169.html",
+     "players": [
+      "Caleb Williams",
+      "DJ Moore",
+      "Rome Odunze"
+     ],
+     "published": "2026-12-18T18:00:00Z",
+     "source": "Yahoo Sports",
+     "summary": "The Chicago Bears head to Buffalo to take on the Bills, here are 3 props to consider featuring Caleb Williams, Rome Odunze, and DJ Moore.",
+     "teams": [
+      "BUF",
+      "CHI"
+     ],
+     "title": "Bears at Bills: 3 Props to Play"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nflpa-names-jeffery-simmons-their-community-mvp-for-week-15",
+     "players": [
+      "Jeffery Simmons"
+     ],
+     "published": "2026-12-18T17:27:10Z",
+     "source": "ProFootballTalk",
+     "summary": "The NFL Players Association announced on Friday that Bears defensive tackle Jeffery Simmons has been named their Community MVP for Week 15.",
+     "teams": [
+      "CHI"
+     ],
+     "title": "NFLPA names Jeffery Simmons their Community MVP for Week 15"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/fantasy/articles/james-cook-vs-bears-run-162012566.html",
+     "players": [
+      "James Cook"
+     ],
+     "published": "2026-12-18T16:20:12Z",
+     "source": "Yahoo Sports",
+     "summary": "The phrase \u201cSuper Bowl preview\u201d gets thrown around far too freely. But Saturday\u2019s game between the 11-2 Chicago Bears and the 11-2 Buffalo Bills certainly qualifies. Our playoff odds report currently has this as the single most likely Super Bowl\u2026",
+     "teams": [
+      "BUF",
+      "CHI"
+     ],
+     "title": "James Cook vs. Bears Run Defense"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/caleb-williams-week-14-qb-150000521.html",
+     "players": [
+      "Caleb Williams"
+     ],
+     "published": "2026-12-18T15:00:00Z",
+     "source": "Yahoo Sports",
+     "summary": "A deeper look with @iamcogs at Caleb Williams and the Chicago Bears\u2019 29-23 win over the Dolphins.",
+     "teams": [
+      "CHI"
+     ],
+     "title": "Caleb Williams Week 14 QB Grade: Bears @ Dolphins Film Breakdown"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/josh-allen-caleb-williams-bears-bills-showcase-of-nfls-most-elusive-star-qbs/",
+     "players": [
+      "Caleb Williams",
+      "Josh Allen"
+     ],
+     "published": "2026-12-18T14:30:27Z",
+     "source": "CBS Sports",
+     "summary": "Allen and Williams are as threatening with their legs as their arms, and Saturday's winner will take a step toward his first Super Bowl",
+     "teams": [],
+     "title": "Magicians at work: Josh Allen, Caleb Williams meet in showcase of NFL's most elusive star QBs"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/defensive-tackles-bears-jeffery-simmons-leading-pass-rush-revolution/",
+     "players": [
+      "Jeffery Simmons"
+     ],
+     "published": "2026-12-18T13:16:12Z",
+     "source": "CBS Sports",
+     "summary": "Elite defensive tackles are the new championship blueprint the Bears and the rest of the league are following",
+     "teams": [
+      "CHI"
+     ],
+     "title": "Earthmovers and shakers: Jeffery Simmons and heavyweights leading a pass rush revolution"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/greg-rousseau-questionable-dj-moore-added-to-injury-report-but-set-to-play",
+     "players": [
+      "DJ Moore",
+      "Greg Rousseau"
+     ],
+     "published": "2026-12-17T20:10:01Z",
+     "source": "ProFootballTalk",
+     "summary": "With 12.0 sacks so far this season, Rousseau may be out for a second consecutive game when the Bills play the Bears on Saturday night.",
+     "teams": [
+      "BUF",
+      "CHI"
+     ],
+     "title": "Greg Rousseau questionable, DJ Moore added to injury report but set to play"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -6125,113 +6320,6 @@
       "CHI"
      ],
      "title": "DJ Moore carries no \"bad blood\" into matchup with Bears"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.cbssports.com/nfl/news/caleb-williams-contract-bears-pro-bowl-lions-fan-site/",
-     "players": [
-      "Caleb Williams"
-     ],
-     "published": "2026-12-16T22:50:04Z",
-     "source": "CBS Sports",
-     "summary": "Detroit fans are putting their hatred of Chicago aside, hoping a Pro Bowl selection for Caleb Williams could create a costly problem for the Bears",
-     "teams": [
-      "CHI"
-     ],
-     "title": "Lions fan site concocts devious scheme to get rival QB Caleb Williams in Pro Bowl \u2014 at great cost to the Bears"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/nfl/articles/josh-allen-named-afc-offensive-170833542.html",
-     "players": [
-      "Josh Allen"
-     ],
-     "published": "2026-12-16T17:08:33Z",
-     "source": "Yahoo Sports",
-     "summary": "Bills quarterback Josh Allen got stopped short of the end zone late in Week 13's loss to the Patriots, but lightning didn't strike twice.",
-     "teams": [
-      "BUF"
-     ],
-     "title": "Josh Allen named the AFC offensive player of the week for the 20th time"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/caleb-williams-josh-allen-is-a-special-player-im-excited-to-face-him",
-     "players": [
-      "Caleb Williams",
-      "Josh Allen"
-     ],
-     "published": "2026-12-16T15:17:09Z",
-     "source": "ProFootballTalk",
-     "summary": "The Bears and Bills will play in a marquee matchup on Saturday night, which will be the first time Caleb Williams and Josh Allen play one another.",
-     "teams": [
-      "BUF",
-      "CHI"
-     ],
-     "title": "Caleb Williams: Josh Allen is a special player, I'm excited to face him"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/fantasy/articles/10-fantasy-football-takeaways-week-145933728.html",
-     "players": [
-      "Josh Allen"
-     ],
-     "published": "2026-12-16T14:59:33Z",
-     "source": "Yahoo Sports",
-     "summary": "Josh Allen had been underwhelming fantasy managers for a few weeks while Justin Herbert had been for the entire season. Both players got back on track with breakout performances in Week 14.",
-     "teams": [],
-     "title": "10 Fantasy Football Takeaways from Week 14: Justin Herbert and Josh Allen return to form"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/caleb-williams-ive-got-to-get-back-to-playing-point-guard",
-     "players": [
-      "Caleb Williams"
-     ],
-     "published": "2026-12-16T14:03:39Z",
-     "source": "ProFootballTalk",
-     "summary": "One of the top highlights of last Sunday's Bears win was a 58-yard touchdown by wide receiver Luther Burden, but quarterback Caleb Williams wasn't happy with his performance on the play.",
-     "teams": [
-      "CHI"
-     ],
-     "title": "Caleb Williams: I've got to get back to playing point guard"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-15-26",
-     "players": [
-      "Dee Alford"
-     ],
-     "published": "2026-12-16T00:58:31Z",
-     "source": "Pro Football Rumors",
-     "summary": "Here are today\u2019s minor NFL transactions: Buffalo Bills Signed from practice squad: CB Te\u2019Cory Couch Placed on IR: CB Dee Alford (story) Chicago Bears ...",
-     "teams": [
-      "BUF",
-      "CHI"
-     ],
-     "title": "Minor NFL Transactions: 12/15/26"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/articles/bills-encouraging-news-greg-rousseau-002620781.html",
-     "players": [
-      "Greg Rousseau"
-     ],
-     "published": "2026-12-16T00:26:20Z",
-     "source": "Yahoo Sports",
-     "summary": "Buffalo gets encouraging news on Greg Rousseau while Chicago faces a growing injury crisis at tight end.\ufeff",
-     "teams": [
-      "BUF",
-      "CHI"
-     ],
-     "title": "Bills Get Encouraging News on Greg Rousseau Ahead of Bears Matchup"
     }
    ],
    "pick": "BUF",
@@ -6342,7 +6430,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 7.100971,
+    "edge": 7.11359,
     "line": 56.5,
     "side": "UNDER"
    },
@@ -8118,7 +8206,7 @@
    "market_total": 41.5,
    "model_prob": 0.715814,
    "model_spread": 6.987764,
-   "model_total": 42.545502,
+   "model_total": 42.532883,
    "neutral": false,
    "news": [
     {
@@ -8385,7 +8473,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.045502,
+    "edge": 1.032883,
     "line": 41.5,
     "side": "OVER"
    },
@@ -10233,9 +10321,55 @@
    "market_total": 39.5,
    "model_prob": 0.6521,
    "model_spread": 4.577574,
-   "model_total": 42.968987,
+   "model_total": 42.956369,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/dk-metcalf-explains-sideline-blowup-163525989.html",
+     "players": [
+      "DK Metcalf",
+      "Mason Rudolph"
+     ],
+     "published": "2026-12-18T16:35:25Z",
+     "source": "Yahoo Sports",
+     "summary": "Steelers receiver DK Metcalf had a contentious sideline interaction with quarterback Mason Rudolph during Monday's loss.",
+     "teams": [
+      "PIT"
+     ],
+     "title": "DK Metcalf explains sideline blowup with Mason Rudolph: \u2018Things not getting executed\u2019"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dk-metcalf-has-nothing-to-say-about-his-altercation-with-travis-hunter",
+     "players": [
+      "DK Metcalf"
+     ],
+     "published": "2026-12-18T04:14:10Z",
+     "source": "ProFootballTalk",
+     "summary": "Monday night's game between the Steelers and the Jaguars included the exchange of various pleasantries by Pittsburgh receiver DK Metcalf and Jacksonville cornerback Travis Hunter, both during and after the contest.",
+     "teams": [
+      "PIT"
+     ],
+     "title": "DK Metcalf has nothing to say about his altercation with Travis Hunter"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-17-26",
+     "players": [
+      "Jacoby Windmon"
+     ],
+     "published": "2026-12-17T20:59:53Z",
+     "source": "Pro Football Rumors",
+     "summary": "Here are Thursday\u2019s minor moves: New York Giants Signed from practice squad: OL Kendrick Green Pittsburgh Steelers Signed from practice squad: LB Jacoby Windmon ...",
+     "teams": [
+      "PIT"
+     ],
+     "title": "Minor NFL Transactions: 12/17/26"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -10250,6 +10384,22 @@
       "BAL"
      ],
      "title": "Ravens Could Place OLB Trey Hendrickson On IR"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-17T18:00:38Z",
+     "link": "https://sports.yahoo.com/nfl/articles/steelers-sign-lb-jacoby-windmon-174844666.html",
+     "players": [
+      "Jacoby Windmon"
+     ],
+     "published": "2026-12-17T17:48:44Z",
+     "source": "Yahoo Sports",
+     "summary": "The Steelers have promoted a linebacker from their practice squad ahead of this weekend's game against the Ravens.",
+     "teams": [
+      "BAL",
+      "PIT"
+     ],
+     "title": "Steelers sign LB Jacoby Windmon to their active roster"
     },
     {
      "dated_by_feed": true,
@@ -10297,65 +10447,6 @@
       "PIT"
      ],
      "title": "Drew Allar, Will Howard or the 2027 NFL Draft? Welcome to the Steelers' increasingly complicated QB future"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/steelers-place-travis-homer-on-injured-reserve",
-     "players": [
-      "Travis Homer"
-     ],
-     "published": "2026-12-16T20:32:30Z",
-     "source": "ProFootballTalk",
-     "summary": "The Steelers will not have one of their key special teams contributors for the rest of the regular season.",
-     "teams": [
-      "PIT"
-     ],
-     "title": "Steelers place Travis Homer on injured reserve"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/derrick-henry-is-the-first-player-in-nfl-history-with-12-rushing-tds-in-eight-seasons",
-     "players": [
-      "Derrick Henry"
-     ],
-     "published": "2026-12-16T08:46:12Z",
-     "source": "ProFootballTalk",
-     "summary": "Henry ran for his 12th touchdown of the season on Sunday.",
-     "teams": [],
-     "title": "Derrick Henry is the first player in NFL history with 12 rushing TDs in eight seasons"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/articles/struggling-steelers-offense-could-wr-003125440.html",
-     "players": [
-      "Roman Wilson"
-     ],
-     "published": "2026-12-16T00:31:25Z",
-     "source": "Yahoo Sports",
-     "summary": "The Steelers offense is still searching for consistency, coordinator Brian Angelichio said.",
-     "teams": [
-      "PIT"
-     ],
-     "title": "Struggling Steelers offense could give WR Roman Wilson more playing time"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/breaking-news/article/steelers-sticking-with-mason-rudolph-after-mnf-loss-head-coach-mike-mccarthy-confirms-230632785.html",
-     "players": [
-      "Mason Rudolph"
-     ],
-     "published": "2026-12-15T23:06:32Z",
-     "source": "Yahoo Sports",
-     "summary": "Steelers QB Mason Rudolph will start against the Ravens this Sunday, head coach Mike McCarthy confirmed on Tuesday, after suffering his first loss of the season against the Jaguars on MNF.",
-     "teams": [
-      "BAL",
-      "PIT"
-     ],
-     "title": "Steelers sticking with Mason Rudolph after MNF loss, head coach Mike McCarthy confirms"
     }
    ],
    "pick": "PIT",
@@ -10466,7 +10557,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 3.468987,
+    "edge": 3.456369,
     "line": 39.5,
     "side": "OVER"
    },
@@ -12237,9 +12328,56 @@
    "market_total": 56.0,
    "model_prob": 0.433369,
    "model_spread": -1.847384,
-   "model_total": 50.220956,
+   "model_total": 50.208337,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joe-burrow-is-good-to-go-for-sunday",
+     "players": [
+      "Joe Burrow"
+     ],
+     "published": "2026-12-18T17:53:55Z",
+     "source": "ProFootballTalk",
+     "summary": "Bengals quarterback Joe Burrow was limited in practice on Thursday, but the team doesn't expect him to have any limitations on Sunday.",
+     "teams": [
+      "CIN"
+     ],
+     "title": "Joe Burrow is good to go for Sunday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/panthers-list-darren-waller-as-doubtful-to-face-bengals",
+     "players": [
+      "Darren Waller"
+     ],
+     "published": "2026-12-18T17:33:33Z",
+     "source": "ProFootballTalk",
+     "summary": "Panthers tight end Darren Waller is on track to miss his second straight game.",
+     "teams": [
+      "CAR",
+      "CIN"
+     ],
+     "title": "Panthers list Darren Waller as doubtful to face Bengals"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.rotowire.com//football/player/joe-burrow-14442",
+     "players": [
+      "Joe Burrow"
+     ],
+     "published": "2026-12-18T09:31:00Z",
+     "source": "RotoWire",
+     "summary": "Bengals coach Zac Taylor noted Friday that Burrow (ribs) is good to go for Sunday's game against the Panthers, Jay Morrison of Sports Illustrated reports. Visit RotoWire.com for more analysis on this update.",
+     "teams": [
+      "CAR",
+      "CIN"
+     ],
+     "title": "Joe Burrow: Slated to play Sunday"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -12313,53 +12451,6 @@
       "CAR"
      ],
      "title": "Panthers To Designate CB Jaycee Horn For Return"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-14T05:59:09Z",
-     "link": "https://www.cbssports.com/nfl/news/panthers-chuba-hubbard-declares-bryce-young-get-paid-career-day-what-qb-sign/",
-     "players": [
-      "Bryce Young",
-      "Chuba Hubbard"
-     ],
-     "published": "2026-12-14T00:23:38Z",
-     "source": "CBS Sports",
-     "summary": "Young threw a career-high four passing touchdowns, and he is having the best season of his career prior to contract year in 2027",
-     "teams": [
-      "CAR"
-     ],
-     "title": "Panthers' Chuba Hubbard declares Bryce Young is 'going to get paid' after career day. What could QB sign for?"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-13T21:43:11Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/panthers-blast-past-saints-52-35",
-     "players": [
-      "Bryce Young",
-      "Chuba Hubbard"
-     ],
-     "published": "2026-12-13T21:31:55Z",
-     "source": "ProFootballTalk",
-     "summary": "Chuba Hubbard had 195 total yards and three rushing touchdowns and Bryce Young threw four touchdowns as the Panthers blasted past the Saints 52-35.",
-     "teams": [
-      "CAR"
-     ],
-     "title": "Panthers blast past Saints 52-35"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-13T21:43:11Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/panthers-lb-devin-lloyd-ruled-out-with-groin-injury",
-     "players": [
-      "Devin Lloyd"
-     ],
-     "published": "2026-12-13T20:10:20Z",
-     "source": "ProFootballTalk",
-     "summary": "The Panthers have ruled out inside linebacker Devin Lloyd with a groin injury.",
-     "teams": [
-      "CAR"
-     ],
-     "title": "Panthers LB Devin Lloyd ruled out with groin injury"
     }
    ],
    "pick": "CIN",
@@ -12470,7 +12561,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 5.779044,
+    "edge": 5.791663,
     "line": 56.0,
     "side": "UNDER"
    },
@@ -14282,9 +14373,70 @@
    "market_total": 41.5,
    "model_prob": 0.561284,
    "model_spread": 1.789459,
-   "model_total": 41.697459,
+   "model_total": 41.68484,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/giants-browns-5-questions-shedeur-155247489.html",
+     "players": [
+      "Shedeur Sanders"
+     ],
+     "published": "2026-12-18T15:52:47Z",
+     "source": "Yahoo Sports",
+     "summary": "Let\u2019s learn what we can about the Cleveland Browns.",
+     "teams": [
+      "CLE",
+      "NYG"
+     ],
+     "title": "Giants-Browns \u20185 questions\u2019: Is Shedeur Sanders\u2019 two-game stretch real?"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/nfl-week-15-bold-predictions-patrick-mahomes-shedeur-sanders/",
+     "players": [
+      "Shedeur Sanders"
+     ],
+     "published": "2026-12-18T14:29:59Z",
+     "source": "CBS Sports",
+     "summary": "Patrick Mahomes could make unwanted history, Shedeur Sanders faces a reality check and two rookies could deliver stunning performances in Week 15",
+     "teams": [
+      "NYG"
+     ],
+     "title": "NFL Week 15 bold predictions: Patrick Mahomes makes unwanted history, Giants silence Shedeur Sanders"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-17-26",
+     "players": [
+      "Kendrick Green"
+     ],
+     "published": "2026-12-17T20:59:53Z",
+     "source": "Pro Football Rumors",
+     "summary": "Here are Thursday\u2019s minor moves: New York Giants Signed from practice squad: OL Kendrick Green Pittsburgh Steelers Signed from practice squad: LB Jacoby Windmon ...",
+     "teams": [
+      "NYG"
+     ],
+     "title": "Minor NFL Transactions: 12/17/26"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.profootballrumors.com/2026/12/giants-c-bryan-hudson-heading-to-ir",
+     "players": [
+      "Bryan Hudson"
+     ],
+     "published": "2026-12-17T18:27:19Z",
+     "source": "Pro Football Rumors",
+     "summary": "Bryan Hudson has been the Giants\u2019 starting center since September, but the team will need to change its plan for the season\u2019s remainder. Hudson ...",
+     "teams": [
+      "NYG"
+     ],
+     "title": "Giants C Bryan Hudson Heading To IR"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -14345,63 +14497,6 @@
       "CLE"
      ],
      "title": "Jared Verse, Denzel Boston among Browns out of practice"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/fantasy/articles/quentin-johnston-malik-nabers-highlight-154933185.html",
-     "players": [
-      "Malik Nabers"
-     ],
-     "published": "2026-12-16T15:49:33Z",
-     "source": "Yahoo Sports",
-     "summary": "Denny Carter takes a close look at players due for positive or negative regression in Week 15.",
-     "teams": [],
-     "title": "Quentin Johnston, Malik Nabers highlight Week 15's Regression Files"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://www.cbssports.com/nfl/news/nfl-week-15-upset-picks-while-shedeur-sanders-bills-broncos/",
-     "players": [
-      "Shedeur Sanders"
-     ],
-     "published": "2026-12-16T13:48:31Z",
-     "source": "CBS Sports",
-     "summary": "The Bills, Broncos and Rams headline five Week 15 favorites who could be vulnerable as several dangerous underdogs look to shake up the NFL playoff picture",
-     "teams": [],
-     "title": "NFL Week 15 upset picks: While Shedeur Sanders stays hot, Bills, Broncos could be in trouble"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/articles/deion-sanders-eviscerates-critics-made-032131667.html",
-     "players": [
-      "Shedeur Sanders"
-     ],
-     "published": "2026-12-16T03:21:31Z",
-     "source": "Yahoo Sports",
-     "summary": "Shedeur Sanders is riding high these days for the Browns. And his dad is clapping back at critics he believes have unfairly labeled his son early in his NFL career.",
-     "teams": [
-      "CLE"
-     ],
-     "title": "Deion Sanders eviscerates critics who made Shedeur \u2018out to be a dumb negro\u2019"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/articles/deion-sanders-fires-back-critics-013034919.html",
-     "players": [
-      "Deshaun Watson",
-      "Shedeur Sanders"
-     ],
-     "published": "2026-12-16T01:30:34Z",
-     "source": "Yahoo Sports",
-     "summary": "In the two games since Browns quarterback Deshaun Watson suffered a season-ending ACL tear, quarterback Shedeur Sanders has been stellar.",
-     "teams": [
-      "CLE"
-     ],
-     "title": "Deion Sanders fires back at critics after Shedeur's 2026 success"
     }
    ],
    "pick": "NYG",
@@ -14512,7 +14607,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 0.197459,
+    "edge": 0.18484,
     "line": 41.5,
     "side": "OVER"
    },
@@ -16211,7 +16306,7 @@
    "market_total": 48.0,
    "model_prob": 0.43505,
    "model_spread": -2.046273,
-   "model_total": 45.723839,
+   "model_total": 45.71122,
    "neutral": false,
    "news": [
     {
@@ -16446,7 +16541,7 @@
    "tier": "TOSS-UP",
    "tier_hit_rate": 0.487705,
    "total_pick": {
-    "edge": 2.276161,
+    "edge": 2.28878,
     "line": 48.0,
     "side": "UNDER"
    },
@@ -18258,125 +18353,137 @@
    "market_total": 42.5,
    "model_prob": 0.425618,
    "model_spread": -2.17853,
-   "model_total": 47.682899,
+   "model_total": 47.67028,
    "neutral": false,
    "news": [
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.rotowire.com//football/player/bhayshul-tuten-18524",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/duval-dispatch-jaguars-texans-final-161747073.html",
      "players": [
-      "Bhayshul Tuten"
+      "Quinn Ewers"
      ],
-     "published": "2026-12-17T09:33:00Z",
-     "source": "RotoWire",
-     "summary": "Tuten (ankle/foot) was spotted working in the Jaguars' indoor facility Thursday, Ryan O'Halloran of The Florida Times-Union reports. Visit RotoWire.com for more analysis on this update.",
+     "published": "2026-12-18T16:17:47Z",
+     "source": "Yahoo Sports",
+     "summary": "Will Quinn Ewers be enough to get the Jaguars past the Texans in this week\u2019s divisional matchup?",
      "teams": [
+      "HOU",
       "JAX"
      ],
-     "title": "Bhayshul Tuten: Works indoors at start of Thursday's session"
+     "title": "Duval Dispatch: Jaguars-Texans final score predictions"
     },
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.rotowire.com//football/player/parker-washington-16690",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/jaguars-turn-quinn-ewers-lawrence-161359339.html",
      "players": [
-      "Parker Washington"
+      "Quinn Ewers",
+      "Trevor Lawrence"
      ],
-     "published": "2026-12-17T05:31:00Z",
-     "source": "RotoWire",
-     "summary": "Washington (shoulder) is on track to play Sunday against the Texans, Michael DiRocco of ESPN.com reports. Visit RotoWire.com for more analysis on this update.",
+     "published": "2026-12-18T16:13:59Z",
+     "source": "Yahoo Sports",
+     "summary": "Trevor Lawrence is out for Jaguars-Texans, with Quinn Ewers set to make his first 2026 start in a key AFC South game.",
      "teams": [
-      "HOU"
+      "HOU",
+      "JAX"
      ],
-     "title": "Parker Washington: Slated to play Sunday"
+     "title": "Jaguars Turn to Quinn Ewers as Lawrence Ruled Out vs Texans"
     },
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.profootballrumors.com/2026/12/rb-j-k-dobbins-refusal-to-enter-game-led-to-week-12-suspension",
-     "players": [
-      "J.K. Dobbins"
-     ],
-     "published": "2026-12-17T04:19:02Z",
-     "source": "Pro Football Rumors",
-     "summary": "Back in November, the Broncos announced that they were suspending their former running back J.K. Dobbins for Week 12 as a result of \u201cconduct ...",
-     "teams": [],
-     "title": "RB J.K. Dobbins\u2019 Refusal To Enter Game Led To Week 12 Suspension"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.cbssports.com/nfl/news/nfl-week-15-injuries-lions-bucky-irving-excused-from-practice/",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/jaguars-bad-trevor-lawrence-concussion-160057027.html",
      "players": [
       "Trevor Lawrence"
      ],
-     "published": "2026-12-17T00:37:41Z",
-     "source": "CBS Sports",
-     "summary": "Trevor Lawrence enters concussion protocol on a short week, Mike Evans and Deebo Samuel are questionable for Thursday night, and updates on every practice report",
-     "teams": [],
-     "title": "NFL Week 15 injuries: Lions licking wounds; Bucky Irving excused from practice by Bucs"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/nfl/articles/texans-announce-addition-christian-barmore-155856276.html",
-     "players": [
-      "Blake Fisher",
-      "Christian Barmore"
-     ],
-     "published": "2026-12-16T15:58:56Z",
+     "published": "2026-12-18T16:00:57Z",
      "source": "Yahoo Sports",
-     "summary": "The Texans have announced several roster moves, including the addition of a significant defensive player.",
+     "summary": "Jaguars star Trevor Lawrence landed in the NFL's concussion protocol after his team's \"Monday Night Football\" win. Here's the latest.",
      "teams": [
-      "HOU"
+      "HOU",
+      "JAX"
      ],
-     "title": "Texans announce addition of Christian Barmore, place Blake Fisher on IR"
+     "title": "Jaguars get bad Trevor Lawrence concussion update before Texans game"
     },
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.cbssports.com/nfl/news/texans-claim-christian-barmore-waivers-patriots/",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/trevor-lawrence-injury-update-jaguars-qb-out-texans-concussion-quinn-ewers/",
      "players": [
-      "Christian Barmore"
+      "Quinn Ewers",
+      "Trevor Lawrence"
      ],
-     "published": "2026-12-15T22:04:23Z",
+     "published": "2026-12-18T15:57:19Z",
      "source": "CBS Sports",
-     "summary": "Christian Barmore is headed to Houston just one day after his surprising release from New England, giving the Texans a potentially valuable addition to their struggling defense",
+     "summary": "Trevor Lawrence remains in concussion protocol and will miss Jacksonville's matchup with Houston, giving Quinn Ewers the start as the Jaguars look to clinch the AFC South",
      "teams": [
-      "HOU"
+      "HOU",
+      "JAX"
      ],
-     "title": "Texans reportedly claim Christian Barmore off waivers as Houston looks to fix struggling defense"
+     "title": "Trevor Lawrence injury update: Jaguars QB ruled out vs. Texans with concussion; Quinn Ewers to start"
     },
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/texans-claim-christian-barmore-off-of-waivers",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/trevor-lawrence-ruled-out-for-week-15-quinn-ewers-to-start-vs-texans",
      "players": [
-      "Christian Barmore"
+      "Quinn Ewers",
+      "Trevor Lawrence"
      ],
-     "published": "2026-12-15T21:38:17Z",
+     "published": "2026-12-18T15:48:16Z",
      "source": "ProFootballTalk",
-     "summary": "Defensive tackle Christian Barmore has a new home.",
+     "summary": "After playing Monday night, Lawrence has not cleared concussion protocol in time to play against Houston.",
      "teams": [
       "HOU"
      ],
-     "title": "Texans claim Christian Barmore off of waivers"
+     "title": "Trevor Lawrence ruled out for Week 15, Quinn Ewers to start vs. Texans"
     },
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/nfl/breaking-news/article/former-patriots-dt-christian-barmore-claimed-by-texans-on-waivers-155511437.html",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/breaking-news/article/trevor-lawrence-ruled-out-vs-texans-with-concussion-quinn-ewers-to-start-for-jaguars-in-week-15-160120670.html",
      "players": [
-      "Christian Barmore"
+      "Quinn Ewers",
+      "Trevor Lawrence"
      ],
-     "published": "2026-12-15T21:37:48Z",
+     "published": "2026-12-18T15:41:07Z",
      "source": "Yahoo Sports",
-     "summary": "Houston will owe Barmore only $2.6 million this year with no guaranteed money remaining on the DT's deal.",
+     "summary": "Lawrence suffered the concussion in last week's win over the Pittsburgh Steelers.",
      "teams": [
-      "HOU"
+      "HOU",
+      "JAX"
      ],
-     "title": "Former Patriots DT Christian Barmore claimed by Texans on waivers"
+     "title": "Trevor Lawrence ruled out vs. Texans with concussion; Quinn Ewers to start for Jaguars in Week 15"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.profootballrumors.com/2026/12/jaguars-qb-trevor-lawrence-in-concussion-protocol",
+     "players": [
+      "Trevor Lawrence"
+     ],
+     "published": "2026-12-18T15:40:31Z",
+     "source": "Pro Football Rumors",
+     "summary": "DECEMBER 18: Lawrence has officially been ruled out for Week 15. It will indeed be Ewers guiding Jacksonville\u2019s offense on Sunday. DECEMBER 15: The Jaguars improved ...",
+     "teams": [
+      "JAX"
+     ],
+     "title": "Jaguars QB Trevor Lawrence In Concussion Protocol, Out For Week 15"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dk-metcalf-has-nothing-to-say-about-his-altercation-with-travis-hunter",
+     "players": [
+      "Travis Hunter"
+     ],
+     "published": "2026-12-18T04:14:10Z",
+     "source": "ProFootballTalk",
+     "summary": "Monday night's game between the Steelers and the Jaguars included the exchange of various pleasantries by Pittsburgh receiver DK Metcalf and Jacksonville cornerback Travis Hunter, both during and after the contest.",
+     "teams": [
+      "JAX"
+     ],
+     "title": "DK Metcalf has nothing to say about his altercation with Travis Hunter"
     }
    ],
    "pick": "HOU",
@@ -18487,7 +18594,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 5.182899,
+    "edge": 5.17028,
     "line": 42.5,
     "side": "OVER"
    },
@@ -20195,7 +20302,7 @@
    "market_total": 42.5,
    "model_prob": 0.860982,
    "model_spread": 13.566223,
-   "model_total": 44.265529,
+   "model_total": 44.25291,
    "neutral": false,
    "news": [
     {
@@ -20579,7 +20686,7 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 1.765529,
+    "edge": 1.75291,
     "line": 42.5,
     "side": "OVER"
    },
@@ -22350,9 +22457,98 @@
    "market_total": 43.0,
    "model_prob": 0.701321,
    "model_spread": 6.492546,
-   "model_total": 44.051228,
+   "model_total": 44.038609,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.profootballrumors.com/2026/12/buccaneers-viewing-bucky-irving-absence-as-mental-health-situation-not-retirement",
+     "players": [
+      "Bucky Irving"
+     ],
+     "published": "2026-12-18T17:15:11Z",
+     "source": "Pro Football Rumors",
+     "summary": "DECEMBER 18: A new statement from head coach Todd Bowles confirms Irving will not play on Sunday. The Buccaneers continue to focus on providing \u201cfull support and ...",
+     "teams": [
+      "TB"
+     ],
+     "title": "Bucs Viewing Bucky Irving Absence As Mental Health Situation, Not Retirement"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/buccaneers-decision-bucky-irving-playing-165618755.html",
+     "players": [
+      "Bucky Irving"
+     ],
+     "published": "2026-12-18T16:56:18Z",
+     "source": "Yahoo Sports",
+     "summary": "Irving spent the week hinting at retirement on social media.",
+     "teams": [
+      "TB"
+     ],
+     "title": "Buccaneers make decision on Bucky Irving\u2019s playing status after worrying week"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/buccaneers-bucky-irving-retirement-news-instagram-live-2026/",
+     "players": [
+      "Bucky Irving"
+     ],
+     "published": "2026-12-18T16:46:20Z",
+     "source": "CBS Sports",
+     "summary": "The Buccaneers running back made his strongest statement yet about his NFL future during an Instagram Live on Thursday",
+     "teams": [
+      "NO",
+      "TB"
+     ],
+     "title": "Buccaneers' Bucky Irving says he's 'not a football player no more,' will not play vs. Saints in Week 15"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/todd-bowles-bucky-irving-wont-play-this-weekend-his-safety-and-well-being-remain-our-top-priority",
+     "players": [
+      "Bucky Irving"
+     ],
+     "published": "2026-12-18T16:41:31Z",
+     "source": "ProFootballTalk",
+     "summary": "The Buccaneers issued a statement from Todd Bowles late Friday morning to rule out Irving for Week 15.",
+     "teams": [
+      "TB"
+     ],
+     "title": "Todd Bowles: Bucky Irving won't play this weekend, his safety and well-being remain our top priority"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/breaking-news/article/bucky-irving-ruled-out-for-bucs-week-15-matchup-vs-saints-amid-social-media-posts-hinting-at-retirement-163527715.html",
+     "players": [
+      "Bucky Irving"
+     ],
+     "published": "2026-12-18T16:35:27Z",
+     "source": "Yahoo Sports",
+     "summary": "Irving has been ruled out for Week 15 after sparking retirement speculation with a series of social media posts.",
+     "teams": [
+      "NO"
+     ],
+     "title": "Bucky Irving ruled out for Bucs' Week 15 matchup vs. Saints amid social media posts hinting at retirement"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/college-football/news/college-football-playoff-picks-cfp-thomas-castellanos-texas-tech-49ers-chargers-tnf-mike-evans-injury/",
+     "players": [
+      "Bucky Irving"
+     ],
+     "published": "2026-12-18T13:46:43Z",
+     "source": "CBS Sports",
+     "summary": "Plus uncertainty around Kawhi Leonard and Bucky Irving",
+     "teams": [],
+     "title": "College Football Playoff first-round picks; Thomas Castellanos cleared to play; Mike Evans injured"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -22380,89 +22576,6 @@
      "summary": "Our five bold calls for Week 15 include both the Rams and Broncos getting caught looking toward Week 16",
      "teams": [],
      "title": "It wouldn't shock me if ... for NFL Week 15: Commanders overtake NFC East, Bucs fine without Bucky Irving"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.profootballrumors.com/2026/12/buccaneers-holding-out-hope-for-rb-bucky-irving",
-     "players": [
-      "Bucky Irving"
-     ],
-     "published": "2026-12-17T03:22:13Z",
-     "source": "Pro Football Rumors",
-     "summary": "The Buccaneers have been faced with an intriguing situation as the team\u2019s leading rusher, Bucky Irving, appears to be flirting with the idea of ...",
-     "teams": [
-      "TB"
-     ],
-     "title": "Buccaneers Holding Out Hope For RB Bucky Irving"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.cbssports.com/nfl/news/nfl-week-15-injuries-lions-bucky-irving-excused-from-practice/",
-     "players": [
-      "Bucky Irving"
-     ],
-     "published": "2026-12-17T00:37:41Z",
-     "source": "CBS Sports",
-     "summary": "Trevor Lawrence enters concussion protocol on a short week, Mike Evans and Deebo Samuel are questionable for Thursday night, and updates on every practice report",
-     "teams": [],
-     "title": "NFL Week 15 injuries: Lions licking wounds; Bucky Irving excused from practice by Bucs"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/baker-mayfield-bucky-irvings-more-than-a-teammate-ill-support-him-no-matter-what",
-     "players": [
-      "Baker Mayfield",
-      "Bucky Irving"
-     ],
-     "published": "2026-12-16T19:52:02Z",
-     "source": "ProFootballTalk",
-     "summary": "Irving was excused from the team's practice on Wednesday.",
-     "teams": [],
-     "title": "Baker Mayfield: Bucky Irving's more than a teammate, I'll support him no matter what"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/todd-bowles-bucky-irving-has-been-excused-today-we-will-continue-to-provide-support",
-     "players": [
-      "Bucky Irving"
-     ],
-     "published": "2026-12-16T17:44:49Z",
-     "source": "ProFootballTalk",
-     "summary": "Bowles has released a statement addressing the Bucs' running back, who has been posting about retiring on social media.",
-     "teams": [],
-     "title": "Todd Bowles: Bucky Irving has been excused today, we will continue to provide support"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/fantasy/article/bucky-irving-fantasy-football-fallout-if-star-rb-retires-or-misses-time-due-to-injury-who-should-managers-add-154858990.html",
-     "players": [
-      "Bucky Irving"
-     ],
-     "published": "2026-12-16T15:48:58Z",
-     "source": "Yahoo Sports",
-     "summary": "Scott Pianowski examines what fantasy football managers should do with the uncertainty surrounding Bucky Irving.",
-     "teams": [],
-     "title": "Bucky Irving Fantasy Football Fallout: If star RB retires or misses time due to injury, who should managers add?"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://www.cbssports.com/nfl/news/bucky-irving-retirement-speculation-buccaneers-message-football-future/",
-     "players": [
-      "Bucky Irving"
-     ],
-     "published": "2026-12-16T15:04:43Z",
-     "source": "CBS Sports",
-     "summary": "The 24-year-old Buccaneers star fueled retirement speculation with an emotional Instagram message after a series of cryptic social media posts",
-     "teams": [
-      "TB"
-     ],
-     "title": "Bucky Irving retirement speculation grows as Buccaneers star shares message about football future"
     }
    ],
    "pick": "TB",
@@ -22692,7 +22805,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.051228,
+    "edge": 1.038609,
     "line": 43.0,
     "side": "OVER"
    },
@@ -24508,9 +24621,25 @@
    "market_total": 43.5,
    "model_prob": 0.55558,
    "model_spread": 1.312599,
-   "model_total": 46.764775,
+   "model_total": 46.752156,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.rotowire.com//football/player/jeremiyah-love-19235",
+     "players": [
+      "Jeremiyah Love"
+     ],
+     "published": "2026-12-18T09:56:00Z",
+     "source": "RotoWire",
+     "summary": "Love (ankle) remains uncertain for Sunday's game against the Jets after Cardinals head coach Mike LaFleur said Friday morning, \"We'll see today,\" Josh Weinfuss of ESPN.com reports. Visit RotoWire.com for more analysis on this update.",
+     "teams": [
+      "ARI",
+      "NYJ"
+     ],
+     "title": "Jeremiyah Love: Remains uncertain for Sunday"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -24616,21 +24745,6 @@
       "NYJ"
      ],
      "title": "Isaiah Davis has proven capable in any role Jets throw his way: \u2018No job too big or too small\u2019"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-11T05:57:13Z",
-     "link": "https://sports.yahoo.com/nfl/articles/jets-garrett-wilson-looking-finally-002637770.html",
-     "players": [
-      "Garrett Wilson"
-     ],
-     "published": "2026-12-11T00:26:37Z",
-     "source": "Yahoo Sports",
-     "summary": "Jets WR Garrett Wilson faces Broncos CB Patrick Surtain II on Sunday, looking to improve on his 15 catches and zero TDs in four past matchups.",
-     "teams": [
-      "NYJ"
-     ],
-     "title": "Jets\u2019 Garrett Wilson looking to finally get best of Patrick Surtain II"
     }
    ],
    "pick": "NYJ",
@@ -24741,7 +24855,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 3.264775,
+    "edge": 3.252156,
     "line": 43.5,
     "side": "OVER"
    },
@@ -26445,9 +26559,70 @@
    "market_total": 51.5,
    "model_prob": 0.648983,
    "model_spread": 4.89989,
-   "model_total": 53.440566,
+   "model_total": 53.427947,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/cowboys-olb-malachi-lawrence-must-160000739.html",
+     "players": [
+      "Malachi Lawrence"
+     ],
+     "published": "2026-12-18T16:00:00Z",
+     "source": "Yahoo Sports",
+     "summary": "Malachi Lawrence needs to have a strong closing stretch",
+     "teams": [
+      "DAL"
+     ],
+     "title": "Cowboys OLB Malachi Lawrence must show signs of growth in last games"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/should-dak-prescott-consider-future-with-cowboys-potential-trades-landing-spots/",
+     "players": [
+      "Dak Prescott"
+     ],
+     "published": "2026-12-18T13:11:22Z",
+     "source": "CBS Sports",
+     "summary": "Would Prescott consider following in Stafford's footsteps at 33-years-old?",
+     "teams": [
+      "DAL"
+     ],
+     "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/aaron-donald-comeback-hasnt-been-what-i-expected-just-want-to-finish-strong",
+     "players": [
+      "Aaron Donald",
+      "Myles Garrett"
+     ],
+     "published": "2026-12-18T12:06:00Z",
+     "source": "ProFootballTalk",
+     "summary": "When Aaron Donald decided to come out of retirement this summer, there were a lot of predictions that his return and the addition of Myles Garrett would make the Rams the team to beat this season.",
+     "teams": [
+      "LA"
+     ],
+     "title": "Aaron Donald: Comeback hasn't been what I expected, just want to finish strong"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dak-prescott-ill-check-other-scores-but-we-have-to-focus-on-winning",
+     "players": [
+      "Dak Prescott"
+     ],
+     "published": "2026-12-18T11:44:32Z",
+     "source": "ProFootballTalk",
+     "summary": "The Cowboys have done plenty of damage to their playoff hopes over their first 13 games and any remaining hope of advancing to the postseason could be snuffed out on Sunday.",
+     "teams": [
+      "DAL"
+     ],
+     "title": "Dak Prescott: I'll check other scores, but we have to focus on winning"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -26482,13 +26657,13 @@
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/matthew-stafford-full-trust-and-confidence-in-our-receivers-this-week",
+     "link": "https://sports.yahoo.com/nfl/articles/matthew-stafford-full-trust-confidence-163104469.html",
      "players": [
       "Davante Adams",
       "Matthew Stafford"
      ],
      "published": "2026-12-17T16:31:04Z",
-     "source": "ProFootballTalk",
+     "source": "Yahoo Sports",
      "summary": "Davante Adams won't be coming off of injured reserve this week and that means the Rams will have the same options at receiver against the Cowboys that they had for last Sunday's loss to the 49ers.",
      "teams": [
       "DAL",
@@ -26510,67 +26685,6 @@
       "LA"
      ],
      "title": "Rams could face massive offseason overhaul: Matthew Stafford, Sean McVay among biggest questions"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rams-list-matthew-stafford-as-full-practice-participant-myles-garrett-as-out-of-practice",
-     "players": [
-      "Matthew Stafford",
-      "Myles Garrett"
-     ],
-     "published": "2026-12-16T22:40:42Z",
-     "source": "ProFootballTalk",
-     "summary": "Rams quarterback Matthew Stafford has declined to delve into the details of his right elbow injury, but he's been adamant that it won't keep him from playing and it didn't limit his practice work either.",
-     "teams": [
-      "LA"
-     ],
-     "title": "Rams list Matthew Stafford as full practice participant, Myles Garrett as out of practice"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/articles/happen-george-pickens-joey-porter-013000385.html",
-     "players": [
-      "George Pickens"
-     ],
-     "published": "2026-12-16T01:30:00Z",
-     "source": "Yahoo Sports",
-     "summary": "Do you think the Cowboys will keep both JPJ and Pickens?",
-     "teams": [
-      "DAL"
-     ],
-     "title": "What will happen with George Pickens and Joey Porter Jr. in free agency?"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.cbssports.com/nfl/news/sean-mcvay-retirement-rumors-speculation-rams-coach-might-call-it-quits/",
-     "players": [
-      "Matthew Stafford"
-     ],
-     "published": "2026-12-15T19:07:46Z",
-     "source": "CBS Sports",
-     "summary": "A looming roster rebuild, Matthew Stafford's uncertain future and potential interest from TV networks could push the 40-year-old away from the sideline",
-     "teams": [
-      "LA"
-     ],
-     "title": "Sean McVay retirement rumors: Why there's speculation that Rams coach might call it quits after 2026 season"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-15T12:08:43Z",
-     "link": "https://sports.yahoo.com/nfl/articles/matthew-stafford-elbow-injury-still-033633424.html",
-     "players": [
-      "Matthew Stafford"
-     ],
-     "published": "2026-12-15T03:36:33Z",
-     "source": "Yahoo Sports",
-     "summary": "After Sunday's 27-12 loss to the 49ers, Rams quarterback Matthew Stafford didn't have much to say about reports that he has a UCL sprain in his throwing elbow, which may require offseason surgery.",
-     "teams": [
-      "LA"
-     ],
-     "title": "Matthew Stafford on elbow injury: \"I can still make all the throws I need to make\""
     }
    ],
    "pick": "LA",
@@ -26681,7 +26795,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 1.940566,
+    "edge": 1.927947,
     "line": 51.5,
     "side": "OVER"
    },
@@ -28488,9 +28602,55 @@
    "market_total": 45.0,
    "model_prob": 0.254968,
    "model_spread": -8.125667,
-   "model_total": 47.390486,
+   "model_total": 47.377868,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/broncos-wr-courtland-sutton-listed-164535569.html",
+     "players": [
+      "Courtland Sutton"
+     ],
+     "published": "2026-12-18T16:45:35Z",
+     "source": "Yahoo Sports",
+     "summary": "We are less than one week away from Christmas, and the NFL offseason is right around the corner. While our Denver Broncos are in the middle of a late-season push for the AFC West and No. 1 seed in the AFC for a second straight season, it\u2019s not too early to start looking ahead to [\u2026]",
+     "teams": [
+      "DEN"
+     ],
+     "title": "Broncos WR Courtland Sutton has been listed as a potential surprise cut/trade candidate this offseason"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/raiders-broncos-week-15-5-160100233.html",
+     "players": [
+      "Ashton Jeanty"
+     ],
+     "published": "2026-12-18T16:01:00Z",
+     "source": "Yahoo Sports",
+     "summary": "Ashton Jeanty needs another big game",
+     "teams": [
+      "DEN",
+      "LV"
+     ],
+     "title": "Raiders-Broncos Week 15: 5 things to watch"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/raiders-newss-oc-andrew-janocko-151611700.html",
+     "players": [
+      "Fernando Mendoza"
+     ],
+     "published": "2026-12-18T15:16:11Z",
+     "source": "Yahoo Sports",
+     "summary": "The Las Vegas Raiders coaching staff is impressed with Fernando Mendoza\u2019s toughness",
+     "teams": [
+      "LV"
+     ],
+     "title": "Raiders newss: OC Andrew Janocko loves Fernando Mendoza\u2019s toughness"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
@@ -28562,52 +28722,6 @@
       "DEN"
      ],
      "title": "Broncos pull off another fourth quarter comeback, beat Jets 24-22"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-13T21:43:11Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/fernando-mendoza-has-been-sacked-at-least-five-times-in-each-of-his-three-starts",
-     "players": [
-      "Fernando Mendoza",
-      "Maxx Crosby"
-     ],
-     "published": "2026-12-13T20:36:43Z",
-     "source": "ProFootballTalk",
-     "summary": "After getting clowned by teammate Maxx Crosby for wearing a suit that didn't quite fit him, Raiders rookie quarterback Fernando Mendoza visited a tailor during the bye week.",
-     "teams": [
-      "LV"
-     ],
-     "title": "Fernando Mendoza has been sacked at least five times in each of his three starts"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-13T05:19:40Z",
-     "link": "https://sports.yahoo.com/nfl/articles/york-jets-vs-denver-broncos-031513789.html",
-     "players": [
-      "Bo Nix"
-     ],
-     "published": "2026-12-13T03:15:13Z",
-     "source": "Yahoo Sports",
-     "summary": "David Bailey can be a decisive factor for the Jets against Bo Nix and the Broncos",
-     "teams": [
-      "DEN"
-     ],
-     "title": "New York Jets vs Denver Broncos Pre-Game Ball"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-13T05:19:40Z",
-     "link": "https://sports.yahoo.com/nfl/articles/broncos-te-nate-adkins-fined-005649650.html",
-     "players": [
-      "Nate Adkins"
-     ],
-     "published": "2026-12-13T00:56:49Z",
-     "source": "Yahoo Sports",
-     "summary": "The Dolphins\u2019 center also received a hefty unnecessary roughness fine from Week 13.",
-     "teams": [
-      "DEN"
-     ],
-     "title": "Broncos TE Nate Adkins fined for unnecessary roughness vs. Dolphins in Week 13"
     }
    ],
    "pick": "DEN",
@@ -28801,7 +28915,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 2.390486,
+    "edge": 2.377868,
     "line": 45.0,
     "side": "OVER"
    },
@@ -30582,18 +30696,98 @@
    "market_total": 45.0,
    "model_prob": 0.528033,
    "model_spread": 1.13796,
-   "model_total": 47.385111,
+   "model_total": 47.372492,
    "neutral": false,
    "news": [
     {
      "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/dan-campbell-delivers-good-bad-180426671.html",
+     "players": [
+      "Isiah Pacheco",
+      "Jahmyr Gibbs",
+      "Sione Vaki"
+     ],
+     "published": "2026-12-18T18:04:26Z",
+     "source": "Yahoo Sports",
+     "summary": "The latest injury news on Detroit Lions RBs Jahmyr Gibbs, Sione Vaki, and Isiah Pacheco.",
+     "teams": [
+      "DET"
+     ],
+     "title": "Dan Campbell delivers good, bad news about Detroit Lions RBs"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jahmyr-gibbs-likely-to-return-sunday-vs-vikings-but-isiah-pachecos-ankle-is-a-concern",
+     "players": [
+      "Isiah Pacheco",
+      "Jahmyr Gibbs"
+     ],
+     "published": "2026-12-18T17:46:59Z",
+     "source": "ProFootballTalk",
+     "summary": "Head coach Dan Campbell told reporters on Friday that he doesn't foresee anything keeping Gibbs from playing in Week 15.",
+     "teams": [
+      "MIN"
+     ],
+     "title": "Jahmyr Gibbs likely to return Sunday vs. Vikings, but Isiah Pacheco's ankle is a concern"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/vikings-vs-lions-jared-goff-brian-flores-blitz-nfc-north/",
+     "players": [
+      "Jared Goff"
+     ],
+     "published": "2026-12-18T17:00:28Z",
+     "source": "CBS Sports",
+     "summary": "Brian Flores' aggressive defense has increasingly frustrated Jared Goff, and Detroit must find answers with three starting offensive linemen sidelined for a pivotal NFC North matchup",
+     "teams": [
+      "DET",
+      "MIN"
+     ],
+     "title": "Vikings vs. Lions: How Jared Goff can overcome Brian Flores' blitz-heavy defense in pivotal NFC North clash"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.rotowire.com//football/player/jahmyr-gibbs-16808",
+     "players": [
+      "Jahmyr Gibbs"
+     ],
+     "published": "2026-12-18T09:41:00Z",
+     "source": "RotoWire",
+     "summary": "Lions coach Dan Campbell said Friday that Gibbs (ankle) should be good to go for Sunday's game against the Vikings, Dave Birkett of the Detroit Free Press reports. Visit RotoWire.com for more analysis on this update.",
+     "teams": [
+      "DET",
+      "MIN"
+     ],
+     "title": "Jahmyr Gibbs: Should be ready for Sunday"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jahmyr-gibbs-limited-again-in-thursday-practice-says-ankle-feels-really-good",
+     "players": [
+      "Jahmyr Gibbs"
+     ],
+     "published": "2026-12-17T21:54:16Z",
+     "source": "ProFootballTalk",
+     "summary": "Lions running back Jahmyr Gibbs missed a game for the first time since his rookie season when the Lions defeated the Titans last weekend.",
+     "teams": [
+      "DET"
+     ],
+     "title": "Jahmyr Gibbs limited again in Thursday practice, says ankle feels \"really good\""
+    },
+    {
+     "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/amon-ra-st-brown-is-the-first-player-to-catch-90-passes-in-each-of-his-first-six-seasons",
+     "link": "https://sports.yahoo.com/nfl/articles/amon-ra-st-brown-first-151300919.html",
      "players": [
       "Amon-Ra St. Brown"
      ],
      "published": "2026-12-17T15:13:00Z",
-     "source": "ProFootballTalk",
+     "source": "Yahoo Sports",
      "summary": "Lions wide receiver Amon-Ra St.",
      "teams": [
       "DET"
@@ -30617,93 +30811,19 @@
     },
     {
      "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/vikings-place-andrew-van-ginkel-gavin-bartholomew-on-ir",
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/vikings-optimistic-that-myles-price-nfls-top-return-man-will-play-against-the-lions",
      "players": [
-      "Andrew Van Ginkel",
-      "Gavin Bartholomew"
+      "Myles Price"
      ],
-     "published": "2026-12-15T22:16:35Z",
+     "published": "2026-12-16T11:50:04Z",
      "source": "ProFootballTalk",
-     "summary": "The Vikings have made a few roster moves on Tuesday.",
+     "summary": "In a season when the Vikings haven't made many big plays on offense, they have the best special teams playmaker in the NFL in Myles Price.",
      "teams": [
+      "DET",
       "MIN"
      ],
-     "title": "Vikings place Andrew Van Ginkel, Gavin Bartholomew on IR"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.cbssports.com/nfl/news/vikings-blake-cashman-frustrated-lack-contract-extension-minnesota-pay-keep/",
-     "players": [
-      "Blake Cashman"
-     ],
-     "published": "2026-12-15T20:36:04Z",
-     "source": "CBS Sports",
-     "summary": "A career year has Cashman in line for a multi-million dollar pay bump",
-     "teams": [
-      "MIN"
-     ],
-     "title": "Vikings' Blake Cashman 'frustrated' with lack of contract extension: What would Minnesota pay to keep him?"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/lions-expect-jahmyr-gibbs-to-play-this-week",
-     "players": [
-      "Jahmyr Gibbs"
-     ],
-     "published": "2026-12-15T16:00:14Z",
-     "source": "ProFootballTalk",
-     "summary": "It looks like Lions running back Jahmyr Gibbs's absence from the lineup will end at one game.",
-     "teams": [
-      "DET"
-     ],
-     "title": "Lions expect Jahmyr Gibbs to play this week"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-15T12:08:43Z",
-     "link": "https://www.profootballrumors.com/2026/12/lions-s-chuck-clark-issued-one-game-suspension",
-     "players": [
-      "Chuck Clark"
-     ],
-     "published": "2026-12-15T05:04:29Z",
-     "source": "Pro Football Rumors",
-     "summary": "Lions safety Chuck Clark was involved in an on-field altercation (which can be seen here) with Titans offensive lineman JC Latham yesterday. Discipline has now ...",
-     "teams": [
-      "DET"
-     ],
-     "title": "Lions S Chuck Clark Issued One-Game Suspension"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-15T12:08:43Z",
-     "link": "https://www.profootballrumors.com/2026/12/lions-rt-blake-miller-to-miss-rest-of-regular-season",
-     "players": [
-      "Blake Miller",
-      "Penei Sewell"
-     ],
-     "published": "2026-12-15T04:33:10Z",
-     "source": "Pro Football Rumors",
-     "summary": "Already without elite left tackle Penei Sewell, whom they placed on IR on Saturday, the Lions took another major hit along the offensive line ...",
-     "teams": [
-      "DET"
-     ],
-     "title": "Lions RT Blake Miller To Miss Rest Of Regular Season"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T17:24:47Z",
-     "link": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-15-latest-news-updates-for-jahmyr-gibbs-trevor-lawrence-bucky-irving-and-more-for-fantasy-football-playoffs-143159544.html",
-     "players": [
-      "Jahmyr Gibbs"
-     ],
-     "published": "2026-12-14T18:12:13Z",
-     "source": "Yahoo Sports",
-     "summary": "We break down the Week 15 NFL injury report, providing player updates with fantasy football analysis.",
-     "teams": [],
-     "title": "NFL Injury Report, Week 15: Latest news, updates for Jahmyr Gibbs, Trevor Lawrence, Bucky Irving and more for fantasy football playoffs"
+     "title": "Vikings optimistic that Myles Price, NFL's top return man, will play against the Lions"
     }
    ],
    "pick": "MIN",
@@ -30814,7 +30934,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 2.385111,
+    "edge": 2.372492,
     "line": 45.0,
     "side": "OVER"
    },
@@ -32549,18 +32669,61 @@
    "market_total": 37.5,
    "model_prob": 0.746153,
    "model_spread": 7.713698,
-   "model_total": 41.224251,
+   "model_total": 41.211632,
    "neutral": false,
    "news": [
     {
      "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://sports.yahoo.com/nfl/articles/patrick-mahomes-knows-chiefs-offense-163000785.html",
+     "players": [
+      "Patrick Mahomes"
+     ],
+     "published": "2026-12-18T16:30:00Z",
+     "source": "Yahoo Sports",
+     "summary": "Kansas City hasn\u2019t finished strong in recent losses, but they have also started slow on offense.",
+     "teams": [
+      "KC"
+     ],
+     "title": "Patrick Mahomes knows Chiefs offense has to avoid slow starts"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.cbssports.com/nfl/news/nfl-week-15-bold-predictions-patrick-mahomes-shedeur-sanders/",
+     "players": [
+      "Patrick Mahomes"
+     ],
+     "published": "2026-12-18T14:29:59Z",
+     "source": "CBS Sports",
+     "summary": "Patrick Mahomes could make unwanted history, Shedeur Sanders faces a reality check and two rookies could deliver stunning performances in Week 15",
+     "teams": [],
+     "title": "NFL Week 15 bold predictions: Patrick Mahomes makes unwanted history, Giants silence Shedeur Sanders"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-18T18:13:07Z",
+     "link": "https://www.profootballrumors.com/2026/12/free-agent-stock-watch-rashee-rice",
+     "players": [
+      "Rashee Rice"
+     ],
+     "published": "2026-12-18T03:20:10Z",
+     "source": "Pro Football Rumors",
+     "summary": "After making a deadline trade and seeing Rashee Rice on the field for an extended period, for a change, the Chiefs are moving toward ...",
+     "teams": [
+      "KC"
+     ],
+     "title": "Free Agent Stock Watch: Rashee Rice"
+    },
+    {
+     "dated_by_feed": true,
      "gathered": "2026-12-17T18:00:38Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/a-j-browns-season-ends-with-11-catches-and-the-highest-drop-rate-in-the-nfl",
+     "link": "https://sports.yahoo.com/nfl/articles/j-browns-season-ends-11-165016378.html",
      "players": [
       "A.J. Brown"
      ],
      "published": "2026-12-17T16:50:16Z",
-     "source": "ProFootballTalk",
+     "source": "Yahoo Sports",
      "summary": "The Patriots traded for wide receiver A.J.",
      "teams": [
       "NE"
@@ -32625,52 +32788,6 @@
       "NE"
      ],
      "title": "A.J. Brown out for rest of regular season in Patriots crusher"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://sports.yahoo.com/nfl/articles/j-brown-disappointing-regular-season-224406217.html",
-     "players": [
-      "A.J. Brown"
-     ],
-     "published": "2026-12-15T22:44:06Z",
-     "source": "Yahoo Sports",
-     "summary": "The Patriots wide receiver won\u2019t be able to return from injured reserve before the playoffs.",
-     "teams": [
-      "NE"
-     ],
-     "title": "A.J. Brown\u2019s disappointing regular season comes to an unceremonious end"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.profootballrumors.com/2026/12/patriots-designate-rb-treveyon-henderson-for-return",
-     "players": [
-      "A.J. Brown",
-      "TreVeyon Henderson"
-     ],
-     "published": "2026-12-15T21:14:48Z",
-     "source": "Pro Football Rumors",
-     "summary": "TreVeyon Henderson has not played since Week 7, being sidelined with an undisclosed medical issue. In some good news for the second-year running back ...",
-     "teams": [
-      "NE"
-     ],
-     "title": "Patriots Designate RB TreVeyon Henderson For Return; A.J. Brown Cannot Return In Regular Season"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-16T04:51:16Z",
-     "link": "https://www.cbssports.com/nfl/news/patriots-a-j-brown-ineligible-return-regular-season-offseason-trade-ages-poorly-wrs-injuries/",
-     "players": [
-      "A.J. Brown"
-     ],
-     "published": "2026-12-15T21:11:33Z",
-     "source": "CBS Sports",
-     "summary": "The Patriots made a roster move that blocked Brown from returning unless they make the playoffs",
-     "teams": [
-      "NE"
-     ],
-     "title": "Patriots' A.J. Brown ineligible to return in regular season: Offseason trade ages poorly due to WR's injuries"
     }
    ],
    "pick": "KC",
@@ -32900,14 +33017,14 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 3.724251,
+    "edge": 3.711632,
     "line": 37.5,
     "side": "OVER"
    },
    "week": 15
   }
  ],
- "generated": "2026-12-17T18:02:26Z",
+ "generated": "2026-12-18T18:14:43Z",
  "label": "Week 15",
  "schema": 1,
  "season": 2026,
@@ -37363,7 +37480,7 @@
    "confident_games": 35,
    "first_kickoff": "2026-11-26T01:00:00Z",
    "games": 61,
-   "graded_games": 45,
+   "graded_games": 46,
    "kinds": {
     "large": {
      "graded": 3,
@@ -37390,74 +37507,74 @@
      "won": 0
     },
     "medium": {
-     "graded": 16,
-     "hit_rate": 0.1875,
+     "graded": 17,
+     "hit_rate": 0.176471,
      "hit_rate_reason": null,
-     "lost": 13,
-     "mean_chance": 0.233982,
-     "mean_chance_graded": 0.25284,
+     "lost": 14,
+     "mean_chance": 0.22981,
+     "mean_chance_graded": 0.257066,
      "not_built": 39,
      "not_built_why": {
       "no TD leg with a chance of 45% or more available": 13,
       "not a confident game: the pick's chance is below 65%": 26
      },
-     "pending": 6,
-     "profit": -77.05037,
-     "roi": -0.481565,
+     "pending": 5,
+     "profit": -87.05037,
+     "roi": -0.512061,
      "roi_note": null,
      "roi_reason": null,
-     "roi_tickets": 16,
+     "roi_tickets": 17,
      "stake": 10.0,
      "tickets": 22,
      "void": 0,
      "won": 3
     },
     "rookie": {
-     "graded": 2,
-     "hit_rate": 0.0,
+     "graded": 3,
+     "hit_rate": 0.333333,
      "hit_rate_reason": null,
      "lost": 2,
-     "mean_chance": 0.204234,
-     "mean_chance_graded": 0.204234,
+     "mean_chance": 0.214524,
+     "mean_chance_graded": 0.214524,
      "not_built": 55,
      "not_built_why": {
       "no rookie TD leg on the pick's team with a chance of 25% or more available": 26,
       "not a confident game: the pick's chance is below 65%": 26,
       "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 3
      },
-     "pending": 4,
-     "profit": -20.0,
-     "roi": -1.0,
+     "pending": 3,
+     "profit": 13.162693,
+     "roi": 0.438756,
      "roi_note": null,
      "roi_reason": null,
-     "roi_tickets": 2,
+     "roi_tickets": 3,
      "stake": 10.0,
      "tickets": 6,
      "void": 0,
-     "won": 0
+     "won": 1
     },
     "small": {
-     "graded": 16,
-     "hit_rate": 0.5,
+     "graded": 17,
+     "hit_rate": 0.529412,
      "hit_rate_reason": null,
      "lost": 8,
-     "mean_chance": 0.455422,
-     "mean_chance_graded": 0.492936,
+     "mean_chance": 0.460181,
+     "mean_chance_graded": 0.495487,
      "not_built": 39,
      "not_built_why": {
       "no TD leg with a chance of 45% or more available": 13,
       "not a confident game: the pick's chance is below 65%": 26
      },
-     "pending": 6,
-     "profit": -24.44917,
-     "roi": -0.152807,
+     "pending": 5,
+     "profit": -19.366457,
+     "roi": -0.11392,
      "roi_note": null,
      "roi_reason": null,
-     "roi_tickets": 16,
+     "roi_tickets": 17,
      "stake": 10.0,
      "tickets": 22,
      "void": 0,
-     "won": 8
+     "won": 9
     }
    }
   },
