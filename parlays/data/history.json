@@ -24227,7 +24227,7 @@
      },
      "price_source": "average price",
      "dog": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "Soccer",
@@ -24275,7 +24275,7 @@
    "day": "2026-12-19",
    "kind": "underdog",
    "built_at": "2026-12-19T13:25:34Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.2896,
    "p": 0.203509,
    "p_market": 0.205907,
@@ -25487,6 +25487,71 @@
     "OU25"
    ],
    "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-19",
+   "kind": "underdog",
+   "built_at": "2026-12-19T16:08:36Z",
+   "status": "pending",
+   "multiplier": 4.2896,
+   "p": 0.203509,
+   "p_market": 0.205907,
+   "first_start": "2026-12-19T19:45:00Z",
+   "last_start": "2026-12-19T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20261219-roma-juventus",
+     "event": "Roma v Juventus",
+     "pick": "Juventus",
+     "opponent": "I1",
+     "kickoff": "2026-12-19T19:45:00Z",
+     "decimal": 3.83,
+     "p": 0.23293926955373032,
+     "p_model": null,
+     "p_market": 0.24511140605617857,
+     "names": {
+      "match_id": "I1-20261219-roma-juventus",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261219-barcelona-sociedad",
+     "event": "Barcelona v Real Sociedad",
+     "pick": "Barcelona",
+     "opponent": "SP1",
+     "kickoff": "2026-12-19T20:00:00Z",
+     "decimal": 1.12,
+     "p": 0.8736581653805356,
+     "p_model": null,
+     "p_market": 0.8400538627649005,
+     "names": {
+      "match_id": "SP1-20261219-barcelona-sociedad",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:I1-20261219-roma-juventus",
+    "pick": "Juventus",
+    "lot_key": "I1-20261219-roma-juventus",
+    "rank": 0,
+    "candidates": 6,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
    "paid": null,
    "profit": null
   }

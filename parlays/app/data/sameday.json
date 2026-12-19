@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T13:25:34Z",
+ "generated": "2026-12-19T16:08:36Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -81,221 +81,13 @@
  },
  "days": [
   {
-   "day": "2026-12-17",
-   "today": false,
-   "past": true,
-   "likeliest": {
-    "day": "2026-12-17",
-    "kind": "likeliest",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "not_logged",
-    "missing_reason": "No likeliest ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged."
-   },
-   "underdog": {
-    "day": "2026-12-17",
-    "kind": "underdog",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "not_logged",
-    "missing_reason": "No underdog ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged."
-   },
-   "cannot_both_win": false,
-   "ufc_day": false,
-   "missing": {},
-   "likeliest_v2": {
-    "day": "2026-12-17",
-    "kind": "likeliest_v2",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "not_logged",
-    "missing_reason": "No likeliest ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged.",
-    "version": 2,
-    "estimated": false
-   },
-   "underdog_v2": {
-    "day": "2026-12-17",
-    "kind": "underdog_v2",
-    "status": "lost",
-    "legs": [
-     {
-      "sport": "Soccer",
-      "event": "Crewe v Salford",
-      "pick": "Crewe",
-      "opponent": "E3",
-      "kickoff": "2026-12-17T20:00:00Z",
-      "decimal": 2.95,
-      "p": 0.31389511302720025,
-      "p_model": null,
-      "p_market": 0.31389511302720025,
-      "price_source": "average price",
-      "american": 195,
-      "reason": "Soccer: chance 31%, market 31%",
-      "outcome": "lost",
-      "void_reason": null,
-      "dog": true,
-      "bet": "1X2",
-      "bet_detail": null,
-      "label": "Crewe to win",
-      "market": "1X2",
-      "estimated": false,
-      "error_pct": null,
-      "moneyline_source": null
-     },
-     {
-      "sport": "NFL",
-      "event": "SF @ LAC",
-      "pick": "SF",
-      "opponent": "LAC",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "decimal": 1.1587301587301586,
-      "p": 0.82953,
-      "p_model": 0.8088690000000001,
-      "p_market": 0.829529,
-      "price_source": "consensus moneyline",
-      "american": -630,
-      "reason": "NFL: chance 83%, model 81%, market 83%",
-      "outcome": "won",
-      "void_reason": null,
-      "dog": false,
-      "bet": "1X2",
-      "bet_detail": "winner",
-      "label": "SF to win",
-      "market": "Moneyline",
-      "estimated": false,
-      "error_pct": null,
-      "moneyline_source": null
-     }
-    ],
-    "multiplier": 3.4183,
-    "p": 0.260385,
-    "p_market": 0.260385,
-    "sports": [
-     "NFL",
-     "Soccer"
-    ],
-    "first_start": "2026-12-17T20:00:00Z",
-    "last_start": "2026-12-18T01:15:00Z",
-    "built_at": "2026-12-17T18:04:12Z",
-    "paid": 0.0,
-    "profit": -1.0,
-    "missing_reason": null,
-    "none_reason": null,
-    "version": 2,
-    "bets": [
-     "1X2"
-    ],
-    "estimated": false,
-    "dog": {
-     "pick": "Crewe",
-     "event": "Crewe v Salford",
-     "sport": "Soccer",
-     "rank": 0,
-     "candidates": 2,
-     "salt": "sameday-dog-v2",
-     "version": 2
-    },
-    "lands_1_in": 4,
-    "only_one": false,
-    "best_of_books": false,
-    "price_note": null
-   },
-   "mixed": {
-    "day": "2026-12-17",
-    "kind": "mixed",
-    "status": "lost",
-    "legs": [
-     {
-      "sport": "Soccer",
-      "event": "Crewe v Salford",
-      "pick": "Over 2.5 goals",
-      "opponent": "E3",
-      "kickoff": "2026-12-17T20:00:00Z",
-      "decimal": 1.66,
-      "p": 0.5585106382978724,
-      "p_model": null,
-      "p_market": 0.5585106382978724,
-      "price_source": "average price",
-      "american": -152,
-      "reason": "Soccer: chance 56%, the market's (no-vig)",
-      "outcome": "lost",
-      "void_reason": null,
-      "dog": false,
-      "bet": "OU25",
-      "bet_detail": "Over 2.5 goals",
-      "label": "Over 2.5 goals",
-      "market": "Over/under",
-      "estimated": false,
-      "error_pct": null,
-      "moneyline_source": null
-     },
-     {
-      "sport": "NFL",
-      "event": "SF @ LAC",
-      "pick": "SF -10",
-      "opponent": "LAC",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "decimal": 1.9090909090909092,
-      "p": 0.5021949078138719,
-      "p_model": null,
-      "p_market": 0.5021949078138719,
-      "price_source": "consensus price at the consensus line",
-      "american": -110,
-      "reason": "NFL: chance 50%, the market's (no-vig)",
-      "outcome": "void",
-      "void_reason": "push",
-      "dog": false,
-      "bet": "SPREAD",
-      "bet_detail": "SF -10",
-      "label": "SF -10",
-      "market": "Spread",
-      "estimated": false,
-      "error_pct": null,
-      "moneyline_source": null
-     }
-    ],
-    "multiplier": 3.1691,
-    "p": 0.280481,
-    "p_market": 0.280481,
-    "sports": [
-     "NFL",
-     "Soccer"
-    ],
-    "first_start": "2026-12-17T20:00:00Z",
-    "last_start": "2026-12-18T01:15:00Z",
-    "built_at": "2026-12-17T18:04:12Z",
-    "paid": 0.0,
-    "profit": -1.0,
-    "missing_reason": null,
-    "none_reason": null,
-    "version": 2,
-    "bets": [
-     "OU25",
-     "SPREAD"
-    ],
-    "estimated": false
-   },
-   "props": null,
-   "v2_cannot_both_win": false,
-   "in_play": false
-  },
-  {
    "day": "2026-12-19",
    "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-19",
     "kind": "likeliest",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -310,7 +102,7 @@
       "price_source": "average price",
       "american": -112,
       "reason": "Soccer: chance 51%, market 50%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false
      },
@@ -412,7 +204,7 @@
     ],
     "first_start": "2026-12-19T19:45:00Z",
     "last_start": "2026-12-19T20:00:00Z",
-    "built_at": "2026-12-19T13:25:34Z",
+    "built_at": "2026-12-19T16:08:36Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -422,7 +214,7 @@
      "event": "Roma v Juventus",
      "sport": "Soccer",
      "rank": 0,
-     "candidates": 9,
+     "candidates": 6,
      "salt": "sameday-dog-v1",
      "version": 1
     },
@@ -435,14 +227,13 @@
    "ufc_day": false,
    "missing": {
     "OU25": {
-     "no over/under 2.5 price posted": 50,
-     "the app does not ship this league's over 2.5 from the market": 5
+     "no over/under 2.5 price posted": 19
     }
    },
    "likeliest_v2": {
     "day": "2026-12-19",
     "kind": "likeliest_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -564,7 +355,7 @@
    "underdog_v2": {
     "day": "2026-12-19",
     "kind": "underdog_v2",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -650,7 +441,7 @@
    "mixed": {
     "day": "2026-12-19",
     "kind": "mixed",
-    "status": "open",
+    "status": "locked",
     "legs": [
      {
       "sport": "Soccer",
@@ -1616,7 +1407,7 @@
   {
    "day": "2026-12-19",
    "kind": "likeliest",
-   "status": "open",
+   "status": "locked",
    "legs": [
     {
      "sport": "Soccer",
@@ -1631,7 +1422,7 @@
      "price_source": "average price",
      "american": -112,
      "reason": "Soccer: chance 51%, market 50%",
-     "outcome": null,
+     "outcome": "won",
      "void_reason": null,
      "dog": false
     },
