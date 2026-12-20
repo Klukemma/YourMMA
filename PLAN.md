@@ -57,6 +57,10 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 - [ ] UFC A6 (home and travel): fix fighter_profile.py's infobox key ('fighting_out_of'),
       re-harvest the profiles, then test A6 in a pre-registered test of its own. Home base
       is today's value, not the value at each fight, so state that caveat in the test.
+      Steps: (1) parser fix + refresh_profiles.py + workflow mode refresh-profiles [PR];
+      (2) dispatch update-dataset mode=refresh-profiles on main; (3) re-measure
+      candidate_home BLOCKED; (4) register candidate_home_test.py (plan + sha256, pushed)
+      before running; (5) run once, record, README table, PR, report.
 
 - [ ] Enter the next UFC card (2027-01-16) in `engine/predict_card.py` once it is announced.
 - [ ] NFL and soccer apps: show the market's own record beside ours (redo of lost work,
