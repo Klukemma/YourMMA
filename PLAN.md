@@ -62,7 +62,7 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 - [ ] **3b. Red-zone and goal-to-go usage in the TD model.** TESTED (d2ccf08, run once): both candidates pass, the coach set ships (-0.00035 log loss pooled 2020-26, -0.00050 in 2026). STILL TO DO: integrate COACH_FEATURES into nfl_td live (with 3c if it passes), checked to reproduce the test's features and 2026 predictions. Original note: Re-test coach_td's red-zone
       candidate as a pre-registered test (plan + sha256 pushed before running; DEV 2014-19,
       CONFIRM 2020-25, run once). Ship into nfl_td.py only if it passes.
-- [ ] **3c. Who else is out.** Keep nflverse injury reports from 2009 (not just 2025-26);
+- [ ] **3c. Who else is out.** TESTED (60b0320, run once): all three candidates pass (touchdowns -0.00036 log loss, rushing -0.11 yards MAE, receiving -0.05 yards; -0.0085, -1.5 and -0.5 where a big share is out). STILL TO DO: put them live with 3b's coach set (nfl_td, nfl_props, nfl_predict), checked to reproduce the tests' features. Original note: Keep nflverse injury reports from 2009 (not just 2025-26);
       build vacated targets and carries (teammates listed out); pre-registered test for the
       TD and yards models; ship only if it passes.
 - [x] **3d. Wind and weather for totals.** TESTED (d060d67, run once): FAILS. DEV chose wind >= 18 mph; on 2016-25 the under won 40 of 73, lower bound 0.452 < 0.524. Lower thresholds did better on 2016-25 (reported only, not the rule); at most a hypothesis for a new test on stored forecasts. Nothing ships. Original note: Pre-registered test of a totals rule using the

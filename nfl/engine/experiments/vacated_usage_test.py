@@ -80,6 +80,34 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in vacated_usage_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  * Registered 60b0320, 2026-12-20T16:48:55Z (sha256 347e7b14e49e...),
+    committed and pushed before the run.
+  * The run, once, 2026-12-20 (vacated_usage_test.json, 26 s). Every check
+    held: the copied pass gave every row's own shares exactly (gap 0.0);
+    the touchdown baseline gave redzone_td_test's 46,350 rows and its log
+    loss to 5e-15; the rushing and receiving baselines equalled
+    nfl_props.walk_forward (gap 0.0). 6,199 out-list players were counted;
+    about half of all team-games had at least one.
+  * ALL THREE PASS, every part negative:
+      T touchdowns  log loss -0.00036 per player-game (SE 0.00008, bound
+                    -0.00017); 2014-19 -0.00015, 2020-25 -0.00059, 2026
+                    -0.00010. 84,386 rows.
+      R rushing     MAE -0.11 yards (17.62 -> 17.51; SE 0.018, bound
+                    -0.067); 2014-19 -0.07, 2020-25 -0.14, 2026 -0.18.
+      C receiving   MAE -0.05 yards (18.92 -> 18.87; SE 0.011, bound
+                    -0.023); -0.050, -0.050, -0.051.
+    VERDICT: T, R and C ship, each into its own model.
+  * Small on average, because most rows have no one relevant out. Where the
+    out list held 0.2 or more of the player's position's shares the gain
+    is far larger: touchdowns -0.0085 log loss (3,060 rows), rushing -1.5
+    yards (1,459), receiving -0.5 yards (1,935). The top three per
+    team-game scored 34.57% against 34.53%. One season of thirteen was
+    worse for T (2014), and one for C (2018); none for R. Fullbacks were
+    slightly worse for T (+0.00035, 3,307 rows), receivers for R (+0.009
+    yards, 917 rows).
+  * Shipping is a separate change (nfl_td and nfl_props live), as the
+    plan says.
+
     python nfl/engine/experiments/vacated_usage_test.py
 """
 
