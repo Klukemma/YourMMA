@@ -209,6 +209,32 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in candidate_features_plan.sha256 and main() refuses
 to run if it moves.
 
+  * Order. The plan and its sha256 (registered 2026-12-20T04:22:18Z) were
+    committed and pushed alone (e693286). Then the A1-A4 builder and its
+    tests (2826656), then this runner and its tests (f801d98). No model was
+    fitted on a candidate column with real labels before any of them.
+  * Dry runs, SHUFFLED labels only (DRY_RUN_LABEL_SEED), outputs deleted
+    unread: every built arm (A1-A4, ALL) on 2026 with each fit cut to its
+    last 1,500 training fights, 40 s; and the baseline and ALL on all four
+    held-out years with full training sets, 61 s (supply 5 s, frames 19 s,
+    8 fits of 4-5 s each, xgb stopping at 13-64 trees). A5 and A6 read
+    "not built" in both: neither module existed.
+  * Runtime estimate for the registered run, on the 4-core container that
+    ran the dry runs: 32 fits (baseline and 7 arms x 4 years) at 4 s with
+    shuffled labels, up to about 10 s each when real labels keep XGB near
+    its 500-tree cap (550 trees on 14,600 x 145 fake rows: 3.2 s; the
+    forest: 6.6 s) - 2 to 6 minutes - plus about 25 s for the inputs and
+    frames, about 1 minute of bootstrap (7 arms x 13 comparisons), and
+    twice whatever candidate_debut.columns() and candidate_home.columns()
+    take (once for the arm, once for the truncation check). About 4 to 8
+    minutes in all.
+  * Reading of the contract, for the modules' author: a flag pair is one
+    whose name ends in "_known" (r_pro_known); a pair named exactly
+    r_known / b_known gets a paired difference as well, which is harmless.
+    The registered run passes the archive as read (8,807 rows, its default
+    RangeIndex) and calls columns() a second time on the rows dated before
+    2025-01-01, whose index is a subset of it.
+
     python engine/experiments/candidate_features.py
 """
 
