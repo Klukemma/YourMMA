@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-20T01:07:38Z",
+ "generated": "2026-12-20T13:33:57Z",
  "leagues": [
   {
    "caveats": [
@@ -2754,8 +2754,8 @@
    "label": "Serie A",
    "model_through": "2026-12-14",
    "name": "Serie A",
-   "provisional": 5,
-   "results_through": "2026-12-19",
+   "provisional": 6,
+   "results_through": "2026-12-20",
    "rows": [
     {
      "club": {
@@ -3243,6 +3243,16 @@
      "drawn": 4,
      "form": [
       {
+       "date": "2026-12-20",
+       "ga": 1,
+       "gf": 3,
+       "home": false,
+       "league": "I1",
+       "opponent": "Fiorentina",
+       "provisional": true,
+       "result": "W"
+      },
+      {
        "date": "2026-12-12",
        "ga": 2,
        "gf": 1,
@@ -3277,28 +3287,19 @@
        "league": "I1",
        "opponent": "Udinese",
        "result": "D"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "I1",
-       "opponent": "Parma",
-       "result": "W"
       }
      ],
-     "ga": 17,
-     "gd": 2,
-     "gf": 19,
+     "ga": 18,
+     "gd": 4,
+     "gf": 22,
      "lost": 5,
-     "played": 15,
-     "points": 22,
+     "played": 16,
+     "points": 25,
      "position": 8,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.16183244281811593,
      "team": "Bologna",
-     "won": 6
+     "won": 7
     },
     {
      "club": {
@@ -3848,6 +3849,16 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-12-20",
+       "ga": 3,
+       "gf": 1,
+       "home": true,
+       "league": "I1",
+       "opponent": "Bologna",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-13",
        "ga": 1,
        "gf": 0,
@@ -3882,25 +3893,16 @@
        "league": "I1",
        "opponent": "Monza",
        "result": "L"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "I1",
-       "opponent": "Juventus",
-       "result": "D"
       }
      ],
-     "ga": 31,
-     "gd": -11,
-     "gf": 20,
-     "lost": 9,
-     "played": 15,
+     "ga": 34,
+     "gd": -13,
+     "gf": 21,
+     "lost": 10,
+     "played": 16,
      "points": 12,
      "position": 17,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.12409520140353436,
      "team": "Fiorentina",
      "won": 3
@@ -21436,8 +21438,8 @@
    "label": "Eredivisie",
    "model_through": "2026-12-13",
    "name": "Eredivisie",
-   "provisional": 4,
-   "results_through": "2026-12-19",
+   "provisional": 5,
+   "results_through": "2026-12-20",
    "rows": [
     {
      "club": {
@@ -21914,6 +21916,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "NIJ",
+      "fg": "#FFFFFF",
+      "name": "Nijmegen"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-20",
+       "ga": 0,
+       "gf": 3,
+       "home": true,
+       "league": "N1",
+       "opponent": "Den Haag",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-13",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "N1",
+       "opponent": "AZ Alkmaar",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 0,
+       "gf": 3,
+       "home": false,
+       "league": "N1",
+       "opponent": "Sparta Rotterdam",
+       "result": "W"
+      },
+      {
+       "date": "2026-11-29",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "N1",
+       "opponent": "Twente",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 4,
+       "gf": 1,
+       "home": true,
+       "league": "N1",
+       "opponent": "PSV Eindhoven",
+       "result": "L"
+      }
+     ],
+     "ga": 26,
+     "gd": 2,
+     "gf": 28,
+     "lost": 6,
+     "played": 17,
+     "points": 23,
+     "position": 8,
+     "provisional": 1,
+     "rating": 0.3182260800495309,
+     "team": "Nijmegen",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "GRO",
       "fg": "#FFFFFF",
       "name": "Groningen"
@@ -21972,77 +22042,10 @@
      "lost": 6,
      "played": 16,
      "points": 20,
-     "position": 8,
+     "position": 9,
      "provisional": 0,
      "rating": 0.12415320360121207,
      "team": "Groningen",
-     "won": 5
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "NIJ",
-      "fg": "#FFFFFF",
-      "name": "Nijmegen"
-     },
-     "drawn": 5,
-     "form": [
-      {
-       "date": "2026-12-13",
-       "ga": 0,
-       "gf": 1,
-       "home": false,
-       "league": "N1",
-       "opponent": "AZ Alkmaar",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 0,
-       "gf": 3,
-       "home": false,
-       "league": "N1",
-       "opponent": "Sparta Rotterdam",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-29",
-       "ga": 1,
-       "gf": 0,
-       "home": true,
-       "league": "N1",
-       "opponent": "Twente",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 4,
-       "gf": 1,
-       "home": true,
-       "league": "N1",
-       "opponent": "PSV Eindhoven",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 2,
-       "gf": 3,
-       "home": false,
-       "league": "N1",
-       "opponent": "Utrecht",
-       "result": "W"
-      }
-     ],
-     "ga": 26,
-     "gd": -1,
-     "gf": 25,
-     "lost": 6,
-     "played": 16,
-     "points": 20,
-     "position": 9,
-     "provisional": 0,
-     "rating": 0.3182260800495309,
-     "team": "Nijmegen",
      "won": 5
     },
     {
@@ -22528,6 +22531,16 @@
      "drawn": 4,
      "form": [
       {
+       "date": "2026-12-20",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "N1",
+       "opponent": "Nijmegen",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-13",
        "ga": 0,
        "gf": 0,
@@ -22562,25 +22575,16 @@
        "league": "N1",
        "opponent": "Sparta Rotterdam",
        "result": "W"
-      },
-      {
-       "date": "2026-11-01",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "N1",
-       "opponent": "Zwolle",
-       "result": "L"
       }
      ],
-     "ga": 32,
-     "gd": -13,
+     "ga": 35,
+     "gd": -16,
      "gf": 19,
-     "lost": 9,
-     "played": 15,
+     "lost": 10,
+     "played": 16,
      "points": 10,
      "position": 17,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.41731584908604935,
      "team": "Den Haag",
      "won": 2
@@ -25136,8 +25140,8 @@
    "label": "S\u00fcper Lig",
    "model_through": "2026-12-14",
    "name": "S\u00fcper Lig",
-   "provisional": 5,
-   "results_through": "2026-12-19",
+   "provisional": 6,
+   "results_through": "2026-12-20",
    "rows": [
     {
      "club": {
@@ -25818,6 +25822,74 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "GEN",
+      "fg": "#FFFFFF",
+      "name": "Genclerbirligi"
+     },
+     "drawn": 3,
+     "form": [
+      {
+       "date": "2026-12-20",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "T1",
+       "opponent": "Corum",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-13",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "T1",
+       "opponent": "Kocaelispor",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-06",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "T1",
+       "opponent": "Eyupspor",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-28",
+       "ga": 3,
+       "gf": 1,
+       "home": false,
+       "league": "T1",
+       "opponent": "Samsunspor",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "T1",
+       "opponent": "Gaziantep",
+       "result": "W"
+      }
+     ],
+     "ga": 27,
+     "gd": -10,
+     "gf": 17,
+     "lost": 8,
+     "played": 16,
+     "points": 18,
+     "position": 11,
+     "provisional": 1,
+     "rating": -0.3759974194696585,
+     "team": "Genclerbirligi",
+     "won": 5
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "KON",
       "fg": "#FFFFFF",
       "name": "Konyaspor"
@@ -25877,7 +25949,7 @@
      "lost": 9,
      "played": 16,
      "points": 17,
-     "position": 11,
+     "position": 12,
      "provisional": 1,
      "rating": -0.152262917515666,
      "team": "Konyaspor",
@@ -25892,6 +25964,16 @@
      },
      "drawn": 1,
      "form": [
+      {
+       "date": "2026-12-20",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "T1",
+       "opponent": "Genclerbirligi",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-11",
        "ga": 4,
@@ -25927,25 +26009,16 @@
        "league": "T1",
        "opponent": "Buyuksehyr",
        "result": "L"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 5,
-       "gf": 0,
-       "home": true,
-       "league": "T1",
-       "opponent": "Fenerbahce",
-       "result": "L"
       }
      ],
-     "ga": 33,
-     "gd": -10,
-     "gf": 23,
-     "lost": 9,
-     "played": 15,
+     "ga": 35,
+     "gd": -11,
+     "gf": 24,
+     "lost": 10,
+     "played": 16,
      "points": 16,
-     "position": 12,
-     "provisional": 0,
+     "position": 13,
+     "provisional": 1,
      "rating": -0.19127061836310189,
      "team": "Corum",
      "won": 5
@@ -26012,77 +26085,10 @@
      "lost": 8,
      "played": 16,
      "points": 16,
-     "position": 13,
+     "position": 14,
      "provisional": 1,
      "rating": -0.36941442589917595,
      "team": "Erzurumspor",
-     "won": 4
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "GEN",
-      "fg": "#FFFFFF",
-      "name": "Genclerbirligi"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-12-13",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "T1",
-       "opponent": "Kocaelispor",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-06",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "T1",
-       "opponent": "Eyupspor",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-28",
-       "ga": 3,
-       "gf": 1,
-       "home": false,
-       "league": "T1",
-       "opponent": "Samsunspor",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "T1",
-       "opponent": "Gaziantep",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "T1",
-       "opponent": "Besiktas",
-       "result": "L"
-      }
-     ],
-     "ga": 26,
-     "gd": -11,
-     "gf": 15,
-     "lost": 8,
-     "played": 15,
-     "points": 15,
-     "position": 14,
-     "provisional": 0,
-     "rating": -0.3759974194696585,
-     "team": "Genclerbirligi",
      "won": 4
     },
     {
