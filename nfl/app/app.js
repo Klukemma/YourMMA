@@ -492,6 +492,14 @@ function fail(el, error, what, retry) {
 // margin. This season's regular-season record; the last five reach back into
 // last season when this one is young. Not a model input.
 const RESULT_WORD = { W: "Win", L: "Loss", T: "Tie" };
+// A game's day as "Dec 13" (the payload's date is the schedule's own day),
+// and the mark before an opponent: @ away, vs at a neutral site.
+const shortDay = (iso) => {
+  const t = new Date(`${iso}T12:00:00Z`);
+  return Number.isNaN(t.getTime()) ? String(iso || "")
+    : t.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+};
+const awayMark = (b) => (b.neutral ? "vs " : b.home === false ? "@" : "");
 const RESULT_CLASS = { W: "w", L: "l", T: "t" };
 const FORM_LEGEND = `Under each team: this season's record, then its last five games,
   newest first - a filled teal circle a win, an orange ring a loss, grey a tie. The number is the
@@ -522,17 +530,33 @@ function formLine(form) {
   return `<span class="rec num">${esc(text)}</span><span class="last5">${dots}</span>${saidFive(form.last5)}`;
 }
 
-function formDetail(code, form) {
+// A team's last games as a small table, newest first: the date, the
+// opponent (@ away, vs at a neutral site), won or lost, the score (points
+// for-against) and our call before kickoff - favourite or underdog at the
+// chance our system logged (nfl_form.our_call), or the payload's reason
+// when it logged none. Every figure and word is read from the payload; a
+// file written before the calls were shows no call column.
+const CALL_WORD = (b) => (b.our_favourite === "even" ? "even" : b.our_favourite ? "favourite" : "underdog");
+function ourCall(b) {
+  if (b.our_prob == null) return `<span class="mini">${esc(b.our_reason || "")}</span>`;
+  return `${esc(CALL_WORD(b))} <span class="num">${pct(b.our_prob, 1)}</span>`;
+}
+function formDetail(code, form, season = null) {
   if (!form || !form.last5 || !form.last5.length) return "";
-  const items = form.last5.map((b) => {
+  const calls = form.last5.some((b) => "our_prob" in b);
+  const rows = form.last5.map((b) => {
     const cls = RESULT_CLASS[b.result] || "t";
-    const where = b.home || b.neutral ? "vs" : "at";
-    return `<li><span class="res ${cls}" aria-hidden="true">${esc(b.code)}</span>
-      <span><b>${esc(RESULT_WORD[b.result] || b.result)} ${esc(b.score)}</b> ${where} ${esc(b.opponent)}
-      <span class="mini"><br>${esc(weekName(b))} ${esc(b.season)} · ${esc(b.date)}</span></span></li>`;
+    const year = season != null && b.season !== season ? `<span class="mini">${esc(String(b.date).slice(0, 4))}</span>` : "";
+    const stage = b.game_type && b.game_type !== "REG" ? `<span class="mini">${esc(b.game_type)}</span>` : "";
+    return `<tr><td>${esc(shortDay(b.date))}${year}${stage}</td><td>${awayMark(b)}${esc(b.opponent)}</td>
+      <td><span class="res ${cls}" title="${esc(gameTip(b))}">${esc(b.result)}</span></td>
+      <td class="n">${esc(b.score)}</td>${calls ? `<td class="call">${ourCall(b)}</td>` : ""}</tr>`;
   }).join("");
   const po = form.playoffs ? ` · playoffs ${form.playoffs.wins}-${form.playoffs.losses}` : "";
-  return `<div class="panel"><div class="eyebrow">${esc(code)} · last 5${esc(po)}</div><ul class="list">${items}</ul></div>`;
+  const n = form.last5.length;
+  return `<div class="panel"><div class="eyebrow">${esc(code)} · last ${esc(n)}${esc(po)}</div>
+    <table class="tight f5"><thead><tr><th>Date</th><th>Opp</th><th>W/L</th><th class="n">Score</th>${
+      calls ? "<th>Our call</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 // ---------------------------------------------------------------- week
@@ -739,12 +763,6 @@ function oddsShared(list) {
 // the lists carried them shows nothing.
 const TD_LAST_LEGEND = `Under each player, folded: his last games before this one, newest first, for any team,
   playoffs included - carries/targets (receptions under them), rushing + receiving yards and touchdowns.`;
-const shortDay = (iso) => {
-  const t = new Date(`${iso}T12:00:00Z`);
-  return Number.isNaN(t.getTime()) ? String(iso || "")
-    : t.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
-};
-const awayMark = (b) => (b.neutral ? "vs " : b.home === false ? "@" : "");
 function tdLast(p, ctx = {}) {
   const rows = p.last5;
   if (!Array.isArray(rows)) return "";
@@ -1439,7 +1457,7 @@ function gameRow(g, d) {
         <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(kv.filter(([k]) => !LEAD.includes(k)))}</dl></div></details>
     </div>`;
   const kp = keyPlayers(g.away, g.away_players) + keyPlayers(g.home, g.home_players);
-  const forms = formDetail(g.away, g.away_form) + formDetail(g.home, g.home_form);
+  const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
 
   return `<details class="match" data-status="${esc(ph)}">
     <summary>

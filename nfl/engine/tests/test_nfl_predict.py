@@ -334,6 +334,24 @@ def test_every_listed_td_player_carries_his_last_five_before_kickoff_never_logge
             assert all("last5" not in p for p in entry.get(side) or [])
 
 
+def test_each_teams_last_five_carry_our_call_only_from_the_log(run_output):
+    """The test run starts from an empty log: every game in a team's last
+    five predates it, so none carries a chance - the reason, and nothing
+    borrowed from the market or the model."""
+    import nfl_form as nform
+    out, _, _ = run_output
+    week = json.loads((out / "week.json").read_text())
+    seen = 0
+    for g in week["games"]:
+        for side in ("home", "away"):
+            for b in g[f"{side}_form"]["last5"]:
+                assert b["game_id"] and b["date"] < g["kickoff"][:10]
+                assert (b["our_prob"], b["our_favourite"], b["logged_at"]) == (None, None, None)
+                assert b["our_reason"] == nform.NOT_LOGGED
+                seen += 1
+    assert seen
+
+
 def test_touchdown_picks_are_graded_from_the_box_score():
     log = {"schema": 1, "picks": {"g": {"final": {"home": 24, "away": 17},
                                         "home_td": [{"gsis_id": "a", "name": "A"}, {"gsis_id": "b", "name": "B"},

@@ -170,3 +170,98 @@ def test_every_listed_player_gets_his_last_five_on_a_copy_of_the_lists():
     assert game["home_td_all"][2]["last5_reason"] == "no NFL games on file"
     assert game["away_td"] == [] and game["away_td_all"] is None
     assert game["home_td_last5_missing"] == [] and game["away_td_last5_missing"] == []
+
+
+# ---------------------------------------------------------------- our call before each game
+
+def _picks():
+    """The pick log's entries for KC's games in _games(): keyed by the
+    schedule's own game_id, holding the home side's chance."""
+    return {
+        # KC away at LAC: logged hours before kickoff.
+        "2026_01_KC_LAC": {"home": "LAC", "away": "KC", "home_prob": 0.62, "pick": "LAC",
+                           "last_logged": "2026-09-09T20:00:00Z"},
+        # KC at home, a coin flip; logged one second before kickoff.
+        "2026_02_BUF_KC": {"home": "KC", "away": "BUF", "home_prob": 0.5, "pick": "KC",
+                           "last_logged": "2026-09-20T16:59:59Z"},
+        # Logged at kickoff itself: not before it.
+        "2026_03_KC_DEN": {"home": "DEN", "away": "KC", "home_prob": 0.3, "pick": "KC",
+                           "last_logged": "2026-09-27T20:25:00Z"},
+        # The game the form is for: never in its own last five.
+        "2026_04_LV_KC": {"home": "KC", "away": "LV", "home_prob": 0.8, "pick": "KC",
+                          "last_logged": "2026-10-04T12:00:00Z"},
+    }
+
+
+def test_each_of_the_last_five_carries_our_call_before_kickoff():
+    f = nform.form(_games(), "KC", pd.Timestamp("2026-10-04 17:00"), 2026, picks=_picks())
+    by_id = {b["game_id"]: b for b in f["last5"]}
+    assert list(by_id) == ["2026_03_KC_DEN", "2026_02_BUF_KC", "2026_01_KC_LAC", "2025_20_KC_BUF"]
+    away = by_id["2026_01_KC_LAC"]
+    assert away["home"] is False
+    assert (away["our_prob"], away["our_favourite"], away["our_reason"]) == (0.38, False, None)
+    assert away["logged_at"] == "2026-09-09T20:00:00Z"
+    even = by_id["2026_02_BUF_KC"]
+    assert (even["our_prob"], even["our_favourite"], even["our_reason"]) == (0.5, "even", None)
+    # Last season's playoff game predates the log: not logged, never filled in.
+    old = by_id["2025_20_KC_BUF"]
+    assert (old["our_prob"], old["our_favourite"], old["logged_at"], old["our_reason"]) == (
+        None, None, None, nform.NOT_LOGGED)
+    # Without the log (the Teams payload) no call is attached at all.
+    assert not any("our_prob" in b for b in nform.form(_games(), "KC", pd.Timestamp("2026-10-04 17:00"),
+                                                         2026)["last5"])
+
+
+def test_a_call_logged_at_or_after_kickoff_is_treated_as_not_logged():
+    f = nform.form(_games(), "KC", pd.Timestamp("2026-10-04 17:00"), 2026, picks=_picks())
+    late = next(b for b in f["last5"] if b["game_id"] == "2026_03_KC_DEN")
+    assert (late["our_prob"], late["our_favourite"], late["logged_at"], late["our_reason"]) == (
+        None, None, None, nform.LOGGED_LATE)
+    after = nform.our_call({"g": {"home": "KC", "away": "LV", "home_prob": 0.7,
+                                  "last_logged": "2026-10-04T17:00:01Z"}}, "g", "KC", pd.Timestamp("2026-10-04 17:00"))
+    assert after["our_reason"] == nform.LOGGED_LATE and after["our_prob"] is None
+    undated = nform.our_call({"g": {"home": "KC", "away": "LV", "home_prob": 0.7}}, "g", "KC",
+                             pd.Timestamp("2026-10-04 17:00"))
+    assert undated["our_reason"] == nform.LOGGED_LATE and undated["our_prob"] is None
+
+
+def test_the_away_side_reads_one_minus_the_logged_home_chance():
+    picks = _picks()
+    kick = pd.Timestamp("2026-09-10 00:15")
+    lac = nform.our_call(picks, "2026_01_KC_LAC", "LAC", kick)
+    kc = nform.our_call(picks, "2026_01_KC_LAC", "KC", kick)
+    assert (lac["our_prob"], lac["our_favourite"]) == (0.62, True)
+    assert (kc["our_prob"], kc["our_favourite"]) == (0.38, False)
+    assert lac["our_prob"] + kc["our_prob"] == 1.0
+    # Just either side of a half: the favourite flips with the side, never both.
+    for hp in (0.500001, 0.499999, 0.852641):
+        p = {"g": dict(picks["2026_01_KC_LAC"], home_prob=hp)}
+        h, a = nform.our_call(p, "g", "LAC", kick), nform.our_call(p, "g", "KC", kick)
+        assert h["our_favourite"] is (hp > 0.5) and a["our_favourite"] is (hp < 0.5)
+        assert h["our_prob"] == hp and a["our_prob"] == round(1 - hp, 6)
+    # From the form, on the schedule's own sides.
+    f = nform.form(_games(), "LAC", pd.Timestamp("2026-10-01"), 2026, picks=picks)
+    assert [(b["game_id"], b["home"], b["our_prob"]) for b in f["last5"]] == [("2026_01_KC_LAC", True, 0.62)]
+
+
+def test_a_game_missing_from_the_log_or_without_a_chance_is_not_logged():
+    kick = pd.Timestamp("2026-09-10 00:15")
+    picks = _picks()
+    assert nform.our_call(picks, "2026_01_NE_MIA", "NE", kick)["our_reason"] == nform.NOT_LOGGED
+    assert nform.our_call({}, "2026_01_KC_LAC", "KC", kick)["our_reason"] == nform.NOT_LOGGED
+    assert nform.our_call(None, "2026_01_KC_LAC", "KC", kick)["our_reason"] == nform.NOT_LOGGED
+    blank = {"2026_01_KC_LAC": dict(picks["2026_01_KC_LAC"], home_prob=None)}
+    assert nform.our_call(blank, "2026_01_KC_LAC", "KC", kick)["our_reason"] == nform.NOT_LOGGED
+    # An entry that is not this team's game is not its call.
+    assert nform.our_call(picks, "2026_01_KC_LAC", "DEN", kick)["our_reason"] == nform.NOT_LOGGED
+
+
+def test_the_call_is_read_by_the_schedules_zero_padded_game_id():
+    """The log is keyed by the schedule's game_id ("2026_01_KC_LAC"): a key
+    built without the zero (or a week-1 key for week 10) is never read."""
+    picks = {"2026_1_KC_LAC": dict(_picks()["2026_01_KC_LAC"])}
+    f = nform.form(_games(), "KC", pd.Timestamp("2026-09-15"), 2026, picks=picks)
+    assert f["last5"][0]["game_id"] == "2026_01_KC_LAC"
+    assert f["last5"][0]["our_reason"] == nform.NOT_LOGGED
+    f = nform.form(_games(), "KC", pd.Timestamp("2026-09-15"), 2026, picks=_picks())
+    assert f["last5"][0]["our_prob"] == 0.38

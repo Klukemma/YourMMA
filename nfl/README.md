@@ -27,6 +27,14 @@ both periods.
 
 Every game card also carries:
 
+- **Each team's last five games, with our call.** A small table per team: the date, the opponent
+  (@ away), won or lost, the score (points for and against) and our system's call before that
+  game's kickoff - favourite or underdog at the win chance logged in
+  `nfl/data/prediction_history.json` (`home_prob`, or one minus it for the away side), read by the
+  schedule's own game id (`nfl_form.our_call`). A game with no logged chance (logging began in 2026
+  week 6) says "not logged", and one whose last log line is not strictly before kickoff says
+  "logged after kickoff"; neither is filled from anywhere else. The record and the dots beside
+  each team's name are unchanged.
 - **Most valuable players**, for each team. Offence is ranked by expected points added (EPA)
   this season, the points a player's plays added above an average play in the same situation.
   Before week 5, last season's per-game rate fills in. Defenders are ranked by the plays they
@@ -248,7 +256,8 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
     nfl/engine/nfl_model.py       winner / margin / total models, market blend, walk-forward
     nfl/engine/nfl_backtest.py    protocol, metrics, confidence bands, value gate
     nfl/engine/nfl_odds.py        the-odds-api (ODDS_API_KEY) with cache; schedule lines as fallback
-    nfl/engine/nfl_form.py        record and last five beside each team
+    nfl/engine/nfl_form.py        record and last five beside each team (with our call before each
+                                  game) and beside each touchdown player
     nfl/engine/nfl_players.py     most valuable players and whether they play
     nfl/engine/nfl_td.py          anytime-touchdown model, walk-forward and live
     nfl/engine/nfl_props.py       passing/rushing/receiving yard projections

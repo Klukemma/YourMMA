@@ -13,6 +13,18 @@ and last five - and never a model input.
 POINT IN TIME. Only games that kicked off strictly before `before` count, so
 a game's own result can never appear beside it.
 
+OUR CALL. With the pick log (`picks`, prediction_history.json's "picks",
+keyed by the schedule's own game_id), each of the last five also carries
+our system's call before that game (our_call): `our_prob`, this team's
+win probability as logged before kickoff (the log's home_prob, or
+1 - home_prob for the away side), `our_favourite` (True above one half,
+False below, "even" at exactly one half) and `logged_at`. A game with no
+logged probability - before logging began (2026 week 6), an earlier
+season, or missing - has our_prob None and `our_reason` "not logged"; one
+whose last log line is not strictly before the schedule's kickoff (or has
+no time on it, so cannot be shown to be) is treated the same, with "logged
+after kickoff". Nothing is filled from anywhere else.
+
 PLAYERS. Beside every player in a game's touchdown lists, his own last five
 games before its kickoff (PlayerHistory, attach_player_last5): the date, the
 opponent, home or away, his carries, targets and receptions, rushing +
@@ -53,9 +65,36 @@ def _result(r):
     return "W" if r["scored"] > r["allowed"] else "L" if r["scored"] < r["allowed"] else "T"
 
 
-def form(games, team, before, season, n=5):
-    """{record, playoffs, last5} for `team` as of `before` (a UTC kickoff)."""
-    before = pd.Timestamp(before)
+NOT_LOGGED = "not logged"
+LOGGED_LATE = "logged after kickoff"
+
+
+def our_call(picks, game_id, team, kickoff):
+    """`team`'s side of our pre-kickoff call on one game: {our_prob,
+    our_favourite, logged_at, our_reason} - our_reason None when there is a
+    call, else why not (NOT_LOGGED, LOGGED_LATE) with the rest None."""
+    entry = (picks or {}).get(game_id)
+    none = {"our_prob": None, "our_favourite": None, "logged_at": None}
+    home_prob = entry.get("home_prob") if entry else None
+    if home_prob is None or team not in (entry.get("home"), entry.get("away")):
+        return dict(none, our_reason=NOT_LOGGED)
+    logged_at = entry.get("last_logged")
+    if not logged_at or _naive(logged_at) >= _naive(kickoff):
+        return dict(none, our_reason=LOGGED_LATE)
+    home_prob = float(home_prob)
+    if team == entry["home"]:
+        prob, fav = home_prob, home_prob > 0.5
+    else:
+        prob, fav = round(1.0 - home_prob, 6), home_prob < 0.5
+    return {"our_prob": prob, "our_favourite": "even" if home_prob == 0.5 else fav,
+            "logged_at": logged_at, "our_reason": None}
+
+
+def form(games, team, before, season, n=5, picks=None):
+    """{record, playoffs, last5} for `team` as of `before` (a UTC kickoff).
+    With `picks` (the pick log's), each of the last five carries our call
+    on it (our_call)."""
+    before = _naive(before)
     past = [r for r in team_games(games, team) if r["kickoff"] < before]
     regular = [r for r in past if r["season"] == season and r["game_type"] == "REG"]
     post = [r for r in past if r["season"] == season and r["game_type"] != "REG"]
@@ -79,6 +118,9 @@ def form(games, team, before, season, n=5):
             "game_type": r["game_type"],
             "date": nd.eastern_day(r["kickoff"]),
         })
+        if picks is not None:
+            last[-1]["game_id"] = r["game_id"]
+            last[-1].update(our_call(picks, r["game_id"], team, r["kickoff"]))
     out = {"record": tally(regular), "last5": last}
     if post:
         out["playoffs"] = tally(post)

@@ -66,7 +66,7 @@ def test_the_app_has_its_own_storage_key_and_no_module_syntax():
 def test_every_team_row_shows_the_record_and_last_five():
     js = (APP / "app.js").read_text()
     assert "formLine(g[`${side}_form`])" in js
-    assert "formDetail(g.away, g.away_form)" in js and "formDetail(g.home, g.home_form)" in js
+    assert "formDetail(g.away, g.away_form, g.season)" in js and "formDetail(g.home, g.home_form, g.season)" in js
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
@@ -876,6 +876,77 @@ def test_each_scorers_last_games_are_folded_under_him_from_the_payload(tmp_path)
     final = next(g for g in week["games"] if g["game_id"] == "2026_06_LV_KC")
     first = next(p for p in final["home_td_all"] if p["gsis_id"] == "kc1")
     assert [b["date"] for b in first["last5"]][0] == "2026-10-04" and first["last5_reason"] == "4 NFL games on file"
+
+
+def _form_week():
+    """_odds_week() with each team's last games and our call before each,
+    as nfl_predict.run builds them (nfl_form.form with the pick log): KC won
+    at home as our favourite, lost at DEN as our favourite (the away side,
+    1 - DEN's chance) and won a playoff game last season before the log
+    began; LV lost at KC as our underdog and won at NE with a line logged
+    after kickoff."""
+    import nfl_form as nform
+    week, _ = _odds_week()
+    games = pd.DataFrame([
+        ("2025_19_HOU_KC", 2025, 19, "WC", "2026-01-11 01:00", "KC", "HOU", 24, 10),
+        ("2026_04_KC_DEN", 2026, 4, "REG", "2026-10-04 17:00", "DEN", "KC", 30, 20),
+        ("2026_04_LV_NE", 2026, 4, "REG", "2026-10-04 20:25", "NE", "LV", 13, 21),
+        ("2026_05_LV_KC", 2026, 5, "REG", "2026-10-11 17:00", "KC", "LV", 27, 3),
+    ], columns=["game_id", "season", "week", "game_type", "kickoff", "home", "away", "home_score", "away_score"])
+    games["kickoff"] = pd.to_datetime(games["kickoff"])
+    games["played"], games["neutral"] = True, 0
+    picks = {
+        "2026_05_LV_KC": {"home": "KC", "away": "LV", "home_prob": 0.7, "last_logged": "2026-10-11T12:00:00Z"},
+        "2026_04_KC_DEN": {"home": "DEN", "away": "KC", "home_prob": 0.45, "last_logged": "2026-10-04T12:00:00Z"},
+        "2026_04_LV_NE": {"home": "NE", "away": "LV", "home_prob": 0.6, "last_logged": "2026-10-04T21:00:00Z"},
+    }
+    for g in week["games"]:
+        kick = pd.Timestamp(g["kickoff"])
+        for side in ("home", "away"):
+            g[f"{side}_form"] = nform.form(games, g[side], kick, g["season"], picks=picks)
+    return json.loads(json.dumps(week))
+
+
+@needs_node
+def test_each_teams_last_games_show_the_result_score_and_our_call_before_kickoff(tmp_path):
+    import nfl_form as nform
+    week = _form_week()
+    page = _render(tmp_path, week)["week"]
+    game = next(g for g in week["games"] if g["game_id"] == "2026_07_LV_KC")
+    expect = {"KC": [("", "W", "27-3", "favourite", 0.7), ("@", "L", "20-30", "favourite", 0.55),
+                     ("", "W", "24-10", None, nform.NOT_LOGGED)],
+              "LV": [("@", "L", "3-27", "underdog", 0.3), ("@", "W", "21-13", None, nform.LOGGED_LATE)]}
+    for side in ("away", "home"):
+        code, form = game[side], game[f"{side}_form"]
+        n = len(form["last5"])
+        panel = page.split(f'<div class="eyebrow">{code} · last {n}</div>')[1].split("</table>")[0]
+        assert "<th>Our call</th>" in panel
+        trs = panel.split("<tbody>")[1].split("<tr>")[1:]
+        assert len(trs) == n == len(expect[code])
+        for tr, b, (mark, result, score, word, call) in zip(trs, form["last5"], expect[code]):
+            assert (b["result"], b["score"]) == (result, score)
+            assert f"<td>{_esc(_short_day(b['date']))}" in tr and f"<td>{mark}{b['opponent']}</td>" in tr
+            assert f'<span class="res {result.lower()}"' in tr and f">{result}</span>" in tr
+            assert f'<td class="n">{score}</td>' in tr
+            if word:
+                assert b["our_prob"] == pytest.approx(call)
+                assert f'<td class="call">{word} <span class="num">{_pct(b["our_prob"], 1)}</span></td>' in tr
+            else:
+                assert b["our_prob"] is None
+                assert f'<td class="call"><span class="mini">{call}</span></td>' in tr
+    # Last season's playoff game says its year and its round, from the payload.
+    old = page.split(f'<div class="eyebrow">KC · last 3</div>')[1].split("</table>")[0].split("<tr>")[-1]
+    assert '<span class="mini">2026</span><span class="mini">WC</span>' in old
+    # The record and the dots are still on the card.
+    assert '<span class="rec num">' in page and '<span class="last5">' in page
+    # A file written before the calls were draws the table without the column.
+    for g in week["games"]:
+        for side in ("home", "away"):
+            for b in g[f"{side}_form"]["last5"]:
+                for k in ("our_prob", "our_favourite", "logged_at", "our_reason", "game_id"):
+                    b.pop(k)
+    old_page = _render(tmp_path, week)["week"]
+    assert "Our call" not in old_page and '<table class="tight f5">' in old_page
 
 
 @needs_node
