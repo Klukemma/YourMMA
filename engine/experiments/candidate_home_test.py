@@ -55,6 +55,28 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in candidate_home_test_plan.sha256 and main()
 refuses to run if it moves.
 
+  * Registered 03fb67f, 2026-12-20T16:03:49Z (sha256 f751fbe66fd2...),
+    committed and pushed before the run. The coverage was measured before
+    registration (it reads no outcome): both corners' home known on 61.43%
+    of fights since 2015.
+  * The run, once, 2026-12-20 (candidate_home_test.json,
+    candidate_home_test_rows.csv.gz): 2,088 held-out fights, 1,005 priced,
+    49 s. A6's eight r_/b_ columns met the contract and passed the
+    truncation check (0 of 7,721 rows before 2025-01-01 differ). The
+    baseline reproduced the registered run's to 5.0e-7 at most.
+  * A6 FAILS rule (a): its model-only log-loss interval crosses zero, its
+    upper end just above it. Rule (b) passes, and the blend interval lies
+    wholly below zero. VERDICT: nothing passes, nothing ships, and by the
+    plan no confirmation test follows.
+  * Read with the caveat, the secondaries point at the home base rather
+    than at home advantage. The model-only gain is largest in 2023-2024,
+    smaller in 2025, and reversed in 2026, the year nearest the read date,
+    where the blend gain is also gone. A real home effect has no reason to
+    fade toward the day the article was read; a home base that encodes
+    where a fighter's career took them afterwards does. This is an
+    observation, not a test. A clean test is prospective: fights after the
+    read date, registered separately.
+
     python engine/experiments/candidate_home_test.py
 """
 
