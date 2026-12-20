@@ -212,18 +212,63 @@ to run if it moves.
     python engine/experiments/candidate_features.py
 """
 
+import argparse
 import hashlib
+import importlib
+import importlib.util
+import io
 import json
+import subprocess
 import sys
+import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
 ENGINE = Path(__file__).resolve().parents[1]
+REPO = ENGINE.parent
 sys.path.insert(0, str(ENGINE))
 
 PLAN_FILE = Path(__file__).with_name("candidate_features_plan.sha256")
 PLAN_START = "PRE-REGISTERED PLAN"
 PLAN_END = "POST-REGISTRATION NOTES"
+
+OUT = Path(__file__).with_suffix(".json")
+ROWS_OUT = Path(__file__).with_name("candidate_features_rows.csv.gz")
+
+# (path in the repository, sha256, a commit holding those bytes)
+INPUTS = {
+    "archive": ("engine/data/UFC_with_mmr_rebuilt_dedup.csv",
+                "e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66",
+                "d3bca7412257dbbc31faf393d41e84652f01bd5b"),
+    "odds": ("engine/data/odds.csv",
+             "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+             "32b2f487529b60edf5cc425309b97fdb11cbf86d"),
+    "rounds": ("engine/data/ufc_rounds.csv.gz",
+               "d027b904bb9e8686c56f09c0ab7c73e2a810828fb59b1a66910e31729b57da0d",
+               "32b2f487529b60edf5cc425309b97fdb11cbf86d"),
+}
+FIRST_YEAR = 2023
+HELD_OUT_YEARS = (2023, 2024, 2025, 2026)
+HELD_OUT_FIGHTS = 2088
+PRICED_FIGHTS = 1005
+N_BASE = 126
+FAMILY = 7
+ALPHA = 0.05 / FAMILY
+DRAWS = 4000
+BOOT_SEED = 0
+MODEL_SEED = 42
+BLEND_MARGIN = 0.002
+TRUNCATION_CUTOFF = "2025-01-01"
+RTOL, ATOL = 1e-9, 1e-12
+SINGLE_ARMS = ("A1", "A2", "A3", "A4", "A5", "A6")
+ARMS = SINGLE_ARMS + ("ALL",)
+CONTRACT_MODULES = {"A5": ("candidate_debut", "a5"), "A6": ("candidate_home", "a6")}
+ACTIVITY_HOOK = ("candidate_debut", "activity_columns")
+DRY_RUN_LABEL_SEED = 20261220
 
 
 # --------------------------------------------------------------------------
@@ -259,3 +304,618 @@ def check_plan(path=PLAN_FILE, doc=None):
                       "if the section changes"}
     path.write_text(json.dumps(stored, indent=1) + "\n")
     return stored
+
+
+# --------------------------------------------------------------------------
+# the registered inputs
+# --------------------------------------------------------------------------
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def registered_bytes(key, repo=REPO):
+    """The registered bytes of INPUTS[key]: the working copy when it still
+    hashes to the registered sha256, else the blob at the registered commit.
+    Refuses anything else."""
+    rel, sha, commit = INPUTS[key]
+    try:
+        data = (repo / rel).read_bytes()
+    except OSError:
+        data = b""
+    if sha256_bytes(data) == sha:
+        return data, "working copy"
+    git = subprocess.run(["git", "-C", str(repo), "show", f"{commit}:{rel}"],
+                         capture_output=True)
+    if git.returncode == 0 and sha256_bytes(git.stdout) == sha:
+        return git.stdout, f"git {commit[:12]}"
+    raise SystemExit(f"{rel} is not the registered input (sha256 {sha[:12]}), and "
+                     f"commit {commit[:12]} could not supply it")
+
+
+def load_inputs(workdir):
+    """Archive and rounds as DataFrames, odds.csv as a path (model_compare
+    reads it from a file), each from its registered bytes."""
+    archive, a_src = registered_bytes("archive")
+    rounds, r_src = registered_bytes("rounds")
+    odds, o_src = registered_bytes("odds")
+    odds_path = REPO / INPUTS["odds"][0]
+    if o_src != "working copy":
+        odds_path = Path(workdir) / "odds.csv"
+        odds_path.write_bytes(odds)
+    return {"raw": pd.read_csv(io.BytesIO(archive), low_memory=False),
+            "rounds": pd.read_csv(io.BytesIO(rounds), compression="gzip", low_memory=False),
+            "odds_path": odds_path,
+            "sources": {"archive": a_src, "rounds": r_src, "odds": o_src}}
+
+
+# --------------------------------------------------------------------------
+# the modules that supply columns
+# --------------------------------------------------------------------------
+
+def frame_sha256(frame):
+    h = hashlib.sha256()
+    h.update(json.dumps(list(map(str, frame.columns))).encode())
+    h.update(np.ascontiguousarray(frame.to_numpy(float)).tobytes())
+    return h.hexdigest()
+
+
+def contract_problem(cols, archive, required=None):
+    """Why a module's frame breaks the contract, or None."""
+    import candidate_features_build as cb
+    if not isinstance(cols, pd.DataFrame):
+        return f"columns() returned {type(cols).__name__}, not a DataFrame"
+    if len(cols) != len(archive) or not cols.index.equals(archive.index):
+        return "not aligned to the archive's rows (length or index differs)"
+    if not len(cols.columns):
+        return "no columns"
+    try:
+        cb.pairs(cols)
+    except ValueError as exc:
+        return str(exc)
+    missing = [c for c in (required or ()) if c not in cols.columns]
+    if missing:
+        return f"missing {missing}"
+    return None
+
+
+def _blocked(module, archive):
+    flag = getattr(module, "BLOCKED", None)
+    if flag:
+        return str(flag)
+    fn = getattr(module, "blocked", None)
+    if callable(fn):
+        try:
+            said = fn()
+        except TypeError:
+            said = fn(archive)
+        if said:
+            return str(said)
+    return None
+
+
+def load_module(name, directory=ENGINE):
+    """The module in `directory`/`name`.py, loaded from that file (so the
+    bytes hashed are the bytes run), or None when the file does not exist."""
+    path = Path(directory) / f"{name}.py"
+    if not path.exists():
+        return None
+    if Path(directory).resolve() == ENGINE.resolve():
+        return importlib.import_module(name)
+    spec = importlib.util.spec_from_file_location(f"_candidate_{name}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def read_module(name, archive, directory=ENGINE):
+    """(status, frame or None, module or None, info) for a contract module:
+    "built", "not built", "blocked" or "contract not met"."""
+    path = Path(directory) / f"{name}.py"
+    info = {"module": f"engine/{name}.py"}
+    if not path.exists():
+        return "not built", None, None, info
+    info["source_sha256"] = sha256_bytes(path.read_bytes())
+    try:
+        module = load_module(name, directory)
+    except Exception as exc:                            # noqa: BLE001
+        info["reason"] = f"import failed: {type(exc).__name__}: {exc}"
+        return "contract not met", None, None, info
+    reason = _blocked(module, archive)
+    if reason:
+        info["reason"] = reason
+        return "blocked", None, module, info
+    try:
+        cols = module.columns(archive.copy())
+    except Exception as exc:                            # noqa: BLE001
+        info["reason"] = f"columns() raised {type(exc).__name__}: {exc}"
+        return ("blocked" if "Blocked" in type(exc).__name__ else "contract not met",
+                None, module, info)
+    if cols is None:
+        info["reason"] = "columns() returned None"
+        return "blocked", None, module, info
+    problem = contract_problem(cols, archive)
+    if problem:
+        info["reason"] = problem
+        return "contract not met", None, module, info
+    cols = cols.apply(pd.to_numeric, errors="coerce").astype(float)
+    info["output_sha256"] = frame_sha256(cols)
+    info["columns"] = list(cols.columns)
+    info["coverage"] = {c: float(cols[c].notna().mean()) for c in cols.columns}
+    return "built", cols, module, info
+
+
+def read_activity_hook(module, archive):
+    """("UFC only" | "UFC and pro", r_/b_pro_bouts_24m frame or None, info,
+    callable or None) from candidate_debut.activity_columns, if it exists."""
+    fn = getattr(module, ACTIVITY_HOOK[1], None) if module is not None else None
+    if not callable(fn):
+        return "UFC only", None, {"reason": "no activity_columns"}, None
+    try:
+        cols = fn(archive.copy())
+    except Exception as exc:                            # noqa: BLE001
+        return "UFC only", None, {"reason": f"activity_columns raised {type(exc).__name__}: {exc}"}, None
+    need = ("r_pro_bouts_24m", "b_pro_bouts_24m")
+    problem = contract_problem(cols, archive, required=need)
+    if problem is None:
+        cols = cols[list(need)].apply(pd.to_numeric, errors="coerce").astype(float)
+        problem = contract_problem(cols, archive, required=need)
+    if problem:
+        return "UFC only", None, {"reason": f"activity_columns: {problem}"}, None
+    return "UFC and pro", cols, {"output_sha256": frame_sha256(cols),
+                                 "coverage": float(cols.notna().all(axis=1).mean())}, fn
+
+
+def truncation_check(fn, archive, full=None, cutoff=TRUNCATION_CUTOFF):
+    """columns() on the archive rows dated before `cutoff` against columns()
+    on the whole archive, on those rows. {"ok": bool, ...}."""
+    dates = pd.to_datetime(archive["date"], errors="coerce")
+    cut = archive[dates < pd.Timestamp(cutoff)]
+    try:
+        full = fn(archive) if full is None else full
+        part = fn(cut.copy())
+    except Exception as exc:                            # noqa: BLE001
+        return {"ok": False, "reason": f"raised {type(exc).__name__}: {exc}"}
+    if not isinstance(part, pd.DataFrame) or not part.index.equals(cut.index):
+        return {"ok": False, "reason": "the truncated archive's frame is not aligned to it"}
+    cols = [c for c in full.columns]
+    if list(part.columns) != cols:
+        return {"ok": False, "reason": "the truncated archive's frame has other columns"}
+    a = full.loc[cut.index, cols].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+    b = part[cols].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+    close = np.isclose(a, b, rtol=RTOL, atol=ATOL, equal_nan=True)
+    bad = [c for c, ok in zip(cols, close.all(axis=0)) if not ok]
+    return {"ok": not bad, "rows": int(len(cut)), "cutoff": cutoff,
+            "cells_differing": int((~close).sum()), "columns_differing": bad}
+
+
+def supply(raw, rounds, verbose=True):
+    """Every module's per-corner columns and its status, before any fit.
+
+    Returns (per_corner, status, info): per_corner maps "A1-A4", "A3_pro",
+    "A5", "A6" to frames on the archive's index; status maps each single
+    arm to "run" or the reason it is not run."""
+    import candidate_features_build as cb
+    per_corner, status, info = {}, {}, {}
+    t0 = time.time()
+    own = cb.columns(raw, rounds=rounds)
+    info["A1-A4"] = {"module": "engine/candidate_features_build.py",
+                     "source_sha256": sha256_bytes((ENGINE / "candidate_features_build.py").read_bytes()),
+                     "output_sha256": frame_sha256(own),
+                     "seconds": round(time.time() - t0, 1),
+                     "truncation": truncation_check(lambda a: cb.columns(a, rounds=rounds), raw, own)}
+    if verbose:
+        print(f"  A1-A4 columns ({info['A1-A4']['seconds']}s); truncation "
+              f"{'ok' if info['A1-A4']['truncation']['ok'] else 'FAILED'}", flush=True)
+    own_ok = info["A1-A4"]["truncation"]["ok"]
+    per_corner["A1-A4"] = own
+    for g in ("A1", "A2", "A3", "A4"):
+        status[g] = "run" if own_ok else "not point in time"
+    modules = {}
+    for g, (name, _) in CONTRACT_MODULES.items():
+        t0 = time.time()
+        st, cols, module, meta = read_module(name, raw)
+        modules[name] = module
+        if st == "built":
+            meta["truncation"] = truncation_check(module.columns, raw, cols)
+            st = "run" if meta["truncation"]["ok"] else "not point in time"
+            if st == "run":
+                per_corner[g] = cols
+        meta["seconds"] = round(time.time() - t0, 1)
+        status[g] = st
+        info[g] = meta
+        if verbose:
+            print(f"  {g} ({name}): {st}" + (f" - {meta['reason']}" if meta.get("reason") else ""),
+                  flush=True)
+    hook_state, hook_cols, hook_info, hook_fn = read_activity_hook(modules.get(ACTIVITY_HOOK[0]), raw)
+    if hook_cols is not None:
+        hook_info["truncation"] = truncation_check(hook_fn, raw, hook_cols)
+        if not hook_info["truncation"]["ok"]:
+            status["A3"] = "not point in time (activity_columns)"
+        else:
+            per_corner["A3_pro"] = hook_cols
+    info["A3_activity"] = {"state": hook_state, **hook_info}
+    if verbose:
+        print(f"  A3 activity: {hook_state}", flush=True)
+    return per_corner, status, info
+
+
+# --------------------------------------------------------------------------
+# the frame
+# --------------------------------------------------------------------------
+
+def on_model_rows(cols, raw, ufc):
+    """`cols` (on the archive's rows) re-indexed to the model frame's rows,
+    by fight_id."""
+    pos = pd.Series(np.arange(len(raw)), index=raw["fight_id"].astype(str).to_numpy())
+    if not pos.index.is_unique:
+        raise RuntimeError("archive fight_id is not unique")
+    take = pos.reindex(ufc["fight_id"].astype(str).to_numpy())
+    if take.isna().any():
+        raise RuntimeError(f"{int(take.isna().sum())} model rows have no archive row")
+    out = cols.iloc[take.to_numpy(int)].copy()
+    out.index = ufc.index
+    return out
+
+
+def group_matrices(per_corner, is_5rnd):
+    """{group: its model features, NaN kept} from per-corner frames that are
+    already on the model's rows."""
+    import candidate_features_build as cb
+    out = {}
+    if "A1-A4" in per_corner:
+        m = cb.matrix(per_corner["A1-A4"], is_5rnd)
+        for g, names in cb.GROUP_FEATURES.items():
+            out[g] = m[names]
+    if "A3_pro" in per_corner and "A3" in out:
+        p = per_corner["A3_pro"]
+        extra = pd.DataFrame({
+            "a3_pro_bouts_24m_diff": p["r_pro_bouts_24m"] - p["b_pro_bouts_24m"],
+            "a3_pro_bouts_24m_known": (p["r_pro_bouts_24m"].notna()
+                                       & p["b_pro_bouts_24m"].notna()).astype(float)},
+            index=p.index)
+        out["A3"] = pd.concat([out["A3"], extra], axis=1)
+    for g, (_, prefix) in CONTRACT_MODULES.items():
+        if g in per_corner:
+            out[g] = cb.contract_matrix(per_corner[g], prefix)
+    return out
+
+
+def frames(raw, per_corner, verbose=True):
+    """symmetry.frames with every candidate column beside the 126: X and
+    X_swap on the valid fights, NaN and +-inf written as 0, and the
+    candidate columns of each group."""
+    import candidate_features_build as cb
+    from experiments import symmetry as sy
+    import corner_swap
+    groups = {}
+
+    def candidate(built, swapped):
+        ufc = built["ufc"]
+        mapped = {k: on_model_rows(v, raw, ufc) for k, v in per_corner.items()}
+        if swapped:
+            mapped = {k: cb.exchange(v) for k, v in mapped.items()}
+        mats = group_matrices(mapped, ufc["is_5rnd"].to_numpy(float))
+        if not swapped:
+            groups.update({g: list(m.columns) for g, m in mats.items()})
+        return pd.concat(list(mats.values()), axis=1) if mats else pd.DataFrame(index=ufc.index)
+
+    def features(built):
+        base = built["X"][built["feature_cols_winner"]]
+        return pd.concat([base, candidate(built, False)], axis=1)
+
+    def swap_features(raw_, built):
+        base = corner_swap.swapped_matrix(raw_, built)[built["feature_cols_winner"]]
+        return pd.concat([base, candidate(built, True)], axis=1)
+
+    fr = sy.frames(raw, features=features, swap_features=swap_features, verbose=verbose)
+    base = list(fr["built"]["feature_cols_winner"])
+    if len(base) != N_BASE:
+        raise SystemExit(f"the shipped winner set has {len(base)} features, the plan {N_BASE}")
+    X = fr["X"].replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    X_swap = fr["X_swap"].replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    if list(X.columns) != list(X_swap.columns):
+        raise RuntimeError("the swapped matrix does not hold the listed matrix's columns")
+    return {"X": X, "X_swap": X_swap, "y": fr["y"], "ufc": fr["ufc"], "base": base,
+            "groups": groups}
+
+
+def arm_columns(frame, status):
+    """{arm: column list} for the baseline and every arm that is run."""
+    base = frame["base"]
+    run = [g for g in SINGLE_ARMS if status.get(g) == "run" and g in frame["groups"]]
+    arms = {"baseline": list(base)}
+    for g in run:
+        arms[g] = base + frame["groups"][g]
+    if run:
+        arms["ALL"] = base + [c for g in run for c in frame["groups"][g]]
+    return arms, run
+
+
+# --------------------------------------------------------------------------
+# the walk-forward and the scoring
+# --------------------------------------------------------------------------
+
+def held_out(frame, odds_path):
+    """The held-out fights' identity columns and the market, before any fit."""
+    from experiments import model_compare as mc
+    ufc = frame["ufc"]
+    years = ufc["date"].dt.year
+    mask = years.isin(HELD_OUT_YEARS).to_numpy()
+    rows = pd.DataFrame({"fight_id": ufc.loc[mask, "fight_id"].astype(str).to_numpy(),
+                         "date": ufc.loc[mask, "date"].to_numpy(),
+                         "year": years[mask].to_numpy(int),
+                         "red_norm": ufc.loc[mask, "r_name"].map(mc.norm_name).to_numpy(),
+                         "blue_norm": ufc.loc[mask, "b_name"].map(mc.norm_name).to_numpy(),
+                         "is_5rnd": ufc.loc[mask, "is_5rnd"].to_numpy(int)})
+    rows["p_market"] = mc.market_probabilities(rows, mc.load_prices(odds_path))
+    return rows
+
+
+def predict(frame, cols, y, *, fitter, predictor, verbose, log, arm, train_tail=None,
+            years=HELD_OUT_YEARS):
+    """model_compare.walk_forward on the arm's paired matrix, first year
+    FIRST_YEAR; the held-out years' rows."""
+    from experiments import model_compare as mc
+    X = mc.paired(frame["X"][cols], frame["X_swap"][cols])
+
+    def fit(Xf, yf, dates):
+        if train_tail:
+            Xf, yf, dates = Xf[-train_tail:], yf[-train_tail:], pd.Series(dates).iloc[-train_tail:]
+        t0 = time.time()
+        models = fitter(Xf, yf, dates)
+        log.append({"arm": arm, "trained_through": str(pd.Series(dates).max().date()),
+                    "train_rows": int(len(Xf)), "seconds": round(time.time() - t0, 1),
+                    "xgb_best_iteration": models.get("xgb_best_iteration")})
+        return models
+
+    ufc = frame["ufc"]
+    if years != HELD_OUT_YEARS:                      # dry run: drop later years
+        keep = (ufc["date"].dt.year <= max(years)).to_numpy()
+        X, y, ufc = X.loc[keep].reset_index(drop=True), np.asarray(y)[keep], \
+            ufc.loc[keep].reset_index(drop=True)
+    out = mc.walk_forward(X, y, ufc, fitter=fit, predictor=predictor,
+                          first_year=min(years), verbose=verbose)
+    return out[out["year"].isin(years)].reset_index(drop=True)
+
+
+def blend(p_model, p_market):
+    import market_blend
+    return np.array([market_blend.blend(m, k) for m, k in zip(p_model, p_market)])
+
+
+def compare(rows, arm, mask=None):
+    from experiments import model_compare as mc
+    r = rows if mask is None else rows[mask]
+    return mc.compare(r["y"], r["p_baseline"], r[f"p_{arm}"], r["event"],
+                      red=r["red"], blue=r["blue"], alpha=ALPHA, draws=DRAWS,
+                      seed=BOOT_SEED, label_base="baseline", label_cand="arm")
+
+
+def compare_blend(rows, arm, mask=None):
+    from experiments import model_compare as mc
+    r = rows[np.isfinite(rows["p_market"])]
+    if mask is not None:
+        r = r[mask[np.isfinite(rows["p_market"])]]
+    if r["event"].nunique() < 2:
+        return None
+    return mc.compare(r["y"], blend(r["p_baseline"], r["p_market"]),
+                      blend(r[f"p_{arm}"], r["p_market"]), r["event"],
+                      red=r["red"], blue=r["blue"], alpha=ALPHA, draws=DRAWS,
+                      seed=BOOT_SEED, label_base="baseline", label_cand="arm")
+
+
+def passes(model, blended):
+    """The registered rule: (a) model-only upper bound < 0; (b) blend mean
+    <= 0 and blend upper bound <= +BLEND_MARGIN. Bounds are the wider of the
+    event and fighter intervals (model_compare.compare's low/high)."""
+    m = model["delta"]["log_loss"]
+    a = bool(m["high"] < 0)
+    if blended is None:
+        return {"a": a, "b": False, "pass": False}
+    b_ = blended["delta"]["log_loss"]
+    b = bool(b_["mean"] <= 0 and b_["high"] <= BLEND_MARGIN)
+    return {"a": a, "b": b, "pass": a and b}
+
+
+def select(results):
+    """The registered selection: ALL if it passes and its model-only delta
+    mean beats the best passing single arm's (or no single arm passes),
+    else the best passing single arm; the other passers go to a confirm
+    test."""
+    mean = {a: r["model"]["delta"]["log_loss"]["mean"] for a, r in results.items()}
+    passed = [a for a in ARMS if a in results and results[a]["rule"]["pass"]]
+    singles = [a for a in passed if a != "ALL"]
+    best = min(singles, key=lambda a: mean[a]) if singles else None
+    if "ALL" in passed and (best is None or mean["ALL"] < mean[best]):
+        ship = "ALL"
+    else:
+        ship = best
+    return {"ship": ship, "passed": passed, "confirm_later": [a for a in passed if a != ship]}
+
+
+def secondaries(rows, arm):
+    out = {"by_year": {}}
+    for year in HELD_OUT_YEARS:
+        m = (rows["year"] == year).to_numpy()
+        if m.sum() and rows.loc[m, "event"].nunique() >= 2:
+            out["by_year"][str(year)] = {"model": compare(rows, arm, m),
+                                         "blend": compare_blend(rows, arm, m)}
+    debut = ((rows["red_prior_bouts"] == 0) | (rows["blue_prior_bouts"] == 0)).to_numpy()
+    five = (rows["is_5rnd"] == 1).to_numpy()
+    for name, m in (("debutant", debut), ("five_round", five)):
+        out[name] = {"fights": int(m.sum()),
+                     "model": compare(rows, arm, m) if rows.loc[m, "event"].nunique() >= 2 else None,
+                     "blend": compare_blend(rows, arm, m)}
+    return out
+
+
+def coverage(frame, rows, groups):
+    """Share of held-out fights whose known flags are on, per group."""
+    X = frame["X"]
+    ids = frame["ufc"]["fight_id"].astype(str)
+    held = ids.isin(set(rows["fight_id"])).to_numpy()
+    return {g: {c: float(X.loc[held, c].mean()) for c in cols if c.endswith("_known")}
+            for g, cols in groups.items()}
+
+
+# --------------------------------------------------------------------------
+# the run
+# --------------------------------------------------------------------------
+
+def run(*, dry_run=False, arms=None, years=HELD_OUT_YEARS, train_tail=None, verbose=True):
+    """The registered run (dry_run=False), or a dry run on SHUFFLED labels
+    that may be cut to some arms, some years and the last `train_tail`
+    training fights. Returns (result dict, per-fight rows)."""
+    from experiments import model_compare as mc
+    timing = {}
+    t_all = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        t0 = time.time()
+        inputs = load_inputs(tmp)
+        raw, rounds = inputs["raw"], inputs["rounds"]
+        per_corner, status, supply_info = supply(raw, rounds, verbose)
+        timing["supply"] = round(time.time() - t0, 1)
+        t0 = time.time()
+        frame = frames(raw, per_corner, verbose)
+        timing["frames"] = round(time.time() - t0, 1)
+        arm_cols, run_groups = arm_columns(frame, status)
+        if arms is not None:
+            arm_cols = {k: v for k, v in arm_cols.items() if k == "baseline" or k in arms}
+        rows = held_out(frame, inputs["odds_path"])
+        priced = int(np.isfinite(rows["p_market"]).sum())
+        if not dry_run and (len(rows) != HELD_OUT_FIGHTS or priced != PRICED_FIGHTS):
+            raise SystemExit(f"held out {len(rows)} fights, {priced} priced; the plan registered "
+                             f"{HELD_OUT_FIGHTS} and {PRICED_FIGHTS}")
+        y = frame["y"]
+        if dry_run:
+            y = np.random.default_rng(DRY_RUN_LABEL_SEED).permutation(y)
+        log, preds = [], {}
+        t0 = time.time()
+        for arm, cols in arm_cols.items():
+            if verbose:
+                print(f"\n  {arm}: {len(cols)} features", flush=True)
+            preds[arm] = predict(frame, cols, y, fitter=mc.fit_symmetric,
+                                 predictor=mc.predict_symmetric, verbose=verbose, log=log,
+                                 arm=arm, train_tail=train_tail, years=tuple(years))
+        timing["fits"] = round(time.time() - t0, 1)
+
+    base = preds["baseline"]
+    for arm, out in preds.items():
+        if not np.array_equal(out["fight_id"].astype(str).to_numpy(),
+                              base["fight_id"].astype(str).to_numpy()):
+            raise RuntimeError(f"arm {arm} was not scored on the baseline's fights")
+    scored = base[["fight_id", "date", "year", "event", "red", "blue", "red_prior_bouts",
+                   "blue_prior_bouts", "y", "train_rows"]].copy()
+    scored["fight_id"] = scored["fight_id"].astype(str)
+    scored = scored.merge(rows[["fight_id", "p_market", "is_5rnd"]], on="fight_id",
+                          how="left", validate="one_to_one")
+    for arm, out in preds.items():
+        scored[f"p_{arm}"] = out["p_model"].to_numpy(float)
+
+    t0 = time.time()
+    results = {}
+    for arm in arm_cols:
+        if arm == "baseline":
+            continue
+        model = compare(scored, arm)
+        blended = compare_blend(scored, arm)
+        results[arm] = {"model": model, "blend": blended, "rule": passes(model, blended),
+                        "secondary": secondaries(scored, arm)}
+    timing["scoring"] = round(time.time() - t0, 1)
+    timing["total"] = round(time.time() - t_all, 1)
+    groups_of = {g: [g] for g in run_groups}
+    groups_of["ALL"] = list(run_groups)
+    result = {
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "dry_run": bool(dry_run),
+        "inputs": {k: {"path": v[0], "sha256": v[1], "commit": v[2],
+                       "read_from": inputs["sources"][k]} for k, v in INPUTS.items()},
+        "modules": supply_info,
+        "status": {g: status.get(g) for g in SINGLE_ARMS},
+        "arms": {arm: {"groups": groups_of.get(arm, []), "features": len(cols),
+                       "candidate_columns": cols[N_BASE:]} for arm, cols in arm_cols.items()},
+        "held_out": {"years": list(years), "fights": int(len(scored)),
+                     "priced": int(np.isfinite(scored["p_market"]).sum()),
+                     "events": int(scored["event"].nunique()),
+                     "by_year": {str(k): int(v) for k, v in scored["year"].value_counts().sort_index().items()}},
+        "coverage": coverage(frame, scored, {g: frame["groups"][g] for g in run_groups}),
+        "seeds": {"model": MODEL_SEED, "bootstrap": BOOT_SEED},
+        "alpha": ALPHA, "family": FAMILY, "draws": DRAWS, "blend_margin": BLEND_MARGIN,
+        "fits": log, "results": results, "verdict": select(results) if results else None,
+        "seconds": timing,
+    }
+    if dry_run:
+        result["note"] = ("DRY RUN on SHUFFLED labels: it proves the runner executes and times "
+                          "it. Every number in it is noise and none is a result.")
+        result["train_tail"] = train_tail
+    return result, scored
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="the pre-registered candidate-features test")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="SHUFFLED labels: proves the runner executes and times it; never a result")
+    parser.add_argument("--out", help="dry run only: where its JSON goes")
+    parser.add_argument("--years", help="dry run only: held-out years, comma-separated")
+    parser.add_argument("--arms", help="dry run only: arms besides the baseline, comma-separated")
+    parser.add_argument("--train-tail", type=int,
+                        help="dry run only: fit each year on its last N training fights")
+    args = parser.parse_args(argv)
+    if not args.dry_run:
+        if args.out or args.years or args.arms or args.train_tail:
+            raise SystemExit("the registered run takes no options; they are for --dry-run")
+        for path in (OUT, ROWS_OUT):
+            if path.exists():
+                print(f"{path.name} already holds the registered run's result; nothing run.")
+                return 1
+        registered = check_plan()
+        print(f"plan sha256 {registered['sha256'][:12]} registered {registered['registered_at']}")
+        result, scored = run()
+        result["plan_sha256"] = registered["sha256"]
+        result["plan_registered_at"] = registered["registered_at"]
+        result["plan"] = plan_text()
+        for path in (OUT, ROWS_OUT):
+            if path.exists():
+                raise SystemExit(f"{path.name} appeared during the run; not overwritten")
+        scored.to_csv(ROWS_OUT, index=False, float_format="%.6f", compression="gzip")
+        OUT.write_text(json.dumps(result, indent=1, default=float) + "\n")
+        print(f"\n  {'arm':<6}{'model delta':>12}{'interval':>22}{'blend delta':>13}"
+              f"{'interval':>22}  rule")
+        for arm, r in result["results"].items():
+            m = r["model"]["delta"]["log_loss"]
+            b = r["blend"]["delta"]["log_loss"] if r["blend"] else None
+            print(f"  {arm:<6}{m['mean']:>+12.4f}  [{m['low']:+.4f}, {m['high']:+.4f}]"
+                  + (f"{b['mean']:>+13.4f}  [{b['low']:+.4f}, {b['high']:+.4f}]" if b else " " * 35)
+                  + f"  a={'pass' if r['rule']['a'] else 'fail'} b={'pass' if r['rule']['b'] else 'fail'}")
+        for g, st in result["status"].items():
+            if st != "run":
+                print(f"  {g}: {st}")
+        v = result["verdict"] or {}
+        print(f"\nVERDICT: ship {v.get('ship') or 'nothing'}; passed {v.get('passed', [])}; "
+              f"confirm later {v.get('confirm_later', [])}")
+        print(f"wrote {OUT.name} and {ROWS_OUT.name}")
+        return 0
+    if not args.out:
+        raise SystemExit("--dry-run needs --out (a scratch path), never the registered result")
+    out = Path(args.out).resolve()
+    if out in (OUT.resolve(), ROWS_OUT.resolve()):
+        raise SystemExit("a dry run never writes the registered result's file")
+    if out.exists():
+        raise SystemExit(f"{out} exists; a dry run does not overwrite")
+    check_plan()
+    years = tuple(int(y) for y in args.years.split(",")) if args.years else HELD_OUT_YEARS
+    arms = tuple(a.strip() for a in args.arms.split(",")) if args.arms else None
+    result, _ = run(dry_run=True, arms=arms, years=years, train_tail=args.train_tail)
+    out.write_text(json.dumps(result, indent=1, default=float) + "\n")
+    # timing only: every metric of a shuffled-label run is noise
+    print(f"\nDRY RUN (shuffled labels) wrote {out}")
+    print(f"  seconds: {result['seconds']}")
+    for fit in result["fits"]:
+        print(f"  fit {fit['arm']:<9} through {fit['trained_through']} on {fit['train_rows']:,} "
+              f"fights: {fit['seconds']}s (xgb {fit['xgb_best_iteration']})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
