@@ -483,7 +483,7 @@ LEANS = [f"lean_{p}" for p in POS]
 RZLEANS = [f"rzlean_{p}" for p in POS]
 TEAM_LEVEL = ["td_ratio", "rz_trips_dev", "rz_conv_dev"]
 NEW_COACH = ["new_coach", "coach_games_log"]
-B = list(td.FEATURES)
+B = list(td.BASE_FEATURES)   # nfl_td.FEATURES before the coach set shipped
 FEATURE_SETS = {
     "base": B,
     "split_mkt": B + _halves("mkt"),                  # control: the split with no coach in it
@@ -555,7 +555,7 @@ def load_inputs():
 
 def build(games, lines, approach, players, params=CoachParams(), base=None):
     if base is None:
-        base = td.build(games, lines)
+        base = td.build_base(games, lines)
     teams, plays = build_state(games, approach, players, lines, params)
     return features(base, split_fit(teams, games, approach), plays)
 
@@ -771,7 +771,7 @@ TEAM_BEST = CoachParams(half_life=48.0, offseason_keep=0.6, prior_games=16.0, ke
 def main(argv):
     t0 = time.time()
     games, lines, approach, players = load_inputs()
-    base = td.build(games, lines)
+    base = td.build_base(games, lines)
     if "--grid" in argv:
         res = grid(games, lines, approach, players, base)
         print(json.dumps(res, indent=1))
@@ -794,7 +794,7 @@ def main(argv):
     sel = (td.labelled(f) & f["season"].between(*DEV)).to_numpy()
     y = f.loc[sel, "scored"].to_numpy(float)
     rep = {"period": list(DEV), "params": CHOSEN.__dict__, "team_params": TEAM_BEST.__dict__,
-           "features": {k: [c for c in v if c not in td.FEATURES] for k, v in {**FEATURE_SETS, **TRIED}.items()}}
+           "features": {k: [c for c in v if c not in td.BASE_FEATURES] for k, v in {**FEATURE_SETS, **TRIED}.items()}}
     rep["dev_log_loss"] = {k: bt.log_loss(preds[k].to_numpy()[sel], y) for k in FEATURE_SETS}
     rep["dev_log_loss"].update({f"tried_{k}": bt.log_loss(tried[k].to_numpy()[sel], y) for k in TRIED})
     rep["dev_log_loss"]["coach_keyed_by_team_same_params"] = bt.log_loss(team_preds.to_numpy()[sel], y)

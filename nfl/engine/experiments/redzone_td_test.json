@@ -1,0 +1,187 @@
+{
+ "generated": "2026-12-20T16:39:11Z",
+ "rows": 46350,
+ "games": 1903,
+ "by_season_rows": {
+  "2020": 6502,
+  "2021": 6986,
+  "2022": 6918,
+  "2023": 6990,
+  "2024": 6953,
+  "2025": 6876,
+  "2026": 5125
+ },
+ "baseline_reproduced": {
+  "ok": true,
+  "max_abs_gap": 0.0,
+  "tolerance": 1e-06
+ },
+ "z": 2.2414,
+ "cut": "2026-12-20 00:00:00+00:00",
+ "params": {
+  "half_life": 16.0,
+  "offseason_keep": 0.9,
+  "prior_games": 16.0,
+  "league_half_life": 544.0,
+  "key": "coach",
+  "player_decay": 0.25,
+  "player_keep": 0.5
+ },
+ "candidate_features": {
+  "player_rz": [
+   "ew_rz_car_share",
+   "ew_rz_tgt_share",
+   "ew_gtg_car_share",
+   "ew_gtg_tgt_share",
+   "xtd_rz",
+   "log_xtd_rz"
+  ],
+  "coach": [
+   "xtd_e",
+   "log_xtd_e",
+   "log_xtd_e_rush",
+   "log_xtd_e_rec",
+   "rush_lift",
+   "rec_lift",
+   "rz_car_lift",
+   "rz_tgt_lift"
+  ]
+ },
+ "results": {
+  "player_rz": {
+   "pooled": {
+    "rows": 46350,
+    "games": 1903,
+    "base_log_loss": 0.39444985695514206,
+    "new_log_loss": 0.39430935248353427,
+    "diff": -0.000140504471607812,
+    "se": 6.0476589129602214e-05,
+    "se_game": 6.176395050370027e-05,
+    "z_game": -2.2748621236492053
+   },
+   "untouched_2026": {
+    "rows": 5125,
+    "games": 210,
+    "base_log_loss": 0.38898267830284466,
+    "new_log_loss": 0.3886002226820403,
+    "diff": -0.00038245562080436985,
+    "se": 0.00020425424183415745,
+    "se_game": 0.00021224324153299427,
+    "z_game": -1.8019684303818702
+   },
+   "rule": {
+    "pooled_upper": -2.066752948818207e-06,
+    "a": true,
+    "b": true,
+    "pass": true
+   },
+   "by_season": {
+    "2020": 5.798835349941972e-05,
+    "2021": 6.553791839028523e-06,
+    "2022": -0.0001388438434016941,
+    "2023": -0.00041347479492241066,
+    "2024": -4.893290529851129e-05,
+    "2025": -0.00011404613888005414,
+    "2026": -0.00038245562080436985
+   },
+   "by_position": {
+    "RB": -0.0003342677090866903,
+    "WR": 8.336671252608424e-05,
+    "TE": -0.00011123626229800454,
+    "QB": -0.0006405426097633246,
+    "FB": -0.00025528725603257696
+   },
+   "top3": {
+    "base": {
+     "team_games": 3806,
+     "hit_rate": 0.34962340164652306,
+     "mean_prob": 0.3293839396875735,
+     "any_hit_rate": 0.7372569626904887
+    },
+    "candidate": {
+     "team_games": 3806,
+     "hit_rate": 0.35006130670870556,
+     "mean_prob": 0.32996213782600936,
+     "any_hit_rate": 0.7364687335785601
+    }
+   }
+  },
+  "coach": {
+   "pooled": {
+    "rows": 46350,
+    "games": 1903,
+    "base_log_loss": 0.39444985695514206,
+    "new_log_loss": 0.3941004317632688,
+    "diff": -0.0003494251918732884,
+    "se": 0.0001271122746656542,
+    "se_game": 0.00012735660516941736,
+    "z_game": -2.7436754568674484
+   },
+   "untouched_2026": {
+    "rows": 5125,
+    "games": 210,
+    "base_log_loss": 0.38898267830284466,
+    "new_log_loss": 0.38847933470646234,
+    "diff": -0.0005033435963822682,
+    "se": 0.00033220582360720096,
+    "se_game": 0.0003419653618139012,
+    "z_game": -1.471913978984192
+   },
+   "rule": {
+    "pooled_upper": -6.39680970465563e-05,
+    "a": true,
+    "b": true,
+    "pass": true
+   },
+   "by_season": {
+    "2020": -0.00015663908538972524,
+    "2021": -0.0007246626104476533,
+    "2022": -0.0006236061174081571,
+    "2023": -0.0006699217372333991,
+    "2024": -0.00018571768447183233,
+    "2025": 0.0004003626732907574,
+    "2026": -0.0005033435963822682
+   },
+   "by_position": {
+    "RB": -0.0011223179741876468,
+    "WR": 8.44160651058451e-05,
+    "TE": -4.502162538354748e-05,
+    "QB": -0.0009564674442227649,
+    "FB": -0.0009591781256433867
+   },
+   "top3": {
+    "base": {
+     "team_games": 3806,
+     "hit_rate": 0.34962340164652306,
+     "mean_prob": 0.3293839396875735,
+     "any_hit_rate": 0.7372569626904887
+    },
+    "candidate": {
+     "team_games": 3806,
+     "hit_rate": 0.35225083201961815,
+     "mean_prob": 0.33011907173060645,
+     "any_hit_rate": 0.7396216500262743
+    }
+   }
+  }
+ },
+ "verdict": {
+  "ship": "coach",
+  "passed": [
+   "player_rz",
+   "coach"
+  ]
+ },
+ "seconds": 14.4,
+ "plan_sha256": "7899f6b38a74d7a798ee5d617500f44a34a95687bd2cfee278935b7b6a8e6ee9",
+ "plan_registered_at": "2026-12-20T16:38:43Z",
+ "inputs": {
+  "games": "4152e08616e3be6b872cbd533a4e3d7b8c2f237fdf13266e6e4e168a0af04055",
+  "player_games": "8fe922a5695405c33658f7fb51f7ddfd2552166614783d5c2bfe16c4ec4a5a6e",
+  "snaps": "6c33fcfbbda506bc37d981d6ac56bd7e99555f331daced22ada9018cb86b748f",
+  "player_ids": "70ac99740a4724821a3a5925259250a3888ec93297430d2d63236ebf4e412300",
+  "approach": "19b5949a6574991300974554d246c2b5561fcaa9ee2be93524a77b74c230455a",
+  "approach_players": "9b5ae671a5185201eac8beeb40e54b0ce35a4a8f512f03489251d4fa2c7c791f"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-20, before this file computed anything\nthat reads a touchdown on any candidate's rows.\n\n  The question. Does a player's share of his team's carries and targets\n  near the goal line, added to the shipped touchdown model, predict who\n  scores better than the shipped model alone?\n\n  The candidates, both built by experiments/coach_td.py (bytes as committed\n  with this file, its CHOSEN parameters), family of two:\n    R1 player_rz  nfl_td.FEATURES + coach_td.PLAYER_RZ_FEATURES: the player's\n                  own weighted red-zone and goal-to-go carry and target shares\n                  (ew_rz_car_share, ew_rz_tgt_share, ew_gtg_car_share,\n                  ew_gtg_tgt_share) and xtd_rz, log_xtd_rz. No coach in it.\n    R2 coach      nfl_td.FEATURES + coach_td.COACH_FEATURES: the coach's\n                  matchup split and position lifts, the candidate coach_td\n                  chose on 2014-2019.\n  The baseline is nfl_td.FEATURES with nfl_td's learner (StandardScaler +\n  logistic, C = nfl_td.LOGISTIC_C): the shipped model. It is refitted here\n  and must equal nfl_td.walk_forward's \"logistic\" column on every scored row\n  to 1e-6, or nothing is scored.\n\n  What has been seen. Both candidates were shaped and chosen on 2014-2019.\n  A judging run (not committed, its numbers not on file) opened 2020-2025\n  once for R2 and reported a small gain; whether it scored R1 there is not\n  recorded. So 2020-2025 is NOT blind, and its direction for R2 is known.\n  The 2026 season has never been scored for either candidate, and it is the\n  test's guard.\n\n  The rows. nfl_td's rows (one per player-game with an offensive snap),\n  labelled (a box score on file), seasons 2020-2026, kickoff before\n  2026-12-20T00:00Z, every season predicted by a fit on 2013 to the season\n  before (coach_td.walk_forward). The input files are hashed into\n  redzone_td_test_plan.sha256 at registration and main() refuses to run if\n  any has moved.\n\n  The measure. Per player-game log loss, candidate minus baseline, its mean\n  and its standard error clustered by game (coach_td.paired: the players of\n  a game share its score).\n\n  The rule, for each candidate. It passes only if BOTH:\n    (a) pooled 2020-2026: mean + z x SE(game) < 0, z = 2.2414, the two-sided\n        1 - 0.05/2 normal quantile (the family of two);\n    (b) 2026 alone (untouched): mean <= 0.\n  If both pass, the one with the lower pooled mean ships; if one passes, it\n  ships; if neither, nothing ships. Shipping means a separate change that\n  adds its features to nfl_td live, checked to reproduce this test's\n  features on the same rows; this test changes nothing live.\n\n  Secondary, reported and never a reason to ship: each season's mean, by\n  position, and each team-game's top three (scored rate) for baseline and\n  candidate.\n\n  One run. The result files are never overwritten.\n\n"
+}

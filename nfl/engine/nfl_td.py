@@ -42,6 +42,24 @@ player's position is his roster listing for the game, known before kickoff.
 (Team and opponent TD habits and days of rest were tried and added nothing
 on DEV once the implied points were in.)
 
+Two more groups, each shipped by a pre-registered test run once
+(nfl/engine/experiments/redzone_td_test.py and vacated_usage_test.py):
+
+  the coach     nfl_coach.COACH_FEATURES: the team's expected TDs handed out
+                with the coach's own rushing share of TDs against this
+                defence in place of the fixed 0.34, and how much of the
+                team's rushing and receiving TDs and red-zone carries and
+                targets his scheme gives the player's position, against the
+                league's;
+  who is out    nfl_vacated.VAC_TD: the carries and targets of teammates
+                listed Out or Doubtful on the game's injury report (in all,
+                and at the player's position), weighted by how recently
+                they played, and his expected TDs with their share handed
+                to whoever is left.
+
+build_base() is the frame without them, as it was before they shipped (the
+experiments that measured them read it).
+
 POINT IN TIME. Nothing from a game reaches its own row: rows are read
 before the game is folded in, and a game is folded only once the schedule
 calls it played. tests/test_nfl_td.py hides every result from a kickoff on
@@ -65,7 +83,8 @@ LIVE. For games still to be played:
     live = fit_live(season)       # MODEL fitted on seasons before `season`,
                                   # every player's state after the last game played
     predict_team(live, "KC", implied_points(total, spread, home=True), home=True,
-                 exclude={gsis ids ruled out or on reserve})
+                 exclude={gsis ids ruled out or on reserve},
+                 game_id=the game's id, out_ids={gsis ids listed Out or Doubtful})
     -> [{"gsis_id", "name", "position", "prob", "carries", "targets", "snap_pct",
          "tds_season", "games_season", "last_team"}, ...]   highest prob first
 
@@ -79,8 +98,11 @@ released does not - and the usage rule still applies.
 EVERY PROBABILITY IS CONDITIONAL ON THE PLAYER PLAYING. The model was
 fitted only on players who took an offensive snap, so a player who is
 inactive is outside it: exclude him, and read a questionable player's
-number as "if he plays". Nor does it know who else is out - a back whose
-starter is ruled out is priced on his own usage so far.
+number as "if he plays". Who else is out it reads from the injury report
+(nfl_vacated): a back whose starter is listed Out is priced with the
+starter's carries partly his. Players on injured reserve are not on the
+report: their absence reaches the others only through their own usage in
+the games since.
 
 THE WHOLE BETTABLE LIST. predict_roster() lists every player a bettor can
 back to score - each active QB, RB, FB, WR and TE - not only the
@@ -120,7 +142,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 import nfl_backtest as bt
+import nfl_coach as nc
 import nfl_data as nd
+import nfl_vacated as nv
 
 DEV = (2014, 2019)
 CONFIRM = (2020, 2025)
@@ -175,7 +199,9 @@ GAME_FEATURES = ["implied", "home", "playoff"]
 RAW_FEATURES = [f"pos_{q}" for q in POSITIONS] + PLAYER_FEATURES + GAME_FEATURES
 LOGGED = ["ew_carries", "ew_targets", "ew_receptions", "ew_rushing_yards", "ew_receiving_yards",
           "l4_carries", "l4_targets"]
-FEATURES = RAW_FEATURES + ["xtd", "log_xtd"] + [f"log_{c}" for c in LOGGED]
+BASE_FEATURES = RAW_FEATURES + ["xtd", "log_xtd"] + [f"log_{c}" for c in LOGGED]
+# The shipped model's columns, in the order the tests that shipped them fitted.
+FEATURES = BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD
 USAGE_FEATURES = ["ew_carries", "ew_targets", "ew_snap_pct"]
 META = ["game_id", "season", "week", "game_type", "kickoff", "team", "opponent", "gsis_id",
         "name", "position", "tds"]
@@ -264,11 +290,12 @@ class _Player:
 
     __slots__ = ("name", "position", "team", "season", "games", "season_games",
                  "ew", "ew_w", "snap", "snap_w", "share", "share_w", "recent", "recent_snap",
-                 "season_tds", "slow_tds", "slow_touches")
+                 "season_tds", "slow_tds", "slow_touches", "last_team_game")
 
     def __init__(self, n_last):
         self.name = self.position = self.team = self.season = None
         self.games = self.season_games = 0
+        self.last_team_game = 0          # his team's games played, as of his last game for it
         self.ew = np.zeros(len(STATS))
         self.ew_w = self.snap = self.snap_w = self.share_w = 0.0
         self.share = np.zeros(2)
@@ -331,6 +358,7 @@ def _debut(position):
 class _Team:
     season: int = None   # of its last game played
     qb: str = None       # the quarterback with most of its snaps in that game
+    games: int = 0       # games played, every season (nfl_vacated's k)
 
 
 def _derive(frame):
@@ -346,16 +374,64 @@ def _derive(frame):
     return frame
 
 
-def build(games, lines, params=TdParams()):
+@dataclass
+class Context:
+    """What the coach and who-is-out features read beside the box scores:
+    nfl_approach's team rows and its player rows (with positions,
+    nfl_coach.player_positions), and the injury reports."""
+    approach: pd.DataFrame
+    approach_players: pd.DataFrame
+    injuries: pd.DataFrame
+
+
+def load_context(lines):
+    approach, players = nc.load_inputs(lines)
+    return Context(approach, players, nd.load_injuries())
+
+
+def build(games, lines, params=TdParams(), context=None):
     """One row per (game, player) who took an offensive snap: META,
     pre-game FEATURES, and `scored` (NaN until the game is played and its
-    box score is in). `lines` is player_lines()."""
-    return build_with_state(games, lines, params)[0]
+    box score is in). `lines` is player_lines(); `context` (Context) is
+    read from the snapshot when None."""
+    return build_with_state(games, lines, params, context)[0]
 
 
-def build_with_state(games, lines, params=TdParams()):
+def build_with_state(games, lines, params=TdParams(), context=None):
     """build(), plus every player's and team's state after the last game
-    played - what the live prediction reads."""
+    played, the coach's row of every team-game (upcoming ones too) and the
+    out lists read - what the live prediction reads."""
+    ctx = load_context(lines) if context is None else context
+    frame, state = build_base_with_state(games, lines, params, outs=nv.out_lists(ctx.injuries))
+    coach = nc.team_state(games, ctx.approach, ctx.approach_players, lines)
+    frame = nv.add_vacated(nc.add_coach(frame, coach), state["listed"], "td")
+    upcoming = games.loc[~games["played"]].sort_values(["kickoff", "game_id"], kind="mergesort")
+    nxt = {}
+    for gid, home, away in zip(upcoming["game_id"], upcoming["home"], upcoming["away"]):
+        nxt.setdefault(home, gid)
+        nxt.setdefault(away, gid)
+    state.update(coach=coach, next_game=nxt)
+    return frame, state
+
+
+def out_listed(games, lines=None, injuries=None, params=TdParams()):
+    """Every team-game's counted out list (nfl_vacated.LISTED_COLUMNS), from
+    the snapshot's lines and injury reports when not given."""
+    lines = load_lines() if lines is None else lines
+    injuries = nd.load_injuries() if injuries is None else injuries
+    return build_base_with_state(games, lines, params, outs=nv.out_lists(injuries))[1]["listed"]
+
+
+def build_base(games, lines, params=TdParams()):
+    """build() without the coach and who-is-out columns: BASE_FEATURES."""
+    return build_base_with_state(games, lines, params)[0]
+
+
+def build_base_with_state(games, lines, params=TdParams(), outs=None):
+    """build_base(), plus every player's and team's state after the last
+    game played. With `outs` (nfl_vacated.out_lists()), state["listed"]
+    holds each team-game's counted out list (nfl_vacated.LISTED_COLUMNS),
+    read before kickoff."""
     with_stats = set(lines.loc[lines["has_stats"], "game_id"])
     stats = lines[list(STATS)].to_numpy(float)
     by_game = {}
@@ -366,7 +442,7 @@ def build_with_state(games, lines, params=TdParams()):
             (gsis, name, team, pos, float(pct) if snapped else np.nan, bool(snapped), i))
 
     players, teams = {}, {}
-    rows, meta = [], []
+    rows, meta, listed = [], [], []
     for g in games.itertuples(index=False):
         game_lines = by_game.get(g.game_id)
         if not game_lines:
@@ -375,6 +451,14 @@ def build_with_state(games, lines, params=TdParams()):
         implied = {t: implied_points(g.total_line, g.spread_line, side[t][0] == 1.0) for t in side}
         playoff = float(g.game_type != "REG")
         labelled = bool(g.played) and g.game_id in with_stats
+        if outs:
+            for team in (g.home, g.away):
+                t = teams.get(team)
+                for j in outs.get((int(g.season), int(g.week), team), ()):
+                    e = nv.entry(g.game_id, team, j, players.get(j), t.games if t else 0, g.season,
+                                 params.decay)
+                    if e is not None:
+                        listed.append(e)
         for gsis, name, team, pos, pct, snapped, i in game_lines:
             if not snapped or team not in side:
                 continue
@@ -390,15 +474,18 @@ def build_with_state(games, lines, params=TdParams()):
         totals, qbs = {}, {}
         for _, _, team, _, _, _, i in game_lines:
             totals[team] = totals.get(team, 0.0) + stats[i, :2]
+        for team in side:
+            teams.setdefault(team, _Team()).games += 1
         for gsis, name, team, pos, pct, snapped, i in game_lines:
             pl = players.get(gsis)
             if pl is None:
                 pl = players[gsis] = _Player(params.last_n)
             pl.add(g.season, name, team, pos, pct, stats[i], *totals[team], params)
+            pl.last_team_game = teams[team].games if team in teams else 0
             if pos == "QB" and snapped and pct > qbs.get(team, (None, -1.0))[1]:
                 qbs[team] = (gsis, pct)
         for team in side:
-            t = teams.setdefault(team, _Team())
+            t = teams[team]
             t.season = g.season
             if team in qbs:
                 t.qb = qbs[team][0]
@@ -406,7 +493,9 @@ def build_with_state(games, lines, params=TdParams()):
     meta = pd.DataFrame(meta, columns=META)
     frame = pd.concat([meta, pd.DataFrame(rows, columns=RAW_FEATURES, dtype=float)], axis=1)
     frame["scored"] = np.where(frame["tds"].notna(), (frame["tds"] >= 1).astype(float), np.nan)
-    return _derive(frame), {"players": players, "teams": teams, "params": params}
+    state = {"players": players, "teams": teams, "params": params,
+             "listed": pd.DataFrame(listed, columns=nv.LISTED_COLUMNS)}
+    return _derive(frame), state
 
 
 # ---------------------------------------------------------------- the model
@@ -655,6 +744,44 @@ def fit_live(season=None, games=None, lines=None, built=None):
     return TdLive(season, fit(train, MODEL), state)
 
 
+def next_game(live, team):
+    """The id of `team`'s next game still to be played, or None."""
+    return (live.state.get("next_game") or {}).get(team)
+
+
+def listed_for(live, game_id, team, out_ids):
+    """The counted out list of `team` in an upcoming game (nfl_vacated:
+    LISTED_COLUMNS rows), from the gsis ids its injury report lists Out or
+    Doubtful - read exactly as build() reads a past game's."""
+    t = live.state["teams"].get(team)
+    players, params = live.state["players"], live.state["params"]
+    rows = [nv.entry(game_id, team, j, players.get(j), t.games if t else 0, live.season, params.decay)
+            for j in dict.fromkeys(out_ids or ())]
+    return pd.DataFrame([r for r in rows if r is not None], columns=nv.LISTED_COLUMNS)
+
+
+def _live_frame(live, team, entries, implied, home, playoff, game_id, listed):
+    """FEATURES of live rows: `entries` [(gsis_id, position, _Player or
+    None)], as build() computes them for a game's rows."""
+    p = live.state["params"]
+    rows = [[float(pos == q) for q in POSITIONS]
+            + (pl.read(live.season, team, pos, p) if pl is not None else _debut(pos))
+            + [implied, float(bool(home)), float(bool(playoff))] for _, pos, pl in entries]
+    frame = _derive(pd.DataFrame(rows, columns=RAW_FEATURES, dtype=float))
+    gid = game_id if game_id is not None else next_game(live, team)
+    frame.insert(0, "game_id", gid)
+    frame.insert(1, "team", team)
+    frame.insert(2, "gsis_id", [g for g, _, _ in entries])
+    frame.insert(3, "position", [pos for _, pos, _ in entries])
+    coach = live.state.get("coach")
+    teams = nc.rows_for(coach, gid, team) if coach is not None else None
+    if teams is None or not len(teams):
+        raise ValueError(f"no coach row for {team} in game {gid!r}: pass the game's id")
+    frame = nc.add_coach(frame, teams)
+    listed = listed if listed is not None else pd.DataFrame(columns=nv.LISTED_COLUMNS)
+    return nv.add_vacated(frame, listed.assign(game_id=gid), "td")
+
+
 def candidates(live, team, roster=None, min_usage=MIN_USAGE):
     """[(gsis_id, _Player)] who may play for `team` in a game of live.season."""
     players, season = live.state["players"], live.season
@@ -669,7 +796,7 @@ def candidates(live, team, roster=None, min_usage=MIN_USAGE):
 
 
 def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=False,
-                 min_usage=MIN_USAGE):
+                 min_usage=MIN_USAGE, game_id=None, out_ids=()):
     """Every candidate's chance of a rushing or receiving TD in `team`'s
     next game, if he plays, highest first.
 
@@ -677,17 +804,19 @@ def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=Fal
     total and home spread; None reads as DEFAULT_IMPLIED); home:
     bool; exclude: gsis ids ruled out, on reserve or otherwise not playing;
     roster: gsis ids to draw candidates from instead of the
-    most-recent-game rule.
+    most-recent-game rule; game_id: the game (its coach row; None: the
+    team's next game); out_ids: gsis ids the game's injury report lists
+    Out or Doubtful (who else is out).
     """
     exclude = set(exclude or ())
     pool = [(g, pl) for g, pl in candidates(live, team, roster, min_usage) if g not in exclude]
     if not pool:
         return []
-    p = live.state["params"]
     implied = DEFAULT_IMPLIED if implied is None or implied != implied else float(implied)
-    rows = [[float(pl.position == q) for q in POSITIONS] + pl.read(live.season, team, pl.position, p)
-            + [implied, float(bool(home)), float(bool(playoff))] for _, pl in pool]
-    probs = live.model.predict(_derive(pd.DataFrame(rows, columns=RAW_FEATURES, dtype=float)))
+    gid = game_id if game_id is not None else next_game(live, team)
+    listed = listed_for(live, gid, team, out_ids)
+    probs = live.model.predict(_live_frame(live, team, [(g, pl.position, pl) for g, pl in pool],
+                                           implied, home, playoff, gid, listed))
     out = []
     for (gsis, pl), prob in zip(pool, probs):
         this_season = pl.season == live.season
@@ -703,7 +832,7 @@ def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=Fal
 
 
 def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=None, playoff=False,
-                   ships=(), min_usage=MIN_USAGE):
+                   ships=(), min_usage=MIN_USAGE, game_id=None, out_ids=()):
     """Every player a bettor can back to score for `team`, ranked: the
     candidates of predict_team() with their chance exactly as it gives it,
     and every other player at QB, RB, FB, WR or TE - under MIN_USAGE, or
@@ -718,7 +847,8 @@ def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=
 
     bettable: [(gsis_id, name, position)] - the active roster at those
     positions; None lists everyone predict_team()'s rule draws from, at any
-    usage. exclude, roster, playoff, min_usage: as predict_team().
+    usage. exclude, roster, playoff, min_usage, game_id, out_ids: as
+    predict_team().
 
     Each entry: predict_team()'s keys, plus group (usage_group()), candidate
     (bool) and rank - chances first, highest first (so the first three are
@@ -727,8 +857,9 @@ def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=
     """
     exclude = set(exclude or ())
     ships = set(ships or ())
+    gid = game_id if game_id is not None else next_game(live, team)
     listed = predict_team(live, team, implied, home, exclude=exclude, roster=roster, playoff=playoff,
-                          min_usage=min_usage)
+                          min_usage=min_usage, game_id=gid, out_ids=out_ids)
     players = live.state["players"]
     for c in listed:
         pl = players[c["gsis_id"]]
@@ -750,12 +881,10 @@ def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=
             continue
         others.append((gsis, name, pos, pl))
     if others:
-        p = live.state["params"]
         implied = DEFAULT_IMPLIED if implied is None or implied != implied else float(implied)
-        rows = [[float(pos == q) for q in POSITIONS]
-                + (pl.read(live.season, team, pos, p) if pl is not None else _debut(pos))
-                + [implied, float(bool(home)), float(bool(playoff))] for _, _, pos, pl in others]
-        probs = live.model.predict(_derive(pd.DataFrame(rows, columns=RAW_FEATURES, dtype=float)))
+        probs = live.model.predict(_live_frame(
+            live, team, [(gsis, pos, pl) for gsis, _, pos, pl in others], implied, home, playoff, gid,
+            listed_for(live, gid, team, out_ids)))
         for (gsis, name, pos, pl), prob in zip(others, probs):
             group = usage_group(pl.ew[0] + pl.ew[1]) if pl is not None else NO_HISTORY
             this_season = pl is not None and pl.season == live.season

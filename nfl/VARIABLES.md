@@ -146,6 +146,14 @@ Full table: `td_feature_auc_coef.csv`. The features are highly collinear, so the
   41.0%.
 - **Top three**: at least one scored 72.3% and 73.8% of the time.
 
+**Added 2026-12-20, each by a pre-registered test run once** (the tables above predate them;
+the model now reads 50 inputs: these 14 after the 36 above):
+
+| Group | Variables | Test and result |
+|---|---|---|
+| Coach (`nfl_coach.py`) | `xtd_e`, `log_xtd_e`, `log_xtd_e_rush`, `log_xtd_e_rec` (xtd with the coach's own rushing share of TDs against this defence in place of 0.34); `rush_lift`, `rec_lift`, `rz_car_lift`, `rz_tgt_lift` (how much of the team's TDs and red-zone carries and targets his scheme gives the player's position, against the league) | `experiments/redzone_td_test.py`: log loss -0.00035 per player-game pooled 2020-26 (bound -0.00006), -0.00050 in 2026 |
+| Who else is out (`nfl_vacated.py`) | `vac_car`, `vac_tgt` (carry and target shares of teammates listed Out or Doubtful, each × 0.75^games since he last played), `vac_car_pos`, `vac_tgt_pos` (the same at the player's position), `xtd_vac`, `log_xtd_vac` (xtd with their share handed to whoever is left) | `experiments/vacated_usage_test.py`: log loss -0.00036 pooled 2014-26 (bound -0.00017), negative in 2014-19, 2020-25 and 2026; -0.0085 where 0.2+ of the position's share was out |
+
 Gates:
 - A candidate needs weighted carries + targets of 1 or more (`MIN_USAGE`), or must be the last
   starting QB. Players listed out, on IR or inactive are excluded.
@@ -171,6 +179,13 @@ projects a median. Same rows and state as the TD model.
 | Passing (starting QB) | 3,386 | 67.5 -> **56.2** | 48.6 | rt_sw_passing_yards 0.32, implied 0.31 | implied 0.63 |
 | Rushing | 12,502 | 18.5 -> **17.6** | 50.6 | rt_sw_rushing_yards 0.66, ew_carry_share 0.66 | ew_carry_share 1.05 |
 | Receiving | 25,837 | 19.8 -> **18.4** | 49.1 | rt_sw_receiving_yards 0.57, ew_target_share 0.57 | ew_snap_pct 1.86, sw_target_share 1.61 |
+
+**Added 2026-12-20 for rushing and receiving** (`nfl_vacated.VAC_YARDS`, the table above
+predates it): `vac_car`, `vac_tgt`, `vac_car_pos`, `vac_tgt_pos` and `x_rush_vac`, `x_rec_vac`
+(implied × the player's share with the out teammates' handed to whoever is left).
+`experiments/vacated_usage_test.py`: MAE -0.11 yards rushing (17.62 -> 17.51) and -0.05
+receiving (18.92 -> 18.87) over 2014-26, every period better; -1.5 and -0.5 where 0.2+ of
+the position's share was out. Passing does not read them.
 
 `opp_implied` has a Spearman of 0.003 against passing yards. The leaders and most valuable
 players are **display only**:
@@ -217,7 +232,8 @@ There is no ROI: no anytime-TD price history is on file.
   The model alone was worse by 0.00383, and no coach column has |z| > 1.1 beside the price.
   Verdict: no gain.
 - **Coaching in the TD model** (`experiments/coach_td.py`): coach-tilted rush/receive TD split,
-  red-zone shares and position lifts.
+  red-zone shares and position lifts. SHIPPED 2026-12-20 after `redzone_td_test.py` (section
+  2); the player's own red-zone shares also passed but gained less, so only the coach set ships.
   - [R] DEV grid: 0.40284-0.40301, against the shipped 0.4032 [M].
   - Commit d60d466 says it "qualified on 2014-2019 and confirmed on 2020-2025 by a small
     margin … still to be integrated". No CONFIRM number is recorded in the repo.
@@ -225,6 +241,11 @@ There is no ROI: no anytime-TD price history is on file.
   implied points were in. Boosting is a tie [M].
 - **Yards** [R]: team yards gained and opponent yards allowed added nothing; boosting lost
   narrowly; shrinking toward the middle gained under 0.1 yard.
+- **Wind and totals** (`experiments/wind_totals_test.py`, pre-registered, run once
+  2026-12-20): the under when recorded wind >= W, W chosen on 2006-15 (18 mph), won 40 of 73
+  in 2016-25 (lower bound 0.452 against 0.524 needed). FAILS. Lower thresholds did better in
+  2016-25 (reported only, not the rule). Recorded wind is an upper bound: a live rule would need
+  forecasts stored before kickoff.
 - **Tickets** [R]: the model's own cover chance scored 0.707 log loss, against a coin's 0.693,
   so the market prices the spread leg.
 
@@ -240,7 +261,8 @@ There is no ROI: no anytime-TD price history is on file.
   - `elo_spread`; the schedule's own `home_rest`/`away_rest`; `giveaways`, `penalty_yards`
     and team pass/rush yards in `team_games`; QB completions, TDs and INTs.
   - `surface`, `referee`, `temp`, `wind`; coach names.
-  - `defense_snaps`; `depth_chart_position`; injuries other than the QB's (shown only).
+  - `defense_snaps`; `depth_chart_position`. Injuries other than the QB's are read by the TD and
+    rushing/receiving models since 2026-12-20 (who else is out), not by the winner.
 - **Whole files, data only**: `approach.csv.gz` (59 columns: pass rate over expected, red
   zone, 4th down, pace, EPA splits), `approach_players.csv.gz` (red-zone and goal-to-go
   usage), `ncaa/`, `news.json`.
@@ -249,14 +271,13 @@ There is no ROI: no anytime-TD price history is on file.
 ## 7. Gaps an owner could add (data already in `nfl/data/`)
 
 1. **Weather.** `temp` and `wind` are filled for 65% of 2016-25 games (outdoor games), but
-   only as recorded at the game; no forecast is stored. [M] Wind correlates -0.084 with
+   only as recorded at the game; no forecast is stored. The pre-registered totals test failed
+   (section 5). [M] Wind correlates -0.084 with
    (total - closing total) in 2016-25 and -0.078 in 2006-15. Store forecasts point-in-time,
    for totals, passing yards and TDs.
-2. **Red-zone and goal-to-go shares** from `approach_players` in the TD model: coach_td's
-   candidate already confirmed a small gain.
-3. **Who else is out.** Injury history is trimmed to 2025-26, so it cannot be backtested.
-   Keep nflverse's from 2009 and measure vacated targets and carries (WR1/RB1 out) for TD and
-   yards, and OL or star defender absences for the winner.
+2. **Red-zone and goal-to-go shares**: DONE 2026-12-20 (the coach set ships, section 2).
+3. **Who else is out**: DONE 2026-12-20 for TD and yards (section 2 and 3); injury reports from
+   2009 are now kept. Still open: OL or star defender absences for the winner.
 4. **Snap counts** in the winner model (`snaps.csv.gz` has defense snaps; 2013 on): roster
    continuity, starters missing.
 5. **Opponent defence against a position**: TDs and yards allowed to RB/WR/TE, from

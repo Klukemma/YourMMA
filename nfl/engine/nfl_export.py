@@ -54,8 +54,10 @@ CAVEATS = {
         "52.4% to break even."),
     "injuries": (
         "Injury report from the league's official practice reports via "
-        "nflverse: shown, not applied. The model reads only who starts at "
-        "quarterback."),
+        "nflverse. The pick reads only who starts at quarterback. The "
+        "touchdown chances and projected yards count the carries and targets "
+        "of teammates listed Out or Doubtful; players on injured reserve are "
+        "not on the report and are not counted."),
     "players": (
         "Most valuable on offence is ranked by expected points added (EPA) this "
         "season - the points a player's plays added above an average play in "
@@ -128,7 +130,9 @@ def caveats(backtest, td=None, props=None):
         top = td[period]["top_pick"][td["model"]]
         out["td"] = (
             f"Chance of a rushing or receiving touchdown, if he plays - from his recent carries, "
-            f"targets and snaps and his team's expected points from the betting line. In {period} "
+            f"targets and snaps, his team's expected points from the betting line, how his coach "
+            f"shares out touchdowns near the goal line against this defence, and the carries and "
+            f"targets of teammates listed Out or Doubtful. In {period} "
             f"each team's most likely scorer scored {pct(top['hit_rate'])} of the time "
             f"(the model said {pct(top['mean_prob'])}). Measured, and shown, not applied.")
         groups = td.get("by_usage") or {}
@@ -162,7 +166,8 @@ def caveats(backtest, td=None, props=None):
                 parts.append(f"{word} {chosen:.0f} yards off on average (his own average: {own:.0f})")
         out["props"] = (
             "Projected yards are the middle of what the player's recent usage and his team's "
-            f"expected points point to, if he plays. In {period}: " + "; ".join(parts) +
+            "expected points point to - and, for rushing and receiving, the carries and targets "
+            f"of teammates listed Out or Doubtful - if he plays. In {period}: " + "; ".join(parts) +
             ". Players went over about half the time, as a middle number should. Shown, not applied.")
     return out
 

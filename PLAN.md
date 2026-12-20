@@ -59,13 +59,13 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
       append them point-in-time (fetched_at) to an NFL data file, and commit them. Purpose:
       a record to judge, later, whether the TD picks would have made money. Show the book's
       no-vig chance beside ours only if marked as the book's.
-- [ ] **3b. Red-zone and goal-to-go usage in the TD model.** Re-test coach_td's red-zone
+- [x] **3b. Red-zone and goal-to-go usage in the TD model.** TESTED (d2ccf08, run once): both candidates pass, the coach set ships (-0.00035 log loss pooled 2020-26, -0.00050 in 2026). LIVE: nfl_coach.py, in nfl_td.FEATURES; tests/test_nfl_shipped_features.py requires the test's features on every row (predictions reproduced exactly, 2026 included). Original note: Re-test coach_td's red-zone
       candidate as a pre-registered test (plan + sha256 pushed before running; DEV 2014-19,
       CONFIRM 2020-25, run once). Ship into nfl_td.py only if it passes.
-- [ ] **3c. Who else is out.** Keep nflverse injury reports from 2009 (not just 2025-26);
+- [x] **3c. Who else is out.** TESTED (60b0320, run once): all three candidates pass (touchdowns -0.00036 log loss, rushing -0.11 yards MAE, receiving -0.05 yards; -0.0085, -1.5 and -0.5 where a big share is out). LIVE: nfl_vacated.py in nfl_td and nfl_props (rushing, receiving), read from each week's injury report in nfl_predict; reproduced exactly. OPEN DECISION: nfl_sgp2's pair (0.65, 0.45) was chosen on the old TD model; on the new one the same DEV rule picks (0.70, 0.40), a near tie (45.0% of 458 against 44.5% of 452 DEV tickets). Kept as chosen once; re-choosing is the owner's call. Original note: Keep nflverse injury reports from 2009 (not just 2025-26);
       build vacated targets and carries (teammates listed out); pre-registered test for the
       TD and yards models; ship only if it passes.
-- [ ] **3d. Wind and weather for totals.** Pre-registered test of a totals rule using the
+- [x] **3d. Wind and weather for totals.** TESTED (d060d67, run once): FAILS. DEV chose wind >= 18 mph; on 2016-25 the under won 40 of 73, lower bound 0.452 < 0.524. Lower thresholds did better on 2016-25 (reported only, not the rule); at most a hypothesis for a new test on stored forecasts. Nothing ships. Original note: Pre-registered test of a totals rule using the
       recorded game weather (an upper bound: live would need forecasts). The wind
       correlation with (total - closing total) was already seen, so state that the test is
       not blind to its direction. If it passes: store forecasts point-in-time going forward
