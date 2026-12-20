@@ -48,7 +48,7 @@ on:
       mode:
         description: "predict = this week's picks; sync = data only; backtest = report; ncaa-sync = college football data; probe-ncaa = save the college football sources' answers"
         type: choice
-        options: [predict, sync, backtest, ncaa-sync, probe-ncaa, probe-pbp]
+        options: [predict, sync, sync-injuries, backtest, ncaa-sync, probe-ncaa, probe-pbp]
         default: predict
       refresh_odds:
         description: "predict only: buy today's prices even if every game has one on file (3 credits)"
@@ -126,6 +126,11 @@ jobs:
             # snapshot refreshed above.
             python nfl/engine/nfl_approach.py ${{ inputs.full && '--full' || '' }} 2>&1 | tee -a nfl.log \
               || echo "::warning::play-by-play approach sync failed; nfl/data/approach*.csv.gz kept as they were"
+          elif [ "$MODE" = "sync-injuries" ]; then
+            # The injury reports alone, every season since 2009 (nflverse),
+            # into nfl/data/injuries.csv.gz - for the vacated-usage test.
+            # No statistic is fetched, so nothing else on file changes.
+            python nfl/engine/nfl_data.py --injuries 2>&1 | tee nfl.log
           elif [ "$MODE" = "backtest" ]; then
             python nfl/engine/nfl_data.py 2>&1 | tee nfl.log
             python nfl/engine/nfl_backtest.py 2>&1 | tee -a nfl.log

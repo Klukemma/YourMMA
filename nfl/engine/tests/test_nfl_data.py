@@ -89,3 +89,28 @@ def test_a_missing_statistics_file_keeps_the_rest_of_the_sync(monkeypatch, tmp_p
     assert len(nd.load_injuries(nd.INJURIES)) == 1
     assert pd.read_csv(nd.TEAM_GAMES)["season"].tolist() == [2025]
     assert any("keeping what is on file" in l for l in lines)
+
+
+def test_injury_reports_keep_every_season_and_sync_injuries_touches_nothing_else(monkeypatch, tmp_path):
+    """Past seasons' reports stay on file (the vacated-usage test reads
+    them), sync_injuries merges season by season, and a season it cannot
+    fetch keeps its rows."""
+    import io
+    monkeypatch.setattr(nd, "INJURIES", tmp_path / "injuries.csv.gz")
+    monkeypatch.setattr(nd, "TEAM_GAMES", tmp_path / "team_games.csv.gz")
+    head = "season,game_type,team,week,gsis_id,position,full_name,report_primary_injury,report_status,practice_status\n"
+    nd._write(pd.read_csv(io.StringIO(head + "2010,REG,BUF,3,old,WR,Old Row,Knee,Out,DNP\n"
+                                      "2011,REG,KC,2,keep,RB,Keep Me,Ankle,Out,DNP\n")), nd.INJURIES)
+
+    def fake_read(url, **kw):
+        if "injuries_2010" in url:
+            return pd.read_csv(io.StringIO(head + "2010,REG,BUF,3,new,WR,New Row,Knee,Doubtful,LP\n"))
+        if "injuries_2012" in url:
+            return pd.read_csv(io.StringIO(head + "2012,REG,NE,1,n,TE,N E,Hand,Out,DNP\n"))
+        raise OSError("404 Not Found")
+    monkeypatch.setattr(nd, "_read", fake_read)
+    out = nd.sync_injuries(seasons=[2010, 2011, 2012], log=lambda *_: None)
+    assert out["fetched"] == [2010, 2012]
+    inj = nd.load_injuries(nd.INJURIES)
+    assert sorted(inj["full_name"]) == ["Keep Me", "N E", "New Row"]
+    assert not nd.TEAM_GAMES.exists()

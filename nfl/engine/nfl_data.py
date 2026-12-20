@@ -312,11 +312,37 @@ def sync(seasons=None, full=False, log=print):
         log(f"   player ids: not fetched, keeping what is on file ({str(err)[:120]})")
     injuries = store("injuries", INJURIES, ["season", "week", "team", "full_name"])
     if injuries is not None:
-        # Only recent reports are worth keeping: they are shown beside this
-        # week's games, and only the quarterback's status is ever read.
-        _write(injuries[injuries["season"] >= now - 1], INJURIES)
+        # Every season on file is kept (FIRST_INJURY_SEASON on, see
+        # sync_injuries): who was listed out in past weeks is what a test
+        # of vacated usage reads. Every reader filters to its own week.
+        _write(injuries, INJURIES)
     return {"games": len(games), "seasons": seasons,
             "fetched": {k: sorted(v) for k, v in fetched.items()}}
+
+
+FIRST_INJURY_SEASON = 2009      # nflverse's injury reports start in 2009
+
+
+def sync_injuries(seasons=None, log=print):
+    """The injury reports alone, for every season from FIRST_INJURY_SEASON
+    (or `seasons`), merged into the file season by season. Nothing else is
+    fetched, so no statistic on file can change. A season that cannot be
+    fetched keeps what is on file for it."""
+    now = current_season()
+    seasons = seasons or list(range(FIRST_INJURY_SEASON, now + 1))
+    got = {}
+    for season in seasons:
+        try:
+            i = _read(INJURY_URL.format(season=season))
+            got[season] = i[[c for c in INJURY_COLUMNS if c in i.columns]]
+            log(f"   injuries {season}: {len(got[season]):,} rows")
+        except Exception as err:
+            log(f"   injuries {season}: not fetched, keeping what is on file ({str(err)[:120]})")
+    if got:
+        merged = _merge_seasons(INJURIES, pd.concat(got.values()), list(got),
+                                ["season", "week", "team", "full_name"])
+        _write(merged, INJURIES)
+    return {"seasons": seasons, "fetched": sorted(got)}
 
 
 def load_games(path=GAMES):
@@ -453,5 +479,11 @@ def load_injuries(path=INJURIES):
 if __name__ == "__main__":
     full = "--full" in sys.argv
     seasons = [int(a) for a in sys.argv[1:] if a.isdigit()] or None
-    print("Syncing nflverse" + (" (every season)" if full else ""))
-    sync(seasons=seasons, full=full)
+    if "--injuries" in sys.argv:
+        print("Syncing nflverse injury reports only")
+        out = sync_injuries(seasons=seasons)
+        if not out["fetched"]:
+            raise SystemExit("no injury report fetched")
+    else:
+        print("Syncing nflverse" + (" (every season)" if full else ""))
+        sync(seasons=seasons, full=full)
