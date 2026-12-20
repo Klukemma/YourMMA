@@ -1,0 +1,3500 @@
+{
+ "generated": "2026-12-20T10:58:59Z",
+ "dry_run": false,
+ "inputs": {
+  "archive": {
+   "path": "engine/data/UFC_with_mmr_rebuilt_dedup.csv",
+   "sha256": "e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66",
+   "commit": "d3bca7412257dbbc31faf393d41e84652f01bd5b",
+   "read_from": "working copy"
+  },
+  "odds": {
+   "path": "engine/data/odds.csv",
+   "sha256": "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+   "commit": "32b2f487529b60edf5cc425309b97fdb11cbf86d",
+   "read_from": "working copy"
+  },
+  "rounds": {
+   "path": "engine/data/ufc_rounds.csv.gz",
+   "sha256": "d027b904bb9e8686c56f09c0ab7c73e2a810828fb59b1a66910e31729b57da0d",
+   "commit": "32b2f487529b60edf5cc425309b97fdb11cbf86d",
+   "read_from": "working copy"
+  }
+ },
+ "modules": {
+  "A1-A4": {
+   "module": "engine/candidate_features_build.py",
+   "source_sha256": "214578de844548971c659e1d849e97c613760037140aa7ae2c788b85d0c69946",
+   "output_sha256": "90ecee0dbfa5ae8d385ac2b8b6003e068292898994b1e47b10f68c9fc3c57183",
+   "seconds": 2.9,
+   "truncation": {
+    "ok": true,
+    "rows": 7721,
+    "cutoff": "2025-01-01",
+    "cells_differing": 0,
+    "columns_differing": []
+   }
+  },
+  "A5": {
+   "module": "engine/candidate_debut.py",
+   "source_sha256": "5447df4d38955e06f613e842b8a9d7f1d262f5c65bcc9e98ed155f1b6d545050",
+   "reason": "columns without an r_/b_ prefix: ['pre_bouts_diff', 'pre_winrate_diff', 'pre_finish_rate_diff', 'pre_ko_losses_diff', 'pre_days_since_diff']",
+   "seconds": 1.2
+  },
+  "A6": {
+   "module": "engine/candidate_home.py",
+   "source_sha256": "de8c412bdf064629487d98a83b5468e7b8f58bd5b5cb3a1a5977ccd3a140a461",
+   "reason": "Home base is known for 6 archive fighters (9 of 2,664 profiles hold a fighting_out_of), so 2 of the 6,012 fights since 2015 (0.03%) have both corners' home known, against the 50% required. The cause is upstream: the infobox field is `fighting_out_of`, which fighter_profile.infobox keys as 'fighting_out_of', but fighter_profile.profile reads 'fightingoutof' and falls back to 'residence' (where the 9 come from). Fixing that key and re-harvesting (harvest_world.py, network) is the way in; profiles exist for both corners of 69.8% of those fights, the ceiling before any profile lacks the field.",
+   "seconds": 0.0
+  },
+  "A3_activity": {
+   "state": "UFC only",
+   "reason": "no activity_columns"
+  }
+ },
+ "status": {
+  "A1": "run",
+  "A2": "run",
+  "A3": "run",
+  "A4": "run",
+  "A5": "contract not met",
+  "A6": "blocked"
+ },
+ "arms": {
+  "baseline": {
+   "groups": [],
+   "features": 126,
+   "candidate_columns": []
+  },
+  "A1": {
+   "groups": [
+    "A1"
+   ],
+   "features": 132,
+   "candidate_columns": [
+    "a1_adj_slpm_diff",
+    "a1_adj_slpm_known",
+    "a1_adj_sapm_diff",
+    "a1_adj_sapm_known",
+    "a1_adj_td15_diff",
+    "a1_adj_td15_known"
+   ]
+  },
+  "A2": {
+   "groups": [
+    "A2"
+   ],
+   "features": 134,
+   "candidate_columns": [
+    "a2_ko_losses_18m_diff",
+    "a2_ko_losses_18m_known",
+    "a2_kd_suffered_18m_diff",
+    "a2_kd_suffered_18m_known",
+    "r_a2_days_since_ko_loss",
+    "b_a2_days_since_ko_loss",
+    "r_a2_ko_loss_known",
+    "b_a2_ko_loss_known"
+   ]
+  },
+  "A3": {
+   "groups": [
+    "A3"
+   ],
+   "features": 128,
+   "candidate_columns": [
+    "a3_ufc_bouts_24m_diff",
+    "a3_ufc_bouts_24m_level"
+   ]
+  },
+  "A4": {
+   "groups": [
+    "A4"
+   ],
+   "features": 129,
+   "candidate_columns": [
+    "a4_late_ratio_diff",
+    "a4_late_ratio_known",
+    "a4_late_ratio_diff_x5rnd"
+   ]
+  },
+  "ALL": {
+   "groups": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "features": 145,
+   "candidate_columns": [
+    "a1_adj_slpm_diff",
+    "a1_adj_slpm_known",
+    "a1_adj_sapm_diff",
+    "a1_adj_sapm_known",
+    "a1_adj_td15_diff",
+    "a1_adj_td15_known",
+    "a2_ko_losses_18m_diff",
+    "a2_ko_losses_18m_known",
+    "a2_kd_suffered_18m_diff",
+    "a2_kd_suffered_18m_known",
+    "r_a2_days_since_ko_loss",
+    "b_a2_days_since_ko_loss",
+    "r_a2_ko_loss_known",
+    "b_a2_ko_loss_known",
+    "a3_ufc_bouts_24m_diff",
+    "a3_ufc_bouts_24m_level",
+    "a4_late_ratio_diff",
+    "a4_late_ratio_known",
+    "a4_late_ratio_diff_x5rnd"
+   ]
+  }
+ },
+ "held_out": {
+  "years": [
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "fights": 2088,
+  "priced": 1005,
+  "events": 172,
+  "by_year": {
+   "2023": 504,
+   "2024": 513,
+   "2025": 513,
+   "2026": 558
+  }
+ },
+ "coverage": {
+  "A1": {
+   "a1_adj_slpm_known": 0.7313218390804598,
+   "a1_adj_sapm_known": 0.7313218390804598,
+   "a1_adj_td15_known": 0.7313218390804598
+  },
+  "A2": {
+   "a2_ko_losses_18m_known": 0.7868773946360154,
+   "a2_kd_suffered_18m_known": 0.7859195402298851,
+   "r_a2_ko_loss_known": 0.4578544061302682,
+   "b_a2_ko_loss_known": 0.4042145593869732
+  },
+  "A3": {},
+  "A4": {
+   "a4_late_ratio_known": 0.6532567049808429
+  }
+ },
+ "seeds": {
+  "model": 42,
+  "bootstrap": 0
+ },
+ "alpha": 0.0071428571428571435,
+ "family": 7,
+ "draws": 4000,
+ "blend_margin": 0.002,
+ "fits": [
+  {
+   "arm": "baseline",
+   "trained_through": "2022-12-17",
+   "train_rows": 6552,
+   "seconds": 4.6,
+   "xgb_best_iteration": 115
+  },
+  {
+   "arm": "baseline",
+   "trained_through": "2023-12-16",
+   "train_rows": 7056,
+   "seconds": 3.9,
+   "xgb_best_iteration": 91
+  },
+  {
+   "arm": "baseline",
+   "trained_through": "2024-12-14",
+   "train_rows": 7569,
+   "seconds": 5.2,
+   "xgb_best_iteration": 114
+  },
+  {
+   "arm": "baseline",
+   "trained_through": "2025-12-13",
+   "train_rows": 8082,
+   "seconds": 4.1,
+   "xgb_best_iteration": 141
+  },
+  {
+   "arm": "A1",
+   "trained_through": "2022-12-17",
+   "train_rows": 6552,
+   "seconds": 3.8,
+   "xgb_best_iteration": 113
+  },
+  {
+   "arm": "A1",
+   "trained_through": "2023-12-16",
+   "train_rows": 7056,
+   "seconds": 4.1,
+   "xgb_best_iteration": 88
+  },
+  {
+   "arm": "A1",
+   "trained_through": "2024-12-14",
+   "train_rows": 7569,
+   "seconds": 4.5,
+   "xgb_best_iteration": 81
+  },
+  {
+   "arm": "A1",
+   "trained_through": "2025-12-13",
+   "train_rows": 8082,
+   "seconds": 5.3,
+   "xgb_best_iteration": 197
+  },
+  {
+   "arm": "A2",
+   "trained_through": "2022-12-17",
+   "train_rows": 6552,
+   "seconds": 4.4,
+   "xgb_best_iteration": 121
+  },
+  {
+   "arm": "A2",
+   "trained_through": "2023-12-16",
+   "train_rows": 7056,
+   "seconds": 4.3,
+   "xgb_best_iteration": 88
+  },
+  {
+   "arm": "A2",
+   "trained_through": "2024-12-14",
+   "train_rows": 7569,
+   "seconds": 4.7,
+   "xgb_best_iteration": 70
+  },
+  {
+   "arm": "A2",
+   "trained_through": "2025-12-13",
+   "train_rows": 8082,
+   "seconds": 5.6,
+   "xgb_best_iteration": 217
+  },
+  {
+   "arm": "A3",
+   "trained_through": "2022-12-17",
+   "train_rows": 6552,
+   "seconds": 4.4,
+   "xgb_best_iteration": 158
+  },
+  {
+   "arm": "A3",
+   "trained_through": "2023-12-16",
+   "train_rows": 7056,
+   "seconds": 4.3,
+   "xgb_best_iteration": 78
+  },
+  {
+   "arm": "A3",
+   "trained_through": "2024-12-14",
+   "train_rows": 7569,
+   "seconds": 4.0,
+   "xgb_best_iteration": 121
+  },
+  {
+   "arm": "A3",
+   "trained_through": "2025-12-13",
+   "train_rows": 8082,
+   "seconds": 5.0,
+   "xgb_best_iteration": 137
+  },
+  {
+   "arm": "A4",
+   "trained_through": "2022-12-17",
+   "train_rows": 6552,
+   "seconds": 3.7,
+   "xgb_best_iteration": 114
+  },
+  {
+   "arm": "A4",
+   "trained_through": "2023-12-16",
+   "train_rows": 7056,
+   "seconds": 4.3,
+   "xgb_best_iteration": 58
+  },
+  {
+   "arm": "A4",
+   "trained_through": "2024-12-14",
+   "train_rows": 7569,
+   "seconds": 4.3,
+   "xgb_best_iteration": 130
+  },
+  {
+   "arm": "A4",
+   "trained_through": "2025-12-13",
+   "train_rows": 8082,
+   "seconds": 5.5,
+   "xgb_best_iteration": 155
+  },
+  {
+   "arm": "ALL",
+   "trained_through": "2022-12-17",
+   "train_rows": 6552,
+   "seconds": 5.1,
+   "xgb_best_iteration": 92
+  },
+  {
+   "arm": "ALL",
+   "trained_through": "2023-12-16",
+   "train_rows": 7056,
+   "seconds": 4.6,
+   "xgb_best_iteration": 63
+  },
+  {
+   "arm": "ALL",
+   "trained_through": "2024-12-14",
+   "train_rows": 7569,
+   "seconds": 4.5,
+   "xgb_best_iteration": 95
+  },
+  {
+   "arm": "ALL",
+   "trained_through": "2025-12-13",
+   "train_rows": 8082,
+   "seconds": 5.4,
+   "xgb_best_iteration": 215
+  }
+ ],
+ "results": {
+  "A1": {
+   "model": {
+    "n": 2088,
+    "alpha": 0.0071428571428571435,
+    "events": 172,
+    "baseline": {
+     "n": 2088,
+     "log_loss": 0.6411638463828081,
+     "brier": 0.22501873558429228,
+     "accuracy": 0.6293103448275862
+    },
+    "arm": {
+     "n": 2088,
+     "log_loss": 0.6419088624903126,
+     "brier": 0.22543924312937624,
+     "accuracy": 0.6283524904214559
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.000745016107504372,
+      "event_low": -0.0011968333567199778,
+      "event_high": 0.0027102032131322198,
+      "fighter_low": -0.0007847229565674152,
+      "fighter_high": 0.00236441155511374,
+      "low": -0.0011968333567199778,
+      "high": 0.0027102032131322198
+     },
+     "brier": {
+      "mean": 0.00042050754508396525,
+      "event_low": -0.00048159961108536214,
+      "event_high": 0.0012871937855791146,
+      "fighter_low": -0.00028077927635599987,
+      "fighter_high": 0.0011412994246302048,
+      "low": -0.00048159961108536214,
+      "high": 0.0012871937855791146
+     },
+     "accuracy": {
+      "mean": -0.0009578544061302681,
+      "event_low": -0.010561224255180496,
+      "event_high": 0.008606306334720874,
+      "fighter_low": -0.007953764523025434,
+      "fighter_high": 0.005756641299278086,
+      "low": -0.010561224255180496,
+      "high": 0.008606306334720874
+     }
+    }
+   },
+   "blend": {
+    "n": 1005,
+    "alpha": 0.0071428571428571435,
+    "events": 105,
+    "baseline": {
+     "n": 1005,
+     "log_loss": 0.5913136460818986,
+     "brier": 0.2023778576215207,
+     "accuracy": 0.7064676616915423
+    },
+    "arm": {
+     "n": 1005,
+     "log_loss": 0.5912799537885995,
+     "brier": 0.20238310131502119,
+     "accuracy": 0.7054726368159204
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -3.369229329903148e-05,
+      "event_low": -0.0007062176040948414,
+      "event_high": 0.0007007309489978593,
+      "fighter_low": -0.0005676318179010815,
+      "fighter_high": 0.0004649355866875973,
+      "low": -0.0007062176040948414,
+      "high": 0.0007007309489978593
+     },
+     "brier": {
+      "mean": 5.243693500530324e-06,
+      "event_low": -0.00029732441651997017,
+      "event_high": 0.00032989658077007134,
+      "fighter_low": -0.00023521120436391623,
+      "fighter_high": 0.00023242715810845228,
+      "low": -0.00029732441651997017,
+      "high": 0.00032989658077007134
+     },
+     "accuracy": {
+      "mean": -0.0009950248756218905,
+      "event_low": -0.005817302860359003,
+      "event_high": 0.003140434151272286,
+      "fighter_low": -0.004418597212619427,
+      "fighter_high": 0.002427406448191435,
+      "low": -0.005817302860359003,
+      "high": 0.003140434151272286
+     }
+    }
+   },
+   "rule": {
+    "a": false,
+    "b": true,
+    "pass": false
+   },
+   "secondary": {
+    "by_year": {
+     "2023": {
+      "model": {
+       "n": 504,
+       "alpha": 0.0071428571428571435,
+       "events": 43,
+       "baseline": {
+        "n": 504,
+        "log_loss": 0.6536662056199449,
+        "brier": 0.23091260608679295,
+        "accuracy": 0.6329365079365079
+       },
+       "arm": {
+        "n": 504,
+        "log_loss": 0.6532641836273708,
+        "brier": 0.230818934095616,
+        "accuracy": 0.6369047619047619
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0004020219925740679,
+         "event_low": -0.005437099720748136,
+         "event_high": 0.004122747871855531,
+         "fighter_low": -0.003606324958415875,
+         "fighter_high": 0.0028425997909079796,
+         "low": -0.005437099720748136,
+         "high": 0.004122747871855531
+        },
+        "brier": {
+         "mean": -9.367199117697512e-05,
+         "event_low": -0.0023347686168151967,
+         "event_high": 0.0019575121757588075,
+         "fighter_low": -0.0015290946143672833,
+         "fighter_high": 0.0013641506081943408,
+         "low": -0.0023347686168151967,
+         "high": 0.0019575121757588075
+        },
+        "accuracy": {
+         "mean": 0.003968253968253968,
+         "event_low": -0.01583275097696105,
+         "event_high": 0.024131189893232024,
+         "fighter_low": -0.009337172261700563,
+         "fighter_high": 0.016803638251901683,
+         "low": -0.01583275097696105,
+         "high": 0.024131189893232024
+        }
+       }
+      },
+      "blend": {
+       "n": 413,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 413,
+        "log_loss": 0.5876438070148388,
+        "brier": 0.2004649220911218,
+        "accuracy": 0.7094430992736077
+       },
+       "arm": {
+        "n": 413,
+        "log_loss": 0.5871599827911904,
+        "brier": 0.20027523665717123,
+        "accuracy": 0.7070217917675545
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0004838242236482763,
+         "event_low": -0.0017315713040963422,
+         "event_high": 0.0008250676645943297,
+         "fighter_low": -0.001310290799507456,
+         "fighter_high": 0.0003210751152589189,
+         "low": -0.0017315713040963422,
+         "high": 0.0008250676645943297
+        },
+        "brier": {
+         "mean": -0.00018968543395052394,
+         "event_low": -0.0007867112024325698,
+         "event_high": 0.0004302594783608692,
+         "fighter_low": -0.0005669577795458892,
+         "fighter_high": 0.00018299669016802258,
+         "low": -0.0007867112024325698,
+         "high": 0.0004302594783608692
+        },
+        "accuracy": {
+         "mean": -0.002421307506053269,
+         "event_low": -0.01075417592658972,
+         "event_high": 0.0,
+         "fighter_low": -0.008435317980421268,
+         "fighter_high": 0.0,
+         "low": -0.01075417592658972,
+         "high": 0.0
+        }
+       }
+      }
+     },
+     "2024": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6322643367876581,
+        "brier": 0.2213774949139565,
+        "accuracy": 0.6257309941520468
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6338595599143657,
+        "brier": 0.22214640480981224,
+        "accuracy": 0.6237816764132553
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0015952231267075995,
+         "event_low": -0.00147630207293358,
+         "event_high": 0.004653175412366719,
+         "fighter_low": -0.0006369533982062748,
+         "fighter_high": 0.003813118821617801,
+         "low": -0.00147630207293358,
+         "high": 0.004653175412366719
+        },
+        "brier": {
+         "mean": 0.0007689098958557506,
+         "event_low": -0.000647669467871489,
+         "event_high": 0.0021847664056164782,
+         "fighter_low": -0.00027050777641198225,
+         "fighter_high": 0.0017949972876358945,
+         "low": -0.000647669467871489,
+         "high": 0.0021847664056164782
+        },
+        "accuracy": {
+         "mean": -0.001949317738791423,
+         "event_low": -0.017741620130323946,
+         "event_high": 0.013744847644362264,
+         "fighter_low": -0.013701288730829497,
+         "fighter_high": 0.009768622816111147,
+         "low": -0.017741620130323946,
+         "high": 0.013744847644362264
+        }
+       }
+      },
+      "blend": {
+       "n": 367,
+       "alpha": 0.0071428571428571435,
+       "events": 40,
+       "baseline": {
+        "n": 367,
+        "log_loss": 0.5935749455616702,
+        "brier": 0.2033463684923063,
+        "accuracy": 0.7002724795640327
+       },
+       "arm": {
+        "n": 367,
+        "log_loss": 0.5939814482827284,
+        "brier": 0.20355074149578814,
+        "accuracy": 0.7002724795640327
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0004065027210580562,
+         "event_low": -0.000479302184902982,
+         "event_high": 0.001341682379274336,
+         "fighter_low": -0.0002866540276519901,
+         "fighter_high": 0.001104826871859206,
+         "low": -0.000479302184902982,
+         "high": 0.001341682379274336
+        },
+        "brier": {
+         "mean": 0.00020437300348179928,
+         "event_low": -0.0001817852540961955,
+         "event_high": 0.0006179549704159436,
+         "fighter_low": -9.545084481605623e-05,
+         "fighter_high": 0.0005185573490305599,
+         "low": -0.0001817852540961955,
+         "high": 0.0006179549704159436
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": -0.011235955056179775,
+         "event_high": 0.011401167832572124,
+         "fighter_low": -0.007982086167800453,
+         "fighter_high": 0.007000037777348702,
+         "low": -0.011235955056179775,
+         "high": 0.011401167832572124
+        }
+       }
+      }
+     },
+     "2025": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6413561046191337,
+        "brier": 0.22535169096848737,
+        "accuracy": 0.621832358674464
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6423285619034802,
+        "brier": 0.22580324735012433,
+        "accuracy": 0.6159844054580896
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0009724572843463941,
+         "event_low": -0.0029227435641053555,
+         "event_high": 0.005475330746021577,
+         "fighter_low": -0.0018670181075127277,
+         "fighter_high": 0.0037465433045290914,
+         "low": -0.0029227435641053555,
+         "high": 0.005475330746021577
+        },
+        "brier": {
+         "mean": 0.00045155638163698453,
+         "event_low": -0.0014662773949547243,
+         "event_high": 0.0025759559385488107,
+         "fighter_low": -0.000827838030170909,
+         "fighter_high": 0.0017089176271798065,
+         "low": -0.0014662773949547243,
+         "high": 0.0025759559385488107
+        },
+        "accuracy": {
+         "mean": -0.005847953216374269,
+         "event_low": -0.027707314209681838,
+         "event_high": 0.01585531445779893,
+         "fighter_low": -0.020250516883950007,
+         "fighter_high": 0.007991007398975528,
+         "low": -0.027707314209681838,
+         "high": 0.01585531445779893
+        }
+       }
+      },
+      "blend": null
+     },
+     "2026": {
+      "model": {
+       "n": 558,
+       "alpha": 0.0071428571428571435,
+       "events": 45,
+       "baseline": {
+        "n": 558,
+        "log_loss": 0.6378764465468941,
+        "brier": 0.22273672773219524,
+        "accuracy": 0.6362007168458781
+       },
+       "arm": {
+        "n": 558,
+        "log_loss": 0.6386667559839116,
+        "brier": 0.22327280521845821,
+        "accuracy": 0.6362007168458781
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0007903094370174915,
+         "event_low": -0.002607721715436806,
+         "event_high": 0.004113209900565526,
+         "fighter_low": -0.002573940402596044,
+         "fighter_high": 0.004232078773781366,
+         "low": -0.002607721715436806,
+         "high": 0.004232078773781366
+        },
+        "brier": {
+         "mean": 0.0005360774862629781,
+         "event_low": -0.000978361540752773,
+         "event_high": 0.002021304378734696,
+         "fighter_low": -0.0009228518620122437,
+         "fighter_high": 0.002066103239007824,
+         "low": -0.000978361540752773,
+         "high": 0.002066103239007824
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": -0.01602670133126721,
+         "event_high": 0.016271253183788373,
+         "fighter_low": -0.014540704562265127,
+         "fighter_high": 0.015164754671283092,
+         "low": -0.01602670133126721,
+         "high": 0.016271253183788373
+        }
+       }
+      },
+      "blend": {
+       "n": 225,
+       "alpha": 0.0071428571428571435,
+       "events": 23,
+       "baseline": {
+        "n": 225,
+        "log_loss": 0.5943614088624298,
+        "brier": 0.20430940821919372,
+        "accuracy": 0.7111111111111111
+       },
+       "arm": {
+        "n": 225,
+        "log_loss": 0.5944359517556428,
+        "brier": 0.20434765312546826,
+        "accuracy": 0.7111111111111111
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 7.454289321291027e-05,
+         "event_low": -0.001220305031312794,
+         "event_high": 0.001331767506151768,
+         "fighter_low": -0.0011042214539343023,
+         "fighter_high": 0.0012569951250135224,
+         "low": -0.001220305031312794,
+         "high": 0.001331767506151768
+        },
+        "brier": {
+         "mean": 3.824490627457341e-05,
+         "event_low": -0.0005192250023659148,
+         "event_high": 0.0005825034095136573,
+         "fighter_low": -0.0005026026053564079,
+         "fighter_high": 0.0005723088745395569,
+         "low": -0.0005192250023659148,
+         "high": 0.0005825034095136573
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": 0.0,
+         "event_high": 0.0,
+         "fighter_low": 0.0,
+         "fighter_high": 0.0,
+         "low": 0.0,
+         "high": 0.0
+        }
+       }
+      }
+     }
+    },
+    "debutant": {
+     "fights": 425,
+     "model": {
+      "n": 425,
+      "alpha": 0.0071428571428571435,
+      "events": 154,
+      "baseline": {
+       "n": 425,
+       "log_loss": 0.6528129074068069,
+       "brier": 0.231118426204666,
+       "accuracy": 0.6023529411764705
+      },
+      "arm": {
+       "n": 425,
+       "log_loss": 0.6524413852413855,
+       "brier": 0.23099562915332192,
+       "accuracy": 0.6047058823529412
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.0003715221654213691,
+        "event_low": -0.0028303870259638597,
+        "event_high": 0.0021582335648822042,
+        "fighter_low": -0.002253928241242781,
+        "fighter_high": 0.0014602015794396145,
+        "low": -0.0028303870259638597,
+        "high": 0.0021582335648822042
+       },
+       "brier": {
+        "mean": -0.00012279705134408462,
+        "event_low": -0.0011844847745984925,
+        "event_high": 0.0010147396070455217,
+        "fighter_low": -0.0009622553001150222,
+        "fighter_high": 0.0006919920931774652,
+        "low": -0.0011844847745984925,
+        "high": 0.0010147396070455217
+       },
+       "accuracy": {
+        "mean": 0.002352941176470588,
+        "event_low": -0.01220815454838263,
+        "event_high": 0.018254775154924983,
+        "fighter_low": -0.007277979869638172,
+        "fighter_high": 0.012928334991675451,
+        "low": -0.01220815454838263,
+        "high": 0.018254775154924983
+       }
+      }
+     },
+     "blend": {
+      "n": 194,
+      "alpha": 0.0071428571428571435,
+      "events": 77,
+      "baseline": {
+       "n": 194,
+       "log_loss": 0.5825819674026663,
+       "brier": 0.1993515146289286,
+       "accuracy": 0.7061855670103093
+      },
+      "arm": {
+       "n": 194,
+       "log_loss": 0.5821783285706115,
+       "brier": 0.19918416547802684,
+       "accuracy": 0.7061855670103093
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.0004036388320549812,
+        "event_low": -0.0011071622727777382,
+        "event_high": 0.00042397280509587023,
+        "fighter_low": -0.001023223850507799,
+        "fighter_high": 0.00019533111848094785,
+        "low": -0.0011071622727777382,
+        "high": 0.00042397280509587023
+       },
+       "brier": {
+        "mean": -0.0001673491509018206,
+        "event_low": -0.0004960100344949559,
+        "event_high": 0.00021334824959273304,
+        "fighter_low": -0.0004453858403948337,
+        "fighter_high": 9.847350998944566e-05,
+        "low": -0.0004960100344949559,
+        "high": 0.00021334824959273304
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": 0.0,
+        "event_high": 0.0,
+        "fighter_low": 0.0,
+        "fighter_high": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     }
+    },
+    "five_round": {
+     "fights": 203,
+     "model": {
+      "n": 203,
+      "alpha": 0.0071428571428571435,
+      "events": 166,
+      "baseline": {
+       "n": 203,
+       "log_loss": 0.6569321362549719,
+       "brier": 0.23105320887876082,
+       "accuracy": 0.6403940886699507
+      },
+      "arm": {
+       "n": 203,
+       "log_loss": 0.6575263183282789,
+       "brier": 0.23156430825956756,
+       "accuracy": 0.625615763546798
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.0005941820733069803,
+        "event_low": -0.005753731905615552,
+        "event_high": 0.007164088437682857,
+        "fighter_low": -0.00437002478890021,
+        "fighter_high": 0.005702099450680941,
+        "low": -0.005753731905615552,
+        "high": 0.007164088437682857
+       },
+       "brier": {
+        "mean": 0.0005110993808067518,
+        "event_low": -0.0023221842661223426,
+        "event_high": 0.003500676694768033,
+        "fighter_low": -0.001701717374052542,
+        "fighter_high": 0.0028283133984949296,
+        "low": -0.0023221842661223426,
+        "high": 0.003500676694768033
+       },
+       "accuracy": {
+        "mean": -0.014778325123152709,
+        "event_low": -0.05161588085212305,
+        "event_high": 0.020100502512562814,
+        "fighter_low": -0.0409360725870515,
+        "fighter_high": 0.009685230024213076,
+        "low": -0.05161588085212305,
+        "high": 0.020100502512562814
+       }
+      }
+     },
+     "blend": {
+      "n": 107,
+      "alpha": 0.0071428571428571435,
+      "events": 89,
+      "baseline": {
+       "n": 107,
+       "log_loss": 0.622807849355409,
+       "brier": 0.2163111822404319,
+       "accuracy": 0.6542056074766355
+      },
+      "arm": {
+       "n": 107,
+       "log_loss": 0.6224876339470735,
+       "brier": 0.21624306886400108,
+       "accuracy": 0.6542056074766355
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.0003202154083352964,
+        "event_low": -0.0021196478426979332,
+        "event_high": 0.0017240359214635889,
+        "fighter_low": -0.0019189841070782027,
+        "fighter_high": 0.0012326874489930082,
+        "low": -0.0021196478426979332,
+        "high": 0.0017240359214635889
+       },
+       "brier": {
+        "mean": -6.811337643081529e-05,
+        "event_low": -0.0009461880805604212,
+        "event_high": 0.0009054876733168058,
+        "fighter_low": -0.0008017788752987964,
+        "fighter_high": 0.0006712724905993253,
+        "low": -0.0009461880805604212,
+        "high": 0.0009054876733168058
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": -0.037383177570093455,
+        "event_high": 0.037383177570093455,
+        "fighter_low": -0.025610411286376953,
+        "fighter_high": 0.02459647652164314,
+        "low": -0.037383177570093455,
+        "high": 0.037383177570093455
+       }
+      }
+     }
+    }
+   }
+  },
+  "A2": {
+   "model": {
+    "n": 2088,
+    "alpha": 0.0071428571428571435,
+    "events": 172,
+    "baseline": {
+     "n": 2088,
+     "log_loss": 0.6411638463828081,
+     "brier": 0.22501873558429228,
+     "accuracy": 0.6293103448275862
+    },
+    "arm": {
+     "n": 2088,
+     "log_loss": 0.6419385750831441,
+     "brier": 0.22535576388511722,
+     "accuracy": 0.6259578544061303
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.0007747287003360024,
+      "event_low": -0.0017809946424568479,
+      "event_high": 0.003283143578262511,
+      "fighter_low": -0.0008183337107350499,
+      "fighter_high": 0.0023514608826783246,
+      "low": -0.0017809946424568479,
+      "high": 0.003283143578262511
+     },
+     "brier": {
+      "mean": 0.0003370283008249549,
+      "event_low": -0.0008183454902781519,
+      "event_high": 0.0014835834931447786,
+      "fighter_low": -0.00040160118006743787,
+      "fighter_high": 0.0010468020671102673,
+      "low": -0.0008183454902781519,
+      "high": 0.0014835834931447786
+     },
+     "accuracy": {
+      "mean": -0.003352490421455939,
+      "event_low": -0.01304845691536067,
+      "event_high": 0.006993882905517395,
+      "fighter_low": -0.010431034244819564,
+      "fighter_high": 0.003856739141849742,
+      "low": -0.01304845691536067,
+      "high": 0.006993882905517395
+     }
+    }
+   },
+   "blend": {
+    "n": 1005,
+    "alpha": 0.0071428571428571435,
+    "events": 105,
+    "baseline": {
+     "n": 1005,
+     "log_loss": 0.5913136460818986,
+     "brier": 0.2023778576215207,
+     "accuracy": 0.7064676616915423
+    },
+    "arm": {
+     "n": 1005,
+     "log_loss": 0.5914220192047455,
+     "brier": 0.20242524815588092,
+     "accuracy": 0.7054726368159204
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.00010837312284683881,
+      "event_low": -0.000728428488580636,
+      "event_high": 0.0009081592098304433,
+      "fighter_low": -0.0004100658696508579,
+      "fighter_high": 0.0006441046810448629,
+      "low": -0.000728428488580636,
+      "high": 0.0009081592098304433
+     },
+     "brier": {
+      "mean": 4.739053436022755e-05,
+      "event_low": -0.00033461559621826223,
+      "event_high": 0.0004162781093827522,
+      "fighter_low": -0.00018468614512534817,
+      "fighter_high": 0.0002819311778096969,
+      "low": -0.00033461559621826223,
+      "high": 0.0004162781093827522
+     },
+     "accuracy": {
+      "mean": -0.0009950248756218905,
+      "event_low": -0.006872423822181132,
+      "event_high": 0.004962466472481108,
+      "fighter_low": -0.005398603726388651,
+      "fighter_high": 0.0030252883234451362,
+      "low": -0.006872423822181132,
+      "high": 0.004962466472481108
+     }
+    }
+   },
+   "rule": {
+    "a": false,
+    "b": false,
+    "pass": false
+   },
+   "secondary": {
+    "by_year": {
+     "2023": {
+      "model": {
+       "n": 504,
+       "alpha": 0.0071428571428571435,
+       "events": 43,
+       "baseline": {
+        "n": 504,
+        "log_loss": 0.6536662056199449,
+        "brier": 0.23091260608679295,
+        "accuracy": 0.6329365079365079
+       },
+       "arm": {
+        "n": 504,
+        "log_loss": 0.6523175544084291,
+        "brier": 0.23028801690169068,
+        "accuracy": 0.628968253968254
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0013486512115157632,
+         "event_low": -0.006587416899725774,
+         "event_high": 0.0037430782964558563,
+         "fighter_low": -0.0047897347559027765,
+         "fighter_high": 0.0018144148967486264,
+         "low": -0.006587416899725774,
+         "high": 0.0037430782964558563
+        },
+        "brier": {
+         "mean": -0.0006245891851022668,
+         "event_low": -0.0029098743536719305,
+         "event_high": 0.0015844551796862542,
+         "fighter_low": -0.0022046880483733754,
+         "fighter_high": 0.0008065648134476948,
+         "low": -0.0029098743536719305,
+         "high": 0.0015844551796862542
+        },
+        "accuracy": {
+         "mean": -0.003968253968253968,
+         "event_low": -0.020046396020351725,
+         "event_high": 0.011915100626790881,
+         "fighter_low": -0.016491294614587856,
+         "fighter_high": 0.00776557146949988,
+         "low": -0.020046396020351725,
+         "high": 0.011915100626790881
+        }
+       }
+      },
+      "blend": {
+       "n": 413,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 413,
+        "log_loss": 0.5876438070148388,
+        "brier": 0.2004649220911218,
+        "accuracy": 0.7094430992736077
+       },
+       "arm": {
+        "n": 413,
+        "log_loss": 0.5869990960886305,
+        "brier": 0.20018931084638364,
+        "accuracy": 0.711864406779661
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0006447109262082219,
+         "event_low": -0.0019358484872326598,
+         "event_high": 0.000645546813523782,
+         "fighter_low": -0.0014452586055724616,
+         "fighter_high": 0.00015115137013399933,
+         "low": -0.0019358484872326598,
+         "high": 0.000645546813523782
+        },
+        "brier": {
+         "mean": -0.00027561124473814564,
+         "event_low": -0.0008569532625937246,
+         "event_high": 0.00030209461961828646,
+         "fighter_low": -0.0006418719505758529,
+         "fighter_high": 9.070658852306213e-05,
+         "low": -0.0008569532625937246,
+         "high": 0.00030209461961828646
+        },
+        "accuracy": {
+         "mean": 0.002421307506053269,
+         "event_low": -0.007661617584305545,
+         "event_high": 0.015627060929487614,
+         "fighter_low": -0.004980547567628253,
+         "fighter_high": 0.010639512620152287,
+         "low": -0.007661617584305545,
+         "high": 0.015627060929487614
+        }
+       }
+      }
+     },
+     "2024": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6322643367876581,
+        "brier": 0.2213774949139565,
+        "accuracy": 0.6257309941520468
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6336624680142847,
+        "brier": 0.22205100264466443,
+        "accuracy": 0.6276803118908382
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0013981312266265913,
+         "event_low": -0.002162490182866286,
+         "event_high": 0.005332939407640699,
+         "fighter_low": -0.0008834690770924355,
+         "fighter_high": 0.003462429594714944,
+         "low": -0.002162490182866286,
+         "high": 0.005332939407640699
+        },
+        "brier": {
+         "mean": 0.0006735077307079665,
+         "event_low": -0.0009848692426202325,
+         "event_high": 0.00248298977318676,
+         "fighter_low": -0.00034780972400366114,
+         "fighter_high": 0.0016217421551231626,
+         "low": -0.0009848692426202325,
+         "high": 0.00248298977318676
+        },
+        "accuracy": {
+         "mean": 0.001949317738791423,
+         "event_low": -0.013861386138613862,
+         "event_high": 0.01768172888015717,
+         "fighter_low": -0.010659271985095168,
+         "fighter_high": 0.013830139022743855,
+         "low": -0.013861386138613862,
+         "high": 0.01768172888015717
+        }
+       }
+      },
+      "blend": {
+       "n": 367,
+       "alpha": 0.0071428571428571435,
+       "events": 40,
+       "baseline": {
+        "n": 367,
+        "log_loss": 0.5935749455616702,
+        "brier": 0.2033463684923063,
+        "accuracy": 0.7002724795640327
+       },
+       "arm": {
+        "n": 367,
+        "log_loss": 0.5939105021792517,
+        "brier": 0.20348421716280551,
+        "accuracy": 0.6975476839237057
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.00033555661758132005,
+         "event_low": -0.0005858648274178581,
+         "event_high": 0.0012523064462450933,
+         "fighter_low": -0.0003044493312558414,
+         "fighter_high": 0.0009592555156880735,
+         "low": -0.0005858648274178581,
+         "high": 0.0012523064462450933
+        },
+        "brier": {
+         "mean": 0.00013784867049917909,
+         "event_low": -0.00027423162354232725,
+         "event_high": 0.0005530329310677544,
+         "fighter_low": -0.00014310511997869864,
+         "fighter_high": 0.00040624875281437643,
+         "low": -0.00027423162354232725,
+         "high": 0.0005530329310677544
+        },
+        "accuracy": {
+         "mean": -0.0027247956403269754,
+         "event_low": -0.012610067153595944,
+         "event_high": 0.0,
+         "fighter_low": -0.008476445661237581,
+         "fighter_high": 0.0,
+         "low": -0.012610067153595944,
+         "high": 0.0
+        }
+       }
+      }
+     },
+     "2025": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6413561046191337,
+        "brier": 0.22535169096848737,
+        "accuracy": 0.621832358674464
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.642502214390167,
+        "brier": 0.22591730984053793,
+        "accuracy": 0.6159844054580896
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.001146109771033215,
+         "event_low": -0.003248908354024974,
+         "event_high": 0.005540749789977448,
+         "fighter_low": -0.002084929705465121,
+         "fighter_high": 0.0044362421266921715,
+         "low": -0.003248908354024974,
+         "high": 0.005540749789977448
+        },
+        "brier": {
+         "mean": 0.0005656188720505398,
+         "event_low": -0.0015138995358688968,
+         "event_high": 0.0025617722458777087,
+         "fighter_low": -0.0009627993682081776,
+         "fighter_high": 0.0021135197755623868,
+         "low": -0.0015138995358688968,
+         "high": 0.0025617722458777087
+        },
+        "accuracy": {
+         "mean": -0.005847953216374269,
+         "event_low": -0.03097377486989956,
+         "event_high": 0.025615399644466953,
+         "fighter_low": -0.02237692226662363,
+         "fighter_high": 0.009967223391860278,
+         "low": -0.03097377486989956,
+         "high": 0.025615399644466953
+        }
+       }
+      },
+      "blend": null
+     },
+     "2026": {
+      "model": {
+       "n": 558,
+       "alpha": 0.0071428571428571435,
+       "events": 45,
+       "baseline": {
+        "n": 558,
+        "log_loss": 0.6378764465468941,
+        "brier": 0.22273672773219524,
+        "accuracy": 0.6362007168458781
+       },
+       "arm": {
+        "n": 558,
+        "log_loss": 0.6396545076671558,
+        "brier": 0.22342281392251592,
+        "accuracy": 0.6308243727598566
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0017780611202617145,
+         "event_low": -0.004276987573333961,
+         "event_high": 0.00750549593164633,
+         "fighter_low": -0.0020922700982702962,
+         "fighter_high": 0.005762760809313809,
+         "low": -0.004276987573333961,
+         "high": 0.00750549593164633
+        },
+        "brier": {
+         "mean": 0.0006860861903206716,
+         "event_low": -0.0020306988311802198,
+         "event_high": 0.0033365987438259666,
+         "fighter_low": -0.0010898243849451817,
+         "fighter_high": 0.0024541713602090082,
+         "low": -0.0020306988311802198,
+         "high": 0.0033365987438259666
+        },
+        "accuracy": {
+         "mean": -0.005376344086021506,
+         "event_low": -0.023631091780974684,
+         "event_high": 0.01607593040080833,
+         "fighter_low": -0.02116987479473274,
+         "fighter_high": 0.010102460456060062,
+         "low": -0.023631091780974684,
+         "high": 0.01607593040080833
+        }
+       }
+      },
+      "blend": {
+       "n": 225,
+       "alpha": 0.0071428571428571435,
+       "events": 23,
+       "baseline": {
+        "n": 225,
+        "log_loss": 0.5943614088624298,
+        "brier": 0.20430940821919372,
+        "accuracy": 0.7111111111111111
+       },
+       "arm": {
+        "n": 225,
+        "log_loss": 0.5954815480727975,
+        "brier": 0.20480213919268558,
+        "accuracy": 0.7066666666666667
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.001120139210367663,
+         "event_low": -0.0010666851882980887,
+         "event_high": 0.003295379047674024,
+         "fighter_low": -0.0001990510762616337,
+         "fighter_high": 0.002559759651946755,
+         "low": -0.0010666851882980887,
+         "high": 0.003295379047674024
+        },
+        "brier": {
+         "mean": 0.0004927309734919294,
+         "event_low": -0.0005100304918887237,
+         "event_high": 0.001527507819751663,
+         "fighter_low": -0.00010736368853953133,
+         "fighter_high": 0.0011576900128477236,
+         "low": -0.0005100304918887237,
+         "high": 0.001527507819751663
+        },
+        "accuracy": {
+         "mean": -0.0044444444444444444,
+         "event_low": -0.01983018454906715,
+         "event_high": 0.0,
+         "fighter_low": -0.01543337457244742,
+         "fighter_high": 0.0,
+         "low": -0.01983018454906715,
+         "high": 0.0
+        }
+       }
+      }
+     }
+    },
+    "debutant": {
+     "fights": 425,
+     "model": {
+      "n": 425,
+      "alpha": 0.0071428571428571435,
+      "events": 154,
+      "baseline": {
+       "n": 425,
+       "log_loss": 0.6528129074068069,
+       "brier": 0.231118426204666,
+       "accuracy": 0.6023529411764705
+      },
+      "arm": {
+       "n": 425,
+       "log_loss": 0.6534385950481839,
+       "brier": 0.23134420748314302,
+       "accuracy": 0.5952941176470589
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.0006256876413769004,
+        "event_low": -0.0030849821710093547,
+        "event_high": 0.004459883529698414,
+        "fighter_low": -0.002275693147250823,
+        "fighter_high": 0.003660432089235055,
+        "low": -0.0030849821710093547,
+        "high": 0.004459883529698414
+       },
+       "brier": {
+        "mean": 0.00022578127847698356,
+        "event_low": -0.0014898129066136447,
+        "event_high": 0.0020032330491139673,
+        "fighter_low": -0.0010293473879026582,
+        "fighter_high": 0.0015283353559225798,
+        "low": -0.0014898129066136447,
+        "high": 0.0020032330491139673
+       },
+       "accuracy": {
+        "mean": -0.007058823529411765,
+        "event_low": -0.026377409846063495,
+        "event_high": 0.011698672312296052,
+        "fighter_low": -0.020469112921777718,
+        "fighter_high": 0.0060409522756299395,
+        "low": -0.026377409846063495,
+        "high": 0.011698672312296052
+       }
+      }
+     },
+     "blend": {
+      "n": 194,
+      "alpha": 0.0071428571428571435,
+      "events": 77,
+      "baseline": {
+       "n": 194,
+       "log_loss": 0.5825819674026663,
+       "brier": 0.1993515146289286,
+       "accuracy": 0.7061855670103093
+      },
+      "arm": {
+       "n": 194,
+       "log_loss": 0.5829460332812152,
+       "brier": 0.19952887888205575,
+       "accuracy": 0.711340206185567
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.00036406587854884685,
+        "event_low": -0.0007456657495043049,
+        "event_high": 0.0016042073287781142,
+        "fighter_low": -0.00047460511149772995,
+        "fighter_high": 0.0013326179227644232,
+        "low": -0.0007456657495043049,
+        "high": 0.0016042073287781142
+       },
+       "brier": {
+        "mean": 0.000177364253127116,
+        "event_low": -0.0003215505440167115,
+        "event_high": 0.0007559480630867115,
+        "fighter_low": -0.00020066606557064067,
+        "fighter_high": 0.0006290362334360428,
+        "low": -0.0003215505440167115,
+        "high": 0.0007559480630867115
+       },
+       "accuracy": {
+        "mean": 0.005154639175257732,
+        "event_low": 0.0,
+        "event_high": 0.02469249225536051,
+        "fighter_low": 0.0,
+        "fighter_high": 0.01808785529715762,
+        "low": 0.0,
+        "high": 0.02469249225536051
+       }
+      }
+     }
+    },
+    "five_round": {
+     "fights": 203,
+     "model": {
+      "n": 203,
+      "alpha": 0.0071428571428571435,
+      "events": 166,
+      "baseline": {
+       "n": 203,
+       "log_loss": 0.6569321362549719,
+       "brier": 0.23105320887876082,
+       "accuracy": 0.6403940886699507
+      },
+      "arm": {
+       "n": 203,
+       "log_loss": 0.6577984786021124,
+       "brier": 0.23158833255029315,
+       "accuracy": 0.6403940886699507
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.00086634234714037,
+        "event_low": -0.007984898588973615,
+        "event_high": 0.009902763320394681,
+        "fighter_low": -0.00571970682257781,
+        "fighter_high": 0.007167522601082011,
+        "low": -0.007984898588973615,
+        "high": 0.009902763320394681
+       },
+       "brier": {
+        "mean": 0.0005351236715323413,
+        "event_low": -0.0033948344308734526,
+        "event_high": 0.00457699936687978,
+        "fighter_low": -0.0023739366476010124,
+        "fighter_high": 0.0033268292483652,
+        "low": -0.0033948344308734526,
+        "high": 0.00457699936687978
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": -0.025473668437643367,
+        "event_high": 0.028846153846153848,
+        "fighter_low": -0.019747205813018278,
+        "fighter_high": 0.018811141060197666,
+        "low": -0.025473668437643367,
+        "high": 0.028846153846153848
+       }
+      }
+     },
+     "blend": {
+      "n": 107,
+      "alpha": 0.0071428571428571435,
+      "events": 89,
+      "baseline": {
+       "n": 107,
+       "log_loss": 0.622807849355409,
+       "brier": 0.2163111822404319,
+       "accuracy": 0.6542056074766355
+      },
+      "arm": {
+       "n": 107,
+       "log_loss": 0.622458952418678,
+       "brier": 0.21620172170821825,
+       "accuracy": 0.6448598130841121
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.0003488969367309448,
+        "event_low": -0.002895466104383165,
+        "event_high": 0.002416385816632481,
+        "fighter_low": -0.002625593053378402,
+        "fighter_high": 0.001718779253185264,
+        "low": -0.002895466104383165,
+        "high": 0.002416385816632481
+       },
+       "brier": {
+        "mean": -0.00010946053221367733,
+        "event_low": -0.001265577540256904,
+        "event_high": 0.0011420282294117244,
+        "fighter_low": -0.0010703269764004487,
+        "fighter_high": 0.0008118585555756662,
+        "low": -0.001265577540256904,
+        "high": 0.0011420282294117244
+       },
+       "accuracy": {
+        "mean": -0.009345794392523364,
+        "event_low": -0.038461538461538464,
+        "event_high": 0.0,
+        "fighter_low": -0.030419954589443906,
+        "fighter_high": 0.0,
+        "low": -0.038461538461538464,
+        "high": 0.0
+       }
+      }
+     }
+    }
+   }
+  },
+  "A3": {
+   "model": {
+    "n": 2088,
+    "alpha": 0.0071428571428571435,
+    "events": 172,
+    "baseline": {
+     "n": 2088,
+     "log_loss": 0.6411638463828081,
+     "brier": 0.22501873558429228,
+     "accuracy": 0.6293103448275862
+    },
+    "arm": {
+     "n": 2088,
+     "log_loss": 0.6416274193970694,
+     "brier": 0.22524286937345225,
+     "accuracy": 0.632183908045977
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.0004635730142613048,
+      "event_low": -0.0012815925677858336,
+      "event_high": 0.002206210949764241,
+      "fighter_low": -0.0007532420052521001,
+      "fighter_high": 0.001707652121586691,
+      "low": -0.0012815925677858336,
+      "high": 0.002206210949764241
+     },
+     "brier": {
+      "mean": 0.0002241337891599924,
+      "event_low": -0.0005655579000736073,
+      "event_high": 0.001019916240917872,
+      "fighter_low": -0.0003303931652618899,
+      "fighter_high": 0.0007920210407152385,
+      "low": -0.0005655579000736073,
+      "high": 0.001019916240917872
+     },
+     "accuracy": {
+      "mean": 0.0028735632183908046,
+      "event_low": -0.005270011315388692,
+      "event_high": 0.011809163911195087,
+      "fighter_low": -0.0026457422690533325,
+      "fighter_high": 0.008435251208810278,
+      "low": -0.005270011315388692,
+      "high": 0.011809163911195087
+     }
+    }
+   },
+   "blend": {
+    "n": 1005,
+    "alpha": 0.0071428571428571435,
+    "events": 105,
+    "baseline": {
+     "n": 1005,
+     "log_loss": 0.5913136460818986,
+     "brier": 0.2023778576215207,
+     "accuracy": 0.7064676616915423
+    },
+    "arm": {
+     "n": 1005,
+     "log_loss": 0.5913716498903615,
+     "brier": 0.2024040780453395,
+     "accuracy": 0.7054726368159204
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 5.800380846270551e-05,
+      "event_low": -0.0005942594114328344,
+      "event_high": 0.000696979833292043,
+      "fighter_low": -0.0003640987541501312,
+      "fighter_high": 0.0004954726565178513,
+      "low": -0.0005942594114328344,
+      "high": 0.000696979833292043
+     },
+     "brier": {
+      "mean": 2.6220423818819195e-05,
+      "event_low": -0.00026756975381719795,
+      "event_high": 0.00031125186889105326,
+      "fighter_low": -0.000162632223160111,
+      "fighter_high": 0.0002240271705204661,
+      "low": -0.00026756975381719795,
+      "high": 0.00031125186889105326
+     },
+     "accuracy": {
+      "mean": -0.0009950248756218905,
+      "event_low": -0.0040668448468046715,
+      "event_high": 0.0,
+      "fighter_low": -0.0030728828332682134,
+      "fighter_high": 0.0,
+      "low": -0.0040668448468046715,
+      "high": 0.0
+     }
+    }
+   },
+   "rule": {
+    "a": false,
+    "b": false,
+    "pass": false
+   },
+   "secondary": {
+    "by_year": {
+     "2023": {
+      "model": {
+       "n": 504,
+       "alpha": 0.0071428571428571435,
+       "events": 43,
+       "baseline": {
+        "n": 504,
+        "log_loss": 0.6536662056199449,
+        "brier": 0.23091260608679295,
+        "accuracy": 0.6329365079365079
+       },
+       "arm": {
+        "n": 504,
+        "log_loss": 0.6530191652483507,
+        "brier": 0.2306851065204841,
+        "accuracy": 0.6349206349206349
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0006470403715942675,
+         "event_low": -0.004512574100038089,
+         "event_high": 0.0033633380582487695,
+         "fighter_low": -0.0032252693083746034,
+         "fighter_high": 0.001887793918453121,
+         "low": -0.004512574100038089,
+         "high": 0.0033633380582487695
+        },
+        "brier": {
+         "mean": -0.00022749956630885196,
+         "event_low": -0.002011314839718088,
+         "event_high": 0.001566353496652632,
+         "fighter_low": -0.001407778789086381,
+         "fighter_high": 0.0009159844222667981,
+         "low": -0.002011314839718088,
+         "high": 0.001566353496652632
+        },
+        "accuracy": {
+         "mean": 0.001984126984126984,
+         "event_low": -0.011635149869585668,
+         "event_high": 0.017995604956006876,
+         "fighter_low": -0.006610808621467536,
+         "fighter_high": 0.010903562092492783,
+         "low": -0.011635149869585668,
+         "high": 0.017995604956006876
+        }
+       }
+      },
+      "blend": {
+       "n": 413,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 413,
+        "log_loss": 0.5876438070148388,
+        "brier": 0.2004649220911218,
+        "accuracy": 0.7094430992736077
+       },
+       "arm": {
+        "n": 413,
+        "log_loss": 0.5875749874283218,
+        "brier": 0.20043949398180744,
+        "accuracy": 0.7094430992736077
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -6.881958651693789e-05,
+         "event_low": -0.0011774186099629109,
+         "event_high": 0.0009866824231344238,
+         "fighter_low": -0.0007357345191673594,
+         "fighter_high": 0.000600264680348532,
+         "low": -0.0011774186099629109,
+         "high": 0.0009866824231344238
+        },
+        "brier": {
+         "mean": -2.5428109314353198e-05,
+         "event_low": -0.0005250779282665273,
+         "event_high": 0.00044487987571991436,
+         "fighter_low": -0.0003254200880975209,
+         "fighter_high": 0.0002831871894766749,
+         "low": -0.0005250779282665273,
+         "high": 0.00044487987571991436
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": 0.0,
+         "event_high": 0.0,
+         "fighter_low": 0.0,
+         "fighter_high": 0.0,
+         "low": 0.0,
+         "high": 0.0
+        }
+       }
+      }
+     },
+     "2024": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6322643367876581,
+        "brier": 0.2213774949139565,
+        "accuracy": 0.6257309941520468
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6341301969954503,
+        "brier": 0.2222565981367481,
+        "accuracy": 0.6276803118908382
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0018658602077922686,
+         "event_low": -0.0013514518027047462,
+         "event_high": 0.005370759935010966,
+         "fighter_low": -0.0002930773594657288,
+         "fighter_high": 0.004024003817664875,
+         "low": -0.0013514518027047462,
+         "high": 0.005370759935010966
+        },
+        "brier": {
+         "mean": 0.000879103222791631,
+         "event_low": -0.0006025714753235392,
+         "event_high": 0.002502069223500629,
+         "fighter_low": -0.0001054612276464733,
+         "fighter_high": 0.001876495836326527,
+         "low": -0.0006025714753235392,
+         "high": 0.002502069223500629
+        },
+        "accuracy": {
+         "mean": 0.001949317738791423,
+         "event_low": -0.015909544283967382,
+         "event_high": 0.0214792457746498,
+         "fighter_low": -0.010790600225133465,
+         "fighter_high": 0.013836116329839224,
+         "low": -0.015909544283967382,
+         "high": 0.0214792457746498
+        }
+       }
+      },
+      "blend": {
+       "n": 367,
+       "alpha": 0.0071428571428571435,
+       "events": 40,
+       "baseline": {
+        "n": 367,
+        "log_loss": 0.5935749455616702,
+        "brier": 0.2033463684923063,
+        "accuracy": 0.7002724795640327
+       },
+       "arm": {
+        "n": 367,
+        "log_loss": 0.5938805303488428,
+        "brier": 0.20349027360378438,
+        "accuracy": 0.7002724795640327
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.000305584787172509,
+         "event_low": -0.0007421804987520641,
+         "event_high": 0.001253362332171727,
+         "fighter_low": -0.0003091313767464679,
+         "fighter_high": 0.00093138978075507,
+         "low": -0.0007421804987520641,
+         "high": 0.001253362332171727
+        },
+        "brier": {
+         "mean": 0.00014390511147804977,
+         "event_low": -0.000325196585518707,
+         "event_high": 0.0005554448684625643,
+         "fighter_low": -0.00012937234603591042,
+         "fighter_high": 0.0004239595139296924,
+         "low": -0.000325196585518707,
+         "high": 0.0005554448684625643
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": 0.0,
+         "event_high": 0.0,
+         "fighter_low": 0.0,
+         "fighter_high": 0.0,
+         "low": 0.0,
+         "high": 0.0
+        }
+       }
+      }
+     },
+     "2025": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6413561046191337,
+        "brier": 0.22535169096848737,
+        "accuracy": 0.621832358674464
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6418496564355272,
+        "brier": 0.2255607866603189,
+        "accuracy": 0.6140350877192983
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0004935518163934438,
+         "event_low": -0.0026126158109117193,
+         "event_high": 0.003517585469892175,
+         "fighter_low": -0.001716409018454567,
+         "fighter_high": 0.002715239166791864,
+         "low": -0.0026126158109117193,
+         "high": 0.003517585469892175
+        },
+        "brier": {
+         "mean": 0.00020909569183153273,
+         "event_low": -0.0011990977145650429,
+         "event_high": 0.0016099141802011902,
+         "fighter_low": -0.0007782671551836051,
+         "fighter_high": 0.0012204226299104648,
+         "low": -0.0011990977145650429,
+         "high": 0.0016099141802011902
+        },
+        "accuracy": {
+         "mean": -0.007797270955165692,
+         "event_low": -0.028266739980449658,
+         "event_high": 0.007808203233778892,
+         "fighter_low": -0.02024827368577369,
+         "fighter_high": 0.00397786920130515,
+         "low": -0.028266739980449658,
+         "high": 0.007808203233778892
+        }
+       }
+      },
+      "blend": null
+     },
+     "2026": {
+      "model": {
+       "n": 558,
+       "alpha": 0.0071428571428571435,
+       "events": 45,
+       "baseline": {
+        "n": 558,
+        "log_loss": 0.6378764465468941,
+        "brier": 0.22273672773219524,
+        "accuracy": 0.6362007168458781
+       },
+       "arm": {
+        "n": 558,
+        "log_loss": 0.6380263935588186,
+        "brier": 0.22278046445259675,
+        "accuracy": 0.6505376344086021
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0001499470119244532,
+         "event_low": -0.0031075037376796033,
+         "event_high": 0.003465147645013519,
+         "fighter_low": -0.002439145287790637,
+         "fighter_high": 0.0027278723027459964,
+         "low": -0.0031075037376796033,
+         "high": 0.003465147645013519
+        },
+        "brier": {
+         "mean": 4.3736720401509865e-05,
+         "event_low": -0.0014550101312567432,
+         "event_high": 0.0015860747902253297,
+         "fighter_low": -0.0011158519098930823,
+         "fighter_high": 0.0012243017168468652,
+         "low": -0.0014550101312567432,
+         "high": 0.0015860747902253297
+        },
+        "accuracy": {
+         "mean": 0.014336917562724014,
+         "event_low": -0.0035460992907801418,
+         "event_high": 0.03147897131335587,
+         "fighter_low": 0.0017491078134261547,
+         "fighter_high": 0.028357046827735977,
+         "low": -0.0035460992907801418,
+         "high": 0.03147897131335587
+        }
+       }
+      },
+      "blend": {
+       "n": 225,
+       "alpha": 0.0071428571428571435,
+       "events": 23,
+       "baseline": {
+        "n": 225,
+        "log_loss": 0.5943614088624298,
+        "brier": 0.20430940821919372,
+        "accuracy": 0.7111111111111111
+       },
+       "arm": {
+        "n": 225,
+        "log_loss": 0.5942483719728486,
+        "brier": 0.2042384755932928,
+        "accuracy": 0.7066666666666667
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0001130368895813175,
+         "event_low": -0.0013148196319285924,
+         "event_high": 0.0012203430618163416,
+         "fighter_low": -0.0009695089217431313,
+         "fighter_high": 0.0007791797344038039,
+         "low": -0.0013148196319285924,
+         "high": 0.0012203430618163416
+        },
+        "brier": {
+         "mean": -7.093262590090262e-05,
+         "event_low": -0.0006610256476703326,
+         "event_high": 0.0005656092795819491,
+         "fighter_low": -0.000468844033654117,
+         "fighter_high": 0.00034360581729698744,
+         "low": -0.0006610256476703326,
+         "high": 0.0005656092795819491
+        },
+        "accuracy": {
+         "mean": -0.0044444444444444444,
+         "event_low": -0.020115783410138248,
+         "event_high": 0.0,
+         "fighter_low": -0.015473047224491384,
+         "fighter_high": 0.0,
+         "low": -0.020115783410138248,
+         "high": 0.0
+        }
+       }
+      }
+     }
+    },
+    "debutant": {
+     "fights": 425,
+     "model": {
+      "n": 425,
+      "alpha": 0.0071428571428571435,
+      "events": 154,
+      "baseline": {
+       "n": 425,
+       "log_loss": 0.6528129074068069,
+       "brier": 0.231118426204666,
+       "accuracy": 0.6023529411764705
+      },
+      "arm": {
+       "n": 425,
+       "log_loss": 0.6544574540061711,
+       "brier": 0.23185387147685557,
+       "accuracy": 0.5929411764705882
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.0016445465993641674,
+        "event_low": -0.0008515668869189883,
+        "event_high": 0.0041724850471494095,
+        "fighter_low": -0.00012023161509802851,
+        "fighter_high": 0.003392445930382253,
+        "low": -0.0008515668869189883,
+        "high": 0.0041724850471494095
+       },
+       "brier": {
+        "mean": 0.0007354452721895702,
+        "event_low": -0.00034180829203546567,
+        "event_high": 0.001779414787130889,
+        "fighter_low": -2.3336156063756643e-05,
+        "fighter_high": 0.001511117187802639,
+        "low": -0.00034180829203546567,
+        "high": 0.001779414787130889
+       },
+       "accuracy": {
+        "mean": -0.009411764705882352,
+        "event_low": -0.028586832775332093,
+        "event_high": 0.005111008836524302,
+        "fighter_low": -0.021532049033781298,
+        "fighter_high": 0.001177856301531213,
+        "low": -0.028586832775332093,
+        "high": 0.005111008836524302
+       }
+      }
+     },
+     "blend": {
+      "n": 194,
+      "alpha": 0.0071428571428571435,
+      "events": 77,
+      "baseline": {
+       "n": 194,
+       "log_loss": 0.5825819674026663,
+       "brier": 0.1993515146289286,
+       "accuracy": 0.7061855670103093
+      },
+      "arm": {
+       "n": 194,
+       "log_loss": 0.5830388606301712,
+       "brier": 0.19954420115595126,
+       "accuracy": 0.7061855670103093
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.00045689322750483403,
+        "event_low": -0.0003549861909933961,
+        "event_high": 0.0012569497207267565,
+        "fighter_low": -7.738724182269846e-05,
+        "fighter_high": 0.001017917742994817,
+        "low": -0.0003549861909933961,
+        "high": 0.0012569497207267565
+       },
+       "brier": {
+        "mean": 0.00019268652702259187,
+        "event_low": -0.0001754019315441776,
+        "event_high": 0.0005587444282796214,
+        "fighter_low": -4.15995540962015e-05,
+        "fighter_high": 0.00045215356376122196,
+        "low": -0.0001754019315441776,
+        "high": 0.0005587444282796214
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": 0.0,
+        "event_high": 0.0,
+        "fighter_low": 0.0,
+        "fighter_high": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     }
+    },
+    "five_round": {
+     "fights": 203,
+     "model": {
+      "n": 203,
+      "alpha": 0.0071428571428571435,
+      "events": 166,
+      "baseline": {
+       "n": 203,
+       "log_loss": 0.6569321362549719,
+       "brier": 0.23105320887876082,
+       "accuracy": 0.6403940886699507
+      },
+      "arm": {
+       "n": 203,
+       "log_loss": 0.6558921580390347,
+       "brier": 0.23079176865341042,
+       "accuracy": 0.645320197044335
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.001039978215937126,
+        "event_low": -0.007245971557481987,
+        "event_high": 0.00499164320745527,
+        "fighter_low": -0.004748999714983225,
+        "fighter_high": 0.00299996548061035,
+        "low": -0.007245971557481987,
+        "high": 0.00499164320745527
+       },
+       "brier": {
+        "mean": -0.00026144022535040564,
+        "event_low": -0.003044279882476896,
+        "event_high": 0.0024547338171772037,
+        "fighter_low": -0.0019437581680677423,
+        "fighter_high": 0.0015297168377729452,
+        "low": -0.003044279882476896,
+        "high": 0.0024547338171772037
+       },
+       "accuracy": {
+        "mean": 0.0049261083743842365,
+        "event_low": -0.015638276954868954,
+        "event_high": 0.030108219669777458,
+        "fighter_low": -0.011099604756726902,
+        "fighter_high": 0.0225,
+        "low": -0.015638276954868954,
+        "high": 0.030108219669777458
+       }
+      }
+     },
+     "blend": {
+      "n": 107,
+      "alpha": 0.0071428571428571435,
+      "events": 89,
+      "baseline": {
+       "n": 107,
+       "log_loss": 0.622807849355409,
+       "brier": 0.2163111822404319,
+       "accuracy": 0.6542056074766355
+      },
+      "arm": {
+       "n": 107,
+       "log_loss": 0.6219055467759301,
+       "brier": 0.21597041092944352,
+       "accuracy": 0.6542056074766355
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.0009023025794787642,
+        "event_low": -0.0027289076952260135,
+        "event_high": 0.0009723642691732666,
+        "fighter_low": -0.0020850502988923056,
+        "fighter_high": 0.00038642078675759685,
+        "low": -0.0027289076952260135,
+        "high": 0.0009723642691732666
+       },
+       "brier": {
+        "mean": -0.00034077131098835553,
+        "event_low": -0.0011748434554019,
+        "event_high": 0.0004921177208669068,
+        "fighter_low": -0.0008650015066320995,
+        "fighter_high": 0.00022661471285563418,
+        "low": -0.0011748434554019,
+        "high": 0.0004921177208669068
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": 0.0,
+        "event_high": 0.0,
+        "fighter_low": 0.0,
+        "fighter_high": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     }
+    }
+   }
+  },
+  "A4": {
+   "model": {
+    "n": 2088,
+    "alpha": 0.0071428571428571435,
+    "events": 172,
+    "baseline": {
+     "n": 2088,
+     "log_loss": 0.6411638463828081,
+     "brier": 0.22501873558429228,
+     "accuracy": 0.6293103448275862
+    },
+    "arm": {
+     "n": 2088,
+     "log_loss": 0.6423762330078058,
+     "brier": 0.2255405999334917,
+     "accuracy": 0.6269157088122606
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.0012123866249975454,
+      "event_low": -0.0005971497263405434,
+      "event_high": 0.003153496221990052,
+      "fighter_low": -8.285698344243111e-05,
+      "fighter_high": 0.0025202256989210114,
+      "low": -0.0005971497263405434,
+      "high": 0.003153496221990052
+     },
+     "brier": {
+      "mean": 0.0005218643491994196,
+      "event_low": -0.0002889074210459939,
+      "event_high": 0.0013833608482098569,
+      "fighter_low": -5.998577350652556e-05,
+      "fighter_high": 0.0011061685066610588,
+      "low": -0.0002889074210459939,
+      "high": 0.0013833608482098569
+     },
+     "accuracy": {
+      "mean": -0.0023946360153256703,
+      "event_low": -0.010067114093959731,
+      "event_high": 0.005756689405220161,
+      "fighter_low": -0.008064819676799732,
+      "fighter_high": 0.003543064015369309,
+      "low": -0.010067114093959731,
+      "high": 0.005756689405220161
+     }
+    }
+   },
+   "blend": {
+    "n": 1005,
+    "alpha": 0.0071428571428571435,
+    "events": 105,
+    "baseline": {
+     "n": 1005,
+     "log_loss": 0.5913136460818986,
+     "brier": 0.2023778576215207,
+     "accuracy": 0.7064676616915423
+    },
+    "arm": {
+     "n": 1005,
+     "log_loss": 0.591383839203001,
+     "brier": 0.20241711269669987,
+     "accuracy": 0.7054726368159204
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 7.01931211022674e-05,
+      "event_low": -0.0005983568635118596,
+      "event_high": 0.0007794307891097259,
+      "fighter_low": -0.0004018794727520845,
+      "fighter_high": 0.000535212603336803,
+      "low": -0.0005983568635118596,
+      "high": 0.0007794307891097259
+     },
+     "brier": {
+      "mean": 3.925507517917584e-05,
+      "event_low": -0.0002676480046038833,
+      "event_high": 0.00036313356569063395,
+      "fighter_low": -0.0001731873833943447,
+      "fighter_high": 0.0002559536406923799,
+      "low": -0.0002676480046038833,
+      "high": 0.00036313356569063395
+     },
+     "accuracy": {
+      "mean": -0.0009950248756218905,
+      "event_low": -0.007047344489900126,
+      "event_high": 0.004882977792738566,
+      "fighter_low": -0.005357890708732368,
+      "fighter_high": 0.0030199144380145043,
+      "low": -0.007047344489900126,
+      "high": 0.004882977792738566
+     }
+    }
+   },
+   "rule": {
+    "a": false,
+    "b": false,
+    "pass": false
+   },
+   "secondary": {
+    "by_year": {
+     "2023": {
+      "model": {
+       "n": 504,
+       "alpha": 0.0071428571428571435,
+       "events": 43,
+       "baseline": {
+        "n": 504,
+        "log_loss": 0.6536662056199449,
+        "brier": 0.23091260608679295,
+        "accuracy": 0.6329365079365079
+       },
+       "arm": {
+        "n": 504,
+        "log_loss": 0.6530295247927457,
+        "brier": 0.2307399850603844,
+        "accuracy": 0.6190476190476191
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0006366808271992117,
+         "event_low": -0.004690100289214639,
+         "event_high": 0.0032298395408362104,
+         "fighter_low": -0.003373395930397211,
+         "fighter_high": 0.0019519673386201705,
+         "low": -0.004690100289214639,
+         "high": 0.0032298395408362104
+        },
+        "brier": {
+         "mean": -0.00017262102640853218,
+         "event_low": -0.001985945919068872,
+         "event_high": 0.001555441556521642,
+         "fighter_low": -0.0013997445986558001,
+         "fighter_high": 0.0010302104004369698,
+         "low": -0.001985945919068872,
+         "high": 0.001555441556521642
+        },
+        "accuracy": {
+         "mean": -0.013888888888888888,
+         "event_low": -0.030742111057951983,
+         "event_high": 0.002019704033020457,
+         "fighter_low": -0.026826291589128203,
+         "fighter_high": -0.002000263670990136,
+         "low": -0.030742111057951983,
+         "high": 0.002019704033020457
+        }
+       }
+      },
+      "blend": {
+       "n": 413,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 413,
+        "log_loss": 0.5876438070148388,
+        "brier": 0.2004649220911218,
+        "accuracy": 0.7094430992736077
+       },
+       "arm": {
+        "n": 413,
+        "log_loss": 0.5874931738015384,
+        "brier": 0.2004149155612311,
+        "accuracy": 0.7094430992736077
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0001506332133003487,
+         "event_low": -0.0012791842131778296,
+         "event_high": 0.0008967772952029742,
+         "fighter_low": -0.000806617586078142,
+         "fighter_high": 0.0005673678351219695,
+         "low": -0.0012791842131778296,
+         "high": 0.0008967772952029742
+        },
+        "brier": {
+         "mean": -5.0006529890709573e-05,
+         "event_low": -0.000555003059686915,
+         "event_high": 0.00039891031452382695,
+         "fighter_low": -0.000348030794976337,
+         "fighter_high": 0.0002715300546162288,
+         "low": -0.000555003059686915,
+         "high": 0.00039891031452382695
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": -0.009742735360779405,
+         "event_high": 0.009985963041933192,
+         "fighter_low": -0.007121493473714574,
+         "fighter_high": 0.006232223435362848,
+         "low": -0.009742735360779405,
+         "high": 0.009985963041933192
+        }
+       }
+      }
+     },
+     "2024": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6322643367876581,
+        "brier": 0.2213774949139565,
+        "accuracy": 0.6257309941520468
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.633451574010747,
+        "brier": 0.22190727620349618,
+        "accuracy": 0.6237816764132553
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0011872372230888818,
+         "event_low": -0.002079132808093391,
+         "event_high": 0.004925097261972121,
+         "fighter_low": -0.0011517769357317074,
+         "fighter_high": 0.003478824818992945,
+         "low": -0.002079132808093391,
+         "high": 0.004925097261972121
+        },
+        "brier": {
+         "mean": 0.000529781289539716,
+         "event_low": -0.0009742713330390479,
+         "event_high": 0.0022470534473080007,
+         "fighter_low": -0.0005010438993494266,
+         "fighter_high": 0.0015832534375391685,
+         "low": -0.0009742713330390479,
+         "high": 0.0022470534473080007
+        },
+        "accuracy": {
+         "mean": -0.001949317738791423,
+         "event_low": -0.014088964218760101,
+         "event_high": 0.009665912211504918,
+         "fighter_low": -0.01171875,
+         "fighter_high": 0.007598767809010398,
+         "low": -0.014088964218760101,
+         "high": 0.009665912211504918
+        }
+       }
+      },
+      "blend": {
+       "n": 367,
+       "alpha": 0.0071428571428571435,
+       "events": 40,
+       "baseline": {
+        "n": 367,
+        "log_loss": 0.5935749455616702,
+        "brier": 0.2033463684923063,
+        "accuracy": 0.7002724795640327
+       },
+       "arm": {
+        "n": 367,
+        "log_loss": 0.5939133767901463,
+        "brier": 0.20350055991952062,
+        "accuracy": 0.7002724795640327
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.00033843122847609626,
+         "event_low": -0.0005712262947845274,
+         "event_high": 0.0013388435686640765,
+         "fighter_low": -0.0002987150851855379,
+         "fighter_high": 0.001016937515434189,
+         "low": -0.0005712262947845274,
+         "high": 0.0013388435686640765
+        },
+        "brier": {
+         "mean": 0.00015419142721428722,
+         "event_low": -0.0002556614477385785,
+         "event_high": 0.000606112865038626,
+         "fighter_low": -0.0001391574465724685,
+         "fighter_high": 0.00045943557820011524,
+         "low": -0.0002556614477385785,
+         "high": 0.000606112865038626
+        },
+        "accuracy": {
+         "mean": 0.0,
+         "event_low": -0.011235955056179775,
+         "event_high": 0.011401167832572124,
+         "fighter_low": -0.007982086167800453,
+         "fighter_high": 0.007000037777348702,
+         "low": -0.011235955056179775,
+         "high": 0.011401167832572124
+        }
+       }
+      }
+     },
+     "2025": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6413561046191337,
+        "brier": 0.22535169096848737,
+        "accuracy": 0.621832358674464
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6438915044181293,
+        "brier": 0.22647745681474515,
+        "accuracy": 0.6198830409356725
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.002535399798995637,
+         "event_low": -0.0005705958957486822,
+         "event_high": 0.0056989918256630705,
+         "fighter_low": -0.00017817081914028564,
+         "fighter_high": 0.005149813069903956,
+         "low": -0.0005705958957486822,
+         "high": 0.0056989918256630705
+        },
+        "brier": {
+         "mean": 0.0011257658462577945,
+         "event_low": -0.00026088040673900934,
+         "event_high": 0.002581968749038044,
+         "fighter_low": -0.00010504958963009543,
+         "fighter_high": 0.00230273382116498,
+         "low": -0.00026088040673900934,
+         "high": 0.002581968749038044
+        },
+        "accuracy": {
+         "mean": -0.001949317738791423,
+         "event_low": -0.02127841014767697,
+         "event_high": 0.015338519152702056,
+         "fighter_low": -0.015697325053672107,
+         "fighter_high": 0.011644115085636874,
+         "low": -0.02127841014767697,
+         "high": 0.015338519152702056
+        }
+       }
+      },
+      "blend": null
+     },
+     "2026": {
+      "model": {
+       "n": 558,
+       "alpha": 0.0071428571428571435,
+       "events": 45,
+       "baseline": {
+        "n": 558,
+        "log_loss": 0.6378764465468941,
+        "brier": 0.22273672773219524,
+        "accuracy": 0.6362007168458781
+       },
+       "arm": {
+        "n": 558,
+        "log_loss": 0.6395657612737291,
+        "brier": 0.22332339095401274,
+        "accuracy": 0.6433691756272402
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0016893147268349812,
+         "event_low": -0.002101803641645402,
+         "event_high": 0.006131952635449718,
+         "fighter_low": -0.0013959952172541159,
+         "fighter_high": 0.004591279599007781,
+         "low": -0.002101803641645402,
+         "high": 0.006131952635449718
+        },
+        "brier": {
+         "mean": 0.0005866632218175006,
+         "event_low": -0.0010363625076960162,
+         "event_high": 0.0024776359138950895,
+         "fighter_low": -0.0007796140779787096,
+         "fighter_high": 0.0018447733986750904,
+         "low": -0.0010363625076960162,
+         "high": 0.0024776359138950895
+        },
+        "accuracy": {
+         "mean": 0.007168458781362007,
+         "event_low": -0.007104795737122558,
+         "event_high": 0.023327516659450407,
+         "fighter_low": -0.004202745628342475,
+         "fighter_high": 0.019034749129613296,
+         "low": -0.007104795737122558,
+         "high": 0.023327516659450407
+        }
+       }
+      },
+      "blend": {
+       "n": 225,
+       "alpha": 0.0071428571428571435,
+       "events": 23,
+       "baseline": {
+        "n": 225,
+        "log_loss": 0.5943614088624298,
+        "brier": 0.20430940821919372,
+        "accuracy": 0.7111111111111111
+       },
+       "arm": {
+        "n": 225,
+        "log_loss": 0.594399414831097,
+        "brier": 0.20432503396858162,
+        "accuracy": 0.7066666666666667
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 3.8005968667090644e-05,
+         "event_low": -0.0015982772304778412,
+         "event_high": 0.001973877163620157,
+         "fighter_low": -0.0011606852577085377,
+         "fighter_high": 0.0012311220571494758,
+         "low": -0.0015982772304778412,
+         "high": 0.001973877163620157
+        },
+        "brier": {
+         "mean": 1.5625749387961662e-05,
+         "event_low": -0.0007377781664620237,
+         "event_high": 0.0009101413460083774,
+         "fighter_low": -0.0005405036978884743,
+         "fighter_high": 0.0005510069076234045,
+         "low": -0.0007377781664620237,
+         "high": 0.0009101413460083774
+        },
+        "accuracy": {
+         "mean": -0.0044444444444444444,
+         "event_low": -0.01983018454906715,
+         "event_high": 0.0,
+         "fighter_low": -0.013824884792626729,
+         "fighter_high": 0.0,
+         "low": -0.01983018454906715,
+         "high": 0.0
+        }
+       }
+      }
+     }
+    },
+    "debutant": {
+     "fights": 425,
+     "model": {
+      "n": 425,
+      "alpha": 0.0071428571428571435,
+      "events": 154,
+      "baseline": {
+       "n": 425,
+       "log_loss": 0.6528129074068069,
+       "brier": 0.231118426204666,
+       "accuracy": 0.6023529411764705
+      },
+      "arm": {
+       "n": 425,
+       "log_loss": 0.6534866421122497,
+       "brier": 0.23146971773412,
+       "accuracy": 0.5952941176470589
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.0006737347054427923,
+        "event_low": -0.0018276330343044347,
+        "event_high": 0.0034308316780993302,
+        "fighter_low": -0.0011765229834326937,
+        "fighter_high": 0.0025313505757103643,
+        "low": -0.0018276330343044347,
+        "high": 0.0034308316780993302
+       },
+       "brier": {
+        "mean": 0.00035129152945401415,
+        "event_low": -0.0007423798816448497,
+        "event_high": 0.0015669299179109472,
+        "fighter_low": -0.00046988928528673973,
+        "fighter_high": 0.001191900121308733,
+        "low": -0.0007423798816448497,
+        "high": 0.0015669299179109472
+       },
+       "accuracy": {
+        "mean": -0.007058823529411765,
+        "event_low": -0.021657400413576194,
+        "event_high": 0.006684814429807507,
+        "fighter_low": -0.017921146953405017,
+        "fighter_high": 0.0023652870605917558,
+        "low": -0.021657400413576194,
+        "high": 0.006684814429807507
+       }
+      }
+     },
+     "blend": {
+      "n": 194,
+      "alpha": 0.0071428571428571435,
+      "events": 77,
+      "baseline": {
+       "n": 194,
+       "log_loss": 0.5825819674026663,
+       "brier": 0.1993515146289286,
+       "accuracy": 0.7061855670103093
+      },
+      "arm": {
+       "n": 194,
+       "log_loss": 0.582407807831078,
+       "brier": 0.1992797351963142,
+       "accuracy": 0.711340206185567
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.00017415957158831654,
+        "event_low": -0.0008857353460728345,
+        "event_high": 0.0005937680313475571,
+        "fighter_low": -0.0007605299100280088,
+        "fighter_high": 0.00041673284910395485,
+        "low": -0.0008857353460728345,
+        "high": 0.0005937680313475571
+       },
+       "brier": {
+        "mean": -7.177943261443956e-05,
+        "event_low": -0.00039027757447000994,
+        "event_high": 0.00027435981432043347,
+        "fighter_low": -0.00033527724448571475,
+        "fighter_high": 0.0001986485658425369,
+        "low": -0.00039027757447000994,
+        "high": 0.00027435981432043347
+       },
+       "accuracy": {
+        "mean": 0.005154639175257732,
+        "event_low": 0.0,
+        "event_high": 0.02469249225536051,
+        "fighter_low": 0.0,
+        "fighter_high": 0.01808785529715762,
+        "low": 0.0,
+        "high": 0.02469249225536051
+       }
+      }
+     }
+    },
+    "five_round": {
+     "fights": 203,
+     "model": {
+      "n": 203,
+      "alpha": 0.0071428571428571435,
+      "events": 166,
+      "baseline": {
+       "n": 203,
+       "log_loss": 0.6569321362549719,
+       "brier": 0.23105320887876082,
+       "accuracy": 0.6403940886699507
+      },
+      "arm": {
+       "n": 203,
+       "log_loss": 0.6592225884685871,
+       "brier": 0.23197579466151494,
+       "accuracy": 0.6403940886699507
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.0022904522136151825,
+        "event_low": -0.004758818337746107,
+        "event_high": 0.010024444976075752,
+        "fighter_low": -0.002831985295233178,
+        "fighter_high": 0.006889992633258221,
+        "low": -0.004758818337746107,
+        "high": 0.010024444976075752
+       },
+       "brier": {
+        "mean": 0.0009225857827541288,
+        "event_low": -0.0022015404322099147,
+        "event_high": 0.004371263022394938,
+        "fighter_low": -0.0013659206421172594,
+        "fighter_high": 0.0030050121747401282,
+        "low": -0.0022015404322099147,
+        "high": 0.004371263022394938
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": -0.02484087694483734,
+        "event_high": 0.025252525252525252,
+        "fighter_low": -0.017415079852579854,
+        "fighter_high": 0.019417475728155338,
+        "low": -0.02484087694483734,
+        "high": 0.025252525252525252
+       }
+      }
+     },
+     "blend": {
+      "n": 107,
+      "alpha": 0.0071428571428571435,
+      "events": 89,
+      "baseline": {
+       "n": 107,
+       "log_loss": 0.622807849355409,
+       "brier": 0.2163111822404319,
+       "accuracy": 0.6542056074766355
+      },
+      "arm": {
+       "n": 107,
+       "log_loss": 0.6226329493408346,
+       "brier": 0.21618885742805813,
+       "accuracy": 0.6542056074766355
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.00017490001457426096,
+        "event_low": -0.0027308382716801903,
+        "event_high": 0.0021953239280921703,
+        "fighter_low": -0.0017350806543795236,
+        "fighter_high": 0.00138656662698896,
+        "low": -0.0027308382716801903,
+        "high": 0.0021953239280921703
+       },
+       "brier": {
+        "mean": -0.00012232481237373766,
+        "event_low": -0.0012918309266710696,
+        "event_high": 0.000948252688691945,
+        "fighter_low": -0.0008502859971347517,
+        "fighter_high": 0.0005928183157743371,
+        "low": -0.0012918309266710696,
+        "high": 0.000948252688691945
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": -0.037383177570093455,
+        "event_high": 0.037383177570093455,
+        "fighter_low": -0.025610411286376953,
+        "fighter_high": 0.02459647652164314,
+        "low": -0.037383177570093455,
+        "high": 0.037383177570093455
+       }
+      }
+     }
+    }
+   }
+  },
+  "ALL": {
+   "model": {
+    "n": 2088,
+    "alpha": 0.0071428571428571435,
+    "events": 172,
+    "baseline": {
+     "n": 2088,
+     "log_loss": 0.6411638463828081,
+     "brier": 0.22501873558429228,
+     "accuracy": 0.6293103448275862
+    },
+    "arm": {
+     "n": 2088,
+     "log_loss": 0.6414982910541452,
+     "brier": 0.22529471378543817,
+     "accuracy": 0.6283524904214559
+    },
+    "delta": {
+     "log_loss": {
+      "mean": 0.00033444467133699883,
+      "event_low": -0.0025439837025386124,
+      "event_high": 0.003159818814914275,
+      "fighter_low": -0.0017100822694026802,
+      "fighter_high": 0.0023941608065047395,
+      "low": -0.0025439837025386124,
+      "high": 0.003159818814914275
+     },
+     "brier": {
+      "mean": 0.0002759782011458655,
+      "event_low": -0.0010203177984676598,
+      "event_high": 0.0015583769790084817,
+      "fighter_low": -0.0006600712757375954,
+      "fighter_high": 0.001201172765982478,
+      "low": -0.0010203177984676598,
+      "high": 0.0015583769790084817
+     },
+     "accuracy": {
+      "mean": -0.0009578544061302681,
+      "event_low": -0.01063909247256253,
+      "event_high": 0.009418720805779542,
+      "fighter_low": -0.008792810651189881,
+      "fighter_high": 0.0068818122078815065,
+      "low": -0.01063909247256253,
+      "high": 0.009418720805779542
+     }
+    }
+   },
+   "blend": {
+    "n": 1005,
+    "alpha": 0.0071428571428571435,
+    "events": 105,
+    "baseline": {
+     "n": 1005,
+     "log_loss": 0.5913136460818986,
+     "brier": 0.2023778576215207,
+     "accuracy": 0.7064676616915423
+    },
+    "arm": {
+     "n": 1005,
+     "log_loss": 0.5912935929642587,
+     "brier": 0.20241789460874235,
+     "accuracy": 0.7054726368159204
+    },
+    "delta": {
+     "log_loss": {
+      "mean": -2.005311763993232e-05,
+      "event_low": -0.0010319912003230846,
+      "event_high": 0.0010084916449493698,
+      "fighter_low": -0.0006913026236090701,
+      "fighter_high": 0.0006444078973088559,
+      "low": -0.0010319912003230846,
+      "high": 0.0010084916449493698
+     },
+     "brier": {
+      "mean": 4.0036987221694124e-05,
+      "event_low": -0.0004264674857399255,
+      "event_high": 0.0004923357970097967,
+      "fighter_low": -0.0002665947270873976,
+      "fighter_high": 0.00034894650011876773,
+      "low": -0.0004264674857399255,
+      "high": 0.0004923357970097967
+     },
+     "accuracy": {
+      "mean": -0.0009950248756218905,
+      "event_low": -0.007219228011851363,
+      "event_high": 0.0049034716070551505,
+      "fighter_low": -0.00534238268564894,
+      "fighter_high": 0.0030973228569087553,
+      "low": -0.007219228011851363,
+      "high": 0.0049034716070551505
+     }
+    }
+   },
+   "rule": {
+    "a": false,
+    "b": true,
+    "pass": false
+   },
+   "secondary": {
+    "by_year": {
+     "2023": {
+      "model": {
+       "n": 504,
+       "alpha": 0.0071428571428571435,
+       "events": 43,
+       "baseline": {
+        "n": 504,
+        "log_loss": 0.6536662056199449,
+        "brier": 0.23091260608679295,
+        "accuracy": 0.6329365079365079
+       },
+       "arm": {
+        "n": 504,
+        "log_loss": 0.6496725721566968,
+        "brier": 0.22938890886614832,
+        "accuracy": 0.626984126984127
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.003993633463248078,
+         "event_low": -0.009829209451423739,
+         "event_high": 0.0016098042510970742,
+         "fighter_low": -0.007770198636805149,
+         "fighter_high": -4.637451005055578e-05,
+         "low": -0.009829209451423739,
+         "high": 0.0016098042510970742
+        },
+        "brier": {
+         "mean": -0.0015236972206446576,
+         "event_low": -0.00417144018985837,
+         "event_high": 0.0009720617103425115,
+         "fighter_low": -0.003278031892373072,
+         "fighter_high": 0.0002562935617164834,
+         "low": -0.00417144018985837,
+         "high": 0.0009720617103425115
+        },
+        "accuracy": {
+         "mean": -0.005952380952380952,
+         "event_low": -0.02316059757236228,
+         "event_high": 0.012034595524956972,
+         "fighter_low": -0.019819143072248663,
+         "fighter_high": 0.007911976320201759,
+         "low": -0.02316059757236228,
+         "high": 0.012034595524956972
+        }
+       }
+      },
+      "blend": {
+       "n": 413,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 413,
+        "log_loss": 0.5876438070148388,
+        "brier": 0.2004649220911218,
+        "accuracy": 0.7094430992736077
+       },
+       "arm": {
+        "n": 413,
+        "log_loss": 0.5867554990361316,
+        "brier": 0.20011545777527046,
+        "accuracy": 0.7142857142857143
+       },
+       "delta": {
+        "log_loss": {
+         "mean": -0.0008883079787072237,
+         "event_low": -0.0024351694045549994,
+         "event_high": 0.0006804616232004137,
+         "fighter_low": -0.0019178850159142185,
+         "fighter_high": 0.00012775029177635003,
+         "low": -0.0024351694045549994,
+         "high": 0.0006804616232004137
+        },
+        "brier": {
+         "mean": -0.0003494643158513094,
+         "event_low": -0.0010534199228027696,
+         "event_high": 0.0003596122296344787,
+         "fighter_low": -0.0008151498882673693,
+         "fighter_high": 0.00010550968463307646,
+         "low": -0.0010534199228027696,
+         "high": 0.0003596122296344787
+        },
+        "accuracy": {
+         "mean": 0.004842615012106538,
+         "event_low": 0.0,
+         "event_high": 0.016735134919094223,
+         "fighter_low": 0.0,
+         "fighter_high": 0.01226569615576292,
+         "low": 0.0,
+         "high": 0.016735134919094223
+        }
+       }
+      }
+     },
+     "2024": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6322643367876581,
+        "brier": 0.2213774949139565,
+        "accuracy": 0.6257309941520468
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.6331814931873025,
+        "brier": 0.22186413470909996,
+        "accuracy": 0.631578947368421
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0009171563996444078,
+         "event_low": -0.004507343095928713,
+         "event_high": 0.006524526996794164,
+         "fighter_low": -0.0024075705540743263,
+         "fighter_high": 0.004270931080531372,
+         "low": -0.004507343095928713,
+         "high": 0.006524526996794164
+        },
+        "brier": {
+         "mean": 0.00048663979514348656,
+         "event_low": -0.001991790481785036,
+         "event_high": 0.0030793283185985717,
+         "fighter_low": -0.001090493064974188,
+         "fighter_high": 0.0020499865434899472,
+         "low": -0.001991790481785036,
+         "high": 0.0030793283185985717
+        },
+        "accuracy": {
+         "mean": 0.005847953216374269,
+         "event_low": -0.013156593085239712,
+         "event_high": 0.02504226605211827,
+         "fighter_low": -0.007926427358862178,
+         "fighter_high": 0.02038031985383266,
+         "low": -0.013156593085239712,
+         "high": 0.02504226605211827
+        }
+       }
+      },
+      "blend": {
+       "n": 367,
+       "alpha": 0.0071428571428571435,
+       "events": 40,
+       "baseline": {
+        "n": 367,
+        "log_loss": 0.5935749455616702,
+        "brier": 0.2033463684923063,
+        "accuracy": 0.7002724795640327
+       },
+       "arm": {
+        "n": 367,
+        "log_loss": 0.5935944563548355,
+        "brier": 0.20340796339526757,
+        "accuracy": 0.6975476839237057
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 1.9510793165344278e-05,
+         "event_low": -0.0013015063099365046,
+         "event_high": 0.0013321902007972545,
+         "fighter_low": -0.0009091335752079298,
+         "fighter_high": 0.0009225716264746449,
+         "low": -0.0013015063099365046,
+         "high": 0.0013321902007972545
+        },
+        "brier": {
+         "mean": 6.159490296124143e-05,
+         "event_low": -0.0005118275301625925,
+         "event_high": 0.0006548413073270106,
+         "fighter_low": -0.0003413562756740298,
+         "fighter_high": 0.00045921855689942144,
+         "low": -0.0005118275301625925,
+         "high": 0.0006548413073270106
+        },
+        "accuracy": {
+         "mean": -0.0027247956403269754,
+         "event_low": -0.012610067153595944,
+         "event_high": 0.0,
+         "fighter_low": -0.008476445661237581,
+         "fighter_high": 0.0,
+         "low": -0.012610067153595944,
+         "high": 0.0
+        }
+       }
+      }
+     },
+     "2025": {
+      "model": {
+       "n": 513,
+       "alpha": 0.0071428571428571435,
+       "events": 42,
+       "baseline": {
+        "n": 513,
+        "log_loss": 0.6413561046191337,
+        "brier": 0.22535169096848737,
+        "accuracy": 0.621832358674464
+       },
+       "arm": {
+        "n": 513,
+        "log_loss": 0.641835635639739,
+        "brier": 0.22558587069977742,
+        "accuracy": 0.6198830409356725
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0004795310206052645,
+         "event_low": -0.0037837485669439223,
+         "event_high": 0.005174742167334898,
+         "fighter_low": -0.0034357564657381285,
+         "fighter_high": 0.00408678701875979,
+         "low": -0.0037837485669439223,
+         "high": 0.005174742167334898
+        },
+        "brier": {
+         "mean": 0.0002341797312900407,
+         "event_low": -0.0017108584659012232,
+         "event_high": 0.0023269673665313037,
+         "fighter_low": -0.0015777062660734156,
+         "fighter_high": 0.001914177676744693,
+         "low": -0.0017108584659012232,
+         "high": 0.0023269673665313037
+        },
+        "accuracy": {
+         "mean": -0.001949317738791423,
+         "event_low": -0.026414085160312524,
+         "event_high": 0.021660243979248504,
+         "fighter_low": -0.020810100225861095,
+         "fighter_high": 0.016580804993513595,
+         "low": -0.026414085160312524,
+         "high": 0.021660243979248504
+        }
+       }
+      },
+      "blend": null
+     },
+     "2026": {
+      "model": {
+       "n": 558,
+       "alpha": 0.0071428571428571435,
+       "events": 45,
+       "baseline": {
+        "n": 558,
+        "log_loss": 0.6378764465468941,
+        "brier": 0.22273672773219524,
+        "accuracy": 0.6362007168458781
+       },
+       "arm": {
+        "n": 558,
+        "log_loss": 0.6414510183975046,
+        "brier": 0.2244829740872796,
+        "accuracy": 0.6344086021505376
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.0035745718506103997,
+         "event_low": -0.003291895648507787,
+         "event_high": 0.010177915075372856,
+         "fighter_low": -0.0008053154545707792,
+         "fighter_high": 0.008370517931295621,
+         "low": -0.003291895648507787,
+         "high": 0.010177915075372856
+        },
+        "brier": {
+         "mean": 0.0017462463550843633,
+         "event_low": -0.001292363393951209,
+         "event_high": 0.004661068505300316,
+         "fighter_low": -0.0001946544119711399,
+         "fighter_high": 0.003893746753868835,
+         "low": -0.001292363393951209,
+         "high": 0.004661068505300316
+        },
+        "accuracy": {
+         "mean": -0.0017921146953405018,
+         "event_low": -0.022945379876431735,
+         "event_high": 0.01834862385321101,
+         "fighter_low": -0.016929579378689323,
+         "fighter_high": 0.013043272192191714,
+         "low": -0.022945379876431735,
+         "high": 0.01834862385321101
+        }
+       }
+      },
+      "blend": {
+       "n": 225,
+       "alpha": 0.0071428571428571435,
+       "events": 23,
+       "baseline": {
+        "n": 225,
+        "log_loss": 0.5943614088624298,
+        "brier": 0.20430940821919372,
+        "accuracy": 0.7111111111111111
+       },
+       "arm": {
+        "n": 225,
+        "log_loss": 0.5958705526441466,
+        "brier": 0.205029233131272,
+        "accuracy": 0.7022222222222222
+       },
+       "delta": {
+        "log_loss": {
+         "mean": 0.001509143781716756,
+         "event_low": -0.0009121814018473084,
+         "event_high": 0.0036894510543062334,
+         "fighter_low": -0.00020344573796534187,
+         "fighter_high": 0.0032013533973225994,
+         "low": -0.0009121814018473084,
+         "high": 0.0036894510543062334
+        },
+        "brier": {
+         "mean": 0.0007198249120783013,
+         "event_low": -0.00038717553007518613,
+         "event_high": 0.0017031252954377587,
+         "fighter_low": -2.009250921270029e-05,
+         "fighter_high": 0.0014869267039890831,
+         "low": -0.00038717553007518613,
+         "high": 0.0017031252954377587
+        },
+        "accuracy": {
+         "mean": -0.008888888888888889,
+         "event_low": -0.02625122589081399,
+         "event_high": 0.0,
+         "fighter_low": -0.022559019031930996,
+         "fighter_high": 0.0,
+         "low": -0.02625122589081399,
+         "high": 0.0
+        }
+       }
+      }
+     }
+    },
+    "debutant": {
+     "fights": 425,
+     "model": {
+      "n": 425,
+      "alpha": 0.0071428571428571435,
+      "events": 154,
+      "baseline": {
+       "n": 425,
+       "log_loss": 0.6528129074068069,
+       "brier": 0.231118426204666,
+       "accuracy": 0.6023529411764705
+      },
+      "arm": {
+       "n": 425,
+       "log_loss": 0.6504007422109125,
+       "brier": 0.23004550043126548,
+       "accuracy": 0.611764705882353
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.002412165195894378,
+        "event_low": -0.0060798338136334035,
+        "event_high": 0.0015405877584164617,
+        "fighter_low": -0.005176931854232907,
+        "fighter_high": 0.000491720822826079,
+        "low": -0.0060798338136334035,
+        "high": 0.0015405877584164617
+       },
+       "brier": {
+        "mean": -0.0010729257734005374,
+        "event_low": -0.002775933644382071,
+        "event_high": 0.0007629016094766858,
+        "fighter_low": -0.00231311552108124,
+        "fighter_high": 0.000250247952998066,
+        "low": -0.002775933644382071,
+        "high": 0.0007629016094766858
+       },
+       "accuracy": {
+        "mean": 0.009411764705882352,
+        "event_low": -0.007104263001963919,
+        "event_high": 0.029086514301795013,
+        "fighter_low": -0.003534217117328274,
+        "fighter_high": 0.024170037353113908,
+        "low": -0.007104263001963919,
+        "high": 0.029086514301795013
+       }
+      }
+     },
+     "blend": {
+      "n": 194,
+      "alpha": 0.0071428571428571435,
+      "events": 77,
+      "baseline": {
+       "n": 194,
+       "log_loss": 0.5825819674026663,
+       "brier": 0.1993515146289286,
+       "accuracy": 0.7061855670103093
+      },
+      "arm": {
+       "n": 194,
+       "log_loss": 0.5822912171817176,
+       "brier": 0.19924401277710868,
+       "accuracy": 0.7061855670103093
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.000290750220948749,
+        "event_low": -0.001441462917353023,
+        "event_high": 0.0009739166801007365,
+        "fighter_low": -0.0011220910335734407,
+        "fighter_high": 0.0006694984131879629,
+        "low": -0.001441462917353023,
+        "high": 0.0009739166801007365
+       },
+       "brier": {
+        "mean": -0.00010750185181997458,
+        "event_low": -0.0006149468373077898,
+        "event_high": 0.00047454770120674373,
+        "fighter_low": -0.0004919008249768491,
+        "fighter_high": 0.00034742643339950125,
+        "low": -0.0006149468373077898,
+        "high": 0.00047454770120674373
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": 0.0,
+        "event_high": 0.0,
+        "fighter_low": 0.0,
+        "fighter_high": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     }
+    },
+    "five_round": {
+     "fights": 203,
+     "model": {
+      "n": 203,
+      "alpha": 0.0071428571428571435,
+      "events": 166,
+      "baseline": {
+       "n": 203,
+       "log_loss": 0.6569321362549719,
+       "brier": 0.23105320887876082,
+       "accuracy": 0.6403940886699507
+      },
+      "arm": {
+       "n": 203,
+       "log_loss": 0.6604454951408648,
+       "brier": 0.23298596961415002,
+       "accuracy": 0.6206896551724138
+      },
+      "delta": {
+       "log_loss": {
+        "mean": 0.003513358885892919,
+        "event_low": -0.005919473788551727,
+        "event_high": 0.013686039353879147,
+        "fighter_low": -0.003528070234788356,
+        "fighter_high": 0.009821373514100444,
+        "low": -0.005919473788551727,
+        "high": 0.013686039353879147
+       },
+       "brier": {
+        "mean": 0.0019327607353891827,
+        "event_low": -0.0022861806790674946,
+        "event_high": 0.006664363742039166,
+        "fighter_low": -0.0012187744753235812,
+        "fighter_high": 0.0047663518107175715,
+        "low": -0.0022861806790674946,
+        "high": 0.006664363742039166
+       },
+       "accuracy": {
+        "mean": -0.019704433497536946,
+        "event_low": -0.06355093008077017,
+        "event_high": 0.025252525252525252,
+        "fighter_low": -0.051359041767061075,
+        "fighter_high": 0.011990407673860911,
+        "low": -0.06355093008077017,
+        "high": 0.025252525252525252
+       }
+      }
+     },
+     "blend": {
+      "n": 107,
+      "alpha": 0.0071428571428571435,
+      "events": 89,
+      "baseline": {
+       "n": 107,
+       "log_loss": 0.622807849355409,
+       "brier": 0.2163111822404319,
+       "accuracy": 0.6542056074766355
+      },
+      "arm": {
+       "n": 107,
+       "log_loss": 0.6226666323339372,
+       "brier": 0.21632201850420307,
+       "accuracy": 0.6542056074766355
+      },
+      "delta": {
+       "log_loss": {
+        "mean": -0.00014121702147177484,
+        "event_low": -0.0035449843947764005,
+        "event_high": 0.002994658941099311,
+        "fighter_low": -0.0023743916168865787,
+        "fighter_high": 0.002103039906920447,
+        "low": -0.0035449843947764005,
+        "high": 0.002994658941099311
+       },
+       "brier": {
+        "mean": 1.0836263771193378e-05,
+        "event_low": -0.0015770988253845824,
+        "event_high": 0.0014983829763315336,
+        "fighter_low": -0.0010190495557904188,
+        "fighter_high": 0.0010380096595625048,
+        "low": -0.0015770988253845824,
+        "high": 0.0014983829763315336
+       },
+       "accuracy": {
+        "mean": 0.0,
+        "event_low": 0.0,
+        "event_high": 0.0,
+        "fighter_low": 0.0,
+        "fighter_high": 0.0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "ship": null,
+  "passed": [],
+  "confirm_later": []
+ },
+ "seconds": {
+  "supply": 6.5,
+  "frames": 18.8,
+  "fits": 114.1,
+  "scoring": 13.6,
+  "total": 153.1
+ },
+ "plan_sha256": "48ebc2d37f614f291ef4e84a238afa324dba2a1a6b9af5d3a6d4bcf178ba1166",
+ "plan_registered_at": "2026-12-20T04:22:18Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-20, before the runner was written and\nbefore any model was fitted on a candidate column; reported unchanged.\n\nWhat was already seen. No log loss, accuracy, Brier or any other outcome\nmetric of any candidate arm, and no fit on a candidate column. Seen, with no\noutcome read: coverage and distributions of the A1-A4 columns over the\narchive (on 2023+ rows the red / blue corner holds an A1 value on 86.6% /\n81.3%, an A2 count on 89.8% / 85.2%, an A4 ratio on 82.9% / 74.8%; the A4\nratio before clipping exceeds 3.0 on 78 red and 70 blue rows of the whole\narchive; MIN_OPP_BOUTS = 1 / 2 / 3 gives A1 coverage 88.5% / 86.6% / 84.5%\non red 2023+ rows, and 2 was taken); the held-out counts below. A run on\nSHUFFLED labels may be timed after registration; its output is deleted and\nnever read as a result.\n\nInputs, pinned. A run on other bytes refuses; the runner reads the\nregistered bytes from git when the working copy has moved.\n  archive  engine/data/UFC_with_mmr_rebuilt_dedup.csv, sha256\n           e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66\n           (commit d3bca7412257dbbc31faf393d41e84652f01bd5b; 8,807 rows\n           through 2026-12-12)\n  market   engine/data/odds.csv, sha256\n           91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572\n           (commit 32b2f487529b60edf5cc425309b97fdb11cbf86d)\n  rounds   engine/data/ufc_rounds.csv.gz, sha256\n           d027b904bb9e8686c56f09c0ab7c73e2a810828fb59b1a66910e31729b57da0d\n           (commit 32b2f487529b60edf5cc425309b97fdb11cbf86d)\nThe A5 and A6 modules and whatever they read are recorded by sha256 at run\ntime (they are another agent's, and are not built at registration).\n\nPoint in time. Every candidate column of a fight reads only bouts dated\nSTRICTLY BEFORE the fight's date (same-card bouts mutually blind), keyed by\nfighter id. Before any fit the runner checks truncation invariance for every\nmodule that supplies columns (A1-A4, A5, A6): columns() on the archive rows\ndated before 2025-01-01 must equal columns() on the whole archive on those\nrows (NaN equal to NaN, rtol 1e-9, atol 1e-12). A module that fails is\nrecorded \"not point in time\" and its arm is not run.\n\nMissing is not zero. A column with no evidence is NaN in columns(). The arm's\nmatrix writes 0 for NaN (and for +-inf) only beside the known flags listed\nwith it, exactly as feature_frame writes its own matrix.\n\nTHE GROUPS. Per-corner columns (prefix r_ / b_) from\ncandidate_features_build.columns(archive), d being the fight's date, F the\nfighter, every bout a UFC bout of the archive:\n\n  A1 opponent-adjusted stats. For each prior bout j of F (date < d) against\n     O_j, with F's stat and the bout's minutes (career_stats'\n     repaired duration) present: O_j's league rate is O_j's stat per minute\n     over O_j's bouts dated before d, EXCLUDING every bout O_j had against F,\n     where that stat and the minutes are present, and needs at least 2 such\n     bouts (MIN_OPP_BOUTS = 2; bout j is skipped otherwise). Expected_j =\n     league rate x minutes_j. F's value = scale x (sum of observed - sum of\n     expected) / sum of minutes over the bouts not skipped; NaN when none:\n       a1_adj_slpm   F's significant strikes landed; O's rate is strikes it\n                     ABSORBED per minute (what it allowed); scale 1\n       a1_adj_sapm   F's significant strikes absorbed; O's rate is strikes it\n                     LANDED per minute; scale 1\n       a1_adj_td15   F's takedowns landed; O's rate is takedowns it\n                     CONCEDED per minute; scale 15\n     Model features: a1_adj_slpm_diff, a1_adj_slpm_known, a1_adj_sapm_diff,\n     a1_adj_sapm_known, a1_adj_td15_diff, a1_adj_td15_known (6). _diff is\n     red minus blue, NaN when either is; _known is 1 when both are present.\n  A2 recent damage. NaN for a fighter with no prior UFC bout.\n       a2_ko_losses_18m      KO/TKO losses (method starting KO or TKO, the\n                             fighter the loser) in bouts dated in\n                             [d - 18 calendar months, d)\n       a2_kd_suffered_18m    the opponents' knockdowns in those bouts; NaN if\n                             any of them lacks that count\n       a2_days_since_ko_loss days from the last prior KO/TKO loss to d; NaN\n                             when there is none\n       a2_ko_loss_known      1 if a prior KO/TKO loss exists, else 0\n     Model features: a2_ko_losses_18m_diff, a2_ko_losses_18m_known,\n     a2_kd_suffered_18m_diff, a2_kd_suffered_18m_known,\n     r_a2_days_since_ko_loss, b_a2_days_since_ko_loss, r_a2_ko_loss_known,\n     b_a2_ko_loss_known (8; a missing ko_loss_known is 0).\n  A3 activity. a3_ufc_bouts_24m: archive bouts, any result, dated in\n     [d - 24 calendar months, d) - a true count, 0 for a debutant. Model\n     features: a3_ufc_bouts_24m_diff, a3_ufc_bouts_24m_level (the mean of\n     the two corners) (2). Pro bouts outside the UFC enter A3 only if\n     engine/candidate_debut.py also exposes activity_columns(archive)\n     returning r_pro_bouts_24m and b_pro_bouts_24m (pro bouts in any\n     promotion dated in [d - 24 months, d), NaN when unknown) aligned to the\n     archive's rows; then A3 adds a3_pro_bouts_24m_diff and\n     a3_pro_bouts_24m_known (4 in all). Otherwise A3 is UFC only. The result\n     records which.\n  A4 cardio in five-rounders, from engine/data/ufc_rounds.csv.gz (per-round\n     strikes, 8,587 Kaggle bouts through 2026-08-08, joined by fight_id;\n     later bouts have no rounds and never qualify). A prior bout qualifies\n     when finish_round >= 3, the file holds every round 1..finish_round for\n     it, its per-round significant strikes sum to the archive's\n     sig_str_landed for both corners, and its last round lasted > 0 s.\n     Over F's qualifying prior bouts, early = rounds 1-2 (10 minutes a\n     bout), late = rounds 3..finish_round (5 minutes a round, the last round\n     to the finish):\n       a4_late_ratio = (late landed / late minutes) / (early landed / early\n                       minutes), clipped to [0, 3.0]; NaN with no\n                       qualifying bout or no early strike landed\n       a4_late_bouts = qualifying bouts (NaN for a debutant; not a feature)\n     Model features: a4_late_ratio_diff, a4_late_ratio_known,\n     a4_late_ratio_diff_x5rnd = a4_late_ratio_diff x is_5rnd (3).\n  A5 regional record. Built by the other agent in engine/candidate_debut.py,\n     function columns(archive) -> DataFrame aligned to the archive's rows. It\n     holds r_/b_ pre-fight pro record features from Sherdog / world_bouts:\n     bouts, shrunk win rate, finish rate, KO losses, days since last pro\n     bout, known flag. It matters most for debutants.\n  A6 home and travel. Built by the other agent in engine/candidate_home.py,\n     function columns(archive). It holds r_home / b_home (event in the\n     fighter's home country, from fighter_profiles' fighting_out_of) and\n     r_tz / b_tz (time zones crossed from home base to the event), with\n     known flags. If that module reports itself blocked (too little\n     coverage), arm A6 is recorded as blocked, not run.\n\nThe A5 / A6 contract, as the runner reads it. `archive` is the registered\narchive as pandas.read_csv returns it (8,807 rows); the frame returned has\nthat archive's index and length. Every column is r_- or b_-prefixed and\nnumeric, and has its twin in the other corner. For every pair r_X / b_X the\narm's features are a5_r_X and a5_b_X (a6_ for A6) and, unless X ends in\n_known, the paired difference a5_X_diff = r_X - b_X. They are mapped to the\nmodel's rows by fight_id. A module that is absent is recorded \"not built\";\none whose output breaks the contract is recorded \"contract not met\" with the\nreason; one that reports itself blocked is recorded \"blocked\" (a module-level\nBLOCKED that is truthy, a blocked() that returns truthy, columns() returning\nNone, or columns() raising an exception whose class name contains\n\"Blocked\"). None of these arms is run, and the family stays 7.\n\nThe swapped orientation of every candidate column is the same transform of\nthe per-corner columns with r_ and b_ exchanged (exact for A1-A4, whose\nvalues depend on the fighter and the date, not the corner): diffs negate,\nknown flags and levels stay, per-corner columns exchange.\n\nARMS. Seven, each the 126 winner features plus:\n  A1, A2, A3, A4, A5, A6   that group's features, in the order above\n  ALL                      every group that is run, A1..A6 in order; the\n                           result records which groups it held\nBaseline: the 126 alone, fitted in the same run (not model_compare's cache).\n\nEVALUATION. model_compare's shipped recipe (fit_symmetric /\npredict_symmetric: swap-augmented LR + RF + XGB, symmetrised, Platt) and\nits own walk-forward, model_compare.walk_forward: year Y is predicted by\nmodels fitted on the valid fights of years < Y only (every one back to\n2001), the last 10% of those by date calibrating. That is the harness's\nscheme and it is the one asked for; here first_year = 2023, so the held-out\nyears are 2023, 2024, 2025 and 2026 (through 2026-12-12, the archive's last\ngraded fight). Model seed 42 (model_compare.SEED). Valid fights: target_win\npresent. Held out: 2,088 fights (504, 513, 513, 558) on 172 events;\n1,005 of them priced by odds.csv (413, 367, 0, 225 - odds.csv has no 2025\nclosing line).\n\nMetrics, the same fights for every arm:\n  (i)  MODEL-ONLY log loss, model_compare.log_loss_rows (clipped to\n       [0.001, 0.999]), on all 2,088 held-out fights.\n  (ii) BLEND log loss on the 1,005 priced fights: market_blend.blend(p_model,\n       p_market) (0.75 market, clipped to [0.01, 0.99]) where p_market is\n       model_compare.market_probabilities - market_blend.devig of the\n       closing pair, matched by normalised names and exact date.\nEach is the per-fight difference arm - baseline. Inference:\nmodel_compare.compare with alpha = 0.05/7 (the family-wise level 1 -\n0.05/7), 4,000 draws, seed 0: an event bootstrap and a fighter bootstrap,\nand the WIDER of the two intervals (\"low\", \"high\") is the interval.\n\nSHIP RULE, per arm. An arm passes only if\n  (a) the model-only delta's upper bound is < 0, AND\n  (b) the blend delta's mean is <= 0 and its upper bound is <= +0.002.\nSelection. If any arm passes, exactly one registered arm ships: ALL, if it\npasses and its model-only delta mean is lower than the best passing single\narm's (or no single arm passes); otherwise the passing single arm with the\nlowest model-only delta mean. Every other passer is recorded for a later\nconfirm test, not shipped. If no arm passes, nothing ships. \"Ships\" means it\nmay go forward to its own production change; nothing in this test touches\nfeature_frame or predict_card.\n\nOne run. Seed 42 for the models, seed 0 for the bootstrap, everything above\nfrozen: no reruns. The result file (candidate_features.json, and its\nper-fight rows candidate_features_rows.csv.gz) is never overwritten; the\nrunner refuses to run if the plan's sha256 has moved.\n\nReported, never a bar: each arm's deltas by held-out year; Brier and\naccuracy deltas; the same tables on fights with a UFC debutant (either\ncorner's prior bouts 0) and on five-round fights; each group's known-flag\ncoverage on the held-out fights; XGB early-stopping iterations; runtime.\n\nCaveats stated before the run. The models are up to a year staler than\nproduction (model_compare's docstring), the same for every arm. The 0.75\nblend weight was chosen on the whole priced history, the same for every arm.\n2025 enters the model-only metric only. A1's opponent rates read opponents'\nbouts after bout j but before the fight, as asked; a fighter whose prior\nopponents are thin-history is mostly skipped, not imputed. A4 reads no\nround after 2026-08-08. A5 and A6 are another module's columns; this test\nchecks they are truncation-invariant, not how they were made (a profile\nscraped today, such as fighting_out_of, is point in time only so far as it\nhas not changed). Seven arms at 1 - 0.05/7 on about 2,000 fights is a strict\nbar: gains of the 0.002-0.005 size this project usually measures will\nmostly not clear it, and a failed arm is not evidence of no effect.\n\n"
+}

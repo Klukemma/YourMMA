@@ -36,23 +36,27 @@ Each is built point-in-time, then tested together in ONE pre-registered walk-for
 against the current 126 winner-model variables (and against the market blend). Only the
 ones that pass ship; the rest are recorded with their numbers in engine/README.md.
 
-- [ ] **2a. Opponent-adjusted stats** - strikes landed and absorbed, and takedowns,
+- [x] **2a. Opponent-adjusted stats** Built: 2826656 (A1). - strikes landed and absorbed, and takedowns,
       relative to what each opponent usually allowed or landed.
-- [ ] **2b. Recent damage** - KO / knockdown losses in the last 12-18 months, not just
+- [x] **2b. Recent damage** Built: 2826656 (A2). - KO / knockdown losses in the last 12-18 months, not just
       "ever knocked out".
-- [ ] **2c. Activity** - fights in the last 24 months.
-- [ ] **2d. Cardio in five-round fights** - late-round output held, crossed with a
+- [x] **2c. Activity** Built: 2826656 (A3, UFC bouts only). - fights in the last 24 months.
+- [x] **2d. Cardio in five-round fights** Built: 2826656 (A4, from ufc_rounds.csv.gz, through 2026-08-08). - late-round output held, crossed with a
       scheduled five-rounder.
-- [ ] **2e. Debutants' regional records** - pre-UFC record from the Sherdog harvest
+- [x] **2e. Debutants' regional records** Built: 524360f (A5; both corners known on 88.8% of fights since 2015). - pre-UFC record from the Sherdog harvest
       (`engine/harvest_sherdog.py`, `engine/world_model.py`) for fighters with no UFC
       statistics.
-- [ ] **2f. Home country and travel** - fighting in the home country, and time zones
+- [x] **2f. Home country and travel** BLOCKED (524360f, A6): only 2 of 6,012 fights since 2015 have both homes, because fighter_profile.py reads the infobox key 'fightingoutof' instead of 'fighting_out_of'. Recorded as blocked in the test, per its plan. - fighting in the home country, and time zones
       crossed, if fighter country data exists point-in-time; otherwise recorded as
       blocked with the reason.
-- [ ] **2g. Pre-register the test** (plan + sha256) before any result, run it once,
+- [x] **2g. Pre-register the test** Registered: e693286 (sha256 48ebc2d3...); runner f801d98. Run once on 2026-12-20 (c45829d): A1-A4 and ALL fail rule (a). A5 could not run there (contract mismatch), so it got its own registered test (c36499c, sha256 d0005876...), run once: it fails rule (a) too. A6 blocked. Ship nothing; table in engine/README.md. (plan + sha256) before any result, run it once,
       ship passers through a PR, report to the user.
 
 ## Backlog (from earlier sessions)
+
+- [ ] UFC A6 (home and travel): fix fighter_profile.py's infobox key ('fighting_out_of'),
+      re-harvest the profiles, then test A6 in a pre-registered test of its own. Home base
+      is today's value, not the value at each fight, so state that caveat in the test.
 
 - [ ] Enter the next UFC card (2027-01-16) in `engine/predict_card.py` once it is announced.
 - [ ] NFL and soccer apps: show the market's own record beside ours (redo of lost work,
