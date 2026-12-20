@@ -86,17 +86,14 @@ CAVEAT = ("Home base is today's Wikipedia `fighting_out_of`, harvested once: "
           "the current base for every past fight. The event's location is "
           "point-in-time.")
 
-# Measured 2026-12-20 on the archive through 2026-12-12 (blocked_reason()).
-BLOCKED = (
-    "Home base is known for 6 archive fighters (9 of 2,664 profiles hold a "
-    "fighting_out_of), so 2 of the 6,012 fights since 2015 (0.03%) have both "
-    "corners' home known, against the 50% required. The cause is upstream: "
-    "the infobox field is `fighting_out_of`, which fighter_profile.infobox "
-    "keys as 'fighting_out_of', but fighter_profile.profile reads "
-    "'fightingoutof' and falls back to 'residence' (where the 9 come from). "
-    "Fixing that key and re-harvesting (harvest_world.py, network) is the "
-    "way in; profiles exist for both corners of 69.8% of those fights, the "
-    "ceiling before any profile lacks the field.")
+# Measured 2026-12-20 (blocked_reason(), on the registered archive). The
+# first harvest read the infobox key 'fightingoutof', so 9 of 2,664 profiles
+# held a home base and 2 of 6,012 fights since 2015 had both homes: blocked.
+# fighter_profile now reads 'fighting_out_of', and refresh_profiles.py
+# re-read it (a72bdcf): 2,345 profiles hold a home base, and both corners'
+# home is known on 61.43% of fights since 2015 (ceiling 69.79%), over the
+# 50% required.
+BLOCKED = None
 
 Place = namedtuple("Place", "country region zone")
 

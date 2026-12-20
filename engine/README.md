@@ -712,7 +712,8 @@ what was never recorded.
 
 Six new feature groups were built and tested once against the shipped
 126-feature model, in tests registered before they ran
-(`experiments/candidate_features.py`; A5 in `experiments/candidate_debut_test.py`).
+(`experiments/candidate_features.py`; A5 and A6 each in a test of their own,
+`experiments/candidate_debut_test.py` and `experiments/candidate_home_test.py`).
 The data were 2,088 held-out fights from 2023 to 2026, walked forward by
 year, and 1,005 of them had a price. The rule:
 
@@ -731,21 +732,34 @@ at the 1 - 0.05/7 level. A negative change is better.
     A4 five-round cardio               +0.0012 [-0.0006, +0.0032]   +0.0001 [-0.0006, +0.0008]
     A1-A4 together                     +0.0003 [-0.0025, +0.0032]   -0.0000 [-0.0010, +0.0010]
     A5 pro record before the UFC       -0.0016 [-0.0066, +0.0036]   -0.0003 [-0.0021, +0.0015]
-    A6 home country and travel         not tested: blocked
+    A6 home country and travel         -0.0067 [-0.0151, +0.0011]   -0.0042 [-0.0066, -0.0020]
 
 Every group fails the first condition, so nothing ships.
 
-A5 is the only group whose point estimate is better than the baseline, and
-its interval runs from clearly better to clearly worse. It was built for
+A5's point estimate is better than the baseline, but its interval runs
+from clearly better to clearly worse. It was built for
 debutants, yet on the 425 debutant fights its point estimate is worse.
 
-A6 could not be tested. `fighter_profile.py` reads the infobox key
-`fightingoutof` where the field is `fighting_out_of`, so only 9 of 2,664
-profiles hold a home base. Fixing that needs a re-harvest, and then a test
-of its own.
+A6 came closest (`experiments/candidate_home_test.py`). It was blocked at
+first: `fighter_profile.py` read the infobox key `fightingoutof` where the
+field is `fighting_out_of`, so only 9 of 2,664 profiles held a home base.
+After the fix and a re-read, 2,345 do, and both corners' home is known on
+61% of fights since 2015.
+
+- Its model-only interval ends just above zero, so it fails.
+- In the blend, its interval lies wholly below zero.
+- Even a pass would not have shipped it. The home base is the article as
+  read on 2026-12-20, not as it stood at each fight.
+
+By year, the gain is largest in 2023-2024 and reverses in 2026, the year
+nearest the read date. That fits a home base that records where a
+fighter's career took them afterwards better than it fits home advantage.
+Only a test on fights after the read date can tell the two apart.
 
 This is the same finding as the section above, reached from the other side.
-Adding columns built from the data we already have does not move the model.
+Columns rebuilt from the data we already have (A1-A5) do not move the model.
+The one group with a hint of signal, A6, uses new data, and that data is not
+point in time.
 
 
 ## Known issues

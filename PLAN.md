@@ -46,7 +46,7 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 - [x] **2e. Debutants' regional records** Built: 524360f (A5; both corners known on 88.8% of fights since 2015). - pre-UFC record from the Sherdog harvest
       (`engine/harvest_sherdog.py`, `engine/world_model.py`) for fighters with no UFC
       statistics.
-- [x] **2f. Home country and travel** BLOCKED (524360f, A6): only 2 of 6,012 fights since 2015 have both homes, because fighter_profile.py reads the infobox key 'fightingoutof' instead of 'fighting_out_of'. Recorded as blocked in the test, per its plan. - fighting in the home country, and time zones
+- [x] **2f. Home country and travel** BLOCKED (524360f, A6): only 2 of 6,012 fights since 2015 have both homes, because fighter_profile.py reads the infobox key 'fightingoutof' instead of 'fighting_out_of'. Recorded as blocked in the test, per its plan. Unblocked 2026-12-20 (key fixed, profiles re-read a72bdcf) and tested on its own: fails rule (a). - fighting in the home country, and time zones
       crossed, if fighter country data exists point-in-time; otherwise recorded as
       blocked with the reason.
 - [x] **2g. Pre-register the test** Registered: e693286 (sha256 48ebc2d3...); runner f801d98. Run once on 2026-12-20 (c45829d): A1-A4 and ALL fail rule (a). A5 could not run there (contract mismatch), so it got its own registered test (c36499c, sha256 d0005876...), run once: it fails rule (a) too. A6 blocked. Ship nothing; table in engine/README.md. (plan + sha256) before any result, run it once,
@@ -54,13 +54,18 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 
 ## Backlog (from earlier sessions)
 
-- [ ] UFC A6 (home and travel): fix fighter_profile.py's infobox key ('fighting_out_of'),
+- [x] UFC A6 (home and travel): fix fighter_profile.py's infobox key ('fighting_out_of'),
       re-harvest the profiles, then test A6 in a pre-registered test of its own. Home base
       is today's value, not the value at each fight, so state that caveat in the test.
-      Steps: (1) parser fix + refresh_profiles.py + workflow mode refresh-profiles [PR];
-      (2) dispatch update-dataset mode=refresh-profiles on main; (3) re-measure
-      candidate_home BLOCKED; (4) register candidate_home_test.py (plan + sha256, pushed)
-      before running; (5) run once, record, README table, PR, report.
+      Steps: (1) DONE parser fix + refresh_profiles.py + mode refresh-profiles (PR 58);
+      (2) DONE refresh run on main (a72bdcf): 2,345 of 2,664 profiles hold a home base;
+      (3) DONE re-measured: both homes known on 61.4% of fights since 2015, unblocked;
+      (4) DONE registered candidate_home_test.py (sha256 f751fbe6...) before running;
+      (5) DONE run once: model-only -0.0067 [-0.0151, +0.0011] fails rule (a); blend
+      -0.0042 [-0.0066, -0.0020]. Nothing ships. The gain fades by year and reverses in
+      2026, which points at the non-point-in-time home base.
+- [ ] Optional, the user's call: a prospective A6 test on UFC fights after 2026-12-20
+      (home bases read before those fights), registered separately; about a year of fights.
 
 - [ ] Enter the next UFC card (2027-01-16) in `engine/predict_card.py` once it is announced.
 - [ ] NFL and soccer apps: show the market's own record beside ours (redo of lost work,

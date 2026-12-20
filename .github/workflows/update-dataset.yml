@@ -142,6 +142,7 @@ jobs:
             # engine/data/fighter_profiles.jsonl.gz, and only when at least
             # 95% of the pages came back.
             python engine/refresh_profiles.py 2>&1 | tee sync.log
+          elif [ "${{ inputs.mode }}" = "harvest-weights" ]; then
             # Measured fight-night weights (official -> fight night) from
             # every event page that reports them - the ground truth a True
             # Fight Weight estimator is fitted to and checked against.

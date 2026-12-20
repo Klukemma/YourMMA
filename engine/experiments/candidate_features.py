@@ -252,7 +252,9 @@ to run if it moves.
   * A6 was NOT run: blocked. fighter_profile.profile reads the infobox key
     'fightingoutof' where the field is 'fighting_out_of', so 9 of 2,664
     profiles hold a home base. Fixing it needs a re-harvest; PLAN.md
-    carries it.
+    carries it. Fixed and re-read 2026-12-20 (a72bdcf), A6 was measured in
+    a test of its own, registered before it ran: candidate_home_test.py.
+    It failed rule (a); nothing ships.
 
     python engine/experiments/candidate_features.py
 """
