@@ -492,6 +492,14 @@ function fail(el, error, what, retry) {
 // margin. This season's regular-season record; the last five reach back into
 // last season when this one is young. Not a model input.
 const RESULT_WORD = { W: "Win", L: "Loss", T: "Tie" };
+// A game's day as "Dec 13" (the payload's date is the schedule's own day),
+// and the mark before an opponent: @ away, vs at a neutral site.
+const shortDay = (iso) => {
+  const t = new Date(`${iso}T12:00:00Z`);
+  return Number.isNaN(t.getTime()) ? String(iso || "")
+    : t.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+};
+const awayMark = (b) => (b.neutral ? "vs " : b.home === false ? "@" : "");
 const RESULT_CLASS = { W: "w", L: "l", T: "t" };
 const FORM_LEGEND = `Under each team: this season's record, then its last five games,
   newest first - a filled teal circle a win, an orange ring a loss, grey a tie. The number is the
@@ -522,17 +530,33 @@ function formLine(form) {
   return `<span class="rec num">${esc(text)}</span><span class="last5">${dots}</span>${saidFive(form.last5)}`;
 }
 
-function formDetail(code, form) {
+// A team's last games as a small table, newest first: the date, the
+// opponent (@ away, vs at a neutral site), won or lost, the score (points
+// for-against) and our call before kickoff - favourite or underdog at the
+// chance our system logged (nfl_form.our_call), or the payload's reason
+// when it logged none. Every figure and word is read from the payload; a
+// file written before the calls were shows no call column.
+const CALL_WORD = (b) => (b.our_favourite === "even" ? "even" : b.our_favourite ? "favourite" : "underdog");
+function ourCall(b) {
+  if (b.our_prob == null) return `<span class="mini">${esc(b.our_reason || "")}</span>`;
+  return `${esc(CALL_WORD(b))} <span class="num">${pct(b.our_prob, 1)}</span>`;
+}
+function formDetail(code, form, season = null) {
   if (!form || !form.last5 || !form.last5.length) return "";
-  const items = form.last5.map((b) => {
+  const calls = form.last5.some((b) => "our_prob" in b);
+  const rows = form.last5.map((b) => {
     const cls = RESULT_CLASS[b.result] || "t";
-    const where = b.home || b.neutral ? "vs" : "at";
-    return `<li><span class="res ${cls}" aria-hidden="true">${esc(b.code)}</span>
-      <span><b>${esc(RESULT_WORD[b.result] || b.result)} ${esc(b.score)}</b> ${where} ${esc(b.opponent)}
-      <span class="mini"><br>${esc(weekName(b))} ${esc(b.season)} · ${esc(b.date)}</span></span></li>`;
+    const year = season != null && b.season !== season ? `<span class="mini">${esc(String(b.date).slice(0, 4))}</span>` : "";
+    const stage = b.game_type && b.game_type !== "REG" ? `<span class="mini">${esc(b.game_type)}</span>` : "";
+    return `<tr><td>${esc(shortDay(b.date))}${year}${stage}</td><td>${awayMark(b)}${esc(b.opponent)}</td>
+      <td><span class="res ${cls}" title="${esc(gameTip(b))}">${esc(b.result)}</span></td>
+      <td class="n">${esc(b.score)}</td>${calls ? `<td class="call">${ourCall(b)}</td>` : ""}</tr>`;
   }).join("");
   const po = form.playoffs ? ` · playoffs ${form.playoffs.wins}-${form.playoffs.losses}` : "";
-  return `<div class="panel"><div class="eyebrow">${esc(code)} · last 5${esc(po)}</div><ul class="list">${items}</ul></div>`;
+  const n = form.last5.length;
+  return `<div class="panel"><div class="eyebrow">${esc(code)} · last ${esc(n)}${esc(po)}</div>
+    <table class="tight f5"><thead><tr><th>Date</th><th>Opp</th><th>W/L</th><th class="n">Score</th>${
+      calls ? "<th>Our call</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 // ---------------------------------------------------------------- week
@@ -730,7 +754,44 @@ function oddsShared(list) {
   return list.length && why.size === 1 && only ? only : null;
 }
 
-function tdItem(p, shared = null) {
+// His last games before this one, newest first, folded under his name -
+// the date, the opponent (@ away, vs at a neutral site, and the team he
+// played for when it was not this one), carries/targets with receptions,
+// rushing + receiving yards and TDs - every figure the payload's
+// (nfl_form.PlayerHistory, as of kickoff). Fewer games than the payload
+// asked for say why in its own words; none is padded. A file written before
+// the lists carried them shows nothing.
+const TD_LAST_LEGEND = `Under each player, folded: his last games before this one, newest first, for any team,
+  playoffs included - carries/targets (receptions under them), rushing + receiving yards and touchdowns.`;
+function tdLast(p, ctx = {}) {
+  const rows = p.last5;
+  if (!Array.isArray(rows)) return "";
+  const why = p.last5_reason ? esc(p.last5_reason) : "";
+  if (!rows.length) return `<div class="tdl5 mini">Last games: ${why}</div>`;
+  const body = rows.map((b) => {
+    const year = ctx.season != null && b.season !== ctx.season ? `<span class="mini">${esc(String(b.date).slice(0, 4))}</span>` : "";
+    const stage = b.game_type && b.game_type !== "REG" ? `<span class="mini">${esc(b.game_type)}</span>` : "";
+    const other = b.team && ctx.code && b.team !== ctx.code ? `<span class="mini">for ${esc(b.team)}</span>` : "";
+    const opp = b.opponent == null ? "—" : `${awayMark(b)}${esc(b.opponent)}`;
+    return `<tr><td>${esc(shortDay(b.date))}${year}${stage}</td><td>${opp}${other}</td>
+      <td class="n">${esc(b.carries)}/${esc(b.targets)}<span class="mini">${esc(b.receptions)} rec</span></td>
+      <td class="n">${esc(b.yards)}</td><td class="n${b.scored ? " yes" : ""}">${esc(b.tds)}</td></tr>`;
+  }).join("");
+  const n = rows.length;
+  return `<details class="tdl5"><summary><span>Last ${esc(n)} game${n === 1 ? "" : "s"}${why ? ` <span class="mini">· ${why}</span>` : ""}</span><span class="more">Show</span></summary>
+    <table class="tight l5"><thead><tr><th>Date</th><th>Opp</th><th class="n">Car/Tgt</th><th class="n">Yds</th><th class="n">TD</th></tr></thead>
+    <tbody>${body}</tbody></table></details>`;
+}
+// A team's recent game with no box score on file yet is missing from every
+// player's last games; the list says so once, from the payload.
+function tdLastMissing(missing) {
+  if (!missing || !missing.length) return "";
+  const games = missing.map((b) => `${esc(shortDay(b.date))} ${awayMark(b)}${esc(b.opponent)}`).join(", ");
+  return `<div class="mini tdnoodds">No box score on file yet for ${games}: each player's last games leave it out.</div>`;
+}
+const tdCtx = (g, side) => ({ code: g[side], season: g.season, missing: g[`${side}_td_last5_missing`] });
+
+function tdItem(p, shared = null, ctx = {}) {
   const result = p.played === false ? ` <span class="st questionable">Did not play</span>`
     : p.scored === true ? ` <span class="st scored">Scored</span>`
     : p.scored === false ? ` <span class="st questionable">No TD</span>` : "";
@@ -741,7 +802,7 @@ function tdItem(p, shared = null) {
     : `<span class="num lead">${pct(p.prob)}</span>`;
   return `<li class="tdp">${chance}
     <span class="who"><b>${esc(p.name)}</b> <span class="mini">${esc(p.position)}</span>${statusBadge(p)}${result}${note ? `<div class="mini">${note}</div>` : ""}</span>
-    ${tdOdds(p)}${tdMeters(p.meters)}</li>`;
+    ${tdOdds(p)}${tdMeters(p.meters)}${tdLast(p, ctx)}</li>`;
 }
 
 const tdCount = (g) => ["away", "home"].reduce((n, s) => n + (g[`${s}_td_all`] || g[`${s}_td`] || []).length, 0);
@@ -761,18 +822,18 @@ function tdLegend(c) {
   const body = [c.td, c.td_meters].filter(Boolean).map((t) => `<p style="margin:0">${esc(t)}</p>`).join("");
   const oddsNote = c.td_odds ? `<div class="mini tdlegend">${esc(TD_ODDS_LEGEND)} ${esc(c.td_odds)}</div>`
     : `<div class="mini tdlegend">${esc(TD_ODDS_NONE)}</div>`;
-  return `<div class="mini tdlegend">${esc(TD_LEGEND)}</div>${oddsNote}${fold(c.td_list || c.td, body)}`;
+  return `<div class="mini tdlegend">${esc(TD_LEGEND)}</div>${oddsNote}<div class="mini tdlegend">${esc(TD_LAST_LEGEND)}</div>${fold(c.td_list || c.td, body)}`;
 }
 
 // One team's touchdown list: our top 3 first, then - folded, so the card
 // stays short - everyone else a bettor can back to score.
-function tdList(code, top, all, team, open = false) {
+function tdList(code, top, all, team, open = false, ctx = {}) {
   if (!top || !top.length) return "";
   const ids = new Set(top.map((p) => p.gsis_id));
   const rest = (all || []).filter((p) => !ids.has(p.gsis_id));
   // One reason for the whole list (no odds bought for this game yet) is said once, above it.
   const shared = oddsShared([...top, ...rest]);
-  const item = (p) => tdItem(p, shared);
+  const item = (p) => tdItem(p, shared, ctx);
   const more = rest.length
     ? (open
       ? `<div class="tdhead mini">Everyone else you can bet on · ${rest.length}</div><ul class="list">${rest.map(item).join("")}</ul>`
@@ -781,7 +842,7 @@ function tdList(code, top, all, team, open = false) {
     : all ? "" : `<div class="mini">Only our top 3 were logged for this game.</div>`;
   const teamLine = team ? `<div class="tdteam"><span class="mini">${esc(code)}, every game so far</span>${tdMeters(team)}</div>` : "";
   const oddsLine = shared ? `<div class="mini tdnoodds">Odds: ${esc(shared)}</div>` : "";
-  return `<div class="panel"><div class="eyebrow">${esc(code)} · touchdown</div>${teamLine}${oddsLine}
+  return `<div class="panel"><div class="eyebrow">${esc(code)} · touchdown</div>${teamLine}${oddsLine}${tdLastMissing(ctx.missing)}
     <div class="tdhead mini">Our top 3</div><ul class="list">${top.map(item).join("")}</ul>${more}</div>`;
 }
 
@@ -1396,7 +1457,7 @@ function gameRow(g, d) {
         <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(kv.filter(([k]) => !LEAD.includes(k)))}</dl></div></details>
     </div>`;
   const kp = keyPlayers(g.away, g.away_players) + keyPlayers(g.home, g.home_players);
-  const forms = formDetail(g.away, g.away_form) + formDetail(g.home, g.home_form);
+  const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
 
   return `<details class="match" data-status="${esc(ph)}">
     <summary>
@@ -1419,7 +1480,8 @@ function gameRow(g, d) {
       ${DESK.sub(`Player news · ${(g.news || []).length} · shown, not applied`, newsList(g.news))}
       ${DESK.sub("Most valuable players", kp && `<div class="two">${kp}</div>`)}
       ${DESK.sub(`Touchdown chances${tdCount(g) ? ` · ${tdCount(g)} players` : ""}`, (g.away_td || g.home_td) && `<div class="two">${
-        tdList(g.away, g.away_td, g.away_td_all, (g.td_meters || {}).away)}${tdList(g.home, g.home_td, g.home_td_all, (g.td_meters || {}).home)}</div>
+        tdList(g.away, g.away_td, g.away_td_all, (g.td_meters || {}).away, false, tdCtx(g, "away"))}${
+        tdList(g.home, g.home_td, g.home_td_all, (g.td_meters || {}).home, false, tdCtx(g, "home"))}</div>
         ${tdLegend(d.caveats)}`)}
       ${DESK.sub("Projected yards", (g.away_leaders || g.home_leaders) && `<div class="two">${leadersList(g.away, g.away_leaders)}${leadersList(g.home, g.home_leaders)}</div>
         <div class="mini">${esc((d.caveats && d.caveats.props) || "")}</div>`)}
@@ -1530,7 +1592,8 @@ const BOOT = {
       return `<div class="card tdgame" data-status="${esc(ph)}">
         <div class="match-top"><span class="when">${esc(kickTime(g.kickoff))}</span>${STATUS_WORD[ph] ? `<span class="badge ${ph === "final" ? "" : "live"}">${esc(STATUS_WORD[ph])}</span>` : ""}</div>
         <h2 style="margin:4px 0 8px">${teamChip(g.away)} <span class="mini">at</span> ${teamChip(g.home)}${score}</h2>
-        <div class="two">${tdList(g.away, g.away_td, g.away_td_all, tm.away, true)}${tdList(g.home, g.home_td, g.home_td_all, tm.home, true)}</div>
+        <div class="two">${tdList(g.away, g.away_td, g.away_td_all, tm.away, true, tdCtx(g, "away"))}${
+          tdList(g.home, g.home_td, g.home_td_all, tm.home, true, tdCtx(g, "home"))}</div>
       </div>`;
     }).join("");
     const filter = `<div class="seg" role="group" aria-label="Show games">${[["upcoming", "Still to play", upcoming], ["all", "All", games.length]]
