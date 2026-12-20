@@ -136,14 +136,14 @@
  },
  "data_through": "2026-12-17",
  "feeds": {
-  "at": "2026-12-20T13:32:49Z",
+  "at": "2026-12-20T14:37:52Z",
   "data_problems": [],
-  "data_synced_at": "2026-12-20T13:33:57Z",
+  "data_synced_at": "2026-12-20T14:38:50Z",
   "skipped_phase": [],
   "unmapped": []
  },
- "feeds_at": "2026-12-20T13:32:49Z",
- "generated": "2026-12-20T13:33:57Z",
+ "feeds_at": "2026-12-20T14:37:52Z",
+ "generated": "2026-12-20T14:38:50Z",
  "groups": {
   "europe": {
    "codes": [
@@ -517,7 +517,7 @@
    },
    "pick": "recalibrated",
    "price_measured": "pre-match",
-   "results_through": "2026-12-19",
+   "results_through": "2026-12-20",
    "season": 2026,
    "season_label": "2026-27 season",
    "short": "BEL",
@@ -900,7 +900,7 @@
    },
    "pick": "recalibrated",
    "price_measured": "pre-match",
-   "results_through": "2026-12-19",
+   "results_through": "2026-12-20",
    "season": 2026,
    "season_label": "2026-27 season",
    "short": "GER2",
@@ -1460,7 +1460,7 @@
    },
    "pick": "recalibrated",
    "price_measured": "pre-match",
-   "results_through": "2026-12-19",
+   "results_through": "2026-12-20",
    "season": 2026,
    "season_label": "2026-27 season",
    "short": "ENG5",
@@ -2887,7 +2887,7 @@
    },
    "pick": "raw",
    "price_measured": "pre-match",
-   "results_through": "2026-12-19",
+   "results_through": "2026-12-20",
    "season": 2026,
    "season_label": "2026-27 season",
    "short": "SCO",
@@ -10614,6 +10614,8 @@
    "band": "LEAN",
    "band_basis": "pick",
    "basis": "recalibrated",
+   "btts_correct": null,
+   "correct": true,
    "fixture_source": "football-data.co.uk",
    "home": {
     "bg": "#5B6170",
@@ -10696,6 +10698,7 @@
     "p_h": 0.313364561110021
    },
    "model_o25": 0.5007890150777885,
+   "o25_correct": false,
    "p_a": 0.4596763080549791,
    "p_btts": null,
    "p_d": 0.25948033099402257,
@@ -10724,6 +10727,12 @@
     }
    },
    "prices_at": "2026-12-19T13:20:33Z",
+   "provisional": true,
+   "result_source": "ESPN",
+   "score": {
+    "away": 2,
+    "home": 0
+   },
    "score_source": "market",
    "scores": {
     "flagged": false,
@@ -10756,7 +10765,7 @@
     ]
    },
    "season": 2026,
-   "status": "started",
+   "status": "final",
    "time_confirmed": true
   },
   {
@@ -14948,6 +14957,216 @@
   },
   {
    "away": {
+    "bg": "#FFFFFF",
+    "code": "VFB",
+    "fg": "#E32219",
+    "name": "Stuttgart"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-12",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Union Berlin",
+     "opponent_name": "Union Berlin",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-06",
+     "ga": 5,
+     "gf": 2,
+     "home": false,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Elversberg",
+     "opponent_name": "Elversberg",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-28",
+     "ga": 2,
+     "gf": 2,
+     "home": true,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Ein Frankfurt",
+     "opponent_name": "Eintracht Frankfurt",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 0,
+     "gf": 0,
+     "home": false,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Schalke 04",
+     "opponent_name": "Schalke",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-07",
+     "ga": 0,
+     "gf": 1,
+     "home": true,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Werder Bremen",
+     "opponent_name": "Werder Bremen",
+     "result": "W"
+    }
+   ],
+   "away_position": 11,
+   "band": "LEAN",
+   "band_basis": "pick",
+   "basis": "raw",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#000000",
+    "code": "SCF",
+    "fg": "#FFFFFF",
+    "name": "Freiburg"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 1,
+     "gf": 4,
+     "home": false,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Mainz",
+     "opponent_name": "Mainz",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 1,
+     "gf": 1,
+     "home": true,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Hoffenheim",
+     "opponent_name": "Hoffenheim",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 2,
+     "gf": 2,
+     "home": true,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "RB Leipzig",
+     "opponent_name": "RB Leipzig",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 0,
+     "gf": 1,
+     "home": false,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Elversberg",
+     "opponent_name": "Elversberg",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-08",
+     "ga": 0,
+     "gf": 2,
+     "home": true,
+     "league": "D1",
+     "league_name": "Bundesliga",
+     "opponent": "Union Berlin",
+     "opponent_name": "Union Berlin",
+     "result": "W"
+    }
+   ],
+   "home_position": 4,
+   "kickoff": "2026-12-20T14:30:00Z",
+   "kickoff_sources": null,
+   "league": "D1",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.26151700817895435,
+    "p_d": 0.24572989219964742,
+    "p_h": 0.49275309962139824
+   },
+   "market_o25": 0.6196473551637279,
+   "match_id": "D1-20261220-freiburg-stuttgart",
+   "model": {
+    "p_a": 0.29492659793696113,
+    "p_d": 0.23873979472425144,
+    "p_h": 0.4663336073387875
+   },
+   "model_o25": 0.6333815633536163,
+   "p_a": 0.26151700817895435,
+   "p_btts": 0.6257966274098027,
+   "p_d": 0.24572989219964742,
+   "p_h": 0.49275309962139824,
+   "p_o15": 0.8330565727465257,
+   "p_o25": 0.6196473551637279,
+   "p_o35": 0.394421163164694,
+   "pick": "H",
+   "pick_prob": 0.49275309962139824,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 3.58,
+     "d": 3.81,
+     "h": 1.9,
+     "o25": 1.51,
+     "u25": 2.46
+    },
+    "best": {
+     "a": 3.75,
+     "d": 4.0,
+     "h": 1.95,
+     "o25": 1.54,
+     "u25": 2.5
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.26620918234022983,
+     "p_d": 0.23816991194007617,
+     "p_h": 0.495620905719694
+    },
+    "miss": 0.007559980259571247,
+    "miss_on": "draw",
+    "o25": 0.6172230092465012,
+    "other": 0.014532235078829059,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.10791218158654453,
+      "score": "1-1"
+     },
+     {
+      "p": 0.09493178742634095,
+      "score": "2-1"
+     },
+     {
+      "p": 0.07179732774260747,
+      "score": "2-0"
+     }
+    ]
+   },
+   "season": 2026,
+   "status": "started",
+   "time_confirmed": true
+  },
+  {
+   "away": {
     "bg": "#E2001A",
     "code": "FCH",
     "fg": "#FFFFFF",
@@ -16961,6 +17180,8 @@
    "band": "LEAN",
    "band_basis": "pick",
    "basis": "recalibrated",
+   "btts_correct": false,
+   "correct": true,
    "fixture_source": "football-data.co.uk",
    "home": {
     "bg": "#004E9E",
@@ -17043,6 +17264,7 @@
     "p_h": 0.4539096599539875
    },
    "model_o25": 0.5427997626183809,
+   "o25_correct": false,
    "p_a": 0.3124087188127973,
    "p_btts": 0.567788551692858,
    "p_d": 0.2694225713335887,
@@ -17071,6 +17293,12 @@
     }
    },
    "prices_at": "2026-12-19T13:20:33Z",
+   "provisional": true,
+   "result_source": "ESPN",
+   "score": {
+    "away": 0,
+    "home": 2
+   },
    "score_source": "market",
    "scores": {
     "flagged": false,
@@ -17100,7 +17328,7 @@
     ]
    },
    "season": 2026,
-   "status": "started",
+   "status": "final",
    "time_confirmed": true
   },
   {
@@ -17381,6 +17609,8 @@
    "band": "SOLID",
    "band_basis": "pick",
    "basis": "recalibrated",
+   "btts_correct": true,
+   "correct": true,
    "fixture_source": "football-data.co.uk",
    "home": {
     "bg": "#E2001A",
@@ -17463,6 +17693,7 @@
     "p_h": 0.5142753433066505
    },
    "model_o25": 0.5784911786043814,
+   "o25_correct": true,
    "p_a": 0.2327531285194357,
    "p_btts": 0.6292080483236656,
    "p_d": 0.23051115720142573,
@@ -17491,6 +17722,12 @@
     }
    },
    "prices_at": "2026-12-19T13:20:33Z",
+   "provisional": true,
+   "result_source": "ESPN",
+   "score": {
+    "away": 2,
+    "home": 3
+   },
    "score_source": "market",
    "scores": {
     "flagged": false,
@@ -17520,7 +17757,7 @@
     ]
    },
    "season": 2026,
-   "status": "started",
+   "status": "final",
    "time_confirmed": true
   },
   {
@@ -21240,6 +21477,636 @@
    },
    "season": 2026,
    "status": "final",
+   "time_confirmed": true
+  },
+  {
+   "away": {
+    "bg": "#0044A9",
+    "code": "IPS",
+    "fg": "#FFFFFF",
+    "name": "Ipswich Town"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-12",
+     "ga": 3,
+     "gf": 0,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Newcastle",
+     "opponent_name": "Newcastle United",
+     "result": "L"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Leeds",
+     "opponent_name": "Leeds United",
+     "result": "L"
+    },
+    {
+     "date": "2026-12-01",
+     "ga": 2,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Coventry",
+     "opponent_name": "Coventry City",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-28",
+     "ga": 2,
+     "gf": 2,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Aston Villa",
+     "opponent_name": "Aston Villa",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 2,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Tottenham",
+     "opponent_name": "Tottenham Hotspur",
+     "result": "L"
+    }
+   ],
+   "away_position": 18,
+   "band": "STRONG",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#0057B8",
+    "code": "BHA",
+    "fg": "#FFFFFF",
+    "name": "Brighton"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Everton",
+     "opponent_name": "Everton",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 0,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Nott'm Forest",
+     "opponent_name": "Nottingham Forest",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 0,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Bournemouth",
+     "opponent_name": "Bournemouth",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 1,
+     "gf": 0,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Newcastle",
+     "opponent_name": "Newcastle United",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-22",
+     "ga": 2,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Hull",
+     "opponent_name": "Hull City",
+     "result": "L"
+    }
+   ],
+   "home_position": 4,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "E0",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.107705860673053,
+    "p_d": 0.16983636619692988,
+    "p_h": 0.7224577731300171
+   },
+   "market_o25": 0.6196473551637279,
+   "match_id": "E0-20261220-brighton-ipswich",
+   "model": {
+    "p_a": 0.10443717427498676,
+    "p_d": 0.17832673454742073,
+    "p_h": 0.7172360911775926
+   },
+   "model_o25": 0.6139972177351594,
+   "p_a": 0.08893745805692159,
+   "p_btts": 0.4735606940665267,
+   "p_d": 0.15370006615896503,
+   "p_h": 0.7573624757841133,
+   "p_o15": 0.833865892720691,
+   "p_o25": 0.6196473551637279,
+   "p_o35": 0.3987736238134559,
+   "pick": "H",
+   "pick_prob": 0.7573624757841133,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 8.72,
+     "d": 5.53,
+     "h": 1.3,
+     "o25": 1.51,
+     "u25": 2.46
+    },
+    "best": {
+     "a": 9.5,
+     "d": 5.75,
+     "h": 1.33,
+     "o25": 1.54,
+     "u25": 2.5
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.08233942504665939,
+     "p_d": 0.16084679031853366,
+     "p_h": 0.7568137846348072
+    },
+    "miss": 0.007146724159568629,
+    "miss_on": "draw",
+    "o25": 0.6213185825837307,
+    "other": 0.04133721012253222,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.12552775943710556,
+      "score": "2-0"
+     },
+     {
+      "p": 0.10414976725172047,
+      "score": "3-0"
+     },
+     {
+      "p": 0.09656256810686867,
+      "score": "1-0"
+     }
+    ]
+   },
+   "season": 2026,
+   "status": "started",
+   "time_confirmed": true
+  },
+  {
+   "away": {
+    "bg": "#003399",
+    "code": "EVE",
+    "fg": "#FFFFFF",
+    "name": "Everton"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Brighton",
+     "opponent_name": "Brighton",
+     "result": "L"
+    },
+    {
+     "date": "2026-12-06",
+     "ga": 2,
+     "gf": 2,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Fulham",
+     "opponent_name": "Fulham",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Aston Villa",
+     "opponent_name": "Aston Villa",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 1,
+     "gf": 1,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Liverpool",
+     "opponent_name": "Liverpool",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-23",
+     "ga": 4,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Brentford",
+     "opponent_name": "Brentford",
+     "result": "L"
+    }
+   ],
+   "away_position": 13,
+   "band": "LEAN",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#DD0000",
+    "code": "NFO",
+    "fg": "#FFFFFF",
+    "name": "Nottingham Forest"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 2,
+     "gf": 2,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Sunderland",
+     "opponent_name": "Sunderland",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 0,
+     "gf": 0,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Brighton",
+     "opponent_name": "Brighton",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 1,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Hull",
+     "opponent_name": "Hull City",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-27",
+     "ga": 2,
+     "gf": 3,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Chelsea",
+     "opponent_name": "Chelsea",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 2,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Bournemouth",
+     "opponent_name": "Bournemouth",
+     "result": "L"
+    }
+   ],
+   "home_position": 15,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "E0",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.27572582030578935,
+    "p_d": 0.28491668098264905,
+    "p_h": 0.4393574987115616
+   },
+   "market_o25": 0.4680851063829787,
+   "match_id": "E0-20261220-nottmforest-everton",
+   "model": {
+    "p_a": 0.27760791072249325,
+    "p_d": 0.27580415669162384,
+    "p_h": 0.4465879325858828
+   },
+   "model_o25": 0.47191033717371456,
+   "p_a": 0.2668599843281305,
+   "p_btts": 0.5131068949674348,
+   "p_d": 0.28594201992539237,
+   "p_h": 0.447197995746477,
+   "p_o15": 0.7268729518969674,
+   "p_o25": 0.4680851063829787,
+   "p_o35": 0.24956407705335348,
+   "pick": "H",
+   "pick_prob": 0.447197995746477,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 3.41,
+     "d": 3.3,
+     "h": 2.14,
+     "o25": 2.0,
+     "u25": 1.76
+    },
+    "best": {
+     "a": 3.65,
+     "d": 3.4,
+     "h": 2.2,
+     "o25": 2.05,
+     "u25": 1.8
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.2722736641865412,
+     "p_d": 0.2769743174782032,
+     "p_h": 0.4507520183352556
+    },
+    "miss": 0.008967702447189141,
+    "miss_on": "draw",
+    "o25": 0.4646986769505476,
+    "other": 0.0047336803572834985,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.1319395309597325,
+      "score": "1-1"
+     },
+     {
+      "p": 0.1082061745675259,
+      "score": "1-0"
+     },
+     {
+      "p": 0.09066841926023878,
+      "score": "2-1"
+     }
+    ]
+   },
+   "season": 2026,
+   "status": "started",
+   "time_confirmed": true
+  },
+  {
+   "away": {
+    "bg": "#1B458F",
+    "code": "CRY",
+    "fg": "#FFFFFF",
+    "name": "Crystal Palace"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Man United",
+     "opponent_name": "Manchester United",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 3,
+     "gf": 3,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Aston Villa",
+     "opponent_name": "Aston Villa",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Chelsea",
+     "opponent_name": "Chelsea",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 3,
+     "gf": 2,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Hull",
+     "opponent_name": "Hull City",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 3,
+     "gf": 2,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Coventry",
+     "opponent_name": "Coventry City",
+     "result": "L"
+    }
+   ],
+   "away_position": 20,
+   "band": "LEAN",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#EB172B",
+    "code": "SUN",
+    "fg": "#FFFFFF",
+    "name": "Sunderland"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 2,
+     "gf": 2,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Nott'm Forest",
+     "opponent_name": "Nottingham Forest",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-06",
+     "ga": 0,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Newcastle",
+     "opponent_name": "Newcastle United",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Liverpool",
+     "opponent_name": "Liverpool",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 2,
+     "gf": 0,
+     "home": true,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Tottenham",
+     "opponent_name": "Tottenham Hotspur",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 0,
+     "gf": 0,
+     "home": false,
+     "league": "E0",
+     "league_name": "Premier League",
+     "opponent": "Aston Villa",
+     "opponent_name": "Aston Villa",
+     "result": "D"
+    }
+   ],
+   "home_position": 17,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "E0",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.30408495215185477,
+    "p_d": 0.2855995447262101,
+    "p_h": 0.410315503121935
+   },
+   "market_o25": 0.48395721925133695,
+   "match_id": "E0-20261220-sunderland-crystalpalace",
+   "model": {
+    "p_a": 0.28323305705072777,
+    "p_d": 0.2709025217955142,
+    "p_h": 0.4458644211537581
+   },
+   "model_o25": 0.49348179481250476,
+   "p_a": 0.298483037782151,
+   "p_btts": 0.531346121199329,
+   "p_d": 0.2870800478505263,
+   "p_h": 0.41443691436732266,
+   "p_o15": 0.7388858268869527,
+   "p_o25": 0.48395721925133695,
+   "p_o35": 0.26271964052281527,
+   "pick": "H",
+   "pick_prob": 0.41443691436732266,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 3.09,
+     "d": 3.29,
+     "h": 2.29,
+     "o25": 1.93,
+     "u25": 1.81
+    },
+    "best": {
+     "a": 3.2,
+     "d": 3.4,
+     "h": 2.35,
+     "o25": 2.0,
+     "u25": 1.88
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.30434206784214307,
+     "p_d": 0.2767182808268855,
+     "p_h": 0.41893965133097133
+    },
+    "miss": 0.010361767023640833,
+    "miss_on": "draw",
+    "o25": 0.48009343739071314,
+    "other": 0.004765343307734704,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.13197951125800575,
+      "score": "1-1"
+     },
+     {
+      "p": 0.0986477642475783,
+      "score": "1-0"
+     },
+     {
+      "p": 0.08841694671952172,
+      "score": "2-1"
+     }
+    ]
+   },
+   "season": 2026,
+   "status": "started",
    "time_confirmed": true
   },
   {
@@ -32294,6 +33161,8 @@
    "band": "SOLID",
    "band_basis": "pick",
    "basis": "recalibrated",
+   "btts_correct": true,
+   "correct": true,
    "fixture_source": "football-data.co.uk",
    "home": {
     "bg": "#5B6170",
@@ -32376,6 +33245,7 @@
     "p_h": 0.6449847274682158
    },
    "model_o25": 0.5998740947794505,
+   "o25_correct": true,
    "p_a": 0.20053848190669904,
    "p_btts": 0.5933679811924674,
    "p_d": 0.22706008535956193,
@@ -32404,6 +33274,12 @@
     }
    },
    "prices_at": "2026-12-19T13:20:33Z",
+   "provisional": true,
+   "result_source": "ESPN",
+   "score": {
+    "away": 1,
+    "home": 2
+   },
    "score_source": "market",
    "scores": {
     "flagged": false,
@@ -32429,6 +33305,216 @@
      {
       "p": 0.0867408338322812,
       "score": "2-0"
+     }
+    ]
+   },
+   "season": 2026,
+   "status": "final",
+   "time_confirmed": true
+  },
+  {
+   "away": {
+    "bg": "#5B6170",
+    "code": "BRR",
+    "fg": "#FFFFFF",
+    "name": "Barrow"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-09",
+     "ga": 0,
+     "gf": 3,
+     "home": true,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Tamworth",
+     "opponent_name": "Tamworth",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-28",
+     "ga": 1,
+     "gf": 2,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Woking",
+     "opponent_name": "Woking",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "ga": 0,
+     "gf": 1,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Boston Utd",
+     "opponent_name": "Boston Utd",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 2,
+     "gf": 0,
+     "home": true,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Carlisle",
+     "opponent_name": "Carlisle",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-14",
+     "ga": 0,
+     "gf": 3,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Gateshead",
+     "opponent_name": "Gateshead",
+     "result": "W"
+    }
+   ],
+   "away_position": 8,
+   "band": "LEAN",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#5B6170",
+    "code": "WEA",
+    "fg": "#FFFFFF",
+    "name": "Wealdstone"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-09",
+     "ga": 1,
+     "gf": 1,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Yeovil",
+     "opponent_name": "Yeovil",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-04",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Woking",
+     "opponent_name": "Woking",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-27",
+     "ga": 4,
+     "gf": 1,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Scunthorpe",
+     "opponent_name": "Scunthorpe",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "ga": 3,
+     "gf": 0,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Altrincham",
+     "opponent_name": "Altrincham",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 0,
+     "gf": 4,
+     "home": true,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Hornchurch",
+     "opponent_name": "Hornchurch",
+     "result": "W"
+    }
+   ],
+   "home_position": 19,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "EC",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.4291945011869928,
+    "p_d": 0.2679291116877381,
+    "p_h": 0.30287638712526915
+   },
+   "market_o25": 0.546916890080429,
+   "match_id": "EC-20261220-wealdstone-barrow",
+   "model": {
+    "p_a": 0.4163062847426715,
+    "p_d": 0.2618469349499616,
+    "p_h": 0.32184678030736685
+   },
+   "model_o25": 0.5241975064299895,
+   "p_a": 0.4399776563874617,
+   "p_btts": 0.5756170893768041,
+   "p_d": 0.266565343383634,
+   "p_h": 0.2934570002289042,
+   "p_o15": 0.782315093578867,
+   "p_o25": 0.546916890080429,
+   "p_o35": 0.3199471635544893,
+   "pick": "A",
+   "pick_prob": 0.4399776563874617,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 2.11,
+     "d": 3.38,
+     "h": 2.99,
+     "o25": 1.69,
+     "u25": 2.04
+    },
+    "best": {
+     "a": 2.15,
+     "d": 3.5,
+     "h": 3.1,
+     "o25": 1.73,
+     "u25": 2.1
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.4447004945299031,
+     "p_d": 0.2553720773587713,
+     "p_h": 0.29992742811132556
+    },
+    "miss": 0.011193266024862703,
+    "miss_on": "draw",
+    "o25": 0.54316028499623,
+    "other": 0.007773944428174584,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.12030532769332863,
+      "score": "1-1"
+     },
+     {
+      "p": 0.09199157619285168,
+      "score": "1-2"
+     },
+     {
+      "p": 0.08710031106117368,
+      "score": "0-1"
      }
     ]
    },
@@ -40793,6 +41879,432 @@
   },
   {
    "away": {
+    "bg": "#002350",
+    "code": "CAG",
+    "fg": "#FFFFFF",
+    "name": "Cagliari"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-12",
+     "ga": 0,
+     "gf": 0,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Venezia",
+     "opponent_name": "Venezia",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-07",
+     "ga": 3,
+     "gf": 1,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Fiorentina",
+     "opponent_name": "Fiorentina",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-30",
+     "ga": 1,
+     "gf": 0,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Milan",
+     "opponent_name": "Milan",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 2,
+     "gf": 0,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Como",
+     "opponent_name": "Como",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-07",
+     "ga": 0,
+     "gf": 1,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Frosinone",
+     "opponent_name": "Frosinone",
+     "result": "W"
+    }
+   ],
+   "away_position": 12,
+   "band": "LEAN",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#8A1E03",
+    "code": "TOR",
+    "fg": "#FFFFFF",
+    "name": "Torino"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 3,
+     "gf": 3,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Inter",
+     "opponent_name": "Inter",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-06",
+     "ga": 2,
+     "gf": 2,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Genoa",
+     "opponent_name": "Genoa",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-28",
+     "ga": 2,
+     "gf": 1,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Lazio",
+     "opponent_name": "Lazio",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 1,
+     "gf": 0,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Napoli",
+     "opponent_name": "Napoli",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-07",
+     "ga": 1,
+     "gf": 1,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Lecce",
+     "opponent_name": "Lecce",
+     "result": "D"
+    }
+   ],
+   "home_position": 13,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "I1",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.2361747620858891,
+    "p_d": 0.29028291191361605,
+    "p_h": 0.47354232600049484
+   },
+   "market_o25": 0.4523809523809524,
+   "match_id": "I1-20261220-torino-cagliari",
+   "model": {
+    "p_a": 0.27874777284354024,
+    "p_d": 0.27959721253224756,
+    "p_h": 0.4416550146242123
+   },
+   "model_o25": 0.4584130558344415,
+   "p_a": 0.22336015469032458,
+   "p_btts": null,
+   "p_d": 0.29122899621283604,
+   "p_h": 0.4854108490968394,
+   "p_o15": 0.7119325533197667,
+   "p_o25": 0.4523809523809524,
+   "p_o35": 0.23413640849629253,
+   "pick": "H",
+   "pick_prob": 0.4854108490968394,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 3.97,
+     "d": 3.23,
+     "h": 1.98,
+     "o25": 2.07,
+     "u25": 1.71
+    },
+    "best": {
+     "a": 4.2,
+     "d": 3.3,
+     "h": 2.02,
+     "o25": 2.1,
+     "u25": 1.75
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.23398929165265353,
+     "p_d": 0.2749546798863664,
+     "p_h": 0.4910560284609802
+    },
+    "miss": 0.01627431632646964,
+    "miss_on": "draw",
+    "o25": 0.446164020446329,
+    "other": 0.004958650912155527,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.13025708794913882,
+      "score": "1-1"
+     },
+     {
+      "p": 0.12086249464641043,
+      "score": "1-0"
+     },
+     {
+      "p": 0.09625007131436825,
+      "score": "2-0"
+     }
+    ],
+    "withheld": [
+     "btts"
+    ]
+   },
+   "season": 2026,
+   "status": "started",
+   "time_confirmed": true
+  },
+  {
+   "away": {
+    "bg": "#E2001A",
+    "code": "MON",
+    "fg": "#FFFFFF",
+    "name": "Monza"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-14",
+     "ga": 1,
+     "gf": 2,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Juventus",
+     "opponent_name": "Juventus",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 0,
+     "gf": 2,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Como",
+     "opponent_name": "Como",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 4,
+     "gf": 0,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Roma",
+     "opponent_name": "Roma",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-23",
+     "ga": 0,
+     "gf": 3,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Fiorentina",
+     "opponent_name": "Fiorentina",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-08",
+     "ga": 1,
+     "gf": 0,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Atalanta",
+     "opponent_name": "Atalanta",
+     "result": "L"
+    }
+   ],
+   "away_position": 14,
+   "band": "LEAN",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#000000",
+    "code": "VEN",
+    "fg": "#F37321",
+    "name": "Venezia"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-12",
+     "ga": 0,
+     "gf": 0,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Cagliari",
+     "opponent_name": "Cagliari",
+     "result": "D"
+    },
+    {
+     "date": "2026-12-07",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Sassuolo",
+     "opponent_name": "Sassuolo",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-27",
+     "ga": 0,
+     "gf": 0,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Bologna",
+     "opponent_name": "Bologna",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-22",
+     "ga": 4,
+     "gf": 0,
+     "home": false,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Juventus",
+     "opponent_name": "Juventus",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-06",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "I1",
+     "league_name": "Serie A",
+     "opponent": "Udinese",
+     "opponent_name": "Udinese",
+     "result": "W"
+    }
+   ],
+   "home_position": 18,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "I1",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.30436252959080146,
+    "p_d": 0.2789989854582347,
+    "p_h": 0.4166384849509638
+   },
+   "market_o25": 0.5213903743315508,
+   "match_id": "I1-20261220-venezia-monza",
+   "model": {
+    "p_a": 0.3731701621605608,
+    "p_d": 0.27460942435995844,
+    "p_h": 0.35222041347948074
+   },
+   "model_o25": 0.49837970934954967,
+   "p_a": 0.2987680327753015,
+   "p_btts": null,
+   "p_d": 0.2795733817052152,
+   "p_h": 0.42165858551948343,
+   "p_o15": 0.7663375888494249,
+   "p_o25": 0.5213903743315508,
+   "p_o35": 0.29562056712464946,
+   "pick": "H",
+   "pick_prob": 0.42165858551948343,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 3.08,
+     "d": 3.36,
+     "h": 2.25,
+     "o25": 1.79,
+     "u25": 1.95
+    },
+    "best": {
+     "a": 3.3,
+     "d": 3.5,
+     "h": 2.3,
+     "o25": 1.83,
+     "u25": 2.0
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.30564792539613694,
+     "p_d": 0.26745127985574024,
+     "p_h": 0.4269007947481227
+    },
+    "miss": 0.012122101849474931,
+    "miss_on": "draw",
+    "o25": 0.5170806691468931,
+    "other": 0.006276219048835796,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.12705894432117182,
+      "score": "1-1"
+     },
+     {
+      "p": 0.0902360097757463,
+      "score": "2-1"
+     },
+     {
+      "p": 0.08965315056572566,
+      "score": "1-0"
+     }
+    ],
+    "withheld": [
+     "btts"
+    ]
+   },
+   "season": 2026,
+   "status": "started",
+   "time_confirmed": true
+  },
+  {
+   "away": {
     "bg": "#00579C",
     "code": "EMP",
     "fg": "#FFFFFF",
@@ -43644,6 +45156,219 @@
    "season": 2026,
    "status": "final",
    "time_confirmed": false
+  },
+  {
+   "away": {
+    "bg": "#5B6170",
+    "code": "ARE",
+    "fg": "#FFFFFF",
+    "name": "Arezzo"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 0,
+     "gf": 1,
+     "home": false,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Virtus Entella",
+     "opponent_name": "Virtus Entella",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-09",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Cesena",
+     "opponent_name": "Cesena",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 3,
+     "gf": 0,
+     "home": false,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Modena",
+     "opponent_name": "Modena",
+     "result": "L"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 0,
+     "gf": 1,
+     "home": true,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Pisa",
+     "opponent_name": "Pisa",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "ga": 3,
+     "gf": 0,
+     "home": false,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Mantova",
+     "opponent_name": "Mantova",
+     "result": "L"
+    }
+   ],
+   "away_position": 15,
+   "band": "SOLID",
+   "band_basis": "pick",
+   "basis": "recalibrated",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#5B6170",
+    "code": "CTN",
+    "fg": "#FFFFFF",
+    "name": "Catanzaro"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 1,
+     "gf": 0,
+     "home": false,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Modena",
+     "opponent_name": "Modena",
+     "result": "L"
+    },
+    {
+     "date": "2026-12-09",
+     "ga": 1,
+     "gf": 3,
+     "home": true,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Virtus Entella",
+     "opponent_name": "Virtus Entella",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-06",
+     "ga": 1,
+     "gf": 1,
+     "home": false,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Cremonese",
+     "opponent_name": "Cremonese",
+     "result": "D"
+    },
+    {
+     "date": "2026-11-30",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Avellino",
+     "opponent_name": "Avellino",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "ga": 1,
+     "gf": 3,
+     "home": false,
+     "league": "I2",
+     "league_name": "Serie B",
+     "opponent": "Juve Stabia",
+     "opponent_name": "Juve Stabia",
+     "result": "W"
+    }
+   ],
+   "home_position": 17,
+   "kickoff": "2026-12-20T14:00:00Z",
+   "kickoff_sources": null,
+   "league": "I2",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.2104278121460312,
+    "p_d": 0.26167813888646857,
+    "p_h": 0.5278940489675003
+   },
+   "market_o25": 0.4851752021563342,
+   "match_id": "I2-20261220-catanzaro-arezzo",
+   "model": {
+    "p_a": 0.23869230733114757,
+    "p_d": 0.25793921464545766,
+    "p_h": 0.5033684780233948
+   },
+   "model_o25": 0.49216680968824034,
+   "p_a": 0.19527328778382766,
+   "p_btts": null,
+   "p_d": 0.25798603472733467,
+   "p_h": 0.5467406774888376,
+   "p_o15": 0.7377842361124114,
+   "p_o25": 0.4851752021563342,
+   "p_o35": 0.2648404645407205,
+   "pick": "H",
+   "pick_prob": 0.5467406774888376,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 4.34,
+     "d": 3.49,
+     "h": 1.73,
+     "o25": 1.91,
+     "u25": 1.8
+    },
+    "best": {
+     "a": 4.75,
+     "d": 3.6,
+     "h": 1.78,
+     "o25": 1.95,
+     "u25": 1.85
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.2006432397254826,
+     "p_d": 0.25034297252507537,
+     "p_h": 0.5490137877494421
+    },
+    "miss": 0.007643062202259299,
+    "miss_on": "draw",
+    "o25": 0.48254191433054267,
+    "other": 0.008024445697683458,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.12011193044825705,
+      "score": "1-0"
+     },
+     {
+      "p": 0.1190774165679792,
+      "score": "1-1"
+     },
+     {
+      "p": 0.10480796322494658,
+      "score": "2-0"
+     }
+    ],
+    "withheld": [
+     "btts"
+    ]
+   },
+   "season": 2026,
+   "status": "started",
+   "time_confirmed": true
   },
   {
    "away": {
@@ -58372,6 +60097,8 @@
    "band": "STRONG",
    "band_basis": "pick",
    "basis": "raw",
+   "btts_correct": false,
+   "correct": true,
    "fixture_source": "football-data.co.uk",
    "home": {
     "bg": "#5B6170",
@@ -58454,6 +60181,7 @@
     "p_h": 0.15562660638038966
    },
    "model_o25": 0.6034298243214591,
+   "o25_correct": true,
    "p_a": 0.640113665867131,
    "p_btts": 0.5985200477492373,
    "p_d": 0.19790294573717268,
@@ -58482,6 +60210,12 @@
     }
    },
    "prices_at": "2026-12-19T13:20:33Z",
+   "provisional": true,
+   "result_source": "ESPN",
+   "score": {
+    "away": 3,
+    "home": 0
+   },
    "score_source": "market",
    "scores": {
     "flagged": false,
@@ -58507,6 +60241,216 @@
      {
       "p": 0.08828225615398137,
       "score": "1-1"
+     }
+    ]
+   },
+   "season": 2026,
+   "status": "final",
+   "time_confirmed": true
+  },
+  {
+   "away": {
+    "bg": "#5B6170",
+    "code": "HEA",
+    "fg": "#FFFFFF",
+    "name": "Hearts"
+   },
+   "away_form": [
+    {
+     "date": "2026-12-13",
+     "ga": 0,
+     "gf": 3,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Motherwell",
+     "opponent_name": "Motherwell",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "ga": 0,
+     "gf": 5,
+     "home": false,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "St Mirren",
+     "opponent_name": "St Mirren",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 1,
+     "gf": 4,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Aberdeen",
+     "opponent_name": "Aberdeen",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-29",
+     "ga": 1,
+     "gf": 3,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Celtic",
+     "opponent_name": "Celtic",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 0,
+     "gf": 8,
+     "home": false,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Dundee",
+     "opponent_name": "Dundee",
+     "result": "W"
+    }
+   ],
+   "away_position": 3,
+   "band": "SOLID",
+   "band_basis": "pick",
+   "basis": "raw",
+   "fixture_source": "football-data.co.uk",
+   "home": {
+    "bg": "#5B6170",
+    "code": "RAN",
+    "fg": "#FFFFFF",
+    "name": "Rangers"
+   },
+   "home_form": [
+    {
+     "date": "2026-12-07",
+     "ga": 1,
+     "gf": 2,
+     "home": false,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Hibernian",
+     "opponent_name": "Hibernian",
+     "result": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "ga": 0,
+     "gf": 3,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Dundee United",
+     "opponent_name": "Dundee United",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-28",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Falkirk",
+     "opponent_name": "Falkirk",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "ga": 2,
+     "gf": 3,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Aberdeen",
+     "opponent_name": "Aberdeen",
+     "result": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "ga": 1,
+     "gf": 2,
+     "home": false,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Motherwell",
+     "opponent_name": "Motherwell",
+     "result": "W"
+    }
+   ],
+   "home_position": 1,
+   "kickoff": "2026-12-20T14:30:00Z",
+   "kickoff_sources": null,
+   "league": "SC0",
+   "logged_at": "2026-12-20T13:33:57Z",
+   "market": {
+    "p_a": 0.19075137929758967,
+    "p_d": 0.21755485179842196,
+    "p_h": 0.5916937689039883
+   },
+   "market_o25": 0.6231155778894473,
+   "match_id": "SC0-20261220-rangers-hearts",
+   "model": {
+    "p_a": 0.28199318641825416,
+    "p_d": 0.24765874646903974,
+    "p_h": 0.47034806711270605
+   },
+   "model_o25": 0.5664000716894843,
+   "p_a": 0.19075137929758967,
+   "p_btts": 0.5940389923745377,
+   "p_d": 0.21755485179842196,
+   "p_h": 0.5916937689039883,
+   "p_o15": 0.8337088224617257,
+   "p_o25": 0.6231155778894473,
+   "p_o35": 0.39964341810936543,
+   "pick": "H",
+   "pick_prob": 0.5916937689039883,
+   "price_kind": "pre",
+   "price_status": "posted",
+   "prices": {
+    "avg": {
+     "a": 4.87,
+     "d": 4.27,
+     "h": 1.57,
+     "o25": 1.5,
+     "u25": 2.48
+    },
+    "best": {
+     "a": 5.3,
+     "d": 4.4,
+     "h": 1.61,
+     "o25": 1.54,
+     "u25": 2.55
+    }
+   },
+   "prices_at": "2026-12-19T13:20:33Z",
+   "score_source": "market",
+   "scores": {
+    "flagged": false,
+    "matrix": {
+     "p_a": 0.1932037568451113,
+     "p_d": 0.21412313012639425,
+     "p_h": 0.5926731130284943
+    },
+    "miss": 0.00343172167202771,
+    "miss_on": "draw",
+    "o25": 0.6221234115536654,
+    "other": 0.021047274174706865,
+    "reason": null,
+    "top": [
+     {
+      "p": 0.09871920336358776,
+      "score": "2-1"
+     },
+     {
+      "p": 0.09812945209125808,
+      "score": "1-1"
+     },
+     {
+      "p": 0.08813177911622258,
+      "score": "2-0"
      }
     ]
    },
@@ -74656,1923 +76600,6 @@
   },
   {
    "away": {
-    "bg": "#0044A9",
-    "code": "IPS",
-    "fg": "#FFFFFF",
-    "name": "Ipswich Town"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-12",
-     "ga": 3,
-     "gf": 0,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Newcastle",
-     "opponent_name": "Newcastle United",
-     "result": "L"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 2,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Leeds",
-     "opponent_name": "Leeds United",
-     "result": "L"
-    },
-    {
-     "date": "2026-12-01",
-     "ga": 2,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Coventry",
-     "opponent_name": "Coventry City",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-28",
-     "ga": 2,
-     "gf": 2,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Aston Villa",
-     "opponent_name": "Aston Villa",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 2,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Tottenham",
-     "opponent_name": "Tottenham Hotspur",
-     "result": "L"
-    }
-   ],
-   "away_key": "Ipswich",
-   "away_position": 18,
-   "band": "STRONG",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#0057B8",
-    "code": "BHA",
-    "fg": "#FFFFFF",
-    "name": "Brighton"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Everton",
-     "opponent_name": "Everton",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 0,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Nott'm Forest",
-     "opponent_name": "Nottingham Forest",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 0,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Bournemouth",
-     "opponent_name": "Bournemouth",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 1,
-     "gf": 0,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Newcastle",
-     "opponent_name": "Newcastle United",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-22",
-     "ga": 2,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Hull",
-     "opponent_name": "Hull City",
-     "result": "L"
-    }
-   ],
-   "home_key": "Brighton",
-   "home_position": 4,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.107705860673053,
-    "p_d": 0.16983636619692988,
-    "p_h": 0.7224577731300171
-   },
-   "market_o25": 0.6196473551637279,
-   "match_id": "E0-20261220-brighton-ipswich",
-   "model": {
-    "p_a": 0.10443717427498676,
-    "p_d": 0.17832673454742073,
-    "p_h": 0.7172360911775926
-   },
-   "model_o25": 0.6139972177351594,
-   "p_a": 0.08893745805692159,
-   "p_btts": 0.4735606940665267,
-   "p_d": 0.15370006615896503,
-   "p_h": 0.7573624757841133,
-   "p_o15": 0.833865892720691,
-   "p_o25": 0.6196473551637279,
-   "p_o35": 0.3987736238134559,
-   "pick": "H",
-   "pick_prob": 0.7573624757841133,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 8.72,
-     "d": 5.53,
-     "h": 1.3,
-     "o25": 1.51,
-     "u25": 2.46
-    },
-    "best": {
-     "a": 9.5,
-     "d": 5.75,
-     "h": 1.33,
-     "o25": 1.54,
-     "u25": 2.5
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.08233942504665939,
-     "p_d": 0.16084679031853366,
-     "p_h": 0.7568137846348072
-    },
-    "miss": 0.007146724159568629,
-    "miss_on": "draw",
-    "o25": 0.6213185825837307,
-    "other": 0.04133721012253222,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.12552775943710556,
-      "score": "2-0"
-     },
-     {
-      "p": 0.10414976725172047,
-      "score": "3-0"
-     },
-     {
-      "p": 0.09656256810686867,
-      "score": "1-0"
-     }
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#003399",
-    "code": "EVE",
-    "fg": "#FFFFFF",
-    "name": "Everton"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 2,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Brighton",
-     "opponent_name": "Brighton",
-     "result": "L"
-    },
-    {
-     "date": "2026-12-06",
-     "ga": 2,
-     "gf": 2,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Fulham",
-     "opponent_name": "Fulham",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 2,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Aston Villa",
-     "opponent_name": "Aston Villa",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 1,
-     "gf": 1,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Liverpool",
-     "opponent_name": "Liverpool",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-23",
-     "ga": 4,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Brentford",
-     "opponent_name": "Brentford",
-     "result": "L"
-    }
-   ],
-   "away_key": "Everton",
-   "away_position": 13,
-   "band": "LEAN",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#DD0000",
-    "code": "NFO",
-    "fg": "#FFFFFF",
-    "name": "Nottingham Forest"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 2,
-     "gf": 2,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Sunderland",
-     "opponent_name": "Sunderland",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 0,
-     "gf": 0,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Brighton",
-     "opponent_name": "Brighton",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 1,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Hull",
-     "opponent_name": "Hull City",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-27",
-     "ga": 2,
-     "gf": 3,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Chelsea",
-     "opponent_name": "Chelsea",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 2,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Bournemouth",
-     "opponent_name": "Bournemouth",
-     "result": "L"
-    }
-   ],
-   "home_key": "Nott'm Forest",
-   "home_position": 15,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.27572582030578935,
-    "p_d": 0.28491668098264905,
-    "p_h": 0.4393574987115616
-   },
-   "market_o25": 0.4680851063829787,
-   "match_id": "E0-20261220-nottmforest-everton",
-   "model": {
-    "p_a": 0.27760791072249325,
-    "p_d": 0.27580415669162384,
-    "p_h": 0.4465879325858828
-   },
-   "model_o25": 0.47191033717371456,
-   "p_a": 0.2668599843281305,
-   "p_btts": 0.5131068949674348,
-   "p_d": 0.28594201992539237,
-   "p_h": 0.447197995746477,
-   "p_o15": 0.7268729518969674,
-   "p_o25": 0.4680851063829787,
-   "p_o35": 0.24956407705335348,
-   "pick": "H",
-   "pick_prob": 0.447197995746477,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 3.41,
-     "d": 3.3,
-     "h": 2.14,
-     "o25": 2.0,
-     "u25": 1.76
-    },
-    "best": {
-     "a": 3.65,
-     "d": 3.4,
-     "h": 2.2,
-     "o25": 2.05,
-     "u25": 1.8
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.2722736641865412,
-     "p_d": 0.2769743174782032,
-     "p_h": 0.4507520183352556
-    },
-    "miss": 0.008967702447189141,
-    "miss_on": "draw",
-    "o25": 0.4646986769505476,
-    "other": 0.0047336803572834985,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.1319395309597325,
-      "score": "1-1"
-     },
-     {
-      "p": 0.1082061745675259,
-      "score": "1-0"
-     },
-     {
-      "p": 0.09066841926023878,
-      "score": "2-1"
-     }
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#1B458F",
-    "code": "CRY",
-    "fg": "#FFFFFF",
-    "name": "Crystal Palace"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Man United",
-     "opponent_name": "Manchester United",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 3,
-     "gf": 3,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Aston Villa",
-     "opponent_name": "Aston Villa",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 2,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Chelsea",
-     "opponent_name": "Chelsea",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 3,
-     "gf": 2,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Hull",
-     "opponent_name": "Hull City",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 3,
-     "gf": 2,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Coventry",
-     "opponent_name": "Coventry City",
-     "result": "L"
-    }
-   ],
-   "away_key": "Crystal Palace",
-   "away_position": 20,
-   "band": "LEAN",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#EB172B",
-    "code": "SUN",
-    "fg": "#FFFFFF",
-    "name": "Sunderland"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 2,
-     "gf": 2,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Nott'm Forest",
-     "opponent_name": "Nottingham Forest",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-06",
-     "ga": 0,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Newcastle",
-     "opponent_name": "Newcastle United",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 2,
-     "gf": 1,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Liverpool",
-     "opponent_name": "Liverpool",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 2,
-     "gf": 0,
-     "home": true,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Tottenham",
-     "opponent_name": "Tottenham Hotspur",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 0,
-     "gf": 0,
-     "home": false,
-     "league": "E0",
-     "league_name": "Premier League",
-     "opponent": "Aston Villa",
-     "opponent_name": "Aston Villa",
-     "result": "D"
-    }
-   ],
-   "home_key": "Sunderland",
-   "home_position": 17,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.30408495215185477,
-    "p_d": 0.2855995447262101,
-    "p_h": 0.410315503121935
-   },
-   "market_o25": 0.48395721925133695,
-   "match_id": "E0-20261220-sunderland-crystalpalace",
-   "model": {
-    "p_a": 0.28323305705072777,
-    "p_d": 0.2709025217955142,
-    "p_h": 0.4458644211537581
-   },
-   "model_o25": 0.49348179481250476,
-   "p_a": 0.298483037782151,
-   "p_btts": 0.531346121199329,
-   "p_d": 0.2870800478505263,
-   "p_h": 0.41443691436732266,
-   "p_o15": 0.7388858268869527,
-   "p_o25": 0.48395721925133695,
-   "p_o35": 0.26271964052281527,
-   "pick": "H",
-   "pick_prob": 0.41443691436732266,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 3.09,
-     "d": 3.29,
-     "h": 2.29,
-     "o25": 1.93,
-     "u25": 1.81
-    },
-    "best": {
-     "a": 3.2,
-     "d": 3.4,
-     "h": 2.35,
-     "o25": 2.0,
-     "u25": 1.88
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.30434206784214307,
-     "p_d": 0.2767182808268855,
-     "p_h": 0.41893965133097133
-    },
-    "miss": 0.010361767023640833,
-    "miss_on": "draw",
-    "o25": 0.48009343739071314,
-    "other": 0.004765343307734704,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.13197951125800575,
-      "score": "1-1"
-     },
-     {
-      "p": 0.0986477642475783,
-      "score": "1-0"
-     },
-     {
-      "p": 0.08841694671952172,
-      "score": "2-1"
-     }
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#5B6170",
-    "code": "BRR",
-    "fg": "#FFFFFF",
-    "name": "Barrow"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-09",
-     "ga": 0,
-     "gf": 3,
-     "home": true,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Tamworth",
-     "opponent_name": "Tamworth",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-28",
-     "ga": 1,
-     "gf": 2,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Woking",
-     "opponent_name": "Woking",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-24",
-     "ga": 0,
-     "gf": 1,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Boston Utd",
-     "opponent_name": "Boston Utd",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 2,
-     "gf": 0,
-     "home": true,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Carlisle",
-     "opponent_name": "Carlisle",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-14",
-     "ga": 0,
-     "gf": 3,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Gateshead",
-     "opponent_name": "Gateshead",
-     "result": "W"
-    }
-   ],
-   "away_key": "Barrow",
-   "away_position": 8,
-   "band": "LEAN",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#5B6170",
-    "code": "WEA",
-    "fg": "#FFFFFF",
-    "name": "Wealdstone"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-09",
-     "ga": 1,
-     "gf": 1,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Yeovil",
-     "opponent_name": "Yeovil",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-04",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Woking",
-     "opponent_name": "Woking",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-27",
-     "ga": 4,
-     "gf": 1,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Scunthorpe",
-     "opponent_name": "Scunthorpe",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-24",
-     "ga": 3,
-     "gf": 0,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Altrincham",
-     "opponent_name": "Altrincham",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 0,
-     "gf": 4,
-     "home": true,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Hornchurch",
-     "opponent_name": "Hornchurch",
-     "result": "W"
-    }
-   ],
-   "home_key": "Wealdstone",
-   "home_position": 19,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.4291945011869928,
-    "p_d": 0.2679291116877381,
-    "p_h": 0.30287638712526915
-   },
-   "market_o25": 0.546916890080429,
-   "match_id": "EC-20261220-wealdstone-barrow",
-   "model": {
-    "p_a": 0.4163062847426715,
-    "p_d": 0.2618469349499616,
-    "p_h": 0.32184678030736685
-   },
-   "model_o25": 0.5241975064299895,
-   "p_a": 0.4399776563874617,
-   "p_btts": 0.5756170893768041,
-   "p_d": 0.266565343383634,
-   "p_h": 0.2934570002289042,
-   "p_o15": 0.782315093578867,
-   "p_o25": 0.546916890080429,
-   "p_o35": 0.3199471635544893,
-   "pick": "A",
-   "pick_prob": 0.4399776563874617,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 2.11,
-     "d": 3.38,
-     "h": 2.99,
-     "o25": 1.69,
-     "u25": 2.04
-    },
-    "best": {
-     "a": 2.15,
-     "d": 3.5,
-     "h": 3.1,
-     "o25": 1.73,
-     "u25": 2.1
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.4447004945299031,
-     "p_d": 0.2553720773587713,
-     "p_h": 0.29992742811132556
-    },
-    "miss": 0.011193266024862703,
-    "miss_on": "draw",
-    "o25": 0.54316028499623,
-    "other": 0.007773944428174584,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.12030532769332863,
-      "score": "1-1"
-     },
-     {
-      "p": 0.09199157619285168,
-      "score": "1-2"
-     },
-     {
-      "p": 0.08710031106117368,
-      "score": "0-1"
-     }
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#002350",
-    "code": "CAG",
-    "fg": "#FFFFFF",
-    "name": "Cagliari"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-12",
-     "ga": 0,
-     "gf": 0,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Venezia",
-     "opponent_name": "Venezia",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-07",
-     "ga": 3,
-     "gf": 1,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Fiorentina",
-     "opponent_name": "Fiorentina",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-30",
-     "ga": 1,
-     "gf": 0,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Milan",
-     "opponent_name": "Milan",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 2,
-     "gf": 0,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Como",
-     "opponent_name": "Como",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-07",
-     "ga": 0,
-     "gf": 1,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Frosinone",
-     "opponent_name": "Frosinone",
-     "result": "W"
-    }
-   ],
-   "away_key": "Cagliari",
-   "away_position": 12,
-   "band": "LEAN",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#8A1E03",
-    "code": "TOR",
-    "fg": "#FFFFFF",
-    "name": "Torino"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 3,
-     "gf": 3,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Inter",
-     "opponent_name": "Inter",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-06",
-     "ga": 2,
-     "gf": 2,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Genoa",
-     "opponent_name": "Genoa",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-28",
-     "ga": 2,
-     "gf": 1,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Lazio",
-     "opponent_name": "Lazio",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 1,
-     "gf": 0,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Napoli",
-     "opponent_name": "Napoli",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-07",
-     "ga": 1,
-     "gf": 1,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Lecce",
-     "opponent_name": "Lecce",
-     "result": "D"
-    }
-   ],
-   "home_key": "Torino",
-   "home_position": 13,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "I1",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.2361747620858891,
-    "p_d": 0.29028291191361605,
-    "p_h": 0.47354232600049484
-   },
-   "market_o25": 0.4523809523809524,
-   "match_id": "I1-20261220-torino-cagliari",
-   "model": {
-    "p_a": 0.27874777284354024,
-    "p_d": 0.27959721253224756,
-    "p_h": 0.4416550146242123
-   },
-   "model_o25": 0.4584130558344415,
-   "p_a": 0.22336015469032458,
-   "p_btts": null,
-   "p_d": 0.29122899621283604,
-   "p_h": 0.4854108490968394,
-   "p_o15": 0.7119325533197667,
-   "p_o25": 0.4523809523809524,
-   "p_o35": 0.23413640849629253,
-   "pick": "H",
-   "pick_prob": 0.4854108490968394,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 3.97,
-     "d": 3.23,
-     "h": 1.98,
-     "o25": 2.07,
-     "u25": 1.71
-    },
-    "best": {
-     "a": 4.2,
-     "d": 3.3,
-     "h": 2.02,
-     "o25": 2.1,
-     "u25": 1.75
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.23398929165265353,
-     "p_d": 0.2749546798863664,
-     "p_h": 0.4910560284609802
-    },
-    "miss": 0.01627431632646964,
-    "miss_on": "draw",
-    "o25": 0.446164020446329,
-    "other": 0.004958650912155527,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.13025708794913882,
-      "score": "1-1"
-     },
-     {
-      "p": 0.12086249464641043,
-      "score": "1-0"
-     },
-     {
-      "p": 0.09625007131436825,
-      "score": "2-0"
-     }
-    ],
-    "withheld": [
-     "btts"
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#E2001A",
-    "code": "MON",
-    "fg": "#FFFFFF",
-    "name": "Monza"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-14",
-     "ga": 1,
-     "gf": 2,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Juventus",
-     "opponent_name": "Juventus",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 0,
-     "gf": 2,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Como",
-     "opponent_name": "Como",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 4,
-     "gf": 0,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Roma",
-     "opponent_name": "Roma",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-23",
-     "ga": 0,
-     "gf": 3,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Fiorentina",
-     "opponent_name": "Fiorentina",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-08",
-     "ga": 1,
-     "gf": 0,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Atalanta",
-     "opponent_name": "Atalanta",
-     "result": "L"
-    }
-   ],
-   "away_key": "Monza",
-   "away_position": 14,
-   "band": "LEAN",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#000000",
-    "code": "VEN",
-    "fg": "#F37321",
-    "name": "Venezia"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-12",
-     "ga": 0,
-     "gf": 0,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Cagliari",
-     "opponent_name": "Cagliari",
-     "result": "D"
-    },
-    {
-     "date": "2026-12-07",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Sassuolo",
-     "opponent_name": "Sassuolo",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-27",
-     "ga": 0,
-     "gf": 0,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Bologna",
-     "opponent_name": "Bologna",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-22",
-     "ga": 4,
-     "gf": 0,
-     "home": false,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Juventus",
-     "opponent_name": "Juventus",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-06",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "I1",
-     "league_name": "Serie A",
-     "opponent": "Udinese",
-     "opponent_name": "Udinese",
-     "result": "W"
-    }
-   ],
-   "home_key": "Venezia",
-   "home_position": 18,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "I1",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.30436252959080146,
-    "p_d": 0.2789989854582347,
-    "p_h": 0.4166384849509638
-   },
-   "market_o25": 0.5213903743315508,
-   "match_id": "I1-20261220-venezia-monza",
-   "model": {
-    "p_a": 0.3731701621605608,
-    "p_d": 0.27460942435995844,
-    "p_h": 0.35222041347948074
-   },
-   "model_o25": 0.49837970934954967,
-   "p_a": 0.2987680327753015,
-   "p_btts": null,
-   "p_d": 0.2795733817052152,
-   "p_h": 0.42165858551948343,
-   "p_o15": 0.7663375888494249,
-   "p_o25": 0.5213903743315508,
-   "p_o35": 0.29562056712464946,
-   "pick": "H",
-   "pick_prob": 0.42165858551948343,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 3.08,
-     "d": 3.36,
-     "h": 2.25,
-     "o25": 1.79,
-     "u25": 1.95
-    },
-    "best": {
-     "a": 3.3,
-     "d": 3.5,
-     "h": 2.3,
-     "o25": 1.83,
-     "u25": 2.0
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.30564792539613694,
-     "p_d": 0.26745127985574024,
-     "p_h": 0.4269007947481227
-    },
-    "miss": 0.012122101849474931,
-    "miss_on": "draw",
-    "o25": 0.5170806691468931,
-    "other": 0.006276219048835796,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.12705894432117182,
-      "score": "1-1"
-     },
-     {
-      "p": 0.0902360097757463,
-      "score": "2-1"
-     },
-     {
-      "p": 0.08965315056572566,
-      "score": "1-0"
-     }
-    ],
-    "withheld": [
-     "btts"
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#5B6170",
-    "code": "ARE",
-    "fg": "#FFFFFF",
-    "name": "Arezzo"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 0,
-     "gf": 1,
-     "home": false,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Virtus Entella",
-     "opponent_name": "Virtus Entella",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-09",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Cesena",
-     "opponent_name": "Cesena",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 3,
-     "gf": 0,
-     "home": false,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Modena",
-     "opponent_name": "Modena",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 0,
-     "gf": 1,
-     "home": true,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Pisa",
-     "opponent_name": "Pisa",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-25",
-     "ga": 3,
-     "gf": 0,
-     "home": false,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Mantova",
-     "opponent_name": "Mantova",
-     "result": "L"
-    }
-   ],
-   "away_key": "Arezzo",
-   "away_position": 15,
-   "band": "SOLID",
-   "band_basis": "pick",
-   "basis": "recalibrated",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:00:00Z",
-   "home": {
-    "bg": "#5B6170",
-    "code": "CTN",
-    "fg": "#FFFFFF",
-    "name": "Catanzaro"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 1,
-     "gf": 0,
-     "home": false,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Modena",
-     "opponent_name": "Modena",
-     "result": "L"
-    },
-    {
-     "date": "2026-12-09",
-     "ga": 1,
-     "gf": 3,
-     "home": true,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Virtus Entella",
-     "opponent_name": "Virtus Entella",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-06",
-     "ga": 1,
-     "gf": 1,
-     "home": false,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Cremonese",
-     "opponent_name": "Cremonese",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-30",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Avellino",
-     "opponent_name": "Avellino",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-24",
-     "ga": 1,
-     "gf": 3,
-     "home": false,
-     "league": "I2",
-     "league_name": "Serie B",
-     "opponent": "Juve Stabia",
-     "opponent_name": "Juve Stabia",
-     "result": "W"
-    }
-   ],
-   "home_key": "Catanzaro",
-   "home_position": 17,
-   "kickoff": "2026-12-20T14:00:00Z",
-   "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.2104278121460312,
-    "p_d": 0.26167813888646857,
-    "p_h": 0.5278940489675003
-   },
-   "market_o25": 0.4851752021563342,
-   "match_id": "I2-20261220-catanzaro-arezzo",
-   "model": {
-    "p_a": 0.23869230733114757,
-    "p_d": 0.25793921464545766,
-    "p_h": 0.5033684780233948
-   },
-   "model_o25": 0.49216680968824034,
-   "p_a": 0.19527328778382766,
-   "p_btts": null,
-   "p_d": 0.25798603472733467,
-   "p_h": 0.5467406774888376,
-   "p_o15": 0.7377842361124114,
-   "p_o25": 0.4851752021563342,
-   "p_o35": 0.2648404645407205,
-   "pick": "H",
-   "pick_prob": 0.5467406774888376,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 4.34,
-     "d": 3.49,
-     "h": 1.73,
-     "o25": 1.91,
-     "u25": 1.8
-    },
-    "best": {
-     "a": 4.75,
-     "d": 3.6,
-     "h": 1.78,
-     "o25": 1.95,
-     "u25": 1.85
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.2006432397254826,
-     "p_d": 0.25034297252507537,
-     "p_h": 0.5490137877494421
-    },
-    "miss": 0.007643062202259299,
-    "miss_on": "draw",
-    "o25": 0.48254191433054267,
-    "other": 0.008024445697683458,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.12011193044825705,
-      "score": "1-0"
-     },
-     {
-      "p": 0.1190774165679792,
-      "score": "1-1"
-     },
-     {
-      "p": 0.10480796322494658,
-      "score": "2-0"
-     }
-    ],
-    "withheld": [
-     "btts"
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#FFFFFF",
-    "code": "VFB",
-    "fg": "#E32219",
-    "name": "Stuttgart"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-12",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Union Berlin",
-     "opponent_name": "Union Berlin",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-06",
-     "ga": 5,
-     "gf": 2,
-     "home": false,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Elversberg",
-     "opponent_name": "Elversberg",
-     "result": "L"
-    },
-    {
-     "date": "2026-11-28",
-     "ga": 2,
-     "gf": 2,
-     "home": true,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Ein Frankfurt",
-     "opponent_name": "Eintracht Frankfurt",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 0,
-     "gf": 0,
-     "home": false,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Schalke 04",
-     "opponent_name": "Schalke",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-07",
-     "ga": 0,
-     "gf": 1,
-     "home": true,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Werder Bremen",
-     "opponent_name": "Werder Bremen",
-     "result": "W"
-    }
-   ],
-   "away_key": "Stuttgart",
-   "away_position": 11,
-   "band": "LEAN",
-   "band_basis": "pick",
-   "basis": "raw",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:30:00Z",
-   "home": {
-    "bg": "#000000",
-    "code": "SCF",
-    "fg": "#FFFFFF",
-    "name": "Freiburg"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 1,
-     "gf": 4,
-     "home": false,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Mainz",
-     "opponent_name": "Mainz",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 1,
-     "gf": 1,
-     "home": true,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Hoffenheim",
-     "opponent_name": "Hoffenheim",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 2,
-     "gf": 2,
-     "home": true,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "RB Leipzig",
-     "opponent_name": "RB Leipzig",
-     "result": "D"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 0,
-     "gf": 1,
-     "home": false,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Elversberg",
-     "opponent_name": "Elversberg",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-08",
-     "ga": 0,
-     "gf": 2,
-     "home": true,
-     "league": "D1",
-     "league_name": "Bundesliga",
-     "opponent": "Union Berlin",
-     "opponent_name": "Union Berlin",
-     "result": "W"
-    }
-   ],
-   "home_key": "Freiburg",
-   "home_position": 4,
-   "kickoff": "2026-12-20T14:30:00Z",
-   "league": "D1",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.26151700817895435,
-    "p_d": 0.24572989219964742,
-    "p_h": 0.49275309962139824
-   },
-   "market_o25": 0.6196473551637279,
-   "match_id": "D1-20261220-freiburg-stuttgart",
-   "model": {
-    "p_a": 0.29492659793696113,
-    "p_d": 0.23873979472425144,
-    "p_h": 0.4663336073387875
-   },
-   "model_o25": 0.6333815633536163,
-   "p_a": 0.26151700817895435,
-   "p_btts": 0.6257966274098027,
-   "p_d": 0.24572989219964742,
-   "p_h": 0.49275309962139824,
-   "p_o15": 0.8330565727465257,
-   "p_o25": 0.6196473551637279,
-   "p_o35": 0.394421163164694,
-   "pick": "H",
-   "pick_prob": 0.49275309962139824,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 3.58,
-     "d": 3.81,
-     "h": 1.9,
-     "o25": 1.51,
-     "u25": 2.46
-    },
-    "best": {
-     "a": 3.75,
-     "d": 4.0,
-     "h": 1.95,
-     "o25": 1.54,
-     "u25": 2.5
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.26620918234022983,
-     "p_d": 0.23816991194007617,
-     "p_h": 0.495620905719694
-    },
-    "miss": 0.007559980259571247,
-    "miss_on": "draw",
-    "o25": 0.6172230092465012,
-    "other": 0.014532235078829059,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.10791218158654453,
-      "score": "1-1"
-     },
-     {
-      "p": 0.09493178742634095,
-      "score": "2-1"
-     },
-     {
-      "p": 0.07179732774260747,
-      "score": "2-0"
-     }
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
-    "bg": "#5B6170",
-    "code": "HEA",
-    "fg": "#FFFFFF",
-    "name": "Hearts"
-   },
-   "away_form": [
-    {
-     "date": "2026-12-13",
-     "ga": 0,
-     "gf": 3,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Motherwell",
-     "opponent_name": "Motherwell",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-05",
-     "ga": 0,
-     "gf": 5,
-     "home": false,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "St Mirren",
-     "opponent_name": "St Mirren",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 1,
-     "gf": 4,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Aberdeen",
-     "opponent_name": "Aberdeen",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-29",
-     "ga": 1,
-     "gf": 3,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Celtic",
-     "opponent_name": "Celtic",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 0,
-     "gf": 8,
-     "home": false,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Dundee",
-     "opponent_name": "Dundee",
-     "result": "W"
-    }
-   ],
-   "away_key": "Hearts",
-   "away_position": 3,
-   "band": "SOLID",
-   "band_basis": "pick",
-   "basis": "raw",
-   "fixture_source": "football-data.co.uk",
-   "freeze_at": "2026-12-20T14:30:00Z",
-   "home": {
-    "bg": "#5B6170",
-    "code": "RAN",
-    "fg": "#FFFFFF",
-    "name": "Rangers"
-   },
-   "home_form": [
-    {
-     "date": "2026-12-07",
-     "ga": 1,
-     "gf": 2,
-     "home": false,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Hibernian",
-     "opponent_name": "Hibernian",
-     "result": "W"
-    },
-    {
-     "date": "2026-12-02",
-     "ga": 0,
-     "gf": 3,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Dundee United",
-     "opponent_name": "Dundee United",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-28",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Falkirk",
-     "opponent_name": "Falkirk",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-24",
-     "ga": 2,
-     "gf": 3,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Aberdeen",
-     "opponent_name": "Aberdeen",
-     "result": "W"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 1,
-     "gf": 2,
-     "home": false,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Motherwell",
-     "opponent_name": "Motherwell",
-     "result": "W"
-    }
-   ],
-   "home_key": "Rangers",
-   "home_position": 1,
-   "kickoff": "2026-12-20T14:30:00Z",
-   "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
-   "market": {
-    "p_a": 0.19075137929758967,
-    "p_d": 0.21755485179842196,
-    "p_h": 0.5916937689039883
-   },
-   "market_o25": 0.6231155778894473,
-   "match_id": "SC0-20261220-rangers-hearts",
-   "model": {
-    "p_a": 0.28199318641825416,
-    "p_d": 0.24765874646903974,
-    "p_h": 0.47034806711270605
-   },
-   "model_o25": 0.5664000716894843,
-   "p_a": 0.19075137929758967,
-   "p_btts": 0.5940389923745377,
-   "p_d": 0.21755485179842196,
-   "p_h": 0.5916937689039883,
-   "p_o15": 0.8337088224617257,
-   "p_o25": 0.6231155778894473,
-   "p_o35": 0.39964341810936543,
-   "pick": "H",
-   "pick_prob": 0.5916937689039883,
-   "price_kind": "pre",
-   "price_status": "posted",
-   "prices": {
-    "avg": {
-     "a": 4.87,
-     "d": 4.27,
-     "h": 1.57,
-     "o25": 1.5,
-     "u25": 2.48
-    },
-    "best": {
-     "a": 5.3,
-     "d": 4.4,
-     "h": 1.61,
-     "o25": 1.54,
-     "u25": 2.55
-    }
-   },
-   "prices_at": "2026-12-19T13:20:33Z",
-   "score_source": "market",
-   "scores": {
-    "flagged": false,
-    "matrix": {
-     "p_a": 0.1932037568451113,
-     "p_d": 0.21412313012639425,
-     "p_h": 0.5926731130284943
-    },
-    "miss": 0.00343172167202771,
-    "miss_on": "draw",
-    "o25": 0.6221234115536654,
-    "other": 0.021047274174706865,
-    "reason": null,
-    "top": [
-     {
-      "p": 0.09871920336358776,
-      "score": "2-1"
-     },
-     {
-      "p": 0.09812945209125808,
-      "score": "1-1"
-     },
-     {
-      "p": 0.08813177911622258,
-      "score": "2-0"
-     }
-    ]
-   },
-   "season": 2026,
-   "status": "upcoming",
-   "time_confirmed": true
-  },
-  {
-   "away": {
     "bg": "#5B6170",
     "code": "KOR",
     "fg": "#FFFFFF",
@@ -76709,7 +76736,7 @@
    "home_position": 14,
    "kickoff": "2026-12-20T15:00:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.14703629399963522,
     "p_d": 0.18759803027539668,
@@ -76924,7 +76951,7 @@
    "home_position": 3,
    "kickoff": "2026-12-20T15:00:00Z",
    "league": "G1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.04665210769974534,
     "p_d": 0.10410674658081649,
@@ -77139,7 +77166,7 @@
    "home_position": 10,
    "kickoff": "2026-12-20T15:00:00Z",
    "league": "ROU",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.36029091813265374,
     "p_d": 0.2808478896002984,
@@ -77351,7 +77378,7 @@
    "home_position": 16,
    "kickoff": "2026-12-20T15:15:00Z",
    "league": "SP1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.4970449850814781,
     "p_d": 0.26698416341519393,
@@ -77563,7 +77590,7 @@
    "home_position": 14,
    "kickoff": "2026-12-20T15:15:00Z",
    "league": "SP2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.282973306163603,
     "p_d": 0.299673370133914,
@@ -77778,7 +77805,7 @@
    "home_position": 1,
    "kickoff": "2026-12-20T15:30:00Z",
    "league": "G1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.06954124582402092,
     "p_d": 0.12951440534317657,
@@ -77993,7 +78020,7 @@
    "home_position": 11,
    "kickoff": "2026-12-20T15:30:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.33347863993025284,
     "p_d": 0.30296425457715775,
@@ -78205,7 +78232,7 @@
    "home_position": 7,
    "kickoff": "2026-12-20T15:30:00Z",
    "league": "SWZ",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.5108842965847529,
     "p_d": 0.24128836171153237,
@@ -78420,7 +78447,7 @@
    "home_position": 8,
    "kickoff": "2026-12-20T15:30:00Z",
    "league": "SWZ",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.49062908071824374,
     "p_d": 0.22879710247958004,
@@ -78635,7 +78662,7 @@
    "home_position": 10,
    "kickoff": "2026-12-20T15:45:00Z",
    "league": "N1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.584812841705233,
     "p_d": 0.21037385029667885,
@@ -78847,7 +78874,7 @@
    "home_position": 7,
    "kickoff": "2026-12-20T16:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.10576048939305051,
     "p_d": 0.15735545036431298,
@@ -79059,7 +79086,7 @@
    "home_position": 4,
    "kickoff": "2026-12-20T16:00:00Z",
    "league": "T1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.14195254331640106,
     "p_d": 0.1806415698281261,
@@ -79274,7 +79301,7 @@
    "home_position": 2,
    "kickoff": "2026-12-20T16:15:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.14874421225232776,
     "p_d": 0.21392815608318466,
@@ -79489,7 +79516,7 @@
    "home_position": 17,
    "kickoff": "2026-12-20T16:30:00Z",
    "league": "D1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.5295356333769125,
     "p_d": 0.22316144549455597,
@@ -79701,7 +79728,7 @@
    "home_position": 1,
    "kickoff": "2026-12-20T16:30:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.1323444849092491,
     "p_d": 0.17771257538003335,
@@ -79913,7 +79940,7 @@
    "home_position": 6,
    "kickoff": "2026-12-20T16:30:00Z",
    "league": "G1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.21744180709577424,
     "p_d": 0.2559216774526107,
@@ -80128,7 +80155,7 @@
    "home_position": 11,
    "kickoff": "2026-12-20T17:00:00Z",
    "league": "I1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.2797485478477639,
     "p_d": 0.3061743064392465,
@@ -80343,7 +80370,7 @@
    "home_position": 1,
    "kickoff": "2026-12-20T17:30:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.3208315883206811,
     "p_d": 0.25089554726985147,
@@ -80558,7 +80585,7 @@
    "home_position": 5,
    "kickoff": "2026-12-20T17:30:00Z",
    "league": "G1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.5007644572353629,
     "p_d": 0.26189405522079323,
@@ -80773,7 +80800,7 @@
    "home_position": 10,
    "kickoff": "2026-12-20T17:30:00Z",
    "league": "SP1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.21364319818512753,
     "p_d": 0.2582500197842201,
@@ -80985,7 +81012,7 @@
    "home_position": 18,
    "kickoff": "2026-12-20T17:30:00Z",
    "league": "SP1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.30712969338154356,
     "p_d": 0.29927973316731876,
@@ -81197,7 +81224,7 @@
    "home_position": 16,
    "kickoff": "2026-12-20T17:30:00Z",
    "league": "SP2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.18739385600963088,
     "p_d": 0.24227701700453597,
@@ -81412,7 +81439,7 @@
    "home_position": 13,
    "kickoff": "2026-12-20T17:30:00Z",
    "league": "SP2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.24507792872520406,
     "p_d": 0.28127405358308033,
@@ -81627,7 +81654,7 @@
    "home_position": 14,
    "kickoff": "2026-12-20T18:00:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.2601477220733381,
     "p_d": 0.273155108177005,
@@ -81839,7 +81866,7 @@
    "home_position": 3,
    "kickoff": "2026-12-20T18:00:00Z",
    "league": "ROU",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.2699057958667023,
     "p_d": 0.27070908692582946,
@@ -82051,7 +82078,7 @@
    "home_position": 15,
    "kickoff": "2026-12-20T18:15:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.4152935086447872,
     "p_d": 0.26569210063153537,
@@ -82266,7 +82293,7 @@
    "home_position": 16,
    "kickoff": "2026-12-20T18:30:00Z",
    "league": "D1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.305979381443299,
     "p_d": 0.25237113402061856,
@@ -82478,7 +82505,7 @@
    "home_position": 1,
    "kickoff": "2026-12-20T19:00:00Z",
    "league": "N1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.06552742860452992,
     "p_d": 0.10250825464867057,
@@ -82690,7 +82717,7 @@
    "home_position": 9,
    "kickoff": "2026-12-20T19:45:00Z",
    "league": "I1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.3726614363307182,
     "p_d": 0.2471333735666868,
@@ -82905,7 +82932,7 @@
    "home_position": 12,
    "kickoff": "2026-12-20T20:00:00Z",
    "league": "SP1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.7665859641189884,
     "p_d": 0.14234929622909678,
@@ -83117,7 +83144,7 @@
    "home_position": 1,
    "kickoff": "2026-12-20T20:00:00Z",
    "league": "SP2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.1364743479011919,
     "p_d": 0.1999438590430126,
@@ -83332,7 +83359,7 @@
    "home_position": 4,
    "kickoff": "2026-12-20T20:30:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.31752226054700944,
     "p_d": 0.28793944124138743,
@@ -83544,7 +83571,7 @@
    "home_position": 2,
    "kickoff": "2026-12-21T17:00:00Z",
    "league": "T1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.15619919165662077,
     "p_d": 0.20490272580345126,
@@ -83759,7 +83786,7 @@
    "home_position": 1,
    "kickoff": "2026-12-21T18:00:00Z",
    "league": "ROU",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.12771216228929164,
     "p_d": 0.20855747603205418,
@@ -83971,7 +83998,7 @@
    "home_position": 15,
    "kickoff": "2026-12-21T18:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.8354906169899481,
     "p_d": 0.1061092202355655,
@@ -84183,7 +84210,7 @@
    "home_position": 20,
    "kickoff": "2026-12-21T19:30:00Z",
    "league": "SP2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.3597084715655286,
     "p_d": 0.28199367832606254,
@@ -84398,7 +84425,7 @@
    "home_position": 9,
    "kickoff": "2026-12-21T20:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.2758347347443752,
     "p_d": 0.24810531696584015,
@@ -84610,7 +84637,7 @@
    "home_position": 8,
    "kickoff": "2026-12-21T20:00:00Z",
    "league": "SP1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.25692558588594344,
     "p_d": 0.2520909646461542,
@@ -84822,7 +84849,7 @@
    "home_position": 10,
    "kickoff": "2026-12-21T20:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": {
     "p_a": 0.6477112719547442,
     "p_d": 0.21195128578839453,
@@ -85034,7 +85061,7 @@
    "home_position": 7,
    "kickoff": "2026-12-22T18:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261222-spbraga-academicoviseu",
@@ -85244,7 +85271,7 @@
    "home_position": 19,
    "kickoff": "2026-12-22T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261222-mansfield-leytonorient",
@@ -85452,7 +85479,7 @@
    "home_position": 3,
    "kickoff": "2026-12-22T20:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261222-splisbon-estoril",
@@ -85660,7 +85687,7 @@
    "home_position": 3,
    "kickoff": "2026-12-23T18:00:00Z",
    "league": "G1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "G1-20261223-olympiakos-aek",
@@ -85870,7 +85897,7 @@
    "home_position": 7,
    "kickoff": "2026-12-23T19:30:00Z",
    "league": "SC1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC1-20261223-arbroath-invernessc",
@@ -86083,7 +86110,7 @@
    "home_position": 8,
    "kickoff": "2026-12-23T19:45:00Z",
    "league": "SC1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC1-20261223-ayr-morton",
@@ -86222,7 +86249,7 @@
     }
    ],
    "away_key": "Charleroi",
-   "away_position": 4,
+   "away_position": 5,
    "band": "STRONG",
    "band_basis": "model",
    "basis": "model",
@@ -86295,7 +86322,7 @@
    "home_position": 2,
    "kickoff": "2026-12-26T12:30:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261226-clubbrugge-charleroi",
@@ -86504,7 +86531,7 @@
    "home_position": 11,
    "kickoff": "2026-12-26T12:30:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-astonvilla-leeds",
@@ -86714,7 +86741,7 @@
    "home_position": 13,
    "kickoff": "2026-12-26T12:30:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-bolton-burnley",
@@ -86924,7 +86951,7 @@
    "home_position": 10,
    "kickoff": "2026-12-26T12:30:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-sheffieldunited-middlesbrough",
@@ -87133,7 +87160,7 @@
    "home_position": 12,
    "kickoff": "2026-12-26T12:30:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-aldershot-woking",
@@ -87343,7 +87370,7 @@
    "home_position": 16,
    "kickoff": "2026-12-26T12:30:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-eastleigh-worthing",
@@ -87552,7 +87579,7 @@
    "home_position": 18,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261226-kortrijk-cerclebrugge",
@@ -87760,7 +87787,7 @@
    "home_position": 13,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-everton-sunderland",
@@ -87969,7 +87996,7 @@
    "home_position": 16,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-fulham-brighton",
@@ -88178,7 +88205,7 @@
    "home_position": 18,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-ipswich-brentford",
@@ -88388,7 +88415,7 @@
    "home_position": 12,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-tottenham-bournemouth",
@@ -88598,7 +88625,7 @@
    "home_position": 15,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-blackburn-birmingham",
@@ -88808,7 +88835,7 @@
    "home_position": 16,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-cardiff-millwall",
@@ -89018,7 +89045,7 @@
    "home_position": 17,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-charlton-southampton",
@@ -89228,7 +89255,7 @@
    "home_position": 19,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-lincoln-westbrom",
@@ -89438,7 +89465,7 @@
    "home_position": 14,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-portsmouth-watford",
@@ -89648,7 +89675,7 @@
    "home_position": 24,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-preston-derby",
@@ -89858,7 +89885,7 @@
    "home_position": 11,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-qpr-bristolcity",
@@ -90068,7 +90095,7 @@
    "home_position": 4,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-stoke-wrexham",
@@ -90278,7 +90305,7 @@
    "home_position": 8,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-westham-norwich",
@@ -90488,7 +90515,7 @@
    "home_position": 2,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261226-wolves-swansea",
@@ -90698,7 +90725,7 @@
    "home_position": 4,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-bradford-stockport",
@@ -90908,7 +90935,7 @@
    "home_position": 15,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-burton-sheffieldweds",
@@ -91118,7 +91145,7 @@
    "home_position": 16,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-doncaster-wigan",
@@ -91328,7 +91355,7 @@
    "home_position": 1,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-huddersfield-blackpool",
@@ -91538,7 +91565,7 @@
    "home_position": 8,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-leicester-afcwimbledon",
@@ -91748,7 +91775,7 @@
    "home_position": 5,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-luton-bromley",
@@ -91958,7 +91985,7 @@
    "home_position": 19,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-mansfield-barnsley",
@@ -92168,7 +92195,7 @@
    "home_position": 9,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-miltonkeynesdons-leytonorient",
@@ -92378,7 +92405,7 @@
    "home_position": 13,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-nottscounty-cambridge",
@@ -92588,7 +92615,7 @@
    "home_position": 2,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-oxford-plymouth",
@@ -92798,7 +92825,7 @@
    "home_position": 21,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-peterboro-wycombe",
@@ -93008,7 +93035,7 @@
    "home_position": 18,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261226-stevenage-reading",
@@ -93217,7 +93244,7 @@
    "home_position": 1,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-barnet-colchester",
@@ -93427,7 +93454,7 @@
    "home_position": 21,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-bristolrvs-walsall",
@@ -93637,7 +93664,7 @@
    "home_position": 14,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-cheltenham-portvale",
@@ -93847,7 +93874,7 @@
    "home_position": 3,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-chesterfield-northampton",
@@ -94057,7 +94084,7 @@
    "home_position": 23,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-crawleytown-gillingham",
@@ -94267,7 +94294,7 @@
    "home_position": 10,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-exeter-newportcounty",
@@ -94476,7 +94503,7 @@
    "home_position": 13,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-fleetwoodtown-crewe",
@@ -94686,7 +94713,7 @@
    "home_position": 19,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-oldham-york",
@@ -94896,7 +94923,7 @@
    "home_position": 24,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-rotherham-rochdale",
@@ -95106,7 +95133,7 @@
    "home_position": 2,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-salford-grimsby",
@@ -95316,7 +95343,7 @@
    "home_position": 17,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-shrewsbury-swindon",
@@ -95526,7 +95553,7 @@
    "home_position": 4,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261226-tranmere-accrington",
@@ -95735,7 +95762,7 @@
    "home_position": 8,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-barrow-fylde",
@@ -95944,7 +95971,7 @@
    "home_position": 1,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-borehamwood-wealdstone",
@@ -96153,7 +96180,7 @@
    "home_position": 24,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-gateshead-carlisle",
@@ -96232,6 +96259,18 @@
    },
    "away_form": [
     {
+     "date": "2026-12-20",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Solihull",
+     "opponent_name": "Solihull",
+     "provisional": true,
+     "result": "W"
+    },
+    {
      "date": "2026-12-09",
      "ga": 1,
      "gf": 1,
@@ -96274,17 +96313,6 @@
      "opponent": "Woking",
      "opponent_name": "Woking",
      "result": "W"
-    },
-    {
-     "date": "2026-11-14",
-     "ga": 1,
-     "gf": 1,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Kidderminster",
-     "opponent_name": "Kidderminster",
-     "result": "D"
     }
    ],
    "away_key": "Halifax",
@@ -96362,7 +96390,7 @@
    "home_position": 3,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-harrogate-halifax",
@@ -96572,7 +96600,7 @@
    "home_position": 18,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-hartlepool-bostonutd",
@@ -96782,7 +96810,7 @@
    "home_position": 13,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-kidderminster-forestgreen",
@@ -96992,7 +97020,7 @@
    "home_position": 23,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-scunthorpe-altrincham",
@@ -97142,6 +97170,18 @@
    },
    "home_form": [
     {
+     "date": "2026-12-20",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Halifax",
+     "opponent_name": "Halifax",
+     "provisional": true,
+     "result": "L"
+    },
+    {
      "date": "2026-12-08",
      "ga": 2,
      "gf": 4,
@@ -97184,24 +97224,13 @@
      "opponent": "Hartlepool",
      "opponent_name": "Hartlepool",
      "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Altrincham",
-     "opponent_name": "Altrincham",
-     "result": "W"
     }
    ],
    "home_key": "Solihull",
    "home_position": 20,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-solihull-tamworth",
@@ -97411,7 +97440,7 @@
    "home_position": 2,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-southend-hornchurch",
@@ -97621,7 +97650,7 @@
    "home_position": 4,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261226-yeovil-sutton",
@@ -97771,6 +97800,18 @@
    },
    "home_form": [
     {
+     "date": "2026-12-20",
+     "ga": 0,
+     "gf": 3,
+     "home": false,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Aberdeen",
+     "opponent_name": "Aberdeen",
+     "provisional": true,
+     "result": "W"
+    },
+    {
      "date": "2026-12-05",
      "ga": 1,
      "gf": 5,
@@ -97813,24 +97854,13 @@
      "opponent": "St Mirren",
      "opponent_name": "St Mirren",
      "result": "W"
-    },
-    {
-     "date": "2026-11-08",
-     "ga": 0,
-     "gf": 1,
-     "home": true,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Kilmarnock",
-     "opponent_name": "Kilmarnock",
-     "result": "W"
     }
    ],
    "home_key": "Celtic",
-   "home_position": 2,
+   "home_position": 1,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC0-20261226-celtic-motherwell",
@@ -98040,7 +98070,7 @@
    "home_position": 9,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC0-20261226-dundee-stmirren",
@@ -98250,7 +98280,7 @@
    "home_position": 4,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC0-20261226-falkirk-dundeeunited",
@@ -98329,6 +98359,18 @@
    },
    "away_form": [
     {
+     "date": "2026-12-20",
+     "ga": 3,
+     "gf": 0,
+     "home": true,
+     "league": "SC0",
+     "league_name": "Premiership",
+     "opponent": "Celtic",
+     "opponent_name": "Celtic",
+     "provisional": true,
+     "result": "L"
+    },
+    {
      "date": "2026-12-12",
      "ga": 0,
      "gf": 0,
@@ -98371,21 +98413,10 @@
      "opponent": "Dundee",
      "opponent_name": "Dundee",
      "result": "W"
-    },
-    {
-     "date": "2026-11-24",
-     "ga": 3,
-     "gf": 2,
-     "home": false,
-     "league": "SC0",
-     "league_name": "Premiership",
-     "opponent": "Rangers",
-     "opponent_name": "Rangers",
-     "result": "L"
     }
    ],
    "away_key": "Aberdeen",
-   "away_position": 10,
+   "away_position": 11,
    "band": "LEAN",
    "band_basis": "model",
    "basis": "model",
@@ -98459,7 +98490,7 @@
    "home_position": 6,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC0-20261226-stjohnstone-aberdeen",
@@ -98669,7 +98700,7 @@
    "home_position": 2,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC1-20261226-dunfermline-raithrvs",
@@ -98882,7 +98913,7 @@
    "home_position": 4,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC1-20261226-livingston-stenhousemuir",
@@ -99095,7 +99126,7 @@
    "home_position": 1,
    "kickoff": "2026-12-26T15:00:00Z",
    "league": "SC1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC1-20261226-partick-queenspark",
@@ -99308,7 +99339,7 @@
    "home_position": 5,
    "kickoff": "2026-12-26T16:15:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261226-avellino-juvestabia",
@@ -99520,7 +99551,7 @@
    "home_position": 11,
    "kickoff": "2026-12-26T17:15:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261226-oudheverleeleuven-westerlo",
@@ -99730,7 +99761,7 @@
    "home_position": 8,
    "kickoff": "2026-12-26T17:30:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-hull-liverpool",
@@ -99865,7 +99896,7 @@
     }
    ],
    "away_key": "Rangers",
-   "away_position": 1,
+   "away_position": 2,
    "band": "STRONG",
    "band_basis": "model",
    "basis": "model",
@@ -99939,7 +99970,7 @@
    "home_position": 12,
    "kickoff": "2026-12-26T17:45:00Z",
    "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC0-20261226-kilmarnock-rangers",
@@ -100149,7 +100180,7 @@
    "home_position": 17,
    "kickoff": "2026-12-26T19:45:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261226-raallalouviere-beveren",
@@ -100298,6 +100329,18 @@
    },
    "home_form": [
     {
+     "date": "2026-12-20",
+     "ga": 2,
+     "gf": 0,
+     "home": true,
+     "league": "B1",
+     "league_name": "Pro League",
+     "opponent": "Anderlecht",
+     "opponent_name": "Anderlecht",
+     "provisional": true,
+     "result": "L"
+    },
+    {
      "date": "2026-12-12",
      "ga": 4,
      "gf": 2,
@@ -100340,24 +100383,13 @@
      "opponent": "Beveren",
      "opponent_name": "Beveren",
      "result": "W"
-    },
-    {
-     "date": "2026-10-31",
-     "ga": 1,
-     "gf": 1,
-     "home": true,
-     "league": "B1",
-     "league_name": "Pro League",
-     "opponent": "Kortrijk",
-     "opponent_name": "Kortrijk",
-     "result": "D"
     }
    ],
    "home_key": "Standard",
    "home_position": 7,
    "kickoff": "2026-12-26T19:45:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261226-standard-stgilloise",
@@ -100567,7 +100599,7 @@
    "home_position": 7,
    "kickoff": "2026-12-26T20:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261226-newcastle-mancity",
@@ -100776,7 +100808,7 @@
    "home_position": 1,
    "kickoff": "2026-12-27T11:30:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-modena-palermo",
@@ -100915,7 +100947,7 @@
     }
    ],
    "away_key": "Hibernian",
-   "away_position": 11,
+   "away_position": 10,
    "band": "STRONG",
    "band_basis": "model",
    "basis": "model",
@@ -100988,7 +101020,7 @@
    "home_position": 3,
    "kickoff": "2026-12-27T12:00:00Z",
    "league": "SC0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "SC0-20261227-hearts-hibernian",
@@ -101137,6 +101169,18 @@
    },
    "home_form": [
     {
+     "date": "2026-12-20",
+     "ga": 0,
+     "gf": 2,
+     "home": false,
+     "league": "B1",
+     "league_name": "Pro League",
+     "opponent": "Standard",
+     "opponent_name": "Standard",
+     "provisional": true,
+     "result": "W"
+    },
+    {
      "date": "2026-12-13",
      "ga": 0,
      "gf": 3,
@@ -101179,24 +101223,13 @@
      "opponent": "Club Brugge",
      "opponent_name": "Club Brugge",
      "result": "D"
-    },
-    {
-     "date": "2026-10-31",
-     "ga": 1,
-     "gf": 4,
-     "home": true,
-     "league": "B1",
-     "league_name": "Pro League",
-     "opponent": "Westerlo",
-     "opponent_name": "Westerlo",
-     "result": "W"
     }
    ],
    "home_key": "Anderlecht",
-   "home_position": 5,
+   "home_position": 3,
    "kickoff": "2026-12-27T12:30:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261227-anderlecht-sttruiden",
@@ -101405,7 +101438,7 @@
    "home_position": 14,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261227-coventry-chelsea",
@@ -101614,7 +101647,7 @@
    "home_position": 15,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-arezzo-vicenza",
@@ -101826,7 +101859,7 @@
    "home_position": 17,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-catanzaro-empoli",
@@ -102039,7 +102072,7 @@
    "home_position": 13,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-cremonese-ascoli",
@@ -102252,7 +102285,7 @@
    "home_position": 3,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-mantova-padova",
@@ -102465,7 +102498,7 @@
    "home_position": 4,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-sudtirol-carrarese",
@@ -102677,7 +102710,7 @@
    "home_position": 18,
    "kickoff": "2026-12-27T14:00:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-virtusentella-benevento",
@@ -102890,7 +102923,7 @@
    "home_position": 6,
    "kickoff": "2026-12-27T15:00:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261227-genk-lommelsk",
@@ -103098,7 +103131,7 @@
    "home_position": 4,
    "kickoff": "2026-12-27T15:30:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261227-santaclara-estrela",
@@ -103308,7 +103341,7 @@
    "home_position": 14,
    "kickoff": "2026-12-27T16:15:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-cesena-pisa",
@@ -103519,7 +103552,7 @@
    "home_position": 19,
    "kickoff": "2026-12-27T16:30:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261227-manunited-nottmforest",
@@ -103725,10 +103758,10 @@
     }
    ],
    "home_key": "Gent",
-   "home_position": 3,
+   "home_position": 4,
    "kickoff": "2026-12-27T17:30:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261227-gent-antwerp",
@@ -103938,7 +103971,7 @@
    "home_position": 16,
    "kickoff": "2026-12-27T18:15:00Z",
    "league": "B1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "B1-20261227-mechelen-waregem",
@@ -104148,7 +104181,7 @@
    "home_position": 11,
    "kickoff": "2026-12-27T18:30:00Z",
    "league": "I2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "I2-20261227-sampdoria-verona",
@@ -104359,7 +104392,7 @@
    "home_position": 20,
    "kickoff": "2026-12-27T19:00:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261227-crystalpalace-arsenal",
@@ -104568,7 +104601,7 @@
    "home_position": 9,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-altrincham-barrow",
@@ -104777,7 +104810,7 @@
    "home_position": 7,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-carlisle-hartlepool",
@@ -104987,7 +105020,7 @@
    "home_position": 6,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-fylde-gateshead",
@@ -105137,6 +105170,18 @@
    },
    "home_form": [
     {
+     "date": "2026-12-20",
+     "ga": 1,
+     "gf": 2,
+     "home": true,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Solihull",
+     "opponent_name": "Solihull",
+     "provisional": true,
+     "result": "W"
+    },
+    {
      "date": "2026-12-09",
      "ga": 1,
      "gf": 1,
@@ -105179,24 +105224,13 @@
      "opponent": "Woking",
      "opponent_name": "Woking",
      "result": "W"
-    },
-    {
-     "date": "2026-11-14",
-     "ga": 1,
-     "gf": 1,
-     "home": false,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Kidderminster",
-     "opponent_name": "Kidderminster",
-     "result": "D"
     }
    ],
    "home_key": "Halifax",
    "home_position": 10,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-halifax-scunthorpe",
@@ -105406,7 +105440,7 @@
    "home_position": 15,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-hornchurch-borehamwood",
@@ -105616,7 +105650,7 @@
    "home_position": 14,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-sutton-southend",
@@ -105826,7 +105860,7 @@
    "home_position": 21,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-tamworth-kidderminster",
@@ -106036,7 +106070,7 @@
    "home_position": 11,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-woking-yeovil",
@@ -106245,7 +106279,7 @@
    "home_position": 5,
    "kickoff": "2026-12-28T15:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261228-worthing-aldershot",
@@ -106453,7 +106487,7 @@
    "home_position": 17,
    "kickoff": "2026-12-28T18:00:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261228-maritimo-spbraga",
@@ -106663,7 +106697,7 @@
    "home_position": 5,
    "kickoff": "2026-12-28T18:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261228-gilvicente-arouca",
@@ -106871,7 +106905,7 @@
    "home_position": 1,
    "kickoff": "2026-12-28T20:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261228-porto-nacional",
@@ -107081,7 +107115,7 @@
    "home_position": 12,
    "kickoff": "2026-12-29T18:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-wrexham-blackburn",
@@ -107290,7 +107324,7 @@
    "home_position": 16,
    "kickoff": "2026-12-29T18:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261229-casapia-famalicao",
@@ -107369,6 +107403,18 @@
    },
    "away_form": [
     {
+     "date": "2026-12-20",
+     "ga": 2,
+     "gf": 1,
+     "home": false,
+     "league": "EC",
+     "league_name": "National League",
+     "opponent": "Halifax",
+     "opponent_name": "Halifax",
+     "provisional": true,
+     "result": "L"
+    },
+    {
      "date": "2026-12-08",
      "ga": 2,
      "gf": 4,
@@ -107411,17 +107457,6 @@
      "opponent": "Hartlepool",
      "opponent_name": "Hartlepool",
      "result": "L"
-    },
-    {
-     "date": "2026-11-21",
-     "ga": 1,
-     "gf": 2,
-     "home": true,
-     "league": "EC",
-     "league_name": "National League",
-     "opponent": "Altrincham",
-     "opponent_name": "Altrincham",
-     "result": "W"
     }
    ],
    "away_key": "Solihull",
@@ -107499,7 +107534,7 @@
    "home_position": 17,
    "kickoff": "2026-12-29T19:00:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261229-forestgreen-solihull",
@@ -107709,7 +107744,7 @@
    "home_position": 8,
    "kickoff": "2026-12-29T19:30:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261229-hull-leeds",
@@ -107918,7 +107953,7 @@
    "home_position": 12,
    "kickoff": "2026-12-29T19:30:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261229-tottenham-brighton",
@@ -108128,7 +108163,7 @@
    "home_position": 22,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-bristolcity-stoke",
@@ -108338,7 +108373,7 @@
    "home_position": 23,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-burnley-lincoln",
@@ -108548,7 +108583,7 @@
    "home_position": 21,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-derby-sheffieldunited",
@@ -108758,7 +108793,7 @@
    "home_position": 1,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-middlesbrough-bolton",
@@ -108968,7 +109003,7 @@
    "home_position": 18,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-millwall-portsmouth",
@@ -109178,7 +109213,7 @@
    "home_position": 9,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-norwich-charlton",
@@ -109388,7 +109423,7 @@
    "home_position": 7,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-swansea-qpr",
@@ -109598,7 +109633,7 @@
    "home_position": 20,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-watford-wolves",
@@ -109808,7 +109843,7 @@
    "home_position": 3,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-westbrom-preston",
@@ -110018,7 +110053,7 @@
    "home_position": 20,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-afcwimbledon-luton",
@@ -110228,7 +110263,7 @@
    "home_position": 24,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-barnsley-burton",
@@ -110438,7 +110473,7 @@
    "home_position": 23,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-blackpool-bradford",
@@ -110648,7 +110683,7 @@
    "home_position": 22,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-bromley-oxford",
@@ -110858,7 +110893,7 @@
    "home_position": 7,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-cambridge-doncaster",
@@ -111068,7 +111103,7 @@
    "home_position": 11,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-leytonorient-leicester",
@@ -111278,7 +111313,7 @@
    "home_position": 12,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-plymouth-miltonkeynesdons",
@@ -111488,7 +111523,7 @@
    "home_position": 10,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-sheffieldweds-mansfield",
@@ -111698,7 +111733,7 @@
    "home_position": 3,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-stockport-huddersfield",
@@ -111908,7 +111943,7 @@
    "home_position": 17,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-wigan-nottscounty",
@@ -112118,7 +112153,7 @@
    "home_position": 14,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-wycombe-stevenage",
@@ -112328,7 +112363,7 @@
    "home_position": 12,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-accrington-rotherham",
@@ -112537,7 +112572,7 @@
    "home_position": 18,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-colchester-crawleytown",
@@ -112747,7 +112782,7 @@
    "home_position": 11,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-crewe-tranmere",
@@ -112957,7 +112992,7 @@
    "home_position": 9,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-gillingham-barnet",
@@ -113167,7 +113202,7 @@
    "home_position": 5,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-grimsby-oldham",
@@ -113377,7 +113412,7 @@
    "home_position": 15,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-newportcounty-shrewsbury",
@@ -113587,7 +113622,7 @@
    "home_position": 20,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-northampton-cheltenham",
@@ -113797,7 +113832,7 @@
    "home_position": 6,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-portvale-bristolrvs",
@@ -114007,7 +114042,7 @@
    "home_position": 16,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-rochdale-salford",
@@ -114217,7 +114252,7 @@
    "home_position": 22,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-swindon-exeter",
@@ -114427,7 +114462,7 @@
    "home_position": 7,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-walsall-chesterfield",
@@ -114636,7 +114671,7 @@
    "home_position": 8,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "E3",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E3-20261229-york-fleetwoodtown",
@@ -114846,7 +114881,7 @@
    "home_position": 22,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261229-bostonutd-harrogate",
@@ -115055,7 +115090,7 @@
    "home_position": 19,
    "kickoff": "2026-12-29T19:45:00Z",
    "league": "EC",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "EC-20261229-wealdstone-eastleigh",
@@ -115265,7 +115300,7 @@
    "home_position": 6,
    "kickoff": "2026-12-29T20:00:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-birmingham-cardiff",
@@ -115475,7 +115510,7 @@
    "home_position": 6,
    "kickoff": "2026-12-29T20:00:00Z",
    "league": "E2",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E2-20261229-reading-peterboro",
@@ -115684,7 +115719,7 @@
    "home_position": 13,
    "kickoff": "2026-12-29T20:15:00Z",
    "league": "E0",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E0-20261229-everton-mancity",
@@ -115894,7 +115929,7 @@
    "home_position": 5,
    "kickoff": "2026-12-29T20:15:00Z",
    "league": "E1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "E1-20261229-southampton-westham",
@@ -116102,7 +116137,7 @@
    "home_position": 2,
    "kickoff": "2026-12-29T20:45:00Z",
    "league": "P1",
-   "logged_at": "2026-12-20T13:33:57Z",
+   "logged_at": "2026-12-20T14:38:50Z",
    "market": null,
    "market_o25": null,
    "match_id": "P1-20261229-benfica-splisbon",
@@ -116194,7 +116229,7 @@
   }
  },
  "prices_at": "2026-12-19T13:20:33Z",
- "provisional_results": 125,
+ "provisional_results": 130,
  "results": [
   {
    "ag": 1,
