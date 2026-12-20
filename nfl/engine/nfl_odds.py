@@ -823,8 +823,9 @@ def td_prices_for(cache, away, home, kickoff, players, now=None):
 TD_ODDS_NOTE = ("Anytime-TD odds are the books' consensus Yes price (the-odds-api, US books), not Stake's: "
                 "est. The implied chance beside it is 1 / that price with the books' margin left in, so it "
                 "reads above the books' own fair chance - a Yes-only price cannot be de-vigged. The touchdown "
-                "model's chance has never been measured against these prices (no past anytime-TD price is "
-                "on file), so a gap between the two is not an edge.")
+                "model's chance is measured against these prices only from the weeks they were logged "
+                "(Record: touchdown picks against the books), so a gap between the two is not an edge "
+                "unless that record shows one.")
 
 
 def td_price(p):

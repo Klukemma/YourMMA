@@ -705,6 +705,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     nx.write("performance", {
         "backtest": backtest, "track_record": nx.track_record(history), "td": td_report,
         "td_meters": td_meters,
+        "td_vs_books": nx.td_vs_books(history),
         "props": props_report,
         "trained_on": trained_on, "caveats": cav, "data_through": nd.eastern_day(last_played),
     }, out_dir)

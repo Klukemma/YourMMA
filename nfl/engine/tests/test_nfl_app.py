@@ -973,3 +973,40 @@ def test_the_odds_and_parlays_tab_code_types_no_number_the_payload_could_give():
         code = re.sub(r"^\s*//.*$", "", block, flags=re.M)
         assert not re.findall(r"\d%|\$\d|\b(?:19|20)\d\d\b|[+−-]\d{3}\b", code), name
         assert "fetch(" not in code and "localStorage" not in code, name
+
+
+@needs_node
+def test_the_td_against_the_books_card_shows_the_payloads_numbers_marked_est(tmp_path):
+    """Every number on the card is the payload's (nfl_export.td_vs_books),
+    every return is marked est., and an empty group or record says so."""
+    import sys
+    import nfl_export as nx
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from test_nfl_td_vs_books import _log
+    payload = nx.td_vs_books(_log())
+    head = RENDER_JS.split("(async () => {")[0]
+    script = head + "process.stdout.write(vm.runInContext(`tdBooksCard(${process.env.BOOKS})`, ctx));\n"
+    (tmp_path / "week.json").write_text("{}")
+    (tmp_path / "store.json").write_text("{}")
+    (tmp_path / "books.js").write_text(script)
+
+    def card(p):
+        out = subprocess.run(["node", str(tmp_path / "books.js"), str(APP / "app.js"), str(tmp_path / "week.json"),
+                              str(tmp_path / "store.json")], capture_output=True, text=True,
+                             env=dict(os.environ, BOOKS=json.dumps(p)))
+        assert out.returncode == 0, out.stderr
+        return out.stdout
+
+    html = card(payload)
+    for key, label in (("top3", "Our top 3"), ("all", "Every priced player")):
+        g = payload["groups"][key]
+        row = html.split(label)[1].split("</tr>")[0]
+        assert f"{g['n']} picks, {g['games']} games" in row
+        assert _pct(g["rate"], 0) in row and _pct(g["ours"], 0) in row and _pct(g["books"], 0) in row
+        assert f"{_signed(g['roi'] * 100)}%" in row and '<span class="est">est.</span>' in row
+        assert f"{_signed(g['roi_low'] * 100)}% to {_signed(g['roi_high'] * 100)}%" in row
+    assert _esc(nx.TD_VS_BOOKS_DEFINITION) in html
+    assert "2026 week 14 (1 week)" in html
+    assert "No graded touchdown pick with a price yet." in card(nx.td_vs_books({"picks": {}}))
+    one = nx.td_vs_books({"picks": {k: v for k, v in _log()["picks"].items() if k == "2026_14_LV_KC"}})
+    assert "no interval: one game" in card(one)

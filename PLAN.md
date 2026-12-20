@@ -54,7 +54,7 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 
 ## NFL improvements (requested 2026-12-20, after the UFC work), in this order
 
-- [ ] **3a. Save anytime-TD prices every week.** Fetch the books' anytime-TD odds for the
+- [x] **3a. Save anytime-TD prices every week.** Found already in place (since 2026-11-24 the price is logged beside each TD pick before kickoff). Added the missing half: nfl_export.td_vs_books and the Record card 'Touchdown picks against the books' (scored, we said, books said, flat-stake return est. with a game-resampled interval). Original note: Fetch the books' anytime-TD odds for the
       week's games when predict runs (the-odds-api, ODDS_API_KEY secret, costs credits),
       append them point-in-time (fetched_at) to an NFL data file, and commit them. Purpose:
       a record to judge, later, whether the TD picks would have made money. Show the book's
