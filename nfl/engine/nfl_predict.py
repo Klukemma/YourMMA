@@ -17,8 +17,9 @@ One run:
      score a touchdown, ranked - and grades every logged pick whose game is
      over;
   6. counts the touchdown meters from the log and the box scores
-     (nfl_export.td_meters), and writes nfl/app/data/{week,teams,
-     performance}.json and the standalone page.
+     (nfl_export.td_meters), puts each listed TD player's last five games
+     before kickoff beside him (nfl_form.attach_player_last5), and writes
+     nfl/app/data/{week,teams,performance}.json and the standalone page.
 
 Each game still to come also gets its four same-game tickets (nfl_sgp,
 sgp-v1: small, rookie, medium, large), built from what its pick was made
@@ -578,7 +579,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     players.set_schedule(games)
     first_seasons = sgp.first_seasons(players.offense)      # the rookie flag (nfl_sgp.is_rookie)
     aliases = _roster_names_by_id(players.rosters, season)  # the names a TD price is matched on
-    td_built = ntd.build_with_state(games, ntd.load_lines())
+    td_lines = ntd.load_lines()          # also each listed player's last five (nfl_form)
+    td_built = ntd.build_with_state(games, td_lines)
     td_report = ntd.report(td_built[0], ntd.walk_forward(td_built[0]))
     td_live = ntd.fit_live(season, games=games, built=td_built)
     td_ships = ntd.shipped_groups(td_report)
@@ -674,9 +676,13 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     tickets_graded = grade_tickets(history, players.offense, players.snaps, player_ids)
     save_log(history, log_path)
     td_meters = nx.td_meters(history, td_record_lines(history, players.offense, players.snaps, player_ids))
+    # Each listed player's last five games before kickoff - shown, never logged.
+    td_ids = {p.get("gsis_id") for g in out_games for k in TD_LISTS for p in g.get(k) or []}
+    td_history = nform.PlayerHistory(td_lines, games, ids=td_ids)
     for game in out_games:
         nx.attach_td_meters(game, td_meters)
         show_td_prices(game)          # after save_log: a pick logged before prices says so, unlogged
+        nform.attach_player_last5(game, td_history)
     log(f"   logged {sum(1 for g in out_games if g['status'] == 'upcoming')} picks, graded {graded}; "
         f"same-game tickets graded for {tickets_graded} games")
 

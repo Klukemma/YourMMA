@@ -60,6 +60,14 @@ Every game card also carries:
   are unchanged). The top three are players with a chance only. The whole list is logged
   before kickoff (`home_td_all`, `away_td_all`) and graded as the top three are
   (`grade_touchdown_lists`).
+- **Each scorer's last five games.** Under every player in the touchdown lists, folded: his last
+  five games before this one's kickoff, newest first - the date, the opponent (home or away, and
+  the team he played for if it was another), carries, targets and receptions, rushing + receiving
+  yards and touchdowns, and whether he scored (`nfl_form.PlayerHistory`). A game counts if he
+  took an offensive snap or has a box-score line, for any team, regular season or playoffs,
+  reaching back into last season. Fewer than five are listed as they are, with the reason ("3 NFL
+  games on file"); none is padded. A team's recent game whose box score is not on file yet is left
+  out of every list, and the list says so. Shown, never logged.
 - **Touchdown meters.** Beside every listed player, on each team (Teams, and Record's table) and
   overall (Record), two meters from the live record, as "X of Y" and a percentage:
   - **Top 3 → scored**: of the times he was in his team's logged top three and played, how often

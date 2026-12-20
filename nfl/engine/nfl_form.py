@@ -12,6 +12,17 @@ and last five - and never a model input.
 
 POINT IN TIME. Only games that kicked off strictly before `before` count, so
 a game's own result can never appear beside it.
+
+PLAYERS. Beside every player in a game's touchdown lists, his own last five
+games before its kickoff (PlayerHistory, attach_player_last5): the date, the
+opponent, home or away, his carries, targets and receptions, rushing +
+receiving yards and touchdowns, and whether he scored. A game he played is
+one where he took an offensive snap or has a box-score line
+(nfl_td.player_lines - the rows his touchdown chance and games_season are
+counted from), for any team, regular season or playoffs, reaching back into
+earlier seasons. A game whose box score is not on file yet is left out (its
+snap counts alone would read as zeros), and the list says so. Fewer than
+five games are listed as they are, with the reason; never padded.
 """
 
 import pandas as pd
@@ -28,6 +39,7 @@ def team_games(games, team):
         scored = g.home_score if home else g.away_score
         allowed = g.away_score if home else g.home_score
         rows.append({
+            "game_id": g.game_id,
             "kickoff": g.kickoff, "season": int(g.season), "week": int(g.week),
             "game_type": g.game_type, "home": home, "neutral": bool(g.neutral),
             "opponent": g.away if home else g.home,
@@ -71,3 +83,97 @@ def form(games, team, before, season, n=5):
     if post:
         out["playoffs"] = tally(post)
     return out
+
+
+# ---------------------------------------------------------------- players
+
+TD_LISTS = ("home_td", "away_td", "home_td_all", "away_td_all")
+PLAYER_LAST_N = 5
+LINE_STATS = ("carries", "targets", "receptions", "rushing_yards", "receiving_yards",
+              "rushing_tds", "receiving_tds")
+
+
+def _naive(t):
+    """A timestamp in naive UTC, whether it arrived naive, aware or as text."""
+    t = pd.Timestamp(t)
+    return t.tz_convert("UTC").tz_localize(None) if t.tzinfo is not None else t
+
+
+def games_on_file(n):
+    """The reason beside a list shorter than PLAYER_LAST_N."""
+    return f"{n} NFL game{'' if n == 1 else 's'} on file" if n else "no NFL games on file"
+
+
+class PlayerHistory:
+    """Every game each player played, oldest first, read from the
+    touchdown model's rows (nfl_td.player_lines) and dated by the schedule.
+
+    `ids` (gsis ids) keeps only those players. Only games the schedule
+    calls played and whose box score is on file are kept: snap counts
+    without a box score would show a game he played as one where he
+    touched nothing."""
+
+    def __init__(self, lines, games, ids=None):
+        rows = lines if ids is None else lines[lines["gsis_id"].isin(set(ids))]
+        self.box_scores = set(lines.loc[lines["has_stats"], "game_id"])
+        self.games = games[games["played"]]
+        cols = ["game_id", "kickoff", "season", "game_type", "home", "away", "neutral"]
+        rows = rows[rows["game_id"].isin(self.box_scores)].merge(self.games[cols], on="game_id")
+        rows = rows.drop_duplicates(["gsis_id", "game_id"]).sort_values(["kickoff", "game_id"], kind="stable")
+        self.players = {}
+        for r in rows.itertuples(index=False):
+            self.players.setdefault(r.gsis_id, []).append(r)
+
+    def last(self, gsis_id, before, n=PLAYER_LAST_N):
+        """(his last `n` games that kicked off strictly before `before`,
+        newest first; the reason when there are fewer than `n`, else None)."""
+        before = _naive(before)
+        past = [r for r in self.players.get(gsis_id, ()) if r.kickoff < before]
+        shown = [self._entry(r) for r in reversed(past[-n:])]
+        return shown, (None if len(shown) >= n else games_on_file(len(shown)))
+
+    @staticmethod
+    def _entry(r):
+        home = r.team == r.home
+        side = home or r.team == r.away     # False only for a row with no team on file
+        stat = {s: int(round(float(getattr(r, s)))) for s in LINE_STATS}
+        tds = stat["rushing_tds"] + stat["receiving_tds"]
+        return {
+            "date": nd.eastern_day(r.kickoff), "season": int(r.season), "game_type": r.game_type,
+            "team": r.team if isinstance(r.team, str) else None,
+            "opponent": (r.away if home else r.home) if side else None,
+            "home": bool(home) if side else None, "neutral": bool(r.neutral),
+            "carries": stat["carries"], "targets": stat["targets"], "receptions": stat["receptions"],
+            "yards": stat["rushing_yards"] + stat["receiving_yards"],
+            "tds": tds, "scored": tds >= 1,
+        }
+
+    def missing_box_scores(self, team, before, n=PLAYER_LAST_N):
+        """The team's last `n` games before `before` whose box score is not
+        on file yet, newest first: what its players' lists leave out."""
+        before = _naive(before)
+        g = self.games
+        mine = g[((g["home"] == team) | (g["away"] == team)) & (g["kickoff"] < before)]
+        mine = mine.sort_values("kickoff", ascending=False).head(n)
+        return [{"date": nd.eastern_day(r.kickoff), "opponent": r.away if r.home == team else r.home,
+                 "home": bool(r.home == team), "neutral": bool(r.neutral)}
+                for r in mine.itertuples(index=False) if r.game_id not in self.box_scores]
+
+
+def attach_player_last5(game, history, n=PLAYER_LAST_N):
+    """Each listed touchdown player's `last5` and `last5_reason` (None when
+    he has `n`), and each side's `{side}_td_last5_missing` (the team's
+    recent games with no box score on file yet), on a week.json game - all
+    as of its kickoff. Copies the lists: a logged list stays as it was
+    logged."""
+    kickoff = game["kickoff"]
+    for key in TD_LISTS:
+        if game.get(key):
+            out = []
+            for e in game[key]:
+                last, reason = history.last(e.get("gsis_id"), kickoff, n)
+                out.append(dict(e, last5=last, last5_reason=reason))
+            game[key] = out
+    for side in ("home", "away"):
+        game[f"{side}_td_last5_missing"] = history.missing_box_scores(game[side], kickoff, n)
+    return game

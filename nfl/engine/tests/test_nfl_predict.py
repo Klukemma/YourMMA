@@ -303,6 +303,37 @@ def test_every_td_candidate_carries_his_anytime_td_price_or_why_not(run_output):
     assert week["caveats"]["td_odds"] == no.TD_ODDS_NOTE
 
 
+def test_every_listed_td_player_carries_his_last_five_before_kickoff_never_logged(run_output):
+    """Beside every player in the four lists: his last games before this
+    one's kickoff, newest first, at most five, with the reason when fewer -
+    shown in week.json, never written to the pick log."""
+    import nfl_data as nd
+    out, log, _ = run_output
+    week = json.loads((out / "week.json").read_text())
+    picks = json.loads(log.read_text())["picks"]
+    listed = 0
+    for g in week["games"]:
+        day = nd.eastern_day(g["kickoff"])
+        for side in npd.TD_LISTS:
+            for p in g.get(side) or []:
+                last = p["last5"]
+                assert len(last) <= 5 and (p["last5_reason"] is None) == (len(last) == 5)
+                if len(last) < 5:
+                    assert p["last5_reason"].endswith(" on file")
+                dates = [b["date"] for b in last]
+                assert dates == sorted(dates, reverse=True) and all(d < day for d in dates)
+                for b in last:
+                    assert b["tds"] >= 0 and b["scored"] == (b["tds"] >= 1)
+                    assert b["opponent"] != b["team"] and b["home"] in (True, False)
+                listed += 1
+        for side in ("home", "away"):
+            assert isinstance(g[f"{side}_td_last5_missing"], list)
+    assert listed
+    for entry in picks.values():
+        for side in npd.TD_LISTS:
+            assert all("last5" not in p for p in entry.get(side) or [])
+
+
 def test_touchdown_picks_are_graded_from_the_box_score():
     log = {"schema": 1, "picks": {"g": {"final": {"home": 24, "away": 17},
                                         "home_td": [{"gsis_id": "a", "name": "A"}, {"gsis_id": "b", "name": "B"},

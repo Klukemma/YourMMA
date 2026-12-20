@@ -782,6 +782,102 @@ def test_each_scorers_odds_say_in_plain_view_how_many_books_the_best_price_and_w
         assert "best <span" not in single and f"seen {_esc(_local_stamp(one['price']['as_of']))}" in single, view
 
 
+def _last5_week():
+    """_odds_week() with each listed player's last games attached as
+    nfl_predict.run attaches them (nfl_form.attach_player_last5), from a small
+    schedule: Tom Runner has five before week 7 - one of them last season, for
+    DEN - Sam Tight two, the rest none. KC's week-5 game has snap counts and
+    no box score yet."""
+    import nfl_form as nform
+    week, _ = _odds_week()
+    games = pd.DataFrame([
+        ("2025_17_DEN_LV", 2025, "REG", "2025-12-28 21:25", "LV", "DEN", 20, 23),
+        ("2026_01_KC_LAC", 2026, "REG", "2026-09-10 00:15", "LAC", "KC", 20, 23),
+        ("2026_02_BUF_KC", 2026, "REG", "2026-09-20 17:00", "KC", "BUF", 31, 31),
+        ("2026_04_KC_DEN", 2026, "REG", "2026-10-04 20:25", "DEN", "KC", 10, 30),
+        ("2026_05_LV_KC", 2026, "REG", "2026-10-11 17:00", "KC", "LV", 27, 3),
+        ("2026_06_LV_KC", 2026, "REG", "2026-10-18 20:25", "KC", "LV", 27, 20),
+    ], columns=["game_id", "season", "game_type", "kickoff", "home", "away", "home_score", "away_score"])
+    games["kickoff"] = pd.to_datetime(games["kickoff"])
+    games["played"], games["neutral"] = True, 0
+    cols = ["game_id", "gsis_id", "team", "carries", "targets", "receptions", "rushing_yards",
+            "receiving_yards", "rushing_tds", "receiving_tds", "has_stats"]
+    lines = pd.DataFrame([
+        ("2025_17_DEN_LV", "kc1", "DEN", 11, 1, 1, 47, 6, 1, 0, True),
+        ("2026_01_KC_LAC", "kc1", "KC", 14, 3, 2, 61, 18, 0, 0, True),
+        ("2026_02_BUF_KC", "kc1", "KC", 19, 2, 2, 83, 11, 0, 1, True),
+        ("2026_04_KC_DEN", "kc1", "KC", 17, 4, 3, 72, 24, 2, 0, True),
+        ("2026_04_KC_DEN", "kc2", "KC", 0, 7, 5, 0, 66, 0, 0, True),
+        ("2026_05_LV_KC", "kc1", "KC", 0, 0, 0, 0, 0, 0, 0, False),
+        ("2026_06_LV_KC", "kc1", "KC", 22, 2, 1, 104, 9, 1, 0, True),
+        ("2026_06_LV_KC", "kc2", "KC", 1, 6, 4, 3, 51, 0, 1, True),
+    ], columns=cols)
+    lines["name"], lines["position"], lines["offense_pct"], lines["in_snaps"] = lines["gsis_id"], "RB", 0.6, True
+    history = nform.PlayerHistory(lines, games)
+    for g in week["games"]:
+        nform.attach_player_last5(g, history)
+    return json.loads(json.dumps(week))
+
+
+def _short_day(iso):
+    """app.js's shortDay in the same node, locale and time zone as _render."""
+    script = ("console.log(new Date(`${process.argv[1]}T12:00:00Z`).toLocaleDateString(undefined, "
+              "{ month: 'short', day: 'numeric', timeZone: 'UTC' }))")
+    return subprocess.run(["node", "-e", script, iso], capture_output=True, text=True, check=True).stdout.strip()
+
+
+@needs_node
+def test_each_scorers_last_games_are_folded_under_him_from_the_payload(tmp_path):
+    week = _last5_week()
+    out = _render(tmp_path, week)
+    game = next(g for g in week["games"] if g["game_id"] == "2026_07_LV_KC")
+    runner = next(p for p in game["home_td_all"] if p["gsis_id"] == "kc1")
+    tight = next(p for p in game["home_td_all"] if p["gsis_id"] == "kc2")
+    none = next(p for p in game["home_td_all"] if p["gsis_id"] == "kc3")
+    assert len(runner["last5"]) == 5 and runner["last5_reason"] is None
+    assert len(tight["last5"]) == 2 and tight["last5_reason"] == "2 NFL games on file"
+    assert none["last5"] == [] and none["last5_reason"] == "no NFL games on file"
+    marker = {"td": '<div class="card tdgame"', "week": '<details class="match"'}
+    for view in ("td", "week"):
+        # The week-7 game with the whole list: the one card where Sam Tight has two games.
+        cards = [c for c in out[view].split(marker[view])[1:] if "Last 2 games" in c]
+        assert len(cards) == 1, view
+        card = cards[0]
+        row = _td_row(card, runner["name"])
+        fold = row.split('<details class="tdl5">')[1].split("</details>")[0]
+        assert '<summary><span>Last 5 games</span><span class="more">Show</span></summary>' in fold, view
+        trs = fold.split("<tbody>")[1].split("<tr>")[1:]
+        assert len(trs) == 5, view
+        for tr, b in zip(trs, runner["last5"]):
+            assert f"<td>{_esc(_short_day(b['date']))}" in tr
+            assert f'<td class="n">{b["carries"]}/{b["targets"]}<span class="mini">{b["receptions"]} rec</span></td>' in tr
+            assert f'<td class="n">{b["yards"]}</td>' in tr
+            assert f'<td class="n{" yes" if b["scored"] else ""}">{b["tds"]}</td>' in tr
+            where = "@" if b["home"] is False else ""
+            assert f"<td>{where}{b['opponent']}" in tr
+        # Last season's game, played for another team, says both.
+        old = trs[-1]
+        assert '<span class="mini">2025</span>' in old and '<span class="mini">for DEN</span>' in old
+        assert "for KC" not in fold and fold.count('<span class="mini">2025</span>') == 1
+        short = _td_row(card, tight["name"])
+        assert "Last 2 games <span class=\"mini\">· 2 NFL games on file</span>" in short, view
+        assert short.split("<tbody>")[1].count("<tr>") == 2
+        empty = _td_row(card, none["name"])
+        assert '<div class="tdl5 mini">Last games: no NFL games on file</div>' in empty and "<table" not in empty
+        # The week-5 box score is not in: said once above each team's list, from the payload.
+        for side, where in (("home", ""), ("away", "@")):
+            missing = game[f"{side}_td_last5_missing"]
+            assert [(m["opponent"], m["home"]) for m in missing] == [(game["away" if side == "home" else "home"],
+                                                                      side == "home")]
+            note = (f"No box score on file yet for {_esc(_short_day(missing[0]['date']))} {where}"
+                    f"{missing[0]['opponent']}: each player's last games leave it out.")
+            assert card.count(note) == 1, (view, side)
+    # The game already played reads only what came before its own kickoff.
+    final = next(g for g in week["games"] if g["game_id"] == "2026_06_LV_KC")
+    first = next(p for p in final["home_td_all"] if p["gsis_id"] == "kc1")
+    assert [b["date"] for b in first["last5"]][0] == "2026-10-04" and first["last5_reason"] == "4 NFL games on file"
+
+
 @needs_node
 def test_a_week_written_before_the_odds_or_v2_still_draws_and_says_so(tmp_path):
     """The committed week.json may be the runner's output from before v2 and
