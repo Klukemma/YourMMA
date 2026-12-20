@@ -26502,7 +26502,7 @@
    "day": "2026-12-20",
    "kind": "underdog_v2",
    "built_at": "2026-12-20T12:27:01Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0744,
    "p": 0.288922,
    "p_market": 0.275098,
@@ -26747,6 +26747,90 @@
    "bets": [
     "1X2",
     "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-20",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-20T13:36:28Z",
+   "status": "pending",
+   "multiplier": 3.0744,
+   "p": 0.288922,
+   "p_market": 0.275098,
+   "first_start": "2026-12-20T15:00:00Z",
+   "last_start": "2026-12-20T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:ROU-20261220-utaarad-ucluj",
+     "event": "UTA Arad v U. Cluj",
+     "pick": "UTA Arad",
+     "opponent": "ROU",
+     "kickoff": "2026-12-20T15:00:00Z",
+     "decimal": 2.52,
+     "p": 0.35907484978476123,
+     "p_model": null,
+     "p_market": 0.35886119226704793,
+     "names": {
+      "match_id": "ROU-20261220-utaarad-ucluj",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "ROU-20261220-utaarad-ucluj",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SP1-20261220-lacoruna-realmadrid",
+     "event": "Deportivo La Coru\u00f1a v Real Madrid",
+     "pick": "Real Madrid",
+     "opponent": "SP1",
+     "kickoff": "2026-12-20T20:00:00Z",
+     "decimal": 1.22,
+     "p": 0.8046287450253954,
+     "p_model": null,
+     "p_market": 0.7665859641189884,
+     "names": {
+      "match_id": "SP1-20261220-lacoruna-realmadrid",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:ROU-20261220-utaarad-ucluj",
+    "pick": "UTA Arad",
+    "lot_key": "ROU-20261220-utaarad-ucluj",
+    "rank": 0,
+    "candidates": 34,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
    ],
    "estimated": false,
    "paid": null,
