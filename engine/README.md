@@ -708,6 +708,45 @@ does not contain: camp changes, injuries, weight-cut trouble, late
 replacements. No amount of rearranging the columns we have will recover
 what was never recorded.
 
+### Six candidate feature groups: none ships
+
+Six new feature groups were built and tested once against the shipped
+126-feature model, in tests registered before they ran
+(`experiments/candidate_features.py`; A5 in `experiments/candidate_debut_test.py`).
+The data were 2,088 held-out fights from 2023 to 2026, walked forward by
+year, and 1,005 of them had a price. The rule:
+
+- a group ships only if its model-only log-loss change has an upper bound
+  below zero;
+- and, in the 0.75 market blend, its change is at most zero with an upper
+  bound of at most +0.002.
+
+Intervals are the wider of the event and fighter bootstraps (4,000 draws)
+at the 1 - 0.05/7 level. A negative change is better.
+
+    group                              model-only change            blend change
+    A1 opponent-adjusted stats         +0.0007 [-0.0012, +0.0027]   -0.0000 [-0.0007, +0.0007]
+    A2 recent damage                   +0.0008 [-0.0018, +0.0033]   +0.0001 [-0.0007, +0.0009]
+    A3 activity (UFC bouts only)       +0.0005 [-0.0013, +0.0022]   +0.0001 [-0.0006, +0.0007]
+    A4 five-round cardio               +0.0012 [-0.0006, +0.0032]   +0.0001 [-0.0006, +0.0008]
+    A1-A4 together                     +0.0003 [-0.0025, +0.0032]   -0.0000 [-0.0010, +0.0010]
+    A5 pro record before the UFC       -0.0016 [-0.0066, +0.0036]   -0.0003 [-0.0021, +0.0015]
+    A6 home country and travel         not tested: blocked
+
+Every group fails the first condition, so nothing ships.
+
+A5 is the only group whose point estimate is better than the baseline, and
+its interval runs from clearly better to clearly worse. It was built for
+debutants, yet on the 425 debutant fights its point estimate is worse.
+
+A6 could not be tested. `fighter_profile.py` reads the infobox key
+`fightingoutof` where the field is `fighting_out_of`, so only 9 of 2,664
+profiles hold a home base. Fixing that needs a re-harvest, and then a test
+of its own.
+
+This is the same finding as the section above, reached from the other side.
+Adding columns built from the data we already have does not move the model.
+
 
 ## Known issues
 

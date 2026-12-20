@@ -247,6 +247,8 @@ to run if it moves.
     same contract, the module's author with the differences included. It
     is a briefing error, not a property of the data. A5 is measured in a
     test of its own, registered before it ran: candidate_debut_test.py.
+    It ran once on 2026-12-20 and A5 failed rule (a) there too; nothing
+    ships.
   * A6 was NOT run: blocked. fighter_profile.profile reads the infobox key
     'fightingoutof' where the field is 'fighting_out_of', so 9 of 2,664
     profiles hold a home base. Fixing it needs a re-harvest; PLAN.md

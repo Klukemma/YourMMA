@@ -43,6 +43,22 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in candidate_debut_test_plan.sha256 and main()
 refuses to run if it moves.
 
+  * Registered c36499c, 2026-12-20T11:02:38Z (sha256 d00058761af1...),
+    committed and pushed before the run.
+  * The run, once, 2026-12-20 (candidate_debut_test.json,
+    candidate_debut_test_rows.csv.gz): 2,088 held-out fights, 1,005 priced,
+    58 s. A5's twelve r_/b_ columns met the contract and passed the
+    truncation check (0 of 7,721 rows before 2025-01-01 differ). The
+    baseline reproduced the registered run's to 5.0e-7 at most.
+  * A5 FAILS rule (a): its model-only log-loss delta has an interval that
+    crosses zero (the point estimate is below zero, the interval's upper
+    end above it). Rule (b) passes. VERDICT: ship nothing. The numbers are
+    in the result file; engine/README.md carries the table.
+  * The secondaries go both ways (2023-2025 below zero, 2026, debutant and
+    five-round fights above), every interval crossing zero. A5 was built
+    for debutants, and on the 425 debutant fights its point estimate is
+    worse than the baseline's.
+
     python engine/experiments/candidate_debut_test.py
 """
 

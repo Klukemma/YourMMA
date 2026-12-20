@@ -49,7 +49,7 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 - [x] **2f. Home country and travel** BLOCKED (524360f, A6): only 2 of 6,012 fights since 2015 have both homes, because fighter_profile.py reads the infobox key 'fightingoutof' instead of 'fighting_out_of'. Recorded as blocked in the test, per its plan. - fighting in the home country, and time zones
       crossed, if fighter country data exists point-in-time; otherwise recorded as
       blocked with the reason.
-- [ ] **2g. Pre-register the test** Registered: e693286 (sha256 48ebc2d3...); runner f801d98. Run once on 2026-12-20. (plan + sha256) before any result, run it once,
+- [x] **2g. Pre-register the test** Registered: e693286 (sha256 48ebc2d3...); runner f801d98. Run once on 2026-12-20 (c45829d): A1-A4 and ALL fail rule (a). A5 could not run there (contract mismatch), so it got its own registered test (c36499c, sha256 d0005876...), run once: it fails rule (a) too. A6 blocked. Ship nothing; table in engine/README.md. (plan + sha256) before any result, run it once,
       ship passers through a PR, report to the user.
 
 ## Backlog (from earlier sessions)
