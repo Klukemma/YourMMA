@@ -17,17 +17,17 @@ Rules that apply to every item (see engine/README.md and nfl/README.md):
 
 ### 1. NFL
 
-- [ ] **1a. Refresh this week's NFL predictions** (nfl.yml `predict`, fresh prices).
-- [ ] **1b. Touchdown picks: each player's last 5 games.** Beside every player in the
+- [x] **1a. Refresh this week's NFL predictions** (nfl.yml `predict`, fresh prices). Done: f0af65c.
+- [x] **1b. Touchdown picks: each player's last 5 games.** Done: 7551a10. Beside every player in the
       touchdown list: his last five games before this one, each with its date, opponent,
       carries, targets, rushing + receiving yards and touchdowns scored. Fewer than five
       shows what exists and says so. Shown in the app (folded) and in `yournfl.html`.
-- [ ] **1c. Each team's last 5 games, per upcoming matchup.** A small table per team:
+- [x] **1c. Each team's last 5 games, per upcoming matchup.** Done: b73ef7a. A small table per team:
       date, opponent, won or lost, the score (points for and against), and whether our
       system had them as the favourite before kickoff, read from the logged predictions
       (`nfl/data/prediction_history.json`). A game our system did not log says "not
       logged" rather than borrowing a number from somewhere else.
-- [ ] **1d. List the NFL system's variables** the way the UFC list was given: what each
+- [x] **1d. List the NFL system's variables** Done: nfl/VARIABLES.md (measured 2026-12-20). the way the UFC list was given: what each
       group is, how many, and how strong each is on its own (measured, not typed).
 
 ### 2. UFC: six candidate variables (only after section 1)
