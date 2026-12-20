@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T16:01:55Z",
+ "generated": "2026-12-20T16:24:36Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -159,7 +159,7 @@
    "underdog": {
     "day": "2026-12-20",
     "kind": "underdog",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -174,7 +174,7 @@
       "price_source": "average price",
       "american": 297,
       "reason": "Soccer: chance 22%, market 24%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": true
      },
@@ -206,8 +206,8 @@
     "first_start": "2026-12-20T14:00:00Z",
     "last_start": "2026-12-20T18:00:00Z",
     "built_at": "2026-12-20T12:27:01Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "dog": {
@@ -457,7 +457,7 @@
       "price_source": "average price",
       "american": -263,
       "reason": "Soccer: chance 68%, the market's (no-vig)",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "OU25",
@@ -1282,26 +1282,14 @@
    ]
   },
   "underdog": {
-   "settled": 19,
+   "settled": 20,
    "won": 5,
-   "units": -1.23,
-   "roi": -0.0647,
-   "implied_roi": -0.1033,
+   "units": -2.23,
+   "roi": -0.1115,
+   "implied_roi": -0.1032,
    "estimated": 0,
-   "pending": 2,
+   "pending": 1,
    "last": [
-    {
-     "day": "2026-11-30",
-     "status": "won",
-     "multiplier": 4.182,
-     "paid": 4.1819999999999995,
-     "profit": 3.1819999999999995,
-     "sports": [
-      "NFL",
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-02",
      "status": "lost",
@@ -1400,6 +1388,18 @@
      "paid": 4.2896,
      "profit": 3.2896,
      "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-20",
+     "status": "lost",
+     "multiplier": 4.3879,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "NFL",
       "Soccer"
      ],
      "estimated": false
