@@ -2,7 +2,12 @@
 
 Public read-only APIs, no key:
   gamma-api  /events/keyset   events with their markets (cursor paging, 100 a page)
-  clob       /prices-history  a token's price series (interval=max, fidelity=1440)
+  data-api   /v2/prices-history  a token's price series (interval=max). The clob
+             endpoint used until Dec 2026 (fidelity=1440, daily) now answers
+             410; v2 gives 12h snapshots for old markets, finer for recent
+             ones. A stamp is the price as of that moment (checked: see
+             studies/spec_a.py). The final point (resolution_seconds 0) is the
+             current/final price, not a snapshot, and is dropped.
 
 Storage under data/polymarket/ (gzipped JSON lines, append-only):
   markets_closed.jsonl.gz      one row per market of every closed event fetched
@@ -251,14 +256,29 @@ def fetch_closed_events(spec: dict, deadline: float) -> list[dict]:
     return rows
 
 
+def parse_history_v2(rows: list[dict]) -> list:
+    """data-api v2 rows -> [[ts, price], ...] ascending, without the final
+    non-snapshot point."""
+    return sorted([int(x["timestamp"]), round(float(x["price"]), 4)] for x in rows
+                  if x.get("resolution_seconds") and x.get("price") is not None)
+
+
 def fetch_history(token: str) -> list:
-    _pace()
-    data = get(f"{config.CLOB_URL}/prices-history",
-               params={"market": token, "interval": "max", "fidelity": 1440}).json()
-    pts = data.get("history") if isinstance(data, dict) else None
-    if pts is None:
-        raise FetchError(f"no history field: {str(data)[:120]}")
-    return sorted([int(x["t"]), round(float(x["p"]), 4)] for x in pts)
+    rows, cursor = [], None
+    for _ in range(50):
+        _pace()
+        params = {"token_id": token, "interval": "max"}
+        if cursor:
+            params["cursor"] = cursor
+        data = get(f"{config.DATA_API_URL}/v2/prices-history", params=params).json()
+        if not isinstance(data, dict) or "data" not in data:
+            raise FetchError(f"no data field: {str(data)[:120]}")
+        rows += data["data"]
+        page = data.get("pagination") or {}
+        cursor = page.get("next_cursor")
+        if not page.get("has_more") or not cursor:
+            break
+    return parse_history_v2(rows)
 
 
 def fetch_histories(markets: list[dict], spec: dict, pct: int, deadline: float) -> dict:

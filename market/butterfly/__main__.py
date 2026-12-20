@@ -2,7 +2,9 @@
 
   fetch prices|macro|fx|filings|news|kraken|all   refresh the data caches (kraken = xStock spreads)
   fetch polymarket [--closed] [--open]     resolved events + price history / open-market spreads
+  fetch studya                             Study A data: Fed/Iran markets + histories, Kraken trades
   study calibration                        Study C: are Polymarket favorites underpriced net of costs?
+  study lag                                Study A: do xStocks keep moving after Polymarket odds jumps?
   backtest [--ticker SPY]                  trend switch vs buy-and-hold, spread charged
   ripple <node> [--shock -1] [--hops 3]    what an event moves, through the dependency map
   nodes                                    list the map's nodes
@@ -112,6 +114,25 @@ def _fetch_polymarket(closed: bool, open_: bool) -> int:
     return rc
 
 
+def _fetch_study_a() -> int:
+    import time as _time
+    from .http import FetchError
+    from .sources import kraken
+    from .studies import lag
+    from .studies.spec_a import SPEC_A
+    deadline = _time.monotonic() + config.POLY_MAX_MINUTES * 60
+    try:
+        for t in SPEC_A["primary_assets"] + SPEC_A["exploratory_assets"]:
+            print(f"kraken trades {t}x: {kraken.update_trades(t, deadline)}", flush=True)
+        markets = lag.collect_markets(SPEC_A, deadline)
+        print(f"study A markets: {len(markets)}", flush=True)
+        print("histories: " + json.dumps(lag.fetch_histories(markets, deadline)), flush=True)
+    except (FetchError, OSError, ValueError) as e:
+        print(f"study A fetch: FAILED {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _pct(x):
     return "n/a" if x is None or pd.isna(x) else f"{x * 100:+.1f}%"
 
@@ -205,12 +226,12 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fetch")
-    f.add_argument("what", choices=["prices", "macro", "fx", "filings", "news", "kraken", "polymarket", "all"])
+    f.add_argument("what", choices=["prices", "macro", "fx", "filings", "news", "kraken", "polymarket", "studya", "all"])
     f.add_argument("--closed", action="store_true", help="polymarket: closed events + their price history")
     f.add_argument("--open", action="store_true", help="polymarket: spread census of open markets")
 
     st = sub.add_parser("study")
-    st.add_argument("name", choices=["calibration"])
+    st.add_argument("name", choices=["calibration", "lag"])
 
     b = sub.add_parser("backtest")
     b.add_argument("--ticker", default="SPY")
@@ -250,8 +271,13 @@ def main(argv=None) -> int:
     if a.cmd == "fetch":
         if a.what == "polymarket":
             return _fetch_polymarket(a.closed or not a.open, a.open or not a.closed)
+        if a.what == "studya":
+            return _fetch_study_a()
         return _fetch(a.what)
     if a.cmd == "study":
+        if a.name == "lag":
+            from .studies.report_a import run_lag
+            return run_lag()
         from .studies.report import run_calibration
         return run_calibration()
     if a.cmd == "backtest":

@@ -35,6 +35,7 @@ REPORTS_DIR = DATA / "reports"
 # Polymarket public read-only APIs (no key).
 GAMMA_URL = "https://gamma-api.polymarket.com"
 CLOB_URL = "https://clob.polymarket.com"
+DATA_API_URL = "https://data-api.polymarket.com"   # price history moved here (clob's returns 410 since Dec 2026)
 POLY_SAMPLE_PCT = int(os.environ.get("POLY_SAMPLE_PCT", "100"))     # deterministic share of events
 POLY_MAX_MINUTES = float(os.environ.get("POLY_MAX_MINUTES", "240"))  # stop fetching and save by then
 POLY_RPS = float(os.environ.get("POLY_RPS", "4"))                    # requests per second

@@ -109,3 +109,56 @@ def daily(ticker: str) -> pd.DataFrame:
     res = _call("OHLC", {**ASSET_CLASS, "pair": pair_for(ticker), "interval": 1440, "since": 0})
     rows = next(v for k, v in res.items() if k != "last")
     return parse_ohlc(rows)
+
+
+# ---------- trade history (for executable entry/exit prices) ----------
+
+TRADE_COLUMNS = ["ts", "price", "volume", "trade_id"]
+
+
+def _trades_path(ticker: str):
+    return config.DATA / "kraken" / "trades" / f"{pair_for(ticker)}.csv.gz"
+
+
+def load_trades(ticker: str) -> pd.DataFrame:
+    p = _trades_path(ticker)
+    if not p.exists():
+        return pd.DataFrame(columns=TRADE_COLUMNS)
+    return pd.read_csv(p)
+
+
+def update_trades(ticker: str, deadline: float | None = None, pause: float = 1.1) -> int:
+    """Download every trade since the pair listed (resumes from the cache).
+    Returns the number of trades cached. Kraken pages 1000 trades a call."""
+    import time
+    pair = pair_for(ticker)
+    old = load_trades(ticker)
+    since = int(float(old["ts"].max()) * 1e9) if len(old) else 0
+    new = []
+    while deadline is None or time.monotonic() < deadline:
+        res = _call("Trades", {**ASSET_CLASS, "pair": pair, "since": since})
+        rows = next(v for k, v in res.items() if k != "last")
+        new += [[float(r[2]), float(r[0]), float(r[1]), int(r[6])] for r in rows]
+        last = int(res["last"])
+        if len(rows) < 1000 or last == since:
+            break
+        since = last
+        time.sleep(pause)
+    df = pd.concat([old, pd.DataFrame(new, columns=TRADE_COLUMNS)], ignore_index=True)
+    df = df.drop_duplicates("trade_id").sort_values("ts")
+    p = _trades_path(ticker)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(p, index=False, compression="gzip")
+    return len(df)
+
+
+def hourly_vwap(trades: pd.DataFrame) -> pd.DataFrame:
+    """Per UTC hour: volume-weighted price and trade count. Index: hour start (UTC)."""
+    if trades.empty:
+        return pd.DataFrame(columns=["vwap", "n"])
+    t = trades.copy()
+    t["hour"] = pd.to_datetime(t["ts"], unit="s", utc=True).dt.floor("h")
+    t["pv"] = t["price"] * t["volume"]
+    g = t.groupby("hour").agg(pv=("pv", "sum"), v=("volume", "sum"), n=("price", "size"))
+    g["vwap"] = g["pv"] / g["v"]
+    return g[["vwap", "n"]]
