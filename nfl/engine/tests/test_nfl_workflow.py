@@ -134,7 +134,7 @@ def test_ncaa_sync_is_a_mode_with_the_full_flag_and_the_token():
     token only for GitHub's API, and its files under nfl/data/ - which the
     Commit step already takes."""
     text = (WF / "nfl.yml").read_text()
-    assert "options: [predict, sync, backtest, ncaa-sync, probe-ncaa, probe-pbp]" in text
+    assert "options: [predict, sync, sync-injuries, backtest, ncaa-sync, probe-ncaa, probe-pbp]" in text
     run = text.split("- name: Run")[1].split("- name:")[0]
     step = run.split('"$MODE" = "ncaa-sync"')[1].split("elif")[0]
     assert "python nfl/engine/ncaa_data.py ${{ inputs.full && '--full' || '' }}" in step
@@ -240,3 +240,11 @@ def test_the_season_and_what_other_engines_spent_on_the_key_fit_it(games):
     others = no.others_spend(no.load())
     busiest = max(m["total"] for m in spend.values())
     assert busiest + max(others.values(), default=0) + no.TD_RESERVE_CREDITS <= no.FREE_TIER_CREDITS, (spend, others)
+
+
+def test_sync_injuries_is_a_mode_that_fetches_only_the_injury_reports():
+    text = (WF / "nfl.yml").read_text()
+    run = text.split("- name: Run")[1].split("- name:")[0]
+    step = run.split('"$MODE" = "sync-injuries"')[1].split("elif")[0]
+    assert "python nfl/engine/nfl_data.py --injuries" in step
+    assert "nfl_approach" not in step and "--full" not in step

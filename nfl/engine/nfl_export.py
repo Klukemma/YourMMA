@@ -151,6 +151,7 @@ def caveats(backtest, td=None, props=None):
                 "Players with little use or no NFL game are listed with a dash instead"
                 + (". For players with " + "; ".join(said) if said else "") + ".")
     out["td_meters"] = TD_METERS_DEFINITION
+    out["td_vs_books"] = TD_VS_BOOKS_DEFINITION
     if props:
         period = [k for k in props if k[:2] == "20"][-1]
         parts = []
@@ -342,6 +343,99 @@ def td_meters(log, lines):
         "list_from": min((k for k, v in sources.items() if "list" in v), default=None),
         "definition": TD_METERS_DEFINITION,
     }
+
+
+# -------------------------------------------------- touchdown picks vs the books
+
+TD_VS_BOOKS_DRAWS = 2000
+TD_VS_BOOKS_SEED = 0
+TD_VS_BOOKS_GROUPS = ("top3", "all", "above_book")
+TD_VS_BOOKS_DEFINITION = (
+    "Our touchdown chance against the books' anytime-TD price, both logged before kickoff and "
+    "graded from the box score. Counted: a listed player with a chance and a price seen before "
+    "kickoff, who played (a bet on a player who does not play is void). Our top 3 is each team's "
+    "three most likely scorers; every priced player is the whole list with a chance; above the "
+    "books' is where our chance was higher than the chance the price implies. 'Books said' is 1 / "
+    "the consensus price, the books' margin left in, so it reads above the books' fair chance. "
+    "Return is the profit per 1 staked on every such pick at the consensus price (est.: a "
+    "bettor's own book pays its own price), with a 95% interval from resampling whole games. "
+    "A return below 0% lost money; an interval that crosses 0% has not shown either way.")
+
+
+def _priced_td(t, kickoff):
+    """(our chance, the books' implied chance, decimal price, scored) for a
+    logged TD pick that counts, else None: a chance, a price seen before
+    kickoff, and played."""
+    price = t.get("price") or {}
+    dec, implied, seen = price.get("decimal"), price.get("implied"), price.get("as_of")
+    if t.get("prob") is None or t.get("scored") is None or implied is None or not dec or dec <= 1:
+        return None
+    try:
+        if not seen or pd.Timestamp(seen) >= kickoff:
+            return None
+    except (TypeError, ValueError):
+        return None
+    return float(t["prob"]), float(implied), float(dec), bool(t["scored"])
+
+
+def td_vs_books_rows(log):
+    """One row per counted pick: game_id, season, week, top3, prob,
+    implied, decimal, scored. Only graded games; a side's whole list when
+    it was logged and graded, else its top three."""
+    rows = []
+    for gid, p in sorted((log.get("picks") or {}).items()):
+        if not p.get("td_graded") or not p.get("kickoff"):
+            continue
+        kickoff = pd.Timestamp(p["kickoff"])
+        for side in ("home", "away"):
+            top = p.get(f"{side}_td") or []
+            top_ids = {t.get("gsis_id") for t in top}
+            full = p.get(f"{side}_td_all") if p.get("td_all_graded") else None
+            for t in (full if full is not None else top):
+                got = _priced_td(t, kickoff)
+                if got:
+                    rows.append({"game_id": gid, "season": int(p["season"]), "week": int(p["week"]),
+                                 "top3": t.get("gsis_id") in top_ids, "prob": got[0],
+                                 "implied": got[1], "decimal": got[2], "scored": got[3]})
+    return pd.DataFrame(rows, columns=["game_id", "season", "week", "top3", "prob", "implied",
+                                       "decimal", "scored"])
+
+
+def _vs_books(rows, draws, seed):
+    n = len(rows)
+    if not n:
+        return {"n": 0, "games": 0}
+    y = rows["scored"].to_numpy(float)
+    prob, implied, dec = (rows[c].to_numpy(float) for c in ("prob", "implied", "decimal"))
+    profit = y * dec - 1.0
+    out = {"n": int(n), "games": int(rows["game_id"].nunique()), "scored": int(y.sum()),
+           "rate": float(y.mean()), "ours": float(prob.mean()), "books": float(implied.mean()),
+           "brier_ours": float(((prob - y) ** 2).mean()),
+           "brier_books": float(((implied - y) ** 2).mean()),
+           "roi": float(profit.mean()), "roi_low": None, "roi_high": None}
+    by_game = pd.DataFrame({"g": rows["game_id"].to_numpy(), "p": profit}).groupby("g")["p"]
+    sums, counts = by_game.sum().to_numpy(), by_game.count().to_numpy()
+    if len(sums) >= 2:
+        rng = np.random.default_rng(seed)
+        pick = rng.integers(0, len(sums), size=(draws, len(sums)))
+        roi = sums[pick].sum(axis=1) / counts[pick].sum(axis=1)
+        out["roi_low"], out["roi_high"] = (float(v) for v in np.percentile(roi, [2.5, 97.5]))
+    return out
+
+
+def td_vs_books(log, draws=TD_VS_BOOKS_DRAWS, seed=TD_VS_BOOKS_SEED):
+    """Our touchdown picks against the books' anytime-TD price, from the
+    live log (TD_VS_BOOKS_DEFINITION): for our top 3, every priced player,
+    and those our chance put above the books', how often they scored, what
+    we said, what the price said, and the flat-stake return with its
+    interval. Weeks are listed so a small sample reads as one."""
+    rows = td_vs_books_rows(log)
+    groups = {"top3": rows[rows["top3"]], "all": rows,
+              "above_book": rows[rows["prob"] > rows["implied"]]}
+    weeks = sorted({(int(s), int(w)) for s, w in zip(rows["season"], rows["week"])})
+    return {"groups": {k: _vs_books(g, draws, seed) for k, g in groups.items()},
+            "weeks": [{"season": s, "week": w} for s, w in weeks],
+            "definition": TD_VS_BOOKS_DEFINITION}
 
 
 def _split(by_team):

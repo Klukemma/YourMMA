@@ -1985,6 +1985,7 @@ function renderRecord(d) {
     <tbody>${cal}</tbody></table></div>`) : "";
 
   const tdLive = tdRecordCard(d.td_meters, (d.caveats || {}).td_meters);
+  const tdBooks = tdBooksCard(d.td_vs_books);
   const weeks = (t.by_week || []).slice(-8).reverse().map((w) =>
     `<li><span><b>${esc(w.season)} week ${esc(w.week)}</b></span>
       <span class="num ${w.correct / w.picks >= 0.5 ? "good" : "warn"}">${esc(w.correct)}-${esc(w.picks - w.correct)}</span></li>`).join("");
@@ -1993,7 +1994,7 @@ function renderRecord(d) {
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against final scores; the backtest replays every season since ${esc(per.dev[0])}.</p></div>
-    ${tiles}${liveNote}${winners}${tierCard}${weekCard}${tdLive}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
+    ${tiles}${liveNote}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
 }
 
 // Which players carry a chance: each usage group, what the model said and
@@ -2033,6 +2034,37 @@ function tdTeamRows(teams, by) {
         <span class="bar" aria-hidden="true"><i style="width:${Math.round(m.rate * 100)}%"></i></span></td>`;
   return sorted.map((t) => `<tr><td><button class="teambtn" type="button" data-td-team="${esc(t.team)}" aria-label="${esc(t.name || t.team)}: players">${teamChip(t.team)}</button></td>
     ${cell(t.top3, "scored")}${cell(t.rest, "no_td")}</tr>`).join("");
+}
+
+// Our touchdown chance against the books' anytime-TD price, both logged
+// before kickoff (nfl_export.td_vs_books): how often each group scored,
+// what we said, what the price said and the flat-stake return, est.
+const TD_BOOKS_ROWS = [["top3", "Our top 3"], ["all", "Every priced player"], ["above_book", "Ours above the books'"]];
+function tdBooksCard(b) {
+  if (!b || !b.groups) return "";
+  const weeks = b.weeks || [];
+  const span = weeks.length
+    ? `${esc(weeks[0].season)} week ${esc(weeks[0].week)}${weeks.length > 1 ? ` to week ${esc(weeks[weeks.length - 1].week)}` : ""} (${esc(weeks.length)} week${weeks.length === 1 ? "" : "s"})`
+    : "";
+  const ret = (x) => (x == null ? "—" : `${signed(x * 100)}%`);
+  const rows = TD_BOOKS_ROWS.map(([k, label]) => {
+    const g = b.groups[k] || {};
+    if (!g.n) return `<tr><td>${label}</td><td class="n" colspan="5"><span class="mini">none graded yet</span></td></tr>`;
+    const iv = g.roi_low == null ? `<span class="mini">no interval: one game</span>`
+      : `<span class="mini">${ret(g.roi_low)} to ${ret(g.roi_high)}</span>`;
+    return `<tr><td>${label}<span class="mini" style="display:block">${esc(g.n)} picks, ${esc(g.games)} games</span></td>
+      <td class="n">${pct(g.rate)}<span class="mini">${esc(g.scored)} scored</span></td>
+      <td class="n">${pct(g.ours)}</td><td class="n">${pct(g.books)}</td>
+      <td class="n"><b class="num">${ret(g.roi)}</b>${EST}${iv}</td></tr>`;
+  }).join("");
+  const none = TD_BOOKS_ROWS.every(([k]) => !(b.groups[k] || {}).n);
+  return `<div class="card" id="td-books"><h2>Touchdown picks against the books</h2>
+    ${none ? `<div class="mini">No graded touchdown pick with a price yet.</div>` : `
+    ${span ? `<div class="mini">Logged before kickoff, ${span}.</div>` : ""}
+    <div class="scroll"><table class="tight"><thead><tr><th>Picks</th><th class="n">Scored</th><th class="n">We said</th><th class="n">Books said</th><th class="n">Return</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`}
+    ${fold(b.definition)}
+  </div>`;
 }
 
 function tdRecordCard(m, definition) {
