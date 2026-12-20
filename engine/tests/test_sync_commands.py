@@ -280,3 +280,46 @@ def test_a_missing_odds_key_warns_rather_than_failing_the_run():
     block = source[source.index('= "predict"'):]
     assert "::warning::" in block[:600]
     assert "exit 1" not in block[:600]
+
+
+def _mode_blocks():
+    """{mode: the lines its `if/elif [ mode = "x" ]` branch runs}, up to the
+    next elif / else / fi of the same chain."""
+    import re
+    lines = WORKFLOW.read_text().splitlines()
+    blocks, current, indent = {}, None, None
+    for line in lines:
+        m = re.match(r'^(\s*)(?:el)?if \[ "\$\{\{ inputs\.mode \}\}" = "([\w-]+)" \]', line)
+        stripped = line.strip()
+        if m:
+            # The dispatch chain comes first; a later step's `if [ mode = x ]`
+            # (predict's commit message, say) is not the mode's branch.
+            current, indent = m.group(2), len(m.group(1))
+            if current in blocks:
+                current = None
+                continue
+            blocks[current] = []
+            continue
+        if current is not None:
+            lead = len(line) - len(line.lstrip())
+            if lead <= indent and stripped and stripped.split()[0] in ("elif", "else", "fi"):
+                current = None
+                continue
+            blocks[current].append(line)
+    return blocks
+
+
+def test_each_exempt_mode_branch_runs_its_own_script_and_no_other_modes():
+    """A branch that loses its `elif` line runs on into the next mode's
+    script. refresh-profiles did exactly that once and re-harvested the
+    fight-night weights nobody asked for."""
+    blocks = _mode_blocks()
+    scripts = {s for s in MODES_RUN_AS_THEIR_OWN_SCRIPT.values() if s}
+    for mode, script in MODES_RUN_AS_THEIR_OWN_SCRIPT.items():
+        if script is None:
+            continue
+        assert mode in blocks, f"mode {mode!r} has no branch of its own in the workflow"
+        body = "\n".join(blocks[mode])
+        assert f"engine/{script}" in body, f"mode {mode!r}'s branch never runs {script}"
+        others = [s for s in scripts if s != script and f"engine/{s}" in body]
+        assert not others, f"mode {mode!r}'s branch also runs {others}"
