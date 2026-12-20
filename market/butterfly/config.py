@@ -41,9 +41,16 @@ POLY_RPS = float(os.environ.get("POLY_RPS", "4"))                    # requests 
 LEDGER_PATH = Path(os.environ.get("BUTTERFLY_LEDGER", DATA / "ledger.jsonl"))
 GRAPH_PATH = Path(os.environ.get("BUTTERFLY_GRAPH", DATA / "graph.json"))
 
-# Kraken builds a 1.0% spread into every xStock purchase price (kraken.com/legal/xstocks).
-# Assumed the same on the way out until measured, so a round trip costs ~2%.
-SPREAD_PER_SIDE = float(os.environ.get("BUTTERFLY_SPREAD", "0.01"))
+# Cost of one buy or one sell, as a fraction of the amount traded. It depends on
+# the route:
+#   Kraken Pro order book: 0.10% taker fee (makers get a 0.02% rebate) plus half
+#     the bid/ask spread. Measured 2026-12-20 on the 18 pairs trading that day:
+#     median full spread 0.03%. 0.15% per side leaves room for thinner names and
+#     slippage until the weekday census (data/kraken/spreads.csv) says otherwise.
+#   App Buy button / convert: a 1% spread built into the price
+#     (kraken.com/legal/xstocks), ~2% round trip. Don't trade this way.
+SPREAD_PER_SIDE = float(os.environ.get("BUTTERFLY_SPREAD", "0.0015"))
+INSTANT_BUY_COST = 0.01
 
 # Benchmark every prediction is measured against.
 BENCHMARK = "SPY"
@@ -57,13 +64,14 @@ SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT") or None
 # (FRED) refuse unfamiliar custom names.
 HTTP_USER_AGENT = os.environ.get("HTTP_USER_AGENT") or None
 
-# Underlying tickers we expect to trade as xStocks. Kraken's list changes;
-# check it before trading a name that is not here (kraken.com xStocks page).
+# Underlying tickers that Kraken lists as xStocks (checked 2026-12-20 against
+# the AssetPairs API; TLT, WMT, COST, BA and DIS are not listed). The list changes.
 UNIVERSE = [
-    "SPY", "QQQ", "GLD", "TLT",
+    "SPY", "QQQ", "IWM", "GLD", "SGOV",          # SGOV: T-bills, the "cash" leg
+    "XLE", "ITA", "GDX",                         # energy, defense, gold miners: event-sensitive
     "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA",
-    "JPM", "XOM", "CVX", "KO", "PG", "WMT", "COST", "UNH", "LLY",
-    "AMD", "INTC", "AVGO", "NFLX", "PFE", "MRK", "BA", "DIS", "MCD", "CRM",
+    "JPM", "XOM", "CVX", "KO", "PG", "UNH", "LLY",
+    "AMD", "INTC", "AVGO", "NFLX", "PFE", "MRK", "MCD", "CRM",
 ]
 
 # Macro series pulled from FRED (fred.stlouisfed.org). Free, no key.

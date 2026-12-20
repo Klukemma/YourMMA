@@ -7,9 +7,10 @@ name: Market research engine
 # runs only start once this file is on the default branch; until then a push
 # to the dev branch (or a manual run) triggers it.
 #
-# Repository secrets: TIINGO_API_KEY (free tiingo.com key) for prices - Yahoo
-# and Stooq refuse scripts - and SEC_USER_AGENT ("Name email"), since SEC
-# refuses requests without a contact. A missing one is reported, not fatal.
+# Prices come from Kraken's xStock candles (no key; history since each xStock
+# listed). Optional repository secrets: TIINGO_API_KEY (free tiingo.com key)
+# for decades of history, and SEC_USER_AGENT ("Name email"), since SEC refuses
+# requests without a contact. A missing one is reported, not fatal.
 
 on:
   workflow_dispatch:
@@ -56,7 +57,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
         run: |
-          for what in prices macro fx news filings; do
+          for what in prices kraken macro fx news filings; do
             python -m butterfly fetch "$what" || echo "::warning::fetch $what had failures"
           done
 

@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from butterfly import config
 from butterfly import backtest as bt
 from butterfly import grader
 from butterfly.graph import Graph
@@ -160,7 +161,7 @@ def test_gate_uses_net_long_calls_and_clusters():
     s = grader.summarize(g)
     assert s["n_long"] == len(g) > 0 and s["n_avoid"] == 0
     first = g.iloc[0]
-    assert first["long_net_abn"] == pytest.approx(first["abnormal"] - 0.02)    # cost not cancelled
+    assert first["long_net_abn"] == pytest.approx(first["abnormal"] - 2 * config.SPREAD_PER_SIDE)    # cost not cancelled
     assert s["gate"]["pass"] is False                                           # too few calls
     assert any("long calls" in r for r in s["gate"]["reasons"])
 
@@ -294,3 +295,37 @@ def test_news_append_dedupes(tmp_path, monkeypatch):
                                           {"url": "u1", "title": "a"}, {"url": "u2"}]}, "energy", "t")
     assert arts[0]["seen"] == "2026-11-17T10:15:00+00:00"
     assert news.append(arts) == 2 and news.append(arts) == 0
+
+
+# --- Kraken xStocks -----------------------------------------------------------
+
+def test_kraken_pair_names():
+    from butterfly.sources import kraken
+    assert kraken.pair_for("spy") == "SPYxUSD"
+    assert kraken.pair_for("BRK.B") == "BRKBxUSD"
+
+
+def test_kraken_ticker_spread_and_one_sided_book():
+    from butterfly.sources import kraken
+    res = {"SPYxUSD": {"a": ["100.10", "1", "1"], "b": ["99.90", "1", "1"], "v": ["1", "10"], "p": ["100", "100"], "t": [1, 7]},
+           "NBISxUSD": {"a": ["0", "0", "0"], "b": ["5", "1", "1"], "v": ["0", "0"], "p": ["0", "0"], "t": [0, 0]}}
+    rows = {r["pair"]: r for r in kraken.parse_ticker(res, {"SPYxUSD": "online", "NBISxUSD": "online"}, "t")}
+    assert rows["SPYxUSD"]["spread_pct"] == pytest.approx(0.2)
+    assert rows["SPYxUSD"]["volume_24h_usd"] == 1000
+    assert rows["NBISxUSD"]["spread_pct"] is None
+    s = kraken.summarize_census(list(rows.values()))
+    assert s["n"] == 1 and s["median_pct"] == pytest.approx(0.2)
+
+
+def test_kraken_daily_drops_weekends_and_empty_candles():
+    from butterfly.sources import kraken
+    day = 86400
+    fri = 1765497600        # 2025-12-12, a Friday, 00:00 UTC
+    rows = [[fri, "1", "1", "1", "10", "10", "5", 3],
+            [fri + day, "10", "10", "10", "11", "11", "1", 2],        # Saturday
+            [fri + 3 * day, "11", "11", "11", "11", "0", "0", 0],     # Monday, no trades
+            [fri + 4 * day, "11", "12", "11", "12", "12", "1", 4]]    # Tuesday
+    df = kraken.parse_ohlc(rows)
+    assert list(df["date"]) == ["2025-12-12", "2025-12-16"]
+    assert list(df["close"]) == [10.0, 12.0]
+    assert set(df["source"]) == {"kraken"}

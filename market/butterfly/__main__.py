@@ -1,6 +1,6 @@
 """Command line.  Run from market/:  python -m butterfly <command>
 
-  fetch prices|macro|fx|filings|news|all   refresh the data caches
+  fetch prices|macro|fx|filings|news|kraken|all   refresh the data caches (kraken = xStock spreads)
   fetch polymarket [--closed] [--open]     resolved events + price history / open-market spreads
   study calibration                        Study C: are Polymarket favorites underpriced net of costs?
   backtest [--ticker SPY]                  trend switch vs buy-and-hold, spread charged
@@ -63,6 +63,17 @@ def _fetch(what: str) -> int:
         if rows:
             config.FILINGS_DIR.mkdir(parents=True, exist_ok=True)
             pd.DataFrame(rows).to_json(config.FILINGS_DIR / "recent.jsonl", orient="records", lines=True)
+    if what in ("kraken", "all"):
+        print("kraken xStock spreads")
+        from .sources import kraken
+
+        def census():
+            s = kraken.summarize_census(kraken.spread_census())
+            if not s["n"]:
+                return "no pair trading right now"
+            return (f"{s['n']} pairs trading; full spread median {s['median_pct']:.3f}%, "
+                    f"p75 {s['p75_pct']:.3f}%, p90 {s['p90_pct']:.3f}%")
+        attempt("census", census)
     if what in ("news", "all"):
         print("news (GDELT)")
         for q in news.QUERIES:
@@ -110,6 +121,12 @@ def _backtest(a) -> int:
     from .sources import macro, prices
     df = prices.load(a.ticker)
     px = df["adj_close"]
+    years = (px.index[-1] - px.index[0]).days / 365.25
+    if years < 5:
+        print(f"{a.ticker}: only {years:.1f} years of prices ({df['source'].iloc[-1]}); a trend backtest "
+              "needs 5+ years (several 5-year blocks). Kraken history starts when the xStock listed; "
+              "long history needs TIINGO_API_KEY.")
+        return 0
     if (df["source"] != "yahoo").any():
         print(f"note: some {a.ticker} rows come from a source whose dividend adjustment is undocumented")
     cash = None
@@ -188,7 +205,7 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fetch")
-    f.add_argument("what", choices=["prices", "macro", "fx", "filings", "news", "polymarket", "all"])
+    f.add_argument("what", choices=["prices", "macro", "fx", "filings", "news", "kraken", "polymarket", "all"])
     f.add_argument("--closed", action="store_true", help="polymarket: closed events + their price history")
     f.add_argument("--open", action="store_true", help="polymarket: spread census of open markets")
 

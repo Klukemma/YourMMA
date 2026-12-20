@@ -4,6 +4,9 @@ Sources, tried in order:
   tiingo  free account key (tiingo.com), dividend- and split-adjusted history
           back to the 1990s. Key from TIINGO_API_KEY; in the cloud dev
           container the network proxy adds it instead.
+  kraken  no key: the xStock token itself on Kraken, daily since it listed
+          (mid-2025). The real tradeable price, but short history and
+          candles close at 00:00 UTC (after-hours), see sources/kraken.py
   yahoo   no key, adjusted - but refuses most scripts now (HTTP 429)
   stooq   no key, adjustment undocumented, so its rows carry source=stooq
 """
@@ -35,6 +38,8 @@ def parse_tiingo(rows: list[dict]) -> pd.DataFrame:
 
 def fetch_tiingo(ticker: str) -> pd.DataFrame:
     key = os.environ.get("TIINGO_API_KEY")
+    if not key and not os.environ.get("TIINGO_VIA_PROXY"):
+        raise FetchError("no TIINGO_API_KEY")
     headers = {"Authorization": f"Token {key}"} if key else None
     # Tiingo writes BRK-B style tickers with a dash
     r = get(f"https://api.tiingo.com/tiingo/daily/{ticker.lower().replace('.', '-')}/prices",
@@ -70,6 +75,11 @@ def parse_stooq_csv(text: str) -> pd.DataFrame:
     return df
 
 
+def fetch_kraken(ticker: str) -> pd.DataFrame:
+    from . import kraken
+    return kraken.daily(ticker)
+
+
 def fetch_stooq(ticker: str) -> pd.DataFrame:
     r = get("https://stooq.com/q/d/l/", params={"s": f"{ticker.lower()}.us", "i": "d"}, tries=1)
     return parse_stooq_csv(r.text)
@@ -79,7 +89,7 @@ def update(ticker: str) -> tuple[int, str]:
     """Refresh one ticker's cache. Returns (rows, source). Raises FetchError when
     every source fails, leaving the cache as it was."""
     errors = []
-    for fetch in (fetch_tiingo, fetch_yahoo, fetch_stooq):
+    for fetch in (fetch_tiingo, fetch_kraken, fetch_yahoo, fetch_stooq):
         try:
             df = fetch(ticker)
         except (FetchError, KeyError, IndexError, TypeError, ValueError) as e:
