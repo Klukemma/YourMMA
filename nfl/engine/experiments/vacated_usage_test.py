@@ -348,7 +348,7 @@ def judge(frame, d, sel, extra=None):
 def td_part(games, lines, listed, shares):
     t0 = time.time()
     _, _, approach, players = ct.load_inputs()
-    base = td.build(games, lines)
+    base = td.build_base(games, lines)   # nfl_td.FEATURES' frame when this ran
     # the copied pass must read every row's own shares exactly as nfl_td does
     m = base[["game_id", "gsis_id", "ew_carry_share", "ew_target_share"]].merge(
         shares, on=["game_id", "gsis_id"], how="left", suffixes=("", "_pass"), validate="one_to_one")

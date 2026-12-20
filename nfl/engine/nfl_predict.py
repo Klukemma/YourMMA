@@ -75,6 +75,7 @@ import nfl_props as nprops
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
 import nfl_td as ntd
+import nfl_vacated as nv
 
 LOG = Path(os.environ.get("NFL_PREDICTIONS_LOG") or (nd.DATA / "prediction_history.json"))
 LOG_SCHEMA = 1
@@ -584,7 +585,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     td_report = ntd.report(td_built[0], ntd.walk_forward(td_built[0]))
     td_live = ntd.fit_live(season, games=games, built=td_built)
     td_ships = ntd.shipped_groups(td_report)
-    props_built = nprops.build_with_state(games, nprops.load_lines())
+    props_built = nprops.build_with_state(games, nprops.load_lines(), listed=td_built[1]["listed"])
     props_report = nprops.report(props_built[0], nprops.walk_forward(props_built[0]))
     props_live = nprops.fit_live(season, games=games, built=props_built)
     news = nnews.load(news_path)
@@ -647,7 +648,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                     td_live, players, row, side, game, market, full_injuries[side], out_now, season,
                     week, ships=td_ships)
                 proj, game[f"{side}_leaders"] = yardage(props_live, players, row, side, game, market,
-                                                        full_injuries[side], out_now, season, week)
+                                                        full_injuries[side], out_now, season, week,
+                                                        td_live=td_live)
                 for p in game[f"{side}_players"]["offense"] + game[f"{side}_td"]:
                     if p.get("gsis_id") in proj:
                         p["proj"] = proj[p["gsis_id"]]
@@ -723,13 +725,16 @@ def touchdown_picks(live, players, row, side, game, market, injuries, off, seaso
     groups (`ships`) is listed with prob None. The team's expected points are the market's (its total and
     spread) when there is a price, else the model's own; players listed Out
     or off the active roster are left out, Doubtful and Questionable ones
-    kept and marked - every probability is conditional on the player playing."""
+    kept and marked - every probability is conditional on the player playing.
+    Those listed Out or Doubtful are also who else is out (listed_out()):
+    their carries and targets are read as going to the others."""
     home = side == "home"
     implied, _against = _implied(game, market, home)
     status, exclude, roster = _who_plays(players, row, side, injuries, off, season, week)
     full = ntd.predict_roster(live, row[side], implied, home, exclude=exclude, roster=roster,
                               bettable=_bettable(players, row, side, season, week),
-                              playoff=row["game_type"] != "REG", ships=ships)
+                              playoff=row["game_type"] != "REG", ships=ships, game_id=row["game_id"],
+                              out_ids=listed_out(injuries))
     entries = [{"gsis_id": p["gsis_id"], "name": p["name"], "position": p["position"],
                 "prob": p["prob"], "tds_season": p["tds_season"], "games_season": p["games_season"],
                 "status": status.get(p["gsis_id"], "active")} for p in full]
@@ -888,6 +893,12 @@ def _implied(game, market, home):
     return ntd.implied_points(total, spread, home), ntd.implied_points(total, spread, not home)
 
 
+def listed_out(injuries):
+    """The gsis ids a side's injury report lists Out or Doubtful: who else
+    is out, as the touchdown and yards models read it (nfl_vacated)."""
+    return [i["gsis_id"] for i in injuries if i.get("gsis_id") and i.get("status") in nv.OUT_STATUSES]
+
+
 def _who_plays(players, row, side, injuries, off, season, week):
     """({gsis: injury status}, ids not playing, the active roster or None)."""
     status = {i["gsis_id"]: i["status"].lower() for i in injuries if i.get("gsis_id")}
@@ -934,10 +945,12 @@ def _bettable(players, row, side, season, week):
     return list(zip(rows["gsis_id"], rows["full_name"], rows["position"]))
 
 
-def yardage(live, players, row, side, game, market, injuries, off, season, week):
+def yardage(live, players, row, side, game, market, injuries, off, season, week, td_live=None):
     """Every likely player's projected (median) yards for a game still to
     come, if he plays: {gsis: {pass_yds, rush_yds, rec_yds}}, and the
-    team's projected leaders - passer, rusher, receiver."""
+    team's projected leaders - passer, rusher, receiver. Who else is out is
+    read through `td_live`'s state (nfl_td.listed_for()); None reads no
+    one out."""
     home = side == "home"
     implied_for, implied_against = _implied(game, market, home)
     status, exclude, roster = _who_plays(players, row, side, injuries, off, season, week)
@@ -945,7 +958,9 @@ def yardage(live, players, row, side, game, market, injuries, off, season, week)
     named = (game.get(f"{side}_qb") or {}).get("name")
     proj = nprops.project_team(live, row[side], implied_for, implied_against, home, exclude=exclude,
                                roster=roster, playoff=row["game_type"] != "REG", starter=starter,
-                               starter_name=named)
+                               starter_name=named,
+                               listed=None if td_live is None else ntd.listed_for(
+                                   td_live, row["game_id"], row[side], listed_out(injuries)))
     by_id = {p["gsis_id"]: {k: p[k] for k in ("pass_yds", "rush_yds", "rec_yds")} for p in proj}
     leaders = {}
     for key, word in (("pass_yds", "passing"), ("rush_yds", "rushing"), ("rec_yds", "receiving")):

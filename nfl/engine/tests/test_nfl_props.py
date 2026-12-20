@@ -9,8 +9,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import nfl_data as nd
 import nfl_features as nf
 import nfl_props as npp
+import nfl_td as nt
+import nfl_vacated as nv
 
 SEASON, WEEK = 2023, 9    # Thursday, a Frankfurt morning game, the 1pm slate, Sunday and Monday night
 
@@ -254,15 +257,23 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
     sub = full[(full["season"] < SEASON) | (full["kickoff"] == kickoff)]
     backtest = pd.concat([npp.walk_forward(sub, start=SEASON, end=SEASON, kinds=(npp.MODEL[s],), stats=(s,))[[s]]
                           for s in npp.YARDS], axis=1)
+    # Who else is out, read live as nfl_predict reads it: nfl_td's state with
+    # the same games still to play, and the week's injury report.
+    outs = nv.out_lists(nd.load_injuries())
+    td_live = nt.TdLive(SEASON, None, nt.build_base_with_state(g, nt.load_lines(), outs=outs)[1])
     matched = {s: 0 for s in npp.YARDS}
+    with_out = 0
     for game in g[g["kickoff"] == kickoff].itertuples():
         for team, home in ((game.home, True), (game.away, False)):
             rows = full[(full["game_id"] == game.game_id) & (full["team"] == team)]
             expected = backtest.loc[rows.index].set_index(rows["gsis_id"])
             position = dict(zip(rows["gsis_id"], rows["position"]))
+            listed = nt.listed_for(td_live, game.game_id, team, outs.get((SEASON, WEEK, team), []))
+            with_out += int(len(listed) > 0)
             got = npp.project_team(live, team, npp.implied_points(game.total_line, game.spread_line, home),
                                    npp.implied_points(game.total_line, game.spread_line, not home), home,
-                                   roster=rows["gsis_id"], playoff=game.game_type != "REG", min_usage=0.0)
+                                   roster=rows["gsis_id"], playoff=game.game_type != "REG", min_usage=0.0,
+                                   listed=listed)
             for c in got:
                 if c["position"] != position[c["gsis_id"]]:   # a player relisted this week reads his new position
                     continue
@@ -271,6 +282,7 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
                         assert c[key] == pytest.approx(expected.loc[c["gsis_id"], s], abs=1e-9), (c, s)
                         matched[s] += 1
     assert matched["pass"] >= 10 and matched["rush"] > 80 and matched["rec"] > 100, matched
+    assert with_out >= 3
 
 
 

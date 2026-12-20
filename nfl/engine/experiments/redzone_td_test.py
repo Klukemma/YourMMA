@@ -165,7 +165,7 @@ def choose(results):
 def run():
     t0 = time.time()
     games, lines, approach, players = ct.load_inputs()
-    base = td.build(games, lines)
+    base = td.build_base(games, lines)   # nfl_td.FEATURES' frame when this ran
     f = ct.build(games, lines, approach, players, ct.CHOSEN, base=base)
     preds = ct.walk_forward(f, ["base", *CANDIDATES], start=POOLED[0], end=POOLED[1])
     shipped = td.walk_forward(base, start=POOLED[0], end=POOLED[1], kinds=("logistic",))

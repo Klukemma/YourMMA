@@ -79,7 +79,7 @@ def test_a_listed_player_counts_his_shares_weighted_by_games_missed():
     g3 = listed[listed["game_id"] == "g3"].set_index("gsis_id")
     assert g3.loc["rb1", "k"] == 1 and g3.loc["rb1", "car"] == pytest.approx(0.75 * 15 / 20)
     # the copied pass reads every snapped row's shares as nfl_td's frame does
-    frame = td.build(_games(), _lines())
+    frame = td.build_base(_games(), _lines())
     m = frame.merge(shares, on=["game_id", "gsis_id"], suffixes=("", "_pass"))
     assert len(m) == len(frame)
     assert np.allclose(m["ew_carry_share"], m["ew_carry_share_pass"], atol=1e-12)
@@ -95,7 +95,7 @@ def test_a_game_never_reaches_its_own_features():
 
 def test_the_columns_leave_a_listed_player_out_of_his_own_sums():
     listed, _ = vt.vacated(_games(), _lines(), OUTS)
-    f = vt.add_vacated(td.build(_games(), _lines()), listed, "td")
+    f = vt.add_vacated(td.build_base(_games(), _lines()), listed, "td")
     row = f[f["game_id"] == "g2"].set_index("gsis_id")
     rb1 = listed[(listed["game_id"] == "g2") & (listed["gsis_id"] == "rb1")].iloc[0]
     wr1 = listed[(listed["game_id"] == "g2") & (listed["gsis_id"] == "wr1")].iloc[0]
@@ -110,7 +110,7 @@ def test_the_columns_leave_a_listed_player_out_of_his_own_sums():
     adj_t = min(1.0, row.loc["rb2", "ew_target_share"] / max(1 - row.loc["rb2", "vac_tgt"], vt.MIN_DENOM))
     want = row.loc["rb2", "implied"] / 7 * (0.34 * adj + 0.66 * adj_t)
     assert row.loc["rb2", "xtd_vac"] == pytest.approx(want)
-    y = vt.add_vacated(td.build(_games(), _lines()), listed, "yards").set_index(["game_id", "gsis_id"])
+    y = vt.add_vacated(td.build_base(_games(), _lines()), listed, "yards").set_index(["game_id", "gsis_id"])
     assert y.loc[("g2", "rb2"), "x_rush_vac"] == pytest.approx(row.loc["rb2", "implied"] * adj)
 
 

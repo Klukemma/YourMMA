@@ -6,8 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import nfl_coach as nc
+import nfl_data as nd
 import nfl_features as nf
 import nfl_td as nt
+import nfl_vacated as nv
 
 SEASON, WEEK = 2023, 9    # Thursday, a Frankfurt morning game, the 1pm slate, Sunday and Monday night
 
@@ -274,16 +277,41 @@ def test_live_reads_what_the_backtest_read(td_built, hidden):
     kickoff = _kickoffs(full)["busiest"]
     g, built = hidden(kickoff)
     live = nt.fit_live(SEASON, games=g, built=built)
-    matched = 0
+    outs = nv.out_lists(nd.load_injuries())
+    matched = with_out = 0
     for game in g[g["kickoff"] == kickoff].itertuples():
         for team, home in ((game.home, True), (game.away, False)):
             rows = full[(full["game_id"] == game.game_id) & (full["team"] == team)]
             expected = dict(zip(rows["gsis_id"], live.model.predict(rows)))
             position = dict(zip(rows["gsis_id"], rows["position"]))
+            out_ids = outs.get((SEASON, WEEK, team), [])
             got = nt.predict_team(live, team, nt.implied_points(game.total_line, game.spread_line, home),
-                                  home, roster=rows["gsis_id"], min_usage=0.0)
+                                  home, roster=rows["gsis_id"], min_usage=0.0, game_id=game.game_id,
+                                  out_ids=out_ids)
             for c in got:
                 if c["position"] == position[c["gsis_id"]]:   # a player relisted this week reads his new position
                     assert c["prob"] == pytest.approx(expected[c["gsis_id"]], abs=1e-12)
                     matched += 1
+            with_out += int((rows["vac_car"] + rows["vac_tgt"] > 0).any())
     assert matched > 100
+    assert with_out >= 3          # the out list was read, not only empty ones'
+
+
+def test_who_else_is_out_moves_a_teammate_and_never_himself(td_built, live):
+    team = _a_team_that_has_played(td_built[0], live.season)
+    picks = nt.predict_team(live, team, 24.0, home=True)
+    star = next(c for c in picks if c["position"] == "WR")
+    mate = next(c for c in picks if c["position"] == "WR" and c["gsis_id"] != star["gsis_id"])
+    gid = nt.next_game(live, team)
+    listed = nt.listed_for(live, gid, team, [star["gsis_id"], "00-NOBODY"])
+    assert list(listed["gsis_id"]) == [star["gsis_id"]] and listed["k"].iloc[0] >= 0
+    # Doubtful and still in the list: his own chance reads no one out.
+    out = nt.predict_team(live, team, 24.0, home=True, game_id=gid, out_ids=[star["gsis_id"]])
+    by = {c["gsis_id"]: c["prob"] for c in out}
+    assert by[star["gsis_id"]] == pytest.approx(star["prob"], abs=1e-12)
+    assert by[mate["gsis_id"]] > mate["prob"]
+
+
+def test_the_shipped_columns_are_the_tested_ones():
+    assert nt.FEATURES == nt.BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD
+    assert len(set(nt.FEATURES)) == len(nt.FEATURES)

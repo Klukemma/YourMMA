@@ -15,6 +15,7 @@ import pytest
 import nfl_data as nd
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
+import nfl_td as nt
 
 from conftest import ENGINE
 
@@ -240,9 +241,17 @@ def test_the_runner_refreshes_the_v2_history_like_v1s_and_never_chooses():
 
 
 @pytest.mark.snapshot
-def test_the_shipped_constants_are_what_choose_gives_on_the_committed_data():
+def test_the_shipped_constants_are_what_choose_gives_on_the_committed_data(monkeypatch):
     """--choose replayed on the committed snapshot: the pair nfl_sgp2.py
-    holds - and the same with 2020 on dropped, or its results scrambled."""
+    holds - and the same with 2020 on dropped, or its results scrambled.
+    The pair was chosen (CHOSEN_ON) with the touchdown model before its
+    coach and who-is-out columns shipped (2026-12-20), so it is replayed on
+    that model: nfl_td.build_base and BASE_FEATURES. On the model that
+    replaced it the same DEV rule picks CONFIDENT 0.70, TD_FLOOR 0.40, a near
+    tie on DEV (45.0% of 458 SMALL tickets won against the pair's 44.5% of
+    452); the pair is kept, as chosen once."""
+    monkeypatch.setattr(nt, "build", nt.build_base)
+    monkeypatch.setattr(nt, "FEATURES", nt.BASE_FEATURES)
     data = bk2.bk.inputs()
     recs, _ = bk2.records(data["games"], data["blend"], data["td_rows"], data["prices"])
     pair = (sgp2.CONFIDENT, sgp2.TD_FLOOR)

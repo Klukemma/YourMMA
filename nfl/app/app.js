@@ -636,8 +636,9 @@ function injuryList(code, list, total) {
 
 // ---------------------------------------------------------------- players
 
-// Key players, touchdown chances and news - shown, not applied: none of it
-// moves the pick except the starting quarterback.
+// Key players, touchdown chances and news - none of it moves the pick except
+// the starting quarterback. Teammates listed Out or Doubtful do move the
+// touchdown chances and yards (nfl_vacated).
 const AVAIL_WORD = { out: "Out", doubtful: "Doubtful", questionable: "Questionable", active: "" };
 
 // "Most valuable player" reads as the league award; this is the team's own.
@@ -1475,7 +1476,7 @@ function gameRow(g, d) {
         <dl class="kv"><dt>${esc(g.away)}</dt><dd>${qbText(g.away_qb)}</dd><dt>${esc(g.home)}</dt><dd>${qbText(g.home_qb)}</dd></dl></div>
       ${qbAlert}
       ${(g.alerts || []).length > 2 ? g.alerts.slice(2).map(alertLine).join("") : ""}
-      ${DESK.sub(`Injury report · ${injured ? `${injured} listed` : "none listed"} · shown, not applied`,
+      ${DESK.sub(`Injury report · ${injured ? `${injured} listed` : "none listed"} · the pick reads only the quarterback; touchdown chances and yards count who is Out or Doubtful`,
         `<div class="two">${injuryList(g.away, g.away_injuries, g.away_injuries_total)}${injuryList(g.home, g.home_injuries, g.home_injuries_total)}</div>`)}
       ${DESK.sub(`Player news · ${(g.news || []).length} · shown, not applied`, newsList(g.news))}
       ${DESK.sub("Most valuable players", kp && `<div class="two">${kp}</div>`)}
@@ -2147,7 +2148,7 @@ function legend(tiers) {
       ? `; picks in each band won STRONG ${rate("STRONG")}, SOLID ${rate("SOLID")}, LEAN ${rate("LEAN")}, TOSS-UP ${rate("TOSS-UP")} of backtest games`
       : "; Record shows how often each band has won"}.</dd>
     <dt><span class="tag warn">NE QB Questionable</span></dt><dd>The starting quarterback is uncertain or replaced.</dd>
-    <dt><span class="tag bad">top player Out</span></dt><dd>A key player is out: shown, not applied.</dd>
+    <dt><span class="tag bad">top player Out</span></dt><dd>A key player is out. The pick does not read it; his teammates' touchdown chances and yards count him when the injury report lists him Out or Doubtful.</dd>
     <dt><span class="last5"><span class="res w">7</span><span class="res l">3</span></span></dt><dd>The last five games, newest first; the number is the margin.</dd>
     <dt><b>Elo</b></dt><dd>A rating that moves after every game by how surprising the result was.</dd>
     <dt><b>EPA</b></dt><dd>Expected points added per play: what a play was worth above an average one.</dd>
@@ -2216,8 +2217,10 @@ const METHOD_HTML = `
     </ul></div>
   <div class="card"><h2>What it does not do</h2>
     <ul class="plain">
-      <li>Injuries other than the quarterback are shown, not applied. Nothing soft moves a number until it has
-        been measured to.</li>
+      <li>Injuries other than the quarterback do not move the pick. Touchdown chances and yards count the
+        carries and targets of teammates listed Out or Doubtful, measured before it was switched on. Players
+        on injured reserve are not on the report and are not counted. Nothing soft moves a number until it
+        has been measured to.</li>
       <li>Weather is left out: the schedule records it after the game, and a forecast was never stored.</li>
       <li>No game is labelled a bet. Backing the model against the closing price lost money in 2016-2025.</li>
     </ul></div>
