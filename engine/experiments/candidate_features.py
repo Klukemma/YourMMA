@@ -234,6 +234,23 @@ to run if it moves.
     The registered run passes the archive as read (8,807 rows, its default
     RangeIndex) and calls columns() a second time on the rows dated before
     2025-01-01, whose index is a subset of it.
+  * The registered run, once, 2026-12-20 (candidate_features.json,
+    candidate_features_rows.csv.gz): 2,088 held-out fights, 1,005 priced,
+    157 s. A1-A4 and ALL (A1-A4) all FAIL rule (a): no arm's model-only log
+    loss interval lies below zero, and every point estimate is slightly
+    worse than the baseline. VERDICT: ship nothing. The numbers are in the
+    result file; engine/README.md carries the table.
+  * A5 was NOT run: "contract not met". candidate_debut.columns() returns
+    the paired differences (pre_*_diff) beside the r_/b_ columns, which the
+    contract above (r_/b_ pairs only; the runner forms the differences)
+    refuses. The two agents were briefed with different wordings of the
+    same contract, the module's author with the differences included. It
+    is a briefing error, not a property of the data. A5 is measured in a
+    test of its own, registered before it ran: candidate_debut_test.py.
+  * A6 was NOT run: blocked. fighter_profile.profile reads the infobox key
+    'fightingoutof' where the field is 'fighting_out_of', so 9 of 2,664
+    profiles hold a home base. Fixing it needs a re-harvest; PLAN.md
+    carries it.
 
     python engine/experiments/candidate_features.py
 """
