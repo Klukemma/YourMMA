@@ -31,7 +31,8 @@ python -m butterfly grade                  # score every closed prediction
 
 | Module | Job |
 |---|---|
-| `sources/prices.py` | Daily dividend-adjusted prices from Tiingo (free key), with Yahoo / Stooq fallbacks that mostly refuse scripts now |
+| `sources/prices.py` | Daily prices: Tiingo (free key, decades) if set, else the xStock's own Kraken candles (since it listed, mid-2025) |
+| `sources/kraken.py` | Kraken public data: xStock pairs, live bid/ask census, daily candles, full trade history |
 | `sources/macro.py` | FRED: yields, T-bills, oil, gas, dollar, VIX, credit spreads, breakevens. ECB FX rates via Frankfurter |
 | `sources/sec.py` | EDGAR: each company's 10-K / 10-Q / 8-K with exact acceptance times; filing text; Risk Factors and Business sections |
 | `sources/news.py` | GDELT world news for standing themes (shipping, energy, rates, trade, chips, weather, FX), de-duplicated and time-stamped |
@@ -52,8 +53,9 @@ python -m butterfly grade                  # score every closed prediction
 4. **Accuracy isn't edge.** A call is graded on return relative to SPY, and the
    whole set must beat two free baselines on the same windows: *always long* and
    *21-day momentum*. Long calls are also scored as real xStocks trades, net of
-   the 1% spread each way. The MMA engine taught this lesson: 57–63% hit rates
-   that still lost money.
+   the cost each way (`SPREAD_PER_SIDE`, 0.15%: Kraken Pro taker fee 0.10%
+   plus spread; see *Costs*). The MMA engine taught this lesson: 57–63% hit
+   rates that still lost money.
 5. **AI models know the past.** Any model reasoning about old news already knows
    what happened next, so historical "tests" of the reasoning are contaminated.
    The ledger only counts predictions made live, going forward.
@@ -85,16 +87,20 @@ a staged plan, each stage with a pre-set kill rule:
    +1.2c in 2023 to mid-2025 and -0.4c after, and the confidence interval
    includes zero both times. Expected on $200: about -$16/yr at today's
    spreads, before Polymarket's new taker fees. Not a strategy.
-2. **Study A - do stocks react late to probability jumps?** (needs prices).
-   Break-even first: a stock trade needs |move per unit probability x jump|
-   of about 5% to clear the 2% round trip, so only single names with
-   idiosyncratic exposure can qualify. Kill test pre-registered in the plan.
+2. **Study A - do xStocks keep moving after a probability jump?** Spec frozen
+   in `butterfly/studies/spec_a.py` (critiqued once before freezing). Fed-cut
+   and US-Iran escalation markets drive SPYx / QQQx / GLDx. Entry and exit
+   use real Kraken trade prices an hour after the odds are known. The bar is
+   beating the 0.3% round trip *and* simply holding on the same days. Report:
+   `data/reports/study_a_lag.md`.
 3. **Study B - risk filter.** Delay new purchases before scheduled
    high-variance events. Deferred until A has data.
 
 ```bash
 python -m butterfly fetch polymarket            # closed events + history, open-market spreads
-python -m butterfly study calibration           # writes the report
+python -m butterfly study calibration           # Study C report
+python -m butterfly fetch studya                # Fed/Iran markets + Kraken trades
+python -m butterfly study lag                   # Study A report
 ```
 
 `POLY_SAMPLE_PCT` (deterministic share of events), `POLY_MAX_MINUTES` and
@@ -102,12 +108,25 @@ python -m butterfly study calibration           # writes the report
 fetch what is new. `.github/workflows/polymarket.yml` runs the same thing on
 GitHub Actions (manual trigger, once the file is on the default branch).
 
+## Costs
+
+How you buy matters more than anything this engine predicts:
+
+| Route | Per buy or sell | Round trip |
+|---|---|---|
+| Kraken **Pro** order book (taker) | 0.10% fee + ~0.02% half-spread (median full spread 0.03%, Dec 2026) | ~0.25-0.3% |
+| Kraken Pro, limit order that rests on the book (maker) | -0.02% (a rebate) + waiting risk | ~0% |
+| Kraken app **Buy** button / convert | ~1% spread built into the price | ~2% |
+
+The engine assumes 0.15% per side. `python -m butterfly fetch kraken` appends
+a live spread census to `data/kraken/spreads.csv` on every run.
+
 ## Gates
 
 | Stage | Pass to move on |
 |---|---|
 | Backtest | Trend switch beats buy-and-hold after the spread in most 5-year blocks and most windows (6–12 months), not one lucky setting. Otherwise: buy and hold |
-| Ledger | 150+ graded live predictions; mean signed abnormal return beats both baselines; long calls positive after 2% round-trip; confidence calibrated |
+| Ledger | 150+ graded live predictions; mean signed abnormal return beats both baselines; long calls positive after the round trip; confidence calibrated |
 | Paper | 2–3 months of a pretend $200 account tracking the backtest / ledger |
 | Live | Real money only after all of the above |
 
@@ -116,10 +135,11 @@ GitHub Actions (manual trigger, once the file is on the default branch).
 | Source | Dev container | GitHub Actions | Needs |
 |---|---|---|---|
 | FRED macro, ECB FX | yes | yes | nothing |
-| Tiingo prices | yes, once the key is saved as a network secret | yes | `TIINGO_API_KEY` (free account) |
+| Kraken xStock prices, spreads, trades | yes | yes | nothing |
+| Tiingo prices (optional, long history) | no | yes, with the secret | `TIINGO_API_KEY` (free account) |
 | SEC EDGAR | yes | yes | `SEC_USER_AGENT` = your name and a contact email |
 | GDELT news | no (refused) | yes | nothing |
-| Polymarket (Gamma, CLOB) | yes | yes | nothing |
+| Polymarket (Gamma, data-api) | yes | yes | nothing |
 
 `.github/workflows/market.yml` runs the whole loop on GitHub Actions on every push
 to the dev branch (and, once merged to the default branch, every weekday after
