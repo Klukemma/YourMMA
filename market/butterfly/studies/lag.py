@@ -67,7 +67,8 @@ def fetch_histories(markets: list[dict], deadline: float | None = None) -> dict:
     deadline = deadline or time.monotonic() + 3 * 3600
     path = STUDY_DIR / "history.jsonl.gz"
     done = {r["token"] for r in pm.read_gz(path)}
-    todo = [m["token"] for m in markets if m["token"] not in done]
+    # closed markets never change; open ones are fetched again (later rows win on load)
+    todo = [m["token"] for m in markets if m["token"] not in done or not m.get("closed")]
     buf, failed = [], 0
     for tok in todo:
         if time.monotonic() >= deadline:
@@ -290,6 +291,18 @@ def verdict(disc: pd.DataFrame, conf: pd.DataFrame, spec: dict = SPEC_A) -> dict
             "confirmation_excess_vs_long": ex, "confirmation_drop_best_cluster_mean": drop}
 
 
+def forward_verdict(fw: pd.DataFrame, spec: dict = SPEC_A) -> dict:
+    s, ex = stats(fw, "net"), stats(fw, "excess_vs_long")
+    drop = drop_best_cluster_mean(fw)
+    checks = {"forward lower95 > 0": s.get("n", 0) > 0 and s["lower95"] > 0,
+              "forward lower90 of excess vs always-long > 0": ex.get("n", 0) > 0 and ex["lower90"] > 0,
+              "forward mean > 0 without best cluster": drop is not None and drop > 0}
+    enough = s.get("n", 0) >= spec["min_confirmation_days"] and s.get("clusters", 0) >= spec["min_confirmation_clusters"]
+    v = "PASS" if all(checks.values()) and enough else ("INCONCLUSIVE" if not enough else "FAIL")
+    return {"verdict": v, "from": spec["forward_from"], "checks": checks, "enough_data": enough,
+            "stats": s, "excess_vs_long": ex, "drop_best_cluster_mean": drop}
+
+
 def learned_signs(index: pd.DataFrame, rets: dict, assets: list[str], split: pd.Timestamp,
                   spec: dict = SPEC_A) -> dict:
     """Sign of the discovery-period correlation between each family index and
@@ -310,8 +323,8 @@ def run(spec: dict = SPEC_A) -> dict:
     markets = load_markets()
     hist = load_histories()
     spy = kraken.daily("SPY")                   # calendar: weekdays with a SPYx candle
-    days = [pd.Timestamp(d) for d in sorted(spy["date"])
-            if spec["window"][0] <= d <= spec["window"][1] and pd.Timestamp(d).dayofweek < 5]
+    days = [pd.Timestamp(d) for d in sorted(spy["date"])      # through today: the forward holdout
+            if spec["window"][0] <= d and pd.Timestamp(d).dayofweek < 5]
     index = daily_index(markets, hist, days, spec)
     assets = spec["primary_assets"] + spec["exploratory_assets"]
     horizons = [spec["horizon_days"]] + spec["exploratory_horizons"]
@@ -319,10 +332,16 @@ def run(spec: dict = SPEC_A) -> dict:
     split = pd.Timestamp(spec["split_date"])
     sc = scores(index, {a: spec["asset_signs"][a] for a in assets}, spec)
 
+    end = pd.Timestamp(spec["window"][1])
+    fwd_from = pd.Timestamp(spec["forward_from"])
+
     def halves(df):
         if df.empty:
             return df, df
-        return df[df["day"] <= split], df[df["day"] > split]
+        return df[df["day"] <= split], df[(df["day"] > split) & (df["day"] <= end)]
+
+    def forward(df):
+        return df[df["day"] >= fwd_from] if not df.empty else df
 
     prim = spec["primary_assets"]
     obs = observations(sc, rets, prim, spec["z_threshold"], spec["horizon_days"], spec)
@@ -334,7 +353,8 @@ def run(spec: dict = SPEC_A) -> dict:
                     "last_day": str(days[-1].date()) if days else None,
                     "days_with_events": {f: int((index[f + "_events"] > 0).sum()) for f in spec["families"]},
                     "trades": {a: int(len(kraken.load_trades(a))) for a in assets}},
-           "primary": verdict(disc, conf, spec)}
+           "primary": verdict(disc, conf, spec),
+           "forward": forward_verdict(forward(obs), spec)}
     for name, col in (("always_long", "long_net"), ("momentum", "mom_net"), ("flipped", "flip_net")):
         out.setdefault("baselines", {})[name] = {"discovery": stats(disc, col), "confirmation": stats(conf, col)}
     pl = observations(sc, rets, prim, spec["z_threshold"], spec["horizon_days"], spec, lag=2)

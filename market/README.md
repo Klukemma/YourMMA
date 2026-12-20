@@ -93,6 +93,11 @@ a staged plan, each stage with a pre-set kill rule:
    use real Kraken trade prices an hour after the odds are known. The bar is
    beating the 0.3% round trip *and* simply holding on the same days. Report:
    `data/reports/study_a_lag.md`.
+   **Result (2026-12-20): INCONCLUSIVE.** Only 12 signal days had a real
+   tradeable price, because xStocks hardly traded overnight before ~Sept
+   2026. Those 12 days: -0.36% (discovery) and +0.55% (confirmation) a
+   trade, and neither is distinguishable from zero. A forward holdout
+   (same rules, from 2026-12-21) needs about a year of days. Re-run then.
 3. **Study B - risk filter.** Delay new purchases before scheduled
    high-variance events. Deferred until A has data.
 

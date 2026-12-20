@@ -40,6 +40,16 @@ def render(r: dict) -> str:
     if not p["enough_data"]:
         L.append(f"- not enough confirmation data (need {SPEC_A['min_confirmation_days']} days and "
                  f"{SPEC_A['min_confirmation_clusters']} clusters)")
+    f = r.get("forward")
+    if f:
+        L += ["", f"## Forward holdout (signal days from {f['from']}): **{f['verdict']}**", "",
+              "Same rules, on days that did not exist when the result above was seen.", "",
+              "| period | signal days | clusters | mean net | 90% CI |", "|---|---:|---:|---:|---|",
+              _line("forward", f["stats"]), ""]
+        if not f["enough_data"]:
+            L.append(f"Needs {SPEC_A['min_confirmation_days']} signal days in {SPEC_A['min_confirmation_clusters']}+ "
+                     "two-week blocks. With ~8% of days triggering that is roughly a year: re-run "
+                     "`fetch studya` and `study lag` then.")
     L += ["", "## Baselines on the same days (confirmation unless noted)", "",
           "| strategy | days | clusters | mean net | 90% CI |", "|---|---:|---:|---:|---|",
           _line("signal (above)", p["confirmation"])]

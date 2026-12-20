@@ -29,6 +29,14 @@ Direction: up means "buy". Down means "sell and buy back next day" for someone
 who holds the xStock (spot xStocks can't be shorted here). The arithmetic is
 the same, so both count.
 
+Change log (rules never changed after data arrived):
+  2026-12-20 v2 result: INCONCLUSIVE. Only 12 signal days had executable
+    prices, because xStocks barely traded at 01:00-04:00 UTC before
+    ~Sept 2026 (since then, 90%+ of days have prices). Added a FORWARD
+    holdout: the same rules, on signal days from 2026-12-21, judged
+    on their own. No other change. Re-run the study later; both APIs keep
+    history.
+
 The author's training data runs to mid-2026, so the discovery period is
 within what the author may know. The rules are mechanical and were written
 from question text only, and the confirmation period runs past that knowledge.
@@ -38,6 +46,10 @@ SPEC_A = {
     "version": 2,
     "window": ("2025-08-14", "2026-12-18"),     # SPYx listed 2025-08-14
     "split_date": "2026-03-31",                 # signal day d <= split: discovery; after: confirmation
+    "forward_from": "2026-12-21",               # forward holdout (added after the v2 result, rules unchanged)
+    "forward_pass_rule": ["forward one-sided 95% lower bound of mean net > 0",
+                          "forward 90% lower bound of (net - always-long-net) > 0",
+                          "forward mean net > 0 without its best cluster"],
     # --- markets --------------------------------------------------------------
     "tags": ["economy", "fed", "tariffs", "geopolitics", "politics", "business", "world", "finance",
              "trade-war", "inflation", "oil"],
