@@ -162,11 +162,11 @@
     "season": 2025
    },
    {
-    "accuracy": 0.679426,
-    "games": 209,
-    "log_loss": 0.600397,
-    "market_accuracy": 0.679426,
-    "market_log_loss": 0.601799,
+    "accuracy": 0.680952,
+    "games": 210,
+    "log_loss": 0.599949,
+    "market_accuracy": 0.680952,
+    "market_log_loss": 0.601252,
     "season": 2026
    }
   ],
@@ -510,7 +510,7 @@
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
  "data_through": "2026-12-19",
- "generated": "2026-12-20T04:18:43Z",
+ "generated": "2026-12-20T12:25:19Z",
  "props": {
   "2014-2019": {
    "pass": {
@@ -1777,18 +1777,18 @@
    },
    {
     "rest": {
-     "n": 19,
-     "no_td": 15,
-     "rate": 0.789474
+     "n": 57,
+     "no_td": 47,
+     "rate": 0.824561
     },
     "rest_from": [
      "list"
     ],
     "season": 2026,
     "top3": {
-     "n": 6,
-     "rate": 0.333333,
-     "scored": 2
+     "n": 18,
+     "rate": 0.388889,
+     "scored": 7
     },
     "week": 15
    }
@@ -1800,14 +1800,14 @@
   ],
   "overall": {
    "rest": {
-    "n": 2206,
-    "no_td": 1974,
-    "rate": 0.894832
+    "n": 2244,
+    "no_td": 2006,
+    "rate": 0.893939
    },
    "top3": {
-    "n": 686,
-    "rate": 0.374636,
-    "scored": 257
+    "n": 698,
+    "rate": 0.375358,
+    "scored": 262
    }
   },
   "pending": 0,
@@ -2697,8 +2697,8 @@
     },
     "team": "BUF",
     "top3": {
-     "n": 7,
-     "rate": 1.0,
+     "n": 8,
+     "rate": 0.875,
      "scored": 7
     }
    },
@@ -2713,8 +2713,8 @@
     },
     "team": "BUF",
     "top3": {
-     "n": 7,
-     "rate": 0.428571,
+     "n": 8,
+     "rate": 0.375,
      "scored": 3
     }
    },
@@ -2729,9 +2729,9 @@
     },
     "team": "BUF",
     "top3": {
-     "n": 6,
-     "rate": 0.5,
-     "scored": 3
+     "n": 7,
+     "rate": 0.571429,
+     "scored": 4
     }
    },
    {
@@ -2739,9 +2739,9 @@
     "name": "Keon Coleman",
     "position": "WR",
     "rest": {
-     "n": 5,
+     "n": 6,
      "no_td": 5,
-     "rate": 1.0
+     "rate": 0.833333
     },
     "team": "BUF",
     "top3": {
@@ -2755,8 +2755,8 @@
     "name": "Dawson Knox",
     "position": "TE",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "BUF",
@@ -2771,8 +2771,8 @@
     "name": "Greg Dortch",
     "position": "WR",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "BUF",
@@ -2787,9 +2787,73 @@
     "name": "Jackson Hawes",
     "position": "TE",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
+    },
+    "team": "BUF",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0037261",
+    "name": "Khalil Shakir",
+    "position": "WR",
+    "rest": {
+     "n": 8,
+     "no_td": 5,
+     "rate": 0.625
+    },
+    "team": "BUF",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0039875",
+    "name": "Ray Davis",
+    "position": "RB",
+    "rest": {
+     "n": 8,
+     "no_td": 8,
+     "rate": 1.0
+    },
+    "team": "BUF",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0035537",
+    "name": "Ty Johnson",
+    "position": "RB",
+    "rest": {
+     "n": 8,
+     "no_td": 8,
+     "rate": 1.0
+    },
+    "team": "BUF",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0038933",
+    "name": "Dalton Kincaid",
+    "position": "TE",
+    "rest": {
+     "n": 7,
+     "no_td": 5,
+     "rate": 0.714286
     },
     "team": "BUF",
     "top3": {
@@ -2815,61 +2879,13 @@
     }
    },
    {
-    "gsis_id": "00-0037261",
-    "name": "Khalil Shakir",
+    "gsis_id": "00-0038679",
+    "name": "Tyrell Shavers",
     "position": "WR",
     "rest": {
-     "n": 7,
-     "no_td": 5,
-     "rate": 0.714286
-    },
-    "team": "BUF",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0039875",
-    "name": "Ray Davis",
-    "position": "RB",
-    "rest": {
-     "n": 7,
-     "no_td": 7,
-     "rate": 1.0
-    },
-    "team": "BUF",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0035537",
-    "name": "Ty Johnson",
-    "position": "RB",
-    "rest": {
-     "n": 7,
-     "no_td": 7,
-     "rate": 1.0
-    },
-    "team": "BUF",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0038933",
-    "name": "Dalton Kincaid",
-    "position": "TE",
-    "rest": {
-     "n": 6,
+     "n": 5,
      "no_td": 4,
-     "rate": 0.666667
+     "rate": 0.8
     },
     "team": "BUF",
     "top3": {
@@ -2886,22 +2902,6 @@
      "n": 4,
      "no_td": 4,
      "rate": 1.0
-    },
-    "team": "BUF",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0038679",
-    "name": "Tyrell Shavers",
-    "position": "WR",
-    "rest": {
-     "n": 4,
-     "no_td": 3,
-     "rate": 0.75
     },
     "team": "BUF",
     "top3": {
@@ -3225,9 +3225,25 @@
     },
     "team": "CHI",
     "top3": {
-     "n": 6,
-     "rate": 0.666667,
-     "scored": 4
+     "n": 7,
+     "rate": 0.714286,
+     "scored": 5
+    }
+   },
+   {
+    "gsis_id": "00-0040236",
+    "name": "Kyle Monangai",
+    "position": "RB",
+    "rest": {
+     "n": 0,
+     "no_td": 0,
+     "rate": null
+    },
+    "team": "CHI",
+    "top3": {
+     "n": 5,
+     "rate": 0.6,
+     "scored": 3
     }
    },
    {
@@ -3247,29 +3263,13 @@
     }
    },
    {
-    "gsis_id": "00-0040236",
-    "name": "Kyle Monangai",
-    "position": "RB",
-    "rest": {
-     "n": 0,
-     "no_td": 0,
-     "rate": null
-    },
-    "team": "CHI",
-    "top3": {
-     "n": 4,
-     "rate": 0.5,
-     "scored": 2
-    }
-   },
-   {
     "gsis_id": "00-0040735",
     "name": "Luther Burden",
     "position": "WR",
     "rest": {
-     "n": 4,
+     "n": 5,
      "no_td": 2,
-     "rate": 0.5
+     "rate": 0.4
     },
     "team": "CHI",
     "top3": {
@@ -3289,8 +3289,8 @@
     },
     "team": "CHI",
     "top3": {
-     "n": 2,
-     "rate": 0.5,
+     "n": 3,
+     "rate": 0.333333,
      "scored": 1
     }
    },
@@ -3299,9 +3299,9 @@
     "name": "Caleb Williams",
     "position": "QB",
     "rest": {
-     "n": 7,
+     "n": 8,
      "no_td": 7,
-     "rate": 1.0
+     "rate": 0.875
     },
     "team": "CHI",
     "top3": {
@@ -3315,8 +3315,8 @@
     "name": "Jahdae Walker",
     "position": "WR",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "CHI",
@@ -3331,9 +3331,9 @@
     "name": "Kalif Raymond",
     "position": "WR",
     "rest": {
-     "n": 7,
-     "no_td": 6,
-     "rate": 0.857143
+     "n": 8,
+     "no_td": 7,
+     "rate": 0.875
     },
     "team": "CHI",
     "top3": {
@@ -3347,8 +3347,8 @@
     "name": "Sam Roush",
     "position": "TE",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "CHI",
@@ -3363,9 +3363,9 @@
     "name": "Zavion Thomas",
     "position": "WR",
     "rest": {
-     "n": 7,
-     "no_td": 6,
-     "rate": 0.857143
+     "n": 8,
+     "no_td": 7,
+     "rate": 0.875
     },
     "team": "CHI",
     "top3": {
@@ -3379,8 +3379,8 @@
     "name": "Roschon Johnson",
     "position": "RB",
     "rest": {
-     "n": 5,
-     "no_td": 5,
+     "n": 6,
+     "no_td": 6,
      "rate": 1.0
     },
     "team": "CHI",
@@ -3425,6 +3425,22 @@
    {
     "gsis_id": "00-0036290",
     "name": "Cole Kmet",
+    "position": "TE",
+    "rest": {
+     "n": 1,
+     "no_td": 1,
+     "rate": 1.0
+    },
+    "team": "CHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0039843",
+    "name": "Qadir Ismail",
     "position": "TE",
     "rest": {
      "n": 1,
@@ -8651,9 +8667,25 @@
     },
     "team": "PHI",
     "top3": {
-     "n": 7,
-     "rate": 0.714286,
+     "n": 8,
+     "rate": 0.625,
      "scored": 5
+    }
+   },
+   {
+    "gsis_id": "00-0040867",
+    "name": "Makai Lemon",
+    "position": "WR",
+    "rest": {
+     "n": 3,
+     "no_td": 1,
+     "rate": 0.333333
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 5,
+     "rate": 0.0,
+     "scored": 0
     }
    },
    {
@@ -8673,22 +8705,6 @@
     }
    },
    {
-    "gsis_id": "00-0040867",
-    "name": "Makai Lemon",
-    "position": "WR",
-    "rest": {
-     "n": 3,
-     "no_td": 1,
-     "rate": 0.333333
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 4,
-     "rate": 0.0,
-     "scored": 0
-    }
-   },
-   {
     "gsis_id": "00-0036912",
     "name": "DeVonta Smith",
     "position": "WR",
@@ -8699,9 +8715,9 @@
     },
     "team": "PHI",
     "top3": {
-     "n": 4,
-     "rate": 0.5,
-     "scored": 2
+     "n": 5,
+     "rate": 0.6,
+     "scored": 3
     }
    },
    {
@@ -8721,6 +8737,38 @@
     }
    },
    {
+    "gsis_id": "00-0036980",
+    "name": "Elijah Moore",
+    "position": "WR",
+    "rest": {
+     "n": 8,
+     "no_td": 8,
+     "rate": 1.0
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0033246",
+    "name": "Johnny Mundt",
+    "position": "TE",
+    "rest": {
+     "n": 8,
+     "no_td": 8,
+     "rate": 1.0
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
     "gsis_id": "00-0040024",
     "name": "Darius Cooper",
     "position": "WR",
@@ -8737,44 +8785,12 @@
     }
    },
    {
-    "gsis_id": "00-0036980",
-    "name": "Elijah Moore",
-    "position": "WR",
-    "rest": {
-     "n": 7,
-     "no_td": 7,
-     "rate": 1.0
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0033246",
-    "name": "Johnny Mundt",
-    "position": "TE",
-    "rest": {
-     "n": 7,
-     "no_td": 7,
-     "rate": 1.0
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
     "gsis_id": "00-0041483",
     "name": "Eli Stowers",
     "position": "TE",
     "rest": {
-     "n": 6,
-     "no_td": 6,
+     "n": 7,
+     "no_td": 7,
      "rate": 1.0
     },
     "team": "PHI",
@@ -8789,8 +8805,8 @@
     "name": "Grant Calcaterra",
     "position": "TE",
     "rest": {
-     "n": 5,
-     "no_td": 5,
+     "n": 6,
+     "no_td": 6,
      "rate": 1.0
     },
     "team": "PHI",
@@ -8805,9 +8821,9 @@
     "name": "Joe Milton III",
     "position": "QB",
     "rest": {
-     "n": 5,
+     "n": 6,
      "no_td": 4,
-     "rate": 0.8
+     "rate": 0.666667
     },
     "team": "PHI",
     "top3": {
@@ -8821,8 +8837,24 @@
     "name": "Britain Covey",
     "position": "WR",
     "rest": {
-     "n": 4,
-     "no_td": 4,
+     "n": 5,
+     "no_td": 5,
+     "rate": 1.0
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0030061",
+    "name": "Zach Ertz",
+    "position": "TE",
+    "rest": {
+     "n": 5,
+     "no_td": 5,
      "rate": 1.0
     },
     "team": "PHI",
@@ -8849,9 +8881,25 @@
     }
    },
    {
-    "gsis_id": "00-0030061",
-    "name": "Zach Ertz",
-    "position": "TE",
+    "gsis_id": "00-0038400",
+    "name": "Tanner McKee",
+    "position": "QB",
+    "rest": {
+     "n": 4,
+     "no_td": 4,
+     "rate": 1.0
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0039746",
+    "name": "Will Shipley",
+    "position": "RB",
     "rest": {
      "n": 4,
      "no_td": 4,
@@ -8881,44 +8929,44 @@
     }
    },
    {
-    "gsis_id": "00-0038400",
-    "name": "Tanner McKee",
-    "position": "QB",
-    "rest": {
-     "n": 3,
-     "no_td": 3,
-     "rate": 1.0
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0039746",
-    "name": "Will Shipley",
-    "position": "RB",
-    "rest": {
-     "n": 3,
-     "no_td": 3,
-     "rate": 1.0
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
     "gsis_id": "00-0036567",
     "name": "Elijah Mitchell",
     "position": "RB",
     "rest": {
      "n": 2,
      "no_td": 2,
+     "rate": 1.0
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0038092",
+    "name": "Erik Ezukanma",
+    "position": "WR",
+    "rest": {
+     "n": 1,
+     "no_td": 1,
+     "rate": 1.0
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0038555",
+    "name": "Tank Bigsby",
+    "position": "RB",
+    "rest": {
+     "n": 1,
+     "no_td": 1,
      "rate": 1.0
     },
     "team": "PHI",
@@ -9243,9 +9291,9 @@
     },
     "team": "SEA",
     "top3": {
-     "n": 7,
-     "rate": 0.714286,
-     "scored": 5
+     "n": 8,
+     "rate": 0.75,
+     "scored": 6
     }
    },
    {
@@ -9259,25 +9307,9 @@
     },
     "team": "SEA",
     "top3": {
-     "n": 6,
-     "rate": 0.333333,
+     "n": 7,
+     "rate": 0.285714,
      "scored": 2
-    }
-   },
-   {
-    "gsis_id": "00-0039793",
-    "name": "AJ Barner",
-    "position": "TE",
-    "rest": {
-     "n": 5,
-     "no_td": 3,
-     "rate": 0.6
-    },
-    "team": "SEA",
-    "top3": {
-     "n": 2,
-     "rate": 0.0,
-     "scored": 0
     }
    },
    {
@@ -9291,18 +9323,34 @@
     },
     "team": "SEA",
     "top3": {
-     "n": 2,
-     "rate": 0.5,
+     "n": 3,
+     "rate": 0.333333,
      "scored": 1
+    }
+   },
+   {
+    "gsis_id": "00-0039793",
+    "name": "AJ Barner",
+    "position": "TE",
+    "rest": {
+     "n": 6,
+     "no_td": 4,
+     "rate": 0.666667
+    },
+    "team": "SEA",
+    "top3": {
+     "n": 2,
+     "rate": 0.0,
+     "scored": 0
     }
    },
    {
     "gsis_id": "00-0038488",
     "name": "Brady Russell",
-    "position": "RB",
+    "position": "FB",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9317,9 +9365,9 @@
     "name": "Cooper Kupp",
     "position": "WR",
     "rest": {
-     "n": 7,
+     "n": 8,
      "no_td": 3,
-     "rate": 0.428571
+     "rate": 0.375
     },
     "team": "SEA",
     "top3": {
@@ -9333,8 +9381,8 @@
     "name": "Eric Saubert",
     "position": "TE",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9349,8 +9397,8 @@
     "name": "Nick Kallerup",
     "position": "TE",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9365,8 +9413,8 @@
     "name": "Tory Horton",
     "position": "WR",
     "rest": {
-     "n": 7,
-     "no_td": 7,
+     "n": 8,
+     "no_td": 8,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9381,8 +9429,8 @@
     "name": "Irvin Charles",
     "position": "WR",
     "rest": {
-     "n": 5,
-     "no_td": 5,
+     "n": 6,
+     "no_td": 6,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9397,8 +9445,8 @@
     "name": "Rashid Shaheed",
     "position": "WR",
     "rest": {
-     "n": 5,
-     "no_td": 5,
+     "n": 6,
+     "no_td": 6,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9413,8 +9461,24 @@
     "name": "Sam Darnold",
     "position": "QB",
     "rest": {
-     "n": 5,
-     "no_td": 5,
+     "n": 6,
+     "no_td": 6,
+     "rate": 1.0
+    },
+    "team": "SEA",
+    "top3": {
+     "n": 0,
+     "rate": null,
+     "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0037745",
+    "name": "Velus Jones Jr.",
+    "position": "RB",
+    "rest": {
+     "n": 4,
+     "no_td": 4,
      "rate": 1.0
     },
     "team": "SEA",
@@ -9448,22 +9512,6 @@
      "n": 3,
      "no_td": 2,
      "rate": 0.666667
-    },
-    "team": "SEA",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0037745",
-    "name": "Velus Jones Jr.",
-    "position": "RB",
-    "rest": {
-     "n": 3,
-     "no_td": 3,
-     "rate": 1.0
     },
     "team": "SEA",
     "top3": {
@@ -10651,6 +10699,20 @@
     }
    },
    {
+    "name": "Buffalo Bills",
+    "rest": {
+     "n": 81,
+     "no_td": 72,
+     "rate": 0.888889
+    },
+    "team": "BUF",
+    "top3": {
+     "n": 24,
+     "rate": 0.583333,
+     "scored": 14
+    }
+   },
+   {
     "name": "Cincinnati Bengals",
     "rest": {
      "n": 81,
@@ -10735,6 +10797,34 @@
     }
    },
    {
+    "name": "Philadelphia Eagles",
+    "rest": {
+     "n": 74,
+     "no_td": 69,
+     "rate": 0.932432
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 24,
+     "rate": 0.375,
+     "scored": 9
+    }
+   },
+   {
+    "name": "Seattle Seahawks",
+    "rest": {
+     "n": 78,
+     "no_td": 70,
+     "rate": 0.897436
+    },
+    "team": "SEA",
+    "top3": {
+     "n": 20,
+     "rate": 0.45,
+     "scored": 9
+    }
+   },
+   {
     "name": "Miami Dolphins",
     "rest": {
      "n": 74,
@@ -10777,20 +10867,6 @@
     }
    },
    {
-    "name": "Buffalo Bills",
-    "rest": {
-     "n": 72,
-     "no_td": 65,
-     "rate": 0.902778
-    },
-    "team": "BUF",
-    "top3": {
-     "n": 21,
-     "rate": 0.619048,
-     "scored": 13
-    }
-   },
-   {
     "name": "New York Giants",
     "rest": {
      "n": 72,
@@ -10829,6 +10905,20 @@
     "top3": {
      "n": 23,
      "rate": 0.521739,
+     "scored": 12
+    }
+   },
+   {
+    "name": "Chicago Bears",
+    "rest": {
+     "n": 67,
+     "no_td": 58,
+     "rate": 0.865672
+    },
+    "team": "CHI",
+    "top3": {
+     "n": 22,
+     "rate": 0.545455,
      "scored": 12
     }
    },
@@ -10945,20 +11035,6 @@
     }
    },
    {
-    "name": "Seattle Seahawks",
-    "rest": {
-     "n": 68,
-     "no_td": 61,
-     "rate": 0.897059
-    },
-    "team": "SEA",
-    "top3": {
-     "n": 17,
-     "rate": 0.470588,
-     "scored": 8
-    }
-   },
-   {
     "name": "Cleveland Browns",
     "rest": {
      "n": 63,
@@ -10984,20 +11060,6 @@
      "n": 20,
      "rate": 0.2,
      "scored": 4
-    }
-   },
-   {
-    "name": "Philadelphia Eagles",
-    "rest": {
-     "n": 63,
-     "no_td": 59,
-     "rate": 0.936508
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 21,
-     "rate": 0.380952,
-     "scored": 8
     }
    },
    {
@@ -11057,20 +11119,6 @@
     }
    },
    {
-    "name": "Chicago Bears",
-    "rest": {
-     "n": 59,
-     "no_td": 52,
-     "rate": 0.881356
-    },
-    "team": "CHI",
-    "top3": {
-     "n": 19,
-     "rate": 0.526316,
-     "scored": 10
-    }
-   },
-   {
     "name": "Tennessee Titans",
     "rest": {
      "n": 56,
@@ -11087,16 +11135,16 @@
   ]
  },
  "track_record": {
-  "accuracy": 0.72093,
+  "accuracy": 0.723077,
   "ats": {
-   "correct": 60,
-   "picks": 127
+   "correct": 61,
+   "picks": 128
   },
   "basis": "one pick per game, the last one logged before kickoff",
   "by_season": [
    {
-    "correct": 93,
-    "picks": 129,
+    "correct": 94,
+    "picks": 130,
     "season": 2026
    }
   ],
@@ -11156,28 +11204,28 @@
     "week": 14
    },
    {
-    "correct": 2,
-    "picks": 2,
+    "correct": 3,
+    "picks": 3,
     "season": 2026,
     "week": 15
    }
   ],
-  "correct": 93,
-  "graded": 129,
-  "log_loss": 0.5688,
+  "correct": 94,
+  "graded": 130,
+  "log_loss": 0.568368,
   "logged": 143,
-  "pending": 14,
+  "pending": 13,
   "td": {
-   "picks": 686,
-   "scored": 257
+   "picks": 698,
+   "scored": 262
   },
   "totals": {
    "correct": 61,
-   "picks": 129
+   "picks": 130
   },
   "yards": {
-   "over": 369,
-   "picks": 678
+   "over": 377,
+   "picks": 690
   }
  },
  "trained_on": 6484
