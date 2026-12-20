@@ -46,6 +46,31 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in wind_totals_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Run once, 2026-12-20 (plan sha256 re-checked: 9fac8aa71917). Result in
+  wind_totals_test.json.
+
+  VERDICT: FAIL. DEV chose W = 18 (73 of 119, 61.3%). On CONFIRM it won 40
+  of 73 (54.8%); the Wilson lower bound 0.452 is below 0.5238. Nothing ships
+  and no forecasts are stored on this test's account.
+
+  Reported, never a pass: the lower thresholds held up better on CONFIRM
+  (W = 10: 348 of 603, 57.7%, lower bound 0.544; W = 12: 237 of 408, 58.1%,
+  lower bound 0.540; return at the closing under price +11.9% and +12.4%).
+  They were not the registered rule, and choosing them now would be choosing
+  after the result. The wind's direction was also seen in this period before
+  the plan (r -0.084), so this is not a blind confirmation. And it is the
+  recorded game wind, not a forecast: an upper bound. At most it is a
+  hypothesis for a new test on forecasts stored before kickoff.
+
+  Cold (temp <= 25F) changed sides: the under won 22 of 66 on DEV (33%) and
+  36 of 62 on CONFIRM (58%). No rule.
+
+  A correction to the plan's description (it changes no rule; the rows are
+  as defined): wind is recorded on 93-100% of outdoor games with a closing
+  total in most seasons, not "3 in 4" and "about half". The gaps are 2022
+  (54%), 2023 (79%) and 2026 so far (30%, 12 bets at W = 10). The earlier
+  figure was taken over a different set of games.
+
     python nfl/engine/experiments/wind_totals_test.py
 """
 

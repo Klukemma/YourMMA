@@ -65,7 +65,7 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 - [ ] **3c. Who else is out.** Keep nflverse injury reports from 2009 (not just 2025-26);
       build vacated targets and carries (teammates listed out); pre-registered test for the
       TD and yards models; ship only if it passes.
-- [ ] **3d. Wind and weather for totals.** Pre-registered test of a totals rule using the
+- [x] **3d. Wind and weather for totals.** TESTED (d060d67, run once): FAILS. DEV chose wind >= 18 mph; on 2016-25 the under won 40 of 73, lower bound 0.452 < 0.524. Lower thresholds did better on 2016-25 (reported only, not the rule); at most a hypothesis for a new test on stored forecasts. Nothing ships. Original note: Pre-registered test of a totals rule using the
       recorded game weather (an upper bound: live would need forecasts). The wind
       correlation with (total - closing total) was already seen, so state that the test is
       not blind to its direction. If it passes: store forecasts point-in-time going forward
