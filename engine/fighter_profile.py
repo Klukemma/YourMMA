@@ -183,6 +183,21 @@ def ranks(value):
     return out
 
 
+def fighting_out_of(box):
+    """Where the fighter trains, as the infobox states it.
+
+    Template:Infobox martial artist names the field `fighting_out_of`, and
+    infobox() keys it that way. The first harvest read only `fightingoutof`,
+    a spelling almost no article uses, so 9 of 2,664 profiles held a home
+    base, all of them from `residence`. Both spellings are read, then
+    `residence`, in that order."""
+    for key in ("fighting_out_of", "fightingoutof", "residence"):
+        text = _plain(_strip_refs(box.get(key, "")))
+        if text:
+            return text
+    return ""
+
+
 def profile(wikitext):
     """The camp-and-credentials part of a fighter's infobox."""
     box = infobox(wikitext)
@@ -193,8 +208,7 @@ def profile(wikitext):
         "affiliations": affiliations(team),
         "trainers": people(trainer),
         "ranks": ranks(box.get("rank", "")),
-        "fighting_out_of": _plain(_strip_refs(box.get("fightingoutof", "")
-                                              or box.get("residence", ""))),
+        "fighting_out_of": fighting_out_of(box),
         "style": _plain(_strip_refs(box.get("style", ""))),
         "years_active": _plain(_strip_refs(box.get("years_active", "")
                                            or box.get("yearsactive", ""))),

@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ENGINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ENGINE))
 
@@ -68,3 +70,27 @@ def test_ranks_keep_belt_art_and_lineage():
 def test_no_infobox_is_an_empty_profile():
     got = fp.profile("Just prose about a fighter.")
     assert got["affiliations"] == [] and got["trainers"] == []
+
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "wiki"
+
+
+@pytest.mark.parametrize("page, home", [
+    ("Jon_Jones", "Albuquerque, New Mexico, U.S."),
+    ("Gilbert_Burns", "Boca Raton, Florida, U.S."),
+    ("Mateusz_Gamrot", "Poznań, Greater Poland, Poland"),
+])
+def test_the_real_infobox_field_fighting_out_of_is_read(page, home):
+    text = (FIXTURES / f"{page}.wiki").read_text()
+    assert "fighting_out_of" in fp.infobox(text)
+    assert fp.profile(text)["fighting_out_of"] == home
+
+
+def test_fighting_out_of_prefers_the_template_field_then_the_old_spelling_then_residence():
+    assert fp.fighting_out_of({"fighting_out_of": "[[Denver]], Colorado",
+                               "fightingoutof": "Elsewhere",
+                               "residence": "Home"}) == "Denver, Colorado"
+    assert fp.fighting_out_of({"fighting_out_of": "", "fightingoutof": "Elsewhere",
+                               "residence": "Home"}) == "Elsewhere"
+    assert fp.fighting_out_of({"residence": "Home<ref>x</ref>"}) == "Home"
+    assert fp.fighting_out_of({}) == ""
