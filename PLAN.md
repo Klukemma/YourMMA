@@ -52,6 +52,25 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
 - [x] **2g. Pre-register the test** Registered: e693286 (sha256 48ebc2d3...); runner f801d98. Run once on 2026-12-20 (c45829d): A1-A4 and ALL fail rule (a). A5 could not run there (contract mismatch), so it got its own registered test (c36499c, sha256 d0005876...), run once: it fails rule (a) too. A6 blocked. Ship nothing; table in engine/README.md. (plan + sha256) before any result, run it once,
       ship passers through a PR, report to the user.
 
+## NFL improvements (requested 2026-12-20, after the UFC work), in this order
+
+- [ ] **3a. Save anytime-TD prices every week.** Fetch the books' anytime-TD odds for the
+      week's games when predict runs (the-odds-api, ODDS_API_KEY secret, costs credits),
+      append them point-in-time (fetched_at) to an NFL data file, and commit them. Purpose:
+      a record to judge, later, whether the TD picks would have made money. Show the book's
+      no-vig chance beside ours only if marked as the book's.
+- [ ] **3b. Red-zone and goal-to-go usage in the TD model.** Re-test coach_td's red-zone
+      candidate as a pre-registered test (plan + sha256 pushed before running; DEV 2014-19,
+      CONFIRM 2020-25, run once). Ship into nfl_td.py only if it passes.
+- [ ] **3c. Who else is out.** Keep nflverse injury reports from 2009 (not just 2025-26);
+      build vacated targets and carries (teammates listed out); pre-registered test for the
+      TD and yards models; ship only if it passes.
+- [ ] **3d. Wind and weather for totals.** Pre-registered test of a totals rule using the
+      recorded game weather (an upper bound: live would need forecasts). The wind
+      correlation with (total - closing total) was already seen, so state that the test is
+      not blind to its direction. If it passes: store forecasts point-in-time going forward
+      and confirm on them before anything ships.
+
 ## Backlog (from earlier sessions)
 
 - [x] UFC A6 (home and travel): fix fighter_profile.py's infobox key ('fighting_out_of'),
