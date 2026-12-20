@@ -59,6 +59,21 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in redzone_td_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered d2ccf08, 2026-12-20T16:38:43Z (sha256 7899f6b38a74...),
+    committed and pushed before the run.
+  * The run, once, 2026-12-20 (redzone_td_test.json): 46,350 player-games in
+    1,903 games, 2020-2026 (5,125 of them in 2026). The baseline equalled the
+    shipped model on every row (gap 0.0).
+  * BOTH candidates pass. Log loss per player-game, candidate minus baseline
+    (0.39445): player_rz -0.00014 pooled (bound -0.000003), 2026 -0.00038;
+    coach -0.00035 pooled (SE 0.00013, bound -0.00006), 2026 -0.00050.
+    VERDICT: coach ships, the lower pooled mean.
+  * The gain is small: about 0.1% of the log loss. Each team-game's top
+    three scored 35.2% of the time against 35.0%. It is largest for running
+    backs, quarterbacks and fullbacks and nil for receivers, as a goal-line
+    coach effect should be. One season of seven (2025) was worse.
+  * Shipping is a separate change (nfl_td live), as the plan says.
+
     python nfl/engine/experiments/redzone_td_test.py
 """
 

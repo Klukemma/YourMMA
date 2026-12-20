@@ -59,7 +59,7 @@ ones that pass ship; the rest are recorded with their numbers in engine/README.m
       append them point-in-time (fetched_at) to an NFL data file, and commit them. Purpose:
       a record to judge, later, whether the TD picks would have made money. Show the book's
       no-vig chance beside ours only if marked as the book's.
-- [ ] **3b. Red-zone and goal-to-go usage in the TD model.** Re-test coach_td's red-zone
+- [ ] **3b. Red-zone and goal-to-go usage in the TD model.** TESTED (d2ccf08, run once): both candidates pass, the coach set ships (-0.00035 log loss pooled 2020-26, -0.00050 in 2026). STILL TO DO: integrate COACH_FEATURES into nfl_td live (with 3c if it passes), checked to reproduce the test's features and 2026 predictions. Original note: Re-test coach_td's red-zone
       candidate as a pre-registered test (plan + sha256 pushed before running; DEV 2014-19,
       CONFIRM 2020-25, run once). Ship into nfl_td.py only if it passes.
 - [ ] **3c. Who else is out.** Keep nflverse injury reports from 2009 (not just 2025-26);
