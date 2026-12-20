@@ -495,22 +495,23 @@
   }
  },
  "caveats": {
-  "injuries": "Injury report from the league's official practice reports via nflverse: shown, not applied. The model reads only who starts at quarterback.",
+  "injuries": "Injury report from the league's official practice reports via nflverse. The pick reads only who starts at quarterback. The touchdown chances and projected yards count the carries and targets of teammates listed Out or Doubtful; players on injured reserve are not on the report and are not counted.",
   "lines": "Model line and model total are the model's own numbers beside the market's. Taking the model's side against the closing spread won 49.8% of 2016-2025 games and against the total 50.1%; -110 needs 52.4% to break even.",
   "model": "The pick is the model blended with the betting market. The market is hard to beat in the NFL: across 2016-2025 the blend picked 66.4% of winners against the closing favourite's 66.6%, and betting the model where it disagreed with the price lost money. Treat a pick as an opinion with a measured hit rate, not an edge.",
   "news": "Headlines from public NFL news feeds that name one of the two teams or their players, published before kickoff. Shown, not applied.",
   "players": "Most valuable on offence is ranked by expected points added (EPA) this season - the points a player's plays added above an average play in the same situation; defenders by sacks, takeaways, passes defended and tackles for loss. A listed player who is out or doubtful - or the most valuable player questionable - is flagged at the top of the game, from the official injury report and the weekly roster. Shown, not applied: only the starting quarterback moves the pick.",
-  "props": "Projected yards are the middle of what the player's recent usage and his team's expected points point to, if he plays. In 2020-2025: passing 56 yards off on average (his own average: 67); rushing 18 yards off on average (his own average: 18); receiving 18 yards off on average (his own average: 20). Players went over about half the time, as a middle number should. Shown, not applied.",
+  "props": "Projected yards are the middle of what the player's recent usage and his team's expected points point to - and, for rushing and receiving, the carries and targets of teammates listed Out or Doubtful - if he plays. In 2020-2025: passing 56 yards off on average (his own average: 67); rushing 17 yards off on average (his own average: 18); receiving 18 yards off on average (his own average: 20). Players went over about half the time, as a middle number should. Shown, not applied.",
   "qb": "The quarterback the model assumes is the one the schedule projects to start. If the injury report says he is out, the number above does not know yet.",
-  "td": "Chance of a rushing or receiving touchdown, if he plays - from his recent carries, targets and snaps and his team's expected points from the betting line. In 2020-2025 each team's most likely scorer scored 43.5% of the time (the model said 41.0%). Measured, and shown, not applied.",
-  "td_list": "Every active QB, RB, FB, WR and TE is listed - everyone you can back to score. A chance is shown only where the model was measured as well calibrated: within 20% of what happened in both 2014-2019 and 2020-2025. Players with little use or no NFL game are listed with a dash instead. For players with no NFL game: it said 2.7% where 8.0% scored (2020-2025); under 0.5 weighted carries + targets a game: it said 3.7% where 2.7% scored (2020-2025); 0.5-1 weighted carries + targets a game: it said 6.2% where 4.9% scored (2014-2019).",
+  "td": "Chance of a rushing or receiving touchdown, if he plays - from his recent carries, targets and snaps, his team's expected points from the betting line, how his coach shares out touchdowns near the goal line against this defence, and the carries and targets of teammates listed Out or Doubtful. In 2020-2025 each team's most likely scorer scored 43.4% of the time (the model said 41.5%). Measured, and shown, not applied.",
+  "td_list": "Every active QB, RB, FB, WR and TE is listed - everyone you can back to score. A chance is shown only where the model was measured as well calibrated: within 20% of what happened in both 2014-2019 and 2020-2025. Players with little use or no NFL game are listed with a dash instead. For players with no NFL game: it said 2.9% where 8.0% scored (2020-2025); under 0.5 weighted carries + targets a game: it said 3.7% where 2.7% scored (2020-2025); 0.5-1 weighted carries + targets a game: it said 6.1% where 4.9% scored (2014-2019).",
   "td_meters": "Two meters from the live record - touchdown picks logged before kickoff, games graded from the box score. TOP 3 -> SCORED: of the times a player was in his team's top three most likely touchdown scorers, how often he scored a rushing or receiving touchdown; a pick who did not play is left out, as every chance was if he plays. NOT TOP 3 -> NO TD: of the times a player played without being in that top three, how often he did not score. Where the whole list a bettor could back (every active QB, RB, FB, WR and TE) was logged before kickoff, 'not top 3' is the rest of that list who played. Games logged before that list was, with only the top three, rebuild 'not top 3' from the snap counts: every other player of the team who took an offensive snap at QB, RB, FB, WR or TE, his touchdowns from the box score (none if he has no box-score line).",
-  "td_odds": "Anytime-TD odds are the books' consensus Yes price (the-odds-api, US books), not Stake's: est. The implied chance beside it is 1 / that price with the books' margin left in, so it reads above the books' own fair chance - a Yes-only price cannot be de-vigged. The touchdown model's chance has never been measured against these prices (no past anytime-TD price is on file), so a gap between the two is not an edge.",
+  "td_odds": "Anytime-TD odds are the books' consensus Yes price (the-odds-api, US books), not Stake's: est. The implied chance beside it is 1 / that price with the books' margin left in, so it reads above the books' own fair chance - a Yes-only price cannot be de-vigged. The touchdown model's chance is measured against these prices only from the weeks they were logged (Record: touchdown picks against the books), so a gap between the two is not an edge unless that record shows one.",
+  "td_vs_books": "Our touchdown chance against the books' anytime-TD price, both logged before kickoff and graded from the box score. Counted: a listed player with a chance and a price seen before kickoff, who played (a bet on a player who does not play is void). Our top 3 is each team's three most likely scorers; every priced player is the whole list with a chance; above the books' is where our chance was higher than the chance the price implies. 'Books said' is 1 / the consensus price, the books' margin left in, so it reads above the books' fair chance. Return is the profit per 1 staked on every such pick at the consensus price (est.: a bettor's own book pays its own price), with a 95% interval from resampling whole games. A return below 0% lost money; an interval that crosses 0% has not shown either way.",
   "tiers": "STRONG, SOLID, LEAN and TOSS-UP are bands of the pick's probability. The percentage beside each is how often picks in that band won in 2016-2025 - measured, not promised.",
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
  "data_through": "2026-12-19",
- "generated": "2026-12-20T12:25:19Z",
+ "generated": "2026-12-20T17:25:30Z",
  "props": {
   "2014-2019": {
    "pass": {
@@ -612,97 +613,97 @@
     "mae": {
      "hgb": 19.510367,
      "mean": 20.865751,
-     "ridge": 19.508119
+     "ridge": 19.457747
     },
     "mean_actual": 30.860811,
     "mean_projection": {
      "hgb": 23.920242,
      "mean": 31.598161,
-     "ridge": 24.160208
+     "ridge": 24.273029
     },
     "median_actual": 20.0,
     "median_ae": {
      "hgb": 12.73453,
      "mean": 15.026639,
-     "ridge": 12.410281
+     "ridge": 12.328031
     },
     "over": {
      "hgb": 0.501008,
      "mean": 0.400453,
-     "ridge": 0.502613
+     "ridge": 0.503024
     },
     "over_by_bin": [
      {
-      "actual": 8.920197,
+      "actual": 8.718393,
       "hi": 5,
       "lo": 0,
       "median_actual": 0.0,
-      "over": 0.442511,
-      "projected": 3.65741,
-      "rows": 2644
+      "over": 0.437892,
+      "projected": 3.660392,
+      "rows": 2713
      },
      {
-      "actual": 13.521533,
+      "actual": 13.474267,
       "hi": 10,
       "lo": 5,
       "median_actual": 7.0,
-      "over": 0.497012,
-      "projected": 7.37558,
-      "rows": 4853
+      "over": 0.500103,
+      "projected": 7.369416,
+      "rows": 4877
      },
      {
-      "actual": 21.690845,
+      "actual": 21.960324,
       "hi": 20,
       "lo": 10,
       "median_actual": 15.0,
-      "over": 0.512852,
-      "projected": 14.485113,
-      "rows": 5680
+      "over": 0.520896,
+      "projected": 14.512487,
+      "rows": 5671
      },
      {
-      "actual": 32.514127,
+      "actual": 32.477,
       "hi": 30,
       "lo": 20,
       "median_actual": 26.0,
-      "over": 0.520499,
-      "projected": 24.691649,
-      "rows": 3610
+      "over": 0.519654,
+      "projected": 24.70211,
+      "rows": 3587
      },
      {
-      "actual": 44.701638,
+      "actual": 45.290478,
       "hi": 45,
       "lo": 30,
-      "median_actual": 38.0,
-      "over": 0.522898,
-      "projected": 36.619528,
-      "rows": 3603
+      "median_actual": 39.0,
+      "over": 0.523877,
+      "projected": 36.646602,
+      "rows": 3539
      },
      {
-      "actual": 59.011987,
+      "actual": 58.499527,
       "hi": 60,
       "lo": 45,
-      "median_actual": 54.0,
-      "over": 0.516367,
-      "projected": 51.871266,
-      "rows": 2169
+      "median_actual": 53.0,
+      "over": 0.518466,
+      "projected": 51.833469,
+      "rows": 2112
      },
      {
-      "actual": 71.772498,
+      "actual": 71.008955,
       "hi": 80,
       "lo": 60,
-      "median_actual": 66.0,
-      "over": 0.480202,
-      "projected": 67.996426,
-      "rows": 1389
+      "median_actual": 65.0,
+      "over": 0.473134,
+      "projected": 68.293012,
+      "rows": 1340
      },
      {
-      "actual": 88.341737,
+      "actual": 87.311159,
       "hi": null,
       "lo": 80,
-      "median_actual": 82.0,
-      "over": 0.478992,
-      "projected": 88.072026,
-      "rows": 357
+      "median_actual": 81.5,
+      "over": 0.424893,
+      "projected": 91.203116,
+      "rows": 466
      }
     ],
     "push": {
@@ -716,103 +717,103 @@
     "mae": {
      "hgb": 17.783339,
      "mean": 18.648902,
-     "ridge": 17.706614
+     "ridge": 17.636975
     },
     "mean_actual": 29.225713,
     "mean_projection": {
      "hgb": 23.351057,
      "mean": 29.580777,
-     "ridge": 23.207296
+     "ridge": 23.256228
     },
     "median_actual": 17.0,
     "median_ae": {
      "hgb": 10.736102,
      "mean": 12.058178,
-     "ridge": 10.483157
+     "ridge": 10.365181
     },
     "over": {
      "hgb": 0.489985,
      "mean": 0.399365,
-     "ridge": 0.496338
+     "ridge": 0.498191
     },
     "over_by_bin": [
      {
-      "actual": 5.560896,
+      "actual": 5.595056,
       "hi": 5,
       "lo": 0,
       "median_actual": 1.0,
-      "over": 0.439571,
-      "projected": 2.416145,
-      "rows": 2143
+      "over": 0.439101,
+      "projected": 2.450812,
+      "rows": 2225
      },
      {
-      "actual": 12.816121,
+      "actual": 13.204207,
       "hi": 10,
       "lo": 5,
       "median_actual": 7.0,
-      "over": 0.489169,
-      "projected": 7.420829,
-      "rows": 1985
+      "over": 0.502822,
+      "projected": 7.41427,
+      "rows": 1949
      },
      {
-      "actual": 21.115004,
+      "actual": 21.120033,
       "hi": 20,
       "lo": 10,
       "median_actual": 15.0,
-      "over": 0.505771,
-      "projected": 14.611803,
-      "rows": 2426
+      "over": 0.505795,
+      "projected": 14.526087,
+      "rows": 2416
      },
      {
-      "actual": 32.657534,
+      "actual": 33.098214,
       "hi": 30,
       "lo": 20,
-      "median_actual": 26.0,
-      "over": 0.525595,
-      "projected": 24.639148,
-      "rows": 1387
+      "median_actual": 27.0,
+      "over": 0.53125,
+      "projected": 24.709365,
+      "rows": 1344
      },
      {
-      "actual": 46.544853,
+      "actual": 45.776565,
       "hi": 45,
       "lo": 30,
       "median_actual": 40.0,
-      "over": 0.538971,
-      "projected": 37.258042,
-      "rows": 1360
+      "over": 0.535662,
+      "projected": 37.271121,
+      "rows": 1374
      },
      {
-      "actual": 59.096187,
+      "actual": 60.432211,
       "hi": 60,
       "lo": 45,
       "median_actual": 53.0,
-      "over": 0.507799,
-      "projected": 51.918194,
-      "rows": 1154
+      "over": 0.517743,
+      "projected": 51.856341,
+      "rows": 1099
      },
      {
-      "actual": 71.655076,
+      "actual": 69.493827,
       "hi": 80,
       "lo": 60,
-      "median_actual": 68.0,
-      "over": 0.499305,
-      "projected": 68.042668,
-      "rows": 719
+      "median_actual": 66.0,
+      "over": 0.484225,
+      "projected": 67.96433,
+      "rows": 729
      },
      {
-      "actual": 90.056604,
+      "actual": 89.076142,
       "hi": null,
       "lo": 80,
       "median_actual": 87.0,
-      "over": 0.490566,
-      "projected": 87.862881,
-      "rows": 159
+      "over": 0.482234,
+      "projected": 89.382303,
+      "rows": 197
      }
     ],
     "push": {
      "hgb": 0.009883,
      "mean": 0.007941,
-     "ridge": 0.000441
+     "ridge": 0.000529
     },
     "rows": 11333
    }
@@ -917,97 +918,97 @@
     "mae": {
      "hgb": 18.346218,
      "mean": 19.794871,
-     "ridge": 18.414937
+     "ridge": 18.364859
     },
     "mean_actual": 28.965011,
     "mean_projection": {
      "hgb": 23.08077,
      "mean": 29.964472,
-     "ridge": 23.291603
+     "ridge": 23.244767
     },
     "median_actual": 19.0,
     "median_ae": {
      "hgb": 11.87804,
      "mean": 14.088866,
-     "ridge": 11.675053
+     "ridge": 11.567345
     },
     "over": {
      "hgb": 0.490846,
      "mean": 0.391144,
-     "ridge": 0.490692
+     "ridge": 0.493053
     },
     "over_by_bin": [
      {
-      "actual": 8.067669,
+      "actual": 7.547183,
       "hi": 5,
       "lo": 0,
       "median_actual": 0.0,
-      "over": 0.43251,
-      "projected": 3.636079,
-      "rows": 2793
+      "over": 0.420231,
+      "projected": 3.616758,
+      "rows": 2946
      },
      {
-      "actual": 12.384587,
+      "actual": 12.433842,
       "hi": 10,
       "lo": 5,
       "median_actual": 6.0,
-      "over": 0.466194,
-      "projected": 7.364075,
+      "over": 0.472374,
+      "projected": 7.363779,
       "rows": 5502
      },
      {
-      "actual": 20.224481,
+      "actual": 20.747304,
       "hi": 20,
       "lo": 10,
-      "median_actual": 14.0,
-      "over": 0.500531,
-      "projected": 14.443499,
-      "rows": 6593
+      "median_actual": 15.0,
+      "over": 0.509091,
+      "projected": 14.406563,
+      "rows": 6490
      },
      {
-      "actual": 32.165424,
+      "actual": 32.325417,
       "hi": 30,
       "lo": 20,
       "median_actual": 27.0,
-      "over": 0.526376,
-      "projected": 24.666213,
-      "rows": 3488
+      "over": 0.535199,
+      "projected": 24.61963,
+      "rows": 3537
      },
      {
-      "actual": 43.422966,
+      "actual": 43.570882,
       "hi": 45,
       "lo": 30,
       "median_actual": 38.0,
-      "over": 0.516157,
-      "projected": 36.701112,
-      "rows": 3466
+      "over": 0.514412,
+      "projected": 36.738884,
+      "rows": 3400
      },
      {
-      "actual": 59.554521,
+      "actual": 59.7399,
       "hi": 60,
       "lo": 45,
-      "median_actual": 54.0,
-      "over": 0.52305,
-      "projected": 52.082721,
-      "rows": 2256
+      "median_actual": 55.0,
+      "over": 0.532002,
+      "projected": 51.918596,
+      "rows": 2203
      },
      {
-      "actual": 70.577586,
+      "actual": 69.949886,
       "hi": 80,
       "lo": 60,
       "median_actual": 64.0,
-      "over": 0.464799,
-      "projected": 67.793362,
-      "rows": 1392
+      "over": 0.462415,
+      "projected": 67.843102,
+      "rows": 1317
      },
      {
-      "actual": 83.746398,
+      "actual": 83.409502,
       "hi": null,
       "lo": 80,
-      "median_actual": 79.0,
-      "over": 0.440922,
-      "projected": 88.696447,
-      "rows": 347
+      "median_actual": 77.0,
+      "over": 0.395928,
+      "projected": 90.923303,
+      "rows": 442
      }
     ],
     "push": {
@@ -1021,103 +1022,103 @@
     "mae": {
      "hgb": 17.464232,
      "mean": 18.473079,
-     "ridge": 17.55166
+     "ridge": 17.414959
     },
     "mean_actual": 29.570709,
     "mean_projection": {
      "hgb": 23.179221,
      "mean": 29.991471,
-     "ridge": 22.973394
+     "ridge": 22.920991
     },
     "median_actual": 18.0,
     "median_ae": {
      "hgb": 10.723146,
      "mean": 12.50942,
-     "ridge": 10.909052
+     "ridge": 10.731858
     },
     "over": {
      "hgb": 0.50224,
      "mean": 0.397936,
-     "ridge": 0.506319
+     "ridge": 0.508159
     },
     "over_by_bin": [
      {
-      "actual": 5.84458,
+      "actual": 5.820094,
       "hi": 5,
       "lo": 0,
       "median_actual": 1.0,
-      "over": 0.444928,
-      "projected": 2.44313,
-      "rows": 2297
+      "over": 0.443538,
+      "projected": 2.434417,
+      "rows": 2329
      },
      {
-      "actual": 13.17922,
+      "actual": 13.13171,
       "hi": 10,
       "lo": 5,
-      "median_actual": 7.0,
-      "over": 0.478675,
-      "projected": 7.404537,
-      "rows": 2204
+      "median_actual": 6.0,
+      "over": 0.475868,
+      "projected": 7.383977,
+      "rows": 2217
      },
      {
-      "actual": 21.262971,
+      "actual": 21.155714,
       "hi": 20,
       "lo": 10,
       "median_actual": 15.0,
-      "over": 0.519545,
-      "projected": 14.451922,
-      "rows": 2814
+      "over": 0.517857,
+      "projected": 14.409087,
+      "rows": 2800
      },
      {
-      "actual": 31.787983,
+      "actual": 32.147413,
       "hi": 30,
       "lo": 20,
       "median_actual": 26.0,
-      "over": 0.509669,
-      "projected": 24.592551,
-      "rows": 1448
+      "over": 0.528703,
+      "projected": 24.635683,
+      "rows": 1411
      },
      {
-      "actual": 48.123871,
+      "actual": 47.84399,
       "hi": 45,
       "lo": 30,
-      "median_actual": 43.5,
-      "over": 0.577419,
-      "projected": 37.330577,
-      "rows": 1550
+      "median_actual": 43.0,
+      "over": 0.575448,
+      "projected": 37.269641,
+      "rows": 1564
      },
      {
-      "actual": 60.32634,
+      "actual": 60.951049,
       "hi": 60,
       "lo": 45,
-      "median_actual": 56.0,
-      "over": 0.548563,
-      "projected": 51.969147,
+      "median_actual": 58.0,
+      "over": 0.561772,
+      "projected": 51.983229,
       "rows": 1287
      },
      {
-      "actual": 73.699461,
+      "actual": 73.675414,
       "hi": 80,
       "lo": 60,
-      "median_actual": 68.5,
-      "over": 0.513477,
-      "projected": 67.406769,
-      "rows": 742
+      "median_actual": 67.0,
+      "over": 0.5,
+      "projected": 67.576142,
+      "rows": 724
      },
      {
-      "actual": 90.25625,
+      "actual": 93.035294,
       "hi": null,
       "lo": 80,
-      "median_actual": 82.0,
-      "over": 0.44375,
-      "projected": 89.010439,
-      "rows": 160
+      "median_actual": 86.0,
+      "over": 0.494118,
+      "projected": 89.967893,
+      "rows": 170
      }
     ],
     "push": {
      "hgb": 0.006479,
      "mean": 0.006959,
-     "ridge": 0.0004
+     "ridge": 0.00048
     },
     "rows": 12502
    }
@@ -1131,12 +1132,12 @@
    "rec": {
     "hgb": 19.510367,
     "prefers": "ridge",
-    "ridge": 19.508119
+    "ridge": 19.457747
    },
    "rush": {
     "hgb": 17.783339,
     "prefers": "ridge",
-    "ridge": 17.706614
+    "ridge": 17.636975
    }
   },
   "features": {
@@ -1259,99 +1260,99 @@
   "2014-2019": {
    "auc": {
     "base": 0.578017,
-    "hgb": 0.735528,
-    "logistic": 0.736864,
+    "hgb": 0.735898,
+    "logistic": 0.737915,
     "usage": 0.7271
    },
    "brier": {
     "base": 0.137505,
-    "hgb": 0.125783,
-    "logistic": 0.125571,
+    "hgb": 0.125721,
+    "logistic": 0.125406,
     "usage": 0.127779
    },
    "calibration": [
     {
      "hi": 0.05,
      "lo": 0.0,
-     "observed": 0.039399,
-     "predicted": 0.03703,
-     "rows": 4924
+     "observed": 0.038671,
+     "predicted": 0.037622,
+     "rows": 5146
     },
     {
      "hi": 0.1,
      "lo": 0.05,
-     "observed": 0.066434,
-     "predicted": 0.073948,
-     "rows": 9438
+     "observed": 0.06828,
+     "predicted": 0.073671,
+     "rows": 9256
     },
     {
      "hi": 0.15,
      "lo": 0.1,
-     "observed": 0.118286,
-     "predicted": 0.123383,
-     "rows": 6442
+     "observed": 0.117246,
+     "predicted": 0.123734,
+     "rows": 6303
     },
     {
      "hi": 0.2,
      "lo": 0.15,
-     "observed": 0.184652,
-     "predicted": 0.174175,
-     "rows": 4652
+     "observed": 0.18133,
+     "predicted": 0.174432,
+     "rows": 4660
     },
     {
      "hi": 0.3,
      "lo": 0.2,
-     "observed": 0.254454,
-     "predicted": 0.245716,
-     "rows": 6960
+     "observed": 0.254644,
+     "predicted": 0.246139,
+     "rows": 6998
     },
     {
      "hi": 0.4,
      "lo": 0.3,
-     "observed": 0.350123,
-     "predicted": 0.343003,
-     "rows": 3653
+     "observed": 0.348812,
+     "predicted": 0.34319,
+     "rows": 3704
     },
     {
      "hi": 0.5,
      "lo": 0.4,
-     "observed": 0.42954,
-     "predicted": 0.440705,
-     "rows": 1327
+     "observed": 0.431087,
+     "predicted": 0.440943,
+     "rows": 1306
     },
     {
      "hi": 1.0,
      "lo": 0.5,
-     "observed": 0.551562,
-     "predicted": 0.576117,
-     "rows": 640
+     "observed": 0.547511,
+     "predicted": 0.574675,
+     "rows": 663
     }
    ],
    "log_loss": {
     "base": 0.443574,
-    "hgb": 0.403618,
-    "logistic": 0.403204,
+    "hgb": 0.403494,
+    "logistic": 0.402703,
     "usage": 0.410048
    },
    "rows": 38036,
    "scored_rate": 0.168656,
    "top3": {
-    "any_hit_rate": 0.722846,
-    "hit_rate": 0.336246,
-    "mean_prob": 0.327405,
+    "any_hit_rate": 0.723783,
+    "hit_rate": 0.337495,
+    "mean_prob": 0.328988,
     "team_games": 3204
    },
    "top_pick": {
     "hgb": {
-     "any_hit_rate": 0.391074,
-     "hit_rate": 0.391074,
-     "mean_prob": 0.38511,
+     "any_hit_rate": 0.391386,
+     "hit_rate": 0.391386,
+     "mean_prob": 0.387107,
      "team_games": 3204
     },
     "logistic": {
-     "any_hit_rate": 0.390449,
-     "hit_rate": 0.390449,
-     "mean_prob": 0.402281,
+     "any_hit_rate": 0.394195,
+     "hit_rate": 0.394195,
+     "mean_prob": 0.404161,
      "team_games": 3204
     },
     "usage": {
@@ -1365,99 +1366,99 @@
   "2020-2025": {
    "auc": {
     "base": 0.571512,
-    "hgb": 0.753583,
-    "logistic": 0.752868,
+    "hgb": 0.754261,
+    "logistic": 0.75455,
     "usage": 0.741626
    },
    "brier": {
     "base": 0.137458,
-    "hgb": 0.122786,
-    "logistic": 0.122874,
+    "hgb": 0.122734,
+    "logistic": 0.12263,
     "usage": 0.125487
    },
    "calibration": [
     {
      "hi": 0.05,
      "lo": 0.0,
-     "observed": 0.034194,
-     "predicted": 0.034644,
-     "rows": 6083
+     "observed": 0.031911,
+     "predicted": 0.035326,
+     "rows": 6236
     },
     {
      "hi": 0.1,
      "lo": 0.05,
-     "observed": 0.065072,
-     "predicted": 0.074378,
-     "rows": 9574
+     "observed": 0.066031,
+     "predicted": 0.073951,
+     "rows": 9541
     },
     {
      "hi": 0.15,
      "lo": 0.1,
-     "observed": 0.113727,
-     "predicted": 0.123605,
-     "rows": 7263
+     "observed": 0.115739,
+     "predicted": 0.123714,
+     "rows": 7154
     },
     {
      "hi": 0.2,
      "lo": 0.15,
-     "observed": 0.178474,
-     "predicted": 0.173807,
-     "rows": 5138
+     "observed": 0.175132,
+     "predicted": 0.174057,
+     "rows": 5099
     },
     {
      "hi": 0.3,
      "lo": 0.2,
-     "observed": 0.257683,
-     "predicted": 0.245425,
-     "rows": 7094
+     "observed": 0.259406,
+     "predicted": 0.245282,
+     "rows": 7070
     },
     {
      "hi": 0.4,
      "lo": 0.3,
-     "observed": 0.371896,
-     "predicted": 0.34391,
-     "rows": 3665
+     "observed": 0.362745,
+     "predicted": 0.344151,
+     "rows": 3672
     },
     {
      "hi": 0.5,
      "lo": 0.4,
-     "observed": 0.444579,
-     "predicted": 0.44302,
-     "rows": 1651
+     "observed": 0.456917,
+     "predicted": 0.442049,
+     "rows": 1648
     },
     {
      "hi": 1.0,
      "lo": 0.5,
-     "observed": 0.582563,
-     "predicted": 0.568103,
-     "rows": 757
+     "observed": 0.585093,
+     "predicted": 0.569517,
+     "rows": 805
     }
    ],
    "log_loss": {
     "base": 0.443989,
-    "hgb": 0.394538,
-    "logistic": 0.39513,
+    "hgb": 0.394296,
+    "logistic": 0.394209,
     "usage": 0.403155
    },
    "rows": 41225,
    "scored_rate": 0.168344,
    "top3": {
-    "any_hit_rate": 0.737744,
-    "hit_rate": 0.348297,
-    "mean_prob": 0.33001,
+    "any_hit_rate": 0.73922,
+    "hit_rate": 0.351349,
+    "mean_prob": 0.332025,
     "team_games": 3386
    },
    "top_pick": {
     "hgb": {
-     "any_hit_rate": 0.434141,
-     "hit_rate": 0.434141,
-     "mean_prob": 0.399524,
+     "any_hit_rate": 0.43355,
+     "hit_rate": 0.43355,
+     "mean_prob": 0.403544,
      "team_games": 3386
     },
     "logistic": {
-     "any_hit_rate": 0.435322,
-     "hit_rate": 0.435322,
-     "mean_prob": 0.410473,
+     "any_hit_rate": 0.434141,
+     "hit_rate": 0.434141,
+     "mean_prob": 0.415,
      "team_games": 3386
     },
     "usage": {
@@ -1472,84 +1473,84 @@
    "2014-2019": {
     "0.5-1": {
      "base_log_loss": 0.243198,
-     "log_loss": 0.197287,
+     "log_loss": 0.197026,
      "observed": 0.048913,
-     "predicted": 0.06212,
-     "ratio": 1.270005,
+     "predicted": 0.0607,
+     "ratio": 1.24098,
      "rows": 3128
     },
     "1-3": {
      "base_log_loss": 0.32294,
-     "log_loss": 0.297001,
+     "log_loss": 0.296716,
      "observed": 0.089595,
-     "predicted": 0.095362,
-     "ratio": 1.064371,
+     "predicted": 0.094688,
+     "ratio": 1.056845,
      "rows": 9409
     },
     "3+": {
      "base_log_loss": 0.577986,
-     "log_loss": 0.535992,
+     "log_loss": 0.535216,
      "observed": 0.251863,
-     "predicted": 0.246323,
-     "ratio": 0.978002,
+     "predicted": 0.247581,
+     "ratio": 0.982998,
      "rows": 20797
     },
     "no history": {
      "base_log_loss": 0.302685,
-     "log_loss": 0.294452,
+     "log_loss": 0.294252,
      "observed": 0.076216,
-     "predicted": 0.031528,
-     "ratio": 0.41367,
+     "predicted": 0.032812,
+     "ratio": 0.430518,
      "rows": 761
     },
     "under 0.5": {
      "base_log_loss": 0.208528,
-     "log_loss": 0.140462,
+     "log_loss": 0.140649,
      "observed": 0.03121,
-     "predicted": 0.041541,
-     "ratio": 1.331014,
+     "predicted": 0.041636,
+     "ratio": 1.334039,
      "rows": 3941
     }
    },
    "2020-2025": {
     "0.5-1": {
      "base_log_loss": 0.262416,
-     "log_loss": 0.21569,
+     "log_loss": 0.215362,
      "observed": 0.056942,
-     "predicted": 0.060399,
-     "ratio": 1.060715,
+     "predicted": 0.059246,
+     "ratio": 1.040473,
      "rows": 3407
     },
     "1-3": {
      "base_log_loss": 0.317254,
-     "log_loss": 0.284454,
+     "log_loss": 0.283363,
      "observed": 0.084345,
-     "predicted": 0.09685,
-     "ratio": 1.148256,
+     "predicted": 0.096037,
+     "ratio": 1.138622,
      "rows": 10706
     },
     "3+": {
      "base_log_loss": 0.590682,
-     "log_loss": 0.538205,
+     "log_loss": 0.537192,
      "observed": 0.260226,
-     "predicted": 0.250206,
-     "ratio": 0.961496,
+     "predicted": 0.250965,
+     "ratio": 0.964412,
      "rows": 21758
     },
     "no history": {
      "base_log_loss": 0.314823,
-     "log_loss": 0.315442,
+     "log_loss": 0.313143,
      "observed": 0.079609,
-     "predicted": 0.026967,
-     "ratio": 0.338738,
+     "predicted": 0.028865,
+     "ratio": 0.362585,
      "rows": 716
     },
     "under 0.5": {
      "base_log_loss": 0.20168,
-     "log_loss": 0.123516,
+     "log_loss": 0.123207,
      "observed": 0.026736,
-     "predicted": 0.036784,
-     "ratio": 1.375846,
+     "predicted": 0.037096,
+     "ratio": 1.387525,
      "rows": 4638
     }
    },
@@ -1564,8 +1565,8 @@
    "tolerance": 0.2
   },
   "dev_choice": {
-   "hgb": 0.403618,
-   "logistic": 0.403204,
+   "hgb": 0.403494,
+   "logistic": 0.402703,
    "prefers": "logistic"
   },
   "features": [
@@ -1604,7 +1605,21 @@
    "log_ew_rushing_yards",
    "log_ew_receiving_yards",
    "log_l4_carries",
-   "log_l4_targets"
+   "log_l4_targets",
+   "xtd_e",
+   "log_xtd_e",
+   "log_xtd_e_rush",
+   "log_xtd_e_rec",
+   "rush_lift",
+   "rec_lift",
+   "rz_car_lift",
+   "rz_tgt_lift",
+   "vac_car",
+   "vac_tgt",
+   "vac_car_pos",
+   "vac_tgt_pos",
+   "xtd_vac",
+   "log_xtd_vac"
   ],
   "model": "logistic",
   "periods": {
@@ -11131,6 +11146,68 @@
      "rate": 0.47619,
      "scored": 10
     }
+   }
+  ]
+ },
+ "td_vs_books": {
+  "definition": "Our touchdown chance against the books' anytime-TD price, both logged before kickoff and graded from the box score. Counted: a listed player with a chance and a price seen before kickoff, who played (a bet on a player who does not play is void). Our top 3 is each team's three most likely scorers; every priced player is the whole list with a chance; above the books' is where our chance was higher than the chance the price implies. 'Books said' is 1 / the consensus price, the books' margin left in, so it reads above the books' fair chance. Return is the profit per 1 staked on every such pick at the consensus price (est.: a bettor's own book pays its own price), with a 95% interval from resampling whole games. A return below 0% lost money; an interval that crosses 0% has not shown either way.",
+  "groups": {
+   "above_book": {
+    "books": 0.139814,
+    "brier_books": 0.117368,
+    "brier_ours": 0.119356,
+    "games": 48,
+    "n": 316,
+    "ours": 0.166547,
+    "rate": 0.161392,
+    "roi": 0.017946,
+    "roi_high": 0.295737,
+    "roi_low": -0.253744,
+    "scored": 51
+   },
+   "all": {
+    "books": 0.224948,
+    "brier_books": 0.146045,
+    "brier_ours": 0.146978,
+    "games": 48,
+    "n": 889,
+    "ours": 0.196603,
+    "rate": 0.211474,
+    "roi": -0.101081,
+    "roi_high": 0.024187,
+    "roi_low": -0.233769,
+    "scored": 188
+   },
+   "top3": {
+    "books": 0.389017,
+    "brier_books": 0.220764,
+    "brier_ours": 0.222571,
+    "games": 48,
+    "n": 277,
+    "ours": 0.331987,
+    "rate": 0.379061,
+    "roi": 0.006603,
+    "roi_high": 0.178841,
+    "roi_low": -0.146694,
+    "scored": 105
+   }
+  },
+  "weeks": [
+   {
+    "season": 2026,
+    "week": 12
+   },
+   {
+    "season": 2026,
+    "week": 13
+   },
+   {
+    "season": 2026,
+    "week": 14
+   },
+   {
+    "season": 2026,
+    "week": 15
    }
   ]
  },
