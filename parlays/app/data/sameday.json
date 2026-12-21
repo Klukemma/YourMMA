@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:25:07Z",
+ "generated": "2026-12-21T13:07:09Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,8 +82,8 @@
  "days": [
   {
    "day": "2026-12-20",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-20",
     "kind": "likeliest",
@@ -560,11 +560,11 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-12-21",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-21",
@@ -575,7 +575,8 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
+    "next_day": null
    },
    "underdog": {
     "day": "2026-12-21",
@@ -941,78 +942,6 @@
  ],
  "tickets": [
   {
-   "day": "2026-12-20",
-   "kind": "likeliest",
-   "status": "locked",
-   "legs": [
-    {
-     "sport": "Soccer",
-     "event": "Arsenal v Manchester United",
-     "pick": "Arsenal",
-     "opponent": "E0",
-     "kickoff": "2026-12-20T16:30:00Z",
-     "decimal": 1.36,
-     "p": 0.7240061397154165,
-     "p_model": null,
-     "p_market": 0.6899429397107176,
-     "price_source": "average price",
-     "american": -278,
-     "reason": "Soccer: chance 72%, market 69%",
-     "outcome": "won",
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "event": "CLE @ NYG",
-     "pick": "NYG",
-     "opponent": "CLE",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "decimal": 1.6666666666666665,
-     "p": 0.589648,
-     "p_model": 0.561284,
-     "p_market": 0.579832,
-     "price_source": "consensus moneyline",
-     "american": -150,
-     "reason": "NFL: chance 59%, model 56%, market 58%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "event": "DEN @ LV",
-     "pick": "DEN",
-     "opponent": "LV",
-     "kickoff": "2026-12-20T21:25:00Z",
-     "decimal": 1.3333333333333333,
-     "p": 0.74619,
-     "p_model": 0.745032,
-     "p_market": 0.7212540000000001,
-     "price_source": "consensus moneyline",
-     "american": -300,
-     "reason": "NFL: chance 75%, model 75%, market 72%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.0222,
-   "p": 0.318555,
-   "p_market": 0.288538,
-   "sports": [
-    "NFL",
-    "Soccer"
-   ],
-   "first_start": "2026-12-20T16:30:00Z",
-   "last_start": "2026-12-20T21:25:00Z",
-   "built_at": "2026-12-20T14:42:39Z",
-   "paid": null,
-   "profit": null,
-   "missing_reason": null,
-   "none_reason": null
-  },
-  {
    "day": "2026-12-21",
    "kind": "likeliest",
    "status": "none",
@@ -1021,7 +950,8 @@
    "p": null,
    "p_market": null,
    "none_reason": "no_fit",
-   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
+   "next_day": null
   }
  ],
  "record": {
