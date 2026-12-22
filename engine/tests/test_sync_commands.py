@@ -79,6 +79,7 @@ MODES_RUN_AS_THEIR_OWN_SCRIPT = {
     "harvest-injuries": "harvest_injuries.py",
     "probe-world": "probe_world.py",
     "probe-kalshi": "probe_kalshi.py",
+    "probe-pfl": "probe_pfl.py",
     "check-card": "check_card.py",
     "harvest-world": "harvest_world.py",
     "refresh-profiles": "refresh_profiles.py",

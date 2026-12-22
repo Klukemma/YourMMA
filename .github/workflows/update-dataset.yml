@@ -8,7 +8,7 @@ on:
       mode:
         description: "inspect = report upstream schema only; sync = merge new fights"
         type: choice
-        options: [sync, sync-greco, predict, check-odds, check-markets, check-line-history, check-fight-changes, fetch-fight-changes, harvest-injuries, harvest-world, refresh-profiles, harvest-weights, harvest-sherdog, harvest-sherdog-ufc, harvest-sherdog-card, probe-sherdog, probe-ufcstats, probe-world, probe-kalshi, check-card, verify-intel-dates, fetch-method-odds, describe-odds, backtest, repair, inspect, propose-map, search-odds, inspect-odds, fetch-odds, fetch-odds-history, fetch-opening-odds, fetch-rounds, search-mma, search-rounds, inspect-fighter, experiment]
+        options: [sync, sync-greco, predict, check-odds, check-markets, check-line-history, check-fight-changes, fetch-fight-changes, harvest-injuries, harvest-world, refresh-profiles, harvest-weights, harvest-sherdog, harvest-sherdog-ufc, harvest-sherdog-card, probe-sherdog, probe-ufcstats, probe-world, probe-kalshi, probe-pfl, check-card, verify-intel-dates, fetch-method-odds, describe-odds, backtest, repair, inspect, propose-map, search-odds, inspect-odds, fetch-odds, fetch-odds-history, fetch-opening-odds, fetch-rounds, search-mma, search-rounds, inspect-fighter, experiment]
         default: sync
       dry_run:
         description: "sync / sync-greco / repair: report what would change without committing"
@@ -198,6 +198,10 @@ jobs:
             # Saved raw and reported (engine/data/kalshi_probe/); nothing
             # reads it. Public market data, no key.
             python engine/probe_kalshi.py 2>&1 | tee sync.log
+          elif [ "${{ inputs.mode }}" = "probe-pfl" ]; then
+            # P1-02: the Wikipedia pages the PFL card reader will parse,
+            # saved as test fixtures with a report of what is on them.
+            python engine/probe_pfl.py 2>&1 | tee sync.log
           elif [ "${{ inputs.mode }}" = "harvest-injuries" ]; then
             # Every injury and illness sentence on the Wikipedia page of every
             # UFC event and every UFC fighter since 2010 - text, not labels.
