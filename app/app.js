@@ -44,6 +44,7 @@ const DESK = (() => {
     copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     alert: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
   };
   const icon = (name, extra = "") =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1271,7 +1272,7 @@ function lineChart(rows, key, opts) {
     ${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t).toFixed(1)}"
         y2="${Y(t).toFixed(1)}" stroke="var(--line-soft)" stroke-width="1"/>
       <text x="${L - 6}" y="${(Y(t) + 6).toFixed(1)}" text-anchor="end"
-        font-size="17" font-family="IBM Plex Mono,monospace"
+        font-size="17" font-family="Inter,system-ui,sans-serif"
         fill="var(--ink-3)">${tick(t)}</text>`).join("")}
     ${opts.rule != null ? `<line x1="${L}" x2="${W - R}" y1="${Y(opts.rule).toFixed(1)}"
         y2="${Y(opts.rule).toFixed(1)}" stroke="var(--ink-3)" stroke-width="1"
@@ -1284,7 +1285,7 @@ function lineChart(rows, key, opts) {
         stroke="var(--surface)" stroke-width="2.5"><title>${xs[i]}: ${opts.fmt ? opts.fmt(v) : v.toFixed(3)}</title></circle>`).join("")}
     ${xs.map((x, i) => (i % 2 === 0 || i === xs.length - 1
       ? `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === xs.length - 1 ? "end" : "middle"}"
-          font-size="17" font-family="IBM Plex Mono,monospace"
+          font-size="17" font-family="Inter,system-ui,sans-serif"
           fill="var(--ink-3)">${String(x).slice(2)}</text>` : "")).join("")}
   </svg>`;
 }
@@ -1300,7 +1301,7 @@ function roiChart(rows) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img"
     aria-label="Flat-stake return by year, model strategy">
     ${[hi, 0, lo].map((t) => `<text x="${L - 6}" y="${(Y(t) + 6).toFixed(1)}"
-        text-anchor="end" font-size="17" font-family="IBM Plex Mono,monospace"
+        text-anchor="end" font-size="17" font-family="Inter,system-ui,sans-serif"
         fill="var(--ink-3)">${(t * 100).toFixed(0)}%</text>`).join("")}
     ${rows.map((r, i) => {
       const y = Y(r.roi), h = Math.max(1.5, Math.abs(y - zero));
@@ -1314,7 +1315,7 @@ function roiChart(rows) {
       stroke="var(--ink-3)" stroke-width="1"/>
     ${rows.map((r, i) => (i % 2 === 0 || i === rows.length - 1
       ? `<text x="${(X(i) + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle"
-          font-size="17" font-family="IBM Plex Mono,monospace"
+          font-size="17" font-family="Inter,system-ui,sans-serif"
           fill="var(--ink-3)">${String(r.label).slice(2)}</text>` : "")).join("")}
   </svg>`;
 }
