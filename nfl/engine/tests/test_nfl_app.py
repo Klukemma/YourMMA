@@ -1015,3 +1015,66 @@ def test_the_td_against_the_books_card_shows_the_payloads_numbers_marked_est(tmp
     assert "No graded touchdown pick with a price yet." in card(nx.td_vs_books({"picks": {}}))
     one = nx.td_vs_books({"picks": {k: v for k, v in _log()["picks"].items() if k == "2026_14_LV_KC"}})
     assert "no interval: one game" in card(one)
+
+
+# ---------------------------------------------------------------- late season and the lines' sides
+
+def _lines_game(**kw):
+    return _ticket_game("2026_07_LV_KC", model_spread=-9.0, market_spread=-6.5, model_total=50.5,
+                        market_total=47.5, spread_pick={"team": "KC", "line": -6.5, "edge": 2.5},
+                        total_pick={"side": "OVER", "line": 47.5, "edge": 3.0}, **kw)
+
+
+@needs_node
+def test_the_models_side_on_the_lines_shows_only_once_its_gate_opened(tmp_path):
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [_lines_game()],
+            "caveats": {"lines": "THE LINES NOTE"}, "spread_enabled_at": None, "total_enabled_at": None}
+    html = _render(tmp_path, week)["week"]
+    # Gates shut (today's data): the numbers stay, no side, and the note sits in the fold.
+    assert "Model's side" not in html
+    assert "model: " in html and "THE LINES NOTE" in html
+    assert html.index("THE LINES NOTE") > html.index("How the number is built")
+    week["spread_enabled_at"] = 2.0
+    html = _render(tmp_path, week)["week"]
+    assert html.count("Model's side") == 1 and "Model's side: KC" in html
+    week.update(spread_enabled_at=None, total_enabled_at=1.5)
+    html = _render(tmp_path, week)["week"]
+    assert html.count("Model's side") == 1 and "Model's side: over" in html
+
+
+def test_the_rest_caveat_is_only_for_the_regular_seasons_last_two_weeks():
+    import nfl_export as nx
+    confirm = "2020-2025"
+    bt = {"periods": {"confirm": [2020, 2025]},
+          "winner": {"blend": {confirm: {"accuracy": 0.66, "market_accuracy": 0.66}}},
+          "spread": {confirm: {"0": {"hit_rate": 0.5}}}, "total": {confirm: {"0": {"hit_rate": 0.5}}},
+          "value": {"enabled_at": None}}
+    for week, game_type, want in [(16, "REG", False), (17, "REG", True), (18, "REG", True),
+                                  (19, "WC", False), (17, None, False), (None, None, False)]:
+        assert ("rest" in nx.caveats(bt, week=week, game_type=game_type)) is want, (week, game_type)
+    assert nx.caveats(bt, week=17, game_type="REG")["rest"] == nx.REST
+
+
+@needs_node
+def test_the_late_season_rest_warning_sits_once_above_each_list_with_the_price_times(tmp_path):
+    import nfl_export as nx
+    early = _ticket_game("2026_17_LV_KC", week=17, kickoff="2099-01-03T18:00:00Z")
+    late = _ticket_game("2026_17_LV_KC2", week=17, kickoff="2099-01-03T21:25:00Z")
+    early["market"]["as_of"], late["market"]["as_of"] = "2099-01-01T15:00:00Z", "2099-01-02T15:00:00Z"
+    week = {"season": 2026, "week": 17, "label": "Week 17", "games": [early, late], "caveats": {"rest": nx.REST}}
+    out = _render(tmp_path, week)
+    for tab in ("week", "td", "parlays"):
+        assert out[tab].count(nx.REST) == 1, tab
+        note = out[tab].split(nx.REST, 1)[1].split("</div>", 1)[0]
+        assert note.startswith(" Prices are from ") and " to " in note, (tab, note)
+    # One price time: said once. None: said so, never a made-up time.
+    late["market"]["as_of"] = early["market"]["as_of"]
+    note = _render(tmp_path, week)["week"].split(nx.REST, 1)[1].split("</div>", 1)[0]
+    assert note.startswith(" Prices are from ") and " to " not in note
+    for g in (early, late):
+        g["market"].pop("as_of")
+    assert "No prices fetched yet for the games still to play." in _render(tmp_path, week)["week"]
+    # Week 16: no line anywhere.
+    week["caveats"] = {}
+    out = _render(tmp_path, week)
+    assert not any('warnbox rest' in out[tab] for tab in ("week", "td", "parlays"))

@@ -23,6 +23,11 @@ little in 2006-2015 and lost 7-10% in 2016-2025, so that label is switched off b
 `nfl_backtest.value_gate`. It turns itself on only if a re-measured edge is profitable in
 both periods.
 
+**Late season (weeks 17-18).** Teams that have clinched, or are out, may rest starters,
+and resting is not on the injury report: neither the pick nor the scorer lists can see it.
+In regular-season weeks 17 and 18 only, the Week, TD and Parlays tabs say so once, above
+the list, with when the prices were fetched (`nfl_export.REST`).
+
 ## Players
 
 Every game card also carries:

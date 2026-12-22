@@ -77,6 +77,14 @@ CAVEATS = {
     "td_odds": no.TD_ODDS_NOTE,
 }
 
+# The regular season's last two weeks: teams that have clinched, or are out,
+# may rest starters, and resting is not on the injury report - so neither the
+# pick nor the scorer lists can see it. caveats() adds REST only then; the app
+# puts the time the prices were fetched beside it, from the data.
+REST_WEEKS = (17, 18)
+REST = ("Late season: teams may rest starters, and the model and the scorer lists "
+        "cannot see it - resting is not on the injury report.")
+
 
 def _clean(value):
     """JSON-safe: NaN/inf -> None, numpy scalars -> Python, floats rounded."""
@@ -115,7 +123,7 @@ def pct(x):
     return "—" if x is None or x != x else f"{x * 100:.1f}%"
 
 
-def caveats(backtest, td=None, props=None):
+def caveats(backtest, td=None, props=None, week=None, game_type=None):
     confirm = f"{backtest['periods']['confirm'][0]}-{backtest['periods']['confirm'][1]}"
     blend = backtest["winner"]["blend"][confirm]
     spread = backtest["spread"][confirm]["0"]["hit_rate"]
@@ -125,6 +133,8 @@ def caveats(backtest, td=None, props=None):
     out["lines"] = out["lines"].format(ats=pct(spread), tot=pct(total))
     if backtest["value"]["enabled_at"] is not None:
         out.pop("value_off")
+    if game_type == "REG" and week in REST_WEEKS:
+        out["rest"] = REST
     if td:
         period = [k for k in td if k[:2] == "20"][-1]
         top = td[period]["top_pick"][td["model"]]
