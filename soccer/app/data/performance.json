@@ -2594,6 +2594,56 @@
   }
  },
  "basis": "market",
+ "drift": {
+  "groups": {
+   "europe": {
+    "consistent": false,
+    "halves": {
+     "2019-2021": {
+      "hi": 0.000635310140584568,
+      "lo": -0.0005270686823663811,
+      "mean": 5.412072910909349e-05,
+      "n": 16982
+     },
+     "2022-2025": {
+      "hi": 0.00036013678752849386,
+      "lo": -0.0005062008678661683,
+      "mean": -7.303204016883724e-05,
+      "n": 23831
+     }
+    },
+    "name": "other European divisions",
+    "sentence": "Other European divisions: no consistent drift measured between the posted price and kickoff (2019-2021: +0.01 points (95% -0.05 to +0.06, 16,982 picks); 2022-2025: -0.01 points (95% -0.05 to +0.04, 23,831 picks)). Drift is about timing, not edge; Stake's prices differ from these averages.",
+    "word": "no consistent drift measured"
+   },
+   "top": {
+    "consistent": false,
+    "halves": {
+     "2019-2021": {
+      "hi": 0.0009836603188939622,
+      "lo": -0.0007451172999788303,
+      "mean": 0.00011927150945756591,
+      "n": 5376
+     },
+     "2022-2025": {
+      "hi": 0.0007055791799824361,
+      "lo": -0.0006204320233537807,
+      "mean": 4.257357831432766e-05,
+      "n": 7082
+     }
+    },
+    "name": "top five",
+    "sentence": "Top five: no consistent drift measured between the posted price and kickoff (2019-2021: +0.01 points (95% -0.07 to +0.10, 5,376 picks); 2022-2025: +0.00 points (95% -0.06 to +0.07, 7,082 picks)). Drift is about timing, not edge; Stake's prices differ from these averages.",
+    "word": "no consistent drift measured"
+   }
+  },
+  "not_measured": {
+   "extra": "their history has only the closing price, so there is no posted price to move from"
+  },
+  "registered_at": "2026-12-22T15:39:03Z",
+  "run_at": "2026-12-22T15:42:55Z",
+  "test": "soccer/engine/experiments/pick_drift_test.py"
+ },
  "generated": "2026-12-21T23:51:04Z",
  "model_through": "2026-12-21",
  "schema": 1,

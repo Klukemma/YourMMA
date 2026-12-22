@@ -74,6 +74,25 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in pick_drift_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-22 (plan sha256 9b499aacca35, registered 15:39:03Z;
+  225 s). Result in pick_drift_test.json; 22 leagues.
+
+  VERDICT: no consistent drift measured, in both groups. Mean excess drift
+  of the picked side, probability points: top five +0.01 (95% -0.07 to
+  +0.10, 5,376 picks) in 2019-2021 and +0.00 (-0.06 to +0.07, 7,082) in
+  2022-2025; other European divisions +0.01 (-0.05 to +0.06, 16,982) and
+  -0.01 (-0.05 to +0.04, 23,831). Every interval holds 0, and each is about
+  as wide as the plan's smallest detectable effect, so a drift of that size
+  is not ruled out. The Record tab shows each group's sentence
+  (soccer_export.pick_drift -> performance.json "drift").
+
+  Reported, never part of the rule: the raw drift of the picked sides
+  (+0.16 and -0.08 points, top five; +0.09 and +0.06, other European) is
+  the general drift of sides at those prices, which the band baseline
+  removes; picked sides shortened 49-53% of the time. Not in
+  scripts/registered/registry.json: the test is two-sided, with no
+  "better" direction for a yardstick.
+
     python soccer/engine/experiments/pick_drift_test.py [--dry-run | --register]
 """
 import argparse

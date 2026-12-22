@@ -1083,6 +1083,7 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
                                               seasons=seasons),
                             model_through=data_through), out_dir)
     sx.write("performance", {"backtest": bts, "basis": basis, "track_record": live_record(history),
+                             "drift": sx.pick_drift(),
                              "model_through": data_through, "generated": sx.now_stamp(now)}, out_dir)
     return {"entries": entries, "shown": shown_picks, "off": off, "tbc": tbc, "results": results,
             "backtest": bts, "weights": weights, "frame": frame, "schedule": sched,

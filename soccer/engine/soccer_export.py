@@ -557,6 +557,31 @@ PRICES_LIMIT_H = 96
 FEEDS_LIMIT_H = 30
 
 
+DRIFT_TEST = sd.SOCCER / "engine" / "experiments" / "pick_drift_test.json"
+
+
+def pick_drift(path=DRIFT_TEST):
+    """F1-18 for performance.json: per group, the registered test's word and
+    sentence (built by the test from its own result), each half's mean, 95%
+    interval and picks; {"missing_reason"} when the result file is absent
+    or unreadable."""
+    try:
+        r = json.loads(Path(path).read_text())
+    except FileNotFoundError:
+        return {"missing_reason": "the pick-drift test has not been run"}
+    except (OSError, ValueError) as err:
+        return {"missing_reason": f"the pick-drift result could not be read ({err.__class__.__name__})"}
+    groups = {}
+    for g, v in (r.get("groups") or {}).items():
+        groups[g] = {"name": v.get("name"), "word": v.get("word"), "consistent": v.get("consistent"),
+                     "sentence": (r.get("sentences") or {}).get(g),
+                     "halves": {h: {k: x.get(k) for k in ("n", "mean", "lo", "hi")}
+                                for h, x in (v.get("halves") or {}).items()}}
+    return {"test": "soccer/engine/experiments/pick_drift_test.py", "registered_at": r.get("plan_registered_at"),
+            "run_at": r.get("generated"), "groups": groups,
+            "not_measured": {"extra": "their history has only the closing price, so there is no posted price to move from"}}
+
+
 def sources(prices_at, feeds_at):
     """[{name, at, limit_h, why}] for matches.json (F1-16)."""
     return [

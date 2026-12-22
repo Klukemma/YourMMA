@@ -1743,11 +1743,28 @@ function renderRecord(d, md) {
   const firsts = mineRows.map((r) => (r.periods && r.periods.dev ? r.periods.dev[0] : null)).filter((x) => x != null);
   const first = topScope || !firsts.length ? per.dev[0] : Math.min(...firsts);
 
+  const drift = driftCard(d.drift, kind === "all" ? Object.keys(w.groups) : g ? [g] : [], w);
+
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against full-time results; the backtest replays every season since ${esc(first)}.</p></div>
     ${picker(w, choice, "record")}${quick(w, choice, new Set(w.order))}
-    ${tiles}${liveNote}${vsCard}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${topOnly}
+    ${tiles}${liveNote}${vsCard}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
     ${kind === "league" ? leagueNotes([choice], w) : ""}`;
+}
+
+// F1-18: do the picked sides' prices move from posting to kickoff? One
+// sentence per group, written by the registered test from its own result
+// (performance.json's "drift"); a group it could not measure says why.
+function driftCard(D, groups, w) {
+  if (!groups.length) return "";
+  if (!D) return "";
+  if (D.missing_reason) return `<div class="card"><h2>Price drift, posting to kickoff</h2><div class="mini">Not shown: ${esc(D.missing_reason)}.</div></div>`;
+  const G = D.groups || {}, N = D.not_measured || {};
+  const rows = groups.map((g) => G[g] && G[g].sentence ? `<p style="margin:0 0 8px">${esc(G[g].sentence)}</p>`
+    : N[g] ? `<p class="mini" style="margin:0 0 8px">${esc(choiceName(`g:${g}`, w))}: not measured - ${esc(N[g])}.</p>` : "").join("");
+  if (!rows) return "";
+  return `<div class="card"><h2>Price drift, posting to kickoff</h2>${rows}
+    ${fold(`From a pre-registered test run once${D.run_at ? ` (${esc(String(D.run_at).slice(0, 10))})` : ""}: football-data.co.uk's average price when the fixtures are posted against its closing average, on the seasons that have both; each picked side compared with every side posted at the same price.`)}</div>`;
 }
 
 // ---------------------------------------------------------------- method

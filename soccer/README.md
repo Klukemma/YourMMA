@@ -45,6 +45,16 @@ the app would fall back to football-data.co.uk alone. What the probe of 2026-10-
 against football-data.co.uk (every id, kickoff and score of the matches both had) is in
 `soccer_feed.py`'s docstring.
 
+## Price drift, posting to kickoff (F1-18)
+
+A pre-registered test (`engine/experiments/pick_drift_test.py`, run once on 2026-12-22) asked
+whether the side the app picks moves, between football-data.co.uk's posted average and its
+closing average, more than other sides posted at the same price. It reads no result. Per group,
+both halves of 2019-2025 must agree with a 95% interval clear of 0. The Record tab shows each
+group's sentence from the result file, whatever it says. Drift is about timing, not edge, and
+Stake's prices are not these averages. The extra leagues are not measured, because their
+history has only the closing price.
+
 ## Every league: what the run does with each
 
 `soccer_leagues.py` holds what `experiments/leagues.py` measured and decided for each of
