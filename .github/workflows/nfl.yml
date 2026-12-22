@@ -59,7 +59,7 @@ on:
         type: boolean
         default: false
       final_td:
-        description: "with refresh_lines: also buy the anytime-TD prices of each game within 2 hours of kickoff (1 credit a game) - the dispatcher's runs after the inactives, when the month's surplus covers them"
+        description: "with refresh_lines: also buy the anytime-TD prices of each game within 2 hours of kickoff (1 credit a game, 2 with the receiving-yards line while the month's surplus covers it) - the dispatcher's runs after the inactives, when the month's surplus covers them"
         type: boolean
         default: false
       full:
@@ -252,6 +252,8 @@ jobs:
           done
           if [ "${{ inputs.mode }}" = "ncaa-sync" ]; then
             git commit -m "NFL: college football data"
+          elif [ "${{ inputs.mode }}" != "" ] && [ "${{ inputs.mode }}" != "predict" ]; then
+            git commit -m "NFL: ${{ inputs.mode }} run"
           elif [ -f nfl/app/data/week.json ]; then
             LABEL=$(python -c "import json;d=json.load(open('nfl/app/data/week.json'));print(d['season'], d['label'])")
             PICKS=$(python -c "import json;d=json.load(open('nfl/app/data/week.json'));print(sum(1 for g in d['games'] if g.get('pick') and g['status']=='upcoming'))")

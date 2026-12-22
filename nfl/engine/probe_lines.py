@@ -99,6 +99,17 @@ def nflverse():
     return g
 
 
+def clean(x):
+    """The report as valid JSON: a missing number (NaN) is null, never NaN."""
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    if isinstance(x, float) and x != x:
+        return None
+    return x
+
+
 def read_sheet(body):
     """The spreadsheet's table: the row holding "Date" is the header."""
     raw = pd.read_excel(io.BytesIO(body), header=None)
@@ -226,7 +237,7 @@ def main():
             report.setdefault(name, {})["error"] = repr(e)[:300]
         print(f"{name}: {json.dumps(report.get(name, {}))[:400]}", flush=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=1, default=str) + "\n")
+    OUT.write_text(json.dumps(clean(report), indent=1, default=str, allow_nan=False) + "\n")
     print(f"wrote {OUT}")
     return 0
 

@@ -132,6 +132,13 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   - Elo tuning;
   - recency weighting, rolling windows, gradient boosting, calibration;
   - roughly 200 spread and total configurations. None beats -110 in both periods.
+- **Line movement (A1-02), stopped at the probe** (`nfl/engine/probe_lines.py`, run once on
+  2026-12-22; `nfl/data/lines_probe/report.json`). The test of open-to-close movement needs an
+  opening and a closing price for at least 90% of past games, close to nflverse's. aussportsbetting.com
+  answered with a bot check, which is not worked around. ESPN's odds feed has both prices only for
+  2024-2025. Of 6 games sampled per season from 2006 to 2025, 2006-2011 carry no price, 2012-2021 a
+  current line only and 2022-2023 a close without an open. The stop rule fails, so the test was not
+  registered.
 
 ## Same-game tickets
 
