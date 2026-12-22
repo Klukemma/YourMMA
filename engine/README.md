@@ -329,6 +329,7 @@ First run, at the pinned commit (2026-12-14):
 | [Kaggle: neelagiriaditya/ufc-datasets-1994-2025](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025) | the archive's bouts through 2026-08-08 | see the dataset page |
 | Wikipedia event pages | provisional results (`sync_wiki.py`) | see each page |
 | [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), at the commit recorded beside each row in `data/greco_backfill.json` (the first run's: [`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e)) | per-fight statistics for the rows listed in `data/greco_backfill.json` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
+| Kalshi's public market data (no key) | a probe only (F1-08, `probe_kalshi.py`, mode `probe-kalshi`): its UFC markets, saved raw with a coverage and spread report in `data/kalshi_probe/`; no pick, price or app number reads it, and it would only ever be shown as "reference, Kalshi" | see Kalshi's terms |
 
 The statistics taken from Greco1899/scrape_ufc_stats, and the rows derived from
 them, are licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
