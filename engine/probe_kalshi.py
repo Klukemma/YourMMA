@@ -159,12 +159,18 @@ def match_bouts(bouts, events):
 
 
 def _cents(side, key="close"):
+    """A candle's price in cents. Kalshi gives whole cents as integers, and
+    dollars as decimal strings or floats ("0.45", 0.45 - the historical
+    candles of the third run); both are read."""
     if not isinstance(side, dict):
         return None
-    if side.get(key) is not None:
-        return float(side[key])
-    d = side.get(f"{key}_dollars")
-    return None if d is None else round(float(d) * 100, 2)
+    v = side.get(key)
+    if v is None:
+        v = side.get(f"{key}_dollars")
+        return None if v is None else round(float(v) * 100, 2)
+    if isinstance(v, int) and not isinstance(v, bool):
+        return float(v)
+    return round(float(v) * 100, 2)
 
 
 def spread(series, market, card_day, fetch=get):

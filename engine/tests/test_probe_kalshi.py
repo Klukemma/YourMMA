@@ -97,3 +97,9 @@ def test_a_429_is_waited_out_and_asked_again(monkeypatch):
         return Resp(a.getvalue())
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
     assert pk.get("https://x", sleep=waits.append) == {"ok": 1} and waits == [5]
+
+
+def test_a_candle_price_is_read_in_cents_whatever_its_unit():
+    assert pk._cents({"close": 44}) == 44.0
+    assert pk._cents({"close": 0.45}) == 45.0 and pk._cents({"close": "0.3400"}) == 34.0
+    assert pk._cents({"close_dollars": "0.48"}) == 48.0 and pk._cents({}) is None and pk._cents(None) is None
