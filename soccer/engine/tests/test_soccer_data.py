@@ -229,3 +229,33 @@ def test_the_repo_snapshot_is_one_file_per_league_and_season_and_defaults_to_the
     assert not sd.LEGACY_MATCHES.exists() or sd.LEGACY_MATCHES.is_file()
     m = sd.load_matches()
     assert set(m["league"]) == set(sd.LEAGUES) and m["match_id"].is_unique
+
+
+def _season_csv(rows):
+    head = "Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HS,AS"
+    return (head + "\n" + "\n".join(rows) + "\n").encode()
+
+
+def test_a_garbled_count_blanks_its_cell_and_too_many_keep_the_season_on_file(tmp_path):
+    """E1-01: HS=12.5 or HS=x blanks that one cell, counted; the run goes on.
+    A column that loses more than BLANK_SHARE of a season is not believed:
+    the season on file is kept and the run says why."""
+    good = [f"E0,{d:02d}/08/2026,15:00,Club{d},Other{d},1,0,H,{d},3" for d in range(1, 31)]
+    rows = sd.parse(_season_csv(good[:28] + ["E0,29/08/2026,15:00,Club29,Other29,1,0,H,12.5,3",
+                                             "E0,30/08/2026,15:00,Club30,Other30,1,0,H,x,3"]), season=2026)
+    sd.BLANKED.clear()
+    logs = []
+    assert sd.store_season(tmp_path, "E0", 2026, rows, log=logs.append) == "written"
+    on_file = sd.load_matches(tmp_path, leagues=["E0"], aliases=False)
+    assert len(on_file) == 30 and on_file["hs"].isna().sum() == 2 and sd.BLANKED["hs"] == 2
+    # A later download garbling a quarter of the column: kept as on file.
+    worse = sd.parse(_season_csv([r.replace(",1,0,H,", ",1,0,H,").rsplit(",", 2)[0] + ",x,3" if i % 4 == 0 else r
+                                  for i, r in enumerate(good)] + ["E0,31/08/2026,15:00,New,Club,2,2,D,5,5"]),
+                     season=2026)
+    problems, logs = [], []
+    assert sd.store_season(tmp_path, "E0", 2026, worse, log=logs.append, problems=problems) == "kept"
+    assert problems == ["E0 2026"] and "8 of 31 'hs' cells unreadable; kept what is on file" in logs[-1]
+    import soccer_predict as sp
+    (p,) = sp.data_problems(logs + [f"   KEPT ON FILE after a failed or unreadable download: E0 2026"],
+                            "2026-12-22T14:00:00Z", ["E0"], tmp_path)
+    assert p["why"] == "too many unreadable 'hs' cells"

@@ -517,15 +517,49 @@ def test_the_spend_replay_counts_each_round_by_the_rules():
     assert spend == {"2026-11": {"lines": 3 * line, "td_window": 2, "td_early": 1, "total": 3 * line + 3}}
     # A game first seen inside its window is bought there, never early too.
     assert no.replay_spend([kickoff], [sat])["2026-11"]["td_early"] == 0
-    # The replay's books never post early, so every retry is counted: with
-    # Monday's slot the game is first bought six days out, and asked again
-    # at Wednesday's and Friday's - TD_EARLY_RETRY_HOURS apart or more, not
-    # Tuesday's or Thursday's - until TD_EARLY_TRIES.
+    # The replay's books never post early, so every retry is made: with
+    # Monday's slot the game is first asked six days out, and again at
+    # Wednesday's and Friday's - TD_EARLY_RETRY_HOURS apart or more, not
+    # Tuesday's or Thursday's - until TD_EARLY_TRIES. An early call that
+    # finds nothing posted is free (F1-03), so only the first is counted:
+    # the most the early calls can cost.
     mon, wed = pd.Timestamp("2026-11-23 15:17"), pd.Timestamp("2026-11-25 06:17")
     thu, fri = pd.Timestamp("2026-11-26 12:17"), pd.Timestamp("2026-11-27 13:17")
     week = [mon, tue, wed, thu, fri, sat]
-    assert no.replay_spend([kickoff], week)["2026-11"]["td_early"] == no.TD_EARLY_TRIES == 3
+    assert no.TD_EARLY_TRIES == 3
+    assert no.replay_spend([kickoff], week)["2026-11"]["td_early"] == 1
     assert no.replay_spend([kickoff], [mon, tue, sat])["2026-11"]["td_early"] == 1
+
+
+def test_a_round_costs_what_the_counter_shows_and_mma_is_read_from_its_own_log():
+    """F1-03: a TD round's early calls that found nothing posted are free;
+    the MMA card's calls are read from its own log (its x-requests-last
+    when kept, else one credit an answered call)."""
+    td = {"market": no.TD_MARKET, "calls": 16, "early": 16, "early_posted": 14}
+    assert no.round_cost(td) == 14 and no.round_cost(dict(td, early_posted=0)) == 0
+    assert no.round_cost({"status": 200}) == 3
+    cache = {"fetches": [dict(td, at="2026-12-22T12:16:27Z"), {"at": "2026-12-20T12:23:43Z", "status": 200}]}
+    assert no.own_spend(cache) == {"2026-12": 17}
+    ufc = {"fetches": [{"at": "2026-12-06T18:38:38Z", "status": 200}, {"at": "2026-12-10T15:31:43Z", "status": 429},
+                       {"at": "2026-12-11T19:35:42Z", "status": 200, "credits_used": "2"}]}
+    assert no.ufc_spend(ufc) == {"2026-12": 3}
+
+
+def test_this_month_says_what_is_left_after_what_the_rules_still_need():
+    """F1-03: used and left by the newest counter either engine logged this
+    month; the surplus after the runner's remaining rounds, the MMA card's
+    share and the reserve; an optional round runs only inside it."""
+    games = pd.DataFrame({"kickoff": [pd.Timestamp("2026-12-27 18:00")], "season": [2026]})
+    cache = {"fetches": [{"at": "2026-12-22T12:16:27Z", "credits_remaining": "303", "status": 200}]}
+    ufc = {"fetches": [{"at": "2026-12-12T17:04:13Z", "credits_remaining": "406", "status": 200},
+                       {"at": "2026-11-21T11:37:51Z", "credits_remaining": "454", "status": 200}]}
+    plan = no.this_month(games, pd.Timestamp("2026-12-22 13:00"), cache=cache, ufc=ufc)
+    assert (plan["month"], plan["used"], plan["left"]) == ("2026-12", 197, 303)
+    assert plan["nfl_need"] > 0 and plan["reserve"] == no.TD_RESERVE_CREDITS
+    assert plan["surplus"] == pytest.approx(303 - plan["nfl_need"] - plan["ufc_need"] - no.TD_RESERVE_CREDITS)
+    assert no.covers(plan, plan["surplus"]) and not no.covers(plan, plan["surplus"] + 1)
+    fresh = no.this_month(games, pd.Timestamp("2027-01-01 09:00"), cache=cache, ufc=ufc)
+    assert (fresh["used"], fresh["left"], fresh["counter_at"]) == (0, no.FREE_TIER_CREDITS, None)
 
 
 def test_the_credits_other_engines_spend_are_read_off_the_shared_counter():

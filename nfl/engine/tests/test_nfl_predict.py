@@ -3,6 +3,7 @@ the ruled-out quarterback, and the files the app reads."""
 
 import json
 import math
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -106,6 +107,26 @@ def test_a_pick_is_logged_only_before_kickoff_and_keeps_its_first_time():
     assert entry["first_logged"] == "2026-10-20T12:00:00Z" and entry["last_logged"] == "2026-10-25T12:00:00Z"
 
 
+def test_a_re_log_leaves_the_first_numbers_as_they_were_logged():
+    """A1-03: the first log's chances, lines and price time are frozen; every
+    re-log updates the pick but never `first`. An entry logged before the
+    block existed gets a reason, not today's numbers."""
+    log = {"schema": 1, "picks": {}}
+    early, later = pd.Timestamp("2026-10-20 12:00"), pd.Timestamp("2026-10-25 12:00")
+    first_game = _game(market={"as_of": "2026-10-20T11:30:00Z"})
+    assert npd.log_pick(log, first_game, early)
+    frozen = dict(log["picks"]["2026_07_LV_KC"]["first"])
+    assert npd.log_pick(log, _game(pick_prob=0.83, model_prob=0.70, market_prob=0.85, market_spread=10.5,
+                                   market={"as_of": "2026-10-25T11:50:00Z"}), later)
+    entry = log["picks"]["2026_07_LV_KC"]
+    assert entry["first"] == frozen and entry["pick_prob"] == 0.83
+    assert frozen == {**{k: first_game[k] for k in npd.FIRST_FIELDS},
+                      "price_as_of": "2026-10-20T11:30:00Z", "logged": "2026-10-20T12:00:00Z"}
+    old = {"schema": 1, "picks": {"2026_07_LV_KC": {"first_logged": "2026-10-19T12:00:00Z", "pick_prob": 0.8}}}
+    assert npd.log_pick(old, _game(), later)
+    assert old["picks"]["2026_07_LV_KC"]["first"] == {"reason": npd.FIRST_MISSING}
+
+
 def _final(home, away):
     return pd.DataFrame([{"game_id": "2026_07_LV_KC", "played": True, "home_score": home, "away_score": away}])
 
@@ -138,6 +159,28 @@ def test_a_ruled_out_starter_is_replaced_by_the_last_one(built, games):
     new, replaced = npd.replace_ruled_out(row, state, injuries, names, row["season"], row["week"])
     assert replaced == {"home": names.get(starter, starter)}
     assert new["home_qb_used"] == "00-BACKUP" and new["home_qb_source"] == "replaced"
+
+
+@pytest.mark.parametrize("status,replaced", [("Doubtful", True), ("Questionable", False)])
+def test_a_doubtful_starter_counts_as_out_and_a_questionable_one_still_starts(built, games, status, replaced):
+    """A1-01 step 1: Doubtful is replaced like Out, and the card says why;
+    Questionable is left alone until step 2 is measured."""
+    frame, state = built
+    row = frame[frame["played"]].iloc[-1].copy()
+    names = npd._qb_names(games)
+    starter = row["home_qb_used"]
+    injuries = pd.DataFrame([{"season": row["season"], "week": row["week"], "team": row["home"],
+                              "gsis_id": starter, "position": "QB", "full_name": names.get(starter, "X"),
+                              "report_status": status, "report_primary_injury": "Ankle"}])
+    state = dict(state, team_qbs={row["home"]: [(row["season"], row["kickoff"], "00-BACKUP", 20.0),
+                                                (row["season"], row["kickoff"], starter, 30.0)]})
+    new, got = npd.replace_ruled_out(row, state, injuries, names, row["season"], row["week"])
+    assert bool(got) == replaced and (new["home_qb_used"] == "00-BACKUP") == replaced
+    if replaced:
+        assert npd.why_replaced(injuries, row["season"], row["week"], row["home"], starter,
+                                names.get(starter)) == "listed Doubtful"
+    assert npd.why_replaced(injuries.iloc[0:0], row["season"], row["week"], row["home"], starter,
+                            names.get(starter)) == "off the active roster"
 
 
 def test_a_stand_in_must_be_this_seasons_and_not_someone_elses_starter():
@@ -410,3 +453,20 @@ def test_yardage_leaders_are_graded_from_the_box_score():
     assert p["home_leaders"]["passing"]["over"] is True and p["home_leaders"]["receiving"]["over"] is False
     # C took no snap: the projection was "if he plays", so it is not a miss.
     assert p["away_leaders"]["rushing"]["played"] is False and p["away_leaders"]["rushing"]["over"] is None
+
+
+def test_a_pick_carries_the_code_stamp_and_an_edit_to_the_engine_changes_it(tmp_path):
+    """G1-13: the engine's Python, by name and content; an edit moves the
+    stamp, nothing else does; log_pick keeps it with the pick."""
+    import shutil
+    for f in sorted(Path(npd.__file__).resolve().parent.glob("*.py"))[:3]:
+        shutil.copy(f, tmp_path / f.name)
+    before = npd.code_stamp(tmp_path)
+    assert before == npd.code_stamp(tmp_path) and len(before) == 16
+    first = sorted(tmp_path.glob("*.py"))[0]
+    first.write_text(first.read_text() + "\n# an edit\n")
+    assert npd.code_stamp(tmp_path) != before
+    log = {"schema": 1, "picks": {}}
+    marks = {"code": before, "data_through": "2026-12-22T01:15:00Z"}
+    assert npd.log_pick(log, _game(), pd.Timestamp("2026-10-20 12:00"), marks)
+    assert {k: log["picks"]["2026_07_LV_KC"][k] for k in marks} == marks

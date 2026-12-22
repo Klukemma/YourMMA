@@ -1,0 +1,47 @@
+# Start game-day runs on time (F1-01). GitHub starts scheduled runs late
+# under load - Sunday 2026-12-13's "fresh prices" run bought lines at 21:43
+# UTC, after every early and late kickoff - but a dispatched run starts at
+# once. scripts/dispatcher.py reads the day's targets from the repository
+# (NFL kickoff windows, the UFC card's first prelim, the soccer price
+# file's posting), sleeps until each, dispatches the normal run, watches it
+# and dispatches it again once if it was cancelled. A paid refresh is asked
+# only while the month's credit surplus covers it (nfl_odds.this_month).
+#
+# Every three hours a new dispatcher starts and replaces the one running
+# (cancel-in-progress), so a late start of one is covered by the next; a
+# target a run already covers is skipped, so the newer one never repeats
+# the older one's dispatch.
+name: Dispatcher
+
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write     # dispatch the sports' runs and read their status
+
+concurrency:
+  group: dispatcher
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      # pandas, for the credit plan (nfl_odds.this_month).
+      - name: Install dependencies
+        run: pip install -r engine/requirements.txt
+      - name: Dispatch the day's runs on time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/dispatcher.py --minutes 340

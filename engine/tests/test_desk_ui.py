@@ -247,3 +247,14 @@ def test_no_meaning_lives_only_in_a_tooltip():
             assert any(tip.startswith(ok) for ok in TOOLTIPS[name]), f"{name}: {tip[:80]}"
     assert "Chance: every leg landing" in (APPS["parlays"] / "app.js").read_text()
     assert "Chance: every leg landing" in (APPS["mma"] / "app.js").read_text()
+
+
+def test_a_failed_update_is_said_until_a_run_succeeds():
+    """F1-15: the runner's status file, in the app's words; nothing when it
+    is fine or missing."""
+    got = _desk('[DESK.runnerLine({failing: true, failed_at: "2026-12-21T22:39:00Z", step: "Tests"}),'
+                ' DESK.runnerLine({failing: true}), DESK.runnerLine({failing: false}), DESK.runnerLine(null)]')
+    assert got[0].startswith("The last update failed on ") and got[0].endswith(
+        " (Tests), so these picks may be out of date.")
+    assert got[1] == "The last update failed, so these picks may be out of date."
+    assert got[2] == got[3] == ""

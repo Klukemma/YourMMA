@@ -101,6 +101,7 @@ app's payloads see every pick; the main file keeps every pick that can
 still change, and the recent ones others read (the parlays' grading).
 """
 
+import hashlib
 import json
 import math
 import os
@@ -126,7 +127,10 @@ FIELDS = ("match_id", "league", "season", "kickoff", "home", "away",
           # the numbers beside the pick (soccer_scores): both teams to score,
           # over 1.5 / 3.5, the three likeliest scores with the matrix's own
           # 1X2 and why it is the model's where it is, its source, the band
-          "p_btts", "p_o15", "p_o35", "scores", "score_source", "band", "band_basis")
+          "p_btts", "p_o15", "p_o35", "scores", "score_source", "band", "band_basis",
+          # G1-13: the engine's code stamp and the results its data ran
+          # through, recorded and never shown
+          "code", "data_through")
 GRADES = ("final", "correct", "o25_correct", "btts_correct")
 # What follows the match rather than the pick: refreshed on a move, and on a
 # priced pick the feeds re-time.
@@ -280,6 +284,22 @@ def _gone(p, now, off):
     times = [p.get("kickoff"), *((p.get("kickoff_sources") or {}).values())]
     times = [t for t in times if t is not None]
     return bool(times) and all(naive_utc(t) <= naive_utc(now) for t in times)
+
+
+def code_stamp(directory=None):
+    """The first 16 hex of a sha256 over the soccer engine's own Python -
+    every *.py directly in soccer/engine/, by name and content, in name
+    order - as the MMA log's code_hash (G1-13). Logged with each pick, never
+    shown: it lets the live record be split at a change of code. The same
+    code gives the same stamp on any machine, so an unchanged run rewrites
+    nothing."""
+    digest = hashlib.sha256()
+    for path in sorted(Path(directory or Path(__file__).resolve().parent).glob("*.py")):
+        digest.update(path.name.encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()[:16]
 
 
 def log_pick(log, match, now, off=(), listed=()):

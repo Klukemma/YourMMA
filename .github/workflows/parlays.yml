@@ -32,6 +32,8 @@ on:
 
 permissions:
   contents: write
+  issues: write     # F1-15: the failure alert's issue
+  actions: read     # F1-15: which step failed
 
 # Its own queue: it writes only parlays/, so it never contends with a sport's
 # runner for a file, and the rebase-and-retry push absorbs their commits.
@@ -58,6 +60,14 @@ jobs:
         run: python -m pytest parlays/engine/tests -q
       - name: Build, log and grade the ticket
         run: python parlays/engine/build_sameday.py
+      - name: Clear the failure alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=""
+          if true; then STATUS="--status parlays/app/data/runner.json"; fi
+          python scripts/runner_alert.py ok --workflow "Same-day parlays" $STATUS
+
       - name: Commit
         run: |
           PATHS="parlays/app/data/ parlays/data/history.json"
@@ -83,3 +93,15 @@ jobs:
           if [ "$pushed" != 1 ]; then
             git push || { echo "::error::push failed after 3 rebases"; exit 1; }
           fi
+
+      # F1-15: the owner hears of a failed run within the hour - one issue
+      # per runner, at most a comment a day - and the app says its last
+      # update failed. The next success closes the issue and clears it.
+      - name: Tell the owner the run failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=""
+          if true; then STATUS="--status parlays/app/data/runner.json --commit"; fi
+          python scripts/runner_alert.py failed --workflow "Same-day parlays" $STATUS

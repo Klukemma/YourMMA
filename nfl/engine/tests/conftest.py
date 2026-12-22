@@ -38,3 +38,23 @@ def pytest_configure(config):
     config.addinivalue_line(
         "markers", "snapshot: checks the health of the committed nflverse snapshot, which "
                    "depends on nflverse's publishing clock - reported by the runner, never a gate")
+
+
+# F1-17: blocking tests may read files this suite's run rewrites only for
+# the reasons below (shared/data_reads.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shared"))
+import data_reads  # noqa: E402
+
+_INPUT = "the nflverse snapshot, read as the model's input: tests check what the code makes of it"
+READS = {
+    "nfl/data/*.csv.gz": _INPUT,
+    "nfl/data/news.json": "the news feed on file, read as input",
+    "nfl/data/prediction_history.json": "the pick log: a guard on what the run writes",
+    # The ticket histories the replay rewrites, read by the run as the
+    # meters' input and checked for shape; the one test that checks their
+    # numbers still reproduce is marked snapshot (test_nfl_sgp2_backtest).
+    "nfl/data/sgp2_backtest.json": "the replay's history, read as the meters' input and for its shape",
+    "nfl/data/sgp_backtest.json": "the replay's history, read as the meters' input and for its shape",
+    "nfl/app/data/week.json": "read for its shape only: an older week still draws",
+}
+data_reads.install(globals(), ".github/workflows/nfl.yml", READS)

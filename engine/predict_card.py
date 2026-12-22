@@ -2929,6 +2929,7 @@ ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
 _LAST_ODDS_PAYLOAD = []
 _LAST_ODDS_STATUS = None
 _LAST_ODDS_REMAINING = None
+_LAST_ODDS_USED = None      # the call's own cost (x-requests-last), F1-03
 
 # Sportsbooks to fetch (in order of preference)
 PREFERRED_BOOKS = ['draftkings', 'fanduel', 'betmgm', 'caesars', 'pointsbetus', 'bovada', 'betonlineag']
@@ -2958,7 +2959,7 @@ def fetch_mma_odds(api_key=None):
         'oddsFormat': 'american'
     }
 
-    global _LAST_ODDS_PAYLOAD, _LAST_ODDS_STATUS, _LAST_ODDS_REMAINING
+    global _LAST_ODDS_PAYLOAD, _LAST_ODDS_STATUS, _LAST_ODDS_REMAINING, _LAST_ODDS_USED
     try:
         response = requests.get(url, params=params, timeout=10)
         _LAST_ODDS_STATUS = response.status_code
@@ -2966,6 +2967,7 @@ def fetch_mma_odds(api_key=None):
         # spent balance would have shown up as a card that quietly had no
         # prices rather than as anything anyone could act on.
         _LAST_ODDS_REMAINING = response.headers.get("x-requests-remaining")
+        _LAST_ODDS_USED = response.headers.get("x-requests-last")
 
         if response.status_code == 401:
             print("  [Odds] Invalid API key")
@@ -3259,7 +3261,7 @@ else:
     _parsed = _odds_cache.parse_events(_LAST_ODDS_PAYLOAD)
     _added, _refreshed = _odds_cache.merge(_cache, _parsed)
     _odds_cache.record_fetch(_cache, _LAST_ODDS_STATUS, len(_parsed),
-                             _LAST_ODDS_REMAINING)
+                             _LAST_ODDS_REMAINING, used=_LAST_ODDS_USED)
     print(f"       {_added} new, {_refreshed} already known. "
           f"Credits left: {_LAST_ODDS_REMAINING or 'unknown'}")
 
