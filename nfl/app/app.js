@@ -2672,6 +2672,12 @@ function renderRecord(d) {
   // G1-16: the live picks beside the market's own on the same games.
   const vsHtml = DESK.vsMarket(t.vs_market, "games", "weeks");
   const vsCard = vsHtml ? `<div class="card"><h2>Live: ours and the market's</h2>${vsHtml}</div>` : "";
+  // F1-14: the quarterback logged before kickoff against the one who started.
+  const qc = t.qb_check;
+  const qbCard = qc && qc.team_games ? `<div class="card"><h2>Starting quarterback</h2>
+    <div class="mini">The quarterback a pick was last logged with did not start in ${esc(qc.wrong)} of ${esc(qc.team_games)}
+      team-games (${pct(qc.share, 1)}).${qc.no_logged_id ? ` ${esc(qc.no_logged_id)} more had no quarterback id logged.` : ""}</div>
+    ${(qc.games || []).length ? fold(`${(qc.games || []).map((g) => `${g.team}: logged ${g.logged}, ${g.started} started`).join("; ")}.`) : ""}</div>` : "";
   const liveNote = t.graded ? "" : `<div class="note">No graded picks yet: the live record starts with the first games
     picked before kickoff, and grows every week. The tables below are the walk-forward backtest.</div>`;
 
@@ -2795,7 +2801,7 @@ function renderRecord(d) {
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against final scores; the backtest replays every season since ${esc(per.dev[0])}.</p></div>
-    ${tiles}${liveNote}${vsCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
+    ${tiles}${liveNote}${vsCard}${qbCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
 }
 
 // Which players carry a chance: each usage group, what the model said and

@@ -253,6 +253,37 @@ def sources(cache, news):
 FINAL_REFRESH_SINCE = "2026-12-23"
 
 
+def qb_check(picks, games):
+    """F1-14: how often the quarterback a pick was last logged with before
+    kickoff was not the one who started (nflverse's starter once the game
+    is played), per team-game - and which. A team-game whose logged QB has
+    no id is counted apart, never as right or wrong."""
+    if games is None or not len(games):
+        return None
+    started = {}
+    for g in games[games["played"]].itertuples(index=False):
+        started[(g.game_id, "home")] = (g.home_qb_id, g.home_qb)
+        started[(g.game_id, "away")] = (g.away_qb_id, g.away_qb)
+    checked, wrong, unknown = 0, [], 0
+    for p in picks:
+        for side in ("home", "away"):
+            s = started.get((p.get("game_id"), side))
+            if s is None or not isinstance(s[0], str):
+                continue
+            q = p.get(f"{side}_qb") or {}
+            if not q.get("id"):
+                unknown += 1
+                continue
+            checked += 1
+            if q["id"] != s[0]:
+                wrong.append({"game_id": p["game_id"], "team": p.get(side), "logged": q.get("name"),
+                              "started": s[1], "source": q.get("source"),
+                              # None: logged before the dated list was kept (F1-14).
+                              "qb_entries": len(p["qb_log"]) if p.get("qb_log") else None})
+    return {"team_games": checked, "wrong": len(wrong), "share": len(wrong) / checked if checked else None,
+            "no_logged_id": unknown, "games": wrong}
+
+
 def close_gap(graded, games):
     """F1-02's check: how far each graded pick's logged market price (home
     side, cut removed) sat from nflverse's closing moneyline (cut removed),
@@ -327,6 +358,7 @@ def track_record(log, games=None):
         "basis": "one pick per game, the last one logged before kickoff",
         "vs_market": vs_market(graded),
         "close_gap": close_gap(graded, games),
+        "qb_check": qb_check(picks, games),
     }
 
 

@@ -197,8 +197,23 @@ def log_pick(log, game, now, marks=None):
               "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets", "rec_lines")
     out = {k: game.get(k) for k in fields}
     out["tickets"] = logged_tickets(entry.get("tickets"), game.get("tickets"))
+    out["qb_log"] = qb_log(entry.get("qb_log"), game, now)
     log["picks"][game["game_id"]] = dict(out, **keep, **(marks or {}), last_logged=stamp(now))
     return True
+
+
+def qb_log(before, game, now):
+    """F1-14: every quarterback a re-log before kickoff named for each side,
+    dated - the newest re-log no longer overwrites what the earlier ones
+    said. A run naming the same two as the last entry adds nothing."""
+    def side(k):
+        q = game.get(f"{k}_qb") or {}
+        return {"id": q.get("id"), "name": q.get("name"), "source": q.get("source"), "replaced": q.get("replaced")}
+    now_entry = {"home": side("home"), "away": side("away")}
+    out = list(before or [])
+    if not out or {k: out[-1][k] for k in ("home", "away")} != now_entry:
+        out.append(dict(now_entry, at=stamp(now)))
+    return out
 
 
 def logged_tickets(before, built):
