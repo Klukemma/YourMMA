@@ -24,7 +24,7 @@ APP = ENGINE.parent / "app"
 DATA = APP / "data"
 OUT = APP / "yournfl.html"
 
-PAYLOADS = ("week", "teams", "performance")
+PAYLOADS = ("week", "teams", "performance", "history")
 
 NEIGHBOUR_LINKS = re.compile(
     r'^[ \t]*<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>\n',

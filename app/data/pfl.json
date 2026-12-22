@@ -1,0 +1,121 @@
+{
+ "added": {
+  "bouts": 77,
+  "events_read": [
+   {
+    "bouts": 11,
+    "date": "2026-08-22",
+    "event": "PFL Tampa: Cyborg vs. Vieira"
+   },
+   {
+    "bouts": 6,
+    "date": "2026-10-02",
+    "event": "PFL MENA 11: Last Man Standing"
+   },
+   {
+    "bouts": 11,
+    "date": "2026-10-10",
+    "event": "PFL Africa 3: Morocco"
+   },
+   {
+    "bouts": 13,
+    "date": "2026-10-17",
+    "event": "PFL Chicago: Carmouche vs. Bishop 2"
+   },
+   {
+    "bouts": 13,
+    "date": "2026-11-14",
+    "event": "PFL Dubai: Nemkov vs. Bilostenniy"
+   },
+   {
+    "bouts": 7,
+    "date": "2026-12-11",
+    "event": "PFL MENA 12: MMA's Most Wanted"
+   },
+   {
+    "bouts": 13,
+    "date": "2026-12-12",
+    "event": "PFL Africa 4: Kigali"
+   },
+   {
+    "bouts": 14,
+    "date": "2026-12-19",
+    "event": "PFL Lyon: Lapilus vs. McKee"
+   }
+  ]
+ },
+ "bouts": [],
+ "caveats": {
+  "new": "A fighter with no bout on file starts as a newcomer at the base rating; the chance then says more about the other fighter than about him.",
+  "pfl_only_refresh": "Each run adds the PFL's own new results; other promotions' results are as of the last full harvest.",
+  "results_only": "Results only: who beat whom, how and when, in every promotion on Wikipedia. No strikes, takedowns, reach or camp - the UFC model's statistics do not exist for PFL fights."
+ },
+ "data_through": "2026-12-19",
+ "errors": [],
+ "event": null,
+ "generated": "2026-12-22T17:08:39Z",
+ "last_event": {
+  "date": "2026-12-19",
+  "name": "PFL Lyon: Lapilus vs. McKee"
+ },
+ "missing_reason": "Wikipedia lists no PFL event still to come",
+ "record": {
+  "accuracy_model": 0.6398348813209495,
+  "bouts": 969,
+  "calibration": [
+   {
+    "band": "50%-60%",
+    "bouts": 489,
+    "favourite_won": 0.5357873210633947,
+    "mean_chance": 0.5379763545725426
+   },
+   {
+    "band": "60%-70%",
+    "bouts": 303,
+    "favourite_won": 0.7524752475247525,
+    "mean_chance": 0.648122694488366
+   },
+   {
+    "band": "70%-80%",
+    "bouts": 132,
+    "favourite_won": 0.7424242424242424,
+    "mean_chance": 0.7416727594030006
+   },
+   {
+    "band": "80%-100%",
+    "bouts": 45,
+    "favourite_won": 0.7111111111111111,
+    "mean_chance": 0.8363399469100338
+   }
+  ],
+  "events": 93,
+  "hi": -0.03311487767945976,
+  "judged": [
+   "2021-01-01",
+   "2026-12-22"
+  ],
+  "last_pfl_bout_on_file": "2026-08-22",
+  "lo": -0.07377249540403227,
+  "log_loss_coin": 0.6931471805599453,
+  "log_loss_model": 0.6397034940181993,
+  "mean_d": -0.05344368654174602,
+  "overconfident": [
+   {
+    "band": "80%-100%",
+    "bouts": 45,
+    "favourite_won": 0.7111111111111111,
+    "mean_chance": 0.8363399469100338
+   }
+  ],
+  "picks_65": {
+   "at_least": 0.65,
+   "bouts": 313,
+   "won": 0.731629392971246
+  },
+  "plan_registered_at": "2026-12-22T17:02:33Z",
+  "sentence": "On 969 PFL bouts from 2021-2026, each predicted only from results before it, the model picked 64% of winners; its log loss was 0.640 against a coin's 0.693 (registered test P1-01). It was never measured against betting prices: there is no PFL price history on file, so whether it beats the books is not known.",
+  "verdict": "PASS"
+ },
+ "schema": 1,
+ "upcoming": []
+}

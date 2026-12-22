@@ -817,6 +817,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "props": props_report,
         "trained_on": trained_on, "caveats": cav, "data_through": nd.eastern_day(last_played),
     }, out_dir)
+    nx.write("history", nx.history_payload(history), out_dir)
     return out_games
 
 

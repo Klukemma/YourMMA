@@ -1,4 +1,4 @@
-"""The NFL app's data files: week.json, teams.json, performance.json.
+"""The NFL app's data files: week.json, teams.json, performance.json, history.json.
 
 Shapes are the contract with nfl/app/app.js; tests/test_nfl_export.py pins
 them. The MMA export's rules carry over unchanged:
@@ -360,6 +360,139 @@ def track_record(log, games=None):
         "close_gap": close_gap(graded, games),
         "qb_check": qb_check(picks, games),
     }
+
+
+# ------------------------------------------------------------ history (N2-01)
+
+TEAM_SPLIT = nd.NFL / "engine" / "experiments" / "team_split_test.json"
+SPLIT_KINDS = (("total", "totals"), ("winner", "winners"), ("spread", "the spread"))
+CARD_KEYS = ("game_id", "kickoff", "away", "home", "game_type", "pick", "pick_prob", "tier",
+             "market_spread", "market_total", "model_spread", "model_total", "final", "correct",
+             "spread_correct", "total_correct", "spread_pick", "total_pick")
+
+
+def model_score(spread, total):
+    """The model's score: its home margin and total read as two scores.
+    None when either is missing."""
+    if spread is None or total is None:
+        return None
+    return {"home": (total + spread) / 2.0, "away": (total - spread) / 2.0}
+
+
+def past_cards(log):
+    """Every week of the pick log as the card the app showed: the pick, the
+    model's score, the final and how each call went - newest week first."""
+    weeks = {}
+    for p in log.get("picks", {}).values():
+        if p.get("void") or p.get("season") is None or p.get("week") is None:
+            continue
+        key = (int(p["season"]), int(p["week"]), p.get("game_type") or "REG")
+        w = weeks.setdefault(key, {"season": key[0], "week": key[1], "game_type": key[2], "games": []})
+        card = {k: p.get(k) for k in CARD_KEYS}
+        card["model_score"] = model_score(p.get("model_spread"), p.get("model_total"))
+        w["games"].append(card)
+    out = []
+    for key in sorted(weeks, reverse=True):
+        w = weeks[key]
+        w["games"].sort(key=lambda g: (str(g.get("kickoff") or ""), g["game_id"]))
+        for kind, field in (("winner", "correct"), ("total", "total_correct"), ("spread", "spread_correct")):
+            done = [g for g in w["games"] if g.get(field) is not None]
+            w[kind] = [sum(1 for g in done if g[field]), len(done)]
+        out.append(w)
+    return out
+
+
+def team_records(log, split=None):
+    """Per team (the franchise's current code): the live record of the
+    picks logged before kickoff in its games - winners, the model's side
+    of the total and of the spread, and how its games finished against the
+    total as logged - and, from the registered N2-01 file, the 2016-2025
+    walk-forward backtest's record on the same three."""
+    teams = {}
+
+    def rec(code):
+        code = nd.FRANCHISE.get(code, code)
+        return teams.setdefault(code, {"live": {"winner": [0, 0], "total": [0, 0], "spread": [0, 0],
+                                                "over_under_push": [0, 0, 0]}})
+    for p in log.get("picks", {}).values():
+        if p.get("void") or not p.get("final"):
+            continue
+        for side in ("home", "away"):
+            live = rec(p[side])["live"]
+            for kind, field in (("winner", "correct"), ("total", "total_correct"), ("spread", "spread_correct")):
+                if p.get(field) is not None:
+                    live[kind][0] += int(bool(p[field]))
+                    live[kind][1] += 1
+            line, f = p.get("market_total"), p["final"]
+            if line is not None and f.get("home") is not None and f.get("away") is not None:
+                total = f["home"] + f["away"]
+                live["over_under_push"][0 if total > line else 1 if total < line else 2] += 1
+    for kind, _ in SPLIT_KINDS:
+        for code, halves in (((split or {}).get("kinds", {}).get(kind) or {}).get("by_team") or {}).items():
+            back = rec(code).setdefault("backtest", {})
+            back[kind] = [halves["A"][0] + halves["B"][0], halves["A"][1] + halves["B"][1]]
+    return teams
+
+
+def split_sentence(split):
+    """N2-01's sentence, built from its result file's words and numbers."""
+    kinds = (split or {}).get("kinds") or {}
+    if not all(k in kinds for k, _ in SPLIT_KINDS):
+        return None
+    (a0, a1), (b0, b1) = split["halves"]["A"], split["halves"]["B"]
+    rep = [name for k, name in SPLIT_KINDS if kinds[k]["word"] == "repeated"]
+    nope = [name for k, name in SPLIT_KINDS if kinds[k]["word"] != "repeated"]
+    join = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " or " + xs[-1]
+    nums = "; ".join(f"{name} r {kinds[k]['r']:+.2f}, interval {kinds[k]['lo']:+.2f} to {kinds[k]['hi']:+.2f}"
+                     for k, name in SPLIT_KINDS)
+    if not rep:
+        head = (f"A team's record in {a0}-{a1} did not predict its record in {b0}-{b1} on {join(nope)} "
+                f"({nums}; registered test N2-01). Read a team's record here as history, not as a reason "
+                "to back its games.")
+    else:
+        head = (f"A team's record in {a0}-{a1} predicted its record in {b0}-{b1} on {join(rep)}"
+                + (f", not on {join(nope)}" if nope else "")
+                + f" ({nums}; registered test N2-01). A split that repeats is still no edge over the price on its own.")
+    return head
+
+
+def score_miss(log):
+    """How far the model's score was from the final in the live log: the
+    total and the margin, beside the market's lines as logged."""
+    rows = [p for p in log.get("picks", {}).values()
+            if not p.get("void") and p.get("final") and p.get("model_total") is not None
+            and p.get("model_spread") is not None]
+    if not rows:
+        return {"games": 0, "missing_reason": "no graded game with the model's score yet"}
+    tot = [p["final"]["home"] + p["final"]["away"] for p in rows]
+    mar = [p["final"]["home"] - p["final"]["away"] for p in rows]
+    mean = lambda xs: sum(xs) / len(xs) if xs else None
+    mk = [(t, p["market_total"]) for t, p in zip(tot, rows) if p.get("market_total") is not None]
+    ms = [(m, p["market_spread"]) for m, p in zip(mar, rows) if p.get("market_spread") is not None]
+    return {"games": len(rows),
+            "model_total": mean([abs(p["model_total"] - t) for p, t in zip(rows, tot)]),
+            "model_margin": mean([abs(p["model_spread"] - m) for p, m in zip(rows, mar)]),
+            "market_total": mean([abs(line - t) for t, line in mk]), "market_total_games": len(mk),
+            "market_margin": mean([abs(line - m) for m, line in ms]), "market_margin_games": len(ms)}
+
+
+def history_payload(log, split_path=TEAM_SPLIT):
+    """history.json: past cards, per-team records and the score miss."""
+    path = Path(split_path)
+    split = json.loads(path.read_text()) if path.exists() else None
+    # The seasons the per-team backtest covers: the test's two halves.
+    years = ([split["halves"]["A"][0], split["halves"]["B"][1]]
+             if split and split.get("halves") else None)
+    return {"weeks": past_cards(log), "teams": team_records(log, split), "backtest_years": years,
+            "split": ({"sentence": split_sentence(split), "registered_at": split.get("plan_registered_at"),
+                       "halves": split.get("halves"),
+                       "kinds": {k: {x: split["kinds"][k][x] for x in ("word", "r", "lo", "hi")}
+                                 for k, _ in SPLIT_KINDS}}
+                      if split else {"missing_reason": "the per-team test (N2-01) has no result file"}),
+            "score_miss": score_miss(log),
+            "basis": "picks logged before kickoff (prediction_history.json); the backtest is "
+                     + (f"the {years[0]}-{years[1]} walk-forward the Record tab reports" if years
+                        else "the walk-forward the Record tab reports")}
 
 
 # ------------------------------------------------------------ touchdown meters

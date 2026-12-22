@@ -1210,9 +1210,39 @@ function marketOnly(s) {
 
 const BOOT = {};
 let CARD = null;
+// P1-02: the Card tab holds two promotions. UFC is the stats model's card;
+// PFL is the results model's (app/data/pfl.json). The choice is kept in the
+// address (?league=pfl) and, per phone, in storage.
+let LEAGUE = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("league");
+    if (q === "pfl" || q === "ufc") return q;
+    return localStorage.getItem("yourmma-league") === "pfl" ? "pfl" : "ufc";
+  } catch (e) { return "ufc"; }
+})();
+const leagueSwitch = () => `<div class="seg league" role="group" aria-label="Promotion">
+    <button type="button" data-league="ufc" aria-pressed="${LEAGUE === "ufc"}">UFC</button>
+    <button type="button" data-league="pfl" aria-pressed="${LEAGUE === "pfl"}">PFL</button></div>`;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-league]");
+  if (!b) return;
+  const want = b.getAttribute("data-league");
+  if (want === LEAGUE) return;
+  LEAGUE = want;
+  try { localStorage.setItem("yourmma-league", want); } catch (err) { /* private mode */ }
+  try {
+    const q = new URLSearchParams(location.search);
+    if (want === "pfl") q.set("league", "pfl"); else q.delete("league");
+    q.delete("bout");
+    history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}`);
+  } catch (err) { /* a saved file may refuse */ }
+  BOOT.card();
+});
+
 BOOT.card = async () => {
+  if (LEAGUE === "pfl") return pflCard();
   const el = $("view-card");
-  el.innerHTML = DESK.skeleton(4);
+  el.innerHTML = leagueSwitch() + DESK.skeleton(4);
   let d;
   try { d = await load("card"); }
   catch (e) { return fail(el, e, "the card", () => BOOT.card()); }
@@ -1250,6 +1280,7 @@ BOOT.card = async () => {
     .map((t) => `<p style="margin:0">${esc(t)}</p>`).join("");
 
   el.innerHTML = `
+    ${leagueSwitch()}
     ${DESK.banner()}
     <div class="hero">
       <div class="eyebrow">${esc(longDate(d.event.date))}</div>
@@ -1273,10 +1304,108 @@ BOOT.card = async () => {
   if (want) openBout(want, true);
 };
 
+/* ------------------------------------------------------------------ PFL */
+// P1-02. The results model's card: who beat whom, in every promotion - no
+// fight statistics exist for PFL bouts. Its PFL record (registered test
+// P1-01) sits above the bouts; every sentence about it is built from
+// pfl.json, which builds it from the test's result file.
+let PFLD = null;
+const won = (f) => f.new ? "no bouts on file" : `${f.wins} wins in ${f.bouts} bouts`;
+function pflFighter(f) {
+  if (f.new) return `<li><b>${esc(f.name)}</b> - no bout on file: starts at the base rating, so the chance says more about the other fighter.</li>`;
+  const bits = [won(f), f.finishes ? `${f.finishes} by finish` : "", f.ko_losses ? `${f.ko_losses} KO/TKO loss${f.ko_losses > 1 ? "es" : ""}` : "",
+    f.streak ? (f.streak > 0 ? `won last ${f.streak}` : `lost last ${-f.streak}`) : "",
+    f.last ? `last fought ${shortDate(f.last)}` : "", f.elo != null ? `rating ${Math.round(f.elo)}` : ""].filter(Boolean);
+  return `<li><b>${esc(f.name)}</b> - ${esc(bits.join(" · "))}</li>`;
+}
+function pflBout(b, i) {
+  const aPicked = b.pick != null && b.pick === b.a.name;
+  const share = b.p_a;
+  const bar = share == null ? `<div class="probbar none"><i style="flex:1"></i></div>`
+    : `<div class="probbar${b.pick != null ? " has-pick" : ""}" role="img" aria-label="${esc(b.a.name)} ${pct(share)}, ${esc(b.b.name)} ${pct(1 - share)}">
+         <i class="r${aPicked ? " pk" : ""}" style="flex:${share}"></i><i class="b${b.pick != null && !aPicked ? " pk" : ""}" style="flex:${1 - share}"></i></div>`;
+  const badges = [i === 0 ? `<span class="badge accent">Main event</span>` : "",
+    b.weight ? `<span class="badge">${esc(b.weight)}</span>` : ""].filter(Boolean);
+  const tags = [b.a.new || b.b.new ? `<span class="tag warn">New on file: ${esc([b.a, b.b].filter((f) => f.new).map((f) => surname(f.name)).join(", "))}</span>` : ""];
+  const pickChip = b.pick == null ? `<span class="mini">No pick</span>`
+    : `<span class="pick">${icon("check")}<span class="sr">Pick: </span>${esc(surname(b.pick))}</span>`;
+  const chev = `<span class="chev">${icon("chevron")}</span>`;
+  return `<details class="match pfl">
+    <summary>
+      <div class="match-top">${badges.join("")}${chev}</div>
+      <div class="sides">
+        ${side("r", b.a.name, esc(won(b.a)), share, aPicked)}
+        ${side("b", b.b.name, esc(won(b.b)), share == null ? null : 1 - share, b.pick != null && !aPicked)}
+      </div>
+      ${bar}
+      <div class="pickline">${pickChip}${tags.join("")}</div>
+    </summary>
+    <div class="detail"><div class="mini" style="margin-bottom:6px">On file, all promotions:</div>
+      <ul class="pfl-on-file">${pflFighter(b.a)}${pflFighter(b.b)}</ul></div>
+  </details>`;
+}
+// The test's own numbers, as a record card. A chance band whose favourites
+// won clearly less often than the model said is named under the table.
+function pflRecord(rec) {
+  if (!rec || rec.missing_reason) return `<div class="note">${esc(rec ? rec.missing_reason : "no PFL record on file")}</div>`;
+  const cal = Array.isArray(rec.calibration) ? rec.calibration : [];
+  const over = Array.isArray(rec.overconfident) ? rec.overconfident : [];
+  const p65 = rec.picks_65;
+  return `<div class="card"><h2>How it has done on PFL</h2>
+    <p style="margin:0 0 8px">${esc(rec.sentence)}</p>
+    ${p65 && p65.bouts && p65.at_least ? `<div class="mini">Picks at ${pct(p65.at_least)} or more: won ${pct(p65.won)} of ${p65.bouts}.</div>` : ""}
+    ${cal.length ? `<table class="pfl-cal num"><thead><tr><th>Model's chance</th><th>Bouts</th><th>Said</th><th>Won</th></tr></thead><tbody>
+      ${cal.map((c) => `<tr><td>${esc(c.band)}</td><td>${c.bouts}</td><td>${pct(c.mean_chance)}</td><td>${pct(c.favourite_won)}</td></tr>`).join("")}
+      </tbody></table>` : ""}
+    ${over.map((c) => `<div class="mini warn">In the ${esc(c.band)} band the favourite won ${pct(c.favourite_won)} of ${c.bouts} against the ${pct(c.mean_chance)} the model gave: read chances there as less sure than they look.</div>`).join("")}
+  </div>`;
+}
+async function pflCard() {
+  const el = $("view-card");
+  el.innerHTML = leagueSwitch() + DESK.skeleton(3);
+  DESK.staleBar([], []);
+  let d;
+  try { d = PFLD || (PFLD = await load("pfl")); }
+  catch (e) { return fail(el, e, "the PFL card", () => { PFLD = null; BOOT.card(); }); }
+  if (LEAGUE !== "pfl") return;
+  const s = $("stamp");
+  if (s) s.textContent = d.generated ? `PFL updated ${DESK.ago(d.generated)}` : "Fight Desk";
+  const cav = d.caveats || {};
+  const about = `<details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip">${esc(cav.results_only || "")}</span><span class="more">More</span></summary>
+    <div class="fold-body">${[cav.new, cav.pfl_only_refresh, d.event && d.event.source ? `Bouts from Wikipedia: ${d.event.source}.` : ""]
+      .filter(Boolean).map((t) => `<p style="margin:0 0 6px">${esc(t)}</p>`).join("")}</div></details>`;
+  const upcoming = (d.upcoming || []).filter((u) => !d.event || u.name !== d.event.name);
+  const next = upcoming.length ? `<div class="card"><h2>Next PFL events</h2><ul class="pfl-next">${upcoming.map((u) =>
+    `<li><span>${esc(u.name)}</span><span class="mini">${esc(shortDate(u.date))}</span></li>`).join("")}</ul>
+    <div class="mini">Bouts appear once Wikipedia lists them; checked daily.</div></div>` : "";
+  if (!d.event) {
+    const last = d.last_event ? `Last event: ${d.last_event.name}, ${shortDate(d.last_event.date)}.` : "";
+    el.innerHTML = `${leagueSwitch()}${DESK.banner()}
+      <div class="hero"><div class="eyebrow">PFL</div><h1>No PFL card to predict yet</h1>
+        <div class="facts">${esc(d.missing_reason || "no card on file")}${d.data_through ? ` · results to ${esc(shortDate(d.data_through))}` : ""}</div></div>
+      <div class="empty">${esc(last)} The next card appears here once its bouts are announced; checked daily.</div>
+      ${next}${pflRecord(d.record)}${about}`;
+    return;
+  }
+  const picks = d.bouts.filter((b) => b.pick != null).length;
+  const fresh = d.bouts.filter((b) => b.a.new || b.b.new).length;
+  el.innerHTML = `${leagueSwitch()}${DESK.banner()}
+    <div class="hero">
+      <div class="eyebrow">${esc(longDate(d.event.date))} · PFL</div>
+      <h1>${esc(d.event.name)}</h1>
+      <div class="facts">${[`${picks} picks`, "results only, no prices",
+        fresh ? `<span class="warn">${fresh} with a fighter new on file</span>` : "",
+        d.data_through ? `results to ${esc(shortDate(d.data_through))}` : ""].filter(Boolean).join(" · ")}</div>
+    </div>
+    ${d.chances_shown === false ? `<div class="note">${esc(d.record && d.record.sentence || "")}</div>` : ""}
+    ${d.bouts.length ? `<div class="matches">${d.bouts.map(pflBout).join("")}</div>` : `<div class="empty">No bouts listed yet.</div>`}
+    ${pflRecord(d.record)}${next}${about}`;
+}
+
 // The header's second line: when the card was made and how far the data runs.
 function stamp() {
   const s = $("stamp");
-  if (!s || !CARD) return;
+  if (!s || !CARD || LEAGUE === "pfl") return;
   const made = CARD.generated ? DESK.ago(CARD.generated) : "";
   s.textContent = made ? `Updated ${made}` : "Fight Desk";
 }

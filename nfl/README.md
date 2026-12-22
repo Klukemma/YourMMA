@@ -147,6 +147,30 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   test could detect (0.25 yards), so this is not proof that wind does nothing. The gain was in
   winds of 15 mph and up, which is only a hypothesis for a new test.
 
+## The game card at a glance (N2-01)
+
+The closed card shows, beside each team's chance, **the model's score**: its home margin and
+total read as two scores, rounded (one decimal where rounding would tie or flip the side the
+model has ahead). Once the game is final, the score sits above the model's score. The
+model's score is not a separate prediction: it restates the model's spread and total, and its
+miss is shown beside the market's in the same games (`history.json`'s `score_miss`). So far
+this season the market's lines have been the closer ones.
+
+Under the bar the card shows the spread and the total, the market's beside the model's. The
+model's side appears only where its backtest gate is open, as in the opened game. The card
+also shows our record this season in each team's games (winner picks and the model's
+over/under side), each team's likeliest touchdown scorer, and two buttons. **TD scorers**
+opens both teams' touchdown lists. **Team history** opens each team's record this season and
+in the 2016-2025 backtest, on winners, the total side and the spread side, with its last five
+games. **Past weeks** is every logged week as cards: our pick, the model's score, the final
+and how each call went.
+
+Is a team's record worth leaning on? A pre-registered test (`experiments/team_split_test.py`,
+run once) asked whether a team's record in 2016-2020 predicted its record in 2021-2025. On
+totals, winners and the spread, it did not. The card's sentence is built from that result
+file, so the records are shown as history, not as a reason to bet a team. (The test could
+only have seen true team differences of about 5 points of hit rate or more.)
+
 ## Same-game tickets
 
 Each game still to come gets four same-game parlays - small, rookie, medium and large - built
@@ -284,6 +308,9 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
     nfl/engine/nfl_model.py       winner / margin / total models, market blend, walk-forward
     nfl/engine/nfl_backtest.py    protocol, metrics, confidence bands, value gate
     nfl/engine/nfl_odds.py        the-odds-api (ODDS_API_KEY) with cache; schedule lines as fallback
+    nfl/engine/experiments/team_split_test.py
+                                  N2-01: does a team's record split repeat? (registered, run once)
+    nfl/app/data/history.json     past cards, per-team records, the model's score miss (nfl_export)
     nfl/engine/nfl_form.py        record and last five beside each team (with our call before each
                                   game) and beside each touchdown player
     nfl/engine/nfl_players.py     most valuable players and whether they play

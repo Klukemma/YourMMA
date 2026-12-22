@@ -34,7 +34,8 @@ DATA = APP / "data"
 OUT = APP / "yourmma.html"
 
 # Every payload the app asks for by name, in load().
-PAYLOADS = ("card", "fighters", "names", "performance", "constants")
+PAYLOADS = ("card", "fighters", "names", "performance", "constants", "pfl")
+OPTIONAL = ("pfl",)
 
 
 def strip_modules(matchup_js, app_js):
@@ -84,7 +85,10 @@ def build(out=OUT):
     for name in PAYLOADS:
         path = DATA / f"{name}.json"
         if not path.exists():
-            missing.append(name)
+            # P1-02: the PFL card is its own run's file; without it the
+            # offline page says it could not be loaded, as the live one does.
+            if name not in OPTIONAL:
+                missing.append(name)
             continue
         data[name] = json.loads(path.read_text())
     if missing:

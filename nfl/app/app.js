@@ -789,9 +789,14 @@ function teamRow(g, side) {
   const picked = g.pick && g.pick === code;
   const scored = g.score && g.score[side] != null;
   const lost = g.status === "final" && g.score && g.score[side] < g.score[side === "home" ? "away" : "home"];
+  // N2-01 card: the model's score beside the chance (its margin and total
+  // read as two scores); once final, the score with the model's under it.
+  const ms = modelScore(g.model_spread, g.model_total);
   const right = scored
-    ? `<span class="score num">${esc(g.score[side])}</span>`
-    : `<span class="p">${p == null ? "—" : `${DESK.share(p, 1 - p)}<small>%</small>`}</span>`;
+    ? `<span class="rt fin"><span class="score num">${esc(g.score[side])}</span>${
+        ms ? `<span class="pred num">model ${esc(ms.text[side])}</span>` : ""}</span>`
+    : `<span class="rt">${ms ? `<span class="ps num" aria-label="model's score ${esc(ms.text[side])}">${esc(ms.text[side])}<small>pts</small></span>` : ""}<span class="p">${
+        p == null ? "—" : `${DESK.share(p, 1 - p)}<small>%</small>`}</span></span>`;
   const lead = side === "home" && !g.neutral ? `<span class="at">home</span>` : "";
   return `<div class="side ${side === "home" ? "r" : "b"}${picked ? " picked" : ""}${lost ? " lost" : ""}">
       <span class="mark"></span>
@@ -813,6 +818,169 @@ function resultTag(g) {
   if (margin === 0) return `<span class="tag flat">Tie</span>`;
   const won = (margin > 0 ? g.home : g.away) === g.pick;
   return won ? `<span class="tag good">${icon("check", 'style="width:13px;height:13px"')} Right</span>` : `<span class="tag bad">Wrong</span>`;
+}
+
+// ---------------------------------------------------------------- the card at a glance (N2-01)
+
+// The model's home margin and total read as two scores, rounded - unless
+// rounding would tie or flip a side the model has ahead by half a point or
+// more, when they keep one decimal.
+function modelScore(spread, total) {
+  if (spread == null || total == null) return null;
+  const h = (total + spread) / 2, a = (total - spread) / 2;
+  const rh = Math.round(h), ra = Math.round(a);
+  const keep = Math.abs(spread) >= 0.5 && Math.sign(rh - ra) !== Math.sign(spread);
+  return { home: h, away: a, text: { home: keep ? h.toFixed(1) : String(rh), away: keep ? a.toFixed(1) : String(ra) } };
+}
+
+// How the model's side of the spread and the total went, graded as the
+// engine grades the log (nfl_predict.grade): a push is neither.
+function sideResult(g, kind) {
+  if (g.status !== "final" || !g.score) return null;
+  const margin = g.score.home - g.score.away;
+  if (kind === "total") {
+    const tp = g.total_pick;
+    if (!tp || g.market_total == null) return null;
+    const over = g.score.home + g.score.away - g.market_total;
+    return over === 0 ? "push" : (over > 0) === (tp.side === "OVER");
+  }
+  const sp = g.spread_pick;
+  if (!sp || g.market_spread == null) return null;
+  const cover = margin - g.market_spread;
+  return cover === 0 ? "push" : (cover > 0) === (sp.team === g.home);
+}
+const sideTag = (label, r) => (r == null ? "" : `<span class="tag ${r === true ? "good" : r === false ? "bad" : "flat"}">${label} ${r === true ? "✓" : r === false ? "✗" : "push"}</span>`);
+const markOf = (r) => (r === true ? `<span class="tag good">✓</span>` : r === false ? `<span class="tag bad">✗</span>` : r === "push" ? `<span class="tag flat">push</span>` : "");
+// A margin that rounds to nothing is "even", not "by 0.0".
+const favBy = (g, m) => {
+  if (m == null) return "—";
+  const by = Math.abs(m).toFixed(1);
+  return Number(by) === 0 ? "even" : `${esc(m > 0 ? g.home : g.away)} by ${by}`;
+};
+// The seasons the per-team backtest covers, from history.json.
+const backYears = (sep = "–") => {
+  const y = HISTORY && HISTORY.backtest_years;
+  return Array.isArray(y) && y.length === 2 ? `${y[0]}${sep}${y[1]}` : "";
+};
+
+// Under the bar: the spread and the total, the market's beside the model's
+// (and the final once there is one); the model's side only where its
+// backtest gate is open, as in the opened game.
+function quickFacts(g, d) {
+  const fin = g.status === "final" && g.score;
+  const sp = d.spread_enabled_at != null ? g.spread_pick : null;
+  const tp = d.total_enabled_at != null ? g.total_pick : null;
+  const spread = g.market_spread == null && g.model_spread == null ? "" : `<div class="qf"><span class="k">Spread</span><span class="v">${
+    g.market_spread == null ? "" : `${esc(line(g.home, -g.market_spread))} <span class="mini">market</span> · `}model ${favBy(g, g.model_spread)}${
+    sp ? ` · <b>side ${esc(line(sp.team, sp.line))}</b>` : ""}${fin ? ` · final ${favBy(g, g.score.home - g.score.away)}` : ""}</span></div>`;
+  const total = g.market_total == null && g.model_total == null ? "" : `<div class="qf"><span class="k">Total</span><span class="v">${
+    g.market_total == null ? "" : `${num(g.market_total, 1)} <span class="mini">market</span> · `}model ${num(g.model_total, 1)}${
+    tp ? ` · <b>${esc(String(tp.side).toLowerCase())}</b>` : ""}${fin ? ` · final ${esc(g.score.home + g.score.away)}` : ""}</span></div>`;
+  return spread || total ? `<div class="quick">${spread}${total}</div>` : "";
+}
+
+let HISTORY = null;     // history.json (N2-01): past cards, per-team records
+const wl = (r) => (!r || !r[1] ? "—" : `${r[0]}–${r[1] - r[0]}`);
+
+// Our record this season in each team's games - winner picks and the
+// model's over/under side - right–wrong, from picks logged before kickoff.
+function teamMini(g) {
+  const t = (c) => HISTORY && HISTORY.teams && HISTORY.teams[c] && HISTORY.teams[c].live;
+  const a = t(g.away), h = t(g.home);
+  if (!a && !h) return "";
+  const row = (label, k) => `<span class="k">${label}</span><span class="n">${esc(wl(a && a[k]))}</span><span class="n">${esc(wl(h && h[k]))}</span>`;
+  return `<div class="tmini" aria-label="Our record in their games this season, right–wrong">
+      <span class="k hd">Our calls in their games, right–wrong</span><span class="n hd">${esc(g.away)}</span><span class="n hd">${esc(g.home)}</span>
+      ${row("Winner picks", "winner")}${row("Over/under side", "total")}</div>`;
+}
+
+function quickButtons(g) {
+  const td = (g.away_td || []).length || (g.home_td || []).length;
+  return `<div class="qbtns">${td ? `<button type="button" class="qbtn" data-sheet="td" data-g="${esc(g.game_id)}">TD scorers</button>` : ""}
+    <button type="button" class="qbtn" data-sheet="hist" data-g="${esc(g.game_id)}">${icon("chart")} Team history</button></div>`;
+}
+
+function tdSheet(g, d) {
+  DESK.sheet(`<h2>Touchdown chances</h2>
+    <div class="mini">${esc(g.away)} at ${esc(g.home)} · each chance is for the player if he plays</div>
+    <div class="two">${tdList(g.away, g.away_td, g.away_td_all, (g.td_meters || {}).away, true, tdCtx(g, "away"))}${
+      tdList(g.home, g.home_td, g.home_td_all, (g.td_meters || {}).home, true, tdCtx(g, "home"))}</div>
+    ${tdLegend(d.caveats)}`);
+}
+
+const pctOf = (r) => (!r || !r[1] ? "" : ` <span class="mini">${pct(r[0] / r[1])} of ${tally(r[1])}</span>`);
+function teamHistory(code, form, season) {
+  const t = (HISTORY && HISTORY.teams && HISTORY.teams[code]) || {};
+  const live = t.live || {}, back = t.backtest || {};
+  const ou = live.over_under_push;
+  const row = (label, k) => `<tr><td>${label}</td><td class="n">${esc(wl(live[k]))}${pctOf(live[k])}</td><td class="n">${esc(wl(back[k]))}${pctOf(back[k])}</td></tr>`;
+  return `<div class="panel"><div class="eyebrow">${teamChip(code)} our calls in ${esc(code)} games</div>
+    <table class="tight hist"><thead><tr><th></th><th class="n">This season</th><th class="n">${esc(backYears() ? `${backYears()} backtest` : "Backtest")}</th></tr></thead><tbody>
+      ${row("Winner picks", "winner")}${row("Over/under side", "total")}${row("Spread side", "spread")}</tbody></table>
+    ${ou && ou[0] + ou[1] + ou[2] ? `<div class="mini">${esc(code)} games this season against the total when we logged: ${esc(ou[0])} over, ${esc(ou[1])} under${ou[2] ? `, ${esc(ou[2])} on it` : ""}.</div>` : ""}
+    </div>${formDetail(code, form, season)}`;
+}
+function scoreMissLine() {
+  const m = HISTORY && HISTORY.score_miss;
+  if (!m || !m.games) return (m && m.missing_reason) ? `<p class="mini">${esc(m.missing_reason)}</p>` : "";
+  return `<p class="mini">The model's score, ${esc(tally(m.games))} games this season: its total missed the final by ${num(m.model_total, 1)} points on average (the market's total by ${num(m.market_total, 1)}), its margin by ${num(m.model_margin, 1)} (the market's spread by ${num(m.market_margin, 1)}).</p>`;
+}
+function historySheet(g) {
+  const split = HISTORY && HISTORY.split;
+  DESK.sheet(`<h2>Team history</h2>
+    <div class="mini">${esc(g.away)} at ${esc(g.home)} · right–wrong, from picks logged before kickoff; the backtest is the ${esc(backYears() ? `${backYears()} ` : "")}walk-forward on the Record tab</div>
+    ${HISTORY ? teamHistory(g.away, g.away_form, g.season) + teamHistory(g.home, g.home_form, g.season)
+      : `<div class="note">This copy of the app has no history file yet; the next run adds it.</div>`}
+    ${split ? `<p class="mini">${esc(split.sentence || split.missing_reason || "")}</p>` : ""}
+    ${scoreMissLine()}`);
+}
+
+// ---------------------------------------------------------------- past weeks (N2-01)
+
+function pastCard(c) {
+  const ms = modelScore(c.model_spread, c.model_total);
+  const f = c.final;
+  // Graded with no verdict: the final landed on the line (nfl_predict.grade).
+  const res = (v) => (v != null ? v : f ? "push" : null);
+  const tot = c.total_pick && c.market_total != null
+    ? `O/U ${num(c.market_total, 1)}: model ${num(c.model_total, 1)}, ${esc(String(c.total_pick.side).toLowerCase())} ${markOf(res(c.total_correct))}` : "";
+  const spr = c.spread_pick ? `Spread side ${esc(line(c.spread_pick.team, c.spread_pick.line))} ${markOf(res(c.spread_correct))}` : "";
+  const win = c.pick ? `Pick <b>${esc(c.pick)}</b> <span class="num">${pct(c.pick_prob)}</span> ${markOf(c.correct)}` : "No pick";
+  return `<li class="pcard">
+      <div class="pc-top"><span class="mini">${esc(c.kickoff ? dayKey(c.kickoff) : "")}</span>${c.tier ? `<span class="tag ${TIER_TONE[c.tier] || "flat"}">${esc(c.tier)}</span>` : ""}</div>
+      <div class="pc-score"><span>${teamChip(c.away)}</span><span class="num big">${f ? esc(f.away) : "–"}</span><span class="dash">–</span><span class="num big">${f ? esc(f.home) : "–"}</span><span>${teamChip(c.home)}</span></div>
+      <div class="pc-line mini">${ms ? `model ${esc(ms.text.away)}–${esc(ms.text.home)}` : "no model score"}${f ? "" : " · not graded yet"}</div>
+      <div class="pc-calls">${[win, tot, spr].filter(Boolean).map((x) => `<span>${x}</span>`).join("")}</div>
+    </li>`;
+}
+function pastWeek(w) {
+  return `<ul class="pcards">${(w.games || []).map(pastCard).join("")}</ul>`;
+}
+function pastWeeks(d) {
+  const weeks = ((HISTORY && HISTORY.weeks) || []).filter((w) => !(w.season === d.season && w.week === d.week && (w.game_type || "REG") === (d.game_type || "REG")));
+  if (!weeks.length) return "";
+  const won = weeks.reduce((a, w) => [a[0] + w.winner[0], a[1] + w.winner[1]], [0, 0]);
+  const chip = (w, i) => `<button type="button" class="wkchip" data-pastwk="${i}" aria-pressed="${i === 0}">${esc(weekName(w))}<span class="num">${esc(wl(w.winner))}</span></button>`;
+  return `<div class="card" id="past-weeks"><details class="cardfold" id="past-weeks-fold">
+      <summary><div class="cf-head"><h2>${icon("calendar")} Past weeks · ${esc(weeks.length)}</h2>${icon("chevron")}</div>
+        <div class="take">${won[1] ? `Winner picks ${esc(wl(won))} so far. ` : ""}Each week's cards: our pick, the model's score and the final.</div></summary>
+      <div class="cardfold-body"><div class="wkchips" role="group" aria-label="Pick a week">${weeks.map(chip).join("")}</div>
+        <div data-pastbody>${pastWeek(weeks[0])}</div>${scoreMissLine()}</div></details></div>`;
+}
+function wirePastWeeks(el, d) {
+  const box = el.querySelector("#past-weeks");
+  const go = el.querySelector("[data-gopast]");
+  if (go) go.hidden = !box;
+  if (!box) return;
+  if (go) go.addEventListener("click", () => {
+    box.querySelector("details").open = true;
+    box.scrollIntoView({ block: "start", behavior: DESK.calm() ? "auto" : "smooth" });
+  });
+  const weeks = HISTORY.weeks.filter((w) => !(w.season === d.season && w.week === d.week && (w.game_type || "REG") === (d.game_type || "REG")));
+  box.querySelectorAll("[data-pastwk]").forEach((b) => b.addEventListener("click", () => {
+    box.querySelectorAll("[data-pastwk]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    box.querySelector("[data-pastbody]").innerHTML = pastWeek(weeks[Number(b.getAttribute("data-pastwk"))]);
+  }));
 }
 
 function qbText(qb) {
@@ -1968,7 +2136,11 @@ function gameRow(g, d) {
       <div class="match-top"><span class="when">${esc(kickTime(g.kickoff))}</span>${cd}<span data-st>${status}</span>${extra}<span class="dot" hidden aria-label="Changed since your last look"></span><span class="chev">${icon("chevron")}</span></div>
       <div class="sides">${teamRow(g, "away")}${teamRow(g, "home")}</div>
       ${bar}
-      <div class="pickline">${pickLine}</div>
+      <div class="pickline">${pickLine}${ph === "final" ? ["total", "spread"].map((k) => sideTag(k === "total" ? "O/U side" : "Spread side", sideResult(g, k))).join("") : ""}</div>
+      ${quickFacts(g, d)}
+      ${teamMini(g)}
+      ${tdPeek(g)}
+      ${quickButtons(g)}
       ${(g.alerts || []).slice(0, 2).map(alertLine).join("")}
       ${(g.alerts || []).length > 2 ? `<div class="mini">+${g.alerts.length - 2} more in the detail</div>` : ""}
     </summary>
@@ -2126,6 +2298,15 @@ function wireMatches(el) {
     requestAnimationFrame(() => { queued = false; nameHeads(el); });
   }, { passive: true });
   el.addEventListener("click", (e) => {
+    const q = e.target.closest("[data-sheet]");
+    if (q) {
+      e.preventDefault();
+      e.stopPropagation();
+      const g = WEEK && (WEEK.games || []).find((x) => x.game_id === q.getAttribute("data-g"));
+      if (!g) return;
+      if (q.getAttribute("data-sheet") === "td") tdSheet(g, WEEK); else historySheet(g);
+      return;
+    }
     const t = e.target.closest("[data-jump],[data-closegame]");
     if (!t) return;
     const id = t.getAttribute("data-jump") || t.getAttribute("data-closegame");
@@ -2228,7 +2409,7 @@ async function refreshInPlace() {
   const cur = names.find((n) => $(`view-${n}`) && !$(`view-${n}`).hidden) || "week";
   const openIds = [...document.querySelectorAll(`#view-${cur} details.match[open]`)].map((m) => m.getAttribute("data-game"));
   const y = window.scrollY;
-  WEEK = null; OFFLINE = null;
+  WEEK = null; OFFLINE = null; HISTORY = null;
   for (const n of names) if (n !== cur) TABS.restart(n);
   await BOOT[cur]();
   for (const m of document.querySelectorAll(`#view-${cur} details.match`)) {
@@ -2255,6 +2436,8 @@ const BOOT = {
     let d;
     try { d = await load("week"); } catch (e) { return fail(el, e, "the week", () => BOOT.week()); }
     WEEK = d;
+    // history.json (N2-01) is optional: an older saved copy has none.
+    try { HISTORY = await load("history"); } catch (e) { HISTORY = null; }
     stamp();
     DETAILS.clear();
     const games = d.games || [];
@@ -2300,6 +2483,7 @@ const BOOT = {
           d.data_through ? `results to ${esc(shortDate(d.data_through))}` : "",
           (d.byes || []).length ? `Bye: ${d.byes.map(esc).join(", ")}` : ""].filter(Boolean).join(" · ")}</div>
         <div class="nextko" data-next>${nextKick(games)}</div>
+        ${HISTORY && (HISTORY.weeks || []).length > 1 ? `<div class="qbtns" style="margin-top:10px"><button type="button" class="qbtn" data-gopast>${icon("calendar")} Past weeks</button></div>` : ""}
       </div>
       ${sinceLine(d)}
       ${fold(d.caveats && d.caveats.model)}
@@ -2307,6 +2491,7 @@ const BOOT = {
       ${seg}
       ${open.length ? `<div class="days" id="week-days">${days}</div>` : games.length ? "" : `<div class="empty">No games this week.</div>`}
       ${results}
+      ${pastWeeks(d)}
       ${upsetCard(games, d)}
       <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the week.</b>
         ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
@@ -2326,6 +2511,7 @@ const BOOT = {
       });
     }));
     wireMatches(el);
+    wirePastWeeks(el, d);
     markChanges(el, d);
     tick();
     const want = new URLSearchParams(location.search).get("game");
