@@ -31,7 +31,11 @@ and results days after a round. So, for **schedule and scores only**, two free, 
 
 - **ESPN's public scoreboard** (one request per league per day, four days back to ten ahead):
   kickoff, whether ESPN calls the time valid, status (scheduled, live, final, postponed,
-  cancelled, abandoned), score. Its betting lines are not read.
+  cancelled, abandoned), score. Its betting lines are stored but not used: since 2026-12-22
+  (F1-06), the one book's home/draw/away price on a board (DraftKings, or Bet 365) is kept with
+  the time it was seen, never once the match has started, in `soccer/data/odds_history/`. No pick
+  reads it until a pre-registered test, per league group on at least 150 matches, finds it close
+  to football-data.co.uk's average and scoring better than the model alone.
 - **fixturedownload.com** (one request per league for the season): kickoff and score. A round
   with no real time yet carries a placeholder clock, read as "no time".
 
