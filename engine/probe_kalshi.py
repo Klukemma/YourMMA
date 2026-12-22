@@ -7,9 +7,11 @@ history with no key. Before any of it is used, this run answers:
 
   1. Which series are UFC's: the Sports series whose ticker or title says
      UFC or MMA; each one's markets (every status) are saved raw.
-  2. Coverage: of the 2025 UFC bouts on file, how many have a winner market
+  2. Coverage: of the 2025 (and, reported beside it, 2026) UFC bouts on
+     file, how many have a winner market
      (an event naming both fighters, expiring within DATE_WINDOW days of the
-     card).
+     card). Settled markets past Kalshi's historical cutoff come from its
+     /historical endpoints, asked as well.
   3. Spread: for up to SPREAD_SAMPLE of those bouts (every k-th, in date
      order), one fighter's hourly candles over the three days before the
      card; the last candle ending before 00:00 UTC on the card's date (no
@@ -47,7 +49,8 @@ BASE = "https://api.elections.kalshi.com/trade-api/v2"
 AGENT = "lines-probe/1.0"
 OUT = ENGINE / "data" / "kalshi_probe"
 BOUTS = ENGINE / "data" / "UFC_with_mmr_rebuilt_dedup.csv"
-PAUSE = 0.25
+PAUSE = 1.0                    # the first run (0.25 s) was answered 429 on three series
+RETRIES_429 = 3
 MAX_PAGES = 40
 DATE_WINDOW = 2
 SPREAD_SAMPLE = 60
@@ -55,13 +58,27 @@ HARVEST_COVERAGE = 0.70
 HARVEST_SPREAD_CENTS = 4
 METHOD_FROM = "2026-09-01"
 UFC = re.compile(r"\b(ufc|mma)\b", re.I)
+# The fight-winner series: their events are one bout with a market per
+# fighter. Every prop series (round of victory, rounds, distance, method)
+# names both fighters too, and matched beside them each bout twice (the
+# second run: 15 of 566 2026 bouts found, the rest dropped as ambiguous).
+WINNER_SERIES = re.compile(r"^(UFC|MMA) Fight$", re.I)
 METHOD = re.compile(r"\b(ko|tko|knockout|submission|decision|method|how will)\b", re.I)
 
 
-def get(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+def get(url, timeout=30, sleep=time.sleep):
+    """One answer; a 429 (too many requests) is waited out and asked again,
+    up to RETRIES_429 times."""
+    import urllib.error
+    for k in range(RETRIES_429 + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            if err.code != 429 or k == RETRIES_429:
+                raise
+            sleep(5 * (k + 1))
 
 
 def _url(path, **q):
@@ -75,10 +92,10 @@ def ufc_series(fetch=get):
             if UFC.search(str(s.get("ticker", ""))) or UFC.search(str(s.get("title", "")))]
 
 
-def markets(series, fetch=get, pause=PAUSE, sleep=time.sleep):
+def markets(series, fetch=get, pause=PAUSE, sleep=time.sleep, path="/markets"):
     out, cursor = [], None
     for _ in range(MAX_PAGES):
-        got = fetch(_url("/markets", series_ticker=series, limit=1000, cursor=cursor))
+        got = fetch(_url(path, series_ticker=series, limit=1000, cursor=cursor))
         out += got.get("markets") or []
         cursor = got.get("cursor")
         if not cursor:
@@ -142,19 +159,33 @@ def match_bouts(bouts, events):
 
 
 def _cents(side, key="close"):
+    """A candle's price in cents. Kalshi gives whole cents as integers, and
+    dollars as decimal strings or floats ("0.45", 0.45 - the historical
+    candles of the third run); both are read."""
     if not isinstance(side, dict):
         return None
-    if side.get(key) is not None:
-        return float(side[key])
-    d = side.get(f"{key}_dollars")
-    return None if d is None else round(float(d) * 100, 2)
+    v = side.get(key)
+    if v is None:
+        v = side.get(f"{key}_dollars")
+        return None if v is None else round(float(v) * 100, 2)
+    if isinstance(v, int) and not isinstance(v, bool):
+        return float(v)
+    return round(float(v) * 100, 2)
 
 
 def spread(series, market, card_day, fetch=get):
+    """A settled market past Kalshi's cutoff keeps its candles under
+    /historical (the series path answers 404 for it)."""
+    import urllib.error
     end = datetime(card_day.year, card_day.month, card_day.day, tzinfo=timezone.utc)
     start = end - timedelta(days=3)
-    got = fetch(_url(f"/series/{series}/markets/{market}/candlesticks",
-                     start_ts=int(start.timestamp()), end_ts=int(end.timestamp()), period_interval=60))
+    q = dict(start_ts=int(start.timestamp()), end_ts=int(end.timestamp()), period_interval=60)
+    try:
+        got = fetch(_url(f"/series/{series}/markets/{market}/candlesticks", **q))
+    except urllib.error.HTTPError as err:
+        if err.code != 404:
+            raise
+        got = fetch(_url(f"/historical/markets/{market}/candlesticks", **q))
     candles = [c for c in got.get("candlesticks") or [] if int(c.get("end_period_ts", 0)) <= end.timestamp()]
     if not candles:
         return {"market": market, "why": "no candle in the three days before the card"}
@@ -165,12 +196,16 @@ def spread(series, market, card_day, fetch=get):
             "volume": last.get("volume")}
 
 
-def bouts_2025(path=BOUTS):
+def bouts_of(years=(2025, 2026), path=BOUTS):
     import pandas as pd
     d = pd.read_csv(path, usecols=["date", "r_name", "b_name"], low_memory=False)
     d["date"] = pd.to_datetime(d["date"], errors="coerce").dt.date
-    d = d[d["date"].map(lambda x: x is not None and getattr(x, "year", None) == 2025)]
+    d = d[d["date"].map(lambda x: x is not None and getattr(x, "year", None) in years)]
     return d.sort_values("date").to_dict("records")
+
+
+def bouts_2025(path=BOUTS):
+    return bouts_of((2025,), path)
 
 
 def _median(xs):
@@ -215,36 +250,77 @@ def probe(fetch=get, out_dir=OUT, bouts=None, sleep=time.sleep, log=print):
               if is_method(m) and (_when(m) or datetime.min.date()).isoformat() >= METHOD_FROM]
     report["method_markets_since"] = {"from": METHOD_FROM, "markets": len(method),
                                       "events": len({m.get("event_ticker") for m in method})}
+    # Settled markets past Kalshi's historical cutoff are not in /markets
+    # (the first run found fight markets only from 2026-03): ask the
+    # historical endpoints too, and say what they answered.
+    hist = {"cutoff": None, "answered": {}, "markets": 0}
     try:
-        bouts = bouts_2025() if bouts is None else bouts
+        hist["cutoff"] = fetch(_url("/historical/cutoff"))
+    except Exception as err:                       # noqa: BLE001
+        hist["cutoff"] = f"{err.__class__.__name__}: {str(err)[:160]}"
+    for t in list(rows_by_series):
+        try:
+            old = markets(t, fetch, sleep=sleep, path="/historical/markets")
+        except Exception as err:                   # noqa: BLE001
+            hist["answered"][t] = f"{err.__class__.__name__}: {str(err)[:120]}"
+            continue
+        have = {m.get("ticker") for m in rows_by_series[t]}
+        new = [m for m in old if m.get("ticker") not in have]
+        hist["answered"][t] = len(new)
+        hist["markets"] += len(new)
+        if new:
+            rows_by_series[t] = rows_by_series[t] + new
+            with gzip.open(out_dir / f"historical_{t}.json.gz", "wt", encoding="utf-8") as f:
+                json.dump(new, f)
+        sleep(PAUSE)
+    report["historical"] = hist
+    if hist["markets"]:
+        years = {}
+        for t, rows in rows_by_series.items():
+            for m in rows:
+                d = _when(m)
+                k = (t, d.year if d else None)
+                years[k] = years.get(k, 0) + 1
+        report["markets_by_series_year"] = [{"series": t, "year": y, "markets": n}
+                                            for (t, y), n in sorted(years.items(), key=str)]
+    try:
+        bouts = bouts_of() if bouts is None else bouts
     except Exception as err:                       # noqa: BLE001
         report["errors"].append(f"bouts: {err.__class__.__name__}: {str(err)[:200]}")
         bouts = []
-    series_of, events = {}, {}
-    for t, rows in rows_by_series.items():
-        for k, e in events_of([m for m in rows if not is_method(m)]).items():
-            events[k] = e
-            series_of[k] = t
-    matched = match_bouts(bouts, events)
-    report["coverage_2025"] = {"bouts": len(bouts), "matched": len(matched),
-                               "share": round(len(matched) / len(bouts), 4) if bouts else None}
-    step = max(1, len(matched) // SPREAD_SAMPLE) if matched else 1
-    spreads = []
-    for b, k in matched[::step][:SPREAD_SAMPLE]:
-        mk = events[k]["markets"][0].get("ticker")
-        try:
-            spreads.append(dict(spread(series_of[k], mk, b["date"], fetch), card=str(b["date"])))
-        except Exception as err:                   # noqa: BLE001
-            spreads.append({"market": mk, "card": str(b["date"]), "why": f"{err.__class__.__name__}: {str(err)[:120]}"})
-        sleep(PAUSE)
-    gaps = [s["spread"] for s in spreads if s.get("spread") is not None]
-    report["spread_2025"] = {"sampled": len(spreads), "with_quotes": len(gaps), "median_cents": _median(gaps),
-                             "samples": spreads}
+    winners = [s.get("ticker") for s in series if WINNER_SERIES.match(str(s.get("title", "")).strip())]
+    report["winner_series"] = winners
+    matched, seen = [], set()
+    for t in sorted(winners, key=lambda t: "MMA" in t):        # UFC's own series first
+        events = events_of([m for m in rows_by_series.get(t, []) if not is_method(m)])
+        for b, k in match_bouts([b for b in bouts if id(b) not in seen], events):
+            seen.add(id(b))
+            matched.append((b, k, t, events[k]))
+    matched.sort(key=lambda x: x[0]["date"])
+    by_year = {}
+    for y in (2025, 2026):
+        n = sum(1 for b in bouts if b["date"].year == y)
+        got = [(b, k, t, e) for b, k, t, e in matched if b["date"].year == y]
+        by_year[y] = (n, got)
+        report[f"coverage_{y}"] = {"bouts": n, "matched": len(got), "share": round(len(got) / n, 4) if n else None}
+        step = max(1, len(got) // SPREAD_SAMPLE) if got else 1
+        spreads = []
+        for b, k, t, e in got[::step][:SPREAD_SAMPLE]:
+            mk = e["markets"][0].get("ticker")
+            try:
+                spreads.append(dict(spread(t, mk, b["date"], fetch), card=str(b["date"])))
+            except Exception as err:               # noqa: BLE001
+                spreads.append({"market": mk, "card": str(b["date"]),
+                                "why": f"{err.__class__.__name__}: {str(err)[:120]}"})
+            sleep(PAUSE)
+        gaps = [x["spread"] for x in spreads if x.get("spread") is not None]
+        report[f"spread_{y}"] = {"sampled": len(spreads), "with_quotes": len(gaps), "median_cents": _median(gaps),
+                                 "samples": spreads}
     cov, med = report["coverage_2025"]["share"], report["spread_2025"]["median_cents"]
     report["harvest"] = {"ok": bool(cov is not None and med is not None and cov >= HARVEST_COVERAGE
                                     and med <= HARVEST_SPREAD_CENTS),
                          "why": ("no UFC series answered" if not series else
-                                 "no 2025 bout matched" if not matched else
+                                 "no 2025 bout matched" if not by_year[2025][1] else
                                  "no quote before a card" if med is None else
                                  f"coverage {cov:.0%} (needs {HARVEST_COVERAGE:.0%}), median spread {med} cents "
                                  f"(needs {HARVEST_SPREAD_CENTS} or less)")}
