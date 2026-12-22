@@ -210,7 +210,10 @@ def test_the_prices_change_none_of_the_markets_other_fields():
     game = dict(GAME, home_ml=-400.0, away_ml=320.0, spread_line=9.5, total_line=44.5,
                 home_spread_odds=-110.0, away_spread_odds=-110.0, over_odds=-110.0, under_odds=-110.0)
     fb = no.market_for(no.empty(), game)
-    assert {k: fb[k] for k in set(fb) - PRICE_KEYS} == {
+    # F1-20's two display fields (how long the schedule's line has been
+    # seen, or why that is unknown) are read by the app, never by the pick.
+    assert fb["seen_since"] is None and fb["age_reason"]
+    assert {k: fb[k] for k in set(fb) - PRICE_KEYS - {"seen_since", "age_reason"}} == {
         "source": "nflverse", "as_of": None, "books": None, "home_prob": no._no_vig(-400.0, 320.0),
         "home_ml": -400.0, "away_ml": 320.0, "spread": 9.5, "total": 44.5}
 
