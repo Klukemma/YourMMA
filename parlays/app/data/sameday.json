@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:55:35Z",
+ "generated": "2026-12-22T12:19:36Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -87,7 +87,7 @@
    "likeliest": {
     "day": "2026-12-20",
     "kind": "likeliest",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -119,7 +119,7 @@
       "price_source": "consensus moneyline",
       "american": -150,
       "reason": "NFL: chance 59%, model 56%, market 58%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false
      },
@@ -136,7 +136,7 @@
       "price_source": "consensus moneyline",
       "american": -300,
       "reason": "NFL: chance 75%, model 75%, market 72%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false
      }
@@ -151,8 +151,8 @@
     "first_start": "2026-12-20T16:30:00Z",
     "last_start": "2026-12-20T21:25:00Z",
     "built_at": "2026-12-20T14:42:39Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.022222222222222,
+    "profit": 2.022222222222222,
     "missing_reason": null,
     "none_reason": null
    },
@@ -191,7 +191,7 @@
       "price_source": "consensus moneyline",
       "american": -950,
       "reason": "NFL: chance 88%, model 86%, market 87%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false
      }
@@ -230,7 +230,7 @@
    "likeliest_v2": {
     "day": "2026-12-20",
     "kind": "likeliest_v2",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -317,7 +317,7 @@
       "price_source": "consensus moneyline",
       "american": -300,
       "reason": "NFL: chance 75%, model 75%, market 72%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -339,8 +339,8 @@
     "first_start": "2026-12-20T16:00:00Z",
     "last_start": "2026-12-20T21:25:00Z",
     "built_at": "2026-12-20T03:24:22Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.008682666666667,
+    "profit": 2.008682666666667,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -438,7 +438,7 @@
    "mixed": {
     "day": "2026-12-20",
     "kind": "mixed",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -525,7 +525,7 @@
       "price_source": "consensus moneyline",
       "american": -300,
       "reason": "NFL: chance 75%, model 75%, market 72%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -547,8 +547,8 @@
     "first_start": "2026-12-20T13:30:00Z",
     "last_start": "2026-12-20T21:25:00Z",
     "built_at": "2026-12-20T03:24:22Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.052928,
+    "profit": 2.052928,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -560,12 +560,12 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": true
+   "in_play": false
   },
   {
    "day": "2026-12-21",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-21",
     "kind": "likeliest",
@@ -574,14 +574,13 @@
     "multiplier": null,
     "p": null,
     "p_market": null,
-    "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
-    "next_day": null
+    "none_reason": "not_logged",
+    "missing_reason": "No likeliest ticket was logged for this day before its events started, so there is none to show; why none fitted then was not logged."
    },
    "underdog": {
     "day": "2026-12-21",
     "kind": "underdog",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -613,7 +612,7 @@
       "price_source": "consensus moneyline",
       "american": -650,
       "reason": "NFL: chance 82%, model 75%, market 83%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false
      }
@@ -628,8 +627,8 @@
     "first_start": "2026-12-21T20:00:00Z",
     "last_start": "2026-12-22T01:15:00Z",
     "built_at": "2026-12-20T12:27:01Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "dog": {
@@ -835,7 +834,7 @@
    "mixed": {
     "day": "2026-12-21",
     "kind": "mixed",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -898,7 +897,7 @@
       "price_source": "consensus moneyline",
       "american": -650,
       "reason": "NFL: chance 82%, model 75%, market 83%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -920,8 +919,8 @@
     "first_start": "2026-12-21T19:30:00Z",
     "last_start": "2026-12-22T01:15:00Z",
     "built_at": "2026-12-20T12:27:01Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -934,11 +933,1281 @@
    "props": null,
    "v2_cannot_both_win": true,
    "in_play": false
+  },
+  {
+   "day": "2026-12-22",
+   "today": true,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-22",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Friday, Dec 25.",
+    "next_day": "2026-12-25"
+   },
+   "underdog": {
+    "day": "2026-12-22",
+    "kind": "underdog",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Friday, Dec 25.",
+    "next_day": "2026-12-25"
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 3
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-22",
+    "kind": "likeliest_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer. The next likeliest ticket is on Friday, Dec 25.",
+    "version": 2,
+    "estimated": false,
+    "next_day": "2026-12-25"
+   },
+   "underdog_v2": {
+    "day": "2026-12-22",
+    "kind": "underdog_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance. The next underdog ticket is on Friday, Dec 25.",
+    "version": 2,
+    "estimated": false,
+    "next_day": "2026-12-25"
+   },
+   "mixed": {
+    "day": "2026-12-22",
+    "kind": "mixed",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_other",
+    "missing_reason": "No mixed ticket: no over/under, spread, total or method leg is on offer this day (each but a method leg needs at least a 50% chance). The next mixed ticket is on Friday, Dec 25.",
+    "version": 2,
+    "estimated": false,
+    "next_day": "2026-12-25"
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-24",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-24",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   },
+   "underdog": {
+    "day": "2026-12-24",
+    "kind": "underdog",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance."
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {},
+   "likeliest_v2": {
+    "day": "2026-12-24",
+    "kind": "likeliest_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "version": 2,
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-24",
+    "kind": "underdog_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance.",
+    "version": 2,
+    "estimated": false
+   },
+   "mixed": {
+    "day": "2026-12-24",
+    "kind": "mixed",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No mixed ticket: no combination holding an over/under, spread, total or method leg pays 3-5x with 6 legs or fewer.",
+    "version": 2,
+    "estimated": false
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-25",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-25",
+    "kind": "likeliest",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "GB @ CHI",
+      "pick": "CHI",
+      "opponent": "GB",
+      "kickoff": "2026-12-25T18:00:00Z",
+      "decimal": 1.4081632653061225,
+      "p": 0.653739,
+      "p_model": 0.621996,
+      "p_market": 0.680556,
+      "price_source": "consensus moneyline",
+      "american": -245,
+      "reason": "NFL: chance 65%, model 62%, market 68%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     },
+     {
+      "sport": "NFL",
+      "event": "BUF @ DEN",
+      "pick": "BUF",
+      "opponent": "DEN",
+      "kickoff": "2026-12-25T21:30:00Z",
+      "decimal": 1.6369426751592355,
+      "p": 0.613155,
+      "p_model": 0.5737,
+      "p_market": 0.58421,
+      "price_source": "consensus moneyline",
+      "american": -157,
+      "reason": "NFL: chance 61%, model 57%, market 58%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     },
+     {
+      "sport": "NFL",
+      "event": "LA @ SEA",
+      "pick": "SEA",
+      "opponent": "LA",
+      "kickoff": "2026-12-26T01:15:00Z",
+      "decimal": 1.434782608695652,
+      "p": 0.663603,
+      "p_model": 0.624396,
+      "p_market": 0.669007,
+      "price_source": "consensus moneyline",
+      "american": -230,
+      "reason": "NFL: chance 66%, model 62%, market 67%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     }
+    ],
+    "multiplier": 3.3073,
+    "p": 0.266001,
+    "p_market": 0.265989,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-25T18:00:00Z",
+    "last_start": "2026-12-26T01:15:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null
+   },
+   "underdog": {
+    "day": "2026-12-25",
+    "kind": "underdog",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "LA @ SEA",
+      "pick": "LA",
+      "opponent": "SEA",
+      "kickoff": "2026-12-26T01:15:00Z",
+      "decimal": 2.9,
+      "p": 0.33639699999999995,
+      "p_model": 0.37560400000000005,
+      "p_market": 0.33099297893681046,
+      "price_source": "consensus moneyline",
+      "american": 190,
+      "reason": "NFL: chance 34%, model 38%, market 33%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true
+     },
+     {
+      "sport": "NFL",
+      "event": "GB @ CHI",
+      "pick": "CHI",
+      "opponent": "GB",
+      "kickoff": "2026-12-25T18:00:00Z",
+      "decimal": 1.4081632653061225,
+      "p": 0.653739,
+      "p_model": 0.621996,
+      "p_market": 0.680556,
+      "price_source": "consensus moneyline",
+      "american": -245,
+      "reason": "NFL: chance 65%, model 62%, market 68%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     }
+    ],
+    "multiplier": 4.0837,
+    "p": 0.219916,
+    "p_market": 0.225259,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-25T18:00:00Z",
+    "last_start": "2026-12-26T01:15:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "dog": {
+     "pick": "LA",
+     "event": "LA @ SEA",
+     "sport": "NFL",
+     "rank": 0,
+     "candidates": 3,
+     "salt": "sameday-dog-v1",
+     "version": 1
+    },
+    "lands_1_in": 4,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "cannot_both_win": true,
+   "ufc_day": false,
+   "missing": {},
+   "likeliest_v2": {
+    "day": "2026-12-25",
+    "kind": "likeliest_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "GB @ CHI",
+      "pick": "CHI",
+      "opponent": "GB",
+      "kickoff": "2026-12-25T18:00:00Z",
+      "decimal": 1.4081632653061225,
+      "p": 0.653739,
+      "p_model": 0.621996,
+      "p_market": 0.680556,
+      "price_source": "consensus moneyline",
+      "american": -245,
+      "reason": "NFL: chance 65%, model 62%, market 68%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "CHI to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "BUF @ DEN",
+      "pick": "BUF",
+      "opponent": "DEN",
+      "kickoff": "2026-12-25T21:30:00Z",
+      "decimal": 1.6369426751592355,
+      "p": 0.613155,
+      "p_model": 0.5737,
+      "p_market": 0.58421,
+      "price_source": "consensus moneyline",
+      "american": -157,
+      "reason": "NFL: chance 61%, model 57%, market 58%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "BUF to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "LA @ SEA",
+      "pick": "SEA",
+      "opponent": "LA",
+      "kickoff": "2026-12-26T01:15:00Z",
+      "decimal": 1.434782608695652,
+      "p": 0.663603,
+      "p_model": 0.624396,
+      "p_market": 0.669007,
+      "price_source": "consensus moneyline",
+      "american": -230,
+      "reason": "NFL: chance 66%, model 62%, market 67%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "SEA to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.3073,
+    "p": 0.266001,
+    "p_market": 0.265989,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-25T18:00:00Z",
+    "last_start": "2026-12-26T01:15:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-25",
+    "kind": "underdog_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "BUF @ DEN",
+      "pick": "DEN",
+      "opponent": "BUF",
+      "kickoff": "2026-12-25T21:30:00Z",
+      "decimal": 2.3,
+      "p": 0.386845,
+      "p_model": 0.4263,
+      "p_market": 0.4157903251900987,
+      "price_source": "consensus moneyline",
+      "american": 130,
+      "reason": "NFL: chance 39%, model 43%, market 42%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true,
+      "bet": "1X2",
+      "bet_detail": null,
+      "label": "DEN to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "LA @ SEA",
+      "pick": "SEA",
+      "opponent": "LA",
+      "kickoff": "2026-12-26T01:15:00Z",
+      "decimal": 1.434782608695652,
+      "p": 0.663603,
+      "p_model": 0.624396,
+      "p_market": 0.669007,
+      "price_source": "consensus moneyline",
+      "american": -230,
+      "reason": "NFL: chance 66%, model 62%, market 67%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "SEA to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.3,
+    "p": 0.256712,
+    "p_market": 0.278167,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-25T21:30:00Z",
+    "last_start": "2026-12-26T01:15:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false,
+    "dog": {
+     "pick": "DEN",
+     "event": "BUF @ DEN",
+     "sport": "NFL",
+     "rank": 0,
+     "candidates": 3,
+     "salt": "sameday-dog-v2",
+     "version": 2
+    },
+    "lands_1_in": 4,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "mixed": {
+    "day": "2026-12-25",
+    "kind": "mixed",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "GB @ CHI",
+      "pick": "Over 49.5",
+      "opponent": "GB",
+      "kickoff": "2026-12-25T18:00:00Z",
+      "decimal": 1.8695652173913042,
+      "p": 0.5108342361863489,
+      "p_model": null,
+      "p_market": 0.5108342361863489,
+      "price_source": "consensus price at the consensus line",
+      "american": -115,
+      "reason": "NFL: chance 51%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "TOTAL",
+      "bet_detail": "Over 49.5",
+      "label": "Over 49.5",
+      "market": "Total",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "BUF @ DEN",
+      "pick": "BUF",
+      "opponent": "DEN",
+      "kickoff": "2026-12-25T21:30:00Z",
+      "decimal": 1.6369426751592355,
+      "p": 0.613155,
+      "p_model": 0.5737,
+      "p_market": 0.58421,
+      "price_source": "consensus moneyline",
+      "american": -157,
+      "reason": "NFL: chance 61%, model 57%, market 58%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "BUF to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0604,
+    "p": 0.313221,
+    "p_market": 0.298434,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-25T18:00:00Z",
+    "last_start": "2026-12-25T21:30:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2",
+     "TOTAL"
+    ],
+    "estimated": false
+   },
+   "props": null,
+   "v2_cannot_both_win": true,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-26",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-26",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   },
+   "underdog": {
+    "day": "2026-12-26",
+    "kind": "underdog",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "WAS @ MIN",
+      "pick": "WAS",
+      "opponent": "MIN",
+      "kickoff": "2026-12-27T01:00:00Z",
+      "decimal": 3.35,
+      "p": 0.285554,
+      "p_model": 0.27883100000000005,
+      "p_market": 0.28582323993535375,
+      "price_source": "consensus moneyline",
+      "american": 235,
+      "reason": "NFL: chance 29%, model 28%, market 29%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true
+     },
+     {
+      "sport": "NFL",
+      "event": "CIN @ IND",
+      "pick": "CIN",
+      "opponent": "IND",
+      "kickoff": "2026-12-26T21:30:00Z",
+      "decimal": 1.204164965291956,
+      "p": 0.767202,
+      "p_model": 0.615516,
+      "p_market": 0.796048,
+      "price_source": "consensus moneyline",
+      "american": -490,
+      "reason": "NFL: chance 77%, model 62%, market 80%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     }
+    ],
+    "multiplier": 4.034,
+    "p": 0.219078,
+    "p_market": 0.227529,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-26T21:30:00Z",
+    "last_start": "2026-12-27T01:00:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "dog": {
+     "pick": "WAS",
+     "event": "WAS @ MIN",
+     "sport": "NFL",
+     "rank": 0,
+     "candidates": 1,
+     "salt": "sameday-dog-v1",
+     "version": 1
+    },
+    "lands_1_in": 4,
+    "only_one": true,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 69
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-26",
+    "kind": "likeliest_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "version": 2,
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-26",
+    "kind": "underdog_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "WAS @ MIN",
+      "pick": "WAS",
+      "opponent": "MIN",
+      "kickoff": "2026-12-27T01:00:00Z",
+      "decimal": 3.35,
+      "p": 0.285554,
+      "p_model": 0.27883100000000005,
+      "p_market": 0.28582323993535375,
+      "price_source": "consensus moneyline",
+      "american": 235,
+      "reason": "NFL: chance 29%, model 28%, market 29%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true,
+      "bet": "1X2",
+      "bet_detail": null,
+      "label": "WAS to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "CIN @ IND",
+      "pick": "CIN",
+      "opponent": "IND",
+      "kickoff": "2026-12-26T21:30:00Z",
+      "decimal": 1.204164965291956,
+      "p": 0.767202,
+      "p_model": 0.615516,
+      "p_market": 0.796048,
+      "price_source": "consensus moneyline",
+      "american": -490,
+      "reason": "NFL: chance 77%, model 62%, market 80%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "CIN to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 4.034,
+    "p": 0.219078,
+    "p_market": 0.227529,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-26T21:30:00Z",
+    "last_start": "2026-12-27T01:00:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false,
+    "dog": {
+     "pick": "WAS",
+     "event": "WAS @ MIN",
+     "sport": "NFL",
+     "rank": 0,
+     "candidates": 1,
+     "salt": "sameday-dog-v2",
+     "version": 2
+    },
+    "lands_1_in": 4,
+    "only_one": true,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "mixed": {
+    "day": "2026-12-26",
+    "kind": "mixed",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "CIN @ IND",
+      "pick": "Over 51.5",
+      "opponent": "CIN",
+      "kickoff": "2026-12-26T21:30:00Z",
+      "decimal": 1.9090909090909092,
+      "p": 0.5010897994768962,
+      "p_model": null,
+      "p_market": 0.5010897994768962,
+      "price_source": "consensus price at the consensus line",
+      "american": -110,
+      "reason": "NFL: chance 50%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "TOTAL",
+      "bet_detail": "Over 51.5",
+      "label": "Over 51.5",
+      "market": "Total",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "WAS @ MIN",
+      "pick": "MIN -6.5",
+      "opponent": "WAS",
+      "kickoff": "2026-12-27T01:00:00Z",
+      "decimal": 1.9090909090909092,
+      "p": 0.5027533039647577,
+      "p_model": null,
+      "p_market": 0.5027533039647577,
+      "price_source": "consensus price at the consensus line",
+      "american": -110,
+      "reason": "NFL: chance 50%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "SPREAD",
+      "bet_detail": "MIN -6.5",
+      "label": "MIN -6.5",
+      "market": "Spread",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.6446,
+    "p": 0.251925,
+    "p_market": 0.251925,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-26T21:30:00Z",
+    "last_start": "2026-12-27T01:00:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "SPREAD",
+     "TOTAL"
+    ],
+    "estimated": false
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-27",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-27",
+    "kind": "likeliest",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "CLE @ BAL",
+      "pick": "BAL",
+      "opponent": "CLE",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "decimal": 1.8032128514056225,
+      "p": 0.537865,
+      "p_model": 0.547174,
+      "p_market": 0.528959,
+      "price_source": "consensus moneyline",
+      "american": -124,
+      "reason": "NFL: chance 54%, model 55%, market 53%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     },
+     {
+      "sport": "NFL",
+      "event": "SF @ KC",
+      "pick": "SF",
+      "opponent": "KC",
+      "kickoff": "2026-12-27T21:25:00Z",
+      "decimal": 1.6802721088435373,
+      "p": 0.599041,
+      "p_model": 0.609692,
+      "p_market": 0.569733,
+      "price_source": "consensus moneyline",
+      "american": -147,
+      "reason": "NFL: chance 60%, model 61%, market 57%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     }
+    ],
+    "multiplier": 3.0299,
+    "p": 0.322203,
+    "p_market": 0.301365,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-27T18:00:00Z",
+    "last_start": "2026-12-27T21:25:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null
+   },
+   "underdog": {
+    "day": "2026-12-27",
+    "kind": "underdog",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "SF @ KC",
+      "pick": "KC",
+      "opponent": "SF",
+      "kickoff": "2026-12-27T21:25:00Z",
+      "decimal": 2.225,
+      "p": 0.40095899999999995,
+      "p_model": 0.390308,
+      "p_market": 0.43025737055262814,
+      "price_source": "consensus moneyline",
+      "american": 123,
+      "reason": "NFL: chance 40%, model 39%, market 43%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true
+     },
+     {
+      "sport": "NFL",
+      "event": "JAX @ DAL",
+      "pick": "JAX",
+      "opponent": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "decimal": 1.5296610169491525,
+      "p": 0.637871,
+      "p_model": 0.633956,
+      "p_market": 0.624781,
+      "price_source": "consensus moneyline",
+      "american": -189,
+      "reason": "NFL: chance 64%, model 63%, market 62%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false
+     }
+    ],
+    "multiplier": 3.4035,
+    "p": 0.25576,
+    "p_market": 0.268817,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-27T21:25:00Z",
+    "last_start": "2026-12-28T01:20:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "dog": {
+     "pick": "KC",
+     "event": "SF @ KC",
+     "sport": "NFL",
+     "rank": 0,
+     "candidates": 9,
+     "salt": "sameday-dog-v1",
+     "version": 1
+    },
+    "lands_1_in": 4,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "cannot_both_win": true,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 18
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-27",
+    "kind": "likeliest_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "CLE @ BAL",
+      "pick": "BAL",
+      "opponent": "CLE",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "decimal": 1.8032128514056225,
+      "p": 0.537865,
+      "p_model": 0.547174,
+      "p_market": 0.528959,
+      "price_source": "consensus moneyline",
+      "american": -124,
+      "reason": "NFL: chance 54%, model 55%, market 53%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "BAL to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "SF @ KC",
+      "pick": "SF",
+      "opponent": "KC",
+      "kickoff": "2026-12-27T21:25:00Z",
+      "decimal": 1.6802721088435373,
+      "p": 0.599041,
+      "p_model": 0.609692,
+      "p_market": 0.569733,
+      "price_source": "consensus moneyline",
+      "american": -147,
+      "reason": "NFL: chance 60%, model 61%, market 57%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "SF to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0299,
+    "p": 0.322203,
+    "p_market": 0.301365,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-27T18:00:00Z",
+    "last_start": "2026-12-27T21:25:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-27",
+    "kind": "underdog_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "LAC @ MIA",
+      "pick": "MIA",
+      "opponent": "LAC",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "decimal": 2.63,
+      "p": 0.36290599999999995,
+      "p_model": 0.432281,
+      "p_market": 0.3628123380302062,
+      "price_source": "consensus moneyline",
+      "american": 163,
+      "reason": "NFL: chance 36%, model 43%, market 36%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true,
+      "bet": "1X2",
+      "bet_detail": null,
+      "label": "MIA to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "JAX @ DAL",
+      "pick": "JAX",
+      "opponent": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "decimal": 1.5296610169491525,
+      "p": 0.637871,
+      "p_model": 0.633956,
+      "p_market": 0.624781,
+      "price_source": "consensus moneyline",
+      "american": -189,
+      "reason": "NFL: chance 64%, model 63%, market 62%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "JAX to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 4.023,
+    "p": 0.231487,
+    "p_market": 0.226678,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-27T18:00:00Z",
+    "last_start": "2026-12-28T01:20:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false,
+    "dog": {
+     "pick": "MIA",
+     "event": "LAC @ MIA",
+     "sport": "NFL",
+     "rank": 0,
+     "candidates": 9,
+     "salt": "sameday-dog-v2",
+     "version": 2
+    },
+    "lands_1_in": 4,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "mixed": {
+    "day": "2026-12-27",
+    "kind": "mixed",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "NFL",
+      "event": "ARI @ NO",
+      "pick": "NO",
+      "opponent": "ARI",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "decimal": 1.5903187721369538,
+      "p": 0.615459,
+      "p_model": 0.709932,
+      "p_market": 0.599653,
+      "price_source": "consensus moneyline",
+      "american": -169,
+      "reason": "NFL: chance 62%, model 71%, market 60%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "NO to win",
+      "market": "Moneyline",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "NFL",
+      "event": "JAX @ DAL",
+      "pick": "DAL +3.5",
+      "opponent": "JAX",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "decimal": 1.8888888888888888,
+      "p": 0.5048543689320389,
+      "p_model": null,
+      "p_market": 0.5048543689320389,
+      "price_source": "consensus price at the consensus line",
+      "american": -112,
+      "reason": "NFL: chance 50%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "SPREAD",
+      "bet_detail": "DAL +3.5",
+      "label": "DAL +3.5",
+      "market": "Spread",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0039,
+    "p": 0.310717,
+    "p_market": 0.302737,
+    "sports": [
+     "NFL"
+    ],
+    "first_start": "2026-12-27T18:00:00Z",
+    "last_start": "2026-12-28T01:20:00Z",
+    "built_at": "2026-12-22T12:19:36Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2",
+     "SPREAD"
+    ],
+    "estimated": false
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-28",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-28",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   },
+   "underdog": {
+    "day": "2026-12-28",
+    "kind": "underdog",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fill",
+    "missing_reason": "No underdog ticket: there is an underdog priced 2.00-4.00 (+100 to +300), but no favourites on other events bring it to 3-5x."
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 12
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-28",
+    "kind": "likeliest_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "version": 2,
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-28",
+    "kind": "underdog_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fill",
+    "missing_reason": "No underdog ticket: there is an underdog priced 2.00-4.00 (+100 to +300), but no favourites on other events bring it to 3-5x.",
+    "version": 2,
+    "estimated": false
+   },
+   "mixed": {
+    "day": "2026-12-28",
+    "kind": "mixed",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No mixed ticket: no combination holding an over/under, spread, total or method leg pays 3-5x with 6 legs or fewer.",
+    "version": 2,
+    "estimated": false
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
   }
  ],
  "tickets": [
   {
-   "day": "2026-12-21",
+   "day": "2026-12-22",
    "kind": "likeliest",
    "status": "none",
    "legs": [],
@@ -946,30 +2215,177 @@
    "p": null,
    "p_market": null,
    "none_reason": "no_fit",
-   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
-   "next_day": null
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. The next likeliest ticket is on Friday, Dec 25.",
+   "next_day": "2026-12-25"
+  },
+  {
+   "day": "2026-12-24",
+   "kind": "likeliest",
+   "status": "none",
+   "legs": [],
+   "multiplier": null,
+   "p": null,
+   "p_market": null,
+   "none_reason": "no_fit",
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+  },
+  {
+   "day": "2026-12-25",
+   "kind": "likeliest",
+   "status": "open",
+   "legs": [
+    {
+     "sport": "NFL",
+     "event": "GB @ CHI",
+     "pick": "CHI",
+     "opponent": "GB",
+     "kickoff": "2026-12-25T18:00:00Z",
+     "decimal": 1.4081632653061225,
+     "p": 0.653739,
+     "p_model": 0.621996,
+     "p_market": 0.680556,
+     "price_source": "consensus moneyline",
+     "american": -245,
+     "reason": "NFL: chance 65%, model 62%, market 68%",
+     "outcome": null,
+     "void_reason": null,
+     "dog": false
+    },
+    {
+     "sport": "NFL",
+     "event": "BUF @ DEN",
+     "pick": "BUF",
+     "opponent": "DEN",
+     "kickoff": "2026-12-25T21:30:00Z",
+     "decimal": 1.6369426751592355,
+     "p": 0.613155,
+     "p_model": 0.5737,
+     "p_market": 0.58421,
+     "price_source": "consensus moneyline",
+     "american": -157,
+     "reason": "NFL: chance 61%, model 57%, market 58%",
+     "outcome": null,
+     "void_reason": null,
+     "dog": false
+    },
+    {
+     "sport": "NFL",
+     "event": "LA @ SEA",
+     "pick": "SEA",
+     "opponent": "LA",
+     "kickoff": "2026-12-26T01:15:00Z",
+     "decimal": 1.434782608695652,
+     "p": 0.663603,
+     "p_model": 0.624396,
+     "p_market": 0.669007,
+     "price_source": "consensus moneyline",
+     "american": -230,
+     "reason": "NFL: chance 66%, model 62%, market 67%",
+     "outcome": null,
+     "void_reason": null,
+     "dog": false
+    }
+   ],
+   "multiplier": 3.3073,
+   "p": 0.266001,
+   "p_market": 0.265989,
+   "sports": [
+    "NFL"
+   ],
+   "first_start": "2026-12-25T18:00:00Z",
+   "last_start": "2026-12-26T01:15:00Z",
+   "built_at": "2026-12-22T12:19:36Z",
+   "paid": null,
+   "profit": null,
+   "missing_reason": null,
+   "none_reason": null
+  },
+  {
+   "day": "2026-12-26",
+   "kind": "likeliest",
+   "status": "none",
+   "legs": [],
+   "multiplier": null,
+   "p": null,
+   "p_market": null,
+   "none_reason": "no_fit",
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+  },
+  {
+   "day": "2026-12-27",
+   "kind": "likeliest",
+   "status": "open",
+   "legs": [
+    {
+     "sport": "NFL",
+     "event": "CLE @ BAL",
+     "pick": "BAL",
+     "opponent": "CLE",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.8032128514056225,
+     "p": 0.537865,
+     "p_model": 0.547174,
+     "p_market": 0.528959,
+     "price_source": "consensus moneyline",
+     "american": -124,
+     "reason": "NFL: chance 54%, model 55%, market 53%",
+     "outcome": null,
+     "void_reason": null,
+     "dog": false
+    },
+    {
+     "sport": "NFL",
+     "event": "SF @ KC",
+     "pick": "SF",
+     "opponent": "KC",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "decimal": 1.6802721088435373,
+     "p": 0.599041,
+     "p_model": 0.609692,
+     "p_market": 0.569733,
+     "price_source": "consensus moneyline",
+     "american": -147,
+     "reason": "NFL: chance 60%, model 61%, market 57%",
+     "outcome": null,
+     "void_reason": null,
+     "dog": false
+    }
+   ],
+   "multiplier": 3.0299,
+   "p": 0.322203,
+   "p_market": 0.301365,
+   "sports": [
+    "NFL"
+   ],
+   "first_start": "2026-12-27T18:00:00Z",
+   "last_start": "2026-12-27T21:25:00Z",
+   "built_at": "2026-12-22T12:19:36Z",
+   "paid": null,
+   "profit": null,
+   "missing_reason": null,
+   "none_reason": null
+  },
+  {
+   "day": "2026-12-28",
+   "kind": "likeliest",
+   "status": "none",
+   "legs": [],
+   "multiplier": null,
+   "p": null,
+   "p_market": null,
+   "none_reason": "no_fit",
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
   }
  ],
  "record": {
-  "settled": 17,
-  "won": 6,
-  "units": 1.32,
-  "roi": 0.0776,
-  "implied_roi": -0.1332,
+  "settled": 18,
+  "won": 7,
+  "units": 3.34,
+  "roi": 0.1856,
+  "implied_roi": -0.1329,
   "estimated": 0,
-  "pending": 1,
+  "pending": 2,
   "last": [
-   {
-    "day": "2026-11-30",
-    "status": "won",
-    "multiplier": 3.128,
-    "paid": 3.128,
-    "profit": 2.128,
-    "sports": [
-     "Soccer"
-    ],
-    "estimated": false
-   },
    {
     "day": "2026-12-02",
     "status": "won",
@@ -1073,30 +2489,31 @@
      "Soccer"
     ],
     "estimated": false
+   },
+   {
+    "day": "2026-12-20",
+    "status": "won",
+    "multiplier": 3.0222,
+    "paid": 3.022222222222222,
+    "profit": 2.022222222222222,
+    "sports": [
+     "NFL",
+     "Soccer"
+    ],
+    "estimated": false
    }
   ]
  },
  "records": {
   "likeliest": {
-   "settled": 17,
-   "won": 6,
-   "units": 1.32,
-   "roi": 0.0776,
-   "implied_roi": -0.1332,
+   "settled": 18,
+   "won": 7,
+   "units": 3.34,
+   "roi": 0.1856,
+   "implied_roi": -0.1329,
    "estimated": 0,
-   "pending": 1,
+   "pending": 2,
    "last": [
-    {
-     "day": "2026-11-30",
-     "status": "won",
-     "multiplier": 3.128,
-     "paid": 3.128,
-     "profit": 2.128,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-02",
      "status": "won",
@@ -1200,29 +2617,30 @@
       "Soccer"
      ],
      "estimated": false
+    },
+    {
+     "day": "2026-12-20",
+     "status": "won",
+     "multiplier": 3.0222,
+     "paid": 3.022222222222222,
+     "profit": 2.022222222222222,
+     "sports": [
+      "NFL",
+      "Soccer"
+     ],
+     "estimated": false
     }
    ]
   },
   "underdog": {
-   "settled": 20,
+   "settled": 21,
    "won": 5,
-   "units": -2.23,
-   "roi": -0.1115,
-   "implied_roi": -0.1032,
+   "units": -3.23,
+   "roi": -0.1538,
+   "implied_roi": -0.103,
    "estimated": 0,
-   "pending": 1,
+   "pending": 3,
    "last": [
-    {
-     "day": "2026-12-02",
-     "status": "lost",
-     "multiplier": 4.667,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-03",
      "status": "lost",
@@ -1325,29 +2743,30 @@
       "Soccer"
      ],
      "estimated": false
+    },
+    {
+     "day": "2026-12-21",
+     "status": "lost",
+     "multiplier": 3.9231,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "NFL",
+      "Soccer"
+     ],
+     "estimated": false
     }
    ]
   },
   "likeliest_v2": {
-   "settled": 21,
-   "won": 9,
-   "units": 7.33,
-   "roi": 0.349,
-   "implied_roi": -0.1623,
+   "settled": 22,
+   "won": 10,
+   "units": 9.34,
+   "roi": 0.4245,
+   "implied_roi": -0.1649,
    "estimated": 0,
-   "pending": 1,
+   "pending": 2,
    "last": [
-    {
-     "day": "2026-12-05",
-     "status": "lost",
-     "multiplier": 3.0055,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-06",
      "status": "won",
@@ -1441,6 +2860,18 @@
      "estimated": false
     },
     {
+     "day": "2026-12-20",
+     "status": "won",
+     "multiplier": 3.0087,
+     "paid": 3.008682666666667,
+     "profit": 2.008682666666667,
+     "sports": [
+      "NFL",
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
      "day": "2026-12-21",
      "status": "won",
      "multiplier": 3.0317,
@@ -1460,7 +2891,7 @@
    "roi": -0.2328,
    "implied_roi": -0.1234,
    "estimated": 0,
-   "pending": 0,
+   "pending": 3,
    "last": [
     {
      "day": "2026-12-09",
@@ -1578,37 +3009,14 @@
    ]
   },
   "mixed": {
-   "settled": 22,
-   "won": 8,
-   "units": 2.5,
-   "roi": 0.1136,
-   "implied_roi": -0.164,
+   "settled": 24,
+   "won": 9,
+   "units": 3.55,
+   "roi": 0.1479,
+   "implied_roi": -0.1662,
    "estimated": 0,
-   "pending": 2,
+   "pending": 3,
    "last": [
-    {
-     "day": "2026-12-05",
-     "status": "lost",
-     "multiplier": 3.006,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
-    {
-     "day": "2026-12-06",
-     "status": "lost",
-     "multiplier": 3.0133,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "NFL",
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-07",
      "status": "won",
@@ -1697,6 +3105,30 @@
      "paid": 0.0,
      "profit": -1.0,
      "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-20",
+     "status": "won",
+     "multiplier": 3.0529,
+     "paid": 3.052928,
+     "profit": 2.052928,
+     "sports": [
+      "NFL",
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-21",
+     "status": "lost",
+     "multiplier": 3.003,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "NFL",
       "Soccer"
      ],
      "estimated": false
