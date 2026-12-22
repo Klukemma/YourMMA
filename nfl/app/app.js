@@ -426,6 +426,8 @@ const DESK = (() => {
 
 const $ = (id) => document.getElementById(id);
 const pct = (x, d = 0) => (x == null ? "—" : `${(x * 100).toFixed(d)}%`);
+// A bar (a cut-off the rule sets): whole when it is one, else to a tenth - 0.725 is "72.5%".
+const barPct = (x) => (x == null ? "—" : pct(x, Math.round(x * 1000) % 10 ? 1 : 0));
 // Rounded before the sign is taken: -0.004 is "0.00", not "−0.00".
 const signed = (x, d = 1) => {
   if (x == null) return "—";
@@ -1069,7 +1071,7 @@ function ticketCard(g, t, s) {
     : t.result === "void" ? `<div class="mini">Graded: every leg voided, stake back</div>` : "";
   // A v2 ticket logged with other bars than the rule holds now says so.
   const bars = t.confident != null && s && s.confident != null && (t.confident !== s.confident || t.td_floor !== s.td_floor)
-    ? `<div class="mini">Built with the bars ${pct(t.confident)} and ${pct(t.td_floor)}; the rule now holds ${pct(s.confident)} and ${pct(s.td_floor)}.</div>` : "";
+    ? `<div class="mini">Built with the bars ${barPct(t.confident)} and ${barPct(t.td_floor)}; the rule now holds ${barPct(s.confident)} and ${barPct(s.td_floor)}.</div>` : "";
   return `<div class="tkt" data-kind="${esc(t.kind)}">${head}
     <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key])).join("")}</ul>
     <div class="tkt-row"><span class="k">Chance</span><span><b class="num">${pct(t.chance, 1)}</b> <span class="mini">the product of the legs' chances</span>${kindRecord(t.kind, t.chance, s)}</span></div>
@@ -1102,7 +1104,7 @@ function pickLine(tickets) {
   const t = (tickets || []).find((x) => x.pick);
   if (!t) return "";
   return `<div class="mini sgppick">Pick <b>${esc(t.pick)}</b> <span class="num">${pct(t.pick_prob, 1)}</span>${
-    t.confident != null ? ` · confident from ${pct(t.confident)}` : ""}${t.td_floor != null ? ` · TD legs from ${pct(t.td_floor)}` : ""}</div>`;
+    t.confident != null ? ` · confident from ${barPct(t.confident)}` : ""}${t.td_floor != null ? ` · TD legs from ${barPct(t.td_floor)}` : ""}</div>`;
 }
 
 // The v1 tickets logged before v1 was retired: kept as they were logged,
@@ -1195,9 +1197,14 @@ function sgpMeter(m, estimated, cov = null) {
 }
 
 const sameSpan = (a, b) => !!(a && b) && a[0] === b[0] && a[1] === b[1];
-// Which seasons chose v2's two numbers and which measure them untouched.
+// Which seasons chose v2's two numbers and which measure them untouched -
+// the payload's own lists (nfl_sgp2.marks), else DEV chose and CONFIRM is untouched.
 const spanMark = (lohi, s) => {
   const g = (s && s.grids) || {};
+  if (Array.isArray(g.chose) || Array.isArray(g.untouched)) {
+    return (g.chose || []).some((x) => sameSpan(lohi, x)) ? "chose the pair"
+      : (g.untouched || []).some((x) => sameSpan(lohi, x)) ? "untouched" : "";
+  }
   return sameSpan(lohi, g.dev) ? "chose the pair" : sameSpan(lohi, g.confirm) ? "untouched" : "";
 };
 
@@ -1287,8 +1294,13 @@ function sgpChosen(s) {
   const h = s.history || {};
   const ch = h.available ? h.chosen || null : null;
   const dev = ch && ch.dev && ch.dev.small;
+  // A pair a test chose (nfl_sgp2.PAIR_TEST): the pair it replaced, on the same games, beside it.
+  const old = ch && ch.test && ch.test.replaced_cell && ch.test.replaced_cell.small;
+  const replaced = old
+    ? ` The pair it replaced, ${barPct(ch.test.replaced[0])} · ${barPct(ch.test.replaced[1])}, on the same games: built in ${pct(old.coverage, 1)} and hit ${pct(old.hit_rate, 1)} (${tally(old.won)} of ${tally(old.won + old.lost)}).`
+    : "";
   const figs = dev
-    ? `On ${esc(spanLabel(ch.on))}, ${esc(kindName("small"))} was built in ${pct(dev.coverage, 1)} of ${tally(ch.dev.games)} games and hit ${pct(dev.hit_rate, 1)} (${tally(dev.won)} of ${tally(dev.won + dev.lost)}); ${tally(ch.cleared)} of ${tally(ch.pairs)} pairs built it in ${pct(ch.coverage_min)} or more of them.`
+    ? `On ${esc(spanLabel(ch.on))}, ${esc(kindName("small"))} was built in ${pct(dev.coverage, 1)} of ${tally(ch.dev.games)} games and hit ${pct(dev.hit_rate, 1)} (${tally(dev.won)} of ${tally(dev.won + dev.lost)}); ${tally(ch.cleared)} of ${tally(ch.pairs)} pairs built it in ${pct(ch.coverage_min)} or more of them.${replaced}`
     : "";
   const again = ch && ch.reproduced === false
     ? `<div class="note warnbox">Replayed on the history on file, the objective would not choose this pair again; the rule keeps it as registered.</div>` : "";
@@ -1298,8 +1310,8 @@ function sgpChosen(s) {
   const rises = ch && ch.rises && ch.rises.note ? `<div class="mini sgprises">${esc(ch.rises.note)}</div>` : "";
   const untouched = c.untouched || (ch && ch.untouched);
   return `<div class="panel sgpchosen"><div class="eyebrow">How confident, how likely${s.chosen_on ? ` · chosen ${esc(dateOnly(s.chosen_on))}` : ""}</div>
-    <div>Tickets only where the pick's chance is <b class="num">${pct(s.confident)}</b> or more; TD legs only at <b class="num">${pct(s.td_floor)}</b> or more${
-      s.rookie_floor != null ? ` (the rookie's at ${pct(s.rookie_floor)})` : ""}.</div>
+    <div>Tickets only where the pick's chance is <b class="num">${barPct(s.confident)}</b> or more; TD legs only at <b class="num">${barPct(s.td_floor)}</b> or more${
+      s.rookie_floor != null ? ` (the rookie's at ${barPct(s.rookie_floor)})` : ""}.</div>
     ${r.chosen ? `<div class="mini">${esc(cap(r.chosen))}.</div>` : ""}${untouched ? `<div class="mini sgpuntouched">${esc(untouched)}</div>` : ""}${figs ? `<div class="mini">${figs}</div>` : ""}${rises}${again}
     ${c.edge_v2 ? `<div class="mini">${esc(c.edge_v2)}</div>` : ""}</div>`;
 }
@@ -1325,7 +1337,8 @@ function sgpGrid(s) {
       const under = n === dev && g.coverage_min != null && sm.coverage != null && sm.coverage < g.coverage_min;
       return `<td class="n${under ? " dim" : ""}">${pct(sm.hit_rate, 1)}<div class="mini">in ${pct(sm.coverage, 0)}</div></td>`;
     }).join("");
-    return `<tr${chosen ? ` class="chosen"` : ""}><td class="nowrap">${pct(r.confident)} · ${pct(r.td_floor)}${chosen ? `<div class="mini">chosen</div>` : ""}</td>${cells}</tr>`;
+    const mark = [chosen ? "chosen" : "", r.off_grid ? "off the grid" : ""].filter(Boolean).join(" · ");
+    return `<tr${chosen ? ` class="chosen"` : ""}><td class="nowrap">${barPct(r.confident)} · ${barPct(r.td_floor)}${mark ? `<div class="mini">${mark}</div>` : ""}</td>${cells}</tr>`;
   }).join("");
   const legend = `<div class="mini">Each pair: how confident a game must be · the TD chance a player needs. Each cell: ${esc(kindName("small"))}'s hit rate, and the share of games it was built in${
     dev && g.coverage_min != null ? `; greyed where ${esc(spanLabel(g.dev))} built it in under ${pct(g.coverage_min)} of them` : ""}.</div>`;
@@ -1659,7 +1672,7 @@ const BOOT = {
       .map(([k, label, n]) => `<button type="button" data-sgpf="${k}" aria-pressed="${k === (upcoming ? "upcoming" : "all")}">${label} <span class="num">${n}</span></button>`).join("")}</div>` : "";
     const kinds = s ? sgpOrder(s.kinds) : [];
     const lede = s && s.confident != null
-      ? `Same-game tickets only in confident games - the pick's chance ${esc(pct(s.confident))} or more - from the pick's side and the players the model rates most likely to score: ${
+      ? `Same-game tickets only in confident games - the pick's chance ${esc(barPct(s.confident))} or more - from the pick's side and the players the model rates most likely to score: ${
         esc(kinds.map(kindName).join(", "))}, built before kickoff, every leg from that one game. ${esc(confident)} of ${esc(games.length)} games here are confident.`
       : `${kinds.length ? `${esc(kinds.length)} same-game tickets a game - ${esc(kinds.map(kindName).join(", "))} - ` : "Same-game tickets "}built before kickoff from the engine's own chances, every leg from that one game, and how each kind has done.`;
     el.innerHTML = `
@@ -2194,8 +2207,8 @@ const METHOD_HTML = `
         game, built by a rule fixed before any ticket was built or measured: result legs only on the pick's side,
         touchdown legs only for the players the model rates very likely to score, and each slot takes the likeliest
         leg the rule allows. Any other game shows why it has none. How confident a game must be and how likely a
-        scorer must be were chosen once, on the history's earlier seasons alone, and are measured untouched on the seasons
-        after. The Parlays tab shows the rule in its own words, how its two numbers were chosen and how each kind
+        scorer must be were chosen on the history's earlier seasons, and are measured untouched on the seasons after
+        those. The Parlays tab shows the rule in its own words, how its two numbers were chosen and how each kind
         has done; the first version's tickets, now retired, stay beside it and are still graded.</li>
       <li><b>The chance</b> - the product of the legs' chances: what the ticket would hit if its legs were
         independent. Legs in one game are not, so the history measures how often each kind actually landed.</li>

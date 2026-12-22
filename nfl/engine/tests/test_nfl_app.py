@@ -169,7 +169,7 @@ def _ticket_game(game_id, home="KC", away="LV", **kw):
     g = {"game_id": game_id, "season": 2026, "week": 7, "game_type": "REG",
          "kickoff": "2026-10-25T20:25:00Z", "status": "upcoming", "home": home, "away": away,
          "home_name": "Kansas City Chiefs", "away_name": "Las Vegas Raiders", "pick": home,
-         "pick_prob": 0.7, "home_prob": 0.7, "market": dict(TICKETS_MARKET),
+         "pick_prob": 0.8, "home_prob": 0.8, "market": dict(TICKETS_MARKET),
          "home_td_all": _ticket_list(TICKETS_HOME), "away_td_all": _ticket_list(TICKETS_AWAY)}
     g.update(kw)
     return g
@@ -231,6 +231,11 @@ def _render(tmp_path, week, store=None, no_storage=False, odds_inputs=(), stake_
 
 def _pct(x, d=1):
     return f"{x * 100:.{d}f}%"
+
+
+def _bar(x):
+    """The app's barPct: whole when it is one, else to a tenth."""
+    return _pct(x, 1 if round(x * 1000) % 10 else 0)
 
 
 def _signed(x, d=1):
@@ -554,7 +559,7 @@ def test_a_game_that_is_not_confident_says_why_once_and_the_confident_ones_come_
     # The pick beside the reason, from the tickets the payload logged.
     t = games["shaky"]["tickets"][0]
     assert f'pick</span> <b>{t["pick"]}</b> <span class="num">{_pct(t["pick_prob"])}</span>' in page
-    assert f'Pick <b>{t["pick"]}</b> <span class="num">{_pct(t["pick_prob"])}</span> · confident from {_pct(t["confident"], 0)}' in wk
+    assert f'Pick <b>{t["pick"]}</b> <span class="num">{_pct(t["pick_prob"])}</span> · confident from {_bar(t["confident"])}' in wk
     # Confident games first, then the other cards, then the one-line list.
     confident = page.index('data-sgp-id="2026_07_LV_KC|small|sgp-v2|')
     v1_only = page.index('data-sgp-id="2026_07_MIA_NE|small|sgp-v1|')
@@ -619,8 +624,8 @@ def test_v2s_meters_carry_the_coverage_and_the_chosen_pair_is_the_payloads(tmp_p
     ch = h["chosen"]
     dev = ch["dev"]["small"]
     assert (s["confident"], s["td_floor"]) == (ch["confident"], ch["td_floor"])
-    assert f'the pick\'s chance is <b class="num">{_pct(s["confident"], 0)}</b> or more' in page
-    assert f'only at <b class="num">{_pct(s["td_floor"], 0)}</b> or more' in page
+    assert f'the pick\'s chance is <b class="num">{_bar(s["confident"])}</b> or more' in page
+    assert f'only at <b class="num">{_bar(s["td_floor"])}</b> or more' in page
     assert _esc(_cap(c["rules"]["chosen"])) in page and _esc(c["edge_v2"]) in page
     assert (f"built in {_pct(dev['coverage'])} of {ch['dev']['games']:,} games and hit {_pct(dev['hit_rate'])} "
             f"({dev['won']} of {dev['won'] + dev['lost']})") in page
@@ -632,12 +637,12 @@ def test_v2s_meters_carry_the_coverage_and_the_chosen_pair_is_the_payloads(tmp_p
     table = grid.split('class="tight sgpgrid"')[1].split("</table>")[0]
     assert table.count("<tr") == len(h["grid"]["rows"]) + 1
     for r in h["grid"]["rows"]:
-        label = f"{_pct(r['confident'], 0)} · {_pct(r['td_floor'], 0)}"
+        label = f"{_bar(r['confident'])} · {_bar(r['td_floor'])}"
         row = table.split(f'<td class="nowrap">{label}')[1].split("</tr>")[0]
         for n in periods:
             sm = r["periods"][n]["small"]
             assert f'{_pct(sm["hit_rate"])}<div class="mini">in {_pct(sm["coverage"], 0)}</div>' in row, (label, n)
-    chosen = f'<tr class="chosen"><td class="nowrap">{_pct(s["confident"], 0)} · {_pct(s["td_floor"], 0)}'
+    chosen = f'<tr class="chosen"><td class="nowrap">{_bar(s["confident"])} · {_bar(s["td_floor"])}'
     assert table.count('<tr class="chosen">') == 1 and chosen in table
     assert _esc(_cap(h["alt_small"]["rule"])) in grid and _esc(_cap(h["v1_same_games"]["note"])) in grid
     # v2's rule sentences in the rule's fold.

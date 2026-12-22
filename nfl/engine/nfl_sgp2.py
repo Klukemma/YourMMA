@@ -73,12 +73,28 @@ CONFIRM = (2020, 2025)
 # CONFIDENT and TD_FLOOR are set from the DEV choice, once, by the backtest
 # (experiments/nfl_sgp2_backtest.py --choose) and written here with the
 # date they were chosen; until then v2 builds no live tickets.
-# CHOSEN 2026-11-24 by experiments/nfl_sgp2_backtest.py --choose, on 2014-2019 alone:
-#   SMALL built in 27.3% of the 1,602 games (438 tickets), hit 44.5% (won 195, lost 243);
-#   9 of the 16 pairs built SMALL in 25% or more of the games.
-CONFIDENT = 0.65
-TD_FLOOR = 0.45
-CHOSEN_ON = "2026-11-24"
+# CHOSEN 2026-12-22 by experiments/sgp2_pair_test.py, on 2014-2025 (see PAIR_TEST below):
+#   SMALL built in 29.1% of the 3,295 games (958 tickets), hit 45.4% (won 435, lost 523);
+#   the pair it replaced, on the same games: 29.9% (984 tickets), hit 44.5% (won 438, lost 546).
+CONFIDENT = 0.725
+TD_FLOOR = 0.275
+CHOSEN_ON = "2026-12-22"
+
+# SWITCHED BY A TEST, AFTER THE RULE WAS FIXED (2026-12-22). The docstring
+# says the two numbers are chosen on DEV alone, from the grids. The pair it
+# chose (0.65, 0.45; CHOSEN 2026-11-24 by experiments/nfl_sgp2_backtest.py
+# --choose) was replaced on 2026-12-22 by a pair the owner proposed, off the
+# grids, after one pre-registered test (experiments/sgp2_pair_test.py: plan
+# and sha256 committed before it ran, run once): the same objective, on
+# 2014-2025 pooled, between the two pairs. So for the shipped pair the
+# docstring's "chosen on 2014-2019 alone" and "measured untouched on
+# 2020-2025" no longer hold: 2014-2025 chose it, and only the current season
+# is untouched. The docstring keeps its words - they are the rule as
+# registered - and PAIR_TEST, OBJECTIVE_NOW, rules()["chosen"], marks() and
+# UNTOUCHED_NOTE say what chose the pair. A later --choose replaces the
+# constants: set PAIR_TEST to None with it.
+PAIR_TEST = {"file": "nfl/engine/experiments/sgp2_pair_test.py", "on": (2014, 2025),
+             "replaced": (0.65, 0.45), "replaced_chosen_on": "2026-11-24", "decided": "2026-12-22"}
 
 KINDS = sgp.KINDS              # v1's build order and ticket shapes, unchanged
 LEGS = sgp.LEGS
@@ -117,6 +133,39 @@ NO_EDGE = ("Nothing here claims an edge. Narrowing to likely legs raises the hit
            "not bets it rates profitable.")
 
 
+def pct(x):
+    """A bar in words: a whole percent when it is one, else to a tenth
+    (0.65 -> "65%", 0.725 -> "72.5%")."""
+    tenths = round(x * 1000)
+    return f"{tenths // 10}%" if tenths % 10 == 0 else f"{tenths / 10:.1f}%"
+
+
+def objective_now(test=PAIR_TEST):
+    """The objective that chose the shipped pair, in words: the docstring's
+    on DEV's grid, or PAIR_TEST's - the same objective between two pairs on
+    its seasons."""
+    if test is None:
+        return OBJECTIVE
+    lo, hi = test["on"]
+    return (f"the higher SMALL hit rate (won / (won + lost)) on {lo}-{hi}, between this pair and the one "
+            f"it replaced, among pairs that build a SMALL ticket in at least {COVERAGE_MIN:.0%} of those "
+            "games; ties to the larger coverage, then the lower CONFIDENT, then the lower TD_FLOOR")
+
+
+OBJECTIVE_NOW = objective_now()
+
+
+def marks(current, test=PAIR_TEST):
+    """Which seasons chose the shipped pair and which measure it untouched,
+    as [lo, hi] lists: with PAIR_TEST, DEV and CONFIRM chose and only the
+    current season is untouched; else DEV chose, CONFIRM and the current
+    season are untouched."""
+    cur = [[current, current]] if current is not None else []
+    if test is None:
+        return {"chose": [list(DEV)], "untouched": [list(CONFIRM)] + cur}
+    return {"chose": [list(DEV), list(CONFIRM)], "untouched": cur}
+
+
 def _span(lohi):
     return f"{lohi[0]}-{lohi[1]}" if lohi[0] != lohi[1] else str(lohi[0])
 
@@ -126,11 +175,19 @@ def _overlap(a, b):
     return (lo, hi) if lo <= hi else None
 
 
-def untouched_note(research=SMALL_RESEARCH, confirm=CONFIRM, dev=DEV):
+def untouched_note(research=SMALL_RESEARCH, confirm=CONFIRM, dev=DEV, test=PAIR_TEST):
     """What "untouched" covers, from the constants: the two numbers, chosen
     on DEV alone - and where SMALL's pick's-team clause was motivated by
     seasons that overlap CONFIRM, that those seasons are not a clean holdout
     for the clause. None when they do not overlap."""
+    if test is not None:
+        on = test["on"]
+        return (f"Untouched means the current season only: the two numbers were chosen on {_span(on)} (a "
+                f"test between them and the pair first chosen on {_span(dev)} alone), so {_span(on)}'s "
+                f"figures are the ones that chose them, not a holdout. SMALL's taking the pick's own team's "
+                f"scorer first is a clause of the rule, motivated by a {_span(research)} statistic (how "
+                "often a player scored when his team won against when it lost, the research before v1); "
+                "SMALL with the game's best TD, beside it, is the comparison that shows the clause's effect.")
     both = _overlap(research, confirm)
     if both is None:
         return None
@@ -194,19 +251,19 @@ NO_ROOKIE_WIN = sgp.NO_ROOKIE_WIN
 
 def not_confident(confident):
     """The one reason a game below the bar shows for all four tickets."""
-    return f"not a confident game: the pick's chance is below {confident:.0%}"
+    return f"not a confident game: the pick's chance is below {pct(confident)}"
 
 
 def no_td(td_floor):
-    return f"no TD leg with a chance of {td_floor:.0%} or more available"
+    return f"no TD leg with a chance of {pct(td_floor)} or more available"
 
 
 def no_second_td(td_floor):
-    return f"no TD leg with a chance of {td_floor:.0%} or more on a second player available"
+    return f"no TD leg with a chance of {pct(td_floor)} or more on a second player available"
 
 
 def no_third(td_floor):
-    return f"no TOTAL leg or TD leg with a chance of {td_floor:.0%} or more on another player available"
+    return f"no TOTAL leg or TD leg with a chance of {pct(td_floor)} or more on another player available"
 
 
 # ---------------------------------------------------------------- the game
@@ -362,18 +419,28 @@ def rules(confident=CONFIDENT, td_floor=TD_FLOOR):
     if confident is None or td_floor is None:
         return None
     return {
-        "games": (f"only a confident game gets tickets: the pick's chance is {confident:.0%} or more; "
+        "games": (f"only a confident game gets tickets: the pick's chance is {pct(confident)} or more; "
                   "every other game shows no tickets, and why"),
         "result": "result legs only on the pick's side: the pick's WIN and the pick's SPREAD",
-        "td": (f"only players the model rates very likely: a TD chance of {td_floor:.0%} or more (the "
+        "td": (f"only players the model rates very likely: a TD chance of {pct(td_floor)} or more (the "
                f"rookie leg keeps v1's {sgp.ROOKIE_FLOOR:.0%} and must be on the pick's team)"),
-        "small": (f"the pick's best TD scorer: the best TD leg on the pick's team at {td_floor:.0%} or "
+        "small": (f"the pick's best TD scorer: the best TD leg on the pick's team at {pct(td_floor)} or "
                   "more, else the game's best that clears it, + the best result leg on the pick's side"),
         "total": ("unchanged from v1 (the market's no-vig side): MEDIUM's third slot competes with the "
                   "TD legs, LARGE's fourth slot is a total"),
-        "chosen": (f"{confident:.0%} and {td_floor:.0%} were chosen on {DEV[0]}-{DEV[1]} only, by "
-                   f"{OBJECTIVE}; measured untouched on {CONFIRM[0]}-{CONFIRM[1]} and the current season"),
+        "chosen": chosen_words(confident, td_floor),
     }
+
+
+def chosen_words(confident, td_floor, test=PAIR_TEST):
+    """How the pair was chosen, in the app's words, from the constants."""
+    if test is None or (confident, td_floor) == tuple(test["replaced"]):
+        return (f"{pct(confident)} and {pct(td_floor)} were chosen on {DEV[0]}-{DEV[1]} only, by "
+                f"{OBJECTIVE}; measured untouched on {CONFIRM[0]}-{CONFIRM[1]} and the current season")
+    old_c, old_t = test["replaced"]
+    return (f"{pct(confident)} and {pct(td_floor)} replaced {pct(old_c)} and {pct(old_t)} (chosen on "
+            f"{DEV[0]}-{DEV[1]} only) on {test['decided']}, after a test written down before it ran: "
+            f"{objective_now(test)}; measured untouched on the current season")
 
 
 def ticket_rules(td_floor=TD_FLOOR):
@@ -384,16 +451,16 @@ def ticket_rules(td_floor=TD_FLOOR):
     the floor is chosen."""
     if td_floor is None:
         return None
-    td = f"the best TD at {td_floor:.0%} or more"
+    td = f"the best TD at {pct(td_floor)} or more"
     result = "the best result leg on the pick's side (its WIN or SPREAD)"
     return {
-        "small": (f"the pick's best TD scorer - the best TD at {td_floor:.0%} or more on the pick's team, "
-                  f"else the game's best at {td_floor:.0%} or more - + {result}"),
+        "small": (f"the pick's best TD scorer - the best TD at {pct(td_floor)} or more on the pick's team, "
+                  f"else the game's best at {pct(td_floor)} or more - + {result}"),
         "rookie": (f"the best rookie TD on the pick's team with a chance of {sgp.ROOKIE_FLOOR:.0%} or more + "
                    "the pick's WIN"),
-        "medium": (f"{td} + {result} + the best of the TOTAL legs and the TD legs at {td_floor:.0%} or more "
+        "medium": (f"{td} + {result} + the best of the TOTAL legs and the TD legs at {pct(td_floor)} or more "
                    "on other players"),
-        "large": (f"{td} + the next-best TD at {td_floor:.0%} or more (another player) + {result} + the "
+        "large": (f"{td} + the next-best TD at {pct(td_floor)} or more (another player) + {result} + the "
                   "best TOTAL leg"),
     }
 

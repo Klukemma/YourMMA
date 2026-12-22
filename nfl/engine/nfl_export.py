@@ -586,8 +586,10 @@ def sgp_block(log, history=None, v1_history=None):
     payload, `v1_history` v1's.
 
       confident, td_floor, chosen_on, grids  the rule's two numbers
-               (nfl_sgp2), the day --choose wrote them, and the grids,
-               coverage floor and seasons they were chosen from
+               (nfl_sgp2), the day they were chosen, and the grids,
+               coverage floor and seasons they were chosen from; grids'
+               `chose` and `untouched` (nfl_sgp2.marks) say which periods
+               chose the pair and which measure it untouched
       history  v2's backtest (nfl/data/sgp2_backtest.json): per kind, per
                period, its meters, coverage and chance bins; the confident
                games per period; `chosen` (the pair, the objective, its DEV
@@ -618,7 +620,7 @@ def sgp_block(log, history=None, v1_history=None):
     live["confident_games"] = sum(
         1 for p in logged if any(t.get("confident_game") for t in p["tickets"] if t.get("version") == sgp2.VERSION))
     caveats = _v1_caveats()
-    caveats.update(edge_v2=sgp2.NO_EDGE, rules=sgp2.rules(), objective=sgp2.OBJECTIVE,
+    caveats.update(edge_v2=sgp2.NO_EDGE, rules=sgp2.rules(), objective=sgp2.OBJECTIVE_NOW,
                    tickets=sgp2.ticket_rules(), untouched=sgp2.UNTOUCHED_NOTE)
     return {
         "version": sgp2.VERSION, "rule": "nfl/engine/nfl_sgp2.py", "kinds": list(sgp2.KINDS),
@@ -626,7 +628,8 @@ def sgp_block(log, history=None, v1_history=None):
         "rookie_floor": sgp.ROOKIE_FLOOR,
         "confident": sgp2.CONFIDENT, "td_floor": sgp2.TD_FLOOR, "chosen_on": sgp2.CHOSEN_ON,
         "grids": {"confident": list(sgp2.CONFIDENT_GRID), "td_floor": list(sgp2.TD_FLOOR_GRID),
-                  "coverage_min": sgp2.COVERAGE_MIN, "dev": list(sgp2.DEV), "confirm": list(sgp2.CONFIRM)},
+                  "coverage_min": sgp2.COVERAGE_MIN, "dev": list(sgp2.DEV), "confirm": list(sgp2.CONFIRM),
+                  **sgp2.marks((history or {}).get("current_season"))},
         "history": _sgp2_history(history),
         "live": live,
         "caveats": caveats,

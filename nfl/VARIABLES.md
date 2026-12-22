@@ -202,7 +202,9 @@ prices (SPREAD and TOTAL legs), the TD chance from shipped groups only (TD leg),
 flag (no `player_games` row in an earlier season). The chance shown is the product of the legs.
 
 Gates:
-- `CONFIDENT` = 0.65 and `TD_FLOOR` = 0.45, chosen on 2014-19 only.
+- `CONFIDENT` = 0.725 and `TD_FLOOR` = 0.275 since 2026-12-22, chosen by a pre-registered test
+  against the 0.65 / 0.45 that DEV (2014-19) chose (`experiments/sgp2_pair_test.py`, on 2014-25;
+  figures in `sgp2_pair_test.json`). The SMALL figures below were read before the switch.
 - `ROOKIE_FLOOR` = 0.25.
 - `USE_CAP` = 2: a leg is in at most 2 of a game's tickets.
 

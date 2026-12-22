@@ -220,6 +220,15 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
   and "untouched" covers the two numbers only - SMALL's taking the pick's own scorer first was
   motivated by a statistic whose seasons overlap the seasons after
   (`nfl_sgp2.UNTOUCHED_NOTE`, also beside SMALL's table and SMALL the other way).
+- **v2's two numbers, replaced by a test (2026-12-22).** The owner proposed a pair off the
+  grids - games at 72.5% or more, TD legs at 27.5% or more - against the pair DEV chose (65%,
+  45%). One pre-registered test (`experiments/sgp2_pair_test.py`, plan and sha256 committed
+  before it ran, run once; result in `sgp2_pair_test.json`) compared the two by the rule's own
+  objective on 2014-2025 pooled, and the proposed pair won, so it ships (`nfl_sgp2.PAIR_TEST`).
+  Its figures and the replaced pair's are in the payload's `chosen` block and the app's
+  Parlays tab, read from the data. For the shipped pair 2014-2025 chose the numbers, so only
+  the current season is untouched; the rule's docstring keeps its registered words and the
+  payload says what chose the pair.
 - **Live, v2 builds the tickets** (`nfl_predict.LIVE_VERSION`): each game still to come gets
   v2's four from its pick, the pick's chance and the same legs v1 reads, logged before kickoff
   as sgp-v2 with the two numbers they were built with. A game that is not confident shows its
@@ -266,7 +275,8 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
     nfl/engine/experiments/nfl_sgp_backtest.py
                                   the tickets' history -> nfl/data/sgp_backtest.json
     nfl/engine/nfl_sgp2.py        same-game tickets v2: confident games, the pick's side, likely
-                                  scorers (sgp-v2; its two numbers chosen on its DEV seasons only)
+                                  scorers (sgp-v2; its two numbers chosen by a pre-registered test,
+                                  experiments/sgp2_pair_test.py)
     nfl/engine/experiments/nfl_sgp2_backtest.py
                                   v2's history and its choice -> nfl/data/sgp2_backtest.json
     nfl/engine/nfl_predict.py     the weekly run: picks, tickets, log, grading, app data
