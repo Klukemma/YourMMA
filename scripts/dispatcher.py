@@ -12,7 +12,8 @@ normal run, watches it and dispatches it again once if it was cancelled.
             them (nfl_odds.this_month), else without
     UFC     fight day: a predict run LEAD before the first prelim, with a
             fresh price (1 credit) when the surplus covers it - the
-            fight-day price G1-12 asks for
+            fight-day price G1-12 asks for; and in fight week, a check-card
+            run each day at CHECK_HOUR (F1-11, 0 credits)
     Soccer  Tuesday and Friday afternoons: football-data.co.uk's price file
             is read every POLL; when it changes, a predict run (free)
     Parlays the same-day ticket rebuilds after every sport run
@@ -51,6 +52,8 @@ SOCCER_DAYS, SOCCER_HOURS = (1, 4), range(12, 19)   # Tue, Fri; 12:00-18:59 UTC
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
 NFL_LINE_COST, UFC_COST, TD_COST = 3, 1, 1
 FINAL_TD_HOURS = 2                  # nfl_odds.FINAL_TD_HOURS: the games a final run prices
+CHECK_HOUR = 15                     # UTC: the UFC fight-week card check (US morning)
+CHECK_DAYS_BEFORE, CHECK_DAYS_AFTER = 7, 1   # engine/check_card.py's fight week
 
 
 def parse(iso):
@@ -106,6 +109,22 @@ def ufc_targets(card, now):
         if t - LEAD + GRACE > now else []
 
 
+def ufc_check_targets(card, now):
+    """F1-11: today's and tomorrow's CHECK_HOUR while the card on file is
+    in fight week on that day (check_card.fight_week)."""
+    try:
+        day = datetime.strptime(((card or {}).get("event") or {})["date"], "%Y-%m-%d").date()
+    except (KeyError, TypeError, ValueError):
+        return []
+    out = []
+    for k in (0, 1):
+        at = datetime(now.year, now.month, now.day, CHECK_HOUR, tzinfo=timezone.utc) + timedelta(days=k)
+        if at + GRACE > now and at.date() - timedelta(days=CHECK_DAYS_AFTER) <= day <= at.date() + timedelta(days=CHECK_DAYS_BEFORE):
+            out.append({"workflow": "update-dataset.yml", "at": at, "kind": "check-card",
+                        "label": f"UFC card check {stamp(at)}"})
+    return out
+
+
 def inputs_for(target, plan):
     """The dispatch's inputs: a paid refresh only while the month's surplus
     covers it (F1-03); the run itself still predicts without one."""
@@ -117,6 +136,8 @@ def inputs_for(target, plan):
         td = paid and plan["surplus"] >= NFL_LINE_COST + TD_COST * target.get("matches", 0)
         return {"mode": "predict", "refresh_lines": "true" if paid else "false",
                 "final_td": "true" if td else "false"}
+    if target.get("kind") == "check-card":
+        return {"mode": "check-card"}
     if target["workflow"] == "update-dataset.yml":
         paid = plan is not None and plan["surplus"] >= UFC_COST
         return {"mode": "predict", "refresh_odds": "true" if paid else "false"}
@@ -262,7 +283,8 @@ def main(argv=None):
     start = datetime.now(timezone.utc)
     end = start + timedelta(minutes=a.minutes)
     targets = [t for t in nfl_targets(load_json("nfl/app/data/week.json"), start)
-               + ufc_targets(load_json("app/data/card.json"), start) if t["at"] < end]
+               + ufc_targets(load_json("app/data/card.json"), start)
+               + ufc_check_targets(load_json("app/data/card.json"), start) if t["at"] < end]
     plan = credit_plan(start)
     print(f"dispatcher {stamp(start)} until {stamp(end)}; credits: "
           + (f"{plan['left']:g} left, surplus {plan['surplus']:.0f}" if plan else "plan unreadable - nothing paid"))

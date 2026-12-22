@@ -152,3 +152,15 @@ def test_the_dispatcher_workflow_replaces_itself_and_may_dispatch():
     nfl = (ROOT / ".github" / "workflows" / "nfl.yml").read_text()
     assert "refresh_lines:" in nfl and "export ODDS_REFRESH=lines" in nfl
     assert "final_td:" in nfl and "export ODDS_REFRESH=final" in nfl
+
+
+def test_fight_week_gets_a_daily_card_check_and_no_other_week_does():
+    """F1-11: CHECK_HOUR each day while the card is within its fight week."""
+    card = {"event": {"date": "2027-01-24", "name": "UFC 336"}}
+    now = datetime(2027, 1, 20, 9, 0, tzinfo=timezone.utc)
+    got = dp.ufc_check_targets(card, now)
+    assert [t["at"].isoformat() for t in got] == ["2027-01-20T15:00:00+00:00", "2027-01-21T15:00:00+00:00"]
+    assert dp.inputs_for(got[0], {"surplus": 100}) == {"mode": "check-card"}
+    assert dp.ufc_check_targets(card, datetime(2027, 1, 10, 9, tzinfo=timezone.utc)) == []
+    assert [t["at"].day for t in dp.ufc_check_targets(card, datetime(2027, 1, 25, 9, tzinfo=timezone.utc))] == [25]
+    assert dp.ufc_check_targets({"event": {}}, now) == []

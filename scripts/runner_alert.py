@@ -15,6 +15,11 @@ a line in the app.
     time, so a run that was already fine commits nothing new;
   - closes the open issue, saying which run recovered.
 
+`card-change --body-file F` (the UFC check-card run, F1-11, when it
+flagged a bout): opens the issue "UFC card changed since the prediction",
+mentioning the owner, or comments on the open one - only when what it says
+has changed since its last word.
+
 GitHub's own failure e-mail goes to whoever last edited the schedule, which
 here is an automated author, so failures went unseen for days (the NFL
 game-day runs of 2026-12-20 and 12-21). Uses `gh api` (REST) with the run's
@@ -106,6 +111,25 @@ def on_success(repo, workflow, run_url, now, api=gh):
     return "closed"
 
 
+CARD_TITLE = "UFC card changed since the prediction"
+
+
+def on_card_change(repo, body, owner, now, api=gh):
+    """F1-11: open the issue, or comment when the flags say something new."""
+    issue = open_issue(repo, CARD_TITLE, api)
+    if issue is None:
+        api([f"repos/{repo}/issues", "-X", "POST"],
+            {"title": CARD_TITLE, "body": f"@{owner} {body}\n\nChecked at {stamp(now)}."})
+        return "opened"
+    comments = api([f"repos/{repo}/issues/{issue['number']}/comments?per_page=100"]) or []
+    last = (comments[-1].get("body") if comments else issue.get("body")) or ""
+    if body.strip() in last:
+        return "unchanged"
+    api([f"repos/{repo}/issues/{issue['number']}/comments", "-X", "POST"],
+        {"body": f"{body}\n\nChecked at {stamp(now)}."})
+    return "commented"
+
+
 def write_status(path, status):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -137,8 +161,9 @@ def commit_status(path, message, run=git, tries=3):
 
 def main(argv=None, api=gh, now=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("outcome", choices=("failed", "ok"))
-    ap.add_argument("--workflow", required=True)
+    ap.add_argument("outcome", choices=("failed", "ok", "card-change"))
+    ap.add_argument("--workflow")
+    ap.add_argument("--body-file", help="card-change: the flags, as the issue should say them")
     ap.add_argument("--status", help="the app's status file; omitted for a run that writes no app data")
     ap.add_argument("--commit", action="store_true",
                     help="on failure, commit and push the status file alone (the run's own commit never ran)")
@@ -146,6 +171,13 @@ def main(argv=None, api=gh, now=None):
     now = now or datetime.now(timezone.utc)
     repo = os.environ.get("GITHUB_REPOSITORY")
     run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}"
+    if a.outcome == "card-change":
+        body = Path(a.body_file).read_text().strip()
+        owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or (repo or "/").split("/")[0]
+        print(f"card change: issue {on_card_change(repo, body, owner, now, api) if repo else 'not raised (no repository)'}")
+        return 0
+    if not a.workflow:
+        ap.error("--workflow is required for failed and ok")
     if a.outcome == "ok":
         if a.status:
             write_status(a.status, OK)

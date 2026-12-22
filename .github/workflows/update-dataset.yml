@@ -8,7 +8,7 @@ on:
       mode:
         description: "inspect = report upstream schema only; sync = merge new fights"
         type: choice
-        options: [sync, sync-greco, predict, check-odds, check-markets, check-line-history, check-fight-changes, fetch-fight-changes, harvest-injuries, harvest-world, refresh-profiles, harvest-weights, harvest-sherdog, harvest-sherdog-ufc, harvest-sherdog-card, probe-sherdog, probe-ufcstats, probe-world, probe-kalshi, verify-intel-dates, fetch-method-odds, describe-odds, backtest, repair, inspect, propose-map, search-odds, inspect-odds, fetch-odds, fetch-odds-history, fetch-opening-odds, fetch-rounds, search-mma, search-rounds, inspect-fighter, experiment]
+        options: [sync, sync-greco, predict, check-odds, check-markets, check-line-history, check-fight-changes, fetch-fight-changes, harvest-injuries, harvest-world, refresh-profiles, harvest-weights, harvest-sherdog, harvest-sherdog-ufc, harvest-sherdog-card, probe-sherdog, probe-ufcstats, probe-world, probe-kalshi, check-card, verify-intel-dates, fetch-method-odds, describe-odds, backtest, repair, inspect, propose-map, search-odds, inspect-odds, fetch-odds, fetch-odds-history, fetch-opening-odds, fetch-rounds, search-mma, search-rounds, inspect-fighter, experiment]
         default: sync
       dry_run:
         description: "sync / sync-greco / repair: report what would change without committing"
@@ -186,6 +186,12 @@ jobs:
             # are written against real wikitext. Also reads robots.txt of the
             # MMA record sites.
             python engine/probe_world.py 2>&1 | tee sync.log
+          elif [ "${{ inputs.mode }}" = "check-card" ]; then
+            # F1-11: in fight week, the card on file against the odds API's
+            # free event list (0 credits) and the event's Wikipedia page. A
+            # flagged bout gets a note in app/data/card.json; the flags go
+            # to the issue "UFC card changed since the prediction" (below).
+            python engine/check_card.py 2>&1 | tee sync.log
           elif [ "${{ inputs.mode }}" = "probe-kalshi" ]; then
             # F1-08: Kalshi's UFC markets - which series, how many 2025 bouts
             # they cover and how wide their spreads were before each card.
@@ -412,6 +418,17 @@ jobs:
       # once did that job in CI. Worse, a line is only available while the
       # market is open - once a fight starts the bookmakers pull it - so an
       # uncommitted price is not merely re-bought, it is gone.
+      - name: Say what the card check flagged
+        if: ${{ inputs.mode == 'check-card' && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "$RUNNER_TEMP/card_changes.md" ]; then
+            python scripts/runner_alert.py card-change --body-file "$RUNNER_TEMP/card_changes.md"
+          else
+            echo "No card change flagged."
+          fi
+
       - name: Clear the failure alert
         if: ${{ !inputs.dry_run }}
         env:
@@ -424,7 +441,7 @@ jobs:
       - name: Commit the app data
         if: ${{ !inputs.dry_run }}
         run: |
-          PATHS="app/data/ app/yourmma.html engine/data/prediction_history.json engine/data/odds_cache.json engine/data/odds_history engine/data/odds.csv engine/data/opening_odds.csv engine/data/ufc_rounds.csv.gz engine/data/method_odds.csv engine/data/fight_changes.csv engine/data/intel_history.csv engine/data/intel_history_scouted.csv engine/data/intel_history_pending.csv engine/data/intel_scout_log.csv engine/data/injury_sentences.jsonl.gz engine/data/injury_pages.csv engine/data/world_year_pages.json engine/data/world_bouts.csv.gz engine/data/fighter_profiles.jsonl.gz engine/data/world_pages.csv engine/data/fight_night_weights.csv engine/data/sherdog_records.jsonl.gz engine/data/sherdog_ufc_records.jsonl.gz engine/data/world_model_contender.json engine/data/kalshi_probe engine/tests/fixtures/wiki/ engine/tests/fixtures/sherdog/ engine/tests/fixtures/ufcstats/"
+          PATHS="app/data/ app/yourmma.html engine/data/prediction_history.json engine/data/odds_cache.json engine/data/odds_history engine/data/odds.csv engine/data/opening_odds.csv engine/data/ufc_rounds.csv.gz engine/data/method_odds.csv engine/data/fight_changes.csv engine/data/intel_history.csv engine/data/intel_history_scouted.csv engine/data/intel_history_pending.csv engine/data/intel_scout_log.csv engine/data/injury_sentences.jsonl.gz engine/data/injury_pages.csv engine/data/world_year_pages.json engine/data/world_bouts.csv.gz engine/data/fighter_profiles.jsonl.gz engine/data/world_pages.csv engine/data/fight_night_weights.csv engine/data/sherdog_records.jsonl.gz engine/data/sherdog_ufc_records.jsonl.gz engine/data/world_model_contender.json engine/data/kalshi_probe engine/data/card_check.json engine/tests/fixtures/wiki/ engine/tests/fixtures/sherdog/ engine/tests/fixtures/ufcstats/"
           if [ -z "$(git status --porcelain -- $PATHS)" ]; then
             echo "App data and odds unchanged."
             exit 0

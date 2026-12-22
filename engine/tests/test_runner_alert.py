@@ -103,3 +103,20 @@ def test_the_monthly_canary_runs_every_suite_on_the_newest_libraries_and_alerts(
         assert f"python -m pytest {suite}" in text
     assert text.count("if: always()") >= 4 and "pip install --upgrade -r newest.txt" in text
     assert 'runner_alert.py failed --workflow "Library canary"' in text and "--status" not in text
+
+
+def test_a_card_change_opens_its_own_issue_and_speaks_again_only_when_it_changes(tmp_path, monkeypatch):
+    """F1-11: the fight-week check's flags."""
+    gh = FakeGitHub()
+    gh.now = ra.stamp(T0)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_REPOSITORY_OWNER", "owner")
+    body = tmp_path / "b.md"
+    body.write_text("- A vs B: B is listed against **C** (odds list).\n")
+    ra.main(["card-change", "--body-file", str(body)], api=gh, now=T0)
+    assert [i["title"] for i in gh.issues] == [ra.CARD_TITLE] and gh.issues[0]["body"].startswith("@owner ")
+    ra.main(["card-change", "--body-file", str(body)], api=gh, now=T0 + timedelta(days=1))
+    assert gh.comments[1] == []                                     # nothing new: silent
+    body.write_text("- A vs B: missing from the odds list since 2027-01-20T15:00:00Z.\n")
+    ra.main(["card-change", "--body-file", str(body)], api=gh, now=T0 + timedelta(days=2))
+    assert len(gh.comments[1]) == 1 and "missing" in gh.comments[1][0]["body"]

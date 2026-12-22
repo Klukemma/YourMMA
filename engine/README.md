@@ -203,6 +203,18 @@ It also runs as a GitHub Action (`.github/workflows/update-dataset.yml`),
 weekly and on demand — Actions → Update UFC dataset → Run workflow, which works
 from the GitHub mobile app. Needs a `KAGGLE_API_TOKEN` repository secret.
 
+### Fight-week card check (F1-11)
+
+The card is typed by hand, so a bout can change after the prediction. Once a day in fight week,
+the dispatcher starts a `check-card` run (`check_card.py`, 0 credits). It compares the card with
+the odds API's free event list and the event's Wikipedia page, matching names as the odds code
+does. It flags only two things: one of our fighters listed against someone else, or a bout
+missing from the event list on two checks at least 12 hours apart. A flagged bout shows
+"Changed since the prediction" in the app. The flags go to the issue "UFC card changed since the
+prediction", and every check is kept in `data/card_check.json`. After four cards it will be
+measured against the post-event record of changes (`fetch_fight_changes.py`): the share of real
+changes flagged before fight day, with at most one false alarm per card.
+
 ### While Kaggle lags
 
 The Kaggle dataset stopped at 2026-08-08, and UFCStats answers scripts with a

@@ -1066,9 +1066,24 @@ function boutRow(f, i) {
       ${bar}
       <div class="pickline">${pickChip}${tags.join("")}${badges.length ? "" : chev}</div>
       ${facts.length ? `<div class="factline num">${facts.join(" · ")}</div>` : ""}
+      ${changedLine(f)}
     </summary>
     ${detail}
   </details>`;
+}
+
+// F1-11: the fight-week check (engine/check_card.py) found this bout changed
+// since the card was typed - a fighter listed against someone else, or the
+// bout gone from the bookmakers' event list on two checks. Said on the row
+// itself, so it is seen without opening it.
+function changedLine(f) {
+  const ch = Array.isArray(f.changed_since_prediction) ? f.changed_since_prediction : [];
+  if (!ch.length) return "";
+  const day = (t) => (t ? String(t).slice(0, 10) : "");
+  const say = (c) => c.what === "new_opponent"
+    ? `${esc(surname(c.fighter || ""))} is now listed against ${esc(c.opponent || "someone else")} (${esc(c.source || "")}, ${esc(day(c.since))})`
+    : `missing from the bookmakers' event list since ${esc(day(c.since))}`;
+  return `<div class="factline"><span class="warn">Changed since the prediction:</span> ${ch.map(say).join("; ")}. The pick is for the bout as typed.</div>`;
 }
 
 /* ------------------------------------------------------- three parlays */
