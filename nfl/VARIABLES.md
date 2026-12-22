@@ -67,7 +67,9 @@ dome 0.11. **With (total - closing total) every one is |r| ≤ 0.06.** [M]
 
 Both lines are **display only**. Taking the model's side won: against the spread 51.9%
 (2006-15) and 49.8% (2016-25); against the total 53.0% and 50.1%. -110 needs 52.4%, so
-`line_gate` is off. [M, `nm.backtest`]
+`line_gate` is off. [M, `nm.backtest`] While it is off the app prints the market's and the model's numbers but
+no "Model's side" (week.json carries `spread_enabled_at` / `total_enabled_at`); the sides
+are still logged and graded on the Record tab.
 
 ### The pick (blend) [M]
 

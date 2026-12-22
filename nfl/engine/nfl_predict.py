@@ -691,12 +691,17 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
 
     last_played = games[games["played"]]["kickoff"].max()
     trained_on = models[season].trained_on
-    cav = nx.caveats(backtest, td_report, props_report)
+    cav = nx.caveats(backtest, td_report, props_report, week, game_type)
     nx.write("week", {
         "season": season, "week": week, "game_type": game_type, "label": week_label(week, game_type),
         "games": out_games, "data_through": nd.eastern_day(last_played), "trained_on": trained_on,
         "byes": byes(slate, game_type),
         "tiers": tiers, "value_enabled_at": backtest["value"]["enabled_at"],
+        # The model's side on the spread and the total is shown only once its
+        # backtest gate opens (nfl_backtest.line_gate); until then the app
+        # prints the market and model numbers and no side.
+        "spread_enabled_at": backtest.get("spread_enabled_at"),
+        "total_enabled_at": backtest.get("total_enabled_at"),
         "caveats": cav, "as_of": stamp(now),
         "sgp": nx.sgp_block(history, nx.load_sgp_history(sgp2_history), nx.load_sgp_history(sgp_history)),
     }, out_dir)

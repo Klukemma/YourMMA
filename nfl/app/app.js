@@ -1432,7 +1432,12 @@ function gameRow(g, d) {
         pickOdds != null ? `<span class="odds num">${esc(odds(pickOdds))}</span>` : ""}</span>${tags.join("")}`
     : `<span class="mini">${esc(g.no_pick_reason || "No pick.")}</span>${tags.join("")}`;
 
-  const sp = g.spread_pick, tp = g.total_pick;
+  // The model's side on the spread or total is shown only once its backtest
+  // gate opened (week.json's spread_enabled_at / total_enabled_at): below
+  // the 52.4% that -110 needs it would read as a lean that is not there.
+  // The market's and the model's numbers stay either way.
+  const sp = d.spread_enabled_at != null ? g.spread_pick : null;
+  const tp = d.total_enabled_at != null ? g.total_pick : null;
   const kv = [
     ["Pick", g.pick ? `<b>${esc(g.pick)}</b> <span class="num">${pct(g.pick_prob, 1)}</span> <span class="mini">${g.market_prob == null ? "model alone - no market price" : "model and market blended"}</span>` : "—"],
     ["Band", g.tier ? `${esc(g.tier)} <span class="mini">picks in this band won ${pct(g.tier_hit_rate, 1)} of 2016-2025 games</span>` : "—"],
@@ -1466,9 +1471,9 @@ function gameRow(g, d) {
   const rows = (l) => l.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("");
   const pickPanel = `<div class="panel"><div class="eyebrow">The pick</div>
       <dl class="kv">${rows(kv.filter(([k]) => LEAD.includes(k)))}</dl>
-      ${(sp || tp) && d.caveats && d.caveats.lines ? `<div class="mini">${esc(d.caveats.lines)}</div>` : ""}
       <details class="fold"><summary><span class="clip">How the number is built: model alone, market, Elo, rest, venue, when priced</span><span class="more">Show</span></summary>
-        <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(kv.filter(([k]) => !LEAD.includes(k)))}</dl></div></details>
+        <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(kv.filter(([k]) => !LEAD.includes(k)))}</dl>
+        ${d.caveats && d.caveats.lines ? `<div class="mini">${esc(d.caveats.lines)}</div>` : ""}</div></details>
     </div>`;
   const kp = keyPlayers(g.away, g.away_players) + keyPlayers(g.home, g.home_players);
   const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
@@ -1504,6 +1509,21 @@ function gameRow(g, d) {
       ${DESK.closer(`${g.away} at ${g.home}`)}
     </div>
   </details>`;
+}
+
+// Regular-season weeks 17-18 only (caveats.rest, from the engine): teams may
+// rest starters and nothing the model reads can see it. Said once above each
+// list, with when the prices of the games still to play were fetched.
+function restNote(d) {
+  const text = d.caveats && d.caveats.rest;
+  if (!text) return "";
+  const times = (d.games || []).filter((g) => phase(g) === "upcoming")
+    .map((g) => (g.market || {}).as_of).filter(Boolean).sort();
+  const first = times[0], last = times[times.length - 1];
+  const when = !times.length ? "No prices fetched yet for the games still to play."
+    : first === last ? `Prices are from ${localStamp(first)}.`
+    : `Prices are from ${localStamp(first)} to ${localStamp(last)}.`;
+  return `<div class="note warnbox rest">${esc(text)} ${esc(when)}</div>`;
 }
 
 function upsetCard(games) {
@@ -1572,6 +1592,7 @@ const BOOT = {
           (d.byes || []).length ? `Bye: ${d.byes.map(esc).join(", ")}` : ""].filter(Boolean).join(" · ")}</div>
       </div>
       ${fold(d.caveats && d.caveats.model)}
+      ${restNote(d)}
       ${seg}
       ${games.length ? `<div class="days">${days}</div>` : `<div class="empty">No games this week.</div>`}
       ${upsetCard(games)}
@@ -1619,6 +1640,7 @@ const BOOT = {
       ${o ? `<div class="card"><h2>Our touchdown picks, live</h2>${tdMeters(o, "big")}
         <div class="mini">${esc(TD_LEGEND)}</div>
         <button type="button" class="linkbtn" data-goto-record>Every team and week on Record</button></div>` : ""}
+      ${restNote(d)}
       ${filter}
       ${cards || `<div class="empty">No touchdown lists this week yet.</div>`}
       ${tdLegend(d.caveats)}`;
@@ -1680,6 +1702,7 @@ const BOOT = {
         <p class="lede">${lede}</p></div>
       ${c.edge ? `<div class="note warnbox">${esc(c.edge)}</div>` : ""}
       ${sgpMeters(d)}
+      ${restNote(d)}
       ${filter}
       ${cards}${others}
       ${cards || others ? "" : `<div class="empty">${s ? "No tickets this week yet." : "No tickets in this week's file."}</div>`}
