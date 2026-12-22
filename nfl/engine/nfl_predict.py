@@ -52,6 +52,7 @@ logged it shows its result with no pick rather than a pick made afterwards.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -145,13 +146,50 @@ def save_log(log, path=LOG):
     Path(path).write_text(json.dumps(nx._clean(log), indent=1, sort_keys=True, allow_nan=False) + "\n")
 
 
-def log_pick(log, game, now):
+# The numbers frozen at a pick's first log (A1-03): what the owner could
+# have seen and bet early in the week, kept so the week's line move can be
+# graded later against the real close. Written once, never overwritten.
+FIRST_FIELDS = ("pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
+                "model_spread", "market_spread", "model_total", "market_total")
+FIRST_MISSING = "first logged before the first numbers were kept"
+
+
+def code_stamp(directory=None):
+    """The first 16 hex of a sha256 over the NFL engine's own Python - every
+    *.py directly in nfl/engine/, by name and content, in name order - as
+    the MMA log's code_hash (G1-13). Logged with each pick, never shown: it
+    lets the live record be split at a change of code (the red-zone and
+    vacated-usage features shipped 2026-12-20 mid-week, and the log could not
+    tell the picks before from those after)."""
+    digest = hashlib.sha256()
+    for path in sorted(Path(directory or Path(__file__).resolve().parent).glob("*.py")):
+        digest.update(path.name.encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()[:16]
+
+
+def first_numbers(entry, game, now):
+    """The entry's frozen `first` block: kept as logged; made now for a new
+    entry (with the price's own time, market.as_of); for an entry logged
+    before the block existed, a reason instead of today's numbers dressed
+    up as the first ones."""
+    if entry.get("first"):
+        return entry["first"]
+    if entry:
+        return {"reason": FIRST_MISSING}
+    return dict({k: game.get(k) for k in FIRST_FIELDS},
+                price_as_of=(game.get("market") or {}).get("as_of"), logged=stamp(now))
+
+
+def log_pick(log, game, now, marks=None):
     """Upsert one pick, only while its game has not started. Returns True if
-    written."""
+    written. `marks`: {"code", "data_through"} (G1-13), kept with it."""
     if naive_utc(game["kickoff"]) <= naive_utc(now):
         return False
     entry = log["picks"].get(game["game_id"], {})
-    keep = {"first_logged": entry.get("first_logged") or stamp(now)}
+    keep = {"first_logged": entry.get("first_logged") or stamp(now), "first": first_numbers(entry, game, now)}
     fields = ("game_id", "season", "week", "game_type", "kickoff", "home", "away",
               "pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
               "tier", "model_spread", "market_spread", "spread_pick", "model_total",
@@ -159,7 +197,7 @@ def log_pick(log, game, now):
               "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets")
     out = {k: game.get(k) for k in fields}
     out["tickets"] = logged_tickets(entry.get("tickets"), game.get("tickets"))
-    log["picks"][game["game_id"]] = dict(out, **keep, last_logged=stamp(now))
+    log["picks"][game["game_id"]] = dict(out, **keep, **(marks or {}), last_logged=stamp(now))
     return True
 
 
@@ -448,10 +486,27 @@ def qb_info(row, side, state, names):
             "change": bool(row[f"{side}_qb_change"])}
 
 
+# A starter listed Doubtful counts as out (A1-01 step 1): the backtest read
+# the quarterback who actually started, and a Doubtful starter almost never
+# does, so feeding him to the model live was the one input the backtest
+# never saw. Questionable stays "he starts" until step 2 is measured.
+RULED_OUT = ("Out", "Doubtful")
+
+
 def ruled_out_qbs(injuries, season, week, team):
-    """gsis ids and names of the team's quarterbacks listed OUT this week."""
+    """gsis ids and names of the team's quarterbacks listed Out or Doubtful
+    this week."""
     return {(i["gsis_id"], i["name"]) for i in injuries_for(injuries, season, week, team)
-            if i["position"] == "QB" and i["status"] == "Out"}
+            if i["position"] == "QB" and i["status"] in RULED_OUT}
+
+
+def why_replaced(injuries, season, week, team, qb_id, name):
+    """Why a projected starter was replaced, in the card's words: his
+    injury-report status, else that he is off the active roster."""
+    for i in injuries_for(injuries, season, week, team):
+        if i["position"] == "QB" and i["status"] in RULED_OUT and (i["gsis_id"] == qb_id or (name and i["name"] == name)):
+            return f"listed {i['status']}"
+    return "off the active roster"
 
 
 def off_roster(rosters, season, week):
@@ -487,7 +542,7 @@ def stand_in(state, team, season, ruled_out, elsewhere, names):
 
 def replace_ruled_out(row, state, injuries, names, season, week, elsewhere=frozenset(),
                       unavailable=frozenset()):
-    """If a projected starter is listed Out - or is off the active roster
+    """If a projected starter is listed Out or Doubtful - or is off the active roster
     (`unavailable`: injured reserve and the like) - start stand_in()
     instead. `elsewhere` is every other game's projected starters this week.
     Returns (row, {side: name of the quarterback replaced})."""
@@ -564,6 +619,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     tiers = backtest["tiers"][confirm]
 
     season, week, game_type = current_week(games, now)
+    # G1-13: the engine's code and the last game its data holds, logged
+    # with each pick (never shown).
+    marks = {"code": code_stamp(), "data_through": stamp(games[games["played"]]["kickoff"].max())
+             if games["played"].any() else None}
     slate = frame[(frame["season"] == season) & (frame["week"] == week)].sort_values(["kickoff", "game_id"])
     log(f"   {season} {week_label(week, game_type)}: {len(slate)} games")
 
@@ -638,9 +697,12 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                          for q in (r["home_qb_used"], r["away_qb_used"]) if isinstance(q, str)}
             row, replaced = replace_ruled_out(row, state, injuries, qb_names, season, week, elsewhere,
                                               off_roster(players.rosters, season, week))
+            before = {side: (game[f"{side}_qb"] or {}) for side in replaced}
             for side, name in replaced.items():
                 game[f"{side}_qb"] = qb_info(row, side, state, qb_names)
                 game[f"{side}_qb"]["replaced"] = name
+                game[f"{side}_qb"]["replaced_why"] = why_replaced(
+                    injuries, season, week, row[side], before[side].get("id"), name)
             game.update(predict_game(row, models[season], market, tiers))
             out_now = off_roster(players.rosters, season, week)
             for side in ("home", "away"):
@@ -657,7 +719,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                                          _td_names(game, aliases), now=clock)
             attach_td_prices(game, td_prices)
             game["tickets"] = game_tickets(game, market, td_prices, first_seasons)
-            log_pick(history, game, now)
+            log_pick(history, game, now, marks)
             # v2's as built, with any v1 tickets logged before (kept, retired).
             show_tickets(game, (history["picks"].get(row["game_id"]) or {}).get("tickets") or game["tickets"])
         else:

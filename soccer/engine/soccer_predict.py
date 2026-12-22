@@ -463,7 +463,7 @@ def match_entry(row, model_p, blend_p, model_only, p_o25, market_o25, matches, n
     return entry
 
 
-def log_fields(e):
+def log_fields(e, stamp=None):
     """What the log keeps of a match entry - with the league's tier and
     group, and the pick's basis and the price it was read from, so the live
     record can be told per league, group and procedure."""
@@ -476,7 +476,8 @@ def log_fields(e):
                 tier=meta.tier if meta else None, group=slg.group_of(e["league"]) if meta else None,
                 basis=e.get("basis"), price_kind=e.get("price_kind"),
                 freeze_at=e["freeze_at"], time_confirmed=e["time_confirmed"], fixture_source=e["fixture_source"],
-                kickoff_sources=e.get("kickoff_sources"), **{k: e.get(k) for k in SCORE_KEYS})
+                kickoff_sources=e.get("kickoff_sources"), **{k: e.get(k) for k in SCORE_KEYS},
+                **(stamp or {}))
 
 
 # What a frozen pick shows on its card: the line that was logged (a pick
@@ -641,6 +642,8 @@ _PROBLEM_LINES = (
      lambda m: "no rows parsed (format change?)"),
     (re.compile(r"^ {3}(?P<what>.+?): \d+ matches, FEWER than the \d+ on file; kept what is on file$"),
      lambda m: "fewer matches than on file"),
+    (re.compile(r"^ {3}(?P<what>.+?): \d+ of \d+ '(?P<col>\w+)' cells unreadable; kept what is on file$"),
+     lambda m: f"too many unreadable '{m['col']}' cells"),
     (re.compile(r"^ {3}(?P<code>[A-Z0-9]+): no fixtures while the file holds rows of .+ \(a renamed league\?\); "
                 r"kept what is on file$"), lambda m: "no fixtures for it in the file (a renamed league?)"),
 )
@@ -867,7 +870,12 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
     off_ids = {o["match_id"] for o in sched.off}
     # Two meetings of a pairing both listed to play are two matches (soccer_log).
     listed = {e["match_id"] for e in entries}
-    logged = sum(sl.log_pick(history, log_fields(e), now, off=off_ids, listed=listed) for e in entries if e["pick"])
+    # G1-13: the engine's code and the results its data runs through, logged
+    # with each pick (never shown), so a change can be graded before and after.
+    stamp_of = {"code": sl.code_stamp(),
+                "data_through": max(matches.loc[matches["result"].notna(), "date"].astype(str), default=None)}
+    logged = sum(sl.log_pick(history, log_fields(e, stamp_of), now, off=off_ids, listed=listed)
+                 for e in entries if e["pick"])
     stats = {}
     graded = sl.grade(history, matches, now, provisional=sched.provisional, disputed=sched.disputed, stats=stats,
                       feed_status=sched.status)

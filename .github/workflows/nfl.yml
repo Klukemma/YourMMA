@@ -54,6 +54,10 @@ on:
         description: "predict only: buy today's prices even if every game has one on file (3 credits)"
         type: boolean
         default: false
+      refresh_lines:
+        description: "predict only: buy today's lines alone (3 credits), the TD prices left to their rules - the dispatcher's kickoff-window runs"
+        type: boolean
+        default: false
       full:
         description: "sync / ncaa-sync only: rebuild every season (NFL since 1999, college since 2004), not just this one"
         type: boolean
@@ -73,6 +77,8 @@ on:
 
 permissions:
   contents: write
+  issues: write     # F1-15: the failure alert's issue
+  actions: read     # F1-15: which step failed
 
 # ITS OWN QUEUE. GitHub keeps one running and one pending run per group and
 # a newly queued run cancels the pending one, so sharing the MMA runner's
@@ -157,6 +163,8 @@ jobs:
             # a game has none.
             if [ "${{ inputs.refresh_odds }}" = "true" ] || [ "${{ github.event.schedule }}" = "17 12 * 9-12,1-2 THU" ] || [ "${{ github.event.schedule }}" = "17 6 * 9-12,1-2 SUN" ]; then
               export ODDS_REFRESH=1
+            elif [ "${{ inputs.refresh_lines }}" = "true" ]; then
+              export ODDS_REFRESH=lines
             fi
             # The same-game tickets' history (nfl_sgp_backtest.py, ~30 s),
             # replayed only when a final game's box score is on file that
@@ -210,6 +218,14 @@ jobs:
         continue-on-error: true
         run: python -m pytest nfl/engine/tests -q -m snapshot
 
+      - name: Clear the failure alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=""
+          if [ "${{ inputs.mode || 'predict' }}" = "predict" ]; then STATUS="--status nfl/app/data/runner.json"; fi
+          python scripts/runner_alert.py ok --workflow "NFL ${{ inputs.mode || 'predict' }}" $STATUS
+
       - name: Commit
         run: |
           PATHS="nfl/data/ nfl/app/data/ nfl/app/yournfl.html"
@@ -243,3 +259,15 @@ jobs:
           if [ "$pushed" != 1 ]; then
             git push || { echo "::error::push failed after 3 rebases"; exit 1; }
           fi
+
+      # F1-15: the owner hears of a failed run within the hour - one issue
+      # per runner, at most a comment a day - and the app says its last
+      # update failed. The next success closes the issue and clears it.
+      - name: Tell the owner the run failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=""
+          if [ "${{ inputs.mode || 'predict' }}" = "predict" ]; then STATUS="--status nfl/app/data/runner.json --commit"; fi
+          python scripts/runner_alert.py failed --workflow "NFL ${{ inputs.mode || 'predict' }}" $STATUS

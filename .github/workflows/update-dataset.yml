@@ -53,6 +53,8 @@ on:
 
 permissions:
   contents: write
+  issues: write     # F1-15: the failure alert's issue
+  actions: read     # F1-15: which step failed
 
 # ONE RUN AT A TIME PER BRANCH. Every mode regenerates app/data/*.json, so two
 # runs in flight each produce their own version of the same generated files
@@ -404,6 +406,15 @@ jobs:
       # once did that job in CI. Worse, a line is only available while the
       # market is open - once a fight starts the bookmakers pull it - so an
       # uncommitted price is not merely re-bought, it is gone.
+      - name: Clear the failure alert
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=""
+          if true; then STATUS="--status app/data/runner.json"; fi
+          python scripts/runner_alert.py ok --workflow "MMA ${{ inputs.mode || 'sync' }}" $STATUS
+
       - name: Commit the app data
         if: ${{ !inputs.dry_run }}
         run: |
@@ -488,3 +499,15 @@ jobs:
           name: sync-log
           path: sync.log
           if-no-files-found: ignore
+
+      # F1-15: the owner hears of a failed run within the hour - one issue
+      # per runner, at most a comment a day - and the app says its last
+      # update failed. The next success closes the issue and clears it.
+      - name: Tell the owner the run failed
+        if: failure() && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=""
+          if true; then STATUS="--status app/data/runner.json --commit"; fi
+          python scripts/runner_alert.py failed --workflow "MMA ${{ inputs.mode || 'sync' }}" $STATUS

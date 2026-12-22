@@ -500,3 +500,15 @@ def test_a_respelling_needs_both_opponents_and_both_initials():
 def test_brothers_are_never_matched_by_surname():
     cache = _cache_with(("Said Nurmagomedov", "Sharabutdin Nurmagomedov", "2026-10-24"))
     assert oc.find(cache, "Saidyokub Nurmagomedov", "Shamil Nurmagomedov", "2026-10-24") is None
+
+
+def test_each_logged_call_keeps_its_own_cost_when_the_api_says_it():
+    """F1-03: the call's own cost (x-requests-last) beside the credits left,
+    so the MMA card's spend is read, not inferred from the counter's gaps."""
+    import odds_cache as _oc
+    cache = {"fetches": []}
+    _oc.record_fetch(cache, 200, 12, "406", now="2026-12-12T17:04:13Z", used="1")
+    _oc.record_fetch(cache, 200, 12, "405", now="2026-12-13T17:04:13Z")
+    assert cache["fetches"][0] == {"at": "2026-12-12T17:04:13Z", "status": 200, "events": 12,
+                                   "credits_remaining": "406", "credits_used": "1"}
+    assert "credits_used" not in cache["fetches"][1]

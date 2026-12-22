@@ -3,6 +3,7 @@ season it is never one match, the record is told per league, and the file
 stays small enough to commit on every run."""
 
 import json
+from pathlib import Path
 
 import pandas as pd
 
@@ -171,3 +172,18 @@ def test_the_log_is_written_one_pick_a_line_and_settled_picks_move_to_monthly_fi
     old = tmp_path / "old.json"
     old.write_text(json.dumps(log, indent=1, sort_keys=True))
     assert sl.load(old) == back
+
+
+def test_each_pick_carries_the_code_stamp_and_an_edit_changes_it(tmp_path):
+    """G1-13: the stamp is the engine's Python, by name and content; any
+    edit moves it, nothing else does, and log_pick keeps it with the pick."""
+    import shutil
+    import soccer_log as slog
+    for f in sorted(Path(slog.__file__).resolve().parent.glob("*.py"))[:3]:
+        shutil.copy(f, tmp_path / f.name)
+    before = slog.code_stamp(tmp_path)
+    assert before == slog.code_stamp(tmp_path) and len(before) == 16
+    first = sorted(tmp_path.glob("*.py"))[0]
+    first.write_text(first.read_text() + "\n# an edit\n")
+    assert slog.code_stamp(tmp_path) != before
+    assert "code" in slog.FIELDS and "data_through" in slog.FIELDS

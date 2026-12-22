@@ -1,0 +1,78 @@
+# Library canary (F1-17): once a month, the newest version of every library
+# the engines use, and every suite run against them. A library release that
+# breaks a test is found on a quiet weekday, not on a game day: when anything
+# fails, the F1-15 alert opens the issue "Runner failing: Library canary";
+# the next clean month closes it. Nothing is committed and no app is told -
+# the game-day runs still install what they install.
+#
+# The requirements' version floors are dropped here on purpose: pinning the
+# game-day installs is G1-15's job; this run is what the newest would do.
+name: Library canary
+
+on:
+  schedule:
+    - cron: "41 7 3 * *"     # the 3rd of each month, 07:41 UTC - no game day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write     # the alert's issue
+  actions: read     # which suite failed
+
+concurrency:
+  group: library-canary
+  cancel-in-progress: false
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the newest versions
+        run: |
+          sed -E 's/[[:space:]]*#.*$//; s/[<>=!~].*$//' engine/requirements.txt | grep -v '^[[:space:]]*$' > newest.txt
+          pip install --upgrade -r newest.txt pytest
+          pip freeze | tee installed.txt
+
+      # Every suite runs whatever the one before it did, so one breakage
+      # does not hide another; the job fails if any did.
+      - name: MMA tests
+        if: always()
+        run: python -m pytest engine/tests -q -m "not snapshot"
+      - name: NFL tests
+        if: always()
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python -m pytest nfl/engine/tests -q -m "not snapshot"
+      - name: Soccer tests
+        if: always()
+        run: python -m pytest soccer/engine/tests -q -m "not snapshot"
+      - name: Same-day parlays tests
+        if: always()
+        run: python -m pytest parlays/engine/tests -q
+
+      - name: Clear the failure alert
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/runner_alert.py ok --workflow "Library canary"
+
+      - name: Tell the owner the newest libraries break a suite
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/runner_alert.py failed --workflow "Library canary"
+
+      - name: Keep the installed versions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: installed-versions
+          path: installed.txt
+          if-no-files-found: ignore

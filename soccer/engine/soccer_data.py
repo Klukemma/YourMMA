@@ -615,13 +615,17 @@ def _record(league, season, day, clock, home, away, row, sources=None):
                 break
         if column == "result":
             rec[column] = value if value in ("H", "D", "A") else None
+        elif column in INTEGER and value is not None and _number(value) is None:
+            rec[column] = value     # unreadable text: frame() blanks and counts it (E1-01)
         else:
             rec[column] = _number(value) if value is not None else None
     # The result is read from the goals: a file whose FTR is missing, or a
     # row with a result but a goal count missing, would otherwise grade a
     # pick against nothing or crash the table.
-    hg, ag = rec["hg"], rec["ag"]
-    rec["result"] = None if hg is None or ag is None else "H" if hg > ag else "A" if hg < ag else "D"
+    hg, ag = (_number(rec["hg"]) if rec["hg"] is not None else None,
+              _number(rec["ag"]) if rec["ag"] is not None else None)
+    rec["result"] = (None if hg is None or ag is None or hg % 1 or ag % 1
+                     else "H" if hg > ag else "A" if hg < ag else "D")
     return rec
 
 
@@ -724,10 +728,32 @@ def looks_right(body, required=REQUIRED):
     return all(col in cells for col in required)
 
 
-def frame(rows, columns=COLUMNS):
+# A count the site garbles (HS=12.5, HS=x) is that one cell blanked, never
+# the whole run: one such cell stopped ten runs in a row, every Friday price
+# slot among them (E1-01). The cells blanked are counted, by column, so the
+# run says so; a column that loses more than BLANK_SHARE of a season is
+# not believed and the season on file is kept (store_season).
+BLANKED = Counter()
+BLANK_SHARE = 0.05
+
+
+def whole(values, column=None, blanked=None):
+    """A column as whole numbers (Int64): anything that is not one - text, a
+    fraction - blank, and counted in `blanked` (default BLANKED) by column."""
+    num = pd.to_numeric(values, errors="coerce")
+    bad = num.notna() & (num % 1 != 0)
+    num = num.mask(bad)
+    lost = int(bad.sum() + (pd.Series(values).notna() & (pd.Series(values).astype(str).str.strip() != "")
+                            & pd.to_numeric(values, errors="coerce").isna()).sum())
+    if lost:
+        (BLANKED if blanked is None else blanked)[column] += lost
+    return num.astype("Int64")
+
+
+def frame(rows, columns=COLUMNS, blanked=None):
     df = pd.DataFrame(rows, columns=columns)
     for c in INTEGER:
-        df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
+        df[c] = whole(df[c], c, blanked)
     df["kickoff"] = pd.to_datetime(df["kickoff"])
     return df
 
@@ -908,12 +934,23 @@ def store_season(root, league, season, rows, log=print, problems=None):
     fewer matches than are on file is kept as it is (a truncated download
     must not cost history) and reported; to take a shorter season on
     purpose, delete its file and sync. -> "written" | "unchanged" | "kept"."""
-    new = rows if isinstance(rows, pd.DataFrame) else frame(rows)
+    blanked = Counter()
+    new = rows if isinstance(rows, pd.DataFrame) else frame(rows, blanked=blanked)
+    BLANKED.update(blanked)
     new = order(new.drop_duplicates("match_id", keep="last"))
     path = season_path(root, league, season)
     body, old = _csv(new), _on_file(path)
     if old == body:
         return "unchanged"
+    worst = max(blanked.items(), key=lambda kv: kv[1], default=(None, 0))
+    if old is not None and len(new) and worst[1] > BLANK_SHARE * len(new):
+        if problems is not None:
+            problems.append(f"{league} {season}")
+        log(f"   {league} {season}: {worst[1]} of {len(new)} '{worst[0]}' cells unreadable; kept what is on file")
+        return "kept"
+    if blanked:
+        log(f"   {league} {season}: blanked unreadable cells - "
+            + ", ".join(f"{c} {n}" for c, n in sorted(blanked.items())))
     if old is not None:
         on_file = len(pd.read_csv(io.BytesIO(old), usecols=["match_id"]))
         if len(new) < on_file:
@@ -1164,6 +1201,7 @@ def sync(seasons=None, full=False, today=None, fetch=_fetch, log=print,
     site does not have is skipped, never blanked. -> the leagues synced, as
     loaded."""
     problems = []
+    BLANKED.clear()
     budget = Budget(clock=clock) if clock is not None else Budget()
     sync_fixtures(leagues, fetch=fetch, log=log, path=fixtures_path, problems=problems, budget=budget)
     sync_matches(leagues, seasons=seasons, full=full, today=today, fetch=fetch, log=log,
@@ -1173,6 +1211,8 @@ def sync(seasons=None, full=False, today=None, fetch=_fetch, log=print,
         f"{merged['result'].notna().sum()} with a result")
     if problems:
         log(f"   KEPT ON FILE after a failed or unreadable download: {', '.join(problems)}")
+    if BLANKED:
+        log(f"   unreadable cells blanked: {', '.join(f'{c} {n}' for c, n in sorted(BLANKED.items()))}")
     return merged
 
 
@@ -1203,7 +1243,7 @@ def first_seen(fx, old, stamp):
 
 def _typed(df):
     for c in INTEGER:
-        df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
+        df[c] = whole(df[c], c)
     df["kickoff"] = pd.to_datetime(df["kickoff"])
     df["date"] = df["date"].astype(str)
     return df
@@ -1268,7 +1308,7 @@ def load_fixtures(path=FIXTURES, leagues=None, aliases=True, matches=None):
     df = pd.read_csv(path, low_memory=False)
     for c in INTEGER:
         if c in df:
-            df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
+            df[c] = whole(df[c], c)
     df["kickoff"] = pd.to_datetime(df["kickoff"])
     df["fetched_at"] = pd.to_datetime(df["fetched_at"])
     df["date"] = df["date"].astype(str)

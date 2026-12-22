@@ -365,6 +365,30 @@ const DESK = (() => {
     if (sw && !served()) sw.hidden = true;
     if (!served()) document.querySelectorAll("[data-served-only]").forEach((x) => { x.hidden = true; });
     serviceWorker();
+    if (served()) runnerBar();
+  }
+  // F1-15: when the runner that updates this app failed, say so on screen -
+  // when, and in which step - until a run succeeds and clears the file. No
+  // file, or one that cannot be read, says nothing: it is the runner's
+  // news, not a guess.
+  const runnerLine = (r) => (r && r.failing
+    ? `The last update failed${r.failed_at ? ` on ${clock(r.failed_at)}` : ""}${r.step ? ` (${r.step})` : ""}, so these picks may be out of date.`
+    : "");
+  async function runnerBar() {
+    let r = null;
+    try {
+      const res = await fetch("data/runner.json", { cache: "no-store" });
+      if (res.ok) r = await res.json();
+    } catch (e) { return; }
+    const line = runnerLine(r);
+    const main = document.querySelector("main");
+    if (!line || !main || document.getElementById("desk-runner")) return;
+    const bar = document.createElement("div");
+    bar.id = "desk-runner";
+    bar.className = "fresh";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = `<b>${esc(line)}</b>`;
+    main.insertBefore(bar, main.firstChild);
   }
 
   // Wire a bottom tab bar: tabs are <button id="tab-NAME">, views
@@ -502,7 +526,7 @@ const DESK = (() => {
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine };
 })();
 // desk.js:end
 
@@ -729,7 +753,8 @@ function resultTag(g) {
 
 function qbText(qb) {
   if (!qb) return "—";
-  const src = qb.replaced ? ` (starts for ${qb.replaced}, ruled out)`
+  // A starter listed Doubtful counts as out, like one listed Out (A1-01).
+  const src = qb.replaced ? ` (starts for ${qb.replaced}, ${qb.replaced_why ? `${qb.replaced_why}${/Doubtful/.test(qb.replaced_why) ? ", counted as out" : ""}` : "ruled out"})`
     : qb.source === "last starter" ? " (assumed: last starter)" : qb.source === "projected" ? " (projected)" : "";
   const first = qb.starts === 0 ? " · first start" : qb.change ? " · new starter" : "";
   const hurt = qb.injury_status ? ` · <b>${esc(qb.injury_status)} on the injury report</b>` : "";

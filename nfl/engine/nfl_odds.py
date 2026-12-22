@@ -438,7 +438,10 @@ def refresh(cache, upcoming, api_key=None, refresh_asked=None, log=print, now=No
     `clock` - the wall clock unless a test fixes it), so a line that came
     back after its game's kickoff is in play and is not kept."""
     api_key = (api_key if api_key is not None else os.environ.get("ODDS_API_KEY", "")).strip()
-    refresh_asked = os.environ.get("ODDS_REFRESH") == "1" if refresh_asked is None else refresh_asked
+    # ODDS_REFRESH=lines (the dispatcher's kickoff-window runs, F1-01) asks
+    # for fresh lines alone: 3 credits, the TD prices left to their own rules.
+    refresh_asked = (os.environ.get("ODDS_REFRESH") in ("1", "lines")
+                     if refresh_asked is None else refresh_asked)
     reason = needs_fetch(cache, upcoming, refresh_asked, now)
     if reason is None:
         log("   [odds] every game this week has a fresh price on file; no call made")
@@ -869,7 +872,12 @@ def replay_spend(kickoffs, runs, refresh_runs=()):
     TD - assuming every call is answered, and that no TD call finds the
     books posted, so each game's early retries are all counted: the most the
     rules can spend. The reserve is left out: this is what the rules would
-    spend, to hold against the key."""
+    spend, to hold against the key.
+
+    An early call that finds no book posted costs nothing - the fetch log
+    shows it (round_cost) - so of a game's early calls only the first is
+    counted: the most they can cost, as if the books had posted by then
+    (F1-03). The retries are still replayed, at no charge."""
     line_cost = len(PARAMS["markets"].split(",")) * len(PARAMS["regions"].split(","))
     td_cost = len(TD_PARAMS["markets"].split(",")) * len(TD_PARAMS["regions"].split(","))
     games = pd.DataFrame({"away": [f"A{i}" for i in range(len(kickoffs))],
@@ -888,13 +896,49 @@ def replay_spend(kickoffs, runs, refresh_runs=()):
         window = td_due(cache, upcoming, t in refresh_runs, now)
         early = [g for g in td_early_due(cache, upcoming, now) if g not in window]
         month["td_window"] += td_cost * len(window)
-        month["td_early"] += td_cost * len(early)
+        month["td_early"] += td_cost * sum(1 for g in early
+                                           if not early_tries(td_for_game(cache, *g)))
         for away, home, kickoff in window + early:
             key, tries = game_key(away, home, kickoff), early_tries(td_for_game(cache, away, home, kickoff))
             cache["td"][key] = {"home": home, "away": away, "players": {},
                                 "commence_time": _stamp(kickoff), "seen": _stamp(now)}
             note_early_calls(cache, key, tries + ((away, home, kickoff) in early))
         month["total"] = month["lines"] + month["td_window"] + month["td_early"]
+    return out
+
+
+def round_cost(f):
+    """The credits one logged round cost: a line round its markets x regions;
+    a TD round its calls less the early ones that found nothing posted, which
+    the API does not charge for - the log shows it (2026-12-06: 12 early calls,
+    none posted, the counter unmoved; 2026-12-22: 16 calls, 2 of them early
+    with nothing posted, 14 credits gone)."""
+    if f.get("market") == TD_MARKET:
+        return f.get("calls", 0) - f.get("early", 0) + f.get("early_posted", 0)
+    return len(PARAMS["markets"].split(",")) * len(PARAMS["regions"].split(","))
+
+
+def own_spend(cache):
+    """{month: credits} this cache's own logged rounds cost (round_cost)."""
+    out = {}
+    for f in cache.get("fetches") or []:
+        m = _month(_parse_time(f["at"]).replace(tzinfo=None))
+        out[m] = out.get(m, 0) + round_cost(f)
+    return out
+
+
+def ufc_spend(cache):
+    """{month: credits} the MMA engine's logged card calls cost, read from its
+    own fetch log (engine/data/odds_cache.json): the call's own cost when the
+    log has it (`credits_used`, the API's x-requests-last), else one credit an
+    answered call (h2h, one region). Read, not guessed from the gaps in this
+    key's counter (F1-03)."""
+    out = {}
+    for f in cache.get("fetches") or []:
+        used = _credits(f.get("credits_used"))
+        cost = used if used is not None else (1 if f.get("status") == 200 else 0)
+        m = _month(_parse_time(f["at"]).replace(tzinfo=None))
+        out[m] = out.get(m, 0) + cost
     return out
 
 
@@ -910,7 +954,7 @@ def others_spend(cache):
         left = _credits(f.get("credits_remaining"))
         if left is None:
             continue
-        cost = f.get("calls", 0) if f.get("market") == TD_MARKET else line_cost
+        cost = round_cost(f)
         if before is not None and left <= before[1]:
             gap = before[1] - left - cost
             if gap > 0:
@@ -955,7 +999,59 @@ def runner_runs(start, end, workflow=WORKFLOW):
     return sorted(runs), sorted(refreshed)
 
 
-def budget(games, cache=None, workflow=WORKFLOW):
+UFC_CACHE = nd.NFL.parent / "engine" / "data" / "odds_cache.json"
+
+
+def _load_ufc(path=UFC_CACHE):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {"fetches": []}
+
+
+def this_month(games, now, cache=None, ufc=None, workflow=WORKFLOW):
+    """The key this month, for deciding whether an optional round may run
+    (F1-03): `used` so far and `left`, by the newest credits counter either
+    engine logged this month (a month with no call yet has its whole
+    allowance); `nfl_need`, what this runner's own rules will still spend
+    before the month ends (replay_spend over its remaining slots and this
+    season's schedule - the most, est.); `ufc_need`, the MMA engine's
+    busiest month on file pro rata for the days left; the reserve; and the
+    `surplus` after all of them. Optional rounds run only while the surplus
+    covers them (covers())."""
+    cache = load() if cache is None else cache
+    ufc = _load_ufc() if ufc is None else ufc
+    now = pd.Timestamp(now).tz_localize(None) if pd.Timestamp(now).tzinfo else pd.Timestamp(now)
+    month = _month(now)
+    seen = sorted((f["at"], _credits(f.get("credits_remaining")))
+                  for f in (cache.get("fetches") or []) + (ufc.get("fetches") or [])
+                  if f.get("at", "").startswith(month) and _credits(f.get("credits_remaining")) is not None)
+    left = seen[-1][1] if seen else float(FREE_TIER_CREDITS)
+    end = (now + pd.offsets.MonthBegin(1)).normalize()
+    runs, refreshed = runner_runs(now, end - pd.Timedelta(minutes=1), workflow)
+    runs = [r for r in runs if now < r < end]
+    kickoffs = [k for k in games["kickoff"] if pd.Timestamp(k) > now]
+    nfl_need = sum(m["total"] for m in replay_spend(kickoffs, runs, refreshed).values()) if runs and kickoffs else 0
+    days = pd.Timestamp(end - pd.Timedelta(days=1)).day
+    ufc_need = round(max(ufc_spend(ufc).values(), default=0) * (end - now) / pd.Timedelta(days=days), 1)
+    return {"month": month, "used": FREE_TIER_CREDITS - left, "left": left, "counter_at": seen[-1][0] if seen else None,
+            "nfl_need": nfl_need, "ufc_need": ufc_need, "reserve": TD_RESERVE_CREDITS,
+            "surplus": left - nfl_need - ufc_need - TD_RESERVE_CREDITS}
+
+
+def covers(plan, cost):
+    """Whether an optional round costing `cost` credits may run this month."""
+    return plan["surplus"] >= cost
+
+
+def month_lines(plan):
+    return [f"This month ({plan['month']}): {plan['used']:g} used, {plan['left']:g} left"
+            + (f" (counter at {plan['counter_at']})" if plan["counter_at"] else " (no call yet this month)")
+            + f"; still needed: NFL {plan['nfl_need']:g} + MMA {plan['ufc_need']:g} (est.) + the reserve "
+            f"{plan['reserve']}; surplus {plan['surplus']:.0f} - optional rounds run only while it covers them."]
+
+
+def budget(games, cache=None, workflow=WORKFLOW, ufc=None):
     """The key's monthly estimate: replay_spend over the last full season on
     file (`games`, nfl_data.load_games) at the runner's own slots
     (runner_runs), each month's line, TD-window and early-TD credits; the
@@ -972,7 +1068,10 @@ def budget(games, cache=None, workflow=WORKFLOW):
     runs, refreshed = runner_runs(min(kickoffs) - pd.Timedelta(days=WINDOW_DAYS), max(kickoffs), workflow)
     months = replay_spend(kickoffs, runs, refreshed)
     busiest = max(months, key=lambda m: months[m]["total"])
-    others = others_spend(load() if cache is None else cache)
+    # The other engine's spend: read from its own log, or the counter's gaps
+    # where those say more (a call it did not log).
+    gaps, ufc = others_spend(load() if cache is None else cache), ufc_spend(_load_ufc() if ufc is None else ufc)
+    others = {m: max(gaps.get(m, 0), ufc.get(m, 0)) for m in set(gaps) | set(ufc)}
     others_most = max(others.values(), default=0)
     return {"season": season, "games": len(kickoffs), "runs": len(runs), "refresh_runs": len(refreshed),
             "months": months, "busiest": busiest, "busiest_total": months[busiest]["total"],
@@ -989,11 +1088,11 @@ def budget_lines(b):
         out.append(f"  {month}: lines {m['lines']} + TD window {m['td_window']} + TD early {m['td_early']} "
                    f"= {m['total']}")
     seen = ", ".join(f"{k} {v:g}" for k, v in sorted(b["others"].items())) or "none seen"
-    out.append(f"Other engines on the key, by the credits counter: {seen}.")
+    out.append(f"Other engines on the key (MMA, by its own log or the counter's gaps): {seen}.")
     out.append(f"Busiest month {b['busiest']}: {b['busiest_total']} + the others' most {b['others_most']:g} "
                f"+ the reserve {b['reserve']} = {b['busiest_total'] + b['others_most'] + b['reserve']:g} of "
-               f"{b['free_tier']}; {b['spare']:g} to spare (est.: every call answered, every early retry made as if "
-               "no book posted early, no manual refresh).")
+               f"{b['free_tier']}; {b['spare']:g} to spare (est.: every call answered, a game's first early TD call "
+               "counted as if the books had posted - an empty one is free - no manual refresh).")
     return out
 
 
@@ -1123,4 +1222,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.budget:
         parser.error("nothing asked: --budget prints the monthly estimate (no call is made)")
-    print("\n".join(budget_lines(budget(nd.load_games()))))
+    games = nd.load_games()
+    print("\n".join(budget_lines(budget(games)) + month_lines(this_month(games, pd.Timestamp.now(tz="UTC")))))

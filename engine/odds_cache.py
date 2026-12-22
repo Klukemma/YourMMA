@@ -403,11 +403,15 @@ def settled_rows(cache, before=None):
     return sorted(rows, key=lambda r: (r["date"], r["fighter_a"]))
 
 
-def record_fetch(cache, status, events, remaining, now=None):
-    """Keep a log of every call, so the spend is visible rather than inferred."""
+def record_fetch(cache, status, events, remaining, now=None, used=None):
+    """Keep a log of every call, so the spend is visible rather than inferred:
+    the credits left after it and, when the API says, what the call itself
+    cost (`credits_used`, its x-requests-last header; F1-03)."""
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    cache["fetches"].append({"at": now, "status": status, "events": events,
-                             "credits_remaining": remaining})
+    entry = {"at": now, "status": status, "events": events, "credits_remaining": remaining}
+    if used is not None:
+        entry["credits_used"] = used
+    cache["fetches"].append(entry)
     cache["fetches"] = cache["fetches"][-200:]
     return cache
 

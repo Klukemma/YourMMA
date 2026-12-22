@@ -172,6 +172,10 @@ def _grid_rows(h):
     return [r for r in h["grid"]["rows"] if not r.get("off_grid")]
 
 
+# F1-17: this checks numbers stored in sgp2_backtest.json still reproduce,
+# and the run's own replay rewrites that file - the class of test that
+# blocked every game-day run in December 2026. Reported, never a gate.
+@pytest.mark.snapshot
 def test_the_shipped_constants_are_what_the_objective_gives_on_file():
     """The shipped pair is the one the history on file reproduces: by
     nfl_sgp2.PAIR_TEST's objective between it and the pair it replaced, on
