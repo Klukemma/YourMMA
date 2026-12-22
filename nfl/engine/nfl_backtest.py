@@ -69,6 +69,51 @@ def log_loss(p, y):
     return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
 
+# A1-19: the one copy of the interval helpers every NFL test uses.
+LEVEL = 0.95
+
+
+def paired_diff(d, groups):
+    """The mean of per-row differences `d`, its standard error, and its
+    standard error clustered by `groups` (rows of one game, or one week,
+    share an outcome), with the G/(G-1) small-sample factor: {rows, games,
+    diff, se, se_game}. A single row or group gives None for that SE."""
+    d = np.asarray(d, float)
+    n = len(d)
+    mean = float(d.mean())
+    se = float(d.std(ddof=1) / math.sqrt(n)) if n > 1 else None
+    g = pd.Series(d - mean).groupby(np.asarray(groups)).sum()
+    G = len(g)
+    se_c = float(math.sqrt((g ** 2).sum() * G / (G - 1)) / n) if G > 1 else None
+    return {"rows": n, "games": G, "diff": mean, "se": se, "se_game": se_c}
+
+
+def wilson(wins, n, z=None):
+    """The Wilson score interval (lo, hi) of wins out of n, at LEVEL unless
+    `z` is given; (None, None) for n = 0."""
+    if n == 0:
+        return None, None
+    z = norm.ppf(0.5 + LEVEL / 2) if z is None else z
+    p = wins / n
+    centre = p + z * z / (2 * n)
+    margin = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (centre - margin) / (1 + z * z / n), (centre + margin) / (1 + z * z / n)
+
+
+def wilson_lower(wins, n, z):
+    return wilson(wins, n, z)[0]
+
+
+def tie_word(lo, hi):
+    """The reading of an interval of "pick minus market" log loss, chosen by
+    code: a tie when it holds zero."""
+    if lo is None or hi is None:
+        return None
+    if lo <= 0 <= hi:
+        return "a tie"
+    return "the pick was closer" if hi < 0 else "the market was closer"
+
+
 def brier(p, y):
     return float(np.mean((np.asarray(p, float) - np.asarray(y, float)) ** 2))
 
@@ -120,9 +165,35 @@ def winner_report(frame, p, label="model", periods=(DEV, CONFIRM)):
             "market_brier": brier(mkt[sel], y[sel]),
             "market_accuracy": float(((mkt[sel] > 0.5) == (y[sel] == 1)).mean()),
             "roi": flat_roi(frame[has_ml], p[has_ml], y[has_ml]),
+            # A1-19: this minus the market's log loss, game by game, with
+            # its interval clustered by week, and the word for it; and how
+            # often it backed the closing favourite.
+            "vs_market": vs_market(frame[sel], p[sel], mkt[sel], y[sel]),
+            "same_side_as_market": float(((p[sel] > 0.5) == (mkt[sel] > 0.5)).mean()),
         }
         report[f"{lo}-{hi}"] = row
     return {label: report}
+
+
+def _each_ll(p, y):
+    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
+    y = np.asarray(y, float)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def vs_market(frame, p, mkt, y):
+    """A1-19: {diff, se_week, lo, hi, level, word, games, weeks} of this
+    probability's log loss minus the market's, game by game."""
+    if not len(frame):
+        return None
+    d = _each_ll(p, y) - _each_ll(mkt, y)
+    weeks = frame["season"].astype(str).to_numpy() + "-" + frame["week"].astype(str).to_numpy()
+    r = paired_diff(d, weeks)
+    z = norm.ppf(0.5 + LEVEL / 2)
+    lo = None if r["se_game"] is None else r["diff"] - z * r["se_game"]
+    hi = None if r["se_game"] is None else r["diff"] + z * r["se_game"]
+    return {"diff": r["diff"], "se_week": r["se_game"], "lo": lo, "hi": hi, "level": LEVEL,
+            "word": tie_word(lo, hi), "games": r["rows"], "weeks": r["games"]}
 
 
 def flat_roi(frame, p, y, min_edge=0.0):
@@ -207,9 +278,12 @@ def tier_report(frame, p, periods=(DEV, CONFIRM)):
         rows = {}
         for name, _floor in TIERS:
             m = sel & (pick_p.map(tier_of) == name)
+            ci_lo, ci_hi = wilson(int(correct[m].sum()), int(m.sum()))
             rows[name] = {"picks": int(m.sum()),
                           "hit_rate": float(correct[m].mean()) if m.any() else None,
-                          "mean_prob": float(pick_p[m].mean()) if m.any() else None}
+                          "mean_prob": float(pick_p[m].mean()) if m.any() else None,
+                          # A1-19: the hit rate's Wilson interval at LEVEL.
+                          "lo": ci_lo, "hi": ci_hi, "level": LEVEL}
         out[f"{lo}-{hi}"] = rows
     return out
 

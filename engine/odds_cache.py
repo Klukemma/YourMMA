@@ -54,6 +54,25 @@ def fight_key(fighter_a, fighter_b, date):
     return f"{str(date)[:10]}|{a}|{b}"
 
 
+HISTORY = ENGINE / "data" / "odds_history"    # F1-04: every paid answer, one file a day
+
+
+def keep_history(payload, seen=None, root=None, log=print):
+    """F1-04: append one paid answer, one row per book and fighter
+    (shared/odds_history.py), with the time it was seen. The cache keeps a
+    fight's first and latest price; this keeps every price between. Never
+    stops the run: returns the rows kept, 0 on any error (said in the log)."""
+    import sys
+    sys.path.insert(0, str(ENGINE.parent / "shared"))
+    try:
+        import odds_history as oh
+        stamp = oh._stamp(seen)
+        return oh.append(root or HISTORY, stamp[:4], "lines", oh.LINE_FIELDS, oh.line_rows(payload, stamp), stamp)
+    except Exception as err:      # the history is kept beside the run, never in its way
+        log(f"       [Odds] history not kept: {str(err)[:160]}")
+        return 0
+
+
 def empty():
     return {"schema": SCHEMA, "fights": {}, "fetches": []}
 
@@ -372,6 +391,89 @@ def decide(fights, cache, refresh=False, now=None):
     return False, f"every fight on the card is already priced ({len(fights)})"
 
 
+# F1-10: beside the best-price pair, the median book's pair, when that line
+# was seen and how long before the card's first bout - so the 2026 record,
+# whose best pair has almost no margin and was taken whenever a run last
+# fetched, can be judged honestly. Rows written before these were kept have
+# them empty: NEAR_CLOSE_SINCE.
+NEAR_CLOSE_FIELDS = ("median_a", "median_b", "books_median", "seen_at", "first_bout", "minutes_before_first")
+NEAR_CLOSE_SINCE = "2026-12-22"
+NEAR_CLOSE_HOURS = 3
+
+
+def _median_american(offers):
+    """The median book's price of one side's offers, as predict_card's
+    median_price takes it (the median of the decimal prices, the mean of the
+    two middle ones for an even count, written back as American): (price,
+    books), or (None, 0)."""
+    decimals = []
+    for offer in offers or []:
+        try:
+            a = float(offer.get("odds"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if a != a or a in (float("inf"), float("-inf")) or a == 0:
+            continue
+        decimals.append(1.0 + (a / 100.0 if a > 0 else 100.0 / -a))
+    if not decimals:
+        return None, 0
+    decimals.sort()
+    n, mid = len(decimals), len(decimals) // 2
+    dec = decimals[mid] if n % 2 else (decimals[mid - 1] + decimals[mid]) / 2.0
+    if dec <= 1.0:
+        return None, 0
+    return int(round((dec - 1.0) * 100.0) if dec >= 2.0 else round(-100.0 / (dec - 1.0))), n
+
+
+def _first_bouts(cache):
+    """{date: the earliest commence_time the cache holds for that day's
+    bouts} - the card's first bout as far as the feed lists it."""
+    out = {}
+    for entry in cache["fights"].values():
+        t = entry.get("commence_time")
+        if t and entry.get("date") and (entry["date"] not in out or t < out[entry["date"]]):
+            out[entry["date"]] = t
+    return out
+
+
+def _minutes(earlier, later):
+    try:
+        a = datetime.strptime(earlier, "%Y-%m-%dT%H:%M:%SZ")
+        b = datetime.strptime(later, "%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError):
+        return None
+    return round((b - a).total_seconds() / 60)
+
+
+def near_close(csv_path=ODDS_CSV):
+    """F1-10's report on the rows that carry it: how many bouts had a line
+    seen within NEAR_CLOSE_HOURS of the card's first bout, and the margin of
+    the median pair beside the best pair's (1/a + 1/b - 1, decimal)."""
+    import pandas as pd
+    try:
+        t = pd.read_csv(csv_path)
+    except (OSError, ValueError):
+        return None
+    if "minutes_before_first" not in t.columns:
+        return {"rows": 0, "reason": f"no row carries it yet (kept from {NEAR_CLOSE_SINCE})"}
+    t = t[t["seen_at"].notna()]
+    if not len(t):
+        return {"rows": 0, "reason": f"no row carries it yet (kept from {NEAR_CLOSE_SINCE})"}
+
+    def margin(a, b):
+        da = 1 + (a / 100 if a > 0 else 100 / -a)
+        db = 1 + (b / 100 if b > 0 else 100 / -b)
+        return 1 / da + 1 / db - 1
+    m = t.dropna(subset=["median_a", "median_b"])
+    near = t["minutes_before_first"].between(0, NEAR_CLOSE_HOURS * 60)
+    return {"rows": int(len(t)), "cards": int(t["date"].nunique()),
+            "within_hours": NEAR_CLOSE_HOURS, "near": int(near.sum()), "share_near": float(near.mean()),
+            "after_first_bout": int((t["minutes_before_first"] < 0).sum()),
+            "margin_median_pair": float(pd.Series([margin(a, b) for a, b in zip(m["median_a"], m["median_b"])]).median())
+            if len(m) else None,
+            "margin_best_pair": float(pd.Series([margin(a, b) for a, b in zip(t["odds_a"], t["odds_b"])]).median())}
+
+
 def settled_rows(cache, before=None):
     """Cached fights that have already happened, as odds.csv rows.
 
@@ -382,7 +484,7 @@ def settled_rows(cache, before=None):
     if isinstance(before, str):
         before = datetime.strptime(before[:10], "%Y-%m-%d").replace(
             tzinfo=timezone.utc)
-    rows = []
+    rows, first = [], _first_bouts(cache)
     for entry in cache["fights"].values():
         try:
             when = datetime.strptime(entry["date"], "%Y-%m-%d").replace(
@@ -395,11 +497,26 @@ def settled_rows(cache, before=None):
         # The last line seen before the fight: the nearest the cache has to
         # the close, and the price the graded (newest) pick was made against.
         a, b = _served(entry)
+        served = _entry_odds(entry)
+        side_a = served.get(entry["fighter_a"].lower()) or {}
+        side_b = served.get(entry["fighter_b"].lower()) or {}
+        median_a, books_a = _median_american(side_a.get("odds"))
+        median_b, books_b = _median_american(side_b.get("odds"))
+        both = median_a is not None and median_b is not None
+        seen = side_a.get("cached_at") or side_b.get("cached_at")
         rows.append({"date": entry["date"],
                      "fighter_a": entry["fighter_a"],
                      "fighter_b": entry["fighter_b"],
                      "odds_a": a,
-                     "odds_b": b})
+                     "odds_b": b,
+                     # F1-10: the typical book's pair (both sides or
+                     # neither) and when the served line was seen.
+                     "median_a": median_a if both else None,
+                     "median_b": median_b if both else None,
+                     "books_median": min(books_a, books_b) if both else None,
+                     "seen_at": seen,
+                     "first_bout": first.get(entry["date"]),
+                     "minutes_before_first": _minutes(seen, first.get(entry["date"]))})
     return sorted(rows, key=lambda r: (r["date"], r["fighter_a"]))
 
 
@@ -579,12 +696,30 @@ def flush_settled(cache, csv_path=ODDS_CSV, before=None):
         existing = pd.DataFrame(
             columns=["date", "fighter_a", "fighter_b", "odds_a", "odds_b"])
         seen = set()
+    for c in NEAR_CLOSE_FIELDS:
+        if c not in existing.columns:
+            existing[c] = pd.Series([None] * len(existing), dtype=object)
+
+    # F1-10: a row already written whose bout the cache still holds at the
+    # SAME best pair gets the near-close fields beside it; its pair is never
+    # touched, and a row the cache priced differently is left as it is.
+    by_key = {fight_key(r["fighter_a"], r["fighter_b"], r["date"]): r for r in rows}
+    filled = 0
+    for i, r in enumerate(existing.itertuples(index=False)):
+        k = fight_key(r.fighter_a, r.fighter_b, r.date)
+        new = by_key.get(k)
+        if (new is None or pd.notna(existing.at[i, "seen_at"]) or new["seen_at"] is None
+                or new["odds_a"] != r.odds_a or new["odds_b"] != r.odds_b):
+            continue
+        for c in NEAR_CLOSE_FIELDS:
+            existing.at[i, c] = new[c]
+        filled += 1
 
     fresh = [r for r in rows
              if fight_key(r["fighter_a"], r["fighter_b"], r["date"]) not in seen]
-    if not fresh:
+    if not fresh and not filled:
         return 0
 
-    combined = pd.concat([existing, pd.DataFrame(fresh)], ignore_index=True)
+    combined = pd.concat([existing, pd.DataFrame(fresh)], ignore_index=True) if fresh else existing
     combined.to_csv(csv_path, index=False)
     return len(fresh)

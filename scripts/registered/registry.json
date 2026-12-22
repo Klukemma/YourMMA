@@ -1,0 +1,3590 @@
+{
+ "note": "    python scripts/test_registry.py      writes scripts/registered/registry.json",
+ "yardstick_quantile": 0.75,
+ "arms": [
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "primary.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.004462290836429924,
+   "lo": -0.008245133561730402,
+   "hi": -0.0008424129307630279,
+   "alpha": 0.016666666666666666,
+   "se": 0.0015461117574025855,
+   "mde": 0.005002600799990437,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "primary.arms.P",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.0017966444213464556,
+   "lo": -0.00254911207642718,
+   "hi": -0.0010489304026838667,
+   "alpha": 0.016666666666666666,
+   "se": 0.00031332379535053793,
+   "mde": 0.0010137907960223239,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "primary.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.004664204234840224,
+   "lo": -0.008662905509570032,
+   "hi": -0.0008133771796066383,
+   "alpha": 0.016666666666666666,
+   "se": 0.0016394307776862766,
+   "mde": 0.005304543918455424,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "gate_ii_opening.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 2239,
+   "effect": -0.003423752826272905,
+   "lo": -0.00749930100006195,
+   "hi": 0.0005289661769460812,
+   "alpha": 0.016666666666666666,
+   "se": 0.0016767616789449646,
+   "mde": 0.005425331821145468,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "gate_ii_opening.arms.P",
+   "kind": "UFC win log loss, blend",
+   "n": 2239,
+   "effect": -0.0012662689069189786,
+   "lo": -0.0021858508865370612,
+   "hi": -0.00038780053836045837,
+   "alpha": 0.016666666666666666,
+   "se": 0.0003755358228822387,
+   "mde": 0.0012150840965932707,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "gate_ii_opening.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 2239,
+   "effect": -0.003239514517421785,
+   "lo": -0.007616060249070805,
+   "hi": 0.0010162529317149557,
+   "alpha": 0.016666666666666666,
+   "se": 0.0018029210566940003,
+   "mde": 0.005833533234162267,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.all_priced_years.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 5694,
+   "effect": -0.0039953037358743575,
+   "lo": -0.007849707218227262,
+   "hi": 0.00016240632377482076,
+   "alpha": 0.016666666666666666,
+   "se": 0.0016733878754134617,
+   "mde": 0.005414415538952477,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.all_priced_years.arms.P",
+   "kind": "UFC win log loss, blend",
+   "n": 5694,
+   "effect": -0.001390551993809888,
+   "lo": -0.0019113624382946118,
+   "hi": -0.0008465167872421501,
+   "alpha": 0.016666666666666666,
+   "se": 0.00022240071765292012,
+   "mde": 0.0007195999918647828,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.all_priced_years.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 5694,
+   "effect": -0.003924583448826043,
+   "lo": -0.007820497199148391,
+   "hi": 0.00028368722701626475,
+   "alpha": 0.016666666666666666,
+   "se": 0.0016926175456407446,
+   "mde": 0.00547663507981165,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2020+.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.005346103048107791,
+   "lo": -0.009466290960582527,
+   "hi": -0.0007097077946369406,
+   "alpha": 0.016666666666666666,
+   "se": 0.0018288757421030517,
+   "mde": 0.005917512241093143,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2020+.arms.P",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.0019367539185847734,
+   "lo": -0.002891629265321486,
+   "hi": -0.0008841244085066068,
+   "alpha": 0.016666666666666666,
+   "se": 0.00041928191227158003,
+   "mde": 0.001356628988628257,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2020+.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.005468680340864493,
+   "lo": -0.009923501337596594,
+   "hi": -0.0004620492985332147,
+   "alpha": 0.016666666666666666,
+   "se": 0.0019760927054983213,
+   "mde": 0.006393847599987625,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2023+.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 939,
+   "effect": -0.007636372131812799,
+   "lo": -0.014665595723790456,
+   "hi": -0.0001667731184143877,
+   "alpha": 0.016666666666666666,
+   "se": 0.0030281839902064414,
+   "mde": 0.00979799524801133,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2023+.arms.P",
+   "kind": "UFC win log loss, blend",
+   "n": 939,
+   "effect": -0.002677595238593936,
+   "lo": -0.00433028941063602,
+   "hi": -0.0008771042328851728,
+   "alpha": 0.016666666666666666,
+   "se": 0.0007212227058082603,
+   "mde": 0.002333588932218567,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2023+.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 939,
+   "effect": -0.008023811226612707,
+   "lo": -0.015558355500284123,
+   "hi": 0.0003413412493460099,
+   "alpha": 0.016666666666666666,
+   "se": 0.0033207666896010366,
+   "mde": 0.010744676132524934,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.per_quarter_b_primary.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.004487235283330525,
+   "lo": -0.008286013386232628,
+   "hi": -0.0008865624843911843,
+   "alpha": 0.016666666666666666,
+   "se": 0.0015454288508203792,
+   "mde": 0.0050003911867473405,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.per_quarter_b_primary.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.004689710727466748,
+   "lo": -0.008681603431242966,
+   "hi": -0.0008430023521381785,
+   "alpha": 0.016666666666666666,
+   "se": 0.0016371485422932638,
+   "mde": 0.005297159515259349,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2025_opening_only.arms.S",
+   "kind": "UFC win log loss, blend",
+   "n": 217,
+   "effect": -0.005544231806383059,
+   "lo": -0.022192106327698857,
+   "hi": 0.01344350063513379,
+   "alpha": 0.016666666666666666,
+   "se": 0.007442754313452062,
+   "mde": 0.024081783547883977,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2025_opening_only.arms.P",
+   "kind": "UFC win log loss, blend",
+   "n": 217,
+   "effect": -0.002358130502890617,
+   "lo": -0.006686795612170331,
+   "hi": 0.0023346157045028362,
+   "alpha": 0.016666666666666666,
+   "se": 0.0018841870172332047,
+   "mde": 0.006096477460062463,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "secondary.2025_opening_only.arms.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 217,
+   "effect": -0.005736691377037039,
+   "lo": -0.024510991069333726,
+   "hi": 0.015254144397733062,
+   "alpha": 0.016666666666666666,
+   "se": 0.00830523621587814,
+   "mde": 0.026872430882655198,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "post_hoc_vs_market.ship",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": 0.0025563856079546276,
+   "lo": 0.00020047801141001527,
+   "hi": 0.004778547825526896,
+   "alpha": 0.05,
+   "se": 0.0011678964129514912,
+   "mde": 0.0032719613268120565,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "post_hoc_vs_market.S",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.0019059052284752978,
+   "lo": -0.005064510375898927,
+   "hi": 0.001236731674178435,
+   "alpha": 0.05,
+   "se": 0.0016074892446444825,
+   "mde": 0.004503518106071563,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "post_hoc_vs_market.P",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": 0.0007597411866081725,
+   "lo": -0.0013748872840916011,
+   "hi": 0.0028269953650933654,
+   "alpha": 0.05,
+   "se": 0.0010719285360161928,
+   "mde": 0.00300309914137644,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "blend_recalibration",
+   "arm": "post_hoc_vs_market.SP",
+   "kind": "UFC win log loss, blend",
+   "n": 3186,
+   "effect": -0.0021078186268855973,
+   "lo": -0.005304128099442025,
+   "hi": 0.0010599089890134506,
+   "alpha": 0.05,
+   "se": 0.0016235086814487892,
+   "mde": 0.004548397923425003,
+   "better": "lower",
+   "verdict": {
+    "S": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "met",
+     "eligible_to_ship": false
+    },
+    "P": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    },
+    "SP": {
+     "i_primary": "PASS",
+     "ii_opening": "PASS",
+     "iii_parlays": "FAIL",
+     "iv_one_devig": "required at ship",
+     "eligible_to_ship": false
+    }
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": -0.0015885558938837623,
+   "lo": -0.006639669862407175,
+   "hi": 0.0036331811085904067,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0019093741104748172,
+   "mde": 0.006743395279708792,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": -0.0003177847891182462,
+   "lo": -0.0020501024503037577,
+   "hi": 0.0015400681676085153,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0006672907890304373,
+   "mde": 0.0023566914059717763,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.0020812758027419814,
+   "lo": -0.011696683452776687,
+   "hi": 0.00827930595996557,
+   "alpha": 0.0071428571428571435,
+   "se": 0.003712858010253529,
+   "mde": 0.01311281484504178,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -0.0008054622318431399,
+   "lo": -0.003704729640852969,
+   "hi": 0.0019365061352115233,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0010485141439617203,
+   "mde": 0.003703069655291958,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": -0.0016971182952801025,
+   "lo": -0.011038844954647757,
+   "hi": 0.007619110229977857,
+   "alpha": 0.0071428571428571435,
+   "se": 0.003467880210128663,
+   "mde": 0.01224761921264439,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": -0.0002050945040051315,
+   "lo": -0.0027217401378557063,
+   "hi": 0.0025773763789828825,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0009849257926749179,
+   "mde": 0.0034784927190281392,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": -0.005269181404104879,
+   "lo": -0.017336514646200285,
+   "hi": 0.00690068857015197,
+   "alpha": 0.0071428571428571435,
+   "se": 0.004504872937636511,
+   "mde": 0.015909998327039005,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.0023400896844751936,
+   "lo": -0.007542934254060322,
+   "hi": 0.01172142645545084,
+   "alpha": 0.0071428571428571435,
+   "se": 0.003580590402550828,
+   "mde": 0.012645681266269746,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": 0.0003935638740322781,
+   "lo": -0.004301289683051225,
+   "hi": 0.004714558032412091,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0016757398954282206,
+   "mde": 0.005918262135669304,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": 0.0017048247817250358,
+   "lo": -0.012818452879697361,
+   "hi": 0.016438579555545833,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00543788870673655,
+   "mde": 0.01920515881901743,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": 0.0005663806546835952,
+   "lo": -0.004324766187824289,
+   "hi": 0.005696522933904188,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0018626173062017233,
+   "mde": 0.006578262835783991,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": 0.004048161177556053,
+   "lo": -0.014121223201445706,
+   "hi": 0.021191853892555377,
+   "alpha": 0.0071428571428571435,
+   "se": 0.006563501734313521,
+   "mde": 0.02318052097319145,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_debut_test",
+   "arm": "result.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": 0.002153267060787674,
+   "lo": -0.003281184914290379,
+   "hi": 0.007398702111280766,
+   "alpha": 0.0071428571428571435,
+   "se": 0.001985028289322221,
+   "mde": 0.007010585470322072,
+   "better": "lower",
+   "verdict": {
+    "ship": null
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": 0.000745016107504372,
+   "lo": -0.0011968333567199778,
+   "hi": 0.0027102032131322198,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0007261854081418346,
+   "mde": 0.00256469134392908,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": -3.369229329903148e-05,
+   "lo": -0.0007062176040948414,
+   "hi": 0.0007007309489978593,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00026150395344286156,
+   "mde": 0.0009235615564271256,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.0004020219925740679,
+   "lo": -0.005437099720748136,
+   "hi": 0.004122747871855531,
+   "alpha": 0.0071428571428571435,
+   "se": 0.001776850997345861,
+   "mde": 0.00627535932456332,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -0.0004838242236482763,
+   "lo": -0.0017315713040963422,
+   "hi": 0.0008250676645943297,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00047519235608797723,
+   "mde": 0.0016782514612605189,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0015952231267075995,
+   "lo": -0.00147630207293358,
+   "hi": 0.004653175412366719,
+   "alpha": 0.0071428571428571435,
+   "se": 0.001139261696116494,
+   "mde": 0.004023565576698084,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": 0.0004065027210580562,
+   "lo": -0.000479302184902982,
+   "hi": 0.001341682379274336,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00033845918647419047,
+   "mde": 0.0011953467201231522,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0009724572843463941,
+   "lo": -0.0029227435641053555,
+   "hi": 0.005475330746021577,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0015609168001045075,
+   "mde": 0.0055127378778721085,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.0007903094370174915,
+   "lo": -0.002607721715436806,
+   "hi": 0.004113209900565526,
+   "alpha": 0.0071428571428571435,
+   "se": 0.001249192932136964,
+   "mde": 0.004411813104516844,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": 7.454289321291027e-05,
+   "lo": -0.001220305031312794,
+   "hi": 0.001331767506151768,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0004743436116075002,
+   "mde": 0.0016752539242708168,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": -0.0003715221654213691,
+   "lo": -0.0028303870259638597,
+   "hi": 0.0021582335648822042,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0009272151450492703,
+   "mde": 0.0032746742495868876,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": -0.0004036388320549812,
+   "lo": -0.0011071622727777382,
+   "hi": 0.00042397280509587023,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00028458601079538615,
+   "mde": 0.0010050811684000117,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": 0.0005941820733069803,
+   "lo": -0.005753731905615552,
+   "hi": 0.007164088437682857,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0024009840887299193,
+   "mde": 0.008479629362195018,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A1.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": -0.0003202154083352964,
+   "lo": -0.0021196478426979332,
+   "hi": 0.0017240359214635889,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0007144102731424829,
+   "mde": 0.0025231047374401,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": 0.0007747287003360024,
+   "lo": -0.0017809946424568479,
+   "hi": 0.003283143578262511,
+   "alpha": 0.0071428571428571435,
+   "se": 0.000941251307724225,
+   "mde": 0.0033242461970686603,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": 0.00010837312284683881,
+   "lo": -0.000728428488580636,
+   "hi": 0.0009081592098304433,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00030418607158711977,
+   "mde": 0.0010743033060103902,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.0013486512115157632,
+   "lo": -0.006587416899725774,
+   "hi": 0.0037430782964558563,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0019200882142319472,
+   "mde": 0.006781234609521521,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -0.0006447109262082219,
+   "lo": -0.0019358484872326598,
+   "hi": 0.000645546813523782,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00047979371744814387,
+   "mde": 0.001694502230717462,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0013981312266265913,
+   "lo": -0.002162490182866286,
+   "hi": 0.005332939407640699,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0013931458022125986,
+   "mde": 0.004920215883858587,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": 0.00033555661758132005,
+   "lo": -0.0005858648274178581,
+   "hi": 0.0012523064462450933,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00034165361207510363,
+   "mde": 0.0012066285712807664,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.001146109771033215,
+   "lo": -0.003248908354024974,
+   "hi": 0.005540749789977448,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0016336989359101554,
+   "mde": 0.005769784785728673,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.0017780611202617145,
+   "lo": -0.004276987573333961,
+   "hi": 0.00750549593164633,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0021899635286270758,
+   "mde": 0.007734361558932956,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": 0.001120139210367663,
+   "lo": -0.0010666851882980887,
+   "hi": 0.003295379047674024,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0008107595976917464,
+   "mde": 0.002863384610726464,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": 0.0006256876413769004,
+   "lo": -0.0030849821710093547,
+   "hi": 0.004459883529698414,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0014023342961571176,
+   "mde": 0.004952667170567243,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": 0.00036406587854884685,
+   "lo": -0.0007456657495043049,
+   "hi": 0.0016042073287781142,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0004367615992134372,
+   "mde": 0.0015425243750485016,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": 0.00086634234714037,
+   "lo": -0.007984898588973615,
+   "hi": 0.009902763320394681,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0033247088508437392,
+   "mde": 0.011741976519002042,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A2.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": -0.0003488969367309448,
+   "lo": -0.002895466104383165,
+   "hi": 0.002416385816632481,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0009872928717935341,
+   "mde": 0.0034868526051644423,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": 0.0004635730142613048,
+   "lo": -0.0012815925677858336,
+   "hi": 0.002206210949764241,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0006482642216493105,
+   "mde": 0.002289494692680715,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": 5.800380846270551e-05,
+   "lo": -0.0005942594114328344,
+   "hi": 0.000696979833292043,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00023999752271956892,
+   "mde": 0.0008476066334881259,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.0006470403715942675,
+   "lo": -0.004512574100038089,
+   "hi": 0.0033633380582487695,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0014638645896706164,
+   "mde": 0.005169975600885722,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -6.881958651693789e-05,
+   "lo": -0.0011774186099629109,
+   "hi": 0.0009866824231344238,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00040223288517604144,
+   "mde": 0.0014205782535541196,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0018658602077922686,
+   "lo": -0.0013514518027047462,
+   "hi": 0.005370759935010966,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0012494308632881787,
+   "mde": 0.004412653413282524,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": 0.000305584787172509,
+   "lo": -0.0007421804987520641,
+   "hi": 0.001253362332171727,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00037090363994052034,
+   "mde": 0.0013099317944453201,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0004935518163934438,
+   "lo": -0.0026126158109117193,
+   "hi": 0.003517585469892175,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0011393962251191774,
+   "mde": 0.004024040696915071,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.0001499470119244532,
+   "lo": -0.0031075037376796033,
+   "hi": 0.003465147645013519,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0012216326726359663,
+   "mde": 0.004314477688263419,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": -0.0001130368895813175,
+   "lo": -0.0013148196319285924,
+   "hi": 0.0012203430618163416,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00047120064594961353,
+   "mde": 0.0016641538157769347,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": 0.0016445465993641674,
+   "lo": -0.0008515668869189883,
+   "hi": 0.0041724850471494095,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0009338006284403044,
+   "mde": 0.0032979324038532906,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": 0.00045689322750483403,
+   "lo": -0.0003549861909933961,
+   "hi": 0.0012569497207267565,
+   "alpha": 0.0071428571428571435,
+   "se": 0.000299604141661582,
+   "mde": 0.0010581211631488512,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": -0.001039978215937126,
+   "lo": -0.007245971557481987,
+   "hi": 0.00499164320745527,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0022745569727530574,
+   "mde": 0.008033122827708931,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A3.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": -0.0009023025794787642,
+   "lo": -0.0027289076952260135,
+   "hi": 0.0009723642691732666,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0006879407561350009,
+   "mde": 0.002429621530003063,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": 0.0012123866249975454,
+   "lo": -0.0005971497263405434,
+   "hi": 0.003153496221990052,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0006971177029159488,
+   "mde": 0.002462032035238935,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": 7.01931211022674e-05,
+   "lo": -0.0005983568635118596,
+   "hi": 0.0007794307891097259,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00025608393240343695,
+   "mde": 0.0009044195013983762,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.0006366808271992117,
+   "lo": -0.004690100289214639,
+   "hi": 0.0032298395408362104,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0014720478385903159,
+   "mde": 0.005198876632818149,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -0.0001506332133003487,
+   "lo": -0.0012791842131778296,
+   "hi": 0.0008967772952029742,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0004044373447275444,
+   "mde": 0.0014283638111629517,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0011872372230888818,
+   "lo": -0.002079132808093391,
+   "hi": 0.004925097261972121,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0013018484934074345,
+   "mde": 0.004597778369979361,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": 0.00033843122847609626,
+   "lo": -0.0005712262947845274,
+   "hi": 0.0013388435686640765,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00035501711810706575,
+   "mde": 0.0012538248766050717,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.002535399798995637,
+   "lo": -0.0005705958957486822,
+   "hi": 0.0056989918256630705,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0011653034306066561,
+   "mde": 0.004115537971459799,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.0016893147268349812,
+   "lo": -0.002101803641645402,
+   "hi": 0.006131952635449718,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0015303756583084414,
+   "mde": 0.005404874787923071,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": 3.8005968667090644e-05,
+   "lo": -0.0015982772304778412,
+   "hi": 0.001973877163620157,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0006639421848876718,
+   "mde": 0.002344865037715258,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": 0.0006737347054427923,
+   "lo": -0.0018276330343044347,
+   "hi": 0.0034308316780993302,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0009773700028410078,
+   "mde": 0.0034518077036500947,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": -0.00017415957158831654,
+   "lo": -0.0008857353460728345,
+   "hi": 0.0005937680313475571,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00027498943118924886,
+   "mde": 0.0009711886330072055,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": 0.0022904522136151825,
+   "lo": -0.004758818337746107,
+   "hi": 0.010024444976075752,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0027477065830540854,
+   "mde": 0.009704159860837325,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.A4.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": -0.00017490001457426096,
+   "lo": -0.0027308382716801903,
+   "hi": 0.0021953239280921703,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0009156062513512379,
+   "mde": 0.003233674762615481,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": 0.00033444467133699883,
+   "lo": -0.0025439837025386124,
+   "hi": 0.003159818814914275,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0010601431763034765,
+   "mde": 0.003744140266530883,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": -2.005311763993232e-05,
+   "lo": -0.0010319912003230846,
+   "hi": 0.0010084916449493698,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0003792564623618673,
+   "mde": 0.0013394317143297213,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.003993633463248078,
+   "lo": -0.009829209451423739,
+   "hi": 0.0016098042510970742,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0021261241572201003,
+   "mde": 0.00750889808718916,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -0.0008883079787072237,
+   "lo": -0.0024351694045549994,
+   "hi": 0.0006804616232004137,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0005790899954631137,
+   "mde": 0.0020451899502091056,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0009171563996444078,
+   "lo": -0.004507343095928713,
+   "hi": 0.006524526996794164,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0020504499875092603,
+   "mde": 0.007241637294228549,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": 1.9510793165344278e-05,
+   "lo": -0.0013015063099365046,
+   "hi": 0.0013321902007972545,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0004895147361370288,
+   "mde": 0.0017288342514466452,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": 0.0004795310206052645,
+   "lo": -0.0037837485669439223,
+   "hi": 0.005174742167334898,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0016650791805752697,
+   "mde": 0.005880611361091747,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.0035745718506103997,
+   "lo": -0.003291895648507787,
+   "hi": 0.010177915075372856,
+   "alpha": 0.0071428571428571435,
+   "se": 0.002503580353865119,
+   "mde": 0.008841971747709197,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": 0.001509143781716756,
+   "lo": -0.0009121814018473084,
+   "hi": 0.0036894510543062334,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0008552871936432849,
+   "mde": 0.0030206440910499482,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": -0.002412165195894378,
+   "lo": -0.0060798338136334035,
+   "hi": 0.0015405877584164617,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0014163775666223713,
+   "mde": 0.005002264220850656,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": -0.000290750220948749,
+   "lo": -0.001441462917353023,
+   "hi": 0.0009739166801007365,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00044893703640474825,
+   "mde": 0.0015855247411024126,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": 0.003513358885892919,
+   "lo": -0.005919473788551727,
+   "hi": 0.013686039353879147,
+   "alpha": 0.0071428571428571435,
+   "se": 0.00364399905366252,
+   "mde": 0.01286962354989742,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_features",
+   "arm": "results.ALL.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": -0.00014121702147177484,
+   "lo": -0.0035449843947764005,
+   "hi": 0.002994658941099311,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0012154975977469763,
+   "mde": 0.004292810255558581,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": [],
+    "confirm_later": []
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 2088,
+   "effect": -0.006738602623462242,
+   "lo": -0.015056902239392982,
+   "hi": 0.0010951757509841033,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0030021227439456623,
+   "mde": 0.010602689242285393,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 1005,
+   "effect": -0.004185939049275401,
+   "lo": -0.006599136544785291,
+   "hi": -0.001965514060916997,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0008612330533549039,
+   "mde": 0.0030416432666924686,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2023.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 504,
+   "effect": -0.015467714938333953,
+   "lo": -0.03247154697217209,
+   "hi": 0.0004726753340342162,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0061232120799557255,
+   "mde": 0.02162553645726406,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2023.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 413,
+   "effect": -0.006566832627904037,
+   "lo": -0.010236470435065276,
+   "hi": -0.0030792757939617087,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0013302794122034452,
+   "mde": 0.0046981887204470985,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2024.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": -0.018642687011921278,
+   "lo": -0.031620224868928216,
+   "hi": -0.005718040630403441,
+   "alpha": 0.0071428571428571435,
+   "se": 0.004814336363821053,
+   "mde": 0.0170029398286164,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2024.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 367,
+   "effect": -0.003958636235715749,
+   "lo": -0.007399640659265435,
+   "hi": -0.0006305298488108726,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0012581478081310122,
+   "mde": 0.004443439315523562,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2025.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 513,
+   "effect": -0.008045349203601363,
+   "lo": -0.025758549033811945,
+   "hi": 0.009784356992979389,
+   "alpha": 0.0071428571428571435,
+   "se": 0.006606219127503266,
+   "mde": 0.023331387304737945,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2026.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 558,
+   "effect": 0.013291198261100841,
+   "lo": -0.001158800633960361,
+   "hi": 0.029145958495202934,
+   "alpha": 0.0071428571428571435,
+   "se": 0.005632625516398469,
+   "mde": 0.019892916799947202,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.by_year.2026.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 225,
+   "effect": -0.00018643275862102805,
+   "lo": -0.005122394881010089,
+   "hi": 0.004623651459344105,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0018114590208985636,
+   "mde": 0.0063975855459125295,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.debutant.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 425,
+   "effect": -0.01053069306969997,
+   "lo": -0.03504423416862888,
+   "hi": 0.014070955912761994,
+   "alpha": 0.0071428571428571435,
+   "se": 0.009128845793365042,
+   "mde": 0.03224062549840423,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.debutant.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 194,
+   "effect": -0.009301279569219873,
+   "lo": -0.0165016100273101,
+   "hi": -0.0017583872859813071,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0027402644004795797,
+   "mde": 0.009677876075711961,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.five_round.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 203,
+   "effect": 0.00022712724312126225,
+   "lo": -0.013988435161012669,
+   "hi": 0.01695986610835082,
+   "alpha": 0.0071428571428571435,
+   "se": 0.005752238144379431,
+   "mde": 0.02031535639755953,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.five_round.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 107,
+   "effect": -0.0026313572791733446,
+   "lo": -0.007082782893278928,
+   "hi": 0.002154665424415762,
+   "alpha": 0.0071428571428571435,
+   "se": 0.001716927921416407,
+   "mde": 0.006063727154025601,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.any_corner_at_home.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 986,
+   "effect": -0.008723889366868102,
+   "lo": -0.020773622633046638,
+   "hi": 0.0031399098389302544,
+   "alpha": 0.0071428571428571435,
+   "se": 0.004444713538714713,
+   "mde": 0.015697531527319755,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "candidate_home_test",
+   "arm": "result.secondary.any_corner_at_home.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 496,
+   "effect": -0.004941923232857328,
+   "lo": -0.008500535160103493,
+   "hi": -0.0016520257486261742,
+   "alpha": 0.0071428571428571435,
+   "se": 0.0012729053115376882,
+   "mde": 0.004495558844256523,
+   "better": "lower",
+   "verdict": {
+    "ship": null,
+    "passed": false,
+    "next": "nothing"
+   },
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "all_years.arms.stack",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": -0.003639866352590063,
+   "lo": -0.009092425718092698,
+   "hi": 0.0024341766588089233,
+   "alpha": 0.016666666666666666,
+   "se": 0.002407414293507293,
+   "mde": 0.007789432175873485,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "all_years.arms.stack+thin",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": -0.003155989002661108,
+   "lo": -0.008617862093268562,
+   "hi": 0.0028572581016757964,
+   "alpha": 0.016666666666666666,
+   "se": 0.002396661867367113,
+   "mde": 0.007754641614742853,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "all_years.arms.stack+FL",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": -0.003998503003549541,
+   "lo": -0.00959857943969733,
+   "hi": 0.0021741127815534615,
+   "alpha": 0.016666666666666666,
+   "se": 0.002458811937791474,
+   "mde": 0.007955734446833264,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "confirm.arms.stack",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.004799666068048007,
+   "lo": -0.009429791553944076,
+   "hi": 0.00030443369361110605,
+   "alpha": 0.016666666666666666,
+   "se": 0.0020330633634195955,
+   "mde": 0.006578181919630689,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "confirm.arms.stack+thin",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.004239567872374415,
+   "lo": -0.009131971209450956,
+   "hi": 0.001035288284014315,
+   "alpha": 0.016666666666666666,
+   "se": 0.0021235056983847688,
+   "mde": 0.006870817232106337,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "confirm.arms.stack+FL",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.004748162359142859,
+   "lo": -0.00963241353735396,
+   "hi": 0.0007343292489161455,
+   "alpha": 0.016666666666666666,
+   "se": 0.0021651692272123633,
+   "mde": 0.007005623789035635,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.all_years.arms.stack",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": -0.004341208436704065,
+   "lo": -0.00993323082495146,
+   "hi": 0.0018752928169624185,
+   "alpha": 0.016666666666666666,
+   "se": 0.0024662955892128025,
+   "mde": 0.007979948557105657,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.all_years.arms.stack+thin",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": -0.003857331086775111,
+   "lo": -0.009360272798843326,
+   "hi": 0.00219313731149038,
+   "alpha": 0.016666666666666666,
+   "se": 0.0024130132825702162,
+   "mde": 0.0078075482706714255,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.all_years.arms.stack+FL",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": -0.004699845087663543,
+   "lo": -0.01038347905666113,
+   "hi": 0.0015553711923527464,
+   "alpha": 0.016666666666666666,
+   "se": 0.002493515243929579,
+   "mde": 0.008068020500035817,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.confirm.arms.stack",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.004136495838418268,
+   "lo": -0.008781330304816379,
+   "hi": 0.0009678592577350507,
+   "alpha": 0.016666666666666666,
+   "se": 0.002036188768863155,
+   "mde": 0.006588294484713637,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.confirm.arms.stack+thin",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.0035763976427446767,
+   "lo": -0.008410585511865087,
+   "hi": 0.001554714210823024,
+   "alpha": 0.016666666666666666,
+   "se": 0.0020813249392170287,
+   "mde": 0.006734337124153962,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.confirm.arms.stack+FL",
+   "kind": "UFC win log loss, blend",
+   "n": 2293,
+   "effect": -0.00408499212951312,
+   "lo": -0.009041845780249656,
+   "hi": 0.0013655293436323468,
+   "alpha": 0.016666666666666666,
+   "se": 0.0021736555848698045,
+   "mde": 0.007033082256641781,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stacked_blend",
+   "arm": "reference_pit_weight.pit_vs_0.75",
+   "kind": "UFC win log loss, blend",
+   "n": 5613,
+   "effect": 0.0007013420841140021,
+   "lo": -0.0006546317620163722,
+   "hi": 0.0021416012937435537,
+   "alpha": 0.016666666666666666,
+   "se": 0.0005840135025307879,
+   "mde": 0.0018896346923031628,
+   "better": "lower",
+   "verdict": "NO ARM PASSES: no stacked blend's log loss interval lies below the 0.75 blend at the family-wise level; market_blend.py unchanged",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stats_backfill",
+   "arm": "blocks.2023.compare",
+   "kind": "UFC win log loss, model alone",
+   "n": 269,
+   "effect": 0.0009841760845913001,
+   "lo": -0.013861206043277091,
+   "hi": 0.015004516767939848,
+   "alpha": 0.05,
+   "se": 0.007363840111069919,
+   "mde": 0.02063042560372084,
+   "better": "lower",
+   "verdict": "SHIP",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stats_backfill",
+   "arm": "blocks.2024.compare",
+   "kind": "UFC win log loss, model alone",
+   "n": 268,
+   "effect": -0.004895762801986237,
+   "lo": -0.015605634353898591,
+   "hi": 0.006077322791273168,
+   "alpha": 0.05,
+   "se": 0.005531468260693606,
+   "mde": 0.015496879713620255,
+   "better": "lower",
+   "verdict": "SHIP",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stats_backfill",
+   "arm": "blocks.2025.compare",
+   "kind": "UFC win log loss, model alone",
+   "n": 269,
+   "effect": -0.006504158749047749,
+   "lo": -0.01888378782071184,
+   "hi": 0.005347455278606818,
+   "alpha": 0.05,
+   "se": 0.006181553153642522,
+   "mde": 0.017318147940224488,
+   "better": "lower",
+   "verdict": "SHIP",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stats_backfill",
+   "arm": "blocks.2026.compare",
+   "kind": "UFC win log loss, model alone",
+   "n": 108,
+   "effect": 0.012118895039441803,
+   "lo": -5.6943867524776896e-05,
+   "hi": 0.027085548424220993,
+   "alpha": 0.05,
+   "se": 0.006924232410861193,
+   "mde": 0.019398827169047436,
+   "better": "lower",
+   "verdict": "SHIP",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stats_backfill",
+   "arm": "primary",
+   "kind": "UFC win log loss, model alone",
+   "n": 914,
+   "effect": -0.0016281171809752531,
+   "lo": -0.008329979324866872,
+   "hi": 0.004986664692216009,
+   "alpha": 0.05,
+   "se": 0.003397165489295435,
+   "mde": 0.009517448618293598,
+   "better": "lower",
+   "verdict": "SHIP",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "primary.arms.A",
+   "kind": "UFC win log loss, model alone",
+   "n": 5897,
+   "effect": -0.004663046874424881,
+   "lo": -0.008797544810039025,
+   "hi": -0.0006528334550543734,
+   "alpha": 0.025,
+   "se": 0.0018168781662204214,
+   "mde": 0.005601478920998451,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "primary.arms.B",
+   "kind": "UFC win log loss, model alone",
+   "n": 5897,
+   "effect": -0.013950274843384928,
+   "lo": -0.019918666993641972,
+   "hi": -0.007386094933057154,
+   "alpha": 0.025,
+   "se": 0.002795698404894981,
+   "mde": 0.00861920517051795,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.priced_confirm.arms.A",
+   "kind": "UFC win log loss, model alone",
+   "n": 2293,
+   "effect": -0.001475899222999918,
+   "lo": -0.0052826032121340806,
+   "hi": 0.002293293305152349,
+   "alpha": 0.025,
+   "se": 0.001689990028115488,
+   "mde": 0.005210279750831696,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.priced_confirm.arms.B",
+   "kind": "UFC win log loss, model alone",
+   "n": 2293,
+   "effect": -0.004467441188625223,
+   "lo": -0.010380977905106085,
+   "hi": 0.0014008911080713709,
+   "alpha": 0.025,
+   "se": 0.002628235628535838,
+   "mde": 0.008102913418397344,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.all_fights.arms.A",
+   "kind": "UFC win log loss, model alone",
+   "n": 7184,
+   "effect": -0.005221419062849559,
+   "lo": -0.008958745899272215,
+   "hi": -0.001492312269267019,
+   "alpha": 0.025,
+   "se": 0.001665571639145693,
+   "mde": 0.005134997272544457,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.all_fights.arms.B",
+   "kind": "UFC win log loss, model alone",
+   "n": 7184,
+   "effect": -0.012060512421611401,
+   "lo": -0.01757421650234659,
+   "hi": -0.006757737164836738,
+   "alpha": 0.025,
+   "se": 0.002412881720070854,
+   "mde": 0.0074389721584664946,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.all_fights_confirm.arms.A",
+   "kind": "UFC win log loss, model alone",
+   "n": 3318,
+   "effect": -0.0023319723617655544,
+   "lo": -0.006367795988626159,
+   "hi": 0.0018838263315444383,
+   "alpha": 0.025,
+   "se": 0.0018407272862088193,
+   "mde": 0.005675006329375688,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.all_fights_confirm.arms.B",
+   "kind": "UFC win log loss, model alone",
+   "n": 3318,
+   "effect": -0.0030576582869562235,
+   "lo": -0.008549273225896914,
+   "hi": 0.002654341311856583,
+   "alpha": 0.025,
+   "se": 0.0024992417470922623,
+   "mde": 0.007705222191061464,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.opening_lines_unpriced_years.table.arms.A",
+   "kind": "UFC win log loss, model alone",
+   "n": 217,
+   "effect": -0.008677621729229368,
+   "lo": -0.03051799846785697,
+   "hi": 0.013007998480934976,
+   "alpha": 0.025,
+   "se": 0.00970954403078239,
+   "mde": 0.029934756899013575,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "symmetry",
+   "arm": "secondary.opening_lines_unpriced_years.table.arms.B",
+   "kind": "UFC win log loss, model alone",
+   "n": 217,
+   "effect": -0.01096076254429337,
+   "lo": -0.04064908035975878,
+   "hi": 0.01721155054164074,
+   "alpha": 0.025,
+   "se": 0.012907236657828683,
+   "mde": 0.039793319888679075,
+   "better": "lower",
+   "verdict": "PASS: A swap-averaged, B swap-augmented - model-only log loss interval below zero and the blend not worse",
+   "role": "secondary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "redzone_td_test",
+   "arm": "player_rz",
+   "kind": "NFL touchdown log loss",
+   "n": 46350,
+   "effect": -0.000140504471607812,
+   "lo": -0.0002789421902668058,
+   "hi": -2.066752948818207e-06,
+   "alpha": 0.02500017652240416,
+   "se": 6.176395050370027e-05,
+   "mde": 0.00019041957087225444,
+   "better": "lower",
+   "verdict": {
+    "ship": "coach",
+    "passed": [
+     "player_rz",
+     "coach"
+    ]
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "redzone_td_test",
+   "arm": "coach",
+   "kind": "NFL touchdown log loss",
+   "n": 46350,
+   "effect": -0.0003494251918732884,
+   "lo": -0.0006348822867000205,
+   "hi": -6.39680970465563e-05,
+   "alpha": 0.02500017652240416,
+   "se": 0.00012735660516941736,
+   "mde": 0.0003926431179730757,
+   "better": "lower",
+   "verdict": {
+    "ship": "coach",
+    "passed": [
+     "player_rz",
+     "coach"
+    ]
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "vacated_usage_test",
+   "arm": "T",
+   "kind": "NFL touchdown log loss",
+   "n": 84386,
+   "effect": -0.00036124859791534006,
+   "lo": -0.0005505415012634526,
+   "hi": -0.0001719556945672275,
+   "alpha": 0.01666574879122673,
+   "se": 7.906971735510132e-05,
+   "mde": 0.0002558396564067746,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "T",
+     "R",
+     "C"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "vacated_usage_test",
+   "arm": "R",
+   "kind": "NFL vacated usage R loss",
+   "n": 25294,
+   "effect": -0.10913522174075169,
+   "lo": -0.15163325898323302,
+   "hi": -0.06663718449827036,
+   "alpha": 0.01666574879122673,
+   "se": 0.017751895255840155,
+   "mde": 0.05743840922595869,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "T",
+     "R",
+     "C"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "vacated_usage_test",
+   "arm": "C",
+   "kind": "NFL vacated usage C loss",
+   "n": 53251,
+   "effect": -0.05028645058345263,
+   "lo": -0.07781144393491438,
+   "hi": -0.02276145723199089,
+   "alpha": 0.01666574879122673,
+   "se": 0.011497490957168646,
+   "mde": 0.03720152587382744,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "T",
+     "R",
+     "C"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "wind_totals_test",
+   "arm": "w=18 confirm",
+   "kind": "NFL totals win rate over break-even",
+   "n": 73,
+   "effect": 0.02413568166992819,
+   "lo": -0.0716882881508829,
+   "hi": null,
+   "alpha": 0.05,
+   "se": 0.0582509047812068,
+   "mde": 0.16319487377673497,
+   "better": "higher",
+   "verdict": {
+    "pass": false,
+    "w": 18,
+    "break_even": 0.5238095238095238,
+    "next": "nothing"
+   },
+   "note": "one-sided: the Wilson lower bound against break-even",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "wind_pass_yards_test",
+   "arm": "wind, 2016-2025",
+   "kind": "NFL passing yards MAE",
+   "n": 5522,
+   "effect": -0.17978239456648804,
+   "lo": -0.36023101257238854,
+   "hi": 0.0006662234394125,
+   "alpha": 0.05,
+   "se": 0.09206731246385165,
+   "mde": 0.2579344216701146,
+   "better": "lower",
+   "verdict": "FAIL",
+   "note": "recorded game wind: an upper bound on a forecast; week-clustered",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "sgp2_pair_test",
+   "arm": "challenger minus incumbent, SMALL",
+   "kind": "NFL ticket hit rate",
+   "n": null,
+   "effect": 0.008949029991343727,
+   "lo": -0.01588409334767229,
+   "hi": 0.033521617609438614,
+   "alpha": 0.05,
+   "se": 0.012603729289623907,
+   "mde": 0.035310421670907796,
+   "better": "higher",
+   "verdict": {
+    "winner": "challenger",
+    "pair": [
+     0.725,
+     0.275
+    ],
+    "why_incumbent_by_default": null
+   },
+   "note": "report-only bootstrap interval (the pair was chosen by the test's own rule)",
+   "role": "primary",
+   "cleared": false
+  }
+ ],
+ "kinds": {
+  "NFL passing yards MAE": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "NFL ticket hit rate": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "NFL totals win rate over break-even": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "NFL touchdown log loss": {
+   "arms": 3,
+   "yardstick": 0.0003553368948943142,
+   "not_cleared": 0,
+   "could_not_see_the_yardstick": 0,
+   "those": []
+  },
+  "NFL vacated usage C loss": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "NFL vacated usage R loss": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "UFC win log loss, blend": {
+   "arms": 19,
+   "yardstick": 0.004212753460824908,
+   "not_cleared": 14,
+   "could_not_see_the_yardstick": 8,
+   "those": [
+    "blend_recalibration gate_ii_opening.arms.S",
+    "blend_recalibration gate_ii_opening.arms.SP",
+    "stacked_blend all_years.arms.stack",
+    "stacked_blend all_years.arms.stack+thin",
+    "stacked_blend all_years.arms.stack+FL",
+    "stacked_blend confirm.arms.stack",
+    "stacked_blend confirm.arms.stack+thin",
+    "stacked_blend confirm.arms.stack+FL"
+   ]
+  },
+  "UFC win log loss, model alone": {
+   "arms": 10,
+   "yardstick": 0.0039043144510624737,
+   "not_cleared": 8,
+   "could_not_see_the_yardstick": 3,
+   "those": [
+    "candidate_debut_test result.model",
+    "candidate_home_test result.model",
+    "stats_backfill primary"
+   ]
+  }
+ }
+}

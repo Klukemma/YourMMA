@@ -1,0 +1,160 @@
+"""G1-03: one file listing every past pre-registered test's arms.
+
+    python scripts/test_registry.py      writes scripts/registered/registry.json
+
+Each row: sport, test, arm, kind, the effect with its interval and alpha (or
+z), its standard error, the smallest effect it could see 80% of the time
+(MDE), and whether its interval cleared no change. Read from the committed
+result files beside each plan (*_plan.sha256): the UFC tests' event-bootstrap
+"delta" blocks, the NFL tests' game-clustered differences, the wind test's
+win rate against break-even and the ticket test's hit-rate difference.
+
+Per kind (three or more effects, over the arms that decided a test - not
+the slices reported beside one): the yardstick - the 75th percentile of the
+absolute effects of that kind - and how many arms that did not clear could
+not have seen an effect that size (MDE above the yardstick): fails that
+are not evidence of no effect. "Cleared" is the interval's own reading
+(below zero for a loss, above for a rate), not each test's full rule; each
+test's verdict is kept beside it.
+"""
+import json
+import sys
+from pathlib import Path
+from statistics import NormalDist, quantiles
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import power_check as pc  # noqa: E402
+
+OUT = ROOT / "scripts" / "registered" / "registry.json"
+UFC = ROOT / "engine" / "experiments"
+NFL = ROOT / "nfl" / "engine" / "experiments"
+YARDSTICK_Q = 0.75
+SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_year")
+MIN_KIND = 3
+
+
+def _z(alpha):
+    return NormalDist().inv_cdf(1 - alpha / 2)
+
+
+def _ufc_rows(test, data):
+    """Every arm in a UFC result: a dict with "delta" and "alpha" whose
+    log-loss delta carries the event-bootstrap interval."""
+    out = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            d = (o.get("delta") or {}).get("log_loss") if isinstance(o.get("delta"), dict) else None
+            if d and "event_low" in d and o.get("alpha"):
+                blend = any("blend" in p or p in ("S", "P", "SP", "stack", "stack+thin", "stack+FL") for p in path)
+                se = pc.observed_se(d, o["alpha"])
+                out.append({"sport": "UFC", "test": test, "arm": ".".join(path),
+                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend") else "model alone"),
+                            "n": o.get("n"), "effect": d["mean"], "lo": d["event_low"], "hi": d["event_high"],
+                            "alpha": o["alpha"], "se": se, "mde": pc.mde(se, o["alpha"]), "better": "lower"})
+                return
+            for k, v in o.items():
+                if k not in ("baseline", "arm", "shipped", "inputs", "plan"):
+                    walk(v, path + [k])
+
+    walk(data, [])
+    return out
+
+
+def _nfl_clustered(test, data, parts, kind_of):
+    z = data["z"]
+    alpha = 2 * (1 - NormalDist().cdf(z))
+    rows = []
+    for k in parts:
+        p = (data[k] if k in data else data["results"][k])["pooled"]
+        se = p["se_game"]
+        rows.append({"sport": "NFL", "test": test, "arm": k, "kind": kind_of(k), "n": p["rows"],
+                     "effect": p["diff"], "lo": p["diff"] - z * se, "hi": p["diff"] + z * se, "alpha": alpha,
+                     "se": se, "mde": pc.mde(se, alpha), "better": "lower"})
+    return rows
+
+
+def rows():
+    out = []
+    for plan in sorted(UFC.glob("*_plan.sha256")):
+        name = plan.name[: -len("_plan.sha256")]
+        f = UFC / f"{name}.json"
+        if f.exists():
+            data = json.loads(f.read_text())
+            got = _ufc_rows(name, data)
+            for r in got:
+                r["verdict"] = data.get("verdict")
+            out += got
+    red = json.loads((NFL / "redzone_td_test.json").read_text())
+    got = _nfl_clustered("redzone_td_test", red, ["player_rz", "coach"], lambda k: "NFL touchdown log loss")
+    for r in got:
+        r["verdict"] = red.get("verdict")
+    out += got
+    vac = json.loads((NFL / "vacated_usage_test.json").read_text())
+    names = {"T": "NFL touchdown log loss", "R": "NFL vacated usage R loss", "C": "NFL vacated usage C loss"}
+    got = _nfl_clustered("vacated_usage_test", vac, ["T", "R", "C"], names.get)
+    for r in got:
+        r["verdict"] = vac.get("verdict")
+    out += got
+    wind = json.loads((NFL / "wind_totals_test.json").read_text())
+    c, be = wind["confirm"], wind["verdict"]["break_even"]
+    p, n = c["rate"], c["bets"]
+    se = (p * (1 - p) / n) ** 0.5 if n else None
+    z = _z(0.05)
+    out.append({"sport": "NFL", "test": "wind_totals_test", "arm": f"w={wind['chosen_w']} confirm", "kind": "NFL totals win rate over break-even",
+                "n": n, "effect": p - be, "lo": c["wilson_lower"] - be, "hi": None, "alpha": 0.05, "se": se,
+                "mde": None if se is None else pc.mde(se, 0.05), "better": "higher", "verdict": wind["verdict"],
+                "note": "one-sided: the Wilson lower bound against break-even"})
+    wp = NFL / "wind_pass_yards_test.json"
+    if wp.exists():
+        w = json.loads(wp.read_text())
+        j = w["judged"]
+        out.append({"sport": "NFL", "test": "wind_pass_yards_test", "arm": "wind, 2016-2025", "kind": "NFL passing yards MAE",
+                    "n": j["rows"], "effect": j["diff"], "lo": j["lo"], "hi": j["hi"], "alpha": 0.05, "se": j["se_game"],
+                    "mde": pc.mde(j["se_game"], 0.05), "better": "lower", "verdict": w["verdict"],
+                    "note": "recorded game wind: an upper bound on a forecast; week-clustered"})
+    pair = json.loads((NFL / "sgp2_pair_test.json").read_text())
+    d = pair["pooled_small_hit_diff"]
+    se = (d["hi"] - d["lo"]) / (2 * z)
+    out.append({"sport": "NFL", "test": "sgp2_pair_test", "arm": "challenger minus incumbent, SMALL", "kind": "NFL ticket hit rate",
+                "n": None, "effect": d["point"], "lo": d["lo"], "hi": d["hi"], "alpha": 0.05, "se": se,
+                "mde": pc.mde(se, 0.05), "better": "higher", "verdict": pair["verdict"],
+                "note": "report-only bootstrap interval (the pair was chosen by the test's own rule)"})
+    for r in out:
+        # A slice reported beside a test's decision (a year, debutants,
+        # five-rounders, a post-hoc or reference look) did not decide it.
+        r["role"] = "secondary" if any(w in r["arm"] for w in SECONDARY) else "primary"
+        r["cleared"] = (r["hi"] is not None and r["hi"] < 0) if r["better"] == "lower" else (r["lo"] is not None and r["lo"] > 0)
+    return out
+
+
+def kinds(table):
+    """Per kind, over the arms that decided a test (role primary)."""
+    out = {}
+    for k in sorted({r["kind"] for r in table}):
+        rs = [r for r in table if r["kind"] == k and r["role"] == "primary"]
+        eff = [abs(r["effect"]) for r in rs]
+        if len(eff) < MIN_KIND:
+            out[k] = {"arms": len(rs), "yardstick": None, "reason": f"fewer than {MIN_KIND} past effects of this kind"}
+            continue
+        yard = quantiles(eff, n=100, method="inclusive")[int(YARDSTICK_Q * 100) - 1]
+        fails = [r for r in rs if not r["cleared"]]
+        blind = [r for r in fails if r["mde"] is not None and r["mde"] > yard]
+        out[k] = {"arms": len(rs), "yardstick": yard, "not_cleared": len(fails), "could_not_see_the_yardstick": len(blind),
+                  "those": [f"{r['test']} {r['arm']}" for r in blind]}
+    return out
+
+
+def main():
+    table = rows()
+    out = {"note": __doc__.split("\n\n")[1].replace("\n", " "), "yardstick_quantile": YARDSTICK_Q,
+           "arms": table, "kinds": kinds(table)}
+    OUT.write_text(json.dumps(out, indent=1, default=str) + "\n")
+    for k, v in out["kinds"].items():
+        print(k, json.dumps(v)[:300])
+    print(f"wrote {OUT} ({len(table)} arms)")
+
+
+if __name__ == "__main__":
+    main()

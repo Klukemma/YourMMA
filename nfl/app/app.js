@@ -374,21 +374,54 @@ const DESK = (() => {
   const runnerLine = (r) => (r && r.failing
     ? `The last update failed${r.failed_at ? ` on ${clock(r.failed_at)}` : ""}${r.step ? ` (${r.step})` : ""}, so these picks may be out of date.`
     : "");
+  // F1-16: which input is old. `sources` (the app file's, written by the
+  // engine): [{name, at, limit_h, why}] - when each input was last fetched
+  // and how old it may be. A line only when an event starts within
+  // STALE_AHEAD_H and an input is past its limit, or has no time (its why).
+  const STALE_AHEAD_H = 48;
+  const staleLine = (sources, starts, now = Date.now()) => {
+    const soon = (starts || []).some((s) => {
+      const t = Date.parse(s);
+      return t > now && t - now <= STALE_AHEAD_H * 36e5;
+    });
+    if (!soon) return "";
+    const old = (sources || []).map((s) => {
+      if (!s.at) return s.why ? `${s.name}: ${s.why}` : null;
+      const h = (now - Date.parse(s.at)) / 36e5;
+      if (!(h > s.limit_h)) return null;
+      return `${s.name} ${h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} days`} old`;
+    }).filter(Boolean);
+    return old.length ? `Before the next start: ${old.join(" · ")}.` : "";
+  };
+  // One bar for both lines (the last update failed; an input is old), never two.
+  const BAR = { runner: "", stale: "" };
+  function paintBar() {
+    const lines = [BAR.runner, BAR.stale].filter(Boolean);
+    const main = document.querySelector("main");
+    let bar = document.getElementById("desk-runner");
+    if (!lines.length) { if (bar) bar.remove(); return; }
+    if (!main) return;
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-runner";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+    }
+    bar.innerHTML = lines.map((l) => `<b>${esc(l)}</b>`).join(" ");
+  }
+  function staleBar(sources, starts, now) {
+    BAR.stale = staleLine(sources, starts, now);
+    paintBar();
+  }
   async function runnerBar() {
     let r = null;
     try {
       const res = await fetch("data/runner.json", { cache: "no-store" });
       if (res.ok) r = await res.json();
     } catch (e) { return; }
-    const line = runnerLine(r);
-    const main = document.querySelector("main");
-    if (!line || !main || document.getElementById("desk-runner")) return;
-    const bar = document.createElement("div");
-    bar.id = "desk-runner";
-    bar.className = "fresh";
-    bar.setAttribute("role", "status");
-    bar.innerHTML = `<b>${esc(line)}</b>`;
-    main.insertBefore(bar, main.firstChild);
+    BAR.runner = runnerLine(r);
+    paintBar();
   }
 
   // Wire a bottom tab bar: tabs are <button id="tab-NAME">, views
@@ -557,7 +590,7 @@ const DESK = (() => {
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
 })();
 // desk.js:end
 
@@ -1882,7 +1915,13 @@ function gameRow(g, d) {
     ["Elo", `${esc(g.away)} ${num(g.elo && g.elo.away, 0)} · ${esc(g.home)} ${num(g.elo && g.elo.home, 0)}`],
     ["Venue", `${esc(g.stadium || "—")}${g.roof ? ` · ${esc(g.roof)}` : ""}`],
   ];
+  // F1-20: every price shown with its age, or why there is none. The
+  // schedule's posted line keeps no time: "unchanged since" is when we first
+  // saw it as it is, so it is at least that old.
   if (m.as_of) kv.push(["Prices", esc(localStamp(m.as_of))]);
+  else if (m.source === "nflverse") kv.push(["Prices", m.seen_since
+    ? `the schedule's posted line, unchanged since we first saw it ${esc(localStamp(m.seen_since))} <span class="mini">- at least that old</span>`
+    : `the schedule's posted line: <span class="mini">${esc(m.age_reason || "no time kept")}</span>`]);
   if (g.logged_at) kv.push(["Logged", `${esc(localStamp(g.logged_at))} <span class="mini">before kickoff</span>`]);
 
   const qbAlert = ["away", "home"].some((s) => g[`${s}_qb`] && g[`${s}_qb`].injury_status)
@@ -2170,8 +2209,12 @@ function fresh(now = Date.now()) {
     if (since || offline) parts.push(`Picks made ${localStamp(WEEK.generated)}${seen ? ` · prices seen ${localStamp(seen)}` : ""}${
       since ? ` · ${since} ${since === 1 ? "game" : "games"} kicked off since` : ""}`);
   }
+  const timed = parts.length > (offline ? 1 : 0);
+  // F1-16: an input past its limit with a game inside two days, named.
+  const stale = WEEK ? DESK.staleLine(WEEK.sources, (WEEK.games || []).filter((g) => g.status === "upcoming").map((g) => g.kickoff), now) : "";
+  if (stale) parts.push(stale);
   bar.hidden = !parts.length;
-  bar.innerHTML = parts.length ? `<b>${esc(parts.join(" · "))}</b> <span>Injuries, inactive lists and scores after that time are not in this file.</span>${
+  bar.innerHTML = parts.length ? `<b>${esc(parts.join(" · "))}</b>${timed ? " <span>Injuries, inactive lists and scores after that time are not in this file.</span>" : ""}${
     offline ? `<button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>` : ""}` : "";
   if (!bar.__wired) { bar.__wired = true; bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) refreshInPlace(); }); }
 }
@@ -2554,6 +2597,17 @@ function roiCell(r) {
   return `<td class="n ${r.roi >= 0 ? "gain" : "loss"}">${signed(r.roi * 100, 1)}%<span class="mini">${esc(r.bets)} bets</span></td>`;
 }
 
+// A1-19: the pick against the closing market on the same games, the reading
+// ("a tie" when the interval holds zero) chosen by the engine's code.
+function vsMarketLine(r, period) {
+  const v = r && r.vs_market;
+  if (!v || v.word == null || v.lo == null || v.hi == null) return "";
+  const sgn = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(4);
+  const side = r.same_side_as_market != null ? ` It backed the market's favourite in ${pct(r.same_side_as_market, 0)} of them.` : "";
+  return `<div class="mini">Pick against the closing market, ${esc(period)}: ${esc(v.word)}. Log loss ${sgn(v.diff)} per game
+    (${pct(v.level, 0)} interval ${sgn(v.lo)} to ${sgn(v.hi)}, clustered by week; ${esc(v.games)} games).${side}</div>`;
+}
+
 function seasonChart(rows) {
   if (!rows || rows.length < 2) return "";
   const W = 640, H = 220, L = 64, R = 12, T = 14, B = 38;
@@ -2618,6 +2672,12 @@ function renderRecord(d) {
   // G1-16: the live picks beside the market's own on the same games.
   const vsHtml = DESK.vsMarket(t.vs_market, "games", "weeks");
   const vsCard = vsHtml ? `<div class="card"><h2>Live: ours and the market's</h2>${vsHtml}</div>` : "";
+  // F1-14: the quarterback logged before kickoff against the one who started.
+  const qc = t.qb_check;
+  const qbCard = qc && qc.team_games ? `<div class="card"><h2>Starting quarterback</h2>
+    <div class="mini">The quarterback a pick was last logged with did not start in ${esc(qc.wrong)} of ${esc(qc.team_games)}
+      team-games (${pct(qc.share, 1)}).${qc.no_logged_id ? ` ${esc(qc.no_logged_id)} more had no quarterback id logged.` : ""}</div>
+    ${(qc.games || []).length ? fold(`${(qc.games || []).map((g) => `${g.team}: logged ${g.logged}, ${g.started} started`).join("; ")}.`) : ""}</div>` : "";
   const liveNote = t.graded ? "" : `<div class="note">No graded picks yet: the live record starts with the first games
     picked before kickoff, and grows every week. The tables below are the walk-forward backtest.</div>`;
 
@@ -2633,6 +2693,7 @@ function renderRecord(d) {
     <tbody>${wrow("elo", "Elo alone")}${wrow("model", "Model alone")}${wrow("blend", "Pick (blend)")}
     <tr><td>Market favourite</td><td class="n">${pct(mktDev.market_accuracy, 1)}</td><td class="n">${pct(mkt.market_accuracy, 1)}</td>
       <td class="n">${num(mkt.market_log_loss, 4)}</td></tr></tbody></table></div>
+    ${vsMarketLine((W.blend || {})[conf], conf)}
     ${seasonChart(b.by_season)}
     ${fold(`Every season predicted by models fitted only on the seasons before it. ${dev} is where choices were made; ${conf} was left untouched to judge them. Lower log loss is better; 0.693 is a coin toss.${
       t.log_loss != null ? ` Live so far: ${num(t.log_loss, 3)} over ${t.graded} games.` : ""}`)}</div>`;
@@ -2640,12 +2701,16 @@ function renderRecord(d) {
   const tiers = (b.tiers || {})[conf] || {};
   const tierRows = ["STRONG", "SOLID", "LEAN", "TOSS-UP"].map((k) => {
     const r = tiers[k] || {};
-    return `<tr><td><span class="tag ${TIER_TONE[k] || "flat"}">${esc(k)}</span></td><td class="n">${esc(r.picks ?? "—")}</td><td class="n">${pct(r.hit_rate, 1)}</td><td class="n">${pct(r.mean_prob, 1)}</td></tr>`;
+    // A1-19: the hit rate's interval under it, when the backtest has one.
+    const band = r.lo != null && r.hi != null ? `<div class="band-ci">${pct(r.lo, 0)}–${pct(r.hi, 0)}</div>` : "";
+    return `<tr><td><span class="tag ${TIER_TONE[k] || "flat"}">${esc(k)}</span></td><td class="n">${esc(r.picks ?? "—")}</td><td class="n">${pct(r.hit_rate, 1)}${band}</td><td class="n">${pct(r.mean_prob, 1)}</td></tr>`;
   }).join("");
+  const tierLevel = Object.values(tiers).map((r) => r && r.level).find((x) => x != null);
   const tierCard = `<div class="card"><h2>Confidence bands</h2>
     <div class="scroll"><table><thead><tr><th>Band</th><th class="n">Picks</th><th class="n">Won</th><th class="n">Said</th></tr></thead>
     <tbody>${tierRows}</tbody></table></div>
-    <div class="mini">${esc(conf)}. "Said" is the average probability the pick was given; "won" is how often it won.
+    <div class="mini">${esc(conf)}. "Said" is the average probability the pick was given; "won" is how often it won${
+      tierLevel != null ? `, with its ${pct(tierLevel, 0)} interval under it` : ""}.
       Close together means the percentages can be taken at face value.</div></div>`;
 
   const v = b.value || {};
@@ -2736,7 +2801,7 @@ function renderRecord(d) {
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against final scores; the backtest replays every season since ${esc(per.dev[0])}.</p></div>
-    ${tiles}${liveNote}${vsCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
+    ${tiles}${liveNote}${vsCard}${qbCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
 }
 
 // Which players carry a chance: each usage group, what the model said and

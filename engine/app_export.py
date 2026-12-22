@@ -503,6 +503,7 @@ def card_payload(event_name, event_date, fights, skipped=(), parlays=None,
         "generated": _now(),
         "event": {"name": event_name, "date": event_date},
         "dataset_end": dataset_end,
+        "sources": sources(),
         "trained_on": trained_on,
         "fights": out,
         # A refused bout keeps its reason and both records, and carries the
@@ -523,6 +524,21 @@ def card_payload(event_name, event_date, fights, skipped=(), parlays=None,
         "parlays": parlays or [],
         "parlay_profiles": parlay_profiles or [],
     }
+
+
+def sources(cache=None):
+    """F1-16: the card's inputs - when each was last fetched, and how old it
+    may be before the app says so (when the card is within two days)."""
+    import odds_cache
+    if cache is None:
+        try:
+            cache = odds_cache.load()
+        except Exception:      # an unreadable cache: no time, said as such
+            cache = {}
+    t = [f["at"] for f in cache.get("fetches") or [] if f.get("status") == 200 and f.get("at")]
+    at = max(t) if t else None
+    return [{"name": "The books' prices", "at": at, "limit_h": odds_cache.STALE_AFTER_DAYS * 24,
+             "why": None if at else "none bought yet"}]
 
 
 def _simulation_payload(summary):
@@ -1362,6 +1378,10 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             "void_reasons": summary.get("void_reasons"),
             "by_engine": by_engine(summary),
             "by_event": by_event(history),
+            # G1-17 / D1-13: the live method and finish log loss (grade.method_live).
+            "method_live": summary.get("method_live"),
+            # F1-10: when the graded prices were seen, against the first bout.
+            "near_close": summary.get("near_close"),
             "upcoming": upcoming(history),
         },
         "auc_by_year": auc_by_year or [],

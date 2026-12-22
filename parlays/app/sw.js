@@ -17,7 +17,7 @@
 // underdog_v2, mixed, props), legs of other markets with estimated prices,
 // the legs a day could not offer and measured_v2; app.js draws them and
 // labels v1's two. A cached v3 page would show v1's tickets only.
-const CACHE = "yourparlays-v8";
+const CACHE = "yourparlays-v9";
 // How long the page waits for the network before opening from the cache.
 const DATA_CAP = 10000;   // ms before a hung data request falls back to the saved copy
 const SHELL_WAIT = 2500;

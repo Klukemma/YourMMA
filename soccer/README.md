@@ -31,7 +31,11 @@ and results days after a round. So, for **schedule and scores only**, two free, 
 
 - **ESPN's public scoreboard** (one request per league per day, four days back to ten ahead):
   kickoff, whether ESPN calls the time valid, status (scheduled, live, final, postponed,
-  cancelled, abandoned), score. Its betting lines are not read.
+  cancelled, abandoned), score. Its betting lines are stored but not used: since 2026-12-22
+  (F1-06), the one book's home/draw/away price on a board (DraftKings, or Bet 365) is kept with
+  the time it was seen, never once the match has started, in `soccer/data/odds_history/`. No pick
+  reads it until a pre-registered test, per league group on at least 150 matches, finds it close
+  to football-data.co.uk's average and scoring better than the model alone.
 - **fixturedownload.com** (one request per league for the season): kickoff and score. A round
   with no real time yet carries a placeholder clock, read as "no time".
 
@@ -40,6 +44,16 @@ agreement with this project or any promise to stay as it is: either can change o
 the app would fall back to football-data.co.uk alone. What the probe of 2026-10-26 measured
 against football-data.co.uk (every id, kickoff and score of the matches both had) is in
 `soccer_feed.py`'s docstring.
+
+## Price drift, posting to kickoff (F1-18)
+
+A pre-registered test (`engine/experiments/pick_drift_test.py`, run once on 2026-12-22) asked
+whether the side the app picks moves, between football-data.co.uk's posted average and its
+closing average, more than other sides posted at the same price. It reads no result. Per group,
+both halves of 2019-2025 must agree with a 95% interval clear of 0. The Record tab shows each
+group's sentence from the result file, whatever it says. Drift is about timing, not edge, and
+Stake's prices are not these averages. The extra leagues are not measured, because their
+history has only the closing price.
 
 ## Every league: what the run does with each
 
@@ -392,3 +406,14 @@ four weeks after the newest pick's kickoff to `soccer/data/prediction_history/YY
 
     python soccer/engine/soccer_predict.py --no-sync   # locally, on the snapshot as it is
     python -m pytest soccer/engine/tests -q
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+- **Recomputed on every run** from the results on file: the team ratings (walked forward), each league's
+  recalibration of the market price for its latest season (`soccer_model.fit_recalibration`), and the
+  goals and scores numbers' walk-forward.
+- **Never refitted automatically:** which basis each league's pick ships on (`soccer_leagues.SHIPPED`:
+  recalibrated, raw price or model), the bands' floors and the leagues in the app. Each changes only through
+  a registered test and a pull request.

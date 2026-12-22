@@ -310,7 +310,16 @@ from zoneinfo import ZoneInfo
 
 import soccer_data as sd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import odds_history  # noqa: E402  (shared/odds_history.py, F1-04)
+
 FEED = sd.DATA / "feed.json"
+# F1-06: the one book's home/draw/away price ESPN's boards carry, kept with
+# when it was seen and never once the match has started; stored only - no
+# pick reads it until its pre-registered test passes.
+PRICES = sd.DATA / "odds_history"
+PRICE_FIELDS = ("seen_at", "league", "season", "source_id", "kickoff", "time_confirmed", "home", "away", "book",
+                "home_dec", "draw_dec", "away_dec", "home_open", "draw_open", "away_open")
 SCHEMA = 1
 # Rows kept on file: three weeks back (soccer_log voids a pick whose match
 # has no result 21 days after kickoff; football-data.co.uk has every result
@@ -1072,7 +1081,7 @@ def espn_status(kind, log=print, where=""):
     return status, name
 
 
-def parse_espn(payload, league, request=None, seen_at=None, log=print, missing=None, phases=None):
+def parse_espn(payload, league, request=None, seen_at=None, log=print, missing=None, phases=None, prices=None):
     """One ESPN scoreboard response -> rows. Raises FeedError for a body that
     is not a scoreboard; an event it cannot read is skipped and warned (a
     club with no mapping is also added to `missing`; an event skipped for its
@@ -1082,7 +1091,7 @@ def parse_espn(payload, league, request=None, seen_at=None, log=print, missing=N
     rows = []
     for event in payload["events"]:
         try:
-            row = _espn_event(event, league, request, seen_at, log, missing, phases)
+            row = _espn_event(event, league, request, seen_at, log, missing, phases, prices)
         except (AttributeError, KeyError, TypeError, ValueError, IndexError) as err:
             eid = event.get("id") if isinstance(event, dict) else None
             log(f"   espn {league}: event {eid or '?'} unreadable ({err.__class__.__name__}: {err}); skipped")
@@ -1101,7 +1110,65 @@ def knockout_phase(event, league):
     return phase if meta is not None and meta.kind == "main" and KNOCKOUT.search(phase) else None
 
 
-def _espn_event(event, league, request, seen_at, log, missing=None, phases=None):
+def _american_dec(text):
+    """'+200' / '-110' / 'EVEN' -> a decimal price, or None."""
+    t = str(text or "").strip().upper()
+    if t in ("EVEN", "EV"):
+        return 2.0
+    try:
+        a = float(t)
+    except ValueError:
+        return None
+    if abs(a) < 100:
+        return None
+    return round(1 + (a / 100 if a > 0 else 100 / -a), 4)
+
+
+def _value_dec(side):
+    """A shape-B side ({"value": 2.6, "summary": "8/5"}) -> a decimal price."""
+    try:
+        v = float(side.get("value"))
+        if v > 1:
+            return round(v, 4)
+    except (TypeError, ValueError, AttributeError):
+        pass
+    try:
+        num, den = str(side.get("summary")).split("/")
+        return round(1 + float(num) / float(den), 4)
+    except (AttributeError, ValueError, ZeroDivisionError):
+        return None
+
+
+def espn_prices(comp):
+    """F1-06: [{book, home_dec, draw_dec, away_dec, home_open, ...}] from one
+    competition's odds - ESPN's two shapes on the recorded boards: a
+    "moneyline" with each side's open and current ("close") American price
+    (DraftKings), or homeTeamOdds / drawOdds / awayTeamOdds with a decimal
+    value (Bet 365). A book missing any of the three is left out."""
+    out = []
+    for o in comp.get("odds") or []:
+        if not isinstance(o, dict):
+            continue
+        prov = o.get("provider") or {}
+        book = prov.get("name") or prov.get("displayName")
+        ml = o.get("moneyline")
+        if isinstance(ml, dict) and all(isinstance(ml.get(k), dict) for k in ("home", "draw", "away")):
+            now = {k: _american_dec((ml[k].get("close") or {}).get("odds")) for k in ("home", "draw", "away")}
+            opened = {k: _american_dec((ml[k].get("open") or {}).get("odds")) for k in ("home", "draw", "away")}
+        elif all(isinstance(o.get(k), dict) for k in ("homeTeamOdds", "drawOdds", "awayTeamOdds")):
+            now = {"home": _value_dec(o["homeTeamOdds"]), "draw": _value_dec(o["drawOdds"]),
+                   "away": _value_dec(o["awayTeamOdds"])}
+            opened = {"home": None, "draw": None, "away": None}
+        else:
+            continue
+        if None in now.values() or not book:
+            continue
+        out.append({"book": book, **{f"{k}_dec": v for k, v in now.items()},
+                    **{f"{k}_open": (opened[k] if None not in opened.values() else None) for k in opened}})
+    return out
+
+
+def _espn_event(event, league, request, seen_at, log, missing=None, phases=None, prices=None):
     phase = knockout_phase(event, league)
     if phase:
         log(f"   espn {league}: event {event.get('id')} is in ESPN's '{phase}' phase, a play-off or cup tie - "
@@ -1131,6 +1198,10 @@ def _espn_event(event, league, request, seen_at, log, missing=None, phases=None)
             hg = ag = None
     day = uk_date(when)
     season = sd.season_for(league, day.isoformat())         # football-data.co.uk's convention for the league
+    if prices is not None and status != "final" and seen_at and seen_at < stamp(when):
+        for q in espn_prices(comp):
+            prices.append(dict(q, seen_at=seen_at, league=league, season=season, source_id=str(event["id"]),
+                               kickoff=stamp(when), time_confirmed=valid, home=home, away=away))
     espn_season = (event.get("season") or {}).get("year")
     if espn_season is not None and int(espn_season) != season:
         log(f"   espn {league} {home} v {away}: ESPN files it in season {espn_season}, its date in {season}")
@@ -1284,7 +1355,7 @@ def fetch(now=None, days_back=4, days_ahead=10, get=_get, leagues=LIVE_LEAGUES, 
     with the moment its own request was answered, never earlier; without it
     (a replay, a test) with `now`."""
     at = stamp(_aware(now))
-    rows, ok, failed, missing, phases = [], {}, {}, set(), set()
+    rows, ok, failed, missing, phases, prices = [], {}, {}, set(), set(), []
     start, streak, skipping = clock(), defaultdict(int), set()
     leagues = tuple(leagues)
     unfed = [code for code in leagues if code not in ESPN_SLUGS and code not in FD_SLUGS]
@@ -1319,7 +1390,7 @@ def fetch(now=None, days_back=4, days_ahead=10, get=_get, leagues=LIVE_LEAGUES, 
             seen = stamp(_aware(wall())) if wall is not None else at
             if kind == "espn":
                 got = parse_espn(payload, league, request=key, seen_at=seen, log=log, missing=missing,
-                                 phases=phases)
+                                 phases=phases, prices=prices)
             else:
                 got = parse_fixturedownload(payload, league, season, request=key, seen_at=seen, log=log,
                                             missing=missing)
@@ -1339,7 +1410,35 @@ def fetch(now=None, days_back=4, days_ahead=10, get=_get, leagues=LIVE_LEAGUES, 
         + (f"; {len(missing)} clubs with no mapping" if missing else "")
         + (f"; knock-out phases skipped: {', '.join(sorted(phases))}" if phases else ""))
     return {"at": at, "rows": rows, "ok": ok, "failed": failed, "unmapped": sorted(missing),
-            "skipped_phase": sorted(phases)}
+            "skipped_phase": sorted(phases), "prices": prices}
+
+
+def keep_prices(prices, root=None, log=print):
+    """F1-06: append ESPN's pre-kickoff prices to the day's history file
+    (shared/odds_history, kind "espn"), leaving out any match and book
+    whose three prices that file already holds - a run that saw nothing new
+    adds nothing. Never stops the run. Returns the rows kept."""
+    root = Path(root or PRICES)
+    kept = 0
+    try:
+        by_file = defaultdict(list)
+        for q in prices or []:
+            by_file[(q["season"], q["seen_at"][:10])].append(q)
+        for (season, day), rows in by_file.items():
+            path = odds_history.path_for(root, season, "espn", day)
+            have = set()
+            if path.exists():
+                import pandas as pd
+                old = pd.read_csv(path, dtype=str)
+                have = {(a, b, c, d, e) for a, b, c, d, e in
+                        zip(old["source_id"], old["book"], old["home_dec"], old["draw_dec"], old["away_dec"])}
+            new = [q for q in rows if (q["source_id"], q["book"], str(q["home_dec"]), str(q["draw_dec"]),
+                                       str(q["away_dec"])) not in have]
+            if new:
+                kept += odds_history.append(root, season, "espn", PRICE_FIELDS, new, new[0]["seen_at"])
+    except Exception as err:                         # noqa: BLE001 - kept beside the run, never in its way
+        log(f"   feeds: ESPN prices not kept ({err.__class__.__name__}: {str(err)[:120]})")
+    return kept
 
 
 # ------------------------------------------------------------- the snapshot
@@ -1508,6 +1607,8 @@ def sync(now=None, path=FEED, get=_get, days_back=4, days_ahead=10, leagues=LIVE
                 f"left as it is")
             return snap
         log(f"   feeds: the snapshot on file was unreadable ({unreadable}); rebuilt from this fetch")
+    kept = keep_prices(got.get("prices"), log=log)
+    log(f"   feeds: {len(got.get('prices') or [])} ESPN prices seen before kickoff, {kept} new kept")
     distrust_empty(snap.get("rows", []), got, log=log, previous=(snap.get("last_run") or {}).get("failed"))
     rows = merge(snap.get("rows", []), got, now, log=log)
     requests = dict(snap.get("requests") or {})

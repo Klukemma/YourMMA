@@ -1061,6 +1061,7 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         "model_through": data_through, "results_through": results_through,
         "provisional_results": int(len(prov)),
         "feeds_at": feed_run.get("at"), "prices_at": stamp(fetched_at),
+        "sources": sx.sources(stamp(fetched_at), feed_run.get("at")),
         # data_problems: football-data.co.uk's files this run's sync kept on
         # file (failed, short, unreadable, budget spent) or found no longer
         # published, per league - that league's data may be stale
@@ -1082,6 +1083,7 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
                                               seasons=seasons),
                             model_through=data_through), out_dir)
     sx.write("performance", {"backtest": bts, "basis": basis, "track_record": live_record(history),
+                             "drift": sx.pick_drift(),
                              "model_through": data_through, "generated": sx.now_stamp(now)}, out_dir)
     return {"entries": entries, "shown": shown_picks, "off": off, "tbc": tbc, "results": results,
             "backtest": bts, "weights": weights, "frame": frame, "schedule": sched,

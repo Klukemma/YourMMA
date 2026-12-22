@@ -435,6 +435,21 @@ def load_app_files():
             "matches": _app_file(SOCCER_MATCHES, "matches")}
 
 
+def sources_of(files):
+    """F1-16: each sport file's inputs (its `sources`), named by sport, for
+    the parlay app's one banner."""
+    out = []
+    for key, sport in (("card", "MMA"), ("week", "NFL"), ("matches", "Soccer")):
+        for src in (files.get(key) or {}).get("sources") or []:
+            out.append(dict(src, name=f"{sport}: {src['name']}"))
+    return out
+
+
+def next_starts(starts, now):
+    """The events still ahead (their starts, ISO), for the banner's 48 h."""
+    return sorted({_iso(t) for t in (starts or {}).values() if t is not None and t > now})
+
+
 def starts_on_file(files):
     """{event key (as leg() keys it): its start as the files have it NOW},
     started events included - the legs leave them out. WHY: a ticket locks
@@ -2137,6 +2152,7 @@ def main():
     show = update(history, now, legs, dogs, why, starts, v2=live_v2(now, files))
     graded = grade_all(history, now)
     out = payload(history, show, now, graded, why, starts)
+    out["sources"], out["next_starts"] = sources_of(files), next_starts(starts, now)
     text = json.dumps(out, indent=1, allow_nan=False)
     if args.no_write:
         print(text)

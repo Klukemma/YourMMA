@@ -1,8 +1,16 @@
-# MMA Prediction System v4 - runtime dependencies
-pandas>=2.0
-numpy>=1.24
-scipy>=1.10
-scikit-learn>=1.3
-xgboost>=2.0
-optuna>=3.4
-requests>=2.31
+# Runtime dependencies for all four engines (MMA, NFL, soccer, parlays):
+# every workflow installs from this file.
+#
+# PINNED EXACTLY (G1-15). With "this version or newer", a library release
+# could change every sport's fits on the next scheduled run with nobody
+# told. A version change is its own pull request, which prints this week's
+# and this card's chances before and after. The monthly canary
+# (.github/workflows/canary.yml) strips these pins to run the suites on the
+# newest releases, so a break shows up before a bump is proposed.
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+optuna==5.1.0
+requests==2.34.2

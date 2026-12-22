@@ -3258,6 +3258,8 @@ elif not _should_fetch:
 else:
     print(f"\n[Odds] Fetching: {_why}.")
     load_odds()
+    if _LAST_ODDS_STATUS == 200:
+        _odds_cache.keep_history(_LAST_ODDS_PAYLOAD)
     _parsed = _odds_cache.parse_events(_LAST_ODDS_PAYLOAD)
     _added, _refreshed = _odds_cache.merge(_cache, _parsed)
     _odds_cache.record_fetch(_cache, _LAST_ODDS_STATUS, len(_parsed),
@@ -4442,6 +4444,16 @@ for _card_fight in _app_card['fights']:
 if _method_estimator['missing']:
     print(f"   [method legs] {_method_estimator['missing']}")
 # END OF THE METHOD LEGS
+
+# D1-13: what the app shows beside each logged pick (the method and finish
+# chances, the prop legs' estimates, the round chart), on the pick's row -
+# under the same before-the-bell gate as the picks.
+if _may_log_parlays and _grade.picks_may_be_logged(EVENT_DATE, first_start=_first_start):
+    _shown_history = load_prediction_history()
+    _shown = _grade.attach_shown(_shown_history, str(EVENT_DATE), _app_card['fights'])
+    with open(PREDICTIONS_LOG_FILE, 'w') as _f:
+        json.dump(_shown_history, _f, indent=2)
+    print(f"[Tracking] What the app shows kept on {_shown} picks")
 
 for _path in _app_export.write_all(APP_DATA_DIR, {'card': _app_card}):
     print(f"\nApp data: {_path}")

@@ -72,3 +72,11 @@ another one (main's, to compare). The backtest checks that its 1,000-salt draw r
 `sameday.build_dog` at the live salt, and stops if it does not.
 
 For entertainment and analysis - not betting advice.
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+Nothing is fitted here. Each run reads the three sports' app files as they are and builds the tickets by
+the rules in `engine/sameday.py` (the band, the leg limit, the salts and the price rules), which are fixed in
+code and change only through a registered test and a pull request.

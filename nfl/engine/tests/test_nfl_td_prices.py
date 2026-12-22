@@ -514,7 +514,10 @@ def test_the_spend_replay_counts_each_round_by_the_rules():
     sun, late = pd.Timestamp("2026-11-29 06:17"), pd.Timestamp("2026-11-29 15:47")
     spend = no.replay_spend([kickoff], [tue, sat, sun, late], refresh_runs=[sun])
     line = len(no.PARAMS["markets"].split(",")) * len(no.PARAMS["regions"].split(","))
-    assert spend == {"2026-11": {"lines": 3 * line, "td_window": 2, "td_early": 1, "total": 3 * line + 3}}
+    # B1-19: each window call could carry the receiving yards - counted
+    # apart from "total", which is the TD rules' own spend.
+    assert spend == {"2026-11": {"lines": 3 * line, "td_window": 2, "td_early": 1, "total": 3 * line + 3,
+                                 "yards_wanted": 2}}
     # A game first seen inside its window is bought there, never early too.
     assert no.replay_spend([kickoff], [sat])["2026-11"]["td_early"] == 0
     # The replay's books never post early, so every retry is made: with
@@ -572,3 +575,25 @@ def test_the_credits_other_engines_spend_are_read_off_the_shared_counter():
         cache["fetches"].append(dict({"at": at + "Z", "status": 200, "events": 1, "credits_remaining": left},
                                      **extra))
     assert no.others_spend(cache) == {"2026-11": 3.0}
+
+
+def test_the_final_run_buys_each_game_close_to_kickoff_once(monkeypatch):
+    """F1-02: ODDS_REFRESH=final (the dispatcher's run after the inactives)
+    asks for each game within FINAL_TD_HOURS of kickoff whose prices were
+    seen before then - once: a price seen inside those hours is not bought
+    again, and a game further off is left to its usual rules."""
+    cache = _cache_with_prices()
+    for entry in cache["td"].values():
+        entry["seen"] = "2026-10-25T08:00:00Z"                     # 11 h before the final run
+    final = datetime(2026, 10, 25, 19, 5, tzinfo=timezone.utc)      # 80 min before LV @ KC
+    usual = no.td_due(cache, UPCOMING, now=final)
+    assert ("LV", "KC", KICKOFF) not in usual                         # not stale yet
+    assert no.td_due(cache, UPCOMING, now=final, final=True) == [("LV", "KC", KICKOFF)] + usual
+    cache["td"]["2026-10-25|LV|KC"]["seen"] = "2026-10-25T19:05:00Z"
+    assert no.td_due(cache, UPCOMING, now=final, final=True) == usual
+    monkeypatch.setenv("ODDS_REFRESH", "final")
+    asked = []
+    monkeypatch.setattr(no, "td_due", lambda *a, **k: asked.append(k.get("final")) or [])
+    monkeypatch.setattr(no, "td_early_due", lambda *a, **k: [])
+    no.refresh_td(no.empty(), UPCOMING, api_key="K", log=lambda *_: None, now=final)
+    assert asked == [True]

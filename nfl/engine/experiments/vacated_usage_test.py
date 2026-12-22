@@ -295,14 +295,10 @@ def add_vacated(frame, listed, kind):
 def paired(d, groups):
     """Mean of the per-row differences `d`, its SE, and its SE clustered by
     `groups` (the game: rows of one game share its score)."""
-    d = np.asarray(d, float)
-    n = len(d)
-    mean = float(d.mean())
-    se = float(d.std(ddof=1) / math.sqrt(n)) if n > 1 else None
-    g = pd.Series(d - mean).groupby(np.asarray(groups)).sum()
-    G = len(g)
-    se_c = float(math.sqrt((g ** 2).sum() * G / (G - 1)) / n) if G > 1 else None
-    return {"rows": n, "games": G, "diff": mean, "se": se, "se_game": se_c}
+    # A1-19: the shared helper in nfl_backtest (this test's formula, moved
+    # there unchanged).
+    import nfl_backtest as bt
+    return bt.paired_diff(d, groups)
 
 
 def rule(pooled, parts):

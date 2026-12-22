@@ -132,6 +132,20 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   - Elo tuning;
   - recency weighting, rolling windows, gradient boosting, calibration;
   - roughly 200 spread and total configurations. None beats -110 in both periods.
+- **Line movement (A1-02), stopped at the probe** (`nfl/engine/probe_lines.py`, run once on
+  2026-12-22; `nfl/data/lines_probe/report.json`). The test of open-to-close movement needs an
+  opening and a closing price for at least 90% of past games, close to nflverse's. aussportsbetting.com
+  answered with a bot check, which is not worked around. ESPN's odds feed has both prices only for
+  2024-2025. Of 6 games sampled per season from 2006 to 2025, 2006-2011 carry no price, 2012-2021 a
+  current line only and 2022-2023 a close without an open. The stop rule fails, so the test was not
+  registered.
+- **Wind and passing yards (F1-12), failed** (`nfl/engine/experiments/wind_pass_yards_test.py`,
+  registered and run once on 2026-12-22). The game's recorded wind was added to the passing-yards
+  ridge, as an upper bound on what any forecast could know. On 2016-2025 it moved the error by
+  -0.18 yards a QB-game, and the 95% interval reached 0 (-0.36 to +0.0007). So no forecast store
+  was started and the weather question for passing yards is closed. The effect is below what the
+  test could detect (0.25 yards), so this is not proof that wind does nothing. The gain was in
+  winds of 15 mph and up, which is only a hypothesis for a new test.
 
 ## Same-game tickets
 
@@ -295,6 +309,12 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
                                   player per team-game for red-zone and goal-to-go carries, targets
                                   and touchdowns; the measurement plan is in its docstring (sync +
                                   loaders)
+    nfl/engine/probe_lines.py     A1-02's one-off probe of past opening and closing prices (stopped;
+                                  see "What was tried and not shipped")
+    nfl/engine/probe_qb.py        F1-14's probe, Weeks 16-17 of 2026: on the dispatcher's runs before
+                                  a kickoff window, the quarterbacks ESPN names for each game about to
+                                  start (names only) -> nfl/data/qb_probe/; its report decides whether
+                                  a "QB differs from the projection" flag is wired (90% or more)
     nfl/data/                     snapshots (games, team games, QB games, injuries, approach and
                                   approach players), odds cache, pick log
     nfl/data/ncaa/                college snapshot: schedule and lines per season, teams, the live week
@@ -318,3 +338,14 @@ Sunday runs buy fresh prices (3 credits each). Run it by hand from the Actions t
 
 Data: [nflverse](https://github.com/nflverse) schedules with closing lines, team and player
 statistics, and injury reports. For entertainment and analysis, not betting advice.
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+- **Refitted on every predict run** (`nfl_predict.py`): Elo, rebuilt from the results on file; the winner,
+  margin and total models and the blend, walked forward season by season (`nfl_model.walk_forward`: the
+  blend learns from out-of-sample predictions); the touchdown and yards models (`fit_live`).
+- **Never refitted automatically:** the same-game ticket rules and their constants (v2's pair), the
+  confidence bands' cut points, the TD-price and credit rules (`nfl_odds.py`), and every feature list.
+  Each changes only through a registered test and a pull request.

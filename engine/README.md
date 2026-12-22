@@ -203,6 +203,18 @@ It also runs as a GitHub Action (`.github/workflows/update-dataset.yml`),
 weekly and on demand — Actions → Update UFC dataset → Run workflow, which works
 from the GitHub mobile app. Needs a `KAGGLE_API_TOKEN` repository secret.
 
+### Fight-week card check (F1-11)
+
+The card is typed by hand, so a bout can change after the prediction. Once a day in fight week,
+the dispatcher starts a `check-card` run (`check_card.py`, 0 credits). It compares the card with
+the odds API's free event list and the event's Wikipedia page, matching names as the odds code
+does. It flags only two things: one of our fighters listed against someone else, or a bout
+missing from the event list on two checks at least 12 hours apart. A flagged bout shows
+"Changed since the prediction" in the app. The flags go to the issue "UFC card changed since the
+prediction", and every check is kept in `data/card_check.json`. After four cards it will be
+measured against the post-event record of changes (`fetch_fight_changes.py`): the share of real
+changes flagged before fight day, with at most one false alarm per card.
+
 ### While Kaggle lags
 
 The Kaggle dataset stopped at 2026-08-08, and UFCStats answers scripts with a
@@ -329,6 +341,7 @@ First run, at the pinned commit (2026-12-14):
 | [Kaggle: neelagiriaditya/ufc-datasets-1994-2025](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025) | the archive's bouts through 2026-08-08 | see the dataset page |
 | Wikipedia event pages | provisional results (`sync_wiki.py`) | see each page |
 | [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), at the commit recorded beside each row in `data/greco_backfill.json` (the first run's: [`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e)) | per-fight statistics for the rows listed in `data/greco_backfill.json` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
+| Kalshi's public market data (no key) | a probe only (F1-08, `probe_kalshi.py`, mode `probe-kalshi`): its UFC markets, saved raw with a coverage and spread report in `data/kalshi_probe/`; no pick, price or app number reads it, and it would only ever be shown as "reference, Kalshi" | see Kalshi's terms |
 
 The statistics taken from Greco1899/scrape_ufc_stats, and the rows derived from
 them, are licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
@@ -477,6 +490,16 @@ strong one.
 
 `roi.py` settles one unit per pick against historical odds
 (`data/odds.csv`, fetched by `sync_kaggle.py fetch-odds`).
+
+**The 2026 rows of `odds.csv` are not closing lines.** Each is the best price of each side
+across the books, often from two books, taken whenever a run last fetched the card. From
+2026-12-22 (F1-10) a settled bout's row also carries the median book's pair (`median_a`,
+`median_b`, `books_median`), when that line was seen (`seen_at`), the card's first bout as the
+feed lists it (`first_bout`) and the minutes between them (`minutes_before_first`, negative when
+seen after the card began). A row already written gets them only while the price cache still
+holds the bout at the same best pair; older rows leave them empty. `grade.py` reports how many
+were seen within 3 hours of the first bout and both pairs' margins (`near_close` in
+`performance.json`).
 
 From 2026-01-01, of 130 graded picks the 65 that could be priced:
 
@@ -787,3 +810,14 @@ point in time.
 - `predict_fight_prod()` is called three times per fight per run (card table,
   compact summary, bettability analysis). Worth caching before this sits behind
   an API.
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+- **Refitted on every predict run** (`predict_card.py`, on the dataset as it is that day): the winner
+  ensemble (logistic regression, random forest, XGBoost, MLP), its Platt calibration, and the method, finish
+  and round heads, on the temporal train / calibration / test split described under Model.
+- **Never refitted automatically:** the hyperparameters (`RUN_OPTUNA = False`: the pre-tuned values in the
+  file), the feature list, the market blend's weight and the method price estimator
+  (`engine/data/method_price.json`, frozen). Each changes only through a registered test and a pull request.
