@@ -136,16 +136,39 @@ def cell(recs, built, confident):
     return out
 
 
-def grid(recs, spans):
-    """Every pair of nfl_sgp2's grids, its cell() per period of `spans`."""
+def grid(recs, spans, pairs=None):
+    """Every pair of nfl_sgp2's grids (or of `pairs`), its cell() per
+    period of `spans`."""
+    pairs = pairs or [(c, t) for c in sgp2.CONFIDENT_GRID for t in sgp2.TD_FLOOR_GRID]
     rows = []
-    for confident in sgp2.CONFIDENT_GRID:
-        for td_floor in sgp2.TD_FLOOR_GRID:
-            built = tickets(recs, confident, td_floor)
-            rows.append({"confident": confident, "td_floor": td_floor,
-                         "periods": {name: cell(_in(recs, span), _in(built, span), confident)
-                                     for name, span in spans.items()}})
+    for confident, td_floor in pairs:
+        built = tickets(recs, confident, td_floor)
+        rows.append({"confident": confident, "td_floor": td_floor,
+                     "periods": {name: cell(_in(recs, span), _in(built, span), confident)
+                                 for name, span in spans.items()}})
     return rows
+
+
+def pair_choice(recs, confident, td_floor, test=None):
+    """nfl_sgp2.PAIR_TEST replayed: the objective between the shipped pair
+    and the one it replaced, on the test's seasons. Returns the payload's
+    `chosen` fields for the shipped pair (its cell on those seasons as
+    `dev`, the replaced pair's beside it), or None when the shipped pair is
+    the one the test replaced (or there is no test)."""
+    test = sgp2.PAIR_TEST if test is None else test
+    if test is None or (confident, td_floor) == tuple(test["replaced"]):
+        return None
+    on = tuple(test["on"])
+    name = f"{on[0]}-{on[1]}"
+    rows = grid(recs, {name: on}, pairs=[tuple(test["replaced"]), (confident, td_floor)])
+    cells = [dict(r["periods"][name], confident=r["confident"], td_floor=r["td_floor"]) for r in rows]
+    best, cleared = objective(cells)
+    strip = lambda c: {k: v for k, v in c.items() if k not in ("confident", "td_floor")}  # noqa: E731
+    return {"on": list(on), "objective": sgp2.objective_now(test), "dev": strip(cells[1]),
+            "cleared": cleared, "pairs": len(cells),
+            "reproduced": best is not None and (best["confident"], best["td_floor"]) == (confident, td_floor),
+            "test": {"file": test["file"], "decided": test["decided"], "replaced": list(test["replaced"]),
+                     "replaced_chosen_on": test["replaced_chosen_on"], "replaced_cell": strip(cells[0])}}
 
 
 def objective(cells):
@@ -292,7 +315,9 @@ def payload_of(data, recs, left_out, confident, td_floor, chosen_on, every_recs=
                               for name, span in spans.items()}
     rows = grid(recs, spans)
     now, cleared = objective(dev_cells(rows))
-    dev = next(c for c in dev_cells(rows) if (c["confident"], c["td_floor"]) == (confident, td_floor))
+    on_grid = any((r["confident"], r["td_floor"]) == (confident, td_floor) for r in rows)
+    shipped = rows if on_grid else grid(recs, spans, pairs=[(confident, td_floor)])
+    dev = next(c for c in dev_cells(shipped) if (c["confident"], c["td_floor"]) == (confident, td_floor))
     out["chosen"] = {
         "confident": confident, "td_floor": td_floor, "chosen_on": chosen_on, "on": list(sgp2.DEV),
         "objective": sgp2.OBJECTIVE, "coverage_min": sgp2.COVERAGE_MIN,
@@ -301,9 +326,20 @@ def payload_of(data, recs, left_out, confident, td_floor, chosen_on, every_recs=
         "cleared": cleared, "pairs": len(rows),
         "reproduced": now is not None and (now["confident"], now["td_floor"]) == (confident, td_floor),
         "rises": rises(dev_cells(rows)), "untouched": sgp2.UNTOUCHED_NOTE}
-    out["grid"] = {"report_only": True, "rows": rows,
-                   "note": "every pair of the grid, per period; only the DEV figures chose, and only by "
-                           "the objective"}
+    by_test = pair_choice(recs, confident, td_floor)
+    if by_test is not None:
+        # Chosen by nfl_sgp2.PAIR_TEST, not by the grid on DEV: its figures,
+        # with what the grid's own objective picks on DEV beside them.
+        out["chosen"].update(by_test, grid_choice=None if now is None else {
+            "on": list(sgp2.DEV), "confident": now["confident"], "td_floor": now["td_floor"],
+            "cleared": cleared, "pairs": len(rows)})
+    out["grid"] = {"report_only": True,
+                   "rows": rows + ([] if on_grid else [dict(shipped[0], off_grid=True)]),
+                   "note": ("every pair of the grid, per period; only the DEV figures chose, and only by "
+                            "the objective" if by_test is None else
+                            "every pair of the grid, per period, and the shipped pair (off the grid), which "
+                            "a test between it and the pair the grid chose on DEV chose on "
+                            f"{by_test['on'][0]}-{by_test['on'][1]}")}
     same = [r for r in recs if sgp2.eligible(r["p_pick"], confident)]
     v1 = bk.measure(v1_tickets(same), current, no_price, CHANCE_EDGES)
     out["v1_same_games"] = {"report_only": True, "version": sgp.VERSION, "games": v1["games"],
@@ -390,7 +426,7 @@ def headline(payload):
     c = payload["chosen"]
     s = c["dev"]["small"]
     lines = [bk.headline(payload),
-             f"  chosen on {DEV_NAME} ({c['chosen_on']}): CONFIDENT {c['confident']}, TD_FLOOR "
+             f"  chosen on {c['on'][0]}-{c['on'][1]} ({c['chosen_on']}): CONFIDENT {c['confident']}, TD_FLOOR "
              f"{c['td_floor']} - SMALL in {s['coverage']:.1%} of {c['dev']['games']:,} games, hit "
              f"{s['hit_rate']:.1%}; {c['cleared']} of {c['pairs']} pairs cleared; reproduced: {c['reproduced']}",
              f"  {c['rises']['note']}" if (c.get("rises") or {}).get("note") else "",

@@ -4,8 +4,10 @@ pick's best TD scorer in SMALL, v1's totals, everything kept from v1, the
 two numbers from the pre-registered grids, and the reasons a ticket is not
 built."""
 
+import json
 import math
 import random
+from pathlib import Path
 
 import pytest
 
@@ -44,12 +46,21 @@ def test_the_grids_and_the_coverage_floor_are_the_pre_registered_ones():
     assert sgp2.CONFIDENT_GRID == (0.60, 0.65, 0.70, 0.75)
     assert sgp2.TD_FLOOR_GRID == (0.35, 0.40, 0.45, 0.50)
     assert sgp2.COVERAGE_MIN == 0.25 and sgp2.DEV == (2014, 2019) and sgp2.CONFIRM == (2020, 2025)
-    # Chosen from the grids (or not yet, and then nothing is built).
+    # Chosen from the grids (or not yet, and then nothing is built) - or, off
+    # the grids, by the pre-registered test PAIR_TEST names, against the
+    # grid's choice it replaced.
     if sgp2.CONFIDENT is None:
         assert sgp2.TD_FLOOR is None and sgp2.CHOSEN_ON is None
-    else:
+    elif sgp2.PAIR_TEST is None:
         assert sgp2.CONFIDENT in sgp2.CONFIDENT_GRID and sgp2.TD_FLOOR in sgp2.TD_FLOOR_GRID
         assert sgp2.CHOSEN_ON is not None
+    else:
+        old_c, old_t = sgp2.PAIR_TEST["replaced"]
+        assert old_c in sgp2.CONFIDENT_GRID and old_t in sgp2.TD_FLOOR_GRID
+        assert sgp2.CHOSEN_ON == sgp2.PAIR_TEST["decided"] and (sgp2.CONFIDENT, sgp2.TD_FLOOR) != (old_c, old_t)
+        run = json.loads((Path(sgp2.__file__).parent / "experiments" / "sgp2_pair_test.json").read_text())
+        assert run["verdict"]["pair"] == [sgp2.CONFIDENT, sgp2.TD_FLOOR]
+        assert run["incumbent"]["pair"] == [old_c, old_t]
 
 
 def test_until_the_numbers_are_chosen_no_ticket_is_built():
@@ -258,13 +269,22 @@ def test_untouched_says_it_covers_the_two_numbers_and_why_not_smalls_clause():
     doc = " ".join(sgp2.__doc__.split())
     lo, hi = sgp2.SMALL_RESEARCH
     assert "P(TD | his team won) was" in doc and f"({lo}-{hi}, the research before v1)" in doc
-    note = sgp2.UNTOUCHED_NOTE
-    assert note == sgp2.untouched_note() and note.startswith("Untouched means the two numbers")
+    assert sgp2.UNTOUCHED_NOTE == sgp2.untouched_note()
+    # The rule's own pair (no test): DEV chose it, and the clause's seasons overlap CONFIRM.
+    note = sgp2.untouched_note(test=None)
+    assert note.startswith("Untouched means the two numbers")
     assert f"{sgp2.DEV[0]}-{sgp2.DEV[1]} alone" in note and f"a {lo}-{hi} statistic" in note
     both = f"{max(lo, sgp2.CONFIRM[0])}-{min(hi, sgp2.CONFIRM[1])}"
     assert f"for that clause {both} is not a clean holdout" in note
     # Research that does not overlap the seasons measured says nothing.
-    assert sgp2.untouched_note(research=(2010, 2013)) is None
+    assert sgp2.untouched_note(research=(2010, 2013), test=None) is None
+    # A pair a test chose on DEV and CONFIRM together: only the current season is untouched.
+    t = {"on": (2014, 2025), "replaced": (0.65, 0.45)}
+    chose = sgp2.untouched_note(test=t)
+    assert chose.startswith("Untouched means the current season only") and "2014-2025" in chose
+    assert f"a {lo}-{hi} statistic" in chose
+    assert sgp2.marks(2026, test=t) == {"chose": [[2014, 2019], [2020, 2025]], "untouched": [[2026, 2026]]}
+    assert sgp2.marks(2026, test=None) == {"chose": [[2014, 2019]], "untouched": [[2020, 2025], [2026, 2026]]}
 
 
 # ---------------------------------------------------------------- helpers

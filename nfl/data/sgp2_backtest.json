@@ -2,19 +2,18 @@
  "alt_small": {
   "periods": {
    "2014-2019": {
-    "coverage": 0.282147,
-    "differs": 11,
+    "coverage": 0.286517,
+    "differs": 36,
     "meter": {
-     "graded": 452,
-     "hit_rate": 0.440265,
+     "graded": 459,
+     "hit_rate": 0.431373,
      "hit_rate_reason": null,
-     "lost": 253,
-     "mean_chance": 0.422459,
-     "mean_chance_graded": 0.422734,
-     "not_built": 1150,
+     "lost": 261,
+     "mean_chance": 0.398793,
+     "mean_chance_graded": 0.399065,
+     "not_built": 1143,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 333,
-      "not a confident game: the pick's chance is below 65%": 817
+      "not a confident game: the pick's chance is below 72.5%": 1143
      },
      "pending": 0,
      "profit": null,
@@ -23,25 +22,24 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 452,
+     "tickets": 459,
      "void": 0,
-     "won": 199
+     "won": 198
     }
    },
    "2020-2025": {
-    "coverage": 0.314235,
-    "differs": 18,
+    "coverage": 0.294743,
+    "differs": 27,
     "meter": {
-     "graded": 532,
-     "hit_rate": 0.43985,
+     "graded": 499,
+     "hit_rate": 0.45491,
      "hit_rate_reason": null,
-     "lost": 298,
-     "mean_chance": 0.425374,
-     "mean_chance_graded": 0.426588,
-     "not_built": 1161,
+     "lost": 272,
+     "mean_chance": 0.411842,
+     "mean_chance_graded": 0.412769,
+     "not_built": 1194,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 287,
-      "not a confident game: the pick's chance is below 65%": 874
+      "not a confident game: the pick's chance is below 72.5%": 1194
      },
      "pending": 0,
      "profit": null,
@@ -50,25 +48,24 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 532,
+     "tickets": 499,
      "void": 0,
-     "won": 234
+     "won": 227
     }
    },
    "2026": {
-    "coverage": 0.327014,
-    "differs": 3,
+    "coverage": 0.274882,
+    "differs": 1,
     "meter": {
-     "graded": 69,
-     "hit_rate": 0.57971,
+     "graded": 58,
+     "hit_rate": 0.551724,
      "hit_rate_reason": null,
-     "lost": 29,
-     "mean_chance": 0.437768,
-     "mean_chance_graded": 0.437768,
-     "not_built": 142,
+     "lost": 26,
+     "mean_chance": 0.423028,
+     "mean_chance_graded": 0.423028,
+     "not_built": 153,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 32,
-      "not a confident game: the pick's chance is below 65%": 110
+      "not a confident game: the pick's chance is below 72.5%": 153
      },
      "pending": 0,
      "profit": null,
@@ -77,25 +74,24 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 69,
+     "tickets": 58,
      "void": 0,
-     "won": 40
+     "won": 32
     }
    },
    "all": {
-    "coverage": 0.300342,
-    "differs": 32,
+    "coverage": 0.289789,
+    "differs": 64,
     "meter": {
-     "graded": 1053,
-     "hit_rate": 0.449193,
+     "graded": 1016,
+     "hit_rate": 0.449803,
      "hit_rate_reason": null,
-     "lost": 580,
-     "mean_chance": 0.424935,
-     "mean_chance_graded": 0.425666,
-     "not_built": 2453,
+     "lost": 559,
+     "mean_chance": 0.406586,
+     "mean_chance_graded": 0.407163,
+     "not_built": 2490,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 652,
-      "not a confident game: the pick's chance is below 65%": 1801
+      "not a confident game: the pick's chance is below 72.5%": 2490
      },
      "pending": 0,
      "profit": null,
@@ -104,67 +100,77 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1053,
+     "tickets": 1016,
      "void": 0,
-     "won": 473
+     "won": 457
     }
    }
   },
   "report_only": true,
-  "rule": "SMALL with the game's best TD at 45% or more, whichever team, instead of the pick's team's first",
-  "untouched": "Untouched means the two numbers: they were chosen on 2014-2019 alone. SMALL's taking the pick's own team's scorer first is a clause of the rule, motivated by a 2016-2025 statistic (how often a player scored when his team won against when it lost, the research before v1), so for that clause 2020-2025 is not a clean holdout; SMALL with the game's best TD, beside it, is the comparison that shows the clause's effect."
+  "rule": "SMALL with the game's best TD at 28% or more, whichever team, instead of the pick's team's first",
+  "untouched": "Untouched means the current season only: the two numbers were chosen on 2014-2025 (a test between them and the pair first chosen on 2014-2019 alone), so 2014-2025's figures are the ones that chose them, not a holdout. SMALL's taking the pick's own team's scorer first is a clause of the rule, motivated by a 2016-2025 statistic (how often a player scored when his team won against when it lost, the research before v1); SMALL with the game's best TD, beside it, is the comparison that shows the clause's effect."
  },
  "chosen": {
-  "chosen_on": "2026-11-24",
-  "cleared": 9,
-  "confident": 0.65,
+  "chosen_on": "2026-12-22",
+  "cleared": 2,
+  "confident": 0.725,
   "coverage_min": 0.25,
   "dev": {
-   "confident_games": 785,
-   "games": 1602,
+   "confident_games": 958,
+   "games": 3295,
    "kinds": {
     "large": {
-     "hit_rate": 0.052632,
-     "lost": 36,
-     "mean_chance": 0.062919,
-     "tickets": 38,
+     "hit_rate": 0.035797,
+     "lost": 835,
+     "mean_chance": 0.038415,
+     "tickets": 866,
      "void": 0,
-     "won": 2
+     "won": 31
     },
     "medium": {
-     "hit_rate": 0.210177,
-     "lost": 357,
-     "mean_chance": 0.197496,
-     "tickets": 452,
+     "hit_rate": 0.204593,
+     "lost": 762,
+     "mean_chance": 0.188397,
+     "tickets": 958,
      "void": 0,
-     "won": 95
+     "won": 196
     },
     "rookie": {
-     "hit_rate": 0.241228,
-     "lost": 173,
-     "mean_chance": 0.250525,
-     "tickets": 228,
+     "hit_rate": 0.275424,
+     "lost": 171,
+     "mean_chance": 0.264741,
+     "tickets": 236,
      "void": 0,
-     "won": 55
+     "won": 65
     },
     "small": {
-     "hit_rate": 0.44469,
-     "lost": 251,
-     "mean_chance": 0.421769,
-     "tickets": 452,
+     "hit_rate": 0.454071,
+     "lost": 523,
+     "mean_chance": 0.403351,
+     "tickets": 958,
      "void": 0,
-     "won": 201
+     "won": 435
     }
    },
    "small": {
-    "coverage": 0.282147,
-    "hit_rate": 0.44469,
-    "lost": 251,
-    "mean_chance": 0.421769,
-    "tickets": 452,
+    "coverage": 0.290744,
+    "hit_rate": 0.454071,
+    "lost": 523,
+    "mean_chance": 0.403351,
+    "tickets": 958,
     "void": 0,
-    "won": 201
+    "won": 435
    }
+  },
+  "grid_choice": {
+   "cleared": 9,
+   "confident": 0.7,
+   "on": [
+    2014,
+    2019
+   ],
+   "pairs": 16,
+   "td_floor": 0.4
   },
   "grids": {
    "confident": [
@@ -180,13 +186,13 @@
     0.5
    ]
   },
-  "objective": "the highest SMALL hit rate (won / (won + lost)) among the pairs that build a SMALL ticket in at least 25% of 2014-2019's games; ties to the larger coverage, then the lower CONFIDENT, then the lower TD_FLOOR",
+  "objective": "the higher SMALL hit rate (won / (won + lost)) on 2014-2025, between this pair and the one it replaced, among pairs that build a SMALL ticket in at least 25% of those games; ties to the larger coverage, then the lower CONFIDENT, then the lower TD_FLOOR",
   "on": [
    2014,
-   2019
+   2025
   ],
-  "pairs": 16,
-  "reproduced": false,
+  "pairs": 2,
+  "reproduced": true,
   "rises": {
    "best_without_floor": {
     "confident": 0.75,
@@ -247,14 +253,70 @@
    "report_only": true,
    "steps": 24
   },
-  "td_floor": 0.45,
-  "untouched": "Untouched means the two numbers: they were chosen on 2014-2019 alone. SMALL's taking the pick's own team's scorer first is a clause of the rule, motivated by a 2016-2025 statistic (how often a player scored when his team won against when it lost, the research before v1), so for that clause 2020-2025 is not a clean holdout; SMALL with the game's best TD, beside it, is the comparison that shows the clause's effect."
+  "td_floor": 0.275,
+  "test": {
+   "decided": "2026-12-22",
+   "file": "nfl/engine/experiments/sgp2_pair_test.py",
+   "replaced": [
+    0.65,
+    0.45
+   ],
+   "replaced_cell": {
+    "confident_games": 1604,
+    "games": 3295,
+    "kinds": {
+     "large": {
+      "hit_rate": 0.074468,
+      "lost": 87,
+      "mean_chance": 0.062889,
+      "tickets": 94,
+      "void": 0,
+      "won": 7
+     },
+     "medium": {
+      "hit_rate": 0.222561,
+      "lost": 765,
+      "mean_chance": 0.200623,
+      "tickets": 984,
+      "void": 0,
+      "won": 219
+     },
+     "rookie": {
+      "hit_rate": 0.245327,
+      "lost": 323,
+      "mean_chance": 0.252456,
+      "tickets": 428,
+      "void": 0,
+      "won": 105
+     },
+     "small": {
+      "hit_rate": 0.445122,
+      "lost": 546,
+      "mean_chance": 0.423133,
+      "tickets": 984,
+      "void": 0,
+      "won": 438
+     }
+    },
+    "small": {
+     "coverage": 0.298634,
+     "hit_rate": 0.445122,
+     "lost": 546,
+     "mean_chance": 0.423133,
+     "tickets": 984,
+     "void": 0,
+     "won": 438
+    }
+   },
+   "replaced_chosen_on": "2026-11-24"
+  },
+  "untouched": "Untouched means the current season only: the two numbers were chosen on 2014-2025 (a test between them and the pair first chosen on 2014-2019 alone), so 2014-2025's figures are the ones that chose them, not a holdout. SMALL's taking the pick's own team's scorer first is a clause of the rule, motivated by a 2016-2025 statistic (how often a player scored when his team won against when it lost, the research before v1); SMALL with the game's best TD, beside it, is the comparison that shows the clause's effect."
  },
  "confident_games": {
-  "2014-2019": 785,
-  "2020-2025": 819,
-  "2026": 101,
-  "all": 1705
+  "2014-2019": 459,
+  "2020-2025": 499,
+  "2026": 58,
+  "all": 1016
  },
  "current_season": 2026,
  "est_erratum": "Correction, found after the rule was fixed: the est. payout is not an upper bound. A bet builder prices legs that go together below the product of the singles, but can price legs that pull against each other above it (a touchdown on one team beside the other team's result, or beside the under), and Stake's single prices are not the books' consensus - so the est. payout, and the live return read at it, is an estimate that Stake's quote can beat or fall short of.",
@@ -264,9 +326,9 @@
   "2026": 211,
   "all": 3506
  },
- "generated": "2026-12-20T17:23:12Z",
+ "generated": "2026-12-22T02:58:16Z",
  "grid": {
-  "note": "every pair of the grid, per period; only the DEV figures chose, and only by the objective",
+  "note": "every pair of the grid, per period, and the shipped pair (off the grid), which a test between it and the pair the grid chose on DEV chose on 2014-2025",
   "report_only": true,
   "rows": [
    {
@@ -3372,6 +3434,201 @@
      }
     },
     "td_floor": 0.5
+   },
+   {
+    "confident": 0.725,
+    "off_grid": true,
+    "periods": {
+     "2014-2019": {
+      "confident_games": 459,
+      "games": 1602,
+      "kinds": {
+       "large": {
+        "hit_rate": 0.038278,
+        "lost": 402,
+        "mean_chance": 0.037944,
+        "tickets": 418,
+        "void": 0,
+        "won": 16
+       },
+       "medium": {
+        "hit_rate": 0.191721,
+        "lost": 371,
+        "mean_chance": 0.183695,
+        "tickets": 459,
+        "void": 0,
+        "won": 88
+       },
+       "rookie": {
+        "hit_rate": 0.256198,
+        "lost": 90,
+        "mean_chance": 0.259991,
+        "tickets": 121,
+        "void": 0,
+        "won": 31
+       },
+       "small": {
+        "hit_rate": 0.457516,
+        "lost": 249,
+        "mean_chance": 0.395998,
+        "tickets": 459,
+        "void": 0,
+        "won": 210
+       }
+      },
+      "small": {
+       "coverage": 0.286517,
+       "hit_rate": 0.457516,
+       "lost": 249,
+       "mean_chance": 0.395998,
+       "tickets": 459,
+       "void": 0,
+       "won": 210
+      }
+     },
+     "2020-2025": {
+      "confident_games": 499,
+      "games": 1693,
+      "kinds": {
+       "large": {
+        "hit_rate": 0.033482,
+        "lost": 433,
+        "mean_chance": 0.038854,
+        "tickets": 448,
+        "void": 0,
+        "won": 15
+       },
+       "medium": {
+        "hit_rate": 0.216433,
+        "lost": 391,
+        "mean_chance": 0.192722,
+        "tickets": 499,
+        "void": 0,
+        "won": 108
+       },
+       "rookie": {
+        "hit_rate": 0.295652,
+        "lost": 81,
+        "mean_chance": 0.269738,
+        "tickets": 115,
+        "void": 0,
+        "won": 34
+       },
+       "small": {
+        "hit_rate": 0.450902,
+        "lost": 274,
+        "mean_chance": 0.410116,
+        "tickets": 499,
+        "void": 0,
+        "won": 225
+       }
+      },
+      "small": {
+       "coverage": 0.294743,
+       "hit_rate": 0.450902,
+       "lost": 274,
+       "mean_chance": 0.410116,
+       "tickets": 499,
+       "void": 0,
+       "won": 225
+      }
+     },
+     "2026": {
+      "confident_games": 58,
+      "games": 211,
+      "kinds": {
+       "large": {
+        "hit_rate": 0.071429,
+        "lost": 39,
+        "mean_chance": 0.038876,
+        "tickets": 42,
+        "void": 0,
+        "won": 3
+       },
+       "medium": {
+        "hit_rate": 0.310345,
+        "lost": 40,
+        "mean_chance": 0.206381,
+        "tickets": 58,
+        "void": 0,
+        "won": 18
+       },
+       "rookie": {
+        "hit_rate": 0.25,
+        "lost": 6,
+        "mean_chance": 0.235118,
+        "tickets": 8,
+        "void": 0,
+        "won": 2
+       },
+       "small": {
+        "hit_rate": 0.568966,
+        "lost": 25,
+        "mean_chance": 0.422769,
+        "tickets": 58,
+        "void": 0,
+        "won": 33
+       }
+      },
+      "small": {
+       "coverage": 0.274882,
+       "hit_rate": 0.568966,
+       "lost": 25,
+       "mean_chance": 0.422769,
+       "tickets": 58,
+       "void": 0,
+       "won": 33
+      }
+     },
+     "all": {
+      "confident_games": 1016,
+      "games": 3506,
+      "kinds": {
+       "large": {
+        "hit_rate": 0.037445,
+        "lost": 874,
+        "mean_chance": 0.038436,
+        "tickets": 908,
+        "void": 0,
+        "won": 34
+       },
+       "medium": {
+        "hit_rate": 0.21063,
+        "lost": 802,
+        "mean_chance": 0.189424,
+        "tickets": 1016,
+        "void": 0,
+        "won": 214
+       },
+       "rookie": {
+        "hit_rate": 0.27459,
+        "lost": 177,
+        "mean_chance": 0.26377,
+        "tickets": 244,
+        "void": 0,
+        "won": 67
+       },
+       "small": {
+        "hit_rate": 0.46063,
+        "lost": 548,
+        "mean_chance": 0.40446,
+        "tickets": 1016,
+        "void": 0,
+        "won": 468
+       }
+      },
+      "small": {
+       "coverage": 0.289789,
+       "hit_rate": 0.46063,
+       "lost": 548,
+       "mean_chance": 0.40446,
+       "tickets": 1016,
+       "void": 0,
+       "won": 468
+      }
+     }
+    },
+    "td_floor": 0.275
    }
   ]
  },
@@ -3388,33 +3645,50 @@
   "large": {
    "chance_bins": [
     {
+     "hi": 0.025,
+     "hit_rate": 0.035294,
+     "lo": 0.0,
+     "mean_chance": 0.022758,
+     "mean_chance_graded": 0.023824,
+     "tickets": 85
+    },
+    {
+     "hi": 0.05,
+     "hit_rate": 0.036337,
+     "lo": 0.025,
+     "mean_chance": 0.036361,
+     "mean_chance_graded": 0.037786,
+     "tickets": 688
+    },
+    {
      "hi": 0.1,
-     "hit_rate": 0.07,
+     "hit_rate": 0.044444,
      "lo": 0.05,
-     "mean_chance": 0.06294,
-     "mean_chance_graded": 0.064663,
-     "tickets": 100
+     "mean_chance": 0.058883,
+     "mean_chance_graded": 0.060526,
+     "tickets": 135
     }
    ],
    "coverage": {
-    "2014-2019": 0.02372,
-    "2020-2025": 0.033077,
-    "2026": 0.028436,
-    "all": 0.028523
+    "2014-2019": 0.260924,
+    "2020-2025": 0.264619,
+    "2026": 0.199052,
+    "all": 0.258985
    },
    "meters": {
     "2014-2019": {
-     "graded": 38,
-     "hit_rate": 0.052632,
+     "graded": 418,
+     "hit_rate": 0.038278,
      "hit_rate_reason": null,
-     "lost": 36,
-     "mean_chance": 0.062919,
-     "mean_chance_graded": 0.064366,
-     "not_built": 1564,
+     "lost": 402,
+     "mean_chance": 0.037944,
+     "mean_chance_graded": 0.039594,
+     "not_built": 1184,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 637,
-      "no TD leg with a chance of 45% or more on a second player available": 110,
-      "not a confident game: the pick's chance is below 65%": 817
+      "no TD leg with a chance of 27.5% or more available": 7,
+      "no TD leg with a chance of 27.5% or more on a second player available": 33,
+      "no result leg on the pick's side (its WIN or SPREAD) available": 1,
+      "not a confident game: the pick's chance is below 72.5%": 1143
      },
      "pending": 0,
      "profit": null,
@@ -3423,22 +3697,22 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 38,
+     "tickets": 418,
      "void": 0,
-     "won": 2
+     "won": 16
     },
     "2020-2025": {
-     "graded": 56,
-     "hit_rate": 0.089286,
+     "graded": 448,
+     "hit_rate": 0.033482,
      "hit_rate_reason": null,
-     "lost": 51,
-     "mean_chance": 0.062869,
-     "mean_chance_graded": 0.064964,
-     "not_built": 1637,
+     "lost": 433,
+     "mean_chance": 0.038854,
+     "mean_chance_graded": 0.039982,
+     "not_built": 1245,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 654,
-      "no TD leg with a chance of 45% or more on a second player available": 109,
-      "not a confident game: the pick's chance is below 65%": 874
+      "no TD leg with a chance of 27.5% or more available": 7,
+      "no TD leg with a chance of 27.5% or more on a second player available": 44,
+      "not a confident game: the pick's chance is below 72.5%": 1194
      },
      "pending": 0,
      "profit": null,
@@ -3447,22 +3721,22 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 56,
+     "tickets": 448,
      "void": 0,
-     "won": 5
+     "won": 15
     },
     "2026": {
-     "graded": 6,
-     "hit_rate": 0.0,
+     "graded": 42,
+     "hit_rate": 0.071429,
      "hit_rate_reason": null,
-     "lost": 6,
-     "mean_chance": 0.063738,
-     "mean_chance_graded": 0.063738,
-     "not_built": 205,
+     "lost": 39,
+     "mean_chance": 0.038876,
+     "mean_chance_graded": 0.041205,
+     "not_built": 169,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 81,
-      "no TD leg with a chance of 45% or more on a second player available": 14,
-      "not a confident game: the pick's chance is below 65%": 110
+      "no TD leg with a chance of 27.5% or more available": 2,
+      "no TD leg with a chance of 27.5% or more on a second player available": 14,
+      "not a confident game: the pick's chance is below 72.5%": 153
      },
      "pending": 0,
      "profit": null,
@@ -3471,22 +3745,23 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 6,
+     "tickets": 42,
      "void": 0,
-     "won": 0
+     "won": 3
     },
     "all": {
-     "graded": 100,
-     "hit_rate": 0.07,
+     "graded": 908,
+     "hit_rate": 0.037445,
      "hit_rate_reason": null,
-     "lost": 93,
-     "mean_chance": 0.06294,
-     "mean_chance_graded": 0.064663,
-     "not_built": 3406,
+     "lost": 874,
+     "mean_chance": 0.038436,
+     "mean_chance_graded": 0.03986,
+     "not_built": 2598,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 1372,
-      "no TD leg with a chance of 45% or more on a second player available": 233,
-      "not a confident game: the pick's chance is below 65%": 1801
+      "no TD leg with a chance of 27.5% or more available": 16,
+      "no TD leg with a chance of 27.5% or more on a second player available": 91,
+      "no result leg on the pick's side (its WIN or SPREAD) available": 1,
+      "not a confident game: the pick's chance is below 72.5%": 2490
      },
      "pending": 0,
      "profit": null,
@@ -3495,45 +3770,53 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 100,
+     "tickets": 908,
      "void": 0,
-     "won": 7
+     "won": 34
     }
    }
   },
   "medium": {
    "chance_bins": [
     {
+     "hi": 0.1,
+     "hit_rate": 0.128205,
+     "lo": 0.05,
+     "mean_chance": 0.092001,
+     "mean_chance_graded": 0.098921,
+     "tickets": 39
+    },
+    {
      "hi": 0.15,
-     "hit_rate": 0.154762,
+     "hit_rate": 0.159836,
      "lo": 0.1,
-     "mean_chance": 0.129278,
-     "mean_chance_graded": 0.132274,
-     "tickets": 168
+     "mean_chance": 0.125876,
+     "mean_chance_graded": 0.128353,
+     "tickets": 244
     },
     {
      "hi": 0.2,
-     "hit_rate": 0.212534,
+     "hit_rate": 0.209003,
      "lo": 0.15,
-     "mean_chance": 0.178971,
-     "mean_chance_graded": 0.180415,
-     "tickets": 367
+     "mean_chance": 0.175914,
+     "mean_chance_graded": 0.17708,
+     "tickets": 311
     },
     {
      "hi": 0.25,
-     "hit_rate": 0.254848,
+     "hit_rate": 0.231047,
      "lo": 0.2,
-     "mean_chance": 0.221599,
-     "mean_chance_graded": 0.223841,
-     "tickets": 361
+     "mean_chance": 0.222249,
+     "mean_chance_graded": 0.223334,
+     "tickets": 277
     },
     {
      "hi": 0.3,
-     "hit_rate": 0.286957,
+     "hit_rate": 0.291262,
      "lo": 0.25,
-     "mean_chance": 0.270387,
-     "mean_chance_graded": 0.273223,
-     "tickets": 115
+     "mean_chance": 0.271605,
+     "mean_chance_graded": 0.274771,
+     "tickets": 103
     },
     {
      "hi": 0.4,
@@ -3545,23 +3828,22 @@
     }
    ],
    "coverage": {
-    "2014-2019": 0.282147,
-    "2020-2025": 0.314235,
-    "2026": 0.327014,
-    "all": 0.300342
+    "2014-2019": 0.286517,
+    "2020-2025": 0.294743,
+    "2026": 0.274882,
+    "all": 0.289789
    },
    "meters": {
     "2014-2019": {
-     "graded": 452,
-     "hit_rate": 0.210177,
+     "graded": 459,
+     "hit_rate": 0.191721,
      "hit_rate_reason": null,
-     "lost": 357,
-     "mean_chance": 0.197496,
-     "mean_chance_graded": 0.199514,
-     "not_built": 1150,
+     "lost": 371,
+     "mean_chance": 0.183695,
+     "mean_chance_graded": 0.185302,
+     "not_built": 1143,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 333,
-      "not a confident game: the pick's chance is below 65%": 817
+      "not a confident game: the pick's chance is below 72.5%": 1143
      },
      "pending": 0,
      "profit": null,
@@ -3570,21 +3852,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 452,
+     "tickets": 459,
      "void": 0,
-     "won": 95
+     "won": 88
     },
     "2020-2025": {
-     "graded": 532,
-     "hit_rate": 0.233083,
+     "graded": 499,
+     "hit_rate": 0.216433,
      "hit_rate_reason": null,
-     "lost": 408,
-     "mean_chance": 0.20328,
-     "mean_chance_graded": 0.20564,
-     "not_built": 1161,
+     "lost": 391,
+     "mean_chance": 0.192722,
+     "mean_chance_graded": 0.194978,
+     "not_built": 1194,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 287,
-      "not a confident game: the pick's chance is below 65%": 874
+      "not a confident game: the pick's chance is below 72.5%": 1194
      },
      "pending": 0,
      "profit": null,
@@ -3593,21 +3874,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 532,
+     "tickets": 499,
      "void": 0,
-     "won": 124
+     "won": 108
     },
     "2026": {
-     "graded": 69,
-     "hit_rate": 0.304348,
+     "graded": 58,
+     "hit_rate": 0.310345,
      "hit_rate_reason": null,
-     "lost": 48,
-     "mean_chance": 0.217179,
-     "mean_chance_graded": 0.217179,
-     "not_built": 142,
+     "lost": 40,
+     "mean_chance": 0.206381,
+     "mean_chance_graded": 0.206381,
+     "not_built": 153,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 32,
-      "not a confident game: the pick's chance is below 65%": 110
+      "not a confident game: the pick's chance is below 72.5%": 153
      },
      "pending": 0,
      "profit": null,
@@ -3616,21 +3896,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 69,
+     "tickets": 58,
      "void": 0,
-     "won": 21
+     "won": 18
     },
     "all": {
-     "graded": 1053,
-     "hit_rate": 0.22792,
+     "graded": 1016,
+     "hit_rate": 0.21063,
      "hit_rate_reason": null,
-     "lost": 813,
-     "mean_chance": 0.201708,
-     "mean_chance_graded": 0.203767,
-     "not_built": 2453,
+     "lost": 802,
+     "mean_chance": 0.189424,
+     "mean_chance_graded": 0.191258,
+     "not_built": 2490,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 652,
-      "not a confident game: the pick's chance is below 65%": 1801
+      "not a confident game: the pick's chance is below 72.5%": 2490
      },
      "pending": 0,
      "profit": null,
@@ -3639,9 +3918,9 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1053,
+     "tickets": 1016,
      "void": 0,
-     "won": 240
+     "won": 214
     }
    }
   },
@@ -3649,35 +3928,35 @@
    "chance_bins": [
     {
      "hi": 0.2,
-     "hit_rate": 0.176471,
+     "hit_rate": 0.466667,
      "lo": 0.15,
-     "mean_chance": 0.186097,
-     "mean_chance_graded": 0.187119,
-     "tickets": 68
+     "mean_chance": 0.19021,
+     "mean_chance_graded": 0.194846,
+     "tickets": 15
     },
     {
      "hi": 0.25,
-     "hit_rate": 0.211429,
+     "hit_rate": 0.178218,
      "lo": 0.2,
-     "mean_chance": 0.225199,
-     "mean_chance_graded": 0.225199,
-     "tickets": 175
+     "mean_chance": 0.225152,
+     "mean_chance_graded": 0.225152,
+     "tickets": 101
     },
     {
      "hi": 0.3,
-     "hit_rate": 0.274194,
+     "hit_rate": 0.267606,
      "lo": 0.25,
-     "mean_chance": 0.271336,
-     "mean_chance_graded": 0.271933,
-     "tickets": 124
+     "mean_chance": 0.268702,
+     "mean_chance_graded": 0.269746,
+     "tickets": 71
     },
     {
      "hi": 0.4,
-     "hit_rate": 0.287879,
+     "hit_rate": 0.36,
      "lo": 0.3,
-     "mean_chance": 0.332705,
-     "mean_chance_graded": 0.332705,
-     "tickets": 66
+     "mean_chance": 0.333584,
+     "mean_chance_graded": 0.333584,
+     "tickets": 50
     },
     {
      "hi": 0.45,
@@ -3697,24 +3976,24 @@
     }
    ],
    "coverage": {
-    "2014-2019": 0.142322,
-    "2020-2025": 0.118133,
-    "2026": 0.056872,
-    "all": 0.125499
+    "2014-2019": 0.075531,
+    "2020-2025": 0.067927,
+    "2026": 0.037915,
+    "all": 0.069595
    },
    "meters": {
     "2014-2019": {
-     "graded": 228,
-     "hit_rate": 0.241228,
+     "graded": 121,
+     "hit_rate": 0.256198,
      "hit_rate_reason": null,
-     "lost": 173,
-     "mean_chance": 0.250525,
-     "mean_chance_graded": 0.25083,
-     "not_built": 1374,
+     "lost": 90,
+     "mean_chance": 0.259991,
+     "mean_chance_graded": 0.260566,
+     "not_built": 1481,
      "not_built_why": {
-      "no rookie TD leg on the pick's team with a chance of 25% or more available": 520,
-      "not a confident game: the pick's chance is below 65%": 817,
-      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 37
+      "no rookie TD leg on the pick's team with a chance of 25% or more available": 307,
+      "not a confident game: the pick's chance is below 72.5%": 1143,
+      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 31
      },
      "pending": 0,
      "profit": null,
@@ -3723,22 +4002,22 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 228,
+     "tickets": 121,
      "void": 0,
-     "won": 55
+     "won": 31
     },
     "2020-2025": {
-     "graded": 200,
-     "hit_rate": 0.25,
+     "graded": 115,
+     "hit_rate": 0.295652,
      "hit_rate_reason": null,
-     "lost": 150,
-     "mean_chance": 0.254658,
-     "mean_chance_graded": 0.255029,
-     "not_built": 1493,
+     "lost": 81,
+     "mean_chance": 0.269738,
+     "mean_chance_graded": 0.270383,
+     "not_built": 1578,
      "not_built_why": {
-      "no rookie TD leg on the pick's team with a chance of 25% or more available": 585,
-      "not a confident game: the pick's chance is below 65%": 874,
-      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 34
+      "no rookie TD leg on the pick's team with a chance of 25% or more available": 349,
+      "not a confident game: the pick's chance is below 72.5%": 1194,
+      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 35
      },
      "pending": 0,
      "profit": null,
@@ -3747,22 +4026,22 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 200,
+     "tickets": 115,
      "void": 0,
-     "won": 50
+     "won": 34
     },
     "2026": {
-     "graded": 12,
-     "hit_rate": 0.166667,
+     "graded": 8,
+     "hit_rate": 0.25,
      "hit_rate_reason": null,
-     "lost": 10,
-     "mean_chance": 0.218884,
-     "mean_chance_graded": 0.218884,
-     "not_built": 199,
+     "lost": 6,
+     "mean_chance": 0.235118,
+     "mean_chance_graded": 0.235118,
+     "not_built": 203,
      "not_built_why": {
-      "no rookie TD leg on the pick's team with a chance of 25% or more available": 85,
-      "not a confident game: the pick's chance is below 65%": 110,
-      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 4
+      "no rookie TD leg on the pick's team with a chance of 25% or more available": 47,
+      "not a confident game: the pick's chance is below 72.5%": 153,
+      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 3
      },
      "pending": 0,
      "profit": null,
@@ -3771,22 +4050,22 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 12,
+     "tickets": 8,
      "void": 0,
      "won": 2
     },
     "all": {
-     "graded": 440,
-     "hit_rate": 0.243182,
+     "graded": 244,
+     "hit_rate": 0.27459,
      "hit_rate_reason": null,
-     "lost": 333,
-     "mean_chance": 0.251541,
-     "mean_chance_graded": 0.251867,
-     "not_built": 3066,
+     "lost": 177,
+     "mean_chance": 0.26377,
+     "mean_chance_graded": 0.264359,
+     "not_built": 3262,
      "not_built_why": {
-      "no rookie TD leg on the pick's team with a chance of 25% or more available": 1190,
-      "not a confident game: the pick's chance is below 65%": 1801,
-      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 75
+      "no rookie TD leg on the pick's team with a chance of 25% or more available": 703,
+      "not a confident game: the pick's chance is below 72.5%": 2490,
+      "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 69
      },
      "pending": 0,
      "profit": null,
@@ -3795,45 +4074,61 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 440,
+     "tickets": 244,
      "void": 0,
-     "won": 107
+     "won": 67
     }
    }
   },
   "small": {
    "chance_bins": [
     {
+     "hi": 0.25,
+     "hit_rate": 0.37931,
+     "lo": 0.2,
+     "mean_chance": 0.236722,
+     "mean_chance_graded": 0.236722,
+     "tickets": 29
+    },
+    {
+     "hi": 0.3,
+     "hit_rate": 0.37,
+     "lo": 0.25,
+     "mean_chance": 0.278921,
+     "mean_chance_graded": 0.278921,
+     "tickets": 100
+    },
+    {
      "hi": 0.4,
-     "hit_rate": 0.385281,
+     "hit_rate": 0.430025,
      "lo": 0.3,
-     "mean_chance": 0.359141,
-     "mean_chance_graded": 0.35941,
-     "tickets": 462
+     "mean_chance": 0.352363,
+     "mean_chance_graded": 0.35268,
+     "tickets": 393
     },
     {
      "hi": 0.45,
-     "hit_rate": 0.455598,
+     "hit_rate": 0.461538,
      "lo": 0.4,
-     "mean_chance": 0.422789,
-     "mean_chance_graded": 0.424041,
-     "tickets": 259
+     "mean_chance": 0.423063,
+     "mean_chance_graded": 0.423786,
+     "tickets": 195
     },
     {
      "hi": 0.5,
-     "hit_rate": 0.514793,
+     "hit_rate": 0.496503,
      "lo": 0.45,
-     "mean_chance": 0.470896,
-     "mean_chance_graded": 0.47173,
-     "tickets": 169
+     "mean_chance": 0.471104,
+     "mean_chance_graded": 0.472089,
+     "tickets": 143
     },
     {
      "hi": 0.6,
-     "hit_rate": 0.559701,
+     "hit_rate": 0.566929,
      "lo": 0.5,
-     "mean_chance": 0.542697,
-     "mean_chance_graded": 0.544045,
-     "tickets": 134
+     "mean_chance": 0.543857,
+     "mean_chance_graded": 0.54528,
+     "tickets": 127
     },
     {
      "hi": 1.0,
@@ -3845,23 +4140,22 @@
     }
    ],
    "coverage": {
-    "2014-2019": 0.282147,
-    "2020-2025": 0.314235,
-    "2026": 0.327014,
-    "all": 0.300342
+    "2014-2019": 0.286517,
+    "2020-2025": 0.294743,
+    "2026": 0.274882,
+    "all": 0.289789
    },
    "meters": {
     "2014-2019": {
-     "graded": 452,
-     "hit_rate": 0.44469,
+     "graded": 459,
+     "hit_rate": 0.457516,
      "hit_rate_reason": null,
-     "lost": 251,
-     "mean_chance": 0.421769,
-     "mean_chance_graded": 0.422044,
-     "not_built": 1150,
+     "lost": 249,
+     "mean_chance": 0.395998,
+     "mean_chance_graded": 0.396269,
+     "not_built": 1143,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 333,
-      "not a confident game: the pick's chance is below 65%": 817
+      "not a confident game: the pick's chance is below 72.5%": 1143
      },
      "pending": 0,
      "profit": null,
@@ -3870,21 +4164,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 452,
+     "tickets": 459,
      "void": 0,
-     "won": 201
+     "won": 210
     },
     "2020-2025": {
-     "graded": 532,
-     "hit_rate": 0.445489,
+     "graded": 499,
+     "hit_rate": 0.450902,
      "hit_rate_reason": null,
-     "lost": 295,
-     "mean_chance": 0.424293,
-     "mean_chance_graded": 0.425507,
-     "not_built": 1161,
+     "lost": 274,
+     "mean_chance": 0.410116,
+     "mean_chance_graded": 0.411043,
+     "not_built": 1194,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 287,
-      "not a confident game: the pick's chance is below 65%": 874
+      "not a confident game: the pick's chance is below 72.5%": 1194
      },
      "pending": 0,
      "profit": null,
@@ -3893,21 +4186,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 532,
+     "tickets": 499,
      "void": 0,
-     "won": 237
+     "won": 225
     },
     "2026": {
-     "graded": 69,
-     "hit_rate": 0.550725,
+     "graded": 58,
+     "hit_rate": 0.568966,
      "hit_rate_reason": null,
-     "lost": 31,
-     "mean_chance": 0.436607,
-     "mean_chance_graded": 0.436607,
-     "not_built": 142,
+     "lost": 25,
+     "mean_chance": 0.422769,
+     "mean_chance_graded": 0.422769,
+     "not_built": 153,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 32,
-      "not a confident game: the pick's chance is below 65%": 110
+      "not a confident game: the pick's chance is below 72.5%": 153
      },
      "pending": 0,
      "profit": null,
@@ -3916,21 +4208,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 69,
+     "tickets": 58,
      "void": 0,
-     "won": 38
+     "won": 33
     },
     "all": {
-     "graded": 1053,
-     "hit_rate": 0.452042,
+     "graded": 1016,
+     "hit_rate": 0.46063,
      "hit_rate_reason": null,
-     "lost": 577,
-     "mean_chance": 0.424016,
-     "mean_chance_graded": 0.424748,
-     "not_built": 2453,
+     "lost": 548,
+     "mean_chance": 0.40446,
+     "mean_chance_graded": 0.405038,
+     "not_built": 2490,
      "not_built_why": {
-      "no TD leg with a chance of 45% or more available": 652,
-      "not a confident game: the pick's chance is below 65%": 1801
+      "not a confident game: the pick's chance is below 72.5%": 2490
      },
      "pending": 0,
      "profit": null,
@@ -3939,9 +4230,9 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1053,
+     "tickets": 1016,
      "void": 0,
-     "won": 476
+     "won": 468
     }
    }
   }
@@ -3986,7 +4277,7 @@
    "1-3",
    "3+"
   ],
-  "tickets": 2646
+  "tickets": 3184
  },
  "td_prices": {
   "file": "nfl/data/td_price_history.csv.gz",
@@ -3997,20 +4288,20 @@
  "v1_rule": "nfl/engine/nfl_sgp.py",
  "v1_same_games": {
   "games": {
-   "2014-2019": 785,
-   "2020-2025": 819,
-   "2026": 101,
-   "all": 1705
+   "2014-2019": 459,
+   "2020-2025": 499,
+   "2026": 58,
+   "all": 1016
   },
   "kinds": {
    "large": {
     "2014-2019": {
-     "graded": 784,
-     "hit_rate": 0.047194,
+     "graded": 458,
+     "hit_rate": 0.043668,
      "hit_rate_reason": null,
-     "lost": 747,
-     "mean_chance": 0.035712,
-     "mean_chance_graded": 0.036816,
+     "lost": 438,
+     "mean_chance": 0.037658,
+     "mean_chance_graded": 0.039117,
      "not_built": 1,
      "not_built_why": {
       "no TOTAL leg available": 1
@@ -4022,17 +4313,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 784,
+     "tickets": 458,
      "void": 0,
-     "won": 37
+     "won": 20
     },
     "2020-2025": {
-     "graded": 819,
-     "hit_rate": 0.037851,
+     "graded": 499,
+     "hit_rate": 0.032064,
      "hit_rate_reason": null,
-     "lost": 788,
-     "mean_chance": 0.036606,
-     "mean_chance_graded": 0.03761,
+     "lost": 483,
+     "mean_chance": 0.037716,
+     "mean_chance_graded": 0.038719,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4042,17 +4333,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 819,
+     "tickets": 499,
      "void": 0,
-     "won": 31
+     "won": 16
     },
     "2026": {
-     "graded": 101,
-     "hit_rate": 0.059406,
+     "graded": 58,
+     "hit_rate": 0.051724,
      "hit_rate_reason": null,
-     "lost": 95,
-     "mean_chance": 0.033392,
-     "mean_chance_graded": 0.034356,
+     "lost": 55,
+     "mean_chance": 0.033674,
+     "mean_chance_graded": 0.035353,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4062,17 +4353,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 101,
+     "tickets": 58,
      "void": 0,
-     "won": 6
+     "won": 3
     },
     "all": {
-     "graded": 1704,
-     "hit_rate": 0.043427,
+     "graded": 1015,
+     "hit_rate": 0.038424,
      "hit_rate_reason": null,
-     "lost": 1630,
-     "mean_chance": 0.036004,
-     "mean_chance_graded": 0.037052,
+     "lost": 976,
+     "mean_chance": 0.037459,
+     "mean_chance_graded": 0.038706,
      "not_built": 1,
      "not_built_why": {
       "no TOTAL leg available": 1
@@ -4084,19 +4375,19 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1704,
+     "tickets": 1015,
      "void": 0,
-     "won": 74
+     "won": 39
     }
    },
    "medium": {
     "2014-2019": {
-     "graded": 785,
-     "hit_rate": 0.183439,
+     "graded": 459,
+     "hit_rate": 0.187364,
      "hit_rate_reason": null,
-     "lost": 641,
-     "mean_chance": 0.172695,
-     "mean_chance_graded": 0.174012,
+     "lost": 373,
+     "mean_chance": 0.186795,
+     "mean_chance_graded": 0.188541,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4106,17 +4397,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 785,
+     "tickets": 459,
      "void": 0,
-     "won": 144
+     "won": 86
     },
     "2020-2025": {
-     "graded": 819,
-     "hit_rate": 0.210012,
+     "graded": 499,
+     "hit_rate": 0.218437,
      "hit_rate_reason": null,
-     "lost": 647,
-     "mean_chance": 0.180766,
-     "mean_chance_graded": 0.183331,
+     "lost": 390,
+     "mean_chance": 0.195135,
+     "mean_chance_graded": 0.197671,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4126,17 +4417,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 819,
+     "tickets": 499,
      "void": 0,
-     "won": 172
+     "won": 109
     },
     "2026": {
-     "graded": 101,
-     "hit_rate": 0.267327,
+     "graded": 58,
+     "hit_rate": 0.310345,
      "hit_rate_reason": null,
-     "lost": 74,
-     "mean_chance": 0.193615,
-     "mean_chance_graded": 0.193615,
+     "lost": 40,
+     "mean_chance": 0.207695,
+     "mean_chance_graded": 0.207695,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4146,17 +4437,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 101,
+     "tickets": 58,
      "void": 0,
-     "won": 27
+     "won": 18
     },
     "all": {
-     "graded": 1705,
-     "hit_rate": 0.201173,
+     "graded": 1016,
+     "hit_rate": 0.209646,
      "hit_rate_reason": null,
-     "lost": 1362,
-     "mean_chance": 0.177811,
-     "mean_chance_graded": 0.17965,
+     "lost": 803,
+     "mean_chance": 0.192084,
+     "mean_chance_graded": 0.194118,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4166,23 +4457,23 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1705,
+     "tickets": 1016,
      "void": 0,
-     "won": 343
+     "won": 213
     }
    },
    "rookie": {
     "2014-2019": {
-     "graded": 330,
-     "hit_rate": 0.163636,
+     "graded": 187,
+     "hit_rate": 0.171123,
      "hit_rate_reason": null,
-     "lost": 276,
-     "mean_chance": 0.173761,
-     "mean_chance_graded": 0.174397,
-     "not_built": 455,
+     "lost": 155,
+     "mean_chance": 0.186393,
+     "mean_chance_graded": 0.187516,
+     "not_built": 272,
      "not_built_why": {
-      "no rookie TD leg with a chance of 25% or more available": 408,
-      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 47
+      "no rookie TD leg with a chance of 25% or more available": 250,
+      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 22
      },
      "pending": 0,
      "profit": null,
@@ -4191,21 +4482,21 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 330,
+     "tickets": 187,
      "void": 0,
-     "won": 54
+     "won": 32
     },
     "2020-2025": {
-     "graded": 346,
-     "hit_rate": 0.17052,
+     "graded": 208,
+     "hit_rate": 0.182692,
      "hit_rate_reason": null,
-     "lost": 287,
-     "mean_chance": 0.168982,
-     "mean_chance_graded": 0.169196,
-     "not_built": 473,
+     "lost": 170,
+     "mean_chance": 0.171892,
+     "mean_chance_graded": 0.172249,
+     "not_built": 291,
      "not_built_why": {
-      "no rookie TD leg with a chance of 25% or more available": 440,
-      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 33
+      "no rookie TD leg with a chance of 25% or more available": 267,
+      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 24
      },
      "pending": 0,
      "profit": null,
@@ -4214,21 +4505,21 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 346,
+     "tickets": 208,
      "void": 0,
-     "won": 59
+     "won": 38
     },
     "2026": {
-     "graded": 27,
-     "hit_rate": 0.074074,
+     "graded": 16,
+     "hit_rate": 0.125,
      "hit_rate_reason": null,
-     "lost": 25,
-     "mean_chance": 0.138945,
-     "mean_chance_graded": 0.138945,
-     "not_built": 74,
+     "lost": 14,
+     "mean_chance": 0.145459,
+     "mean_chance_graded": 0.145459,
+     "not_built": 42,
      "not_built_why": {
-      "no rookie TD leg with a chance of 25% or more available": 70,
-      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 4
+      "no rookie TD leg with a chance of 25% or more available": 39,
+      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 3
      },
      "pending": 0,
      "profit": null,
@@ -4237,21 +4528,21 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 27,
+     "tickets": 16,
      "void": 0,
      "won": 2
     },
     "all": {
-     "graded": 703,
-     "hit_rate": 0.163585,
+     "graded": 411,
+     "hit_rate": 0.175182,
      "hit_rate_reason": null,
-     "lost": 588,
-     "mean_chance": 0.170072,
-     "mean_chance_graded": 0.170476,
-     "not_built": 1002,
+     "lost": 339,
+     "mean_chance": 0.177461,
+     "mean_chance_graded": 0.178152,
+     "not_built": 605,
      "not_built_why": {
-      "no rookie TD leg with a chance of 25% or more available": 918,
-      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 84
+      "no rookie TD leg with a chance of 25% or more available": 556,
+      "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 49
      },
      "pending": 0,
      "profit": null,
@@ -4260,19 +4551,19 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 703,
+     "tickets": 411,
      "void": 0,
-     "won": 115
+     "won": 72
     }
    },
    "small": {
     "2014-2019": {
-     "graded": 785,
-     "hit_rate": 0.405096,
+     "graded": 459,
+     "hit_rate": 0.431373,
      "hit_rate_reason": null,
-     "lost": 467,
-     "mean_chance": 0.364869,
-     "mean_chance_graded": 0.365175,
+     "lost": 261,
+     "mean_chance": 0.398793,
+     "mean_chance_graded": 0.399065,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4282,17 +4573,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 785,
+     "tickets": 459,
      "void": 0,
-     "won": 318
+     "won": 198
     },
     "2020-2025": {
-     "graded": 819,
-     "hit_rate": 0.400488,
+     "graded": 499,
+     "hit_rate": 0.45491,
      "hit_rate_reason": null,
-     "lost": 491,
-     "mean_chance": 0.379565,
-     "mean_chance_graded": 0.380353,
+     "lost": 272,
+     "mean_chance": 0.411842,
+     "mean_chance_graded": 0.412769,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4302,17 +4593,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 819,
+     "tickets": 499,
      "void": 0,
-     "won": 328
+     "won": 227
     },
     "2026": {
-     "graded": 101,
-     "hit_rate": 0.49505,
+     "graded": 58,
+     "hit_rate": 0.551724,
      "hit_rate_reason": null,
-     "lost": 51,
-     "mean_chance": 0.391197,
-     "mean_chance_graded": 0.391197,
+     "lost": 26,
+     "mean_chance": 0.423028,
+     "mean_chance_graded": 0.423028,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4322,17 +4613,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 101,
+     "tickets": 58,
      "void": 0,
-     "won": 50
+     "won": 32
     },
     "all": {
-     "graded": 1705,
-     "hit_rate": 0.408211,
+     "graded": 1016,
+     "hit_rate": 0.449803,
      "hit_rate_reason": null,
-     "lost": 1009,
-     "mean_chance": 0.373488,
-     "mean_chance_graded": 0.374007,
+     "lost": 559,
+     "mean_chance": 0.406586,
+     "mean_chance_graded": 0.407163,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4342,13 +4633,13 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1705,
+     "tickets": 1016,
      "void": 0,
-     "won": 696
+     "won": 457
     }
    }
   },
-  "note": "v1's four tickets of the games v2 builds in (the pick's chance 65% or more), measured as v1's own history is",
+  "note": "v1's four tickets of the games v2 builds in (the pick's chance 72% or more), measured as v1's own history is",
   "report_only": true,
   "version": "sgp-v1"
  },

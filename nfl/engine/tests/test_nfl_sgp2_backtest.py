@@ -168,13 +168,37 @@ def _on_file():
     return json.loads(path.read_text())
 
 
-def test_the_shipped_constants_are_what_the_objective_gives_on_the_grid_on_file():
+def _grid_rows(h):
+    return [r for r in h["grid"]["rows"] if not r.get("off_grid")]
+
+
+def test_the_shipped_constants_are_what_the_objective_gives_on_file():
+    """The shipped pair is the one the history on file reproduces: by
+    nfl_sgp2.PAIR_TEST's objective between it and the pair it replaced, on
+    the test's seasons - with the grid's own DEV choice beside it - or, with
+    no test, by the objective on the grid's DEV cells."""
     h = _on_file()
     c = h["chosen"]
     assert (c["confident"], c["td_floor"], c["chosen_on"]) == (sgp2.CONFIDENT, sgp2.TD_FLOOR, sgp2.CHOSEN_ON)
-    best, cleared = bk2.objective(bk2.dev_cells(h["grid"]["rows"]))
-    assert (best["confident"], best["td_floor"], cleared) == (sgp2.CONFIDENT, sgp2.TD_FLOOR, c["cleared"])
-    assert c["reproduced"] is True and c["on"] == list(sgp2.DEV) and c["objective"] == sgp2.OBJECTIVE
+    best, cleared = bk2.objective(bk2.dev_cells(_grid_rows(h)))
+    assert c["reproduced"] is True and c["objective"] == sgp2.OBJECTIVE_NOW
+    if sgp2.PAIR_TEST is None:
+        assert (best["confident"], best["td_floor"], cleared) == (sgp2.CONFIDENT, sgp2.TD_FLOOR, c["cleared"])
+        assert c["on"] == list(sgp2.DEV)
+        return
+    t = sgp2.PAIR_TEST
+    assert c["on"] == list(t["on"]) and c["pairs"] == 2 and c["test"]["replaced"] == list(t["replaced"])
+    assert c["grid_choice"] == {"on": list(sgp2.DEV), "confident": best["confident"], "td_floor": best["td_floor"],
+                                "cleared": cleared, "pairs": len(_grid_rows(h))}
+    off = [r for r in h["grid"]["rows"] if r.get("off_grid")]
+    assert [(r["confident"], r["td_floor"]) for r in off] == [(sgp2.CONFIDENT, sgp2.TD_FLOOR)]
+    # The figures that chose it are the registered test's own.
+    run = json.loads((ENGINE / "experiments" / "sgp2_pair_test.json").read_text())
+    assert run["verdict"]["pair"] == [sgp2.CONFIDENT, sgp2.TD_FLOOR]
+    on = f"{t['on'][0]}-{t['on'][1]}"
+    for key in ("tickets", "won", "lost"):
+        assert c["dev"]["small"][key] == run["challenger"]["periods"][on]["small"][key]
+        assert c["test"]["replaced_cell"]["small"][key] == run["incumbent"]["periods"][on]["small"][key]
 
 
 def test_the_history_on_file_has_every_kind_and_period_the_reports_beside_it_and_its_caveats():
@@ -196,8 +220,8 @@ def test_the_history_on_file_has_every_kind_and_period_the_reports_beside_it_and
             assert m["not_built_why"].get(sgp2.not_confident(sgp2.CONFIDENT), 0) <= (
                 h["games"][name] - h["confident_games"][name])
     # Report-only beside it: the whole grid, v1 on the same games, the game's-best SMALL.
-    assert h["grid"]["report_only"] and len(h["grid"]["rows"]) == 16
-    assert {(r["confident"], r["td_floor"]) for r in h["grid"]["rows"]} == {
+    assert h["grid"]["report_only"] and len(_grid_rows(h)) == 16
+    assert {(r["confident"], r["td_floor"]) for r in _grid_rows(h)} == {
         (c, f) for c in sgp2.CONFIDENT_GRID for f in sgp2.TD_FLOOR_GRID}
     for r in h["grid"]["rows"]:
         assert set(r["periods"]) == set(h["periods"])
@@ -207,7 +231,7 @@ def test_the_history_on_file_has_every_kind_and_period_the_reports_beside_it_and
     assert h["alt_small"]["report_only"] and set(h["alt_small"]["periods"]) == set(h["periods"])
     # Found after the rule was fixed, beside the choice: the claim counted
     # off the grid on file, and what "untouched" covers.
-    c, again = h["chosen"], bk2.rises(bk2.dev_cells(h["grid"]["rows"]))
+    c, again = h["chosen"], bk2.rises(bk2.dev_cells(_grid_rows(h)))
     for k in ("claim", "period", "steps", "falls", "level", "floor_binds", "note"):
         assert c["rises"][k] == again[k], k
     assert [(f["from"], f["to"]) for f in c["rises"]["fell"]] == [(f["from"], f["to"]) for f in again["fell"]]
@@ -241,20 +265,22 @@ def test_the_runner_refreshes_the_v2_history_like_v1s_and_never_chooses():
 
 
 @pytest.mark.snapshot
-def test_the_shipped_constants_are_what_choose_gives_on_the_committed_data(monkeypatch):
-    """--choose replayed on the committed snapshot: the pair nfl_sgp2.py
-    holds - and the same with 2020 on dropped, or its results scrambled.
-    The pair was chosen (CHOSEN_ON) with the touchdown model before its
+def test_the_pair_choose_chose_is_what_choose_gives_on_the_committed_data(monkeypatch):
+    """--choose replayed on the committed snapshot: the pair it chose on
+    2026-11-24 (nfl_sgp2.PAIR_TEST's `replaced` once a test replaced it, else
+    the shipped pair) - and the same with 2020 on dropped, or its results
+    scrambled. That pair was chosen with the touchdown model before its
     coach and who-is-out columns shipped (2026-12-20), so it is replayed on
     that model: nfl_td.build_base and BASE_FEATURES. On the model that
     replaced it the same DEV rule picks CONFIDENT 0.70, TD_FLOOR 0.40, a near
     tie on DEV (45.0% of 458 SMALL tickets won against the pair's 44.5% of
-    452); the pair is kept, as chosen once."""
+    452). The pair was then replaced by a pre-registered test
+    (experiments/sgp2_pair_test.py), not by re-choosing."""
     monkeypatch.setattr(nt, "build", nt.build_base)
     monkeypatch.setattr(nt, "FEATURES", nt.BASE_FEATURES)
     data = bk2.bk.inputs()
     recs, _ = bk2.records(data["games"], data["blend"], data["td_rows"], data["prices"])
-    pair = (sgp2.CONFIDENT, sgp2.TD_FLOOR)
+    pair = tuple(sgp2.PAIR_TEST["replaced"]) if sgp2.PAIR_TEST else (sgp2.CONFIDENT, sgp2.TD_FLOOR)
     chosen = bk2.choose(recs)
     assert (chosen["confident"], chosen["td_floor"]) == pair
     assert bk2.choose([r for r in recs if r["season"] <= sgp2.DEV[1]]) == chosen

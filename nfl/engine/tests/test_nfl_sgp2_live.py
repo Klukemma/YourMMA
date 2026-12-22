@@ -51,7 +51,7 @@ def _list(rows):
             for i, (g, n, p) in enumerate(rows)]
 
 
-def _game(home=HOME, away=AWAY, home_prob=0.7, **kw):
+def _game(home=HOME, away=AWAY, home_prob=0.8, **kw):
     pick_home = home_prob is not None and home_prob >= 0.5
     g = {"game_id": "2026_07_LV_KC", "season": 2026, "week": 7, "game_type": "REG",
          "kickoff": "2026-10-25T20:25:00Z", "home": "KC", "away": "LV",
@@ -96,7 +96,7 @@ def test_a_confident_game_gets_v2s_four_tickets_from_the_pick_and_the_legs_v1_re
     assert _keys(t["large"]) == ["TD:kc2", "TD:lv1", "SPREAD:KC", "TOTAL:UNDER"]
     for x in tickets:
         assert x["version"] == sgp2.VERSION == npd.LIVE_VERSION and x["est"] is True
-        assert (x["pick"], x["pick_prob"], x["confident_game"]) == ("KC", pytest.approx(0.7), True)
+        assert (x["pick"], x["pick_prob"], x["confident_game"]) == ("KC", pytest.approx(0.8), True)
         assert (x["confident"], x["td_floor"]) == (sgp2.CONFIDENT, sgp2.TD_FLOOR)
         assert x["chance"] == pytest.approx(np.prod([leg["chance"] for leg in x["legs"]]))
         assert x["est_payout"] == pytest.approx(np.prod([leg["decimal"] for leg in x["legs"]]))
@@ -108,7 +108,7 @@ def test_a_confident_game_gets_v2s_four_tickets_from_the_pick_and_the_legs_v1_re
 
 
 def test_the_pick_is_the_backtests_pick_and_an_away_pick_rides_its_own_side():
-    game = _game(home_prob=0.3)                                          # LV at 0.7
+    game = _game(home_prob=0.2)                                          # LV at 0.8
     t = _by_kind(_tickets(game))
     assert t["small"]["pick"] == "LV" == sgp2.pick_of("KC", "LV", 0.3)[0]
     assert _keys(t["small"]) == ["TD:lv1", "WIN:LV"]                   # LV's own scorer first
@@ -133,7 +133,7 @@ def test_live_reads_what_the_v2_backtest_reads():
     """The same numbers through the backtest's reader (a schedule row, its
     candidates frame, a price per game and player - what nfl_sgp2_backtest
     replays) and its pick give the same tickets: one rule, live and replayed."""
-    for home_prob in (0.7, 0.3, 0.62):
+    for home_prob in (0.8, 0.2, 0.62):
         game = _game(home_prob=home_prob)
         prices = _td_prices(game)
         live = _tickets(game)
@@ -339,7 +339,9 @@ def test_the_block_is_v2s_with_the_chosen_pair_and_the_grid_and_v1_retired_besid
     h = block["history"]
     assert h["available"] and h["generated"] == history["generated"] and h["kinds"] == history["kinds"]
     assert (h["chosen"]["confident"], h["chosen"]["td_floor"]) == (sgp2.CONFIDENT, sgp2.TD_FLOOR)
-    assert len(h["grid"]["rows"]) == len(sgp2.CONFIDENT_GRID) * len(sgp2.TD_FLOOR_GRID)
+    assert len([r for r in h["grid"]["rows"] if not r.get("off_grid")]) == (
+        len(sgp2.CONFIDENT_GRID) * len(sgp2.TD_FLOOR_GRID))
+    assert block["grids"]["chose"] and set(block["grids"]) >= {"chose", "untouched"}
     assert h["confident_games"] == history["confident_games"] and h["roi_reason"] == sgp.NO_TD_PRICE
     # Live: v2's tickets only, the confident games counted.
     live = block["live"]
@@ -354,10 +356,10 @@ def test_the_block_is_v2s_with_the_chosen_pair_and_the_grid_and_v1_retired_besid
     # The words, every one from the rules' constants.
     cav = block["caveats"]
     assert cav["edge"] == sgp.NO_EDGE and "market is hard to beat" in cav["edge"]
-    assert cav["edge_v2"] == sgp2.NO_EDGE and cav["objective"] == sgp2.OBJECTIVE
+    assert cav["edge_v2"] == sgp2.NO_EDGE and cav["objective"] == sgp2.OBJECTIVE_NOW
     assert cav["rules"] == sgp2.rules() and set(cav["rules"]) >= {"games", "result", "td", "small", "chosen"}
     assert cav["tickets"] == sgp2.ticket_rules() and set(cav["tickets"]) == set(sgp2.KINDS)
-    assert f"{sgp2.TD_FLOOR:.0%}" in cav["tickets"]["medium"] and f"{sgp2.CONFIDENT:.0%}" in cav["rules"]["games"]
+    assert sgp2.pct(sgp2.TD_FLOOR) in cav["tickets"]["medium"] and sgp2.pct(sgp2.CONFIDENT) in cav["rules"]["games"]
     for key in ("est", "est_erratum", "bias", "chance", "prices", "exact", "meters", "live", "slots", "rookie",
                 "not_in_v1", "roi_priced"):
         assert cav[key] == v1["caveats"][key], key
