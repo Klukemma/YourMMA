@@ -245,6 +245,17 @@ def _ll(p):
     return -math.log(min(max(float(p), 1e-12), 1 - 1e-12))
 
 
+def _near_close(csv_path=None):
+    """F1-10: how close to the first bout odds.csv's newer rows were priced,
+    and the median pair's margin beside the best pair's (odds_cache.near_close);
+    None if it cannot be read - grading never stops for it."""
+    try:
+        import odds_cache
+        return odds_cache.near_close(csv_path or ODDS_CSV)
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
 def method_live(graded):
     """G1-17 / D1-13: the live log loss of the method chances (three
     classes) and of the finish chance (finish or decision), on graded bouts
@@ -987,6 +998,7 @@ def write_back(graded, ungraded, path, index, now=None):
         'accuracy': round(sum(r['correct'] for r in graded) / len(graded), 4) if graded else None,
         'by_engine': engine_record(graded, index),
         'method_live': method_live(graded),
+        'near_close': _near_close(),
     }
     report_parlays(grade_parlays(history, index, now=now), history)
     Path(path).write_text(json.dumps(history, indent=2))

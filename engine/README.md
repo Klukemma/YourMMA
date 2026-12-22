@@ -478,6 +478,16 @@ strong one.
 `roi.py` settles one unit per pick against historical odds
 (`data/odds.csv`, fetched by `sync_kaggle.py fetch-odds`).
 
+**The 2026 rows of `odds.csv` are not closing lines.** Each is the best price of each side
+across the books, often from two books, taken whenever a run last fetched the card. From
+2026-12-22 (F1-10) a settled bout's row also carries the median book's pair (`median_a`,
+`median_b`, `books_median`), when that line was seen (`seen_at`), the card's first bout as the
+feed lists it (`first_bout`) and the minutes between them (`minutes_before_first`, negative when
+seen after the card began). A row already written gets them only while the price cache still
+holds the bout at the same best pair; older rows leave them empty. `grade.py` reports how many
+were seen within 3 hours of the first bout and both pairs' margins (`near_close` in
+`performance.json`).
+
 From 2026-01-01, of 130 graded picks the 65 that could be priced:
 
 | strategy | bets | won | ROI |

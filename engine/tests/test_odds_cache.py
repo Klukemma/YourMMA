@@ -162,7 +162,7 @@ def test_a_finished_fight_is_exported_for_the_backtest():
     rows = oc.settled_rows(_primed(), before="2026-11-01")
     assert len(rows) == 2
     assert set(rows[0]) == {"date", "fighter_a", "fighter_b",
-                            "odds_a", "odds_b"}
+                            "odds_a", "odds_b"} | set(oc.NEAR_CLOSE_FIELDS)
 
 
 def test_a_fight_that_has_not_happened_is_not_exported_as_history():
@@ -512,3 +512,52 @@ def test_each_logged_call_keeps_its_own_cost_when_the_api_says_it():
     assert cache["fetches"][0] == {"at": "2026-12-12T17:04:13Z", "status": 200, "events": 12,
                                    "credits_remaining": "406", "credits_used": "1"}
     assert "credits_used" not in cache["fetches"][1]
+
+
+# --- F1-10: the near-close fields ------------------------------------------
+
+def _two_books(now="2026-10-03T23:00:00Z"):
+    cache = oc.empty()
+    ev = event("Alex Pereira", "Magomed Ankalaev", "2026-10-04", (-150, 130))
+    ev["bookmakers"] += [{"title": "FD", "markets": [{"key": "h2h", "outcomes": [
+        {"name": "Alex Pereira", "price": -170}, {"name": "Magomed Ankalaev", "price": 120}]}]},
+        {"title": "MGM", "markets": [{"key": "h2h", "outcomes": [
+            {"name": "Alex Pereira", "price": -160}, {"name": "Magomed Ankalaev", "price": 125}]}]}]
+    oc.merge(cache, oc.parse_events([ev, event("Jon Jones", "Tom Aspinall", "2026-10-04", (120, -140))]), now=now)
+    return cache
+
+
+def test_every_new_row_carries_both_pairs_and_when_its_line_was_seen():
+    rows = {r["fighter_a"]: r for r in oc.settled_rows(_two_books(), before="2026-11-01")}
+    r = rows["Alex Pereira"] if "Alex Pereira" in rows else rows["Magomed Ankalaev"]
+    best = {r["odds_a"], r["odds_b"]}
+    assert best == {-150, 130}                                   # the best pair, as before
+    assert {r["median_a"], r["median_b"]} == {-160, 125} and r["books_median"] == 3
+    assert r["seen_at"] == "2026-10-03T23:00:00Z" and r["first_bout"] == "2026-10-04T02:00:00Z"
+    assert r["minutes_before_first"] == 180
+    one = rows.get("Jon Jones") or rows["Tom Aspinall"]
+    assert one["books_median"] == 1                               # one book: its median is its price
+
+
+def test_a_row_already_written_gets_the_fields_only_at_the_same_pair(tmp_path):
+    import pandas as pd
+    csv = tmp_path / "odds.csv"
+    pd.DataFrame([{"date": "2026-10-04", "fighter_a": "Alex Pereira", "fighter_b": "Magomed Ankalaev",
+                   "odds_a": -150, "odds_b": 130},
+                  {"date": "2026-10-04", "fighter_a": "Jon Jones", "fighter_b": "Tom Aspinall",
+                   "odds_a": 999, "odds_b": -999}]).to_csv(csv, index=False)
+    assert oc.flush_settled(_two_books(), csv, before="2026-11-01") == 0
+    t = pd.read_csv(csv)
+    assert list(t["odds_a"]) == [-150, 999] and list(t["odds_b"]) == [130, -999]       # never touched
+    assert t.loc[0, "median_a"] == -160 and pd.isna(t.loc[1, "seen_at"])               # priced differently: left
+    report = oc.near_close(csv)
+    assert report["rows"] == 1 and report["near"] == 1 and report["share_near"] == 1.0
+    assert report["margin_median_pair"] > report["margin_best_pair"]
+
+
+def test_a_file_without_the_fields_says_why():
+    import pandas as pd
+    path = ENGINE / "data" / "odds.csv"
+    head = pd.read_csv(path, nrows=1)
+    if "seen_at" not in head.columns:
+        assert oc.near_close(path)["reason"].startswith("no row carries it yet")

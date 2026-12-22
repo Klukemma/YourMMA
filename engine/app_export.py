@@ -1380,6 +1380,8 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             "by_event": by_event(history),
             # G1-17 / D1-13: the live method and finish log loss (grade.method_live).
             "method_live": summary.get("method_live"),
+            # F1-10: when the graded prices were seen, against the first bout.
+            "near_close": summary.get("near_close"),
             "upcoming": upcoming(history),
         },
         "auc_by_year": auc_by_year or [],
