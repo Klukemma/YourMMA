@@ -58,6 +58,11 @@ HARVEST_COVERAGE = 0.70
 HARVEST_SPREAD_CENTS = 4
 METHOD_FROM = "2026-09-01"
 UFC = re.compile(r"\b(ufc|mma)\b", re.I)
+# The fight-winner series: their events are one bout with a market per
+# fighter. Every prop series (round of victory, rounds, distance, method)
+# names both fighters too, and matched beside them each bout twice (the
+# second run: 15 of 566 2026 bouts found, the rest dropped as ambiguous).
+WINNER_SERIES = re.compile(r"^(UFC|MMA) Fight$", re.I)
 METHOD = re.compile(r"\b(ko|tko|knockout|submission|decision|method|how will)\b", re.I)
 
 
@@ -163,10 +168,18 @@ def _cents(side, key="close"):
 
 
 def spread(series, market, card_day, fetch=get):
+    """A settled market past Kalshi's cutoff keeps its candles under
+    /historical (the series path answers 404 for it)."""
+    import urllib.error
     end = datetime(card_day.year, card_day.month, card_day.day, tzinfo=timezone.utc)
     start = end - timedelta(days=3)
-    got = fetch(_url(f"/series/{series}/markets/{market}/candlesticks",
-                     start_ts=int(start.timestamp()), end_ts=int(end.timestamp()), period_interval=60))
+    q = dict(start_ts=int(start.timestamp()), end_ts=int(end.timestamp()), period_interval=60)
+    try:
+        got = fetch(_url(f"/series/{series}/markets/{market}/candlesticks", **q))
+    except urllib.error.HTTPError as err:
+        if err.code != 404:
+            raise
+        got = fetch(_url(f"/historical/markets/{market}/candlesticks", **q))
     candles = [c for c in got.get("candlesticks") or [] if int(c.get("end_period_ts", 0)) <= end.timestamp()]
     if not candles:
         return {"market": market, "why": "no candle in the three days before the card"}
@@ -269,24 +282,27 @@ def probe(fetch=get, out_dir=OUT, bouts=None, sleep=time.sleep, log=print):
     except Exception as err:                       # noqa: BLE001
         report["errors"].append(f"bouts: {err.__class__.__name__}: {str(err)[:200]}")
         bouts = []
-    series_of, events = {}, {}
-    for t, rows in rows_by_series.items():
-        for k, e in events_of([m for m in rows if not is_method(m)]).items():
-            events[k] = e
-            series_of[k] = t
-    matched = match_bouts(bouts, events)
+    winners = [s.get("ticker") for s in series if WINNER_SERIES.match(str(s.get("title", "")).strip())]
+    report["winner_series"] = winners
+    matched, seen = [], set()
+    for t in sorted(winners, key=lambda t: "MMA" in t):        # UFC's own series first
+        events = events_of([m for m in rows_by_series.get(t, []) if not is_method(m)])
+        for b, k in match_bouts([b for b in bouts if id(b) not in seen], events):
+            seen.add(id(b))
+            matched.append((b, k, t, events[k]))
+    matched.sort(key=lambda x: x[0]["date"])
     by_year = {}
     for y in (2025, 2026):
         n = sum(1 for b in bouts if b["date"].year == y)
-        got = [(b, k) for b, k in matched if b["date"].year == y]
+        got = [(b, k, t, e) for b, k, t, e in matched if b["date"].year == y]
         by_year[y] = (n, got)
         report[f"coverage_{y}"] = {"bouts": n, "matched": len(got), "share": round(len(got) / n, 4) if n else None}
         step = max(1, len(got) // SPREAD_SAMPLE) if got else 1
         spreads = []
-        for b, k in got[::step][:SPREAD_SAMPLE]:
-            mk = events[k]["markets"][0].get("ticker")
+        for b, k, t, e in got[::step][:SPREAD_SAMPLE]:
+            mk = e["markets"][0].get("ticker")
             try:
-                spreads.append(dict(spread(series_of[k], mk, b["date"], fetch), card=str(b["date"])))
+                spreads.append(dict(spread(t, mk, b["date"], fetch), card=str(b["date"])))
             except Exception as err:               # noqa: BLE001
                 spreads.append({"market": mk, "card": str(b["date"]),
                                 "why": f"{err.__class__.__name__}: {str(err)[:120]}"})

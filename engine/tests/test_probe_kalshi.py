@@ -13,7 +13,7 @@ def _api(calls):
     def fetch(url):
         calls.append(url)
         if "/series?" in url:
-            return {"series": [{"ticker": "KXUFCFIGHT", "title": "UFC fight winner"},
+            return {"series": [{"ticker": "KXUFCFIGHT", "title": "UFC Fight"},
                                {"ticker": "KXNBA", "title": "NBA game"}]}
         if "/v2/markets?" in url:
             return {"markets": [
@@ -34,6 +34,9 @@ def _api(calls):
                  "expected_expiration_time": "2025-03-02T05:00:00Z"}]}
         if "/historical/markets" in url:
             return {"markets": []}
+        if "/series/KXUFCFIGHT/markets/KXUFCFIGHT-25MAR01AB-A/candlesticks" in url:
+            import urllib.error
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)    # settled: only /historical has it
         if "/candlesticks" in url:
             return {"candlesticks": [{"end_period_ts": 1740700800, "yes_bid": {"close": 44}, "yes_ask": {"close": 47},
                                       "volume": 10},
@@ -60,6 +63,8 @@ def test_the_probe_saves_matches_and_reports_against_the_fixed_thresholds(tmp_pa
     assert s["spread"] == 3.0 and s["at"] == 1740787200                  # the last candle before 00:00 UTC
     assert r["method_markets_since"]["markets"] == 1
     assert r["harvest"]["ok"] is False and "coverage 50%" in r["harvest"]["why"]
+    assert r["winner_series"] == ["KXUFCFIGHT"]
+    assert any("/historical/markets/KXUFCFIGHT-25MAR01AB-A/candlesticks" in u for u in calls)
     assert all(u.startswith(pk.BASE) for u in calls)
     assert json.loads((tmp_path / "report.json").read_text())["coverage_2025"]["matched"] == 1
 
