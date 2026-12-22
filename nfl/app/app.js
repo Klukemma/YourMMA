@@ -38,6 +38,7 @@ const DESK = (() => {
     copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     alert: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
   };
   const icon = (name, extra = "") =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -464,11 +465,17 @@ const teamChip = (code) => {
   return `<span class="teamchip" style="background:${bg};color:${fg}">${esc(code)}</span>`;
 };
 
+// Tests set window.__YOURNFL_EAGER__ to draw every folded part at once.
+const EAGER = !!(typeof window !== "undefined" && window.__YOURNFL_EAGER__);
+
 async function load(name) {
   const embedded = window.__YOURNFL_DATA__;
   if (embedded && embedded[name]) return embedded[name];
   const res = await fetch(`data/${name}.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${name}.json — ${res.status}`);
+  // sw.js marks a saved copy it served because the network failed or hung.
+  const saved = res.headers && res.headers.get("x-desk-saved");
+  if (saved != null) OFFLINE = { at: saved || null };
   return res.json();
 }
 
@@ -503,9 +510,9 @@ const shortDay = (iso) => {
 };
 const awayMark = (b) => (b.neutral ? "vs " : b.home === false ? "@" : "");
 const RESULT_CLASS = { W: "w", L: "l", T: "t" };
-const FORM_LEGEND = `Under each team: this season's record, then its last five games,
-  newest first - a filled teal circle a win, an orange ring a loss, grey a tie. The number is the
-  margin: a teal 7 is a seven-point win. Open a game for opponents and scores.`;
+const FORM_LEGEND = `Under each team: this season's record. Open a game for its last five
+  games, newest first, with opponents and scores - a filled teal circle a win, an orange ring a loss,
+  grey a tie. The number in the circle is the margin: a teal 7 is a seven-point win.`;
 // What a screen reader hears instead of the dots: "won by 7, lost by 3".
 const saidFive = (last5) => (last5 || []).length
   ? `<span class="sr">, last ${last5.length}: ${esc(last5.map((b) => b.result === "T" ? "tied" : `${b.result === "W" ? "won" : "lost"} by ${b.code}`).join(", "))}</span>` : "";
@@ -517,6 +524,15 @@ function weekName(b) {
 function gameTip(b) {
   const where = b.neutral ? "vs" : b.home ? "vs" : "at";
   return `${RESULT_WORD[b.result] || b.result} ${b.score} ${where} ${b.opponent} · ${weekName(b)} ${b.season} · ${b.date}`;
+}
+
+// The closed card's line under a team: this season's record only. The last
+// five games, with opponents and scores, are in the opened game (formDetail).
+function recLine(form) {
+  if (form === undefined) return "";
+  if (!form || !form.record) return `<span class="rec none">no games yet</span>`;
+  const r = form.record;
+  return `<span class="rec num">${esc(`${r.wins}-${r.losses}${r.ties ? `-${r.ties}` : ""}`)}</span>`;
 }
 
 function formLine(form) {
@@ -577,6 +593,17 @@ const localStamp = (iso) => {
     { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 };
 
+// How long until a game's scheduled kickoff, by the phone's clock (H1-05):
+// "in 1h 25m", "in 2d 4h", or "past scheduled kickoff" - never a result.
+function countdown(iso, now = Date.now()) {
+  const ms = Date.parse(iso) - now;
+  if (!(ms > 0)) return "past scheduled kickoff";
+  const m = Math.floor(ms / 60000);
+  if (m < 1) return "in under a minute";
+  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  return `in ${d ? `${d}d ${h}h` : h ? `${h}h ${mm}m` : `${mm}m`}`;
+}
+
 // Kickoff is stored in UTC; the phone shows its own time zone.
 const kickTime = (iso) => new Date(iso).toLocaleString(undefined,
   { weekday: "short", hour: "numeric", minute: "2-digit" });
@@ -601,7 +628,7 @@ function teamRow(g, side) {
       <span class="mark"></span>
       <div class="who">${teamChip(code)}<span class="nm" title="${esc(full)}">${esc(name)}</span>${lead}</div>
       ${right}
-      <div class="sub">${formLine(g[`${side}_form`])}</div>
+      <div class="sub">${recLine(g[`${side}_form`])}</div>
     </div>`;
 }
 
@@ -782,8 +809,8 @@ function tdLast(p, ctx = {}) {
   }).join("");
   const n = rows.length;
   return `<details class="tdl5"><summary><span>Last ${esc(n)} game${n === 1 ? "" : "s"}${why ? ` <span class="mini">· ${why}</span>` : ""}</span><span class="more">Show</span></summary>
-    <table class="tight l5"><thead><tr><th>Date</th><th>Opp</th><th class="n">Car/Tgt</th><th class="n">Yds</th><th class="n">TD</th></tr></thead>
-    <tbody>${body}</tbody></table></details>`;
+    ${lazyBody(() => `<table class="tight l5"><thead><tr><th>Date</th><th>Opp</th><th class="n">Car/Tgt</th><th class="n">Yds</th><th class="n">TD</th></tr></thead>
+    <tbody>${body}</tbody></table>`)}</details>`;
 }
 // A team's recent game with no box score on file yet is missing from every
 // player's last games; the list says so once, from the payload.
@@ -839,15 +866,76 @@ function tdList(code, top, all, team, open = false, ctx = {}) {
   const item = (p) => tdItem(p, shared, ctx);
   const more = rest.length
     ? (open
-      ? `<div class="tdhead mini">Everyone else you can bet on · ${rest.length}</div><ul class="list">${rest.map(item).join("")}</ul>`
+      ? `<details class="tdmore"><summary><span>Everyone else you can bet on · ${rest.length}</span><span class="more">Show</span></summary>
+        ${lazyBody(() => `<ul class="list">${rest.map(item).join("")}</ul>`)}</details>`
       : `<details class="tdmore"><summary><span>${rest.length} more you can bet on</span><span class="more">Show</span></summary>
-        <ul class="list">${rest.map(item).join("")}</ul></details>`)
+        ${lazyBody(() => `<ul class="list">${rest.map(item).join("")}</ul>`)}</details>`)
     : all ? "" : `<div class="mini">Only our top 3 were logged for this game.</div>`;
   const teamLine = team ? `<div class="tdteam"><span class="mini">${esc(code)}, every game so far</span>${tdMeters(team)}</div>` : "";
   const oddsLine = shared ? `<div class="mini tdnoodds">Odds: ${esc(shared)}</div>` : "";
   return `<div class="panel"><div class="eyebrow">${esc(code)} · touchdown</div>${teamLine}${oddsLine}${tdLastMissing(ctx.missing)}
     <div class="tdhead mini">Our top 3</div><ul class="list">${top.map(item).join("")}</ul>${more}</div>`;
 }
+
+// The TD tab's search (H1-12): typing a player's name or a team code lists
+// the matching players straight from the loaded lists, each as the usual
+// row; those in games already started are grouped under them. No ranking.
+function tdMatches(games, q, now = Date.now()) {
+  const t = String(q || "").trim().toLowerCase();
+  if (t.length < 2) return null;
+  const hits = [];
+  for (const g of games) {
+    for (const side of ["away", "home"]) {
+      const list = g[`${side}_td_all`] || g[`${side}_td`] || [];
+      const shared = oddsShared(list);
+      for (const p of list) {
+        const team = String(g[side]).toLowerCase();
+        if (team === t || String(p.name || "").toLowerCase().includes(t)) {
+          hits.push({ p, g, side, shared, started: phase(g, now) !== "upcoming" });
+        }
+      }
+    }
+  }
+  return hits;
+}
+function tdHitsHtml(hits) {
+  if (hits == null) return "";
+  if (!hits.length) return `<div class="empty">No listed player or team matches.</div>`;
+  const row = (h) => tdItem(h.p, h.shared, tdCtx(h.g, h.side)).replace("<li", `<li data-hit="${esc(h.g.game_id)}"`);
+  const group = (list) => list.map((h) => `<div class="mini tdhead">${esc(h.g[h.side])} · ${esc(h.g.away)} @ ${esc(h.g.home)} · ${esc(kickTime(h.g.kickoff))}</div><ul class="list">${row(h)}</ul>`).join("");
+  const ahead = hits.filter((h) => !h.started), past = hits.filter((h) => h.started);
+  return `<div class="panel">${group(ahead)}${past.length ? `<div class="eyebrow">In games already started · ${esc(past.length)}</div>${group(past)}` : ""}</div>`;
+}
+function wireTdSearch(el, games) {
+  const btn = el.querySelector("[data-tdfind]"), box = el.querySelector(".tdsearch");
+  if (!btn || !box) return;
+  const input = box.querySelector("input"), out = box.querySelector("#td-hits");
+  btn.addEventListener("click", () => {
+    box.hidden = !box.hidden;
+    btn.setAttribute("aria-expanded", String(!box.hidden));
+    if (!box.hidden) input.focus();
+  });
+  input.addEventListener("input", () => { out.innerHTML = tdHitsHtml(tdMatches(games, input.value)); });
+}
+
+// A folded list drawn the first time it is opened (H1-19).
+const LAZY = new Map();
+let lazyN = 0;
+function lazyBody(draw) {
+  if (EAGER) return draw();
+  const k = `z${++lazyN}`;
+  LAZY.set(k, draw);
+  return `<div data-lazy="${k}"></div>`;
+}
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (!d || !d.open || !d.querySelector) return;
+  const z = d.querySelector(":scope > [data-lazy]");
+  const draw = z && LAZY.get(z.getAttribute("data-lazy"));
+  if (!draw) return;
+  LAZY.delete(z.getAttribute("data-lazy"));
+  z.outerHTML = draw();
+}, true);
 
 // One line on the closed card: each team's likeliest scorer.
 function tdPeek(g) {
@@ -1383,17 +1471,27 @@ function sgpMeters(d) {
   const s = d.sgp;
   if (!s) return `<div class="card"><h2>How each kind has done</h2>
     <div class="note">This week's file was written before the same-game tickets existed, so it has none; the next run adds them.</div></div>`;
-  const c = s.caveats || {};
-  return `<div class="card" id="sgp-meters"><h2>How each kind has done</h2>
+  return `<div class="card" id="sgp-meters"><details class="cardfold"><summary><div class="cf-head"><h2>How each kind has done</h2>${icon("chevron")}</div>
+    <div class="take">Every ticket kind's backtest and live record, and how its two numbers were chosen. Each ticket above already shows its own kind's record.</div></summary>
+    <div class="cardfold-body">
     ${meterPanels(s)}
-    ${c.bias ? `<div class="note warnbox">${esc(c.bias)}</div>` : ""}
     ${sgpChosen(s)}
     ${meterNotes(s)}
     ${sgpGrid(s)}
     ${sgpV1(s)}
-  </div>`;
+  </div></details></div>`;
 }
 // sgp:end
+
+// A band's measured record, in the data's own figures: "picks in this band
+// won 82.0% of 573 backtest picks" (week.json tiers; the period is in
+// caveats.tiers). Nothing typed: a refit moves it.
+function bandSaid(tier, d, named = true) {
+  const t = ((d && d.tiers) || {})[tier];
+  const head = named ? `${tier}: ` : "";
+  if (!t || t.hit_rate == null) return `${head}no measured record in this file`;
+  return `${head}picks in this band won ${pct(t.hit_rate, 1)} of ${tally(t.picks)} backtest picks`;
+}
 
 function gameRow(g, d) {
   const p = g.home_prob;
@@ -1410,7 +1508,7 @@ function gameRow(g, d) {
   // Chips for the band and for trouble only. News and the injury report sit
   // in the opened game: every game has both, so a chip said nothing.
   const tags = [];
-  if (g.tier) tags.push(`<span class="tag ${TIER_TONE[g.tier] || "flat"}" title="Picks in this band won ${pct(g.tier_hit_rate, 1)} of 2016-2025 games">${esc(g.tier)}</span>`);
+  if (g.tier) tags.push(`<span class="tag ${TIER_TONE[g.tier] || "flat"}" aria-label="${esc(bandSaid(g.tier, d))}">${esc(g.tier)}</span>`);
   const m = g.market || {};
   const pickOdds = g.pick === g.home ? m.home_ml : g.pick === g.away ? m.away_ml : null;
   for (const side of ["away", "home"]) {
@@ -1440,7 +1538,7 @@ function gameRow(g, d) {
   const tp = d.total_enabled_at != null ? g.total_pick : null;
   const kv = [
     ["Pick", g.pick ? `<b>${esc(g.pick)}</b> <span class="num">${pct(g.pick_prob, 1)}</span> <span class="mini">${g.market_prob == null ? "model alone - no market price" : "model and market blended"}</span>` : "—"],
-    ["Band", g.tier ? `${esc(g.tier)} <span class="mini">picks in this band won ${pct(g.tier_hit_rate, 1)} of 2016-2025 games</span>` : "—"],
+    ["Band", g.tier ? `${esc(g.tier)} <span class="mini">${esc(bandSaid(g.tier, d, false))}</span>` : "—"],
     ["Model alone", g.model_prob == null ? "—" : `${esc(g.away)} ${pct(1 - g.model_prob, 1)} · ${esc(g.home)} ${pct(g.model_prob, 1)}`],
     ["Market", g.market_prob == null ? "—" : `${esc(g.away)} ${pct(1 - g.market_prob, 1)} · ${esc(g.home)} ${pct(g.market_prob, 1)} <span class="mini">bookmaker's cut removed, ${esc(m.source === "the-odds-api" ? `${m.books ?? "?"} books` : "schedule line")}</span>`],
     ["Moneyline", m.home_ml == null ? "—" : `<span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>`
@@ -1477,18 +1575,7 @@ function gameRow(g, d) {
     </div>`;
   const kp = keyPlayers(g.away, g.away_players) + keyPlayers(g.home, g.home_players);
   const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
-
-  return `<details class="match" data-status="${esc(ph)}">
-    <summary>
-      <div class="match-top"><span class="when">${esc(kickTime(g.kickoff))}</span>${status}${extra}<span class="chev">${icon("chevron")}</span></div>
-      <div class="sides">${teamRow(g, "away")}${teamRow(g, "home")}</div>
-      ${bar}
-      <div class="pickline">${pickLine}</div>
-      ${tdPeek(g)}
-      ${(g.alerts || []).slice(0, 2).map(alertLine).join("")}
-      ${(g.alerts || []).length > 2 ? `<div class="mini">+${g.alerts.length - 2} more in the detail</div>` : ""}
-    </summary>
-    <div class="detail">
+  const detail = () => `
       ${pickPanel}
       <div class="panel"><div class="eyebrow">Quarterbacks</div>
         <dl class="kv"><dt>${esc(g.away)}</dt><dd>${qbText(g.away_qb)}</dd><dt>${esc(g.home)}</dt><dd>${qbText(g.home_qb)}</dd></dl></div>
@@ -1506,9 +1593,33 @@ function gameRow(g, d) {
         <div class="mini">${esc((d.caveats && d.caveats.props) || "")}</div>`)}
       ${DESK.sub(esc(sgpTitle(g)), sgpSection(g, d))}
       ${DESK.sub("Last 5 games", forms && `<div class="two">${forms}</div>`)}
-      ${DESK.closer(`${g.away} at ${g.home}`)}
-    </div>
+      ${DESK.closer(`${g.away} at ${g.home}`)}`;
+  DETAILS.set(g.game_id, detail);
+  const cd = ph === "upcoming" ? `<span class="cd" data-cd>${esc(countdown(g.kickoff))}</span>` : "";
+
+  return `<details class="match" data-status="${esc(ph)}" data-game="${esc(g.game_id)}" data-kick="${esc(g.kickoff)}"${
+    g.status === "final" ? " data-final" : ""} data-name="${esc(`${g.away} @ ${g.home}`)}">
+    <summary>
+      <div class="match-top"><span class="when">${esc(kickTime(g.kickoff))}</span>${cd}<span data-st>${status}</span>${extra}<span class="dot" hidden aria-label="Changed since your last look"></span><span class="chev">${icon("chevron")}</span></div>
+      <div class="sides">${teamRow(g, "away")}${teamRow(g, "home")}</div>
+      ${bar}
+      <div class="pickline">${pickLine}</div>
+      ${(g.alerts || []).slice(0, 2).map(alertLine).join("")}
+      ${(g.alerts || []).length > 2 ? `<div class="mini">+${g.alerts.length - 2} more in the detail</div>` : ""}
+    </summary>
+    <div class="detail" data-detail>${EAGER ? detail() : ""}</div>
   </details>`;
+}
+
+// The opened game's sections are drawn the first time it opens (H1-19): the
+// week builds tens of thousands of elements otherwise, most never seen. A
+// test sets window.__YOURNFL_EAGER__ to draw everything at once.
+const DETAILS = new Map();
+function fillDetail(m) {
+  const box = m && m.querySelector(":scope > [data-detail]");
+  if (!box || box.childElementCount) return;
+  const draw = DETAILS.get(m.getAttribute("data-game"));
+  if (draw) box.innerHTML = draw();
 }
 
 // Regular-season weeks 17-18 only (caveats.rest, from the engine): teams may
@@ -1526,7 +1637,7 @@ function restNote(d) {
   return `<div class="note warnbox rest">${esc(text)} ${esc(when)}</div>`;
 }
 
-function upsetCard(games) {
+function upsetCard(games, d) {
   const open = games.filter((g) => phase(g) === "upcoming" && g.pick && g.pick_prob != null)
     .sort((a, b) => a.pick_prob - b.pick_prob).slice(0, 6);
   if (!open.length) return "";
@@ -1537,11 +1648,213 @@ function upsetCard(games) {
       <span class="num ${wrong >= 0.4 ? "warn" : "flat"}">${pct(wrong)}</span>
       <span class="meter ${wrong >= 0.4 ? "" : "flat"}" aria-hidden="true"><i style="width:${Math.round(wrong * 100)}%"></i></span></li>`;
   }).join("");
+  // How well the chances held up, band by band, in the file's own figures.
+  const bands = Object.entries((d && d.tiers) || {}).filter(([, t]) => t && t.mean_prob != null && t.hit_rate != null)
+    .sort((x, y) => y[1].mean_prob - x[1].mean_prob)
+    .map(([k, t]) => `${k} said ${pct(t.mean_prob, 1)}, won ${pct(t.hit_rate, 1)} of ${tally(t.picks)} picks`);
+  const said = bands.length ? `Said against won, by band: ${bands.join("; ")}.` : "This file carries no band record.";
   return `<div class="card"><h2>Upset watch</h2>
     <div class="mini">Chance each pick is wrong, most doubtful first.</div>
     <ul class="rank">${items}</ul>
-    ${fold("The probabilities are calibrated: picks the model gave about 60% won about 59% of 2016-2025 games.")}</div>`;
+    ${fold(said, d && d.caveats && d.caveats.tiers ? `<p style="margin:0">${esc(d.caveats.tiers)}</p>` : "")}</div>`;
 }
+
+// The Method tab's sentence on betting against the price (H1-16): the file's
+// own value_off caveat, which names the period; never a typed result.
+function valueOffSentence(d) {
+  if (!d) return "No game is labelled a bet. The measured record of betting against the price could not be loaded.";
+  const c = d.caveats || {};
+  if (c.value_off) return c.value_off;
+  return d.value_enabled_at != null
+    ? `Backing the model where it disagreed with the price passed its backtest from a ${pct(d.value_enabled_at)} edge; Record shows the live result.`
+    : "No game is labelled a bet.";
+}
+
+// ---------------------------------------------------------------- the live week
+// live:begin
+
+// "Next kickoff: HOU @ PHI in 2d 4h", by the phone's clock (H1-05).
+function nextKick(games, now = Date.now()) {
+  const next = (games || []).filter((g) => g.status !== "final" && Date.parse(g.kickoff) > now)
+    .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff))[0];
+  return next ? `Next kickoff: <b>${esc(next.away)} @ ${esc(next.home)}</b> ${esc(countdown(next.kickoff, now))}` : "";
+}
+
+// "Since your last look" (H1-08): a small snapshot of each game is kept on
+// the phone; when a newer file for the same week arrives, one line says what
+// changed - player status first, then the market's line moves. "Got it"
+// takes the new snapshot. A new week, or no snapshot, says nothing.
+const SNAP_KEY = "yournfl.snap";
+function snapOf(d) {
+  const games = {};
+  for (const g of d.games || []) {
+    games[g.game_id] = {
+      name: `${g.away} @ ${g.home}`, pick: g.pick || null,
+      qb: ["away", "home"].map((s) => { const q = g[`${s}_qb`]; return q ? `${q.name || ""}|${q.injury_status || ""}|${q.replaced ? "backup" : ""}` : ""; }),
+      alerts: (g.alerts || []).map((a) => `${a.team} ${a.name}: ${AVAIL_WORD[a.status] || a.status}`).sort(),
+      spread: g.market_spread ?? null, total: g.market_total ?? null,
+    };
+  }
+  return { season: d.season, week: d.week, generated: d.generated || null, at: new Date().toISOString(), games };
+}
+function readSnap() {
+  try { return JSON.parse(DESK.store.get(SNAP_KEY) || "null"); } catch (e) { return null; }
+}
+function changesSince(old, d) {
+  const now = snapOf(d);
+  const status = [], moves = [], ids = new Set();
+  for (const [id, g] of Object.entries(now.games)) {
+    const o = (old.games || {})[id];
+    if (!o) continue;
+    const qbWord = (x) => { const [n, st, b] = String(x).split("|"); return [n, st, b].filter(Boolean).join(" "); };
+    g.qb.forEach((q, i) => { if (o.qb && o.qb[i] !== q) { status.push(`${g.name}: QB now ${qbWord(q) || "unknown"}`); ids.add(id); } });
+    for (const a of g.alerts) if (!(o.alerts || []).includes(a)) { status.push(`${g.name}: ${a}`); ids.add(id); }
+    if (o.pick && g.pick && o.pick !== g.pick) { status.push(`${g.name}: pick now ${g.pick}`); ids.add(id); }
+    if (o.spread != null && g.spread != null && o.spread !== g.spread) { moves.push(`${g.name}: spread moved ${num(o.spread, 1)} → ${num(g.spread, 1)}`); ids.add(id); }
+    if (o.total != null && g.total != null && o.total !== g.total) { moves.push(`${g.name}: total moved ${num(o.total, 1)} → ${num(g.total, 1)}`); ids.add(id); }
+  }
+  return { status, moves, ids };
+}
+function sinceLine(d) {
+  const old = readSnap();
+  const sameWeek = old && old.season === d.season && old.week === d.week;
+  if (!sameWeek || !old.generated || old.generated === d.generated) {
+    if (!sameWeek || !old) DESK.store.set(SNAP_KEY, JSON.stringify(snapOf(d)));
+    return "";
+  }
+  const c = changesSince(old, d);
+  if (!c.status.length && !c.moves.length) { DESK.store.set(SNAP_KEY, JSON.stringify(snapOf(d))); return ""; }
+  const n = (k, one, many) => (k ? `${k} ${k === 1 ? one : many}` : "");
+  const head = [n(c.status.length, "player-status change", "player-status changes"), n(c.moves.length, "line move", "line moves")]
+    .filter(Boolean).join(", ");
+  const list = [...c.status.map((x) => `<li>${esc(x)}</li>`), ...c.moves.map((x) => `<li class="mv">${esc(x)} <span class="mini">(the market moving)</span></li>`)].join("");
+  return `<div class="since" id="since"><details><summary><span class="sd" aria-hidden="true"></span><span>Since your last look (${esc(localStamp(old.at))}): ${esc(head)}</span><span class="more">Show</span></summary>
+    <ul class="plain">${list}</ul></details><button type="button" class="btn small ghost" data-gotit>Got it</button></div>`;
+}
+function markChanges(el, d) {
+  const box = el.querySelector("#since");
+  if (!box) return;
+  const old = readSnap();
+  const c = old ? changesSince(old, d) : { ids: new Set() };
+  el.querySelectorAll("details.match").forEach((m) => { const dot = m.querySelector(".dot"); if (dot) dot.hidden = !c.ids.has(m.getAttribute("data-game")); });
+  box.querySelector("[data-gotit]").addEventListener("click", () => {
+    DESK.store.set(SNAP_KEY, JSON.stringify(snapOf(d)));
+    box.remove();
+    el.querySelectorAll("details.match .dot").forEach((x) => { x.hidden = true; });
+  });
+}
+
+// An opened game: its sections drawn on first open, and while it is scrolled
+// through, the day heading that sticks at the top names it, with a close
+// (H1-09). Wired once per view; a refresh redraws inside it.
+function wireMatches(el) {
+  if (el.__wired) return;
+  el.__wired = true;
+  el.addEventListener("toggle", (e) => {
+    const m = e.target;
+    if (m && m.matches && m.matches("details.match") && m.open) fillDetail(m);
+  }, true);
+  let queued = false;
+  window.addEventListener("scroll", () => {
+    if (queued || el.hidden) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; nameHeads(el); });
+  }, { passive: true });
+  el.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-jump],[data-closegame]");
+    if (!t) return;
+    const id = t.getAttribute("data-jump") || t.getAttribute("data-closegame");
+    const m = [...el.querySelectorAll("details.match")].find((x) => x.getAttribute("data-game") === id);
+    if (!m) return;
+    if (t.hasAttribute("data-closegame")) m.open = false;
+    m.scrollIntoView({ block: "start", behavior: DESK.calm() ? "auto" : "smooth" });
+  });
+}
+function nameHeads(el) {
+  for (const h of el.querySelectorAll("[data-head]")) {
+    const day = h.closest("[data-day]");
+    const hb = h.getBoundingClientRect();
+    const m = [...day.querySelectorAll("details.match[open]")].find((x) => {
+      const r = x.getBoundingClientRect();
+      return r.top < hb.top && r.bottom > hb.bottom + 40;
+    });
+    const want = m ? m.getAttribute("data-game") : "";
+    if ((h.getAttribute("data-on") || "") === want) continue;
+    h.setAttribute("data-on", want);
+    h.innerHTML = m
+      ? `<button type="button" class="hg" data-jump="${esc(want)}">${esc(m.getAttribute("data-name"))}</button><button type="button" class="hx" data-closegame="${esc(want)}" aria-label="Close ${esc(m.getAttribute("data-name"))}">${icon("close")}</button>`
+      : `<span class="hd">${esc(h.getAttribute("data-head"))}</span>`;
+  }
+}
+
+// Every minute, and when the app comes back to the screen: countdowns,
+// "Kicked off" badges, the filter counts and the next kickoff follow the
+// phone's clock. Nothing is hidden or moved - a filter applies on its next
+// tap - so a card being read, or a stake being typed, stays put.
+function tick() {
+  const now = Date.now();
+  for (const m of document.querySelectorAll("details.match[data-kick]")) {
+    const ph = m.hasAttribute("data-final") ? "final" : Date.parse(m.getAttribute("data-kick")) <= now ? "started" : "upcoming";
+    if (m.getAttribute("data-status") !== ph) {
+      m.setAttribute("data-status", ph);
+      const st = m.querySelector("[data-st]");
+      if (st) st.innerHTML = STATUS_WORD[ph] ? `<span class="badge ${ph === "final" ? "" : "live"}">${esc(STATUS_WORD[ph])}</span>` : "";
+    }
+    const cd = m.querySelector("[data-cd]");
+    if (cd) { if (ph === "upcoming") cd.textContent = countdown(m.getAttribute("data-kick"), now); else cd.remove(); }
+  }
+  if (WEEK) {
+    const games = WEEK.games || [];
+    for (const c of document.querySelectorAll("#view-week [data-count]")) {
+      const k = c.getAttribute("data-count");
+      if (k !== "all") c.textContent = String(games.filter((g) => phase(g, now) === k).length);
+    }
+    const nx = document.querySelector("#view-week [data-next]");
+    if (nx) nx.innerHTML = nextKick(games, now);
+  }
+  fresh(now);
+}
+
+// The freshness bar (H1-07), under the app bar, shown only when it matters:
+// games have kicked off since the file was made, or the phone is showing
+// its saved copy. It never guesses when the next run lands.
+let OFFLINE = null;
+function fresh(now = Date.now()) {
+  const bar = $("fresh");
+  if (!bar) return;
+  const parts = [];
+  const offline = OFFLINE || (typeof navigator !== "undefined" && navigator.onLine === false ? { at: null } : null);
+  if (offline) parts.push(`Offline - showing the copy saved ${offline.at ? localStamp(offline.at) : "earlier"}`);
+  if (WEEK && WEEK.generated) {
+    const made = Date.parse(WEEK.generated);
+    const since = (WEEK.games || []).filter((g) => g.status !== "final" && Date.parse(g.kickoff) > made && Date.parse(g.kickoff) <= now).length;
+    const seen = (WEEK.games || []).map((g) => (g.market || {}).as_of).filter(Boolean).sort().pop();
+    if (since || offline) parts.push(`Picks made ${localStamp(WEEK.generated)}${seen ? ` · prices seen ${localStamp(seen)}` : ""}${
+      since ? ` · ${since} ${since === 1 ? "game" : "games"} kicked off since` : ""}`);
+  }
+  bar.hidden = !parts.length;
+  bar.innerHTML = parts.length ? `<b>${esc(parts.join(" · "))}</b> <span>Injuries, inactive lists and scores after that time are not in this file.</span>` : "";
+}
+
+// Refresh in place (H1-07): the data again, the open game and the scroll
+// kept. The offline page carries its data inside it, so it reloads.
+let TABS = null;
+async function refreshInPlace() {
+  if (window.__YOURNFL_DATA__ || !TABS) { location.reload(); return; }
+  const names = ["week", "td", "parlays", "teams", "record", "method"];
+  const cur = names.find((n) => $(`view-${n}`) && !$(`view-${n}`).hidden) || "week";
+  const openIds = [...document.querySelectorAll(`#view-${cur} details.match[open]`)].map((m) => m.getAttribute("data-game"));
+  const y = window.scrollY;
+  WEEK = null; OFFLINE = null;
+  for (const n of names) if (n !== cur) TABS.restart(n);
+  await BOOT[cur]();
+  for (const m of document.querySelectorAll(`#view-${cur} details.match`)) {
+    if (openIds.includes(m.getAttribute("data-game"))) { m.open = true; fillDetail(m); }
+  }
+  window.scrollTo({ top: y });
+  DESK.toast(OFFLINE ? "Still offline: showing the saved copy." : "Up to date.");
+}
+// live:end
 
 let WEEK = null;
 // The header's second line: when the picks were made and how far the data runs.
@@ -1560,25 +1873,38 @@ const BOOT = {
     try { d = await load("week"); } catch (e) { return fail(el, e, "the week", () => BOOT.week()); }
     WEEK = d;
     stamp();
+    DETAILS.clear();
     const games = d.games || [];
     const predicted = games.filter((g) => g.pick).length;
     const count = (s) => games.filter((g) => phase(g) === s).length;
     const finals = count("final"), live = count("started"), upcoming = count("upcoming");
+    // Finished games leave their day for one folded card under the slate
+    // (H1-04): the week opens on what can still be bet. The Final filter
+    // opens that card.
+    const open = games.filter((g) => phase(g) !== "final");
+    const done = games.filter((g) => phase(g) === "final");
     const byDay = new Map();
-    for (const g of games) {
+    for (const g of open) {
       const k = dayKey(g.kickoff);
       if (!byDay.has(k)) byDay.set(k, []);
       byDay.get(k).push(g);
     }
     const days = [...byDay.entries()].map(([day, list]) =>
-      `<div class="day" data-day>${`<div class="eyebrow sticky-head">${esc(day)}</div>`}
+      `<div class="day" data-day><div class="eyebrow sticky-head" data-head="${esc(day)}"><span class="hd">${esc(day)}</span></div>
         <div class="matches">${list.map((g) => gameRow(g, d)).join("")}</div></div>`).join("");
+    const right = done.filter((g) => g.pick && g.score && g.score.home !== g.score.away
+      && ((g.score.home > g.score.away ? g.home : g.away) === g.pick)).length;
+    const graded = done.filter((g) => g.pick && g.score && g.score.home !== g.score.away).length;
+    const results = done.length ? `<div class="card results" id="week-results"><details class="cardfold" id="week-results-fold">
+        <summary><div class="cf-head"><h2>Results so far · ${esc(done.length)}</h2>${icon("chevron")}</div>
+          <div class="take">${graded ? `${esc(right)} of ${esc(graded)} picks right` : "No pick graded yet"}. Tap to see each game.</div></summary>
+        <div class="cardfold-body"><div class="matches">${done.map((g) => gameRow(g, d)).join("")}</div></div></details></div>` : "";
     // A filter only when the week has games in more than one state.
     const states = [["all", "All", games.length], ["upcoming", "Upcoming", upcoming],
       ["started", "Kicked off", live], ["final", "Final", finals]].filter(([k, , n]) => k === "all" || n);
     const seg = states.length > 2
       ? `<div class="seg" role="group" aria-label="Show games">${states.map(([k, label, n]) =>
-          `<button type="button" data-filter="${k}" aria-pressed="${k === "all"}">${label} <span class="num">${n}</span></button>`).join("")}</div>` : "";
+          `<button type="button" data-filter="${k}" aria-pressed="${k === "all"}">${label} <span class="num" data-count="${k}">${n}</span></button>`).join("")}</div>` : "";
     const notes = ["tiers", "value_off", "lines", "players", "news", "injuries"]
       .filter((k) => d.caveats && d.caveats[k])
       .map((k) => `<p style="margin:0">${esc(d.caveats[k])}</p>`).join("");
@@ -1590,23 +1916,35 @@ const BOOT = {
         <div class="facts">${[`${games.length} games`, `${predicted} picks`, finals ? `${finals} final` : "",
           d.data_through ? `results to ${esc(shortDate(d.data_through))}` : "",
           (d.byes || []).length ? `Bye: ${d.byes.map(esc).join(", ")}` : ""].filter(Boolean).join(" · ")}</div>
+        <div class="nextko" data-next>${nextKick(games)}</div>
       </div>
+      ${sinceLine(d)}
       ${fold(d.caveats && d.caveats.model)}
       ${restNote(d)}
       ${seg}
-      ${games.length ? `<div class="days">${days}</div>` : `<div class="empty">No games this week.</div>`}
-      ${upsetCard(games)}
+      ${open.length ? `<div class="days" id="week-days">${days}</div>` : games.length ? "" : `<div class="empty">No games this week.</div>`}
+      ${results}
+      ${upsetCard(games, d)}
       <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the week.</b>
         ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
         <div class="fold-body">${legend(d.tiers)}${notes}</div></details>`;
+    const daysEl = el.querySelector("#week-days"), resCard = el.querySelector("#week-results");
     el.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
       const k = b.getAttribute("data-filter");
       el.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      el.querySelectorAll("details.match").forEach((m) => { m.hidden = k !== "all" && m.getAttribute("data-status") !== k; });
+      if (daysEl) daysEl.hidden = k === "final";
+      if (resCard) {
+        resCard.hidden = k === "upcoming" || k === "started";
+        if (k === "final") resCard.querySelector("details").open = true;
+      }
+      el.querySelectorAll("#week-days details.match").forEach((m) => { m.hidden = k !== "all" && k !== "final" && m.getAttribute("data-status") !== k; });
       el.querySelectorAll("[data-day]").forEach((day) => {
         day.hidden = ![...day.querySelectorAll("details.match")].some((m) => !m.hidden);
       });
     }));
+    wireMatches(el);
+    markChanges(el, d);
+    tick();
   },
 
   // Every player a bettor can back to score, for every game of the week,
@@ -1631,8 +1969,11 @@ const BOOT = {
           tdList(g.home, g.home_td, g.home_td_all, tm.home, true, tdCtx(g, "home"))}</div>
       </div>`;
     }).join("");
-    const filter = `<div class="seg" role="group" aria-label="Show games">${[["upcoming", "Still to play", upcoming], ["all", "All", games.length]]
-      .map(([k, label, n]) => `<button type="button" data-tdf="${k}" aria-pressed="${k === (upcoming ? "upcoming" : "all")}">${label} <span class="num">${n}</span></button>`).join("")}</div>`;
+    const filter = `<div class="tdbar"><div class="seg" role="group" aria-label="Show games">${[["upcoming", "Still to play", upcoming], ["all", "All", games.length]]
+      .map(([k, label, n]) => `<button type="button" data-tdf="${k}" aria-pressed="${k === (upcoming ? "upcoming" : "all")}">${label} <span class="num">${n}</span></button>`).join("")}</div>
+      <button type="button" class="iconbtn tdfind" data-tdfind aria-label="Find a player or team" aria-expanded="false">${icon("search")}</button></div>
+      <div class="tdsearch" hidden><div class="field"><label for="td-q">Player or team</label><input id="td-q" type="search" autocomplete="off" placeholder="e.g. Chase, or KC"></div>
+        <div id="td-hits"></div></div>`;
     const o = m && m.overall;
     el.innerHTML = `
       <div class="hero"><div class="eyebrow">${esc(d.season)} season · ${esc(d.label)}</div><h1>Touchdowns</h1>
@@ -1650,6 +1991,7 @@ const BOOT = {
     };
     show(upcoming ? "upcoming" : "all");
     el.querySelectorAll("[data-tdf]").forEach((b) => b.addEventListener("click", () => show(b.getAttribute("data-tdf"))));
+    wireTdSearch(el, games);
     const go = el.querySelector("[data-goto-record]");
     if (go) go.addEventListener("click", () => document.getElementById("tab-record").click());
   },
@@ -1701,11 +2043,12 @@ const BOOT = {
       <div class="hero"><div class="eyebrow">${esc(d.season)} season · ${esc(d.label)}</div><h1>Parlays</h1>
         <p class="lede">${lede}</p></div>
       ${c.edge ? `<div class="note warnbox">${esc(c.edge)}</div>` : ""}
-      ${sgpMeters(d)}
+      ${c.bias ? `<div class="note warnbox">${esc(c.bias)}</div>` : ""}
       ${restNote(d)}
       ${filter}
       ${cards}${others}
       ${cards || others ? "" : `<div class="empty">${s ? "No tickets this week yet." : "No tickets in this week's file."}</div>`}
+      ${sgpMeters(d)}
       ${c.est ? `<div class="mini">${esc(c.est)}</div>` : ""}
       ${c.est_erratum ? `<div class="mini">${esc(c.est_erratum)}</div>` : ""}
       ${c.exact ? `<div class="mini">${esc(c.exact)}</div>` : ""}
@@ -1784,8 +2127,15 @@ const BOOT = {
     wireTdRecord(el, d.td_meters);
   },
 
-  method() {
-    $("view-method").innerHTML = METHOD_HTML;
+  async method() {
+    const el = $("view-method");
+    el.innerHTML = METHOD_HTML;
+    // The one result-dependent sentence comes from the week's file.
+    let d = null;
+    try { d = WEEK || await load("week"); } catch (e) { d = null; }
+    const li = el.querySelector("[data-value-off]");
+    if (!li) return;
+    li.textContent = valueOffSentence(d);
   },
 };
 
@@ -2258,7 +2608,7 @@ const METHOD_HTML = `
         on injured reserve are not on the report and are not counted. Nothing soft moves a number until it
         has been measured to.</li>
       <li>Weather is left out: the schedule records it after the game, and a forecast was never stored.</li>
-      <li>No game is labelled a bet. Backing the model against the closing price lost money in 2016-2025.</li>
+      <li data-value-off>No game is labelled a bet.</li>
     </ul></div>
   <div class="note">Data: nflverse (schedules and closing lines, team and quarterback statistics, injury reports).
     Prices: the-odds-api when a key is set, otherwise the schedule's posted lines. For entertainment and
@@ -2274,7 +2624,12 @@ DESK.init({
     { name: "YourSoccer", href: "../../soccer/app/", blurb: "Europe's top five leagues" },
     { name: "YourMulti", href: "../../parlays/app/", blurb: "Same-day parlays, 3-5x" }],
   stamp: () => (WEEK && WEEK.generated ? `Picks updated ${DESK.ago(WEEK.generated)}` : "Fetch the latest picks"),
-  onReload: () => location.reload(),
+  onReload: () => refreshInPlace(),
 });
-DESK.tabs(["week", "td", "parlays", "teams", "record", "method"], BOOT, "yournfl.tab", "week");
-setInterval(stamp, 60000);
+TABS = DESK.tabs(["week", "td", "parlays", "teams", "record", "method"], BOOT, "yournfl.tab", "week");
+setInterval(() => { stamp(); tick(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { stamp(); tick(); } });
+window.addEventListener("online", () => fresh());
+// A tap on the "Updated" stamp refreshes in place instead of following the brand link.
+$("stamp") && $("stamp").addEventListener("click", (e) => { if (!WEEK) return; e.preventDefault(); e.stopPropagation(); refreshInPlace(); });
+window.addEventListener("offline", () => fresh());

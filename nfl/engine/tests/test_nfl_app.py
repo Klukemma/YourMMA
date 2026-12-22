@@ -1,6 +1,7 @@
 """The phone app: installable, offline, its own cache and storage on the
 origin it shares with the MMA app, and its one formula matching Python's."""
 
+from html import escape as html_escape
 import json
 import os
 import re
@@ -63,9 +64,11 @@ def test_the_app_has_its_own_storage_key_and_no_module_syntax():
     assert "window.__YOURNFL_DATA__" in js
 
 
-def test_every_team_row_shows_the_record_and_last_five():
+def test_every_team_row_shows_the_record_and_the_opened_game_its_last_five():
     js = (APP / "app.js").read_text()
-    assert "formLine(g[`${side}_form`])" in js
+    # H1-03: the closed card keeps the record; the last-five dots and scores
+    # are in the opened game.
+    assert "recLine(g[`${side}_form`])" in js and "formLine(g[`${side}_form`])" not in js
     assert "formDetail(g.away, g.away_form, g.season)" in js and "formDetail(g.home, g.home_form, g.season)" in js
 
 
@@ -144,7 +147,8 @@ const ctx = { console, URLSearchParams, setTimeout, clearTimeout, setInterval: (
 if (process.env.NO_STORAGE) Object.defineProperty(ctx, "localStorage", { get() { throw new Error("blocked"); } });
 else ctx.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) };
 Object.assign(ctx, { window: ctx, matchMedia: () => ({ matches: false }), addEventListener() {}, scrollTo() {},
-  __YOURNFL_DATA__: { week: JSON.parse(fs.readFileSync(dataPath, "utf8")) } });
+  __YOURNFL_DATA__: { week: JSON.parse(fs.readFileSync(dataPath, "utf8")) }, __YOURNFL_EAGER__: true,
+  requestAnimationFrame: (f) => 0 });
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(appPath, "utf8"), ctx, { filename: "app.js" });
 (async () => {
@@ -154,8 +158,10 @@ vm.runInContext(fs.readFileSync(appPath, "utf8"), ctx, { filename: "app.js" });
   const inputs = JSON.parse(process.env.ODDS_INPUTS || "[]");
   const parsed = vm.runInContext(`(${JSON.stringify(inputs)}).map(parseOdds)`, ctx);
   const stakes = vm.runInContext(`(${process.env.STAKE_INPUTS || "[]"}).map(parseStake)`, ctx);
+  // EVAL: an expression run after the views are drawn (the app's own functions).
+  const evaled = process.env.EVAL ? vm.runInContext(process.env.EVAL, ctx) : null;
   process.stdout.write(JSON.stringify({ week: els["view-week"].innerHTML, parlays: els["view-parlays"].innerHTML,
-    td: els["view-td"].innerHTML, parsed, stakes }));
+    td: els["view-td"].innerHTML, parsed, stakes, evaled, store: Object.fromEntries(store) }));
 })().catch((e) => { console.error(e); process.exit(1); });
 """
 
@@ -216,13 +222,15 @@ def _sgp_week(history="committed"):
     return json.loads(json.dumps(week)), {"priced": priced, "unpriced": unpriced, "final": final, "none": none}
 
 
-def _render(tmp_path, week, store=None, no_storage=False, odds_inputs=(), stake_inputs=()):
+def _render(tmp_path, week, store=None, no_storage=False, odds_inputs=(), stake_inputs=(), evaluate=None):
     (tmp_path / "week.json").write_text(json.dumps(week))
     (tmp_path / "store.json").write_text(json.dumps(store or {}))
     (tmp_path / "render.js").write_text(RENDER_JS)
     env = dict(os.environ, ODDS_INPUTS=json.dumps(list(odds_inputs)), STAKE_INPUTS=json.dumps(list(stake_inputs)))
     if no_storage:
         env["NO_STORAGE"] = "1"
+    if evaluate:
+        env["EVAL"] = evaluate
     out = subprocess.run(["node", str(tmp_path / "render.js"), str(APP / "app.js"), str(tmp_path / "week.json"),
                           str(tmp_path / "store.json")], capture_output=True, text=True, env=env)
     assert out.returncode == 0, out.stderr
@@ -1078,3 +1086,145 @@ def test_the_late_season_rest_warning_sits_once_above_each_list_with_the_price_t
     week["caveats"] = {}
     out = _render(tmp_path, week)
     assert not any('warnbox rest' in out[tab] for tab in ("week", "td", "parlays"))
+
+
+# ---------------------------------------------------------------- the phone redesign (H1)
+
+def test_the_live_week_and_band_code_types_no_result():
+    """H1-16: the band, calibration and value sentences come from week.json;
+    nothing in the live-week code is a typed percentage or season."""
+    js = (APP / "app.js").read_text()
+    for start, end in (("// live:begin", "// live:end"), ("function bandSaid(", "function gameRow("),
+                       ("function upsetCard(", "// ---------------------------------------------------------------- the live week")):
+        block = js.split(start)[1].split(end)[0]
+        code = re.sub(r"^\s*//.*$", "", block, flags=re.M)
+        assert not re.findall(r"\d%|\b(?:19|20)\d\d\b", code), start
+    for typed in ("about 60% won about 59%", "lost money in 2016-2025", "of 2016-2025 games"):
+        assert typed not in js
+
+
+@needs_node
+def test_the_band_sentences_follow_the_files_figures(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", tier="SOLID", kickoff="2099-10-25T20:25:00Z")
+    tiers = {"SOLID": {"hit_rate": 0.7123, "mean_prob": 0.7345, "picks": 4321},
+             "LEAN": {"hit_rate": 0.5555, "mean_prob": 0.5666, "picks": 1234}}
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [g], "tiers": tiers,
+            "caveats": {"tiers": "THE TIERS CAVEAT"}}
+    html = _render(tmp_path, week)["week"]
+    # The tag's label, the Band row and the Upset watch fold all read the file.
+    assert html.count("picks in this band won 71.2% of 4,321 backtest picks") == 2
+    assert "SOLID said 73.5%, won 71.2% of 4,321 picks; LEAN said 56.7%, won 55.5% of 1,234 picks." in html
+    assert "THE TIERS CAVEAT" in html
+    week["tiers"] = {}
+    html = _render(tmp_path, week)["week"]
+    assert "SOLID: no measured record in this file" in html and "This file carries no band record." in html
+
+
+@needs_node
+def test_the_method_sentence_on_betting_is_the_files_own(tmp_path):
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [], "caveats": {"value_off": "THE VALUE CAVEAT"}}
+    out = _render(tmp_path, week, evaluate="[valueOffSentence(WEEK), valueOffSentence(null)]")["evaled"]
+    assert out[0] == "THE VALUE CAVEAT"
+    assert "could not be loaded" in out[1] and "%" not in out[1]
+
+
+@needs_node
+def test_finished_games_fold_into_results_so_far_under_the_slate(tmp_path):
+    done = _ticket_game("2026_07_LV_KC", kickoff="2020-10-25T17:00:00Z", status="final", score={"home": 27, "away": 20})
+    lost = _ticket_game("2026_07_DEN_SF", home="SF", away="DEN", kickoff="2020-10-25T17:00:00Z", status="final",
+                        score={"home": 10, "away": 13})
+    ahead = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-10-25T20:25:00Z")
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [done, lost, ahead]}
+    html = _render(tmp_path, week)["week"]
+    days, results = html.split('id="week-days"')[1].split('id="week-results"')
+    assert 'data-game="2026_07_NYJ_BUF"' in days and "2026_07_LV_KC" not in days
+    assert 'data-game="2026_07_LV_KC"' in results and 'data-game="2026_07_DEN_SF"' in results
+    assert "Results so far · 2" in results and "1 of 2 picks right" in results
+    assert 'data-filter="final"' in html
+
+
+@needs_node
+def test_the_closed_card_keeps_the_record_and_the_opened_game_the_last_five(tmp_path):
+    form = {"record": {"wins": 9, "losses": 4, "ties": 0},
+            "last5": [{"result": "W", "code": "7", "score": "27-20", "opponent": "DEN", "home": True,
+                       "date": "2026-10-18", "season": 2026, "week": 6, "game_type": "REG"}]}
+    g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z", home_form=form)
+    html = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [g]})["week"]
+    closed, opened = html.split("</summary>", 1)
+    assert '<span class="rec num">9-4</span>' in closed and 'class="res w"' not in closed
+    assert "Likeliest TD" not in closed
+    assert 'class="res w"' in opened and "27-20" in opened
+
+
+@needs_node
+def test_a_games_detail_drawn_on_open_equals_the_eager_one(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z")
+    out = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [g]},
+                  evaluate='DETAILS.get("2026_07_LV_KC")()')
+    eager = out["week"].split('data-detail>', 1)[1]
+    assert out["evaled"].strip() and out["evaled"] in eager
+
+
+@needs_node
+def test_the_countdown_and_the_next_kickoff_follow_the_clock(tmp_path):
+    k = "2099-01-01T18:00:00.000Z"
+    t = "Date.parse('2099-01-01T18:00:00Z')"
+    expr = (f"[countdown('{k}', {t} - 59e3), countdown('{k}', {t} - 60 * 6e4), countdown('{k}', {t} - 85 * 6e4),"
+            f" countdown('{k}', {t} - (2 * 1440 + 4 * 60 + 30) * 6e4), countdown('{k}', {t}), countdown('{k}', {t} + 6e4),"
+            f" nextKick(WEEK.games, {t} - 85 * 6e4), nextKick(WEEK.games, {t} + 6e4)]")
+    g = _ticket_game("2099_01_LV_KC", kickoff="2099-01-01T18:00:00Z")
+    out = _render(tmp_path, {"season": 2098, "week": 18, "label": "Week 18", "games": [g]}, evaluate=expr)["evaled"]
+    assert out[:6] == ["in under a minute", "in 1h 0m", "in 1h 25m", "in 2d 4h", "past scheduled kickoff",
+                       "past scheduled kickoff"]
+    assert out[6] == "Next kickoff: <b>LV @ KC</b> in 1h 25m" and out[7] == ""
+
+
+@needs_node
+def test_since_your_last_look_lists_status_first_and_only_for_the_same_week(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z", market_spread=-6.5, market_total=47.5,
+                     alerts=[{"team": "KC", "name": "Travis Kelce", "status": "out", "position": "TE"}])
+    week = {"season": 2026, "week": 7, "label": "Week 7", "generated": "2026-10-24T12:00:00Z", "games": [g]}
+    old = {"season": 2026, "week": 7, "generated": "2026-10-23T12:00:00Z", "at": "2026-10-23T13:00:00Z",
+           "games": {"2026_07_LV_KC": {"name": "LV @ KC", "pick": "KC", "qb": ["", ""], "alerts": [],
+                                       "spread": -7.0, "total": 47.5}}}
+    out = _render(tmp_path, week, store={"yournfl.snap": json.dumps(old)})
+    line = out["week"].split('id="since"')[1].split("</div>")[0]
+    assert "1 player-status change, 1 line move" in line
+    assert line.index("Travis Kelce") < line.index("spread moved -7.0 → -6.5")
+    assert "(the market moving)" in line and "total moved" not in line
+    # A new week says nothing and keeps the new snapshot; so does a first visit.
+    old["week"] = 6
+    out = _render(tmp_path, week, store={"yournfl.snap": json.dumps(old)})
+    assert 'id="since"' not in out["week"] and json.loads(out["store"]["yournfl.snap"])["week"] == 7
+    out = _render(tmp_path, week)
+    assert 'id="since"' not in out["week"] and "yournfl.snap" in out["store"]
+    # Blocked storage: no line and no error.
+    assert 'id="since"' not in _render(tmp_path, week, no_storage=True)["week"]
+
+
+@needs_node
+def test_parlays_shows_both_warnings_first_and_folds_the_history_under_the_tickets(tmp_path):
+    week, _ = _sgp_week()
+    page = _render(tmp_path, week)["parlays"]
+    c = week["sgp"]["caveats"]
+    first = page.index('class="card sgpgame"') if 'class="card sgpgame"' in page else page.index("sgpgame")
+    for w in (c["edge"], c["bias"]):
+        i = page.index(html_escape(w, quote=False))
+        assert i < first and "<details" not in page[:i].split("</details>")[-1]
+    assert page.index('id="sgp-meters"') > first
+    assert '<details class="cardfold"><summary><div class="cf-head"><h2>How each kind has done</h2>' in page
+
+
+@needs_node
+def test_td_search_finds_players_by_name_or_team_from_the_loaded_lists(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z")
+    gone = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2020-10-25T17:00:00Z", status="final")
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [g, gone]}
+    name = TICKETS_HOME[0][1]
+    expr = (f"[tdMatches(WEEK.games, {json.dumps(name[:4])}).map((h) => h.p.name),"
+            " tdMatches(WEEK.games, 'kc').length, tdMatches(WEEK.games, 'k'),"
+            " tdMatches(WEEK.games, 'buf').every((h) => h.started), tdHitsHtml(tdMatches(WEEK.games, 'buf'))]")
+    out = _render(tmp_path, week, evaluate=expr)["evaled"]
+    assert name in out[0]
+    assert out[1] >= len(TICKETS_HOME) and out[2] is None and out[3] is True
+    assert "In games already started · " in out[4]
