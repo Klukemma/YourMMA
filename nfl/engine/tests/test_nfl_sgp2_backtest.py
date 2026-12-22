@@ -256,6 +256,9 @@ def test_the_history_is_replayed_when_behind_or_for_another_pair(tmp_path, monke
     monkeypatch.setattr(sgp2, "TD_FLOOR", 0.4)
     path.write_text(json.dumps({"version": sgp2.VERSION, "through": "2026-11-01T18:00:00Z",
                                 "chosen": {"confident": 0.65, "td_floor": 0.4}}))
+    assert bk2.stale(path, games, box, snaps) == "the history on file was written before the tickets' overlap was kept"
+    path.write_text(json.dumps({"version": sgp2.VERSION, "through": "2026-11-01T18:00:00Z",
+                                "chosen": {"confident": 0.65, "td_floor": 0.4}, "overlap": {}}))
     assert bk2.stale(path, games, box, snaps) is None
     monkeypatch.setattr(sgp2, "TD_FLOOR", 0.45)
     assert "TD_FLOOR" in bk2.stale(path, games, box, snaps)
@@ -293,3 +296,34 @@ def test_the_pair_choose_chose_is_what_choose_gives_on_the_committed_data(monkey
         r["home"], r["away"], rng.randint(0, 40), rng.randint(0, 40),
         {k: float(rng.random() < 0.5) for k in (r["result"]["players"] or {})})) for r in recs]
     assert bk2.choose(scrambled) == chosen
+
+
+def test_the_overlap_counts_medium_where_small_lost_and_at_least_one_won_against_independent():
+    """C1-20: the replay's overlap block, counted from the built tickets;
+    unbuilt and void tickets are not graded and are left out."""
+    def t(game, kind, result, built=True):
+        return {"game_id": game, "kind": kind, "built": built, "result": result}
+    built = [t("a", "small", "lost"), t("a", "medium", "lost"), t("a", "large", "lost"),
+             t("b", "small", "won"), t("b", "medium", "won"), t("b", "large", "lost"),
+             t("c", "small", "lost"), t("c", "medium", "won"),
+             t("d", "small", "won"), t("d", "medium", None, built=False), t("d", "rookie", "void")]
+    o = bk2.overlap(built)
+    assert o["report_only"] is True
+    assert o["medium_when_small_lost"] == {"both_graded": 3, "small_lost": 2, "medium_won": 1}
+    assert o["rates"] == {"small": 0.5, "rookie": None, "medium": round(2 / 3, 6), "large": 0.0}
+    # Three games hold two or more graded tickets (d holds one); two of them won one.
+    want = (1 - 0.5 * (1 / 3) * 1 + 1 - 0.5 * (1 / 3) * 1 + 1 - 0.5 * (1 / 3)) / 3
+    assert o["any_won"] == {"games": 3, "won": 2, "independent": round(want, 6)}
+
+
+@pytest.mark.snapshot
+def test_the_overlap_on_file_is_what_the_tickets_on_file_give():
+    """C1-20's stale check: the block in sgp2_backtest.json is overlap() of
+    the replay's own ticket file, written by the same run."""
+    import pandas as pd
+    h = _on_file()
+    if "overlap" not in h:
+        pytest.skip("the replay on file was written before the overlap was kept")
+    rows = pd.read_csv(bk2.TICKETS_OUT).to_dict("records")
+    built = [dict(r, result=r["result"] if isinstance(r["result"], str) else None) for r in rows]
+    assert h["overlap"] == bk2.overlap(built)

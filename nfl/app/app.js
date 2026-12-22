@@ -522,11 +522,42 @@ const DESK = (() => {
     return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
   }
 
+  // G1-16: our record and the market's own on the same games, from an
+  // engine's vs_market block (shared/market_record.py): two lines, then
+  // the paired log-loss difference with its interval - or, on a small
+  // sample, that it is one. `unit`: "games" or "matches"; `groups`: what
+  // the interval is grouped on ("weeks"). Every number and its reading come from the block.
+  const vsMarket = (vm, unit = "games", groups = "weeks") => {
+    if (!vm || !vm.all) return "";
+    const n = (x) => Number(x).toLocaleString();
+    const p1 = (x) => (x == null ? "—" : `${(x * 100).toFixed(1)}%`);
+    const f = (x, d) => (x == null ? "—" : Number(x).toFixed(d));
+    const sg = (x) => (x == null ? "—" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(4)}`);
+    const count = (k, many) => `${n(k)} ${k === 1 ? ({ matches: "match", games: "game", weeks: "week", matchdays: "matchday", picks: "pick" }[many] || many) : many}`;
+    const own = vm.market_own ? `<p class="mini">${count(vm.market_own, "picks")} ${vm.market_own === 1 ? "was" : "were"} the market's own price, cut removed: left out, as there is nothing to compare.</p>` : "";
+    if (!vm.priced) return vm.all.games ? `<div class="vsm"><p class="mini">No price was logged, so there is no market record beside these.</p>${own}</div>`
+      : own ? `<div class="vsm">${own}</div>` : "";
+    const o = vm.ours, m = vm.market, d = vm.diff || {};
+    const partial = vm.priced < vm.all.games
+      ? `<p class="mini">${n(vm.priced)} of ${n(vm.all.games)} had a price logged before kickoff; both lines are those ${unit} only.</p>` : "";
+    const level = `${Math.round((d.level ?? vm.level) * 100)}%`;
+    const reading = vm.small
+      ? `A small sample - ${count(vm.priced, unit)} over ${count(d.groups, groups)}: the interval is rough, and which side it leans is not a finding.`
+      : d.lo == null ? ""
+      : d.lo <= 0 && d.hi >= 0 ? "The interval holds zero: no difference is shown."
+      : d.hi < 0 ? `Ours were closer than the market's on these ${unit}.` : `The market's were closer than ours on these ${unit}.`;
+    return `<div class="vsm">
+      <p><b>Ours</b> ${n(o.right)} of ${n(o.games)} right (${p1(o.rate)}) · log loss ${f(o.log_loss, 3)}</p>
+      <p><b>The market's favourite</b>, same ${unit}: ${n(m.right)} right (${p1(m.rate)}) · log loss ${f(m.log_loss, 3)}</p>
+      <p class="mini">Log loss, ours minus the market's: ${sg(d.mean)}${d.lo == null ? "" : `, ${level} interval ${sg(d.lo)} to ${sg(d.hi)} over ${count(d.groups, groups)}`}. Below zero means ours were closer. ${reading}</p>
+      ${partial}${own}</div>`;
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket };
 })();
 // desk.js:end
 
@@ -1145,9 +1176,29 @@ function sgpSaved(id) {
 }
 const sgpSave = (id, v) => DESK.store.set(`yournfl.sgp.${id}`, JSON.stringify(v));
 
+// C1-13: the replay's chance band for a ticket of `kind` at `chance` (the
+// band kindRecord prints), and the top of its 95% Wilson interval.
+function chanceBin(kind, chance, s) {
+  const h = s && s.history;
+  if (!h || !h.available || chance == null) return null;
+  const bins = (((h.kinds || {})[kind] || {}).chance_bins) || [];
+  return bins.find((b, i) => chance >= b.lo && (chance < b.hi || (i === bins.length - 1 && chance <= b.hi))) || null;
+}
+const wilsonHi = (p, n, z = 1.96) => (p + z * z / (2 * n) + z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n);
+const TOO_SHORT_MIN = 100;      // fewer replay tickets in the band: silent
+// Said only one way: when even the band's most generous plausible hit rate
+// is under the price's breakeven. Never the other way - that would read as
+// an edge the replay does not show.
+function tooShort(o, bin) {
+  if (!o || o.error || !bin || bin.hit_rate == null || !(bin.tickets >= TOO_SHORT_MIN)) return "";
+  const hi = wilsonHi(bin.hit_rate, bin.tickets);
+  if (!(o.decimal * hi < 1)) return "";
+  return `<span class="mini warn">Even the replay's most generous reading (up to ${pct(hi, 1)}) is under Stake's breakeven ${pct(1 / o.decimal, 1)}: this slip pays less than its measured hit rate is worth.</span>`;
+}
+
 // The exact return of the slip at the odds typed: the stake times Stake's
 // decimal price. Exact because it is Stake's own quote, not an estimate.
-function stakeResult(oddsText, stakeText) {
+function stakeResult(oddsText, stakeText, bin = null) {
   const o = parseOdds(oddsText);
   if (!o) return `<span class="mini">Type the odds Stake's bet builder quotes for this slip to see what it pays.</span>`;
   if (o.error) return `<span class="mini warn">${esc(o.error)}</span>`;
@@ -1155,7 +1206,7 @@ function stakeResult(oddsText, stakeText) {
   if (st == null) return `<span class="mini warn">Type an amount above zero.</span>`;
   const pays = st * o.decimal;
   return `<span>Pays <b class="num">${money(pays)}</b> · profit <b class="num">${signedMoney(pays - st)}</b> <span class="mini">exact</span></span>
-    <span class="mini">${money(st)} at ${num(o.decimal)} decimal (${esc(odds(o.american))}) · Stake's price implies ${pct(1 / o.decimal, 1)}</span>`;
+    <span class="mini">${money(st)} at ${num(o.decimal)} decimal (${esc(odds(o.american))}) · Stake's price implies ${pct(1 / o.decimal, 1)}</span>${tooShort(o, bin)}`;
 }
 
 function stakeBox(g, t, s) {
@@ -1163,12 +1214,13 @@ function stakeBox(g, t, s) {
   const saved = sgpSaved(id) || {};
   const amount = saved.stake != null ? saved.stake : (s && s.stake != null ? String(s.stake) : "");
   const fair = t.chance ? 1 / t.chance : null;
-  return `<div class="stakebox" data-sgp-id="${esc(id)}">
+  const bin = chanceBin(t.kind, t.chance, s);
+  return `<div class="stakebox" data-sgp-id="${esc(id)}" data-kind="${esc(t.kind)}" data-chance="${t.chance ?? ""}">
     <div class="sx">
       <label class="field"><span class="lab">Odds on Stake</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-sgp-odds value="${esc(saved.odds || "")}"></label>
       <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
     </div>
-    <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount)}</div>
+    <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, bin)}</div>
     <div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not. What you type stays on this phone.</div>
   </div>`;
 }
@@ -1188,9 +1240,131 @@ document.addEventListener("input", (e) => {
       b.querySelector("[data-sgp-odds]").value = oddsText;
       b.querySelector("[data-sgp-stake]").value = stakeText;
     }
-    b.querySelector("[data-sgp-out]").innerHTML = stakeResult(oddsText, stakeText);
+    const chance = b.getAttribute("data-chance");
+    const bin = chanceBin(b.getAttribute("data-kind"), chance === "" || chance == null ? null : Number(chance), WEEK && WEEK.sgp);
+    b.querySelector("[data-sgp-out]").innerHTML = stakeResult(oddsText, stakeText, bin);
   });
 });
+
+// A1-05: each side's fair price - the books' middle price with their cut
+// removed, read from week.json's market block (never the blended pick) -
+// and a check of Stake's price against it. No verdict on input that cannot
+// be compared: prices over a day old, another line, a quarterback on the
+// report (it carries no time, so the prices may be from before it). A gap
+// wider than FAIR_FAR is said as news, never as a price to take.
+const FAIR_MAX_AGE_H = 24;
+const FAIR_FAR = 0.04;
+const impliedOf = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
+// The first side's chance from a two-sided American price, the cut removed.
+const noVig = (a, b) => (a == null || b == null ? null : impliedOf(a) / (impliedOf(a) + impliedOf(b)));
+const booksWord = (n) => (n == null ? null : `${n} book${n === 1 ? "" : "s"}`);
+
+function fairSides(g) {
+  const m = g.market || {};
+  const from = m.source === "the-odds-api" ? booksWord(m.books) || "books" : "the schedule's line";
+  const hp = g.market_prob ?? null;
+  const mlWhy = hp == null ? "no moneyline on file" : null;
+  const sp = noVig(m.spread_price_home, m.spread_price_away);
+  const spWhy = m.spread == null ? "no line" : sp == null ? m.spread_price_missing || "no price at the line" : null;
+  const spFrom = booksWord(m.spread_price_books) || from;
+  const to = noVig(m.total_price_over, m.total_price_under);
+  const toWhy = m.total == null ? "no line" : to == null ? m.total_price_missing || "no price at the line" : null;
+  const toFrom = booksWord(m.total_price_books) || from;
+  // A spread is the home side's expected margin: the away side gives or
+  // takes it as is, the home side the other way.
+  return [
+    { key: "ml-away", market: "Moneyline", label: g.away, chance: hp == null ? null : 1 - hp, why: mlWhy, from },
+    { key: "ml-home", market: "Moneyline", label: g.home, chance: hp, why: mlWhy, from },
+    { key: "sp-away", market: "Spread", label: line(g.away, m.spread), line: m.spread, chance: sp == null ? null : 1 - sp, why: spWhy, from: spFrom },
+    { key: "sp-home", market: "Spread", label: line(g.home, m.spread == null ? null : -m.spread), line: m.spread == null ? null : -m.spread, chance: sp, why: spWhy, from: spFrom },
+    { key: "to-over", market: "Total", label: `Over ${num(m.total, 1)}`, line: m.total, chance: to, why: toWhy, from: toFrom, total: true },
+    { key: "to-under", market: "Total", label: `Under ${num(m.total, 1)}`, line: m.total, chance: to == null ? null : 1 - to, why: toWhy, from: toFrom, total: true },
+  ];
+}
+
+// Stake's line as typed for the chosen side: "+8", "8", "−7.5", "39.5". A
+// spread typed without a sign takes the side's own sign.
+function typedLine(text, side) {
+  const t = String(text ?? "").trim().replace(/[\u2212\u2012\u2013\u2014]/g, "-").replace(",", ".").replace(/\s+/g, "");
+  if (!t) return null;
+  if (/^pk$/i.test(t)) return 0;
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+  const v = Number(t);
+  return side.total || /^[+-]/.test(t) || side.line == null ? v : Math.sign(side.line || 1) * v;
+}
+
+const fairSaved = (id) => { try { return JSON.parse(DESK.store.get(`yournfl.fair.${id}`) || "null") || {}; } catch (e) { return {}; } };
+const fairSave = (id, v) => DESK.store.set(`yournfl.fair.${id}`, JSON.stringify(v));
+
+function fairCheck(g, saved, now = Date.now()) {
+  const m = g.market || {};
+  const side = fairSides(g).find((s) => s.key === saved.side);
+  if (!side) return `<span class="mini">Choose a side, then type Stake's price to compare it with the books'.</span>`;
+  if (side.chance == null) return `<span class="mini warn">No fair price for ${esc(side.label)}: ${esc(side.why)}.</span>`;
+  const at = m.as_of ? new Date(m.as_of).getTime() : NaN;
+  if (Number.isNaN(at)) return `<span class="mini warn">The books' prices carry no time, so they cannot be checked against: no verdict.</span>`;
+  if ((now - at) / 36e5 > FAIR_MAX_AGE_H) return `<span class="mini warn">The books' prices are from ${esc(localStamp(m.as_of))}, over a day old: no verdict.</span>`;
+  const qb = ["away", "home"].map((k) => g[`${k}_qb`]).find((q) => q && (q.injury_status || q.replaced));
+  if (qb) return `<span class="mini warn">${esc(qb.name || "A quarterback")} is ${qb.replaced ? "replaced" : `listed ${esc(qb.injury_status)}`}, and the report carries no time, so the prices may be from before it: no verdict.</span>`;
+  if (side.market !== "Moneyline") {
+    const typed = typedLine(saved.line, side);
+    if (typed == null) return `<span class="mini">Type Stake's line for ${esc(side.label)}.</span>`;
+    if (Number.isNaN(typed)) return `<span class="mini warn">That is not a line: type it as Stake shows it, like +3.5 or 44.5.</span>`;
+    if (Math.abs(typed - side.line) > 1e-9) return `<span class="mini warn">A different line is a different price: the books priced ${esc(side.label)}. No verdict.</span>`;
+  }
+  const o = parseOdds(saved.odds);
+  if (!o) return `<span class="mini">Type Stake's price for ${esc(side.label)}.</span>`;
+  if (o.error) return `<span class="mini warn">${esc(o.error)}</span>`;
+  const q = 1 / o.decimal;
+  if (Math.abs(q - side.chance) > FAIR_FAR) {
+    return `<span class="warn">Stake is far from the books (${pct(q, 1)} against ${pct(side.chance, 1)}); news may have come out since ${esc(localStamp(m.as_of))}.</span>`;
+  }
+  const r = o.decimal * side.chance - 1;
+  return `<span>Stake's price is <b class="num">${pct(Math.abs(r), 1)}</b> ${r >= 0 ? "above" : "below"} the books' fair price <span class="mini">est.</span></span>
+    <span class="mini">Stake implies ${pct(q, 1)}; the books, with their cut removed, ${pct(side.chance, 1)}.</span>`;
+}
+
+const FAIR_GAMES = new Map();
+function fairPanel(g) {
+  const m = g.market || {};
+  const sides = fairSides(g);
+  FAIR_GAMES.set(g.game_id, g);
+  const rows = ["Moneyline", "Spread", "Total"].map((mk) => {
+    const ss = sides.filter((x) => x.market === mk);
+    const body = ss[0].chance == null ? `<span class="mini">${esc(ss[0].why)}</span>`
+      : ss.map((x) => `<div class="nowrap">${esc(x.label)} <b class="num">${pct(x.chance, 1)}</b> <span class="mini">(${esc(odds(americanOf(1 / x.chance)))})</span></div>`).join("")
+        + `<div class="mini">${esc(ss[0].from)}</div>`;
+    return `<dt>${mk}</dt><dd>${body}</dd>`;
+  }).join("");
+  const priced = sides.filter((x) => x.chance != null);
+  const saved = fairSaved(g.game_id);
+  if (!priced.some((x) => x.key === saved.side)) saved.side = g.pick === g.home ? "ml-home" : g.pick === g.away ? "ml-away" : (priced[0] || {}).key;
+  const box = !priced.length ? "" : `<div class="fairbox" data-fair-game="${esc(g.game_id)}">
+      <label class="field"><span class="lab">Side</span><select data-fair-side>${priced.map((x) =>
+        `<option value="${x.key}"${x.key === saved.side ? " selected" : ""}>${esc(x.market)}: ${esc(x.label)}</option>`).join("")}</select></label>
+      <div class="sx">
+        <label class="field"><span class="lab">Stake's line</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="e.g. +4.5" data-fair-line value="${esc(saved.line || "")}"></label>
+        <label class="field"><span class="lab">Stake's price</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-fair-odds value="${esc(saved.odds || "")}"></label>
+      </div>
+      <div class="sx-out" data-fair-out aria-live="polite">${fairCheck(g, saved)}</div>
+    </div>`;
+  return `<dl class="kv">${rows}</dl>${box}
+    <div class="mini">Fair: each side's chance from the books' middle price with their cut removed${m.as_of ? `, fetched ${esc(localStamp(m.as_of))}` : ""} - not our pick. The market is hard to beat: this compares prices, it does not choose a side. What you type stays on this phone.</div>`;
+}
+
+// One box per game: what is typed is saved on the phone and the verdict redrawn.
+function fairInput(e) {
+  const box = e.target && e.target.closest && e.target.closest(".fairbox");
+  if (!box) return;
+  const id = box.getAttribute("data-fair-game");
+  const v = { side: box.querySelector("[data-fair-side]").value, line: box.querySelector("[data-fair-line]").value,
+    odds: box.querySelector("[data-fair-odds]").value };
+  fairSave(id, v);
+  const g = FAIR_GAMES.get(id);
+  if (g) box.querySelector("[data-fair-out]").innerHTML = fairCheck(g, v);
+}
+document.addEventListener("input", fairInput);
+document.addEventListener("change", fairInput);
 
 const SGP_RESULT = { won: ["good", "Won"], lost: ["bad", "Lost"], void: ["flat", "Void"] };
 const resultChip = (r) => (SGP_RESULT[r] ? ` <span class="tag ${SGP_RESULT[r][0]}">${SGP_RESULT[r][1]}</span>` : "");
@@ -1246,6 +1420,51 @@ function kindRecord(kind, chance, s) {
   const bin = chance == null ? null : bins.find((b, i) => chance >= b.lo && (chance < b.hi || (i === bins.length - 1 && chance <= b.hi)));
   return `<div class="mini">${esc(kindName(kind))} tickets hit <b>${pct(m.hit_rate, 1)}</b> of ${tally(m.won + m.lost)} in the ${esc(spanLabel(span[1]))} replay, where their product said ${pct(m.mean_chance, 1)}${
     bin ? `; at a product of ${edgePct(bin.lo)}-${edgePct(bin.hi)} they hit ${pct(bin.hit_rate, 1)} of ${tally(bin.tickets)}` : ""}.</div>`;
+}
+
+// C1-20: before staking - folded, every number from week.json's sgp block.
+// The chance of a losing run of RUNS[i] or more in a row in the next
+// STREAK_NEXT tickets of one kind, each hitting at the kind's replay rate,
+// is computed exactly (runChance). No stake size, no budget input.
+const STREAK_NEXT = 20;
+const STREAK_RUNS = [5, 10];
+function runChance(p, n, run) {
+  let at = new Array(run).fill(0), hit = 0;     // at[r]: no run yet, the last r lost
+  at[0] = 1;
+  for (let i = 0; i < n; i++) {
+    const next = new Array(run).fill(0);
+    for (let r = 0; r < run; r++) {
+      if (!at[r]) continue;
+      next[0] += at[r] * p;
+      if (r + 1 >= run) hit += at[r] * (1 - p); else next[r + 1] += at[r] * (1 - p);
+    }
+    at = next;
+  }
+  return hit;
+}
+
+function stakingPanel(s) {
+  const h = s && s.history;
+  if (!h) return "";
+  const c = s.caveats || {};
+  const kelly = `<p>No edge is established, so the Kelly stake - the textbook size for a wager with an edge - is zero: any stake is entertainment.${c.edge_v2 ? ` ${esc(c.edge_v2)}` : ""}</p>`;
+  const o = h.available ? h.overlap : null;
+  const m = o && o.medium_when_small_lost, a = o && o.any_won;
+  const overlap = !h.available ? `<p class="mini">How a game's tickets overlap: ${esc(h.reason)}.</p>`
+    : !o ? `<p class="mini">How a game's tickets overlap: not on file yet - the replay on file was written before it was kept, and the next replay adds it.</p>`
+    : `<p>A game's tickets share legs: MEDIUM is SMALL plus one more. In the replay MEDIUM won ${tally(m.medium_won)} of the ${tally(m.small_lost)} games where SMALL lost${
+        m.small_lost ? ` (${pct(m.medium_won / m.small_lost, 2)})` : ""}. At least one of a game's tickets won in ${a.games ? pct(a.won / a.games, 1) : "—"} of ${tally(a.games)} games${
+        a.independent != null ? `, where as many independent tickets at the same hit rates would give ${pct(a.independent, 1)}` : ""}.</p>`;
+  const span = h.available ? widestPeriod(h.periods) : null;
+  const runs = span ? sgpOrder(h.kinds).map((k) => {
+    const mt = (((h.kinds || {})[k] || {}).meters || {})[span[0]];
+    if (!mt) return "";
+    if (mt.hit_rate == null) return `<li>${esc(kindName(k))}: ${esc(mt.hit_rate_reason || "no hit rate")}</li>`;
+    return `<li><b>${esc(kindName(k))}</b> <span class="mini">hit ${pct(mt.hit_rate, 1)} in the ${esc(spanLabel(span[1]))} replay</span><br>${
+      STREAK_RUNS.map((r) => `${r}+ losses in a row: <b class="num">${pct(runChance(mt.hit_rate, STREAK_NEXT, r), 0)}</b>`).join(" · ")}</li>`;
+  }).join("") : "";
+  const streaks = runs ? `<p>The chance of a losing run somewhere in the next ${STREAK_NEXT} tickets of one kind, if each hits at its replay rate:</p><ul class="plain">${runs}</ul>` : "";
+  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}</div>`);
 }
 
 function ticketCard(g, t, s) {
@@ -1683,6 +1902,7 @@ function gameRow(g, d) {
   const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
   const detail = () => `
       ${pickPanel}
+      ${phase(g) === "upcoming" ? DESK.sub("Fair prices · check Stake's price", fairPanel(g)) : ""}
       <div class="panel"><div class="eyebrow">Quarterbacks</div>
         <dl class="kv"><dt>${esc(g.away)}</dt><dd>${qbText(g.away_qb)}</dd><dt>${esc(g.home)}</dt><dd>${qbText(g.home_qb)}</dd></dl></div>
       ${qbAlert}
@@ -2167,6 +2387,7 @@ const BOOT = {
       ${c.edge ? `<div class="note warnbox">${esc(c.edge)}</div>` : ""}
       ${c.bias ? `<div class="note warnbox">${esc(c.bias)}</div>` : ""}
       ${restNote(d)}
+      ${stakingPanel(s)}
       ${filter}
       ${cards}${others}
       ${cards || others ? "" : `<div class="empty">${s ? "No tickets this week yet." : "No tickets in this week's file."}</div>`}
@@ -2394,6 +2615,9 @@ function renderRecord(d) {
       <div class="tile"><div class="k">Touchdowns</div><div class="v">${esc((t.td || {}).scored ?? 0)}/${esc((t.td || {}).picks ?? 0)}</div>
         <div class="s">touchdown picks that scored</div></div>
     </div>`;
+  // G1-16: the live picks beside the market's own on the same games.
+  const vsHtml = DESK.vsMarket(t.vs_market, "games", "weeks");
+  const vsCard = vsHtml ? `<div class="card"><h2>Live: ours and the market's</h2>${vsHtml}</div>` : "";
   const liveNote = t.graded ? "" : `<div class="note">No graded picks yet: the live record starts with the first games
     picked before kickoff, and grows every week. The tables below are the walk-forward backtest.</div>`;
 
@@ -2512,7 +2736,7 @@ function renderRecord(d) {
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against final scores; the backtest replays every season since ${esc(per.dev[0])}.</p></div>
-    ${tiles}${liveNote}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
+    ${tiles}${liveNote}${vsCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
 }
 
 // Which players carry a chance: each usage group, what the model said and

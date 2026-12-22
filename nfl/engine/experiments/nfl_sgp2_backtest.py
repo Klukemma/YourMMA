@@ -358,6 +358,7 @@ def payload_of(data, recs, left_out, confident, td_floor, chosen_on, every_recs=
         every = choose(every_recs)
         groups["dev_choice_with_every_group"] = (None if every is None else
                                                  {"confident": every["confident"], "td_floor": every["td_floor"]})
+    out["overlap"] = overlap(built)
     played = {r["game_id"] for r in recs}
     out.update(
         version=sgp2.VERSION, rule="nfl/engine/nfl_sgp2.py", v1_rule="nfl/engine/nfl_sgp.py",
@@ -370,6 +371,38 @@ def payload_of(data, recs, left_out, confident, td_floor, chosen_on, every_recs=
         td_groups=groups, inputs=dict(bk.INPUTS, pick="nfl_predict's pick of the same blend: the home "
                                                       "side at P(home) 0.5 or more"))
     return out, built
+
+
+def overlap(built):
+    """C1-20: how far one game's tickets are one wager, on the shipped bars.
+    MEDIUM is SMALL plus a leg: how often it won in the games where SMALL
+    lost is counted here, not argued. And the games with two or more graded
+    tickets: how often at least one won, against what that many independent
+    tickets at each kind's own hit rate in the replay would give. Report-only."""
+    by_game = {}
+    for t in built:
+        if t["built"] and t["result"] in ("won", "lost"):
+            by_game.setdefault(t["game_id"], {})[t["kind"]] = t["result"] == "won"
+    graded = {k: [g[k] for g in by_game.values() if k in g] for k in sgp2.KINDS}
+    rate = {k: (sum(v) / len(v) if v else None) for k, v in graded.items()}
+    both = [g for g in by_game.values() if "small" in g and "medium" in g]
+    small_lost = [g for g in both if not g["small"]]
+    multi = [g for g in by_game.values() if len(g) >= 2]
+    independent = None
+    if multi and all(rate[k] is not None for g in multi for k in g):
+        miss = [1.0] * len(multi)
+        for i, g in enumerate(multi):
+            for k in g:
+                miss[i] *= 1 - rate[k]
+        independent = round(sum(1 - m for m in miss) / len(multi), 6)
+    return {"report_only": True,
+            "medium_when_small_lost": {"both_graded": len(both), "small_lost": len(small_lost),
+                                       "medium_won": sum(g["medium"] for g in small_lost)},
+            "any_won": {"games": len(multi), "won": sum(any(g.values()) for g in multi),
+                        "independent": independent},
+            "rates": {k: None if v is None else round(v, 6) for k, v in rate.items()},
+            "note": ("every game of the replay with its tickets graded; the independent figure is 1 minus "
+                     "the product of each ticket's miss chance at its kind's hit rate here")}
 
 
 def audit_rows(built):
@@ -409,16 +442,19 @@ def run(choose_pair=False, out_dir=nd.DATA, tickets_out=TICKETS_OUT, price_path=
 
 def stale(path=None, games=None, player_games=None, snaps=None):
     """Why the v2 history on file needs replaying, or None when it is
-    current: nfl_sgp_backtest.stale's reasons for v2's version, or a pair
-    on file that is not the one nfl_sgp2.py holds."""
+    current: nfl_sgp_backtest.stale's reasons for v2's version, a pair on
+    file that is not the one nfl_sgp2.py holds, or no overlap block."""
     path = Path(path) if path is not None else nd.DATA / f"{OUT_NAME}.json"
     why = bk.stale(path, games, player_games, snaps, version=sgp2.VERSION)
     if why is not None:
         return why
-    chosen = json.loads(path.read_text()).get("chosen") or {}
+    on_file_payload = json.loads(path.read_text())
+    chosen = on_file_payload.get("chosen") or {}
     on_file, rule = (chosen.get("confident"), chosen.get("td_floor")), (sgp2.CONFIDENT, sgp2.TD_FLOOR)
     if on_file != rule:
         return f"the history on file is for CONFIDENT, TD_FLOOR = {on_file}, the rule's are {rule}"
+    if "overlap" not in on_file_payload:
+        return "the history on file was written before the tickets' overlap was kept"
     return None
 
 

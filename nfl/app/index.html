@@ -601,6 +601,10 @@ svg.inl{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;co
 .days{display:flex;flex-direction:column;gap:12px}
 .day .matches{margin-top:4px}
 .nowrap{white-space:nowrap}
+
+/* G1-16: ours and the market's on the same games */
+.vsm p{margin:0 0 6px;overflow-wrap:anywhere}
+.vsm p:last-child{margin-bottom:0}
 /* desk.css:end */
 /* YourNFL only - kept out of shared/desk.css: the touchdown record meters.
    Two meters side by side, each a label, a bar and "X of Y · Z%"; one hue
@@ -697,6 +701,11 @@ table.tdteams td.n .bar{margin:4px 0 0 auto;width:72px}
 .stakebox .field .lab{font:700 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.01em;color:var(--ink-3)}
 .stakebox .field input{min-height:44px;padding:9px 11px}
 .stakebox .sx-out{display:flex;flex-direction:column;gap:2px;font-size:14px;min-height:20px}
+.fairbox{border-top:1px dashed var(--line);padding-top:9px;margin-top:6px;display:flex;flex-direction:column;gap:7px;text-align:left}
+.fairbox .sx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fairbox .field .lab{font:700 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.01em;color:var(--ink-3);text-align:left}
+.fairbox .field input,.fairbox .field select{min-height:44px;padding:9px 11px}
+.fairbox .sx-out{display:flex;flex-direction:column;gap:2px;font-size:14px;min-height:20px}
 .sgpm{gap:5px;min-width:0}
 .sgpm-l{font-size:12px;font-weight:600;color:var(--ink-2);margin-top:3px}
 .sgpm-v{display:flex;flex-direction:column;gap:3px;font-size:13.5px}

@@ -137,6 +137,8 @@ ALLOWED = [
     ("nfl", "0.693 is a coin toss", "the log loss of a coin toss, a definition"),
     ("nfl", "it takes 52.4%", "the break-even rate at -110, arithmetic"),
     ("nfl", '<b class="num">59%</b></dt>', "a glossary example"),
+    ("nfl", "const FAIR_FAR = 0.04", "A1-05's rule: a gap over four points is said as news, a fixed threshold"),
+    ("nfl", "z = 1.96", "the normal quantile of a 95% Wilson interval, a definition"),
     ("soccer", "s.miss < 0.0005", "a rounding threshold"),
     ("soccer", '<b class="num">48%</b></dt>', "a glossary example"),
     ("soccer", "Over 2.5 goals 58%", "a glossary example"),
@@ -258,3 +260,29 @@ def test_a_failed_update_is_said_until_a_run_succeeds():
         " (Tests), so these picks may be out of date.")
     assert got[1] == "The last update failed, so these picks may be out of date."
     assert got[2] == got[3] == ""
+
+
+def test_ours_and_the_markets_record_read_from_the_block():
+    """G1-16: the two lines, the difference with its interval, and the
+    reading - all from the block; a small sample, no price, or picks that
+    were the market's own price each say so instead."""
+    block = ('{all: {games: 142, right: 99}, priced: 142, level: 0.95, small: false,'
+             ' ours: {games: 142, right: 99, rate: 0.69718, log_loss: 0.58913},'
+             ' market: {games: 142, right: 98, rate: 0.69014, log_loss: 0.59087},'
+             ' diff: {mean: -0.00175, lo: -0.00551, hi: 0.00202, level: 0.95, groups: 10}}')
+    got = _desk(f'[DESK.vsMarket({block}, "games", "weeks"),'
+                f' DESK.vsMarket(Object.assign({block}, {{small: true}}), "matches", "weeks"),'
+                ' DESK.vsMarket({all: {games: 4, right: 2}, priced: 0, market_own: 8}, "matches", "weeks"),'
+                ' DESK.vsMarket({all: {games: 0, right: 0}, priced: 0, market_own: 1}, "matches", "weeks"),'
+                ' DESK.vsMarket(null)]')
+    text = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", g)).strip() for g in got]
+    assert "Ours 99 of 142 right (69.7%) · log loss 0.589" in text[0]
+    assert "The market's favourite , same games: 98 right (69.0%) · log loss 0.591" in text[0]
+    assert ("Log loss, ours minus the market's: −0.0018, 95% interval −0.0055 to +0.0020 over 10 weeks. "
+            "Below zero means ours were closer. The interval holds zero: no difference is shown.") in text[0]
+    assert "A small sample - 142 matches over 10 weeks: the interval is rough" in text[1]
+    assert "holds zero" not in text[1]
+    assert text[2] == ("No price was logged, so there is no market record beside these. 8 picks were the "
+                       "market's own price, cut removed: left out, as there is nothing to compare.")
+    assert text[3] == "1 pick was the market's own price, cut removed: left out, as there is nothing to compare."
+    assert text[4] == ""

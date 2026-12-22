@@ -3,6 +3,7 @@ origin it shares with the MMA app, and its one formula matching Python's."""
 
 from html import escape as html_escape
 import json
+import math
 import os
 import re
 import shutil
@@ -1228,3 +1229,123 @@ def test_td_search_finds_players_by_name_or_team_from_the_loaded_lists(tmp_path)
     assert name in out[0]
     assert out[1] >= len(TICKETS_HOME) and out[2] is None and out[3] is True
     assert "In games already started · " in out[4]
+
+
+@needs_node
+def test_the_books_fair_price_per_side_and_stakes_check_refuse_what_cannot_be_compared(tmp_path):
+    """A1-05 step 1: each side's fair chance is week.json's own (the
+    market's moneyline chance; the spread's and total's prices at the line
+    with the cut removed); a missing one says why; prices over a day old,
+    another line, or a quarterback on the report give no verdict; a gap
+    over four points is said as news, not as a percentage; no 'bet' word,
+    and the market-is-hard-to-beat line is there."""
+    week, _ = _sgp_week()
+    now = "2026-10-24T12:00:00Z"
+    game = {"game_id": "g", "home": "KC", "away": "LV", "pick": "KC", "status": "upcoming",
+            "kickoff": "2026-10-25T20:25:00Z", "market_prob": 0.7,
+            "home_qb": {"name": "Pat Thrower"}, "away_qb": {"name": "Gus Arm"},
+            "market": {"source": "the-odds-api", "books": 6, "as_of": "2026-10-24T09:00:00Z",
+                       "spread": 3.5, "spread_price_home": -110, "spread_price_away": -110, "spread_price_books": 4,
+                       "total": 44.5, "total_price_over": None, "total_price_under": None, "total_price_books": 0,
+                       "total_price_missing": "no book priced both sides at the line"}}
+    stale = dict(game, market=dict(game["market"], as_of="2026-10-23T06:00:00Z"))
+    listed = dict(game, home_qb={"name": "Pat Thrower", "injury_status": "Questionable"})
+    cases = {
+        "home_ml": (game, {"side": "ml-home", "odds": "1.50"}),
+        "far": (game, {"side": "ml-home", "odds": "1.30"}),
+        "spread": (game, {"side": "sp-away", "line": "3.5", "odds": "-105"}),
+        "other_line": (game, {"side": "sp-away", "line": "+4", "odds": "-105"}),
+        "no_line": (game, {"side": "sp-home", "odds": "-105"}),
+        "total": (game, {"side": "to-over", "line": "44.5", "odds": "-110"}),
+        "stale": (stale, {"side": "ml-home", "odds": "1.50"}),
+        "qb": (listed, {"side": "ml-home", "odds": "1.50"}),
+    }
+    t = "new Date('%s').getTime()" % now
+    expr = ("({sides: fairSides(%s), panel: fairPanel(%s), checks: Object.fromEntries(Object.entries(%s)"
+            ".map(([k, [g, v]]) => [k, fairCheck(g, v, %s)]))})") % (
+        json.dumps(game), json.dumps(game), json.dumps(cases), t)
+    out = _render(tmp_path, week, evaluate=expr)["evaled"]
+    sides = {s["key"]: s for s in out["sides"]}
+    assert sides["ml-home"]["chance"] == 0.7 and abs(sides["ml-away"]["chance"] - 0.3) < 1e-12
+    assert abs(sides["sp-home"]["chance"] - 0.5) < 1e-12 and sides["sp-home"]["label"] == "KC −3.5"
+    assert sides["sp-away"]["label"] == "LV +3.5" and sides["sp-away"]["from"] == "4 books"
+    assert sides["to-over"]["chance"] is None and sides["to-over"]["why"] == "no book priced both sides at the line"
+    c = out["checks"]
+    # 1.50 x 0.70 = 1.05: 5.0% above; Stake's 66.7% is within four points of 70.0%.
+    assert "<b class=\"num\">5.0%</b> above the books' fair price" in c["home_ml"] and "est." in c["home_ml"]
+    assert "Stake is far from the books (76.9% against 70.0%)" in c["far"] and "%</b> above" not in c["far"]
+    assert "below the books' fair price" in c["spread"]           # -105 = 1.952 x 0.5 = 0.976
+    assert "A different line is a different price: the books priced LV +3.5. No verdict." in c["other_line"]
+    assert "Type Stake's line for KC −3.5." in c["no_line"]
+    assert "No fair price for Over 44.5: no book priced both sides at the line." in c["total"]
+    assert "over a day old: no verdict" in c["stale"]
+    assert "Pat Thrower is listed Questionable" in c["qb"] and "no verdict" in c["qb"]
+    panel = out["panel"]
+    assert "The market is hard to beat" in panel and "no book priced both sides at the line" in panel
+    for text in [panel, *c.values()]:
+        assert not re.search(r"\bbets?\b", re.sub(r"<[^>]+>", " ", text), re.I)
+
+
+@needs_node
+def test_a_quote_too_short_for_even_the_bands_most_generous_hit_rate_is_said_and_nothing_else_is(tmp_path):
+    """C1-13: the band's hit rate and count are the replay file's; the top of
+    its 95% Wilson interval is computed in the page; the line appears only
+    when quote x that top < 1; a band under 100 tickets stays silent; and
+    there is no other branch - a long price adds nothing."""
+    week, _ = _sgp_week()
+    kinds = week["sgp"]["history"]["kinds"]
+    big = next((k, b) for k in ("small", "medium", "large") for b in kinds[k]["chance_bins"] if b["tickets"] >= 100)
+    few = next((k, b) for k in ("rookie", "small", "medium", "large") for b in kinds[k]["chance_bins"] if b["tickets"] < 100)
+    kind, b = big
+    z, n, p = 1.96, b["tickets"], b["hit_rate"]
+    hi = (p + z * z / (2 * n) + z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
+    mid = (b["lo"] + b["hi"]) / 2
+    short, fair = 1 / hi - 0.01, 1 / hi + 0.01           # just under and just over the breakeven that hi gives
+    expr = ("(() => { const s = WEEK.sgp; const at = (k, c, d) => stakeResult(String(d), '10', chanceBin(k, c, s));"
+            " return {short: at(%r, %r, %r), fair: at(%r, %r, %r), long: at(%r, %r, 50),"
+            " few: at(%r, %r, 1.01), bin: chanceBin(%r, %r, s)}; })()") % (
+        kind, mid, round(short, 4), kind, mid, round(fair, 4), kind, mid,
+        few[0], (few[1]["lo"] + few[1]["hi"]) / 2, kind, mid)
+    out = _render(tmp_path, week, evaluate=expr)["evaled"]
+    assert out["bin"] == b
+    want = (f"Even the replay's most generous reading (up to {_pct(hi)}) is under Stake's breakeven "
+            f"{_pct(1 / round(short, 4))}: this slip pays less than its measured hit rate is worth.")
+    assert want in out["short"]
+    for k in ("fair", "long", "few"):
+        assert "most generous" not in out[k] and "Pays" in out[k]
+    assert not re.search(r"value|edge|good price", out["long"], re.I)
+
+
+@needs_node
+def test_before_staking_says_no_edge_the_shared_legs_and_losing_runs_from_the_file(tmp_path):
+    """C1-20: the Kelly line carries the payload's no-edge words; the
+    overlap is the replay block's (or says why it is missing); each kind's
+    losing-run chance is computed exactly in the page and matches a
+    simulation at that hit rate within half a point."""
+    import numpy as np
+    week, _ = _sgp_week()
+    with_block = json.loads(json.dumps(week))
+    with_block["sgp"]["history"]["overlap"] = {
+        "report_only": True, "medium_when_small_lost": {"both_graded": 1016, "small_lost": 548, "medium_won": 2},
+        "any_won": {"games": 1016, "won": 513, "independent": 0.61558}, "rates": {}}
+    expr = ("({panel: stakingPanel(WEEK.sgp), runs: [0.46063, 0.21063, 0.037445].map((p) => [runChance(p, 20, 5),"
+            " runChance(p, 20, 10)])})")
+    out = _render(tmp_path, with_block, evaluate=expr)
+    panel, runs = out["evaled"]["panel"], out["evaled"]["runs"]
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", panel))
+    assert "the Kelly stake" in text and "is zero: any stake is entertainment" in text
+    assert week["sgp"]["caveats"]["edge_v2"] in text
+    assert "MEDIUM won 2 of the 548 games where SMALL lost (0.36%)" in text
+    assert "won in 50.5% of 1,016 games" in text and "would give 61.6%" in text
+    rng = np.random.default_rng(7)
+    for p, (five, ten) in zip([0.46063, 0.21063, 0.037445], runs):
+        lost = rng.random((200_000, 20)) >= p
+        longest = np.zeros(len(lost), dtype=int)
+        cur = np.zeros(len(lost), dtype=int)
+        for i in range(20):
+            cur = np.where(lost[:, i], cur + 1, 0)
+            longest = np.maximum(longest, cur)
+        assert abs(five - (longest >= 5).mean()) < 0.005 and abs(ten - (longest >= 10).mean()) < 0.005
+    # Before the replay keeps the block: the reason, never a number.
+    plain = _render(tmp_path, week, evaluate="stakingPanel(WEEK.sgp)")["evaled"]
+    assert "not on file yet" in plain and "MEDIUM won" not in plain
