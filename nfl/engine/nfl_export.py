@@ -221,7 +221,72 @@ def vs_market(graded):
     return market_record.score(rows)
 
 
-def track_record(log):
+# F1-16: each input's last good fetch and how old it may be before the app
+# says so (when a game starts within two days). The books' lines: the age at
+# which market_for drops them; the TD prices: the window they are bought in.
+NFLVERSE_LIMIT_H = 30
+NEWS_LIMIT_H = 24
+
+
+def sources(cache, news):
+    """[{name, at, limit_h, why}] for week.json (F1-16)."""
+    def newest(fetches, ok):
+        t = [f["at"] for f in fetches or [] if f.get("status") == 200 and ok(f)]
+        return max(t) if t else None
+
+    def src(name, at, limit_h, why):
+        return {"name": name, "at": at, "limit_h": limit_h, "why": None if at else why}
+    fetches = cache.get("fetches")
+    return [
+        src("The books' lines", newest(fetches, lambda f: not f.get("market")), no.STALE_AFTER_DAYS * 24,
+            "none bought yet"),
+        src("Touchdown prices", newest(fetches, lambda f: f.get("market") == no.TD_MARKET), no.TD_WINDOW_HOURS,
+            "none bought yet"),
+        src("Schedule, scores and injuries (nflverse)", (cache.get("synced") or {}).get("nflverse"),
+            NFLVERSE_LIMIT_H, "no sync noted yet"),
+        src("News (RotoWire)", newest((news or {}).get("fetches"), lambda f: True), NEWS_LIMIT_H, "none read yet"),
+    ]
+
+
+# F1-02 ships the final price refresh after the inactives: picks whose
+# games kick off from here on are the "after" side of its check.
+FINAL_REFRESH_SINCE = "2026-12-23"
+
+
+def close_gap(graded, games):
+    """F1-02's check: how far each graded pick's logged market price (home
+    side, cut removed) sat from nflverse's closing moneyline (cut removed),
+    its final logged price and its first, as medians - before and after the
+    final refresh shipped. F1-02's target, read after 4 game weeks: the
+    final price's median gap 0.004 or less."""
+    if games is None or not len(games):
+        return {"reason": "no schedule on file"}
+    close = {}
+    for g in games.itertuples(index=False):
+        h, a = getattr(g, "home_ml", None), getattr(g, "away_ml", None)
+        if h is not None and a is not None and pd.notna(h) and pd.notna(a):
+            close[g.game_id] = no._no_vig(h, a)
+    sides = {"before": {"final": [], "first": []}, "after": {"final": [], "first": []}}
+    for p in graded:
+        c = close.get(p.get("game_id"))
+        if c is None or p.get("market_prob") is None:
+            continue
+        side = sides["after" if str(p.get("kickoff", ""))[:10] >= FINAL_REFRESH_SINCE else "before"]
+        side["final"].append(abs(float(p["market_prob"]) - c))
+        first = (p.get("first") or {}).get("market_prob")
+        if first is not None:
+            side["first"].append(abs(float(first) - c))
+
+    def med(x):
+        return None if not x else float(np.median(x))
+    return {"since": FINAL_REFRESH_SINCE, "target": 0.004,
+            **{k: {"games": len(v["final"]), "final": med(v["final"]), "first_games": len(v["first"]),
+                   "first": med(v["first"])} for k, v in sides.items()},
+            "note": "the median gap between the logged market price and the closing price, both with the cut "
+                    "removed; the target applies after 4 game weeks"}
+
+
+def track_record(log, games=None):
     """The live record of picks logged before kickoff, graded."""
     picks = list(log.get("picks", {}).values())
     graded = [p for p in picks if p.get("correct") is not None]
@@ -261,6 +326,7 @@ def track_record(log):
         "by_week": sorted(weeks.values(), key=lambda r: (r["season"], r["week"])),
         "basis": "one pick per game, the last one logged before kickoff",
         "vs_market": vs_market(graded),
+        "close_gap": close_gap(graded, games),
     }
 
 

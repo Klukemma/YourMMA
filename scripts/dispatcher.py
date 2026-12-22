@@ -49,7 +49,8 @@ POLL = timedelta(minutes=10)        # the soccer price file, on posting afternoo
 FOLLOW = timedelta(minutes=15)      # a sport run with no parlays run after it this long
 SOCCER_DAYS, SOCCER_HOURS = (1, 4), range(12, 19)   # Tue, Fri; 12:00-18:59 UTC
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
-NFL_LINE_COST, UFC_COST = 3, 1
+NFL_LINE_COST, UFC_COST, TD_COST = 3, 1, 1
+FINAL_TD_HOURS = 2                  # nfl_odds.FINAL_TD_HOURS: the games a final run prices
 
 
 def parse(iso):
@@ -86,7 +87,12 @@ def nfl_targets(week, now):
             windows[-1].append(k)
         else:
             windows.append([k])
+    per_kick = {}
+    for g in (week or {}).get("games", []):
+        if g.get("status") == "upcoming" and g.get("kickoff"):
+            per_kick[parse(g["kickoff"])] = per_kick.get(parse(g["kickoff"]), 0) + 1
     return [{"workflow": "nfl.yml", "at": w[0] - LEAD, "kickoff": w[0], "games": len(w),
+             "matches": sum(per_kick[k] for k in w if k - w[0] <= timedelta(hours=FINAL_TD_HOURS)),
              "label": f"NFL window {stamp(w[0])} ({len(w)} kickoff time{'s' if len(w) > 1 else ''})"}
             for w in windows if w[0] - LEAD + GRACE > now]
 
@@ -105,7 +111,12 @@ def inputs_for(target, plan):
     covers it (F1-03); the run itself still predicts without one."""
     if target["workflow"] == "nfl.yml":
         paid = plan is not None and plan["surplus"] >= NFL_LINE_COST
-        return {"mode": "predict", "refresh_lines": "true" if paid else "false"}
+        # F1-02: the window's TD prices too (1 credit a game within
+        # FINAL_TD_HOURS of the run's first kickoff), only while the
+        # surplus covers the lines and them.
+        td = paid and plan["surplus"] >= NFL_LINE_COST + TD_COST * target.get("matches", 0)
+        return {"mode": "predict", "refresh_lines": "true" if paid else "false",
+                "final_td": "true" if td else "false"}
     if target["workflow"] == "update-dataset.yml":
         paid = plan is not None and plan["surplus"] >= UFC_COST
         return {"mode": "predict", "refresh_odds": "true" if paid else "false"}

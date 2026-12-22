@@ -58,6 +58,10 @@ on:
         description: "predict only: buy today's lines alone (3 credits), the TD prices left to their rules - the dispatcher's kickoff-window runs"
         type: boolean
         default: false
+      final_td:
+        description: "with refresh_lines: also buy the anytime-TD prices of each game within 2 hours of kickoff (1 credit a game) - the dispatcher's runs after the inactives, when the month's surplus covers them"
+        type: boolean
+        default: false
       full:
         description: "sync / ncaa-sync only: rebuild every season (NFL since 1999, college since 2004), not just this one"
         type: boolean
@@ -163,6 +167,8 @@ jobs:
             # a game has none.
             if [ "${{ inputs.refresh_odds }}" = "true" ] || [ "${{ github.event.schedule }}" = "17 12 * 9-12,1-2 THU" ] || [ "${{ github.event.schedule }}" = "17 6 * 9-12,1-2 SUN" ]; then
               export ODDS_REFRESH=1
+            elif [ "${{ inputs.refresh_lines }}" = "true" ] && [ "${{ inputs.final_td }}" = "true" ]; then
+              export ODDS_REFRESH=final
             elif [ "${{ inputs.refresh_lines }}" = "true" ]; then
               export ODDS_REFRESH=lines
             fi
@@ -189,7 +195,7 @@ jobs:
       - name: Keep the prices a failed run paid for
         if: failure() && (inputs.mode || 'predict') == 'predict'
         run: |
-          PATHS="nfl/data/odds_cache.json nfl/data/news.json"
+          PATHS="nfl/data/odds_cache.json nfl/data/news.json nfl/data/odds_history"
           if [ -z "$(git status --porcelain -- $PATHS)" ]; then
             echo "No prices or news to keep."
             exit 0

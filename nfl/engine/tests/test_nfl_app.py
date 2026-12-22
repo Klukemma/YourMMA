@@ -1349,3 +1349,25 @@ def test_before_staking_says_no_edge_the_shared_legs_and_losing_runs_from_the_fi
     # Before the replay keeps the block: the reason, never a number.
     plain = _render(tmp_path, week, evaluate="stakingPanel(WEEK.sgp)")["evaled"]
     assert "not on file yet" in plain and "MEDIUM won" not in plain
+
+
+def test_every_price_shown_has_its_age_or_why_not(tmp_path):
+    """F1-20: the books' price shows when it was fetched; the schedule's
+    posted line, which keeps no time, shows when we first saw it as it is
+    (at least that old) - or why there is no time."""
+    week, _ = _sgp_week()
+    base = {"game_id": "g", "home": "KC", "away": "LV", "status": "upcoming", "kickoff": "2026-10-25T20:25:00Z"}
+    games = {
+        "paid": dict(base, market={"source": "the-odds-api", "as_of": "2026-10-24T09:00:00Z", "books": 6}),
+        "free": dict(base, market={"source": "nflverse", "as_of": None, "seen_since": "2026-10-23T15:00:00Z",
+                                   "age_reason": None}),
+        "unnoted": dict(base, market={"source": "nflverse", "as_of": None, "seen_since": None,
+                                      "age_reason": "the schedule's posted line keeps no time, and this run has not noted it yet"}),
+    }
+    expr = "Object.fromEntries(Object.entries(%s).map(([k, g]) => [k, gameRow(g, WEEK)]))" % json.dumps(games)
+    out = _render(tmp_path, week, evaluate=expr)["evaled"]
+    assert "Prices" in out["paid"]
+    assert _esc(_local_stamp("2026-10-24T09:00:00Z")) in out["paid"]
+    assert ("unchanged since we first saw it " + _esc(_local_stamp("2026-10-23T15:00:00Z"))) in out["free"]
+    assert "at least that old" in out["free"]
+    assert "has not noted it yet" in out["unnoted"]

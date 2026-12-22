@@ -114,7 +114,29 @@ import pandas as pd
 
 import nfl_data as nd
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import odds_history  # noqa: E402  (shared/odds_history.py, F1-04)
+
 CACHE = nd.DATA / "odds_cache.json"
+HISTORY = nd.DATA / "odds_history"     # F1-04: every paid answer, one file a day and kind
+
+
+def _season_of(t):
+    """The NFL season a time falls in: September to February is one season."""
+    return t.year if t.month >= 3 else t.year - 1
+
+
+def keep_history(kind, rows, arrived, log=print, root=None):
+    """F1-04: append one paid answer's rows; never stops the run."""
+    try:
+        n = odds_history.append(root or HISTORY, _season_of(arrived), kind,
+                                odds_history.TD_FIELDS if kind == "td" else odds_history.LINE_FIELDS,
+                                rows, odds_history._stamp(arrived))
+    except Exception as err:      # the history is kept beside the run, never in its way
+        log(f"   [odds] history not kept ({kind}): {str(err)[:160]}")
+        return 0
+    return n
 SCHEMA = 1
 ENDPOINT = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds"
 PARAMS = {"regions": "us", "markets": "h2h,spreads,totals", "oddsFormat": "american"}
@@ -132,6 +154,11 @@ TD_RESERVE_CREDITS = 30  # credits left for the lines above: no TD call below th
 TD_EARLY_DAYS = 7        # and early: a game this close with no TD entry on file yet
 TD_EARLY_RETRY_HOURS = 36  # an early entry no book had posted for is asked again this old...
 TD_EARLY_TRIES = 3       # ...up to this many early calls a game in all
+# F1-02: ODDS_REFRESH=final (the dispatcher's last run before a kickoff
+# window, after the inactives are named, when the month's surplus covers it)
+# buys fresh lines and the anytime-TD prices of every game this close to
+# kickoff that has none bought this close yet.
+FINAL_TD_HOURS = 2
 FREE_TIER_CREDITS = 500  # the key's credits a month (the-odds-api's free tier), shared with MMA
 
 NAME_TO_CODE = {name: code for code, (name, *_rest) in nd.TEAMS.items()}
@@ -440,7 +467,7 @@ def refresh(cache, upcoming, api_key=None, refresh_asked=None, log=print, now=No
     api_key = (api_key if api_key is not None else os.environ.get("ODDS_API_KEY", "")).strip()
     # ODDS_REFRESH=lines (the dispatcher's kickoff-window runs, F1-01) asks
     # for fresh lines alone: 3 credits, the TD prices left to their own rules.
-    refresh_asked = (os.environ.get("ODDS_REFRESH") in ("1", "lines")
+    refresh_asked = (os.environ.get("ODDS_REFRESH") in ("1", "lines", "final")
                      if refresh_asked is None else refresh_asked)
     reason = needs_fetch(cache, upcoming, refresh_asked, now)
     if reason is None:
@@ -451,6 +478,9 @@ def refresh(cache, upcoming, api_key=None, refresh_asked=None, log=print, now=No
         return "no key"
     status, events, remaining = fetch(api_key, log)
     arrived = _arrived(now, clock)
+    if status == 200:
+        keep_history("lines", odds_history.line_rows(events, odds_history._stamp(arrived), NAME_TO_CODE.get),
+                     arrived, log)
     parsed, unknown = parse_events(events)
     if unknown:
         log(f"   [odds] team names not recognised: {unknown}")
@@ -563,11 +593,13 @@ def td_for_game(cache, away, home, kickoff):
     return best[1] if best else None
 
 
-def td_due(cache, upcoming, refresh=False, now=None):
+def td_due(cache, upcoming, refresh=False, now=None, final=False):
     """The games worth a credit for anytime-TD prices now: (away, home,
     kickoff) of each that kicks off within TD_WINDOW_HOURS and has not
     started, whose prices on file are TD_STALE_HOURS old or more (or that
-    has none) - every game in the window when `refresh`."""
+    has none) - every game in the window when `refresh`. With `final`
+    (F1-02), also each game within FINAL_TD_HOURS of kickoff whose prices
+    were seen before that."""
     now = now or _now()
     clock = pd.Timestamp(now.replace(tzinfo=None))
     horizon = clock + pd.Timedelta(hours=TD_WINDOW_HOURS)
@@ -577,8 +609,11 @@ def td_due(cache, upcoming, refresh=False, now=None):
         if not clock < kickoff <= horizon:
             continue
         entry = td_for_game(cache, g.away, g.home, kickoff)
-        if (refresh or entry is None
-                or now - _parse_time(entry["seen"]) >= timedelta(hours=TD_STALE_HOURS)):
+        seen = None if entry is None else _parse_time(entry["seen"])
+        last_hours = kickoff - clock <= pd.Timedelta(hours=FINAL_TD_HOURS)
+        if (refresh or entry is None or now - seen >= timedelta(hours=TD_STALE_HOURS)
+                or (final and last_hours
+                    and pd.Timestamp(seen.replace(tzinfo=None)) < kickoff - pd.Timedelta(hours=FINAL_TD_HOURS))):
             due.append((g.away, g.home, kickoff))
     return due
 
@@ -691,7 +726,7 @@ def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now
     api_key = (api_key if api_key is not None else os.environ.get("ODDS_API_KEY", "")).strip()
     refresh_asked = os.environ.get("ODDS_REFRESH") == "1" if refresh_asked is None else refresh_asked
     now = now or _now()
-    window = td_due(cache, upcoming, refresh_asked, now)
+    window = td_due(cache, upcoming, refresh_asked, now, final=os.environ.get("ODDS_REFRESH") == "final")
     early = [g for g in td_early_due(cache, upcoming, now) if g not in window]
     due = window + early
     if not due:
@@ -722,6 +757,11 @@ def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now
         if status != 200 or not event:
             continue
         key, entry = parse_td_event(event)
+        if key is not None:
+            seen = odds_history._stamp(arrived)
+            keep_history("td", [dict(q, seen_at=seen, event_id=entry["event_id"], commence_time=entry["commence_time"],
+                                     home=entry["home"], away=entry["away"], player=who)
+                                for who, q in sorted(entry["players"].items())], arrived, log)
         if key is not None and merge_td(cache, key, entry, arrived):
             priced += 1
             note_early_calls(cache, key, tries + (g in early))
@@ -1167,6 +1207,45 @@ def with_price_fields(market):
     return out
 
 
+# F1-20: the schedule's posted line carries no time, so each run notes when
+# it first saw the line (and the projected QBs) as they are now. A line
+# "seen by us since" a time was posted then or earlier: at least that old.
+SCHEDULE_LINE_FIELDS = ("home_ml", "away_ml", "spread_line", "total_line", "home_spread_odds",
+                        "away_spread_odds", "over_odds", "under_odds")
+SCHEDULE_SEEN_DAYS = 14   # an entry is kept this long after its kickoff
+NO_LINE_AGE = "the schedule's posted line keeps no time, and this run has not noted it yet"
+
+
+def _sig(values):
+    return "|".join("" if v is None or v != v else str(v) for v in values)
+
+
+def note_schedule(cache, games, now=None):
+    """F1-20: for each game in `games` (the schedule's upcoming ones), when
+    this engine first saw its posted line and its projected QBs as they are
+    now - kept in cache["schedule_seen"] by game_id. Entries are dropped
+    SCHEDULE_SEEN_DAYS after kickoff. Returns the games whose line changed."""
+    now = now or _now()
+    at = _stamp(now)
+    seen = cache.setdefault("schedule_seen", {})
+    changed = []
+    for g in games.to_dict("records"):
+        e = seen.get(g["game_id"]) or {"kickoff": _stamp(pd.Timestamp(g["kickoff"]).tz_localize("UTC")
+                                                          if pd.Timestamp(g["kickoff"]).tzinfo is None
+                                                          else pd.Timestamp(g["kickoff"]))}
+        lines = _sig(g.get(k) for k in SCHEDULE_LINE_FIELDS)
+        qbs = _sig((g.get("away_qb"), g.get("home_qb")))
+        if e.get("lines") != lines:
+            e["lines"], e["lines_since"] = lines, at
+            changed.append(g["game_id"])
+        if e.get("qbs") != qbs:
+            e["qbs"], e["qbs_since"] = qbs, at
+        seen[g["game_id"]] = e
+    for gid in [k for k, e in seen.items() if now - _parse_time(e["kickoff"]) > timedelta(days=SCHEDULE_SEEN_DAYS)]:
+        del seen[gid]
+    return changed
+
+
 def market_for(cache, game, now=None):
     """The market for one game as the app shows it: the API's latest price if
     it is fresh, else the schedule's posted line. Probabilities are the
@@ -1203,8 +1282,10 @@ def market_for(cache, game, now=None):
     if not has_ml and not (spread == spread and spread is not None):
         return None
     lines = {"spread": spread if spread == spread else None, "total": total if total == total else None}
+    noted = (cache.get("schedule_seen") or {}).get(game.get("game_id")) or {}
     return {
         "source": "nflverse", "as_of": None, "books": None,
+        "seen_since": noted.get("lines_since"), "age_reason": None if noted.get("lines_since") else NO_LINE_AGE,
         "home_prob": _no_vig(home_ml, away_ml) if has_ml else None,
         "home_ml": home_ml if has_ml else None, "away_ml": away_ml if has_ml else None,
         "spread": lines["spread"],

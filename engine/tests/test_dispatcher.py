@@ -61,11 +61,27 @@ def test_each_kickoff_window_gets_one_run_eighty_minutes_before_it():
 
 
 def test_a_paid_refresh_is_asked_only_while_the_surplus_covers_it():
-    nfl, ufc = {"workflow": "nfl.yml"}, {"workflow": "update-dataset.yml"}
-    assert dp.inputs_for(nfl, {"surplus": 3}) == {"mode": "predict", "refresh_lines": "true"}
-    assert dp.inputs_for(nfl, {"surplus": 2.9}) == {"mode": "predict", "refresh_lines": "false"}
+    nfl, ufc = {"workflow": "nfl.yml", "matches": 5}, {"workflow": "update-dataset.yml"}
+    assert dp.inputs_for(nfl, {"surplus": 8}) == {"mode": "predict", "refresh_lines": "true", "final_td": "true"}
+    # F1-02: the window's TD prices only while the surplus covers the lines and them.
+    assert dp.inputs_for(nfl, {"surplus": 7.9}) == {"mode": "predict", "refresh_lines": "true", "final_td": "false"}
+    assert dp.inputs_for(nfl, {"surplus": 2.9}) == {"mode": "predict", "refresh_lines": "false", "final_td": "false"}
     assert dp.inputs_for(nfl, None)["refresh_lines"] == "false"           # no plan: nothing paid
     assert dp.inputs_for(ufc, {"surplus": 1}) == {"mode": "predict", "refresh_odds": "true"}
+
+
+def test_a_window_counts_the_games_its_final_run_would_price():
+    """F1-02: `matches` - the games within FINAL_TD_HOURS of the window's
+    first kickoff: at least the ones nfl_odds' final run (LEAD before it)
+    buys, so the surplus check never under-counts - and the two engines
+    agree on that span."""
+    sys.path.insert(0, str(ROOT / "nfl" / "engine"))
+    import nfl_odds
+    assert dp.FINAL_TD_HOURS == nfl_odds.FINAL_TD_HOURS
+    week = {"games": [{"status": "upcoming", "kickoff": k} for k in
+                      ["2026-12-27T18:00:00Z"] * 9 + ["2026-12-27T18:30:00Z"] + ["2026-12-27T21:05:00Z"] * 2]}
+    first, second = dp.nfl_targets(week, NOW)
+    assert first["matches"] == 10 and second["matches"] == 2
 
 
 def test_a_target_is_dispatched_once_skipped_when_covered_and_missed_when_too_late():
@@ -135,3 +151,4 @@ def test_the_dispatcher_workflow_replaces_itself_and_may_dispatch():
     assert 'cron: "7 */3 * * *"' in text and "timeout-minutes: 350" in text and "--minutes 340" in text
     nfl = (ROOT / ".github" / "workflows" / "nfl.yml").read_text()
     assert "refresh_lines:" in nfl and "export ODDS_REFRESH=lines" in nfl
+    assert "final_td:" in nfl and "export ODDS_REFRESH=final" in nfl

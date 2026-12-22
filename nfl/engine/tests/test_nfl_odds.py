@@ -167,3 +167,27 @@ def test_a_stale_price_loses_to_the_schedule_line():
     later = datetime(2026, 10, 25, 12, 0, tzinfo=timezone.utc)
     m = no.market_for(cache, game, now=later)
     assert m["source"] == "nflverse" and m["spread"] == 14.0
+
+
+def test_the_schedules_line_carries_when_we_first_saw_it_as_it_is():
+    """F1-20: the fallback price's age - when this engine first saw the
+    posted line as it is now (at least that old), kept until it moves; the
+    projected QBs on their own clock; a reason where nothing was noted."""
+    game = {"game_id": "g1", "away": "LV", "home": "KC", "kickoff": pd.Timestamp("2026-10-25 20:25"),
+            "home_ml": -400.0, "away_ml": 320.0, "spread_line": 9.5, "total_line": 44.5,
+            "home_spread_odds": -110.0, "away_spread_odds": -110.0, "over_odds": -110.0, "under_odds": -110.0,
+            "away_qb": "A", "home_qb": "B"}
+    cache = no.empty()
+    assert no.market_for(cache, game, now=NOW)["age_reason"] == no.NO_LINE_AGE
+    t1, t2, t3 = (datetime(2026, 10, 20, h, tzinfo=timezone.utc) for h in (12, 15, 18))
+    assert no.note_schedule(cache, pd.DataFrame([game]), now=t1) == ["g1"]
+    assert no.note_schedule(cache, pd.DataFrame([dict(game, home_qb="C")]), now=t2) == []
+    m = no.market_for(cache, game, now=t2)
+    assert m["seen_since"] == "2026-10-20T12:00:00Z" and m["age_reason"] is None and m["as_of"] is None
+    assert cache["schedule_seen"]["g1"]["qbs_since"] == "2026-10-20T15:00:00Z"
+    assert no.note_schedule(cache, pd.DataFrame([dict(game, home_qb="C", spread_line=10.0)]), now=t3) == ["g1"]
+    assert no.market_for(cache, game, now=t3)["seen_since"] == "2026-10-20T18:00:00Z"
+    no.save(cache, "/dev/null")                                                   # no NaN in the file
+    gone = datetime(2026, 11, 9, 21, tzinfo=timezone.utc)                           # 15 days after kickoff
+    no.note_schedule(cache, pd.DataFrame([]), now=gone)
+    assert cache["schedule_seen"] == {}

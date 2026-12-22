@@ -38,3 +38,14 @@ READS = {
 # scheduled run - so a test may check what they hold.
 SKIP = {"engine/experiments/": "written only by a manual experiment or backtest dispatch, never on a schedule"}
 data_reads.install(globals(), ".github/workflows/update-dataset.yml", READS, SKIP)
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _odds_history_in_tmp(tmp_path, monkeypatch):
+    """F1-04: a test never adds to engine/data/odds_history."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import odds_cache
+    monkeypatch.setattr(odds_cache, "HISTORY", tmp_path / "odds_history")

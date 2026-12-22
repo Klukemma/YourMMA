@@ -380,21 +380,54 @@ const DESK = (() => {
   const runnerLine = (r) => (r && r.failing
     ? `The last update failed${r.failed_at ? ` on ${clock(r.failed_at)}` : ""}${r.step ? ` (${r.step})` : ""}, so these picks may be out of date.`
     : "");
+  // F1-16: which input is old. `sources` (the app file's, written by the
+  // engine): [{name, at, limit_h, why}] - when each input was last fetched
+  // and how old it may be. A line only when an event starts within
+  // STALE_AHEAD_H and an input is past its limit, or has no time (its why).
+  const STALE_AHEAD_H = 48;
+  const staleLine = (sources, starts, now = Date.now()) => {
+    const soon = (starts || []).some((s) => {
+      const t = Date.parse(s);
+      return t > now && t - now <= STALE_AHEAD_H * 36e5;
+    });
+    if (!soon) return "";
+    const old = (sources || []).map((s) => {
+      if (!s.at) return s.why ? `${s.name}: ${s.why}` : null;
+      const h = (now - Date.parse(s.at)) / 36e5;
+      if (!(h > s.limit_h)) return null;
+      return `${s.name} ${h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} days`} old`;
+    }).filter(Boolean);
+    return old.length ? `Before the next start: ${old.join(" · ")}.` : "";
+  };
+  // One bar for both lines (the last update failed; an input is old), never two.
+  const BAR = { runner: "", stale: "" };
+  function paintBar() {
+    const lines = [BAR.runner, BAR.stale].filter(Boolean);
+    const main = document.querySelector("main");
+    let bar = document.getElementById("desk-runner");
+    if (!lines.length) { if (bar) bar.remove(); return; }
+    if (!main) return;
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-runner";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+    }
+    bar.innerHTML = lines.map((l) => `<b>${esc(l)}</b>`).join(" ");
+  }
+  function staleBar(sources, starts, now) {
+    BAR.stale = staleLine(sources, starts, now);
+    paintBar();
+  }
   async function runnerBar() {
     let r = null;
     try {
       const res = await fetch("data/runner.json", { cache: "no-store" });
       if (res.ok) r = await res.json();
     } catch (e) { return; }
-    const line = runnerLine(r);
-    const main = document.querySelector("main");
-    if (!line || !main || document.getElementById("desk-runner")) return;
-    const bar = document.createElement("div");
-    bar.id = "desk-runner";
-    bar.className = "fresh";
-    bar.setAttribute("role", "status");
-    bar.innerHTML = `<b>${esc(line)}</b>`;
-    main.insertBefore(bar, main.firstChild);
+    BAR.runner = runnerLine(r);
+    paintBar();
   }
 
   // Wire a bottom tab bar: tabs are <button id="tab-NAME">, views
@@ -563,7 +596,7 @@ const DESK = (() => {
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
 })();
 // desk.js:end
 
@@ -1170,6 +1203,9 @@ BOOT.card = async () => {
   catch (e) { return fail(el, e, "the card", () => BOOT.card()); }
   CARD = d;
   stamp();
+  // F1-16: an input past its limit with the card inside two days, named.
+  const ev = d.event || {};
+  DESK.staleBar(d.sources, [ev.first_start || (ev.date ? `${ev.date}T23:59:59Z` : null)].filter(Boolean));
   let perf = null;
   try { perf = await load("performance"); } catch (e) { perf = null; }
   GRADED = cardOver(d, perf);

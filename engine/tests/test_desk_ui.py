@@ -286,3 +286,21 @@ def test_ours_and_the_markets_record_read_from_the_block():
                        "market's own price, cut removed: left out, as there is nothing to compare.")
     assert text[3] == "1 pick was the market's own price, cut removed: left out, as there is nothing to compare."
     assert text[4] == ""
+
+
+def test_an_old_input_is_named_only_when_an_event_is_close():
+    """F1-16: a source past its limit with an event within 24 h shows the
+    line and names the source; the same source with nothing within 48 h
+    shows nothing; fresh sources show nothing; a source with no time says
+    why, when an event is close."""
+    now = "Date.parse('2026-12-22T12:00:00Z')"
+    old = '[{name: "The books\' prices", at: "2026-12-21T05:00:00Z", limit_h: 24}]'
+    fresh = '[{name: "The books\' prices", at: "2026-12-22T09:00:00Z", limit_h: 24}]'
+    none = '[{name: "News", at: null, limit_h: 24, why: "none read yet"}]'
+    soon, far = '["2026-12-23T02:00:00Z"]', '["2026-12-25T02:00:00Z"]'
+    got = _desk(f"[DESK.staleLine({old}, {soon}, {now}), DESK.staleLine({old}, {far}, {now}),"
+                f" DESK.staleLine({fresh}, {soon}, {now}), DESK.staleLine({none}, {soon}, {now}),"
+                f" DESK.staleLine({old}, ['2026-12-20T02:00:00Z'], {now})]")
+    assert got[0] == "Before the next start: The books' prices 31 h old."
+    assert got[1] == "" and got[2] == "" and got[4] == ""
+    assert got[3] == "Before the next start: News: none read yet."

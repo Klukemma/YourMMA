@@ -549,3 +549,19 @@ def tables_payload(matches, season, ratings=None, generated=None, caveat=None, s
                     "caveats": slg.caveats(code), "table_note": TABLE_NOTES.get(code)})
     return {"season": season, "season_label": season_label, "leagues": out, "generated": generated,
             "caveats": caveat or {}}
+
+
+# F1-16: how old each input may be before the app says so (when a match
+# starts within two days). The price file is posted twice a week.
+PRICES_LIMIT_H = 96
+FEEDS_LIMIT_H = 30
+
+
+def sources(prices_at, feeds_at):
+    """[{name, at, limit_h, why}] for matches.json (F1-16)."""
+    return [
+        {"name": "Prices (football-data.co.uk)", "at": prices_at, "limit_h": PRICES_LIMIT_H,
+         "why": None if prices_at else "no price file read yet"},
+        {"name": "Fixtures and scores (ESPN)", "at": feeds_at, "limit_h": FEEDS_LIMIT_H,
+         "why": None if feeds_at else "no feed read yet"},
+    ]

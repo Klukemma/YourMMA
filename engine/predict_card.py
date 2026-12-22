@@ -3258,6 +3258,8 @@ elif not _should_fetch:
 else:
     print(f"\n[Odds] Fetching: {_why}.")
     load_odds()
+    if _LAST_ODDS_STATUS == 200:
+        _odds_cache.keep_history(_LAST_ODDS_PAYLOAD)
     _parsed = _odds_cache.parse_events(_LAST_ODDS_PAYLOAD)
     _added, _refreshed = _odds_cache.merge(_cache, _parsed)
     _odds_cache.record_fetch(_cache, _LAST_ODDS_STATUS, len(_parsed),

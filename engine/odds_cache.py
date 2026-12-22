@@ -54,6 +54,25 @@ def fight_key(fighter_a, fighter_b, date):
     return f"{str(date)[:10]}|{a}|{b}"
 
 
+HISTORY = ENGINE / "data" / "odds_history"    # F1-04: every paid answer, one file a day
+
+
+def keep_history(payload, seen=None, root=None, log=print):
+    """F1-04: append one paid answer, one row per book and fighter
+    (shared/odds_history.py), with the time it was seen. The cache keeps a
+    fight's first and latest price; this keeps every price between. Never
+    stops the run: returns the rows kept, 0 on any error (said in the log)."""
+    import sys
+    sys.path.insert(0, str(ENGINE.parent / "shared"))
+    try:
+        import odds_history as oh
+        stamp = oh._stamp(seen)
+        return oh.append(root or HISTORY, stamp[:4], "lines", oh.LINE_FIELDS, oh.line_rows(payload, stamp), stamp)
+    except Exception as err:      # the history is kept beside the run, never in its way
+        log(f"       [Odds] history not kept: {str(err)[:160]}")
+        return 0
+
+
 def empty():
     return {"schema": SCHEMA, "fights": {}, "fetches": []}
 

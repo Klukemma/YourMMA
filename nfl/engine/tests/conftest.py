@@ -34,6 +34,14 @@ def built(games, team_games, qb_games):
     return frame, state
 
 
+@pytest.fixture(autouse=True)
+def _odds_history_in_tmp(tmp_path, monkeypatch):
+    """F1-04: a test that buys prices from a fixture keeps its history in its
+    own folder, never in nfl/data/odds_history."""
+    import nfl_odds
+    monkeypatch.setattr(nfl_odds, "HISTORY", tmp_path / "odds_history")
+
+
 def pytest_configure(config):
     config.addinivalue_line(
         "markers", "snapshot: checks the health of the committed nflverse snapshot, which "

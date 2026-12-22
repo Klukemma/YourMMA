@@ -1061,6 +1061,7 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         "model_through": data_through, "results_through": results_through,
         "provisional_results": int(len(prov)),
         "feeds_at": feed_run.get("at"), "prices_at": stamp(fetched_at),
+        "sources": sx.sources(stamp(fetched_at), feed_run.get("at")),
         # data_problems: football-data.co.uk's files this run's sync kept on
         # file (failed, short, unreadable, budget spent) or found no longer
         # published, per league - that league's data may be stale

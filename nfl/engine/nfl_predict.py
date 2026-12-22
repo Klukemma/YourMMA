@@ -601,9 +601,11 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         cache_path=no.CACHE, api_key=None, news_path=nnews.CACHE, sgp_history=nx.SGP_HISTORY,
         sgp2_history=nx.SGP2_HISTORY):
     now = naive_utc(now) if now is not None else now_utc()
+    synced = None
     if sync:
         try:
             nd.sync(log=log)
+            synced = stamp(now)
         except Exception as err:   # an outage must not stop a card going out
             log(f"   [sync] failed, using the snapshot on file: {err}")
         try:   # this season's play-by-play (~18 MB, a few seconds); not read by the picks yet
@@ -631,6 +633,13 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     clock = now.tz_localize("UTC").to_pydatetime()
     no.refresh(cache, upcoming, api_key=api_key, log=log, now=clock)
     no.refresh_td(cache, upcoming, api_key=api_key, log=log, now=clock)
+    # F1-20: when the schedule's posted lines (the fallback price) and
+    # projected QBs were first seen as they are now.
+    moved = no.note_schedule(cache, games[~games["played"] & (games["kickoff"] > now)], now=clock)
+    if synced:      # F1-16: the last time nflverse's files came in, kept across runs
+        cache.setdefault("synced", {})["nflverse"] = synced
+    if moved:
+        log(f"   [odds] the schedule's posted line is new or moved for {len(moved)} games")
     no.save(cache, cache_path)
 
     qb_names = _qb_names(games)
@@ -756,6 +765,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     cav = nx.caveats(backtest, td_report, props_report, week, game_type)
     nx.write("week", {
         "season": season, "week": week, "game_type": game_type, "label": week_label(week, game_type),
+        "sources": nx.sources(cache, news),
         "games": out_games, "data_through": nd.eastern_day(last_played), "trained_on": trained_on,
         "byes": byes(slate, game_type),
         "tiers": tiers, "value_enabled_at": backtest["value"]["enabled_at"],
@@ -772,7 +782,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         t["td_meters"] = nx.team_td_meters(td_meters, t["team"])
     nx.write("teams", teams, out_dir)
     nx.write("performance", {
-        "backtest": backtest, "track_record": nx.track_record(history), "td": td_report,
+        "backtest": backtest, "track_record": nx.track_record(history, games), "td": td_report,
         "td_meters": td_meters,
         "td_vs_books": nx.td_vs_books(history),
         "props": props_report,
