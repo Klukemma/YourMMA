@@ -462,10 +462,45 @@ def starts_on_file(files):
     return out
 
 
+# ---------------------------------------------------------------- price times (I1-19)
+
+def price_times(files):
+    """{event key (as leg() keys it): {side: when its price was fetched}}
+    from the source apps' own files: a UFC bout's odds_seen (the pick's
+    corner) and odds_other_seen (the other), an NFL game's market.as_of, a
+    soccer match's prices_at (else the file's). Only times the files carry;
+    nothing is guessed."""
+    out = {}
+    card = (files or {}).get("card") or {}
+    ev = card.get("event") or {}
+    for f in card.get("fights", []):
+        pick, other = f.get("pick"), f.get("blue") if f.get("pick") == f.get("red") else f.get("red")
+        out[f"UFC:{ev.get('date')}:{f.get('red')}:{f.get('blue')}"] = {pick: f.get("odds_seen"), other: f.get("odds_other_seen")}
+    for g in ((files or {}).get("week") or {}).get("games", []):
+        if g.get("game_id"):
+            out[f"NFL:{g['game_id']}"] = {None: (g.get("market") or {}).get("as_of")}
+    matches = (files or {}).get("matches") or {}
+    for m in matches.get("matches", []):
+        if m.get("match_id"):
+            out[f"Soccer:{m['match_id']}"] = {None: m.get("prices_at") or matches.get("prices_at")}
+    return out
+
+
+def stamp_prices(legs, files):
+    """Each leg's price time (price_at) from its source app, or None when the
+    file has none or the price is the estimator's (a UFC method prop)."""
+    times = price_times(files)
+    for l in legs:
+        t = times.get(l.get("key")) or {}
+        side = t.get(l.get("pick"), t.get(None)) if l.get("sport") == "UFC" else t.get(None)
+        l["price_at"] = None if l.get("estimated") else side
+    return legs
+
+
 def live_legs(now, files=None):
     files = load_app_files() if files is None else files
-    return (ufc_legs(files.get("card"), now) + nfl_legs(files.get("week"), now)
-            + soccer_legs(files.get("matches"), now))
+    return stamp_prices(ufc_legs(files.get("card"), now) + nfl_legs(files.get("week"), now)
+                        + soccer_legs(files.get("matches"), now), files)
 
 
 # ---------------------------------------------------------------- live underdog candidates
@@ -596,8 +631,8 @@ def soccer_dogs(data, now, leagues=SOCCER_MEASURED):
 
 def live_dogs(now, files=None):
     files = load_app_files() if files is None else files
-    return (ufc_dogs(files.get("card"), now) + nfl_dogs(files.get("week"), now)
-            + soccer_dogs(files.get("matches"), now))
+    return stamp_prices(ufc_dogs(files.get("card"), now) + nfl_dogs(files.get("week"), now)
+                        + soccer_dogs(files.get("matches"), now), files)
 
 
 # ---------------------------------------------------------------- tickets v2: the pool
@@ -861,6 +896,8 @@ def live_v2(now, files=None):
     legs = ([l for l in winners if l] + soccer_ou_legs(matches, now, missing) + nfl_line_legs(week, now, missing)
             + ufc_method_legs(card, now, missing))
     dogs = ufc_dogs(card, now) + nfl_dogs(week, now) + soccer_dogs(matches, now, leagues=None)
+    stamp_prices(legs, files)
+    stamp_prices(dogs, files)
     cd = _ufc_card_day(card, now)
     ufc = {cd[0]} if cd and (card or {}).get("fights") else set()
     return {"legs": legs, "dogs": dogs, "ufc_days": ufc, "missing": missing}
@@ -869,7 +906,7 @@ def live_v2(now, files=None):
 # ---------------------------------------------------------------- logging
 
 LEG_FIELDS = ("sport", "key", "event", "pick", "opponent", "kickoff", "decimal", "p", "p_model", "p_market",
-              "names", "price_source", "dog")
+              "names", "price_source", "dog", "price_at")
 # A v2 leg also logs its market, whether its price is an estimate (and the
 # estimate's measured error), and a prop's lot key. v1 rows keep their shape.
 LEG_FIELDS_V2 = LEG_FIELDS + ("bet", "bet_detail", "estimated", "est_decimal", "error_pct", "lot_key",
@@ -1545,8 +1582,10 @@ def ticket_payload(day, row, now, kind="likeliest", none_reason=None, candidates
         return out
     legs = []
     for l in row["legs"]:
-        x = dict({k: l.get(k) for k in ("sport", "event", "pick", "opponent", "kickoff", "decimal",
-                                        "p", "p_model", "p_market", "price_source")},
+        # key: the leg's event in its own app (UFC:<date>:<red>:<blue>, NFL:<game id>,
+        # Soccer:<match id>), so the page can link each leg to its pick (I1-14).
+        x = dict({k: l.get(k) for k in ("sport", "key", "event", "pick", "opponent", "kickoff", "decimal",
+                                        "p", "p_model", "p_market", "price_source", "price_at")},
                  american=sdy.american(l["decimal"]), reason=leg_reason(l) if v2 else sdy.reason(l),
                  outcome=l.get("outcome"), void_reason=l.get("void_reason"), dog=bool(l.get("dog")))
         if v2:

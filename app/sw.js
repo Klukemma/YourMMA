@@ -26,8 +26,9 @@
 // not fail on a missing extra: a 404 on one icon should not cost the user an
 // offline app.
 
-const CACHE = "yourmma-v8";
+const CACHE = "yourmma-v9";
 // How long the page waits for the network before opening from the cache.
+const DATA_CAP = 10000;   // ms before a hung data request falls back to the saved copy
 const SHELL_WAIT = 2500;
 
 // "./" is the start_url. The rest is everything the shell needs to render
@@ -78,7 +79,17 @@ self.addEventListener("activate", (event) => {
 // many milliseconds the cached copy is served, and the network's answer
 // still refreshes the cache when it lands (event.waitUntil keeps the worker
 // alive for it).
-async function networkFirst(request, cache, event, wait = 0) {
+// A copy served from the cache because the network failed or hung says so
+// in a header (x-desk-saved: when it was fetched), so the app can label it.
+function saved(cached) {
+  const headers = new Headers(cached.headers);
+  headers.set("x-desk-saved", cached.headers.get("date") || "");
+  return new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers });
+}
+
+// cap: give up on a hung connection after that many ms and serve the saved
+// copy, marked; the fresh one still lands in the cache for next time.
+async function networkFirst(request, cache, event, wait = 0, cap = 0) {
   const fetching = fetch(request).then((fresh) => {
     if (fresh && fresh.ok) cache.put(request, fresh.clone());
     return fresh;
@@ -86,12 +97,19 @@ async function networkFirst(request, cache, event, wait = 0) {
   fetching.catch(() => {});
   if (event) event.waitUntil(fetching.catch(() => {}));
   try {
+    if (cap) {
+      const hung = new Promise((resolve) => setTimeout(() => resolve(null), cap));
+      const won = await Promise.race([fetching, hung]);
+      if (won) return won;
+      const cached = await cache.match(request);
+      return cached ? saved(cached) : await fetching;
+    }
     if (!wait) return await fetching;
     const fallback = new Promise((resolve) => setTimeout(() => resolve(cache.match(request)), wait));
     return (await Promise.race([fetching, fallback])) || await fetching;
   } catch (err) {
     const cached = await cache.match(request);
-    if (cached) return cached;
+    if (cached) return saved(cached);
     throw err;
   }
 }
@@ -117,7 +135,7 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    if (url.pathname.includes("/data/")) return networkFirst(request, cache, event);
+    if (url.pathname.includes("/data/")) return networkFirst(request, cache, event, 0, DATA_CAP);
     if (request.mode === "navigate") {
       // A navigation to any URL in scope is the one page there is.
       const response = await networkFirst(request, cache, event, SHELL_WAIT).catch(() => null);

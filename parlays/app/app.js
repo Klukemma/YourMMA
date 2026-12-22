@@ -420,11 +420,92 @@ const DESK = (() => {
     return { show, restart(name) { started[name] = false; } };
   }
 
+  /* ------------------------------------------------------------- freshness */
+  // I1-12: a data file the service worker served from the phone's cache,
+  // because the network failed or hung, carries x-desk-saved (when it was
+  // fetched). fetched() returns that time - "" when unknown - or undefined
+  // for a fresh copy, and remembers each file's ETag / Last-Modified for
+  // the re-check below.
+  const seen = {};
+  let checkedAt = Date.now();
+  function fetched(url, res) {
+    const h = res && res.headers;
+    if (!h) return undefined;
+    const saved = h.get("x-desk-saved");
+    if (saved == null) seen[url] = { etag: h.get("etag"), lm: h.get("last-modified") };
+    checkedAt = Date.now();
+    return saved == null ? undefined : saved;
+  }
+  const clock = (iso) => {
+    const t = new Date(iso);
+    return Number.isFinite(t.getTime())
+      ? t.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  };
+  // The line under the header (MMA, Soccer, Multi; the NFL app has its own
+  // freshness bar): "No connection: this is the copy saved on this phone".
+  function savedBar(at) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    let bar = document.getElementById("desk-saved");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-saved";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+      bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) reload(); });
+    }
+    const when = at ? clock(at) : "";
+    bar.innerHTML = `<b>No connection: this is the copy saved on this phone${when ? `, fetched ${esc(when)}` : ""}.</b>
+      <button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>`;
+  }
+  // I1-13: back on screen after ten minutes or more, ask each data file
+  // loaded fresh whether it changed (a HEAD request, which the service worker
+  // lets through); only when one has, a notice offers the newer picks.
+  const RECHECK = 10 * 60 * 1000;
+  const due = (last, now) => now - last >= RECHECK;
+  async function recheck() {
+    if (document.hidden || !due(checkedAt, Date.now())) return;
+    checkedAt = Date.now();
+    for (const [url, was] of Object.entries(seen)) {
+      if (!was.etag && !was.lm) continue;
+      try {
+        const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+        if (!r.ok) continue;
+        const etag = r.headers.get("etag"), lm = r.headers.get("last-modified");
+        if ((was.etag && etag && etag !== was.etag) || (!was.etag && was.lm && lm && lm !== was.lm)) {
+          toast("Newer picks are in.", "Show", () => reload(), 0);
+          return;
+        }
+      } catch (e) { return; }
+    }
+  }
+  document.addEventListener("visibilitychange", () => { recheck(); });
+
+  // I1-18: "did betting this make money?" in one wording for every app.
+  // r: { roi, interval: [lo, hi], bets, record: "Backtest" | "Live record",
+  // period: "2020 onward" }. The verdict follows the range: zero inside it
+  // (or on its edge) is "not distinguishable from zero"; all of it below,
+  // "lost money"; all above, "above zero in this record", with the warning
+  // that one of many records can clear zero by luck.
+  function verdict(r) {
+    r = r || {};
+    const head = [r.record || "This record", r.period].filter(Boolean).join(", ");
+    if (r.bets === 0 || (r.bets == null && r.roi == null)) return `${head}: nothing settled yet.`;
+    const what = r.bets != null ? `${head}, ${Number(r.bets).toLocaleString()} bets` : head;
+    if (r.roi == null) return `${what}: return not measured.`;
+    const iv = r.interval;
+    if (!Array.isArray(iv) || iv[0] == null || iv[1] == null) return `${what}: range not measured, so no verdict.`;
+    if (iv[0] <= 0 && iv[1] >= 0) return `${what}: not distinguishable from zero.`;
+    if (iv[1] < 0) return `${what}: lost money.`;
+    return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
+  }
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict };
 })();
 // desk.js:end
 
@@ -550,6 +631,9 @@ const expects = (x) => (num(x) == null ? null : x <= -0.005 ? `loses about ${pct
 async function load(name) {
   const res = await fetch(`data/${name}.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${name}.json — ${res.status}`);
+  // A copy the phone saved, served because the network failed or hung, says so.
+  const saved = DESK.fetched(`data/${name}.json`, res);
+  if (saved !== undefined) DESK.savedBar(saved);
   return res.json();
 }
 
@@ -591,7 +675,11 @@ const OUTCOME = { won: "won", lost: "lost", void: "void" };
 // underdog's lot number u is fixed; its score also takes its chance, and the
 // price band and the fill take the prices and the other events, so until the
 // ticket locks a moved price can change which underdog is drawn.
-const LOTTERY = "One underdog drawn by lot - likelier ones a little more often - plus favourites to 3-5x. Each underdog's lot number is fixed for the day; until the ticket locks, a price move can still change which underdog is drawn.";
+const LOTTERY = () => `One underdog drawn by lot - likelier ones a little more often - plus favourites to ${bandX(RULE().band)}. Each underdog's lot number is fixed for the day; until the ticket locks, a price move can still change which underdog is drawn.`;
+// What a ticket's two chances mean, on screen under them (I1-10): a phone
+// never shows a tooltip.
+const TICKET_DEF = "Chance: every leg landing, each pick's chance multiplied. Market: the same from the prices, the bookmaker's cut removed.";
+const TICKET_DEF_EST = "Chance, est.: every leg landing, each pick's chance multiplied - a prop's from the estimator's share of its corner's wins. Market, est.: the same from the prices with the bookmaker's cut removed - a prop's from the estimator, since no book prices it.";
 const NAME = { likeliest: "Likeliest ticket", underdog: "Underdog ticket", likeliest_v2: "Likeliest ticket",
   underdog_v2: "Underdog ticket", mixed: "Mixed ticket", props: "Props ticket" };
 // v1's tickets are labelled v1 wherever they show beside v2's.
@@ -607,11 +695,11 @@ function howBuilt(kind) {
   const band = bandX(r.band), legs = num(r.max_legs) ? `, 1 to ${r.max_legs} legs` : "";
   return {
     likeliest_v2: `The likeliest combination of the day's winner picks - UFC, NFL and soccer from every league in the app - paying ${band}${legs}.`,
-    underdog_v2: LOTTERY,
+    underdog_v2: LOTTERY(),
     mixed: `The likeliest ${band} ticket that holds at least one over/under, spread, total or method leg.`,
     props: `One UFC method prop drawn by lot - likelier ones more often - plus favourites, searched to ${bandX(v.props_live_band)} at the estimated prices.`,
     likeliest: `The likeliest combination of the day's winner picks paying ${band}, soccer from Europe's top five leagues only.`,
-    underdog: LOTTERY,
+    underdog: LOTTERY(),
   }[kind] || "";
 }
 
@@ -634,14 +722,37 @@ function estNote(l) {
 // consensus was on file; a prop's estimate, which moneyline pair it read.
 const sourceNote = (l) => ((l.bet === "SPREAD" || l.bet === "TOTAL") && l.price_source ? ` · priced at the ${esc(l.price_source)}`
   : l.estimated && l.moneyline_source ? ` · its moneyline: ${esc(l.moneyline_source)}` : "");
+// Every leg says whose price it is and when it was fetched (I1-19): the
+// source app's own time, or that none was recorded. Older files without
+// the time say so too.
+function priceLine(l) {
+  const src = l.price_source || "price source not recorded";
+  const at = l.price_at ? kickTime(l.price_at) : "";
+  return `${src.charAt(0).toUpperCase()}${src.slice(1)} · ${at ? `fetched ${at}` : "price time not recorded"}`;
+}
 const EST_TICKET = "Its multiplier, chance and market chance are estimates: a prop on it is priced by the estimator, not a book. A real book may pay less, or more - check before betting.";
 
-const legRow = (l) => `<li><span><span class="tag">${esc(l.sport)}</span>${l.market ? ` <span class="tag flat">${esc(l.market)}</span>` : ""}${
+// Where a leg's pick lives in its own app (I1-14), from its event key:
+// UFC:<date>:<red>:<blue>, NFL:<game id>, Soccer:<match id>. Only on the
+// served site (a saved file has no neighbouring apps).
+function pickHref(l) {
+  const k = String(l.key || "");
+  if (!k || !/^https?:/.test(location.protocol)) return "";
+  const [sport, ...rest] = k.split(":");
+  if (sport === "NFL" && rest.length) return `../../nfl/app/?tab=week&game=${encodeURIComponent(rest.join(":"))}`;
+  if (sport === "Soccer" && rest.length) return `../../soccer/app/?tab=matches&match=${encodeURIComponent(rest.join(":"))}`;
+  if (sport === "UFC" && rest.length >= 3) return `../../app/?tab=card&bout=${encodeURIComponent(`${rest[1]}|${rest.slice(2).join(":")}`)}`;
+  return "";
+}
+const legLink = (l) => { const h = pickHref(l); return h ? ` <a class="seepick" href="${esc(h)}">See the pick ›</a>` : ""; };
+
+const legRow = (l, live = false) => `<li><span><span class="tag">${esc(l.sport)}</span>${l.market ? ` <span class="tag flat">${esc(l.market)}</span>` : ""}${
     l.dog ? ` <span class="tag accent">Underdog</span>` : ""}
     <b>${esc(l.label || l.pick)}</b> <span class="mini">${esc(l.event)}</span><br>
     <span class="mini">${esc(kickTime(l.kickoff))}${l.outcome && OUTCOME[l.outcome] ? ` · ${OUTCOME[l.outcome]}${
       l.outcome === "void" && l.void_reason ? ` (${esc(l.void_reason)})` : ""}` : ""} · ${esc(l.reason)}${
-      l.dog && l.price_source ? ` · priced at the ${esc(l.price_source)}` : sourceNote(l)}${l.estimated ? ` · ${esc(estNote(l))}` : ""}</span></span>
+      l.estimated ? sourceNote(l) : ""}${l.estimated ? ` · ${esc(estNote(l))}` : ""}</span>
+    ${l.estimated ? "" : `<span class="mini priced">${esc(priceLine(l))}</span>`}${live ? legLink(l) : ""}</span>
     <span class="end num">${l.estimated ? `<span class="mini">est.</span> ` : ""}${odds(l.american)}<br><span class="mini">${pct(l.p)}</span></span></li>`;
 
 // `labelV1`: v1's tickets are labelled v1 beside v2's; in a file from
@@ -666,15 +777,16 @@ function ticketPanel(t, kind, today, labelV1 = true) {
   return `<div class="panel">
       <div class="eyebrow">${esc(name)} · ${esc((t.sports || []).join(" + "))} · ${t.legs.length} leg${t.legs.length === 1 ? "" : "s"} ·
         <span class="tag${t.status === "lost" ? " warn" : ""}">${esc(word)}</span></div>
-      ${how || dog ? `<div class="mini">${esc(how || LOTTERY)}</div>` : ""}
+      ${how || dog ? `<div class="mini">${esc(how || LOTTERY())}</div>` : ""}
       <div class="stat3">
         <div><div class="k">${est ? "Pays, est." : "Pays"}</div><div class="v">${mult(t.multiplier)}</div></div>
-        <div title="${esc(est ? "The chance every leg lands, each pick's chance multiplied - a prop's from the estimator's share of its corner's wins" : "The chance every leg lands: each pick's chance, multiplied")}"><div class="k">${est ? "Chance, est." : "Chance"}</div><div class="v">${chance(t.p)}</div></div>
-        <div title="${esc(est ? "The same from the prices, the bookmaker's cut removed - a prop's from the estimator: no book prices it" : "The same from the market's prices, the bookmaker's cut removed")}"><div class="k">${est ? "Market, est." : "Market"}</div><div class="v">${chance(t.p_market)}</div></div>
+        <div><div class="k">${est ? "Chance, est." : "Chance"}</div><div class="v">${chance(t.p)}</div></div>
+        <div><div class="k">${est ? "Market, est." : "Market"}</div><div class="v">${chance(t.p_market)}</div></div>
       </div>
+      <div class="mini">${esc(est ? TICKET_DEF_EST : TICKET_DEF)}</div>
       ${t.estimated ? `<div class="alert doubtful">${esc(EST_TICKET)}</div>` : ""}
       ${dog && t.lands_1_in ? `<div class="mini num">Lands about 1 in ${esc(String(t.lands_1_in))} by the prices.</div>` : ""}
-      <ul class="list">${t.legs.map(legRow).join("")}</ul>
+      <ul class="list">${t.legs.map((l) => legRow(l, !settled)).join("")}</ul>
       ${dog && t.only_one ? `<div class="mini">Only one underdog fit ${today ? "today" : "on this day"}.</div>` : ""}
       ${kind === "props" && t.only_one ? `<div class="mini">Only one prop fit ${today ? "today" : "on this day"}.</div>` : ""}
       ${dog && t.price_note ? `<div class="alert doubtful">${brk(t.price_note)}</div>` : ""}

@@ -283,6 +283,15 @@ details.cardfold .take{font-size:14px;line-height:1.45;color:var(--ink-2)}
    it opens the detail. */
 .matches{display:flex;flex-direction:column;gap:10px}
 sup{font-size:max(11px,.75em)}
+/* The freshness line under the app bar: the saved copy shown offline, or
+   (NFL) games kicked off since the file was made. */
+.fresh{position:sticky;top:calc(var(--appbar-h) + 1px + env(safe-area-inset-top,0px));z-index:6;
+  margin:-14px -14px 12px;padding:9px 16px;font-size:13px;line-height:1.4;color:var(--ink);
+  background:color-mix(in srgb,var(--gold) 22%,var(--ground));border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fresh span{color:var(--ink-2)}
+.fresh .btn{min-height:36px}
+@media (min-width:760px){.fresh{margin-left:-20px;margin-right:-20px;padding-left:22px}}
 details.match{background:var(--surface);border:1px solid var(--line-soft);
   border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
   scroll-margin-top:calc(var(--appbar-h) + 1px + env(safe-area-inset-top,0px) + 8px)}
@@ -593,6 +602,9 @@ svg.inl{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;co
 .day .matches{margin-top:4px}
 .nowrap{white-space:nowrap}
 /* desk.css:end */
+/* A leg's link to its pick in its own app (I1-14). */
+.seepick{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:700;color:var(--accent-ink);text-decoration:none;position:relative}
+.seepick::after{content:"";position:absolute;inset:-6px -4px}
 </style>
 </head>
 <body>

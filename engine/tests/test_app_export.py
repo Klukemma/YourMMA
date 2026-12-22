@@ -290,11 +290,16 @@ def test_the_cards_on_the_record_add_up_the_way_grading_counts():
         pick("E", "F", "2026-01-31", "correct", "2026-01-29T10:00:00", "UFC 325 - Sydney"),
         pick("E", "F", "2026-02-01", "correct", "2026-01-30T10:00:00", "UFC 325 - Australia"),
         pick("G", "H", "2026-10-24", "pending", "2026-10-22T10:00:00"),
+        pick("I", "J", "2026-10-17", "void", "2026-10-16T10:00:00"),       # a no contest: tagged, never graded
+        pick("K", "L", "2026-11-07", "void", "2026-11-05T10:00:00"),       # a card with nothing graded: no row
     ]}
     rows = ax.by_event(history)
     assert [r["date"] for r in rows] == ["2026-10-17", "2026-02-01"]
-    assert rows[0] == {"date": "2026-10-17", "event": "E", "graded": 2, "correct": 2}
-    assert rows[1]["graded"] == 1
+    assert {k: rows[0][k] for k in ("date", "event", "graded", "correct", "void")} == \
+        {"date": "2026-10-17", "event": "E", "graded": 2, "correct": 2, "void": 1}
+    # Each bout once, with its result, for the Card tab's tags.
+    assert sorted((b["red"], b["result"]) for b in rows[0]["bouts"]) == [("A", "won"), ("C", "won"), ("I", "void")]
+    assert rows[1]["graded"] == 1 and len(rows[1]["bouts"]) == 1
     payload = ax.performance_payload(history)
     assert payload["track_record"]["by_event"] == rows
 

@@ -423,11 +423,92 @@ const DESK = (() => {
     return { show, restart(name) { started[name] = false; } };
   }
 
+  /* ------------------------------------------------------------- freshness */
+  // I1-12: a data file the service worker served from the phone's cache,
+  // because the network failed or hung, carries x-desk-saved (when it was
+  // fetched). fetched() returns that time - "" when unknown - or undefined
+  // for a fresh copy, and remembers each file's ETag / Last-Modified for
+  // the re-check below.
+  const seen = {};
+  let checkedAt = Date.now();
+  function fetched(url, res) {
+    const h = res && res.headers;
+    if (!h) return undefined;
+    const saved = h.get("x-desk-saved");
+    if (saved == null) seen[url] = { etag: h.get("etag"), lm: h.get("last-modified") };
+    checkedAt = Date.now();
+    return saved == null ? undefined : saved;
+  }
+  const clock = (iso) => {
+    const t = new Date(iso);
+    return Number.isFinite(t.getTime())
+      ? t.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  };
+  // The line under the header (MMA, Soccer, Multi; the NFL app has its own
+  // freshness bar): "No connection: this is the copy saved on this phone".
+  function savedBar(at) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    let bar = document.getElementById("desk-saved");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-saved";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+      bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) reload(); });
+    }
+    const when = at ? clock(at) : "";
+    bar.innerHTML = `<b>No connection: this is the copy saved on this phone${when ? `, fetched ${esc(when)}` : ""}.</b>
+      <button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>`;
+  }
+  // I1-13: back on screen after ten minutes or more, ask each data file
+  // loaded fresh whether it changed (a HEAD request, which the service worker
+  // lets through); only when one has, a notice offers the newer picks.
+  const RECHECK = 10 * 60 * 1000;
+  const due = (last, now) => now - last >= RECHECK;
+  async function recheck() {
+    if (document.hidden || !due(checkedAt, Date.now())) return;
+    checkedAt = Date.now();
+    for (const [url, was] of Object.entries(seen)) {
+      if (!was.etag && !was.lm) continue;
+      try {
+        const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+        if (!r.ok) continue;
+        const etag = r.headers.get("etag"), lm = r.headers.get("last-modified");
+        if ((was.etag && etag && etag !== was.etag) || (!was.etag && was.lm && lm && lm !== was.lm)) {
+          toast("Newer picks are in.", "Show", () => reload(), 0);
+          return;
+        }
+      } catch (e) { return; }
+    }
+  }
+  document.addEventListener("visibilitychange", () => { recheck(); });
+
+  // I1-18: "did betting this make money?" in one wording for every app.
+  // r: { roi, interval: [lo, hi], bets, record: "Backtest" | "Live record",
+  // period: "2020 onward" }. The verdict follows the range: zero inside it
+  // (or on its edge) is "not distinguishable from zero"; all of it below,
+  // "lost money"; all above, "above zero in this record", with the warning
+  // that one of many records can clear zero by luck.
+  function verdict(r) {
+    r = r || {};
+    const head = [r.record || "This record", r.period].filter(Boolean).join(", ");
+    if (r.bets === 0 || (r.bets == null && r.roi == null)) return `${head}: nothing settled yet.`;
+    const what = r.bets != null ? `${head}, ${Number(r.bets).toLocaleString()} bets` : head;
+    if (r.roi == null) return `${what}: return not measured.`;
+    const iv = r.interval;
+    if (!Array.isArray(iv) || iv[0] == null || iv[1] == null) return `${what}: range not measured, so no verdict.`;
+    if (iv[0] <= 0 && iv[1] >= 0) return `${what}: not distinguishable from zero.`;
+    if (iv[1] < 0) return `${what}: lost money.`;
+    return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
+  }
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict };
 })();
 // desk.js:end
 
@@ -472,6 +553,9 @@ async function load(name) {
   if (embedded && embedded[name]) return embedded[name];
   const res = await fetch(`data/${name}.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${name}.json — ${res.status}`);
+  // A copy the phone saved, served because the network failed or hung, says so.
+  const saved = DESK.fetched(`data/${name}.json`, res);
+  if (saved !== undefined) DESK.savedBar(saved);
   return res.json();
 }
 
@@ -1069,13 +1153,26 @@ function matchRow(m, d, ctx = {}) {
 // One legend for every chip and term, on the Method tab and in the
 // matches' "Reading the matches" fold. It defines words; it never copies a
 // measured number, which would go stale silently.
+// The band floors are the file's own (band_floors); LEGEND is filled from
+// them when the matches load, and says so when they are missing.
+const BAND_SLOT = "%%BANDS%%";
+const BAND_NAME = { STRONG: "Strong", SOLID: "Solid", LEAN: "Lean", "TOSS-UP": "Toss-up" };
+function bandFloors(floors) {
+  const f = Object.entries(floors || {}).filter(([, v]) => Number.isFinite(v)).sort((a, b) => b[1] - a[1]);
+  if (!f.length) return "this file carries no band floors.";
+  return f.map(([k, v], i) => {
+    const name = `<b>${esc(BAND_NAME[k] || k)}</b>`;
+    if (i === 0) return `${name} ${pct(v)} or more`;
+    return v > 0 ? `${name} ${pct(v)}-${pct(f[i - 1][1])}` : `${name} under ${pct(f[i - 1][1])}`;
+  }).join(", ") + ".";
+}
+const legendFor = (d) => LEGEND.replace(BAND_SLOT, bandFloors(d && d.band_floors));
 const LEGEND = `<dl class="gloss">
   <dt><b class="num">48%</b></dt><dd>The chance of each result - home win, draw, away win. Record says how each is built and how well it has done.</dd>
   <dt><span class="pickline"><span class="pick">${icon("check")}Arsenal<span class="odds num">−150</span></span></span></dt>
     <dd>The pick, the likeliest of the three results, and its price. −150 means stake 150 to win 100; +240 means stake 100 to win 240.</dd>
   <dt><span class="factline">Over 2.5 goals 58%</span></dt><dd>The chance of three or more goals in the match.</dd>
-  <dt><b>Band</b></dt><dd>How sure the pick is, by its chance: <b>Strong</b> 60% or more, <b>Solid</b> 50-60%, <b>Lean</b>
-    40-50%, <b>Toss-up</b> under 40%. Each is shown with how often picks that sure won when they were tested (Method).</dd>
+  <dt><b>Band</b></dt><dd>How sure the pick is, by its chance: ${BAND_SLOT} Each is shown with how often picks that sure won when they were tested (Method).</dd>
   <dt><b>Both score</b></dt><dd>The chance both clubs score. It, over 1.5 and 3.5 goals and the likeliest scores come from one set
     of score chances: the one that fits the pick and the over/under price, or the model's own where those are not both posted.</dd>
   <dt><span class="tag warn">Model only</span></dt><dd>No price was posted, so the chances are the model's alone.</dd>
@@ -1100,6 +1197,26 @@ const LEGEND = `<dl class="gloss">
 </dl>`;
 
 let MATCHES = null;
+// Tests set window.__YOURSOCCER_EAGER__ to draw the folded results at once.
+const EAGER = !!(typeof window !== "undefined" && window.__YOURSOCCER_EAGER__);
+let DONE_DRAW = null;
+// A match named in the address (?match=<id>, from a YourMulti leg; I1-14),
+// shown once above the picker, opened, whatever leagues are chosen - the
+// saved choice is left as it was. One no longer in the file says so.
+function linked(d, ctx) {
+  const id = new URLSearchParams(location.search).get("match");
+  if (!id) return "";
+  const m = (d.matches || []).find((x) => String(x.match_id) === id);
+  if (!m) return `<div class="note">The match you opened from YourMulti is no longer in this file.</div>`;
+  return `<div class="card linked"><div class="eyebrow">Opened from YourMulti</div>
+    <div class="matches">${matchRow(m, d, { ...ctx, named: true }).replace("<details class=\"match\"", "<details open class=\"match\"")}</div></div>`;
+}
+document.addEventListener("toggle", (e) => {
+  const f = e.target;
+  if (!f || !f.open || !f.matches || !f.matches("details[data-done]")) return;
+  const body = f.querySelector("[data-done-body]");
+  if (body && !body.childElementCount && DONE_DRAW) body.innerHTML = DONE_DRAW();
+}, true);
 // The header's second line: when the picks were made.
 function stamp() {
   const s = $("stamp");
@@ -1127,8 +1244,13 @@ function renderMatches(el, d) {
   const ctx = { w, named: kind !== "league" };
   const picks = matches.filter((m) => m.pick).length;
   const alone = matches.filter((m) => m.pick && !m.market && phase(m) === "upcoming").length;
+  // Finished matches leave their day for one folded card under the slate
+  // (I1-05): the tab opens on what can still be bet. Kicked-off matches stay.
+  // The finished cards are drawn only when the fold is opened.
+  const open = matches.filter((m) => phase(m) !== "final");
+  const done = matches.filter((m) => phase(m) === "final").reverse();
   const byDay = new Map();
-  for (const m of matches) {
+  for (const m of open) {
     const k = m.kickoff ? dayKey(m.kickoff) : NO_DATE;
     if (!byDay.has(k)) byDay.set(k, []);
     byDay.get(k).push(m);
@@ -1136,6 +1258,13 @@ function renderMatches(el, d) {
   const days = [...byDay.entries()].map(([day, list]) =>
     `<div class="day" data-day><div class="eyebrow sticky-head">${esc(day)}</div>
       <div class="matches">${list.map((m) => matchRow(m, d, ctx)).join("")}</div></div>`).join("");
+  const graded = done.filter((m) => m.pick && m.score);
+  const right = graded.filter((m) => m.correct).length;
+  DONE_DRAW = () => `<div class="matches">${done.map((m) => matchRow(m, d, ctx)).join("")}</div>`;
+  const doneCard = done.length ? `<div class="card results" id="results-so-far"><details class="cardfold" data-done>
+      <summary><div class="cf-head"><h2>Results so far · ${esc(done.length)}</h2>${icon("chevron")}</div>
+        <div class="take">${graded.length ? `${esc(right)} of ${esc(graded.length)} picks right` : "No pick graded yet"}. Newest first; tap to see each match.</div></summary>
+      <div class="cardfold-body" data-done-body>${EAGER ? DONE_DRAW() : ""}</div></details></div>` : "";
   // The picker, and within the top five its leagues side by side, by their
   // country's short name, in the engine's order, as before.
   const present = new Set(Object.keys(counts));
@@ -1186,13 +1315,16 @@ function renderMatches(el, d) {
         d.prices_at ? `prices fetched ${esc(localStamp(d.prices_at))}` : ""].filter(Boolean).join(" · ")}</div>
     </div>
     ${fold(d.caveats && d.caveats.model)}
+    ${linked(d, ctx)}
     ${pick}
-    ${matches.length ? `<div class="days">${days}</div>` : `<div class="empty">${empty} in the next ten days. The fixtures come from the free feeds as soon as they list them, and their prices on Tuesday and Friday afternoons (UK time).</div>`}
+    ${open.length ? `<div class="days">${days}</div>` : done.length ? `<div class="empty">Every match here has finished. The next round appears once the free feeds list it.</div>` : ""}
+    ${doneCard}
+    ${matches.length ? "" : `<div class="empty">${empty} in the next ten days. The fixtures come from the free feeds as soon as they list them, and their prices on Tuesday and Friday afternoons (UK time).</div>`}
     ${leagueNotes(kind === "league" ? codes : shownLeagues, w)}
     ${resultsCard}
     <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the matches.</b>
       ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
-      <div class="fold-body">${LEGEND}${notes}</div></details>`;
+      <div class="fold-body">${legendFor(d)}${notes}</div></details>`;
 }
 
 const BOOT = {
@@ -1386,8 +1518,12 @@ function renderRecord(d, md) {
   const g = kind === "group" ? choice.slice(2) : kind === "league" ? w.group[choice] : null;
   // Written since every league came in: groups and the pooled record.
   const split = !!(b.by_group || b.pooled);
-  const per = b.periods || { dev: [2006, 2015], confirm: [2016, 2025] };
-  const dev = `${per.dev[0]}-${per.dev[1]}`, conf = `${per.confirm[0]}-${per.confirm[1]}`;
+  // The two periods are the file's own; an older file without "periods"
+  // has them as its table keys ("2006-2015"), earliest first.
+  const keys = [...new Set(JSON.stringify(b).match(/"\d{4}-\d{4}"/g) || [])].map((k) => k.slice(1, -1)).sort();
+  const per = b.periods;
+  const dev = per ? `${per.dev[0]}-${per.dev[1]}` : keys[0] || "earlier period";
+  const conf = per ? `${per.confirm[0]}-${per.confirm[1]}` : keys[keys.length - 1] || "later period";
   const T = d.track_record || {};
   // The five's tables, as the tab has always shown them: the top five, or
   // everything in a file from before every league (which is the five).
@@ -1625,7 +1761,7 @@ function methodHtml(d = MATCHES, failed = false) {
   const count = many ? world(d).order.length : 5;
   return `
   <div class="hero"><div class="eyebrow">What this is</div><h1>How it works</h1></div>
-  <div class="card"><h2>Reading a pick</h2>${LEGEND}</div>
+  <div class="card"><h2>Reading a pick</h2>${legendFor(d)}</div>
   <div class="card"><h2>Three results, one pick</h2>
     <ul class="plain">
       <li><b>The model</b> - rates every club's attack and defence from its goals, shots on target and
@@ -1696,7 +1832,7 @@ DESK.init({
   icon: "icons/icon-192.png",
   siblings: [{ name: "YourMMA", href: "../../app/", blurb: "The MMA fight desk" },
     { name: "YourNFL", href: "../../nfl/app/", blurb: "The NFL pick desk" },
-    { name: "YourMulti", href: "../../parlays/app/", blurb: "Same-day parlays, 3-5x" }],
+    { name: "YourMulti", href: "../../parlays/app/", blurb: "Same-day parlays" }],
   stamp: () => (MATCHES && MATCHES.generated ? `Picks updated ${DESK.ago(MATCHES.generated)}` : "Fetch the latest picks"),
   onReload: () => location.reload(),
 });

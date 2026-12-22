@@ -417,11 +417,92 @@ const DESK = (() => {
     return { show, restart(name) { started[name] = false; } };
   }
 
+  /* ------------------------------------------------------------- freshness */
+  // I1-12: a data file the service worker served from the phone's cache,
+  // because the network failed or hung, carries x-desk-saved (when it was
+  // fetched). fetched() returns that time - "" when unknown - or undefined
+  // for a fresh copy, and remembers each file's ETag / Last-Modified for
+  // the re-check below.
+  const seen = {};
+  let checkedAt = Date.now();
+  function fetched(url, res) {
+    const h = res && res.headers;
+    if (!h) return undefined;
+    const saved = h.get("x-desk-saved");
+    if (saved == null) seen[url] = { etag: h.get("etag"), lm: h.get("last-modified") };
+    checkedAt = Date.now();
+    return saved == null ? undefined : saved;
+  }
+  const clock = (iso) => {
+    const t = new Date(iso);
+    return Number.isFinite(t.getTime())
+      ? t.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  };
+  // The line under the header (MMA, Soccer, Multi; the NFL app has its own
+  // freshness bar): "No connection: this is the copy saved on this phone".
+  function savedBar(at) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    let bar = document.getElementById("desk-saved");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-saved";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+      bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) reload(); });
+    }
+    const when = at ? clock(at) : "";
+    bar.innerHTML = `<b>No connection: this is the copy saved on this phone${when ? `, fetched ${esc(when)}` : ""}.</b>
+      <button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>`;
+  }
+  // I1-13: back on screen after ten minutes or more, ask each data file
+  // loaded fresh whether it changed (a HEAD request, which the service worker
+  // lets through); only when one has, a notice offers the newer picks.
+  const RECHECK = 10 * 60 * 1000;
+  const due = (last, now) => now - last >= RECHECK;
+  async function recheck() {
+    if (document.hidden || !due(checkedAt, Date.now())) return;
+    checkedAt = Date.now();
+    for (const [url, was] of Object.entries(seen)) {
+      if (!was.etag && !was.lm) continue;
+      try {
+        const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+        if (!r.ok) continue;
+        const etag = r.headers.get("etag"), lm = r.headers.get("last-modified");
+        if ((was.etag && etag && etag !== was.etag) || (!was.etag && was.lm && lm && lm !== was.lm)) {
+          toast("Newer picks are in.", "Show", () => reload(), 0);
+          return;
+        }
+      } catch (e) { return; }
+    }
+  }
+  document.addEventListener("visibilitychange", () => { recheck(); });
+
+  // I1-18: "did betting this make money?" in one wording for every app.
+  // r: { roi, interval: [lo, hi], bets, record: "Backtest" | "Live record",
+  // period: "2020 onward" }. The verdict follows the range: zero inside it
+  // (or on its edge) is "not distinguishable from zero"; all of it below,
+  // "lost money"; all above, "above zero in this record", with the warning
+  // that one of many records can clear zero by luck.
+  function verdict(r) {
+    r = r || {};
+    const head = [r.record || "This record", r.period].filter(Boolean).join(", ");
+    if (r.bets === 0 || (r.bets == null && r.roi == null)) return `${head}: nothing settled yet.`;
+    const what = r.bets != null ? `${head}, ${Number(r.bets).toLocaleString()} bets` : head;
+    if (r.roi == null) return `${what}: return not measured.`;
+    const iv = r.interval;
+    if (!Array.isArray(iv) || iv[0] == null || iv[1] == null) return `${what}: range not measured, so no verdict.`;
+    if (iv[0] <= 0 && iv[1] >= 0) return `${what}: not distinguishable from zero.`;
+    if (iv[1] < 0) return `${what}: lost money.`;
+    return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
+  }
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict };
 })();
 // desk.js:end
 
@@ -474,8 +555,8 @@ async function load(name) {
   const res = await fetch(`data/${name}.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${name}.json — ${res.status}`);
   // sw.js marks a saved copy it served because the network failed or hung.
-  const saved = res.headers && res.headers.get("x-desk-saved");
-  if (saved != null) OFFLINE = { at: saved || null };
+  const saved = DESK.fetched(`data/${name}.json`, res);
+  if (saved !== undefined) OFFLINE = { at: saved || null };
   return res.json();
 }
 
@@ -1770,6 +1851,18 @@ function wireMatches(el) {
     m.scrollIntoView({ block: "start", behavior: DESK.calm() ? "auto" : "smooth" });
   });
 }
+// A game named in the address (?game=<id>, from a YourMulti leg; I1-14):
+// opened, drawn and brought into view; one no longer in the week says so.
+function openGame(el, id) {
+  const m = [...el.querySelectorAll("details.match")].find((x) => x.getAttribute("data-game") === id);
+  if (!m) { DESK.toast("That game is not in this week's file."); return; }
+  const fold = m.closest("details.cardfold");
+  if (fold) fold.open = true;
+  m.open = true;
+  fillDetail(m);
+  m.scrollIntoView({ block: "start" });
+}
+
 function nameHeads(el) {
   for (const h of el.querySelectorAll("[data-head]")) {
     const day = h.closest("[data-day]");
@@ -1824,7 +1917,7 @@ function fresh(now = Date.now()) {
   if (!bar) return;
   const parts = [];
   const offline = OFFLINE || (typeof navigator !== "undefined" && navigator.onLine === false ? { at: null } : null);
-  if (offline) parts.push(`Offline - showing the copy saved ${offline.at ? localStamp(offline.at) : "earlier"}`);
+  if (offline) parts.push(`No connection: this is the copy saved on this phone${offline.at ? `, fetched ${localStamp(offline.at)}` : ""}`);
   if (WEEK && WEEK.generated) {
     const made = Date.parse(WEEK.generated);
     const since = (WEEK.games || []).filter((g) => g.status !== "final" && Date.parse(g.kickoff) > made && Date.parse(g.kickoff) <= now).length;
@@ -1833,7 +1926,9 @@ function fresh(now = Date.now()) {
       since ? ` · ${since} ${since === 1 ? "game" : "games"} kicked off since` : ""}`);
   }
   bar.hidden = !parts.length;
-  bar.innerHTML = parts.length ? `<b>${esc(parts.join(" · "))}</b> <span>Injuries, inactive lists and scores after that time are not in this file.</span>` : "";
+  bar.innerHTML = parts.length ? `<b>${esc(parts.join(" · "))}</b> <span>Injuries, inactive lists and scores after that time are not in this file.</span>${
+    offline ? `<button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>` : ""}` : "";
+  if (!bar.__wired) { bar.__wired = true; bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) refreshInPlace(); }); }
 }
 
 // Refresh in place (H1-07): the data again, the open game and the scroll
@@ -1945,6 +2040,8 @@ const BOOT = {
     wireMatches(el);
     markChanges(el, d);
     tick();
+    const want = new URLSearchParams(location.search).get("game");
+    if (want) openGame(el, want);
   },
 
   // Every player a bettor can back to score, for every game of the week,
@@ -2246,8 +2343,12 @@ function ring(share, colour = "var(--gain)") {
 
 function renderRecord(d) {
   const b = d.backtest || {};
-  const per = b.periods || { dev: [2006, 2015], confirm: [2016, 2025] };
-  const dev = `${per.dev[0]}-${per.dev[1]}`, conf = `${per.confirm[0]}-${per.confirm[1]}`;
+  // The two periods are the file's own; an older file without "periods"
+  // has them as its table keys ("2006-2015"), earliest first.
+  const keys = [...new Set(JSON.stringify(b).match(/"\d{4}-\d{4}"/g) || [])].map((k) => k.slice(1, -1)).sort();
+  const per = b.periods;
+  const dev = per ? `${per.dev[0]}-${per.dev[1]}` : keys[0] || "earlier period";
+  const conf = per ? `${per.confirm[0]}-${per.confirm[1]}` : keys[keys.length - 1] || "later period";
   const t = d.track_record || {};
   const W = b.winner || {};
   // The measured answer leads: how often the pick was right over a decade
@@ -2303,8 +2404,13 @@ function renderRecord(d) {
     `<tr><td class="n">${pct(Number(edge))}</td>${roiCell(r[dev])}${roiCell(r[conf])}</tr>`).join("");
   // The specialist cards fold to a title and what each found; the table is
   // one tap away. A takeaway whose inputs are missing is left out.
+  // The takeaway is worded from the table itself: "lost money at every
+  // edge" only when every later-period return is below zero.
+  const later = Object.values(v.edges || {}).map((r) => (r || {})[conf]).filter((x) => x && x.roi != null);
   const valueCard = DESK.cardFold("Betting the disagreements", v.enabled_at == null
-      ? "It lost money in the later period at every edge, so no game is ever labelled a bet."
+      ? (later.length && later.every((x) => x.roi < 0)
+        ? "It lost money in the later period at every edge, so no game is ever labelled a bet."
+        : "No edge made money in both periods, so no game is ever labelled a bet.")
       : `Profitable in both periods from a ${esc(pct(v.enabled_at))} edge.`,
     `<div class="scroll"><table><thead><tr><th class="n">Edge</th><th class="n">${esc(dev)}</th><th class="n">${esc(conf)}</th></tr></thead>
     <tbody>${vrows}</tbody></table></div>
@@ -2621,8 +2727,8 @@ DESK.init({
   name: "YourNFL",
   icon: "icons/icon-192.png",
   siblings: [{ name: "YourMMA", href: "../../app/", blurb: "The MMA fight desk" },
-    { name: "YourSoccer", href: "../../soccer/app/", blurb: "Europe's top five leagues" },
-    { name: "YourMulti", href: "../../parlays/app/", blurb: "Same-day parlays, 3-5x" }],
+    { name: "YourSoccer", href: "../../soccer/app/", blurb: "Soccer picks" },
+    { name: "YourMulti", href: "../../parlays/app/", blurb: "Same-day parlays" }],
   stamp: () => (WEEK && WEEK.generated ? `Picks updated ${DESK.ago(WEEK.generated)}` : "Fetch the latest picks"),
   onReload: () => refreshInPlace(),
 });
