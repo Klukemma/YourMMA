@@ -1,0 +1,112 @@
+{
+ "generated": "2026-12-22T17:02:52Z",
+ "z": 1.959964,
+ "judged": [
+  "2021-01-01",
+  "2026-12-22"
+ ],
+ "last_pfl_bout_on_file": "2026-08-22",
+ "bouts": 969,
+ "events": 93,
+ "mean_d": -0.05344368654174602,
+ "se": 0.01037203176297435,
+ "lo": -0.07377249540403227,
+ "hi": -0.03311487767945976,
+ "log_loss_model": 0.6397034940181993,
+ "log_loss_coin": 0.6931471805599453,
+ "accuracy_model": 0.6398348813209495,
+ "pass": true,
+ "elo": {
+  "mean_d": -0.039220592733246774,
+  "lo": -0.05170025202302913,
+  "hi": -0.02674093344346442,
+  "log_loss": 0.6539265878266985,
+  "accuracy": 0.6336429308565531
+ },
+ "model_minus_elo": {
+  "mean": -0.014223093808499248,
+  "lo": -0.024952444767076476,
+  "hi": -0.0034937428499220175
+ },
+ "by_year": [
+  {
+   "year": 2021,
+   "bouts": 94,
+   "log_loss": 0.6379408006233013,
+   "accuracy": 0.6595744680851063
+  },
+  {
+   "year": 2022,
+   "bouts": 107,
+   "log_loss": 0.6506524550398918,
+   "accuracy": 0.5887850467289719
+  },
+  {
+   "year": 2023,
+   "bouts": 147,
+   "log_loss": 0.5962217634608024,
+   "accuracy": 0.7006802721088435
+  },
+  {
+   "year": 2024,
+   "bouts": 203,
+   "log_loss": 0.6473690974391829,
+   "accuracy": 0.645320197044335
+  },
+  {
+   "year": 2025,
+   "bouts": 239,
+   "log_loss": 0.6516378621761078,
+   "accuracy": 0.6108786610878661
+  },
+  {
+   "year": 2026,
+   "bouts": 179,
+   "log_loss": 0.645164596015612,
+   "accuracy": 0.6424581005586593
+  }
+ ],
+ "calibration": [
+  {
+   "band": "50%-60%",
+   "bouts": 489,
+   "mean_chance": 0.5379763545725426,
+   "favourite_won": 0.5357873210633947
+  },
+  {
+   "band": "60%-70%",
+   "bouts": 303,
+   "mean_chance": 0.648122694488366,
+   "favourite_won": 0.7524752475247525
+  },
+  {
+   "band": "70%-80%",
+   "bouts": 132,
+   "mean_chance": 0.7416727594030006,
+   "favourite_won": 0.7424242424242424
+  },
+  {
+   "band": "80%-100%",
+   "bouts": 45,
+   "mean_chance": 0.8363399469100338,
+   "favourite_won": 0.7111111111111111
+  }
+ ],
+ "picks_65": {
+  "bouts": 313,
+  "won": 0.731629392971246
+ },
+ "unknown_fighter": {
+  "share": 0.3415892672858617,
+  "mean_d_new": -0.03914742582246801,
+  "mean_d_rest": -0.06086071208732756
+ },
+ "verdict": "PASS",
+ "seconds": 5.6,
+ "plan_sha256": "b0cea2fe883ec44c92067ca4296bddbd51a5ff0db5ca2d5ea12e9ae9a638c652",
+ "plan_registered_at": "2026-12-22T17:02:33Z",
+ "inputs": {
+  "world_bouts": "292de76b0892584a5bb0899a1fc72fac3e2ce6abef7715baa7de189a9ba33b23"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-22, before this file computed any\nscore of any prediction on a PFL bout taken alone.\n\n  The question. The owner asked for PFL predictions beside the UFC's. The\n  UFC model reads UFCStats (strikes, takedowns, control), which exists for\n  no other promotion. What exists for PFL fighters is their results - who\n  beat whom, how, when - in every promotion on Wikipedia's event pages\n  (engine/data/world_bouts.csv.gz). world_model.py is the model built on\n  them: an Elo rating plus record features, a logistic regression fitted\n  walk-forward by year. Does it pick PFL bouts better than a coin?\n\n  What was seen before. world_model --evaluate reports all non-UFC bouts\n  pooled (12,598 bouts, log loss 0.664 against the coin's 0.693, accuracy\n  58.7%) - PFL bouts are among them, never scored apart. Nothing below was\n  tuned: the model, its features and its fitting are world_model's as they\n  stand at registration.\n\n  The predictions. world_model.load() -> results_only() (bouts from event\n  and results pages only: fighters' own record tables leak the future) ->\n  build() -> walk_forward() (each year from a model fitted on the years\n  before it; first year 2012, at least 2000 training rows). Columns used:\n  p_model (the model's chance that fighter \"a\" wins), p_elo (Elo's), y.\n\n  The rows. Decided bouts (a winner; draws and no contests give no row) of\n  PFL events: events whose rows in world_bouts.csv.gz carry the promotion\n  \"Professional Fighters League\". JUDGED: dated 2021-01-01 to 2026-12-22.\n  DEV: 2018-2019 (the dry run's power estimate reads these and nothing\n  later). 2017 and 2020 (no PFL season) are not used. The file's PFL bouts\n  end on 2026-08-22: later 2026 events are not yet harvested and are not\n  judged.\n\n  The measure. Per bout d = log loss of p_model minus ln 2 (the coin's).\n  Mean d over the judged bouts, its standard error clustered by event -\n  its name and date together, since names repeat across seasons (\"PFL 1\")\n  - with the G/(G-1) correction.\n\n  The rule. PASS only if the judged mean d has a two-sided 95% interval\n  (z = 1.959964, event-clustered) entirely below 0.\n\n  What ships either way (the app's text is built from the result file):\n    PASS  the PFL card shows the model's chance and pick for each bout,\n          with this file's record beside it (bouts, accuracy, log loss\n          against the coin's, its interval), and says it was never\n          measured against betting prices: there is no PFL price history\n          on file.\n    FAIL  the PFL card shows each bout with both fighters' records and\n          ratings, no chance and no pick, and says the results model did\n          not beat a coin on PFL bouts.\n\n  Secondary, reported and never a reason to pass: Elo alone's d; the\n  model minus Elo per bout (clustered interval); accuracy of each; by\n  year; calibration in bands of the favourite's chance (50-60, 60-70,\n  70-80, 80+), the favourite's win rate and count in each; the picks at\n  65% or more; the share of judged bouts where a fighter has no earlier\n  bout in the file (exp_min = 0) and d on those bouts and the rest.\n\n  Smallest detectable effect (G1-03: from --dry-run, which reads the\n  DEV bouts' outcomes and no judged one. The DEV bouts' per-bout d gives\n  the standard deviation and the design effect of clustering by event;\n  scaled to the judged span's bout and event counts (counted without\n  outcomes), the predicted standard error and, at 80% power (z 0.841621)\n  and the two-sided z, the smallest detectable mean d):\n    0.0230 log loss per bout (predicted SE 0.0082), on 969 judged bouts\n    in 93 events; DEV: 215 bouts in 21 events, d's SD 0.315, design\n    effect 0.66.\n  For scale: 0.023 is about the gap between a coin and a model whose\n  favourites are rightly priced near 60% each; the pooled non-UFC figure\n  above is 0.029. A fail smaller than this is not evidence that the model\n  knows nothing about PFL fights.\n  The kind \"PFL log loss vs coin\" has fewer than 3 past effects\n  (scripts/registered/registry.json): no yardstick to compare with.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input file are hashed into pfl_results_test_plan.sha256 at registration,\n  and main() refuses to run if either has moved.\n\n"
+}

@@ -81,6 +81,21 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in pfl_results_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Run once, 2026-12-22 (plan sha256 b0cea2fe883e, registered at c6bf014).
+  Result in pfl_results_test.json. PASS.
+    969 judged PFL bouts in 93 events (2021-01 to 2026-08-22, the last
+    PFL bout on file). Log loss 0.640 against the coin's 0.693: mean d
+    -0.053, interval -0.074 to -0.033. Accuracy 64.0%.
+  Secondary: Elo alone 0.654 (accuracy 63.4%); the model beat it by 0.014
+  per bout (-0.025 to -0.003). Every year 2021-2026 under the coin (0.596
+  to 0.652). Favourites at 65% or more won 73.2% of 313 bouts. By band:
+  50-60% priced 0.54, won 0.54 (489); 60-70% priced 0.65, won 0.75 (303);
+  70-80% priced 0.74, won 0.74 (132); 80%+ priced 0.84, won 0.71 (45). A
+  third of judged bouts had a fighter with no earlier bout on file; d was
+  -0.039 on those and -0.061 on the rest.
+  What ships, as the plan says: the PFL card's chances and picks with this
+  record beside them, and that it was never measured against prices.
+
     python engine/experiments/pfl_results_test.py [--dry-run | --register]
 """
 import argparse
