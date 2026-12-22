@@ -24,5 +24,8 @@ READS = {
     # read is a feed the predict run cannot read either - a guard on what the
     # runs write, not a stored result.
     "soccer/engine/tests/fixtures/feeds/*": "the feeds' recorded answers, read as the parsers' input",
+    # test_soccer_data's snapshot check: one file per league and season, and
+    # the archive loads with unique match ids - what the sync must write.
+    "soccer/data/matches/*": "the match archive, read for its layout and unique ids: a guard on what the sync writes",
 }
 data_reads.install(globals(), ".github/workflows/soccer.yml", READS)
