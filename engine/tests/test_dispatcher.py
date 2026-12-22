@@ -164,3 +164,13 @@ def test_fight_week_gets_a_daily_card_check_and_no_other_week_does():
     assert dp.ufc_check_targets(card, datetime(2027, 1, 10, 9, tzinfo=timezone.utc)) == []
     assert [t["at"].day for t in dp.ufc_check_targets(card, datetime(2027, 1, 25, 9, tzinfo=timezone.utc))] == [25]
     assert dp.ufc_check_targets({"event": {}}, now) == []
+
+
+def test_the_pfl_card_runs_once_a_day_at_its_hour():
+    now = datetime(2027, 1, 10, 9, tzinfo=timezone.utc)
+    got = dp.pfl_targets(now)
+    assert [t["at"] for t in got] == [datetime(2027, 1, 10, dp.PFL_HOUR, tzinfo=timezone.utc),
+                                      datetime(2027, 1, 11, dp.PFL_HOUR, tzinfo=timezone.utc)]
+    assert dp.inputs_for(got[0], None) == {"mode": "pfl"}
+    late = dp.pfl_targets(datetime(2027, 1, 10, dp.PFL_HOUR + 2, tzinfo=timezone.utc))
+    assert [t["at"].day for t in late] == [11]

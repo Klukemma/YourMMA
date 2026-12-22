@@ -418,6 +418,35 @@ def contender_report(world):
     return 0
 
 
+def pair_features(fa, fb):
+    """One row of FEATURES for fighter a against b, from State.features()."""
+    return {"elo_diff": (fa["elo"] - fb["elo"]) / 100.0,
+            "exp_diff": fa["exp"] - fb["exp"],
+            "exp_min": min(fa["exp"], fb["exp"]),
+            "winrate_diff": fa["winrate"] - fb["winrate"],
+            "finish_diff": fa["finish"] - fb["finish"],
+            "ko_loss_diff": fa["ko_loss"] - fb["ko_loss"],
+            "streak_diff": fa["streak"] - fb["streak"],
+            "layoff_diff": fa["layoff"] - fb["layoff"],
+            "beaten_diff": (fa["beaten"] - fb["beaten"]) / 100.0}
+
+
+def fit_live(rows):
+    """The model fitted on every decided bout on file - the live analogue
+    of walk_forward's yearly fits."""
+    from sklearn.linear_model import LogisticRegression
+    return LogisticRegression(C=1.0, max_iter=1000).fit(rows[FEATURES], rows["y"])
+
+
+def chance(model, states, a, b, when):
+    """P(a beats b) on `when`, from both fighters' states as of now; a name
+    never seen on file starts as a new fighter (State())."""
+    fa = (states[a] if a in states else State()).features(when)
+    fb = (states[b] if b in states else State()).features(when)
+    x = pd.DataFrame([pair_features(fa, fb)])
+    return float(model.predict_proba(x[FEATURES])[0, 1])
+
+
 def _age_diff(births, a, b):
     if not births or a not in births or b not in births:
         return 0.0
@@ -483,23 +512,10 @@ def main(argv=None):
         return contender_report(frame)
     rows, states = build(frame)
     if args.predict:
-        from sklearn.linear_model import LogisticRegression
-        model = LogisticRegression(C=1.0, max_iter=1000).fit(rows[FEATURES],
-                                                             rows["y"])
+        model = fit_live(rows)
         today = pd.Timestamp.today().normalize()
         a, b = (norm_name(n) for n in args.predict)
-        fa, fb = states[a].features(today), states[b].features(today)
-        x = pd.DataFrame([{
-            "elo_diff": (fa["elo"] - fb["elo"]) / 100.0,
-            "exp_diff": fa["exp"] - fb["exp"],
-            "exp_min": min(fa["exp"], fb["exp"]),
-            "winrate_diff": fa["winrate"] - fb["winrate"],
-            "finish_diff": fa["finish"] - fb["finish"],
-            "ko_loss_diff": fa["ko_loss"] - fb["ko_loss"],
-            "streak_diff": fa["streak"] - fb["streak"],
-            "layoff_diff": fa["layoff"] - fb["layoff"],
-            "beaten_diff": (fa["beaten"] - fb["beaten"]) / 100.0}])
-        p = float(model.predict_proba(x[FEATURES])[0, 1])
+        p = chance(model, states, a, b, today)
         for name, s in ((args.predict[0], states[a]), (args.predict[1], states[b])):
             print(f"  {name:<28} elo {s.elo:7.1f}  bouts {s.bouts:3d}  "
                   f"wins {s.wins:3d}")
