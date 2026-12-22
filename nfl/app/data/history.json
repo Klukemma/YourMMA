@@ -1,0 +1,6863 @@
+{
+ "basis": "picks logged before kickoff (prediction_history.json); the backtest is the 2016-2025 walk-forward the Record tab reports",
+ "generated": "2026-12-22T16:50:42Z",
+ "schema": 1,
+ "score_miss": {
+  "games": 142,
+  "market_margin": 9.200704,
+  "market_margin_games": 142,
+  "market_total": 10.260563,
+  "market_total_games": 142,
+  "model_margin": 9.44979,
+  "model_total": 10.688005
+ },
+ "split": {
+  "halves": {
+   "A": [
+    2016,
+    2020
+   ],
+   "B": [
+    2021,
+    2025
+   ]
+  },
+  "kinds": {
+   "spread": {
+    "hi": 0.300715,
+    "lo": -0.394913,
+    "r": -0.0536,
+    "word": "did not repeat"
+   },
+   "total": {
+    "hi": 0.576853,
+    "lo": -0.070063,
+    "r": 0.285608,
+    "word": "did not repeat"
+   },
+   "winner": {
+    "hi": 0.527753,
+    "lo": -0.139963,
+    "r": 0.219441,
+    "word": "did not repeat"
+   }
+  },
+  "registered_at": "2026-12-22T16:48:28Z",
+  "sentence": "A team's record in 2016-2020 did not predict its record in 2021-2025 on totals, winners or the spread (totals r +0.29, interval -0.07 to +0.58; winners r +0.22, interval -0.14 to +0.53; the spread r -0.05, interval -0.39 to +0.30; registered test N2-01). Read a team's record here as history, not as a reason to back its games."
+ },
+ "teams": {
+  "ARI": {
+   "backtest": {
+    "spread": [
+     83,
+     162
+    ],
+    "total": [
+     86,
+     165
+    ],
+    "winner": [
+     102,
+     164
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     2,
+     0
+    ],
+    "spread": [
+     5,
+     9
+    ],
+    "total": [
+     7,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "ATL": {
+   "backtest": {
+    "spread": [
+     80,
+     168
+    ],
+    "total": [
+     82,
+     170
+    ],
+    "winner": [
+     104,
+     170
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     7,
+     9
+    ]
+   }
+  },
+  "BAL": {
+   "backtest": {
+    "spread": [
+     81,
+     171
+    ],
+    "total": [
+     81,
+     173
+    ],
+    "winner": [
+     115,
+     174
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     6,
+     2,
+     0
+    ],
+    "spread": [
+     4,
+     8
+    ],
+    "total": [
+     5,
+     8
+    ],
+    "winner": [
+     5,
+     8
+    ]
+   }
+  },
+  "BUF": {
+   "backtest": {
+    "spread": [
+     81,
+     174
+    ],
+    "total": [
+     92,
+     177
+    ],
+    "winner": [
+     125,
+     180
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     5,
+     8
+    ],
+    "total": [
+     3,
+     9
+    ],
+    "winner": [
+     8,
+     9
+    ]
+   }
+  },
+  "CAR": {
+   "backtest": {
+    "spread": [
+     82,
+     163
+    ],
+    "total": [
+     81,
+     166
+    ],
+    "winner": [
+     95,
+     167
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     3,
+     0
+    ],
+    "spread": [
+     4,
+     10
+    ],
+    "total": [
+     4,
+     10
+    ],
+    "winner": [
+     6,
+     10
+    ]
+   }
+  },
+  "CHI": {
+   "backtest": {
+    "spread": [
+     80,
+     159
+    ],
+    "total": [
+     84,
+     169
+    ],
+    "winner": [
+     119,
+     169
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     2,
+     0
+    ],
+    "spread": [
+     3,
+     9
+    ],
+    "total": [
+     2,
+     9
+    ],
+    "winner": [
+     8,
+     9
+    ]
+   }
+  },
+  "CIN": {
+   "backtest": {
+    "spread": [
+     76,
+     168
+    ],
+    "total": [
+     80,
+     167
+    ],
+    "winner": [
+     117,
+     169
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     5,
+     4,
+     0
+    ],
+    "spread": [
+     5,
+     9
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     5,
+     9
+    ]
+   }
+  },
+  "CLE": {
+   "backtest": {
+    "spread": [
+     88,
+     165
+    ],
+    "total": [
+     82,
+     165
+    ],
+    "winner": [
+     120,
+     167
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     5,
+     9
+    ],
+    "total": [
+     3,
+     9
+    ],
+    "winner": [
+     5,
+     9
+    ]
+   }
+  },
+  "DAL": {
+   "backtest": {
+    "spread": [
+     85,
+     169
+    ],
+    "total": [
+     89,
+     171
+    ],
+    "winner": [
+     107,
+     171
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     6,
+     3,
+     0
+    ],
+    "spread": [
+     6,
+     9
+    ],
+    "total": [
+     6,
+     9
+    ],
+    "winner": [
+     7,
+     9
+    ]
+   }
+  },
+  "DEN": {
+   "backtest": {
+    "spread": [
+     92,
+     165
+    ],
+    "total": [
+     75,
+     167
+    ],
+    "winner": [
+     106,
+     168
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     1,
+     0
+    ],
+    "spread": [
+     4,
+     8
+    ],
+    "total": [
+     6,
+     8
+    ],
+    "winner": [
+     6,
+     8
+    ]
+   }
+  },
+  "DET": {
+   "backtest": {
+    "spread": [
+     76,
+     167
+    ],
+    "total": [
+     89,
+     168
+    ],
+    "winner": [
+     118,
+     168
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     3,
+     9
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     8,
+     9
+    ]
+   }
+  },
+  "GB": {
+   "backtest": {
+    "spread": [
+     92,
+     174
+    ],
+    "total": [
+     98,
+     176
+    ],
+    "winner": [
+     115,
+     175
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     3,
+     6,
+     0
+    ],
+    "spread": [
+     6,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     7,
+     9
+    ]
+   }
+  },
+  "HOU": {
+   "backtest": {
+    "spread": [
+     92,
+     171
+    ],
+    "total": [
+     82,
+     174
+    ],
+    "winner": [
+     124,
+     175
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     4,
+     0
+    ],
+    "spread": [
+     6,
+     8
+    ],
+    "total": [
+     4,
+     8
+    ],
+    "winner": [
+     3,
+     8
+    ]
+   }
+  },
+  "IND": {
+   "backtest": {
+    "spread": [
+     84,
+     164
+    ],
+    "total": [
+     87,
+     168
+    ],
+    "winner": [
+     117,
+     167
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "JAX": {
+   "backtest": {
+    "spread": [
+     94,
+     168
+    ],
+    "total": [
+     85,
+     170
+    ],
+    "winner": [
+     110,
+     171
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     4,
+     0
+    ],
+    "spread": [
+     4,
+     8
+    ],
+    "total": [
+     3,
+     8
+    ],
+    "winner": [
+     6,
+     8
+    ]
+   }
+  },
+  "KC": {
+   "backtest": {
+    "spread": [
+     95,
+     183
+    ],
+    "total": [
+     90,
+     186
+    ],
+    "winner": [
+     128,
+     188
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     5,
+     5,
+     0
+    ],
+    "spread": [
+     6,
+     9
+    ],
+    "total": [
+     4,
+     10
+    ],
+    "winner": [
+     7,
+     10
+    ]
+   }
+  },
+  "LA": {
+   "backtest": {
+    "spread": [
+     87,
+     176
+    ],
+    "total": [
+     98,
+     181
+    ],
+    "winner": [
+     130,
+     181
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     3,
+     6,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     8,
+     9
+    ]
+   }
+  },
+  "LAC": {
+   "backtest": {
+    "spread": [
+     77,
+     164
+    ],
+    "total": [
+     81,
+     169
+    ],
+    "winner": [
+     108,
+     170
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     6,
+     3,
+     0
+    ],
+    "spread": [
+     5,
+     8
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "LV": {
+   "backtest": {
+    "spread": [
+     79,
+     163
+    ],
+    "total": [
+     71,
+     165
+    ],
+    "winner": [
+     111,
+     167
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     2,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "MIA": {
+   "backtest": {
+    "spread": [
+     78,
+     164
+    ],
+    "total": [
+     83,
+     168
+    ],
+    "winner": [
+     116,
+     168
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     5,
+     4,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     6,
+     9
+    ],
+    "winner": [
+     8,
+     9
+    ]
+   }
+  },
+  "MIN": {
+   "backtest": {
+    "spread": [
+     70,
+     165
+    ],
+    "total": [
+     86,
+     169
+    ],
+    "winner": [
+     115,
+     170
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     3,
+     6,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     3,
+     9
+    ],
+    "winner": [
+     7,
+     9
+    ]
+   }
+  },
+  "NE": {
+   "backtest": {
+    "spread": [
+     88,
+     176
+    ],
+    "total": [
+     84,
+     179
+    ],
+    "winner": [
+     130,
+     180
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     2,
+     0
+    ],
+    "spread": [
+     2,
+     9
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "NO": {
+   "backtest": {
+    "spread": [
+     76,
+     170
+    ],
+    "total": [
+     80,
+     171
+    ],
+    "winner": [
+     114,
+     172
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     5,
+     4,
+     0
+    ],
+    "spread": [
+     5,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     7,
+     9
+    ]
+   }
+  },
+  "NYG": {
+   "backtest": {
+    "spread": [
+     76,
+     165
+    ],
+    "total": [
+     95,
+     166
+    ],
+    "winner": [
+     118,
+     167
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     6,
+     3,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     5,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "NYJ": {
+   "backtest": {
+    "spread": [
+     82,
+     162
+    ],
+    "total": [
+     87,
+     165
+    ],
+    "winner": [
+     111,
+     165
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     6,
+     3,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     6,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "PHI": {
+   "backtest": {
+    "spread": [
+     87,
+     178
+    ],
+    "total": [
+     95,
+     181
+    ],
+    "winner": [
+     119,
+     180
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     6,
+     9
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     5,
+     9
+    ]
+   }
+  },
+  "PIT": {
+   "backtest": {
+    "spread": [
+     93,
+     171
+    ],
+    "total": [
+     87,
+     172
+    ],
+    "winner": [
+     101,
+     172
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     2,
+     6,
+     0
+    ],
+    "spread": [
+     3,
+     8
+    ],
+    "total": [
+     1,
+     8
+    ],
+    "winner": [
+     5,
+     8
+    ]
+   }
+  },
+  "SEA": {
+   "backtest": {
+    "spread": [
+     88,
+     169
+    ],
+    "total": [
+     103,
+     173
+    ],
+    "winner": [
+     116,
+     174
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     3,
+     5,
+     0
+    ],
+    "spread": [
+     4,
+     8
+    ],
+    "total": [
+     3,
+     8
+    ],
+    "winner": [
+     6,
+     8
+    ]
+   }
+  },
+  "SF": {
+   "backtest": {
+    "spread": [
+     85,
+     177
+    ],
+    "total": [
+     95,
+     174
+    ],
+    "winner": [
+     118,
+     179
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     4,
+     5,
+     0
+    ],
+    "spread": [
+     2,
+     8
+    ],
+    "total": [
+     2,
+     9
+    ],
+    "winner": [
+     7,
+     9
+    ]
+   }
+  },
+  "TB": {
+   "backtest": {
+    "spread": [
+     82,
+     169
+    ],
+    "total": [
+     84,
+     174
+    ],
+    "winner": [
+     112,
+     175
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     7,
+     2,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     5,
+     9
+    ]
+   }
+  },
+  "TEN": {
+   "backtest": {
+    "spread": [
+     88,
+     166
+    ],
+    "total": [
+     71,
+     170
+    ],
+    "winner": [
+     107,
+     172
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     8,
+     1,
+     0
+    ],
+    "spread": [
+     4,
+     9
+    ],
+    "total": [
+     4,
+     9
+    ],
+    "winner": [
+     6,
+     9
+    ]
+   }
+  },
+  "WAS": {
+   "backtest": {
+    "spread": [
+     89,
+     166
+    ],
+    "total": [
+     81,
+     167
+    ],
+    "winner": [
+     108,
+     167
+    ]
+   },
+   "live": {
+    "over_under_push": [
+     3,
+     6,
+     0
+    ],
+    "spread": [
+     3,
+     9
+    ],
+    "total": [
+     7,
+     9
+    ],
+    "winner": [
+     4,
+     9
+    ]
+   }
+  }
+ },
+ "weeks": [
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "HOU",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_HOU_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-12-25T01:15:00Z",
+     "market_spread": -8.0,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 24.20948,
+      "home": 18.317055
+     },
+     "model_spread": -5.892425,
+     "model_total": 42.526535,
+     "pick": "HOU",
+     "pick_prob": 0.772149,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 2.107575,
+      "line": 8.0,
+      "team": "PHI"
+     },
+     "tier": "STRONG",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 3.026535,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "GB",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_GB_CHI",
+     "game_type": "REG",
+     "home": "CHI",
+     "kickoff": "2026-12-25T18:00:00Z",
+     "market_spread": 4.5,
+     "market_total": 49.5,
+     "model_score": {
+      "away": 23.935605,
+      "home": 25.546979
+     },
+     "model_spread": 1.611374,
+     "model_total": 49.482584,
+     "pick": "CHI",
+     "pick_prob": 0.653739,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 2.888626,
+      "line": 4.5,
+      "team": "GB"
+     },
+     "tier": "SOLID",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.017416,
+      "line": 49.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "BUF",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_BUF_DEN",
+     "game_type": "REG",
+     "home": "DEN",
+     "kickoff": "2026-12-25T21:30:00Z",
+     "market_spread": -3.0,
+     "market_total": 48.5,
+     "model_score": {
+      "away": 25.834218,
+      "home": 23.481924
+     },
+     "model_spread": -2.352294,
+     "model_total": 49.316141,
+     "pick": "BUF",
+     "pick_prob": 0.613155,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 0.647706,
+      "line": 3.0,
+      "team": "DEN"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.816141,
+      "line": 48.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LA",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_LA_SEA",
+     "game_type": "REG",
+     "home": "SEA",
+     "kickoff": "2026-12-26T01:15:00Z",
+     "market_spread": 5.0,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 19.707692,
+      "home": 23.772158
+     },
+     "model_spread": 4.064466,
+     "model_total": 43.479851,
+     "pick": "SEA",
+     "pick_prob": 0.663603,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 0.935534,
+      "line": 5.0,
+      "team": "LA"
+     },
+     "tier": "SOLID",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 2.979851,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CIN",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_CIN_IND",
+     "game_type": "REG",
+     "home": "IND",
+     "kickoff": "2026-12-26T21:30:00Z",
+     "market_spread": -7.5,
+     "market_total": 51.5,
+     "model_score": {
+      "away": 26.348994,
+      "home": 23.030432
+     },
+     "model_spread": -3.318562,
+     "model_total": 49.379427,
+     "pick": "CIN",
+     "pick_prob": 0.767202,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 4.181438,
+      "line": 7.5,
+      "team": "IND"
+     },
+     "tier": "STRONG",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 2.120573,
+      "line": 51.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "WAS",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_WAS_MIN",
+     "game_type": "REG",
+     "home": "MIN",
+     "kickoff": "2026-12-27T01:00:00Z",
+     "market_spread": 6.5,
+     "market_total": 43.0,
+     "model_score": {
+      "away": 18.845955,
+      "home": 25.895822
+     },
+     "model_spread": 7.049867,
+     "model_total": 44.741776,
+     "pick": "MIN",
+     "pick_prob": 0.714446,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 0.549867,
+      "line": -6.5,
+      "team": "MIN"
+     },
+     "tier": "SOLID",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 1.741776,
+      "line": 43.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "ARI",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_ARI_NO",
+     "game_type": "REG",
+     "home": "NO",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "market_spread": 3.5,
+     "market_total": 44.0,
+     "model_score": {
+      "away": 19.234209,
+      "home": 26.220616
+     },
+     "model_spread": 6.986406,
+     "model_total": 45.454825,
+     "pick": "NO",
+     "pick_prob": 0.615459,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 3.486406,
+      "line": -3.5,
+      "team": "NO"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 1.454825,
+      "line": 44.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CAR",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_CAR_PIT",
+     "game_type": "REG",
+     "home": "PIT",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "market_spread": 1.5,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 22.216883,
+      "home": 21.736029
+     },
+     "model_spread": -0.480853,
+     "model_total": 43.952912,
+     "pick": "PIT",
+     "pick_prob": 0.536515,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 1.980853,
+      "line": 1.5,
+      "team": "CAR"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 1.452912,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CLE",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_CLE_BAL",
+     "game_type": "REG",
+     "home": "BAL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "market_spread": 1.5,
+     "market_total": 42.0,
+     "model_score": {
+      "away": 19.970949,
+      "home": 21.42865
+     },
+     "model_spread": 1.4577,
+     "model_total": 41.399599,
+     "pick": "BAL",
+     "pick_prob": 0.537865,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 0.0423,
+      "line": 1.5,
+      "team": "CLE"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.600401,
+      "line": 42.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "LAC",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_LAC_MIA",
+     "game_type": "REG",
+     "home": "MIA",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "market_spread": -3.5,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 21.276783,
+      "home": 19.220854
+     },
+     "model_spread": -2.055929,
+     "model_total": 40.497637,
+     "pick": "LAC",
+     "pick_prob": 0.637094,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 1.444071,
+      "line": 3.5,
+      "team": "MIA"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 2.002363,
+      "line": 42.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NE",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_NE_NYJ",
+     "game_type": "REG",
+     "home": "NYJ",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "market_spread": 2.5,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 21.781021,
+      "home": 20.167485
+     },
+     "model_spread": -1.613536,
+     "model_total": 41.948506,
+     "pick": "NYJ",
+     "pick_prob": 0.5649,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 4.113536,
+      "line": 2.5,
+      "team": "NE"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.448506,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TB",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_TB_ATL",
+     "game_type": "REG",
+     "home": "ATL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "market_spread": -3.5,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 22.921379,
+      "home": 22.361482
+     },
+     "model_spread": -0.559897,
+     "model_total": 45.282861,
+     "pick": "TB",
+     "pick_prob": 0.634273,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 2.940103,
+      "line": 3.5,
+      "team": "ATL"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 2.782861,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TEN",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_TEN_LV",
+     "game_type": "REG",
+     "home": "LV",
+     "kickoff": "2026-12-27T21:05:00Z",
+     "market_spread": 2.5,
+     "market_total": 49.5,
+     "model_score": {
+      "away": 23.738649,
+      "home": 26.301531
+     },
+     "model_spread": 2.562882,
+     "model_total": 50.040179,
+     "pick": "LV",
+     "pick_prob": 0.575605,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 0.062882,
+      "line": -2.5,
+      "team": "LV"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.540179,
+      "line": 49.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "SF",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_SF_KC",
+     "game_type": "REG",
+     "home": "KC",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "market_spread": -2.5,
+     "market_total": 48.5,
+     "model_score": {
+      "away": 25.993558,
+      "home": 22.455599
+     },
+     "model_spread": -3.53796,
+     "model_total": 48.449157,
+     "pick": "SF",
+     "pick_prob": 0.599041,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 1.03796,
+      "line": -2.5,
+      "team": "SF"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.050843,
+      "line": 48.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "JAX",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_JAX_DAL",
+     "game_type": "REG",
+     "home": "DAL",
+     "kickoff": "2026-12-28T01:20:00Z",
+     "market_spread": -3.5,
+     "market_total": 55.0,
+     "model_score": {
+      "away": 29.0132,
+      "home": 24.655297
+     },
+     "model_spread": -4.357902,
+     "model_total": 53.668497,
+     "pick": "JAX",
+     "pick_prob": 0.637871,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 0.857902,
+      "line": -3.5,
+      "team": "JAX"
+     },
+     "tier": "LEAN",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 1.331503,
+      "line": 55.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NYG",
+     "correct": null,
+     "final": null,
+     "game_id": "2026_16_NYG_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-12-29T01:15:00Z",
+     "market_spread": 6.5,
+     "market_total": 49.5,
+     "model_score": {
+      "away": 20.52118,
+      "home": 29.425419
+     },
+     "model_spread": 8.904239,
+     "model_total": 49.946599,
+     "pick": "DET",
+     "pick_prob": 0.718425,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 2.404239,
+      "line": -6.5,
+      "team": "DET"
+     },
+     "tier": "SOLID",
+     "total_correct": null,
+     "total_pick": {
+      "edge": 0.446599,
+      "line": 49.5,
+      "side": "OVER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    0,
+    0
+   ],
+   "total": [
+    0,
+    0
+   ],
+   "week": 16,
+   "winner": [
+    0,
+    0
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "SF",
+     "correct": true,
+     "final": {
+      "away": 31,
+      "home": 21
+     },
+     "game_id": "2026_15_SF_LAC",
+     "game_type": "REG",
+     "home": "LAC",
+     "kickoff": "2026-12-18T01:15:00Z",
+     "market_spread": -10.0,
+     "market_total": 51.0,
+     "model_score": {
+      "away": 30.983586,
+      "home": 19.680684
+     },
+     "model_spread": -11.302902,
+     "model_total": 50.66427,
+     "pick": "SF",
+     "pick_prob": 0.82953,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 1.302902,
+      "line": -10.0,
+      "team": "SF"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.33573,
+      "line": 51.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "SEA",
+     "correct": true,
+     "final": {
+      "away": 25,
+      "home": 17
+     },
+     "game_id": "2026_15_SEA_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-12-19T22:00:00Z",
+     "market_spread": -11.5,
+     "market_total": 39.0,
+     "model_score": {
+      "away": 25.174592,
+      "home": 16.371599
+     },
+     "model_spread": -8.802994,
+     "model_total": 41.546191,
+     "pick": "SEA",
+     "pick_prob": 0.852298,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.697006,
+      "line": 11.5,
+      "team": "PHI"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.546191,
+      "line": 39.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CHI",
+     "correct": true,
+     "final": {
+      "away": 28,
+      "home": 34
+     },
+     "game_id": "2026_15_CHI_BUF",
+     "game_type": "REG",
+     "home": "BUF",
+     "kickoff": "2026-12-20T01:20:00Z",
+     "market_spread": 3.0,
+     "market_total": 56.5,
+     "model_score": {
+      "away": 22.168445,
+      "home": 27.217965
+     },
+     "model_spread": 5.049519,
+     "model_total": 49.38641,
+     "pick": "BUF",
+     "pick_prob": 0.598841,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.049519,
+      "line": -3.0,
+      "team": "BUF"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 7.11359,
+      "line": 56.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "ATL",
+     "correct": false,
+     "final": {
+      "away": 22,
+      "home": 21
+     },
+     "game_id": "2026_15_ATL_WAS",
+     "game_type": "REG",
+     "home": "WAS",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": 5.5,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 17.760069,
+      "home": 24.747833
+     },
+     "model_spread": 6.987764,
+     "model_total": 42.507902,
+     "pick": "WAS",
+     "pick_prob": 0.685111,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.487764,
+      "line": -5.5,
+      "team": "WAS"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.992098,
+      "line": 43.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "CIN",
+     "correct": false,
+     "final": {
+      "away": 20,
+      "home": 45
+     },
+     "game_id": "2026_15_CIN_CAR",
+     "game_type": "REG",
+     "home": "CAR",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": -3.5,
+     "market_total": 56.0,
+     "model_score": {
+      "away": 26.01537,
+      "home": 24.167986
+     },
+     "model_spread": -1.847384,
+     "model_total": 50.183356,
+     "pick": "CIN",
+     "pick_prob": 0.632595,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.652616,
+      "line": 3.5,
+      "team": "CAR"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 5.816644,
+      "line": 56.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "CLE",
+     "correct": true,
+     "final": {
+      "away": 13,
+      "home": 21
+     },
+     "game_id": "2026_15_CLE_NYG",
+     "game_type": "REG",
+     "home": "NYG",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": 3.0,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 19.9352,
+      "home": 21.724659
+     },
+     "model_spread": 1.789459,
+     "model_total": 41.659859,
+     "pick": "NYG",
+     "pick_prob": 0.589648,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.210541,
+      "line": 3.0,
+      "team": "CLE"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.159859,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "IND",
+     "correct": false,
+     "final": {
+      "away": 14,
+      "home": 20
+     },
+     "game_id": "2026_15_IND_TEN",
+     "game_type": "REG",
+     "home": "TEN",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": -1.0,
+     "market_total": 46.5,
+     "model_score": {
+      "away": 23.866256,
+      "home": 21.819983
+     },
+     "model_spread": -2.046273,
+     "model_total": 45.686239,
+     "pick": "IND",
+     "pick_prob": 0.543251,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.046273,
+      "line": -1.0,
+      "team": "IND"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.813761,
+      "line": 46.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "JAX",
+     "correct": false,
+     "final": {
+      "away": 16,
+      "home": 10
+     },
+     "game_id": "2026_15_JAX_HOU",
+     "game_type": "REG",
+     "home": "HOU",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": 4.0,
+     "market_total": 40.0,
+     "model_score": {
+      "away": 21.149059,
+      "home": 23.51218
+     },
+     "model_spread": 2.36312,
+     "model_total": 44.661239,
+     "pick": "HOU",
+     "pick_prob": 0.631237,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.63688,
+      "line": 4.0,
+      "team": "JAX"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.661239,
+      "line": 40.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "MIA",
+     "correct": true,
+     "final": {
+      "away": 7,
+      "home": 28
+     },
+     "game_id": "2026_15_MIA_GB",
+     "game_type": "REG",
+     "home": "GB",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": 13.5,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 15.330853,
+      "home": 28.897076
+     },
+     "model_spread": 13.566223,
+     "model_total": 44.227929,
+     "pick": "GB",
+     "pick_prob": 0.881015,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.066223,
+      "line": -13.5,
+      "team": "GB"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.727929,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NO",
+     "correct": false,
+     "final": {
+      "away": 32,
+      "home": 20
+     },
+     "game_id": "2026_15_NO_TB",
+     "game_type": "REG",
+     "home": "TB",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "market_spread": 6.5,
+     "market_total": 43.0,
+     "model_score": {
+      "away": 18.760542,
+      "home": 25.253087
+     },
+     "model_spread": 6.492546,
+     "model_total": 44.013629,
+     "pick": "TB",
+     "pick_prob": 0.71555,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.007454,
+      "line": 6.5,
+      "team": "NO"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.013629,
+      "line": 43.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NYJ",
+     "correct": true,
+     "final": {
+      "away": 35,
+      "home": 14
+     },
+     "game_id": "2026_15_NYJ_ARI",
+     "game_type": "REG",
+     "home": "ARI",
+     "kickoff": "2026-12-20T21:05:00Z",
+     "market_spread": -5.0,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 22.707289,
+      "home": 24.019887
+     },
+     "model_spread": 1.312599,
+     "model_total": 46.727176,
+     "pick": "NYJ",
+     "pick_prob": 0.674089,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 6.312599,
+      "line": 5.0,
+      "team": "ARI"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.227176,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DAL",
+     "correct": true,
+     "final": {
+      "away": 23,
+      "home": 30
+     },
+     "game_id": "2026_15_DAL_LA",
+     "game_type": "REG",
+     "home": "LA",
+     "kickoff": "2026-12-20T21:25:00Z",
+     "market_spread": 3.5,
+     "market_total": 51.5,
+     "model_score": {
+      "away": 24.251538,
+      "home": 29.151428
+     },
+     "model_spread": 4.89989,
+     "model_total": 53.402966,
+     "pick": "LA",
+     "pick_prob": 0.621805,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.39989,
+      "line": -3.5,
+      "team": "LA"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.902966,
+      "line": 51.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DEN",
+     "correct": true,
+     "final": {
+      "away": 31,
+      "home": 30
+     },
+     "game_id": "2026_15_DEN_LV",
+     "game_type": "REG",
+     "home": "LV",
+     "kickoff": "2026-12-20T21:25:00Z",
+     "market_spread": -7.0,
+     "market_total": 45.0,
+     "model_score": {
+      "away": 27.739277,
+      "home": 19.61361
+     },
+     "model_spread": -8.125667,
+     "model_total": 47.352887,
+     "pick": "DEN",
+     "pick_prob": 0.74619,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.125667,
+      "line": -7.0,
+      "team": "DEN"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.352887,
+      "line": 45.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DET",
+     "correct": false,
+     "final": {
+      "away": 27,
+      "home": 24
+     },
+     "game_id": "2026_15_DET_MIN",
+     "game_type": "REG",
+     "home": "MIN",
+     "kickoff": "2026-12-21T01:20:00Z",
+     "market_spread": 4.5,
+     "market_total": 45.0,
+     "model_score": {
+      "away": 23.104775,
+      "home": 24.242735
+     },
+     "model_spread": 1.13796,
+     "model_total": 47.347511,
+     "pick": "MIN",
+     "pick_prob": 0.641257,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.36204,
+      "line": 4.5,
+      "team": "DET"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.347511,
+      "line": 45.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NE",
+     "correct": false,
+     "final": {
+      "away": 23,
+      "home": 20
+     },
+     "game_id": "2026_15_NE_KC",
+     "game_type": "REG",
+     "home": "KC",
+     "kickoff": "2026-12-22T01:15:00Z",
+     "market_spread": 10.5,
+     "market_total": 37.5,
+     "model_score": {
+      "away": 16.736476,
+      "home": 24.450174
+     },
+     "model_spread": 7.713698,
+     "model_total": 41.186651,
+     "pick": "KC",
+     "pick_prob": 0.822777,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.786302,
+      "line": 10.5,
+      "team": "NE"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.686651,
+      "line": 37.5,
+      "side": "OVER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    9,
+    14
+   ],
+   "total": [
+    9,
+    15
+   ],
+   "week": 15,
+   "winner": [
+    8,
+    15
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "MIN",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 9
+     },
+     "game_id": "2026_14_MIN_NE",
+     "game_type": "REG",
+     "home": "NE",
+     "kickoff": "2026-12-11T01:15:00Z",
+     "market_spread": -4.5,
+     "market_total": 40.0,
+     "model_score": {
+      "away": 21.683393,
+      "home": 19.726066
+     },
+     "model_spread": -1.957327,
+     "model_total": 41.409459,
+     "pick": "MIN",
+     "pick_prob": 0.667897,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.542673,
+      "line": 4.5,
+      "team": "NE"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.409459,
+      "line": 40.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "ATL",
+     "correct": true,
+     "final": {
+      "away": 13,
+      "home": 27
+     },
+     "game_id": "2026_14_ATL_CLE",
+     "game_type": "REG",
+     "home": "CLE",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": 3.0,
+     "market_total": 36.0,
+     "model_score": {
+      "away": 15.386273,
+      "home": 22.8077
+     },
+     "model_spread": 7.421427,
+     "model_total": 38.193973,
+     "pick": "CLE",
+     "pick_prob": 0.60546,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 4.421427,
+      "line": -3.0,
+      "team": "CLE"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.193973,
+      "line": 36.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CHI",
+     "correct": true,
+     "final": {
+      "away": 29,
+      "home": 23
+     },
+     "game_id": "2026_14_CHI_MIA",
+     "game_type": "REG",
+     "home": "MIA",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": -15.5,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 26.976616,
+      "home": 15.2376
+     },
+     "model_spread": -11.739016,
+     "model_total": 42.214215,
+     "pick": "CHI",
+     "pick_prob": 0.918887,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.760984,
+      "line": 15.5,
+      "team": "MIA"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.714215,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DEN",
+     "correct": true,
+     "final": {
+      "away": 24,
+      "home": 22
+     },
+     "game_id": "2026_14_DEN_NYJ",
+     "game_type": "REG",
+     "home": "NYJ",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": -2.5,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 24.323288,
+      "home": 20.016456
+     },
+     "model_spread": -4.306832,
+     "model_total": 44.339744,
+     "pick": "DEN",
+     "pick_prob": 0.604132,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.806832,
+      "line": -2.5,
+      "team": "DEN"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.839744,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "HOU",
+     "correct": false,
+     "final": {
+      "away": 19,
+      "home": 22
+     },
+     "game_id": "2026_14_HOU_WAS",
+     "game_type": "REG",
+     "home": "WAS",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": -3.0,
+     "market_total": 45.0,
+     "model_score": {
+      "away": 23.238909,
+      "home": 22.156126
+     },
+     "model_spread": -1.082783,
+     "model_total": 45.395036,
+     "pick": "HOU",
+     "pick_prob": 0.614552,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.917217,
+      "line": 3.0,
+      "team": "WAS"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.395036,
+      "line": 45.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "IND",
+     "correct": false,
+     "final": {
+      "away": 27,
+      "home": 0
+     },
+     "game_id": "2026_14_IND_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": 3.0,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 20.476053,
+      "home": 22.871811
+     },
+     "model_spread": 2.395759,
+     "model_total": 43.347864,
+     "pick": "PHI",
+     "pick_prob": 0.592026,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.604241,
+      "line": 3.0,
+      "team": "IND"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.847864,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "KC",
+     "correct": false,
+     "final": {
+      "away": 20,
+      "home": 30
+     },
+     "game_id": "2026_14_KC_CIN",
+     "game_type": "REG",
+     "home": "CIN",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": -2.5,
+     "market_total": 47.5,
+     "model_score": {
+      "away": 23.565247,
+      "home": 23.293484
+     },
+     "model_spread": -0.271762,
+     "model_total": 46.858731,
+     "pick": "KC",
+     "pick_prob": 0.594039,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.228238,
+      "line": 2.5,
+      "team": "CIN"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.641269,
+      "line": 47.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NO",
+     "correct": true,
+     "final": {
+      "away": 35,
+      "home": 52
+     },
+     "game_id": "2026_14_NO_CAR",
+     "game_type": "REG",
+     "home": "CAR",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": 5.5,
+     "market_total": 45.5,
+     "model_score": {
+      "away": 18.609325,
+      "home": 24.635568
+     },
+     "model_spread": 6.026243,
+     "model_total": 43.244893,
+     "pick": "CAR",
+     "pick_prob": 0.683211,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.526243,
+      "line": -5.5,
+      "team": "CAR"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.255107,
+      "line": 45.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "TB",
+     "correct": false,
+     "final": {
+      "away": 33,
+      "home": 32
+     },
+     "game_id": "2026_14_TB_BAL",
+     "game_type": "REG",
+     "home": "BAL",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": 2.5,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 20.981027,
+      "home": 23.319163
+     },
+     "model_spread": 2.338136,
+     "model_total": 44.300189,
+     "pick": "BAL",
+     "pick_prob": 0.572244,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.161864,
+      "line": 2.5,
+      "team": "TB"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.800189,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TEN",
+     "correct": true,
+     "final": {
+      "away": 24,
+      "home": 31
+     },
+     "game_id": "2026_14_TEN_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "market_spread": 9.5,
+     "market_total": 53.5,
+     "model_score": {
+      "away": 18.607772,
+      "home": 33.18821
+     },
+     "model_spread": 14.580438,
+     "model_total": 51.795982,
+     "pick": "DET",
+     "pick_prob": 0.80366,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 5.080438,
+      "line": -9.5,
+      "team": "DET"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.704018,
+      "line": 53.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "LAC",
+     "correct": false,
+     "final": {
+      "away": 41,
+      "home": 18
+     },
+     "game_id": "2026_14_LAC_LV",
+     "game_type": "REG",
+     "home": "LV",
+     "kickoff": "2026-12-13T21:05:00Z",
+     "market_spread": 3.0,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 20.731389,
+      "home": 24.608218
+     },
+     "model_spread": 3.876829,
+     "model_total": 45.339607,
+     "pick": "LV",
+     "pick_prob": 0.597745,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.876829,
+      "line": -3.0,
+      "team": "LV"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.839607,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LA",
+     "correct": true,
+     "final": {
+      "away": 12,
+      "home": 27
+     },
+     "game_id": "2026_14_LA_SF",
+     "game_type": "REG",
+     "home": "SF",
+     "kickoff": "2026-12-13T21:25:00Z",
+     "market_spread": 6.0,
+     "market_total": 46.5,
+     "model_score": {
+      "away": 22.059959,
+      "home": 27.240509
+     },
+     "model_spread": 5.18055,
+     "model_total": 49.300468,
+     "pick": "SF",
+     "pick_prob": 0.69495,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.81945,
+      "line": 6.0,
+      "team": "LA"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.800468,
+      "line": 46.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NYG",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 38
+     },
+     "game_id": "2026_14_NYG_SEA",
+     "game_type": "REG",
+     "home": "SEA",
+     "kickoff": "2026-12-13T21:25:00Z",
+     "market_spread": 8.0,
+     "market_total": 40.0,
+     "model_score": {
+      "away": 17.507632,
+      "home": 25.360706
+     },
+     "model_spread": 7.853073,
+     "model_total": 42.868338,
+     "pick": "SEA",
+     "pick_prob": 0.761935,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.146927,
+      "line": 8.0,
+      "team": "NYG"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.868338,
+      "line": 40.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "BUF",
+     "correct": true,
+     "final": {
+      "away": 40,
+      "home": 37
+     },
+     "game_id": "2026_14_BUF_GB",
+     "game_type": "REG",
+     "home": "GB",
+     "kickoff": "2026-12-14T01:20:00Z",
+     "market_spread": -2.5,
+     "market_total": 51.0,
+     "model_score": {
+      "away": 25.107667,
+      "home": 22.794974
+     },
+     "model_spread": -2.312693,
+     "model_total": 47.902641,
+     "pick": "BUF",
+     "pick_prob": 0.598206,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.187307,
+      "line": 2.5,
+      "team": "GB"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 3.097359,
+      "line": 51.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "PIT",
+     "correct": true,
+     "final": {
+      "away": 9,
+      "home": 27
+     },
+     "game_id": "2026_14_PIT_JAX",
+     "game_type": "REG",
+     "home": "JAX",
+     "kickoff": "2026-12-15T01:15:00Z",
+     "market_spread": 6.0,
+     "market_total": 37.5,
+     "model_score": {
+      "away": 18.856274,
+      "home": 24.620277
+     },
+     "model_spread": 5.764003,
+     "model_total": 43.47655,
+     "pick": "JAX",
+     "pick_prob": 0.699014,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.235997,
+      "line": 6.0,
+      "team": "PIT"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 5.97655,
+      "line": 37.5,
+      "side": "OVER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    8,
+    15
+   ],
+   "total": [
+    6,
+    15
+   ],
+   "week": 14,
+   "winner": [
+    10,
+    15
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "KC",
+     "correct": true,
+     "final": {
+      "away": 17,
+      "home": 10
+     },
+     "game_id": "2026_13_KC_LA",
+     "game_type": "REG",
+     "home": "LA",
+     "kickoff": "2026-12-04T01:15:00Z",
+     "market_spread": -1.5,
+     "market_total": 43.0,
+     "model_score": {
+      "away": 21.769034,
+      "home": 25.248621
+     },
+     "model_spread": 3.479587,
+     "model_total": 47.017655,
+     "pick": "KC",
+     "pick_prob": 0.552682,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 4.979587,
+      "line": 1.5,
+      "team": "LA"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.017655,
+      "line": 43.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CIN",
+     "correct": false,
+     "final": {
+      "away": 10,
+      "home": 27
+     },
+     "game_id": "2026_13_CIN_CLE",
+     "game_type": "REG",
+     "home": "CLE",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": -7.0,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 26.291965,
+      "home": 17.736388
+     },
+     "model_spread": -8.555577,
+     "model_total": 44.028353,
+     "pick": "CIN",
+     "pick_prob": 0.755022,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.555577,
+      "line": -7.0,
+      "team": "CIN"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.528353,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DET",
+     "correct": true,
+     "final": {
+      "away": 20,
+      "home": 12
+     },
+     "game_id": "2026_13_DET_ATL",
+     "game_type": "REG",
+     "home": "ATL",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": -6.5,
+     "market_total": 54.5,
+     "model_score": {
+      "away": 28.259459,
+      "home": 21.870091
+     },
+     "model_spread": -6.389368,
+     "model_total": 50.12955,
+     "pick": "DET",
+     "pick_prob": 0.73328,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.110632,
+      "line": 6.5,
+      "team": "ATL"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 4.37045,
+      "line": 54.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "GB",
+     "correct": true,
+     "final": {
+      "away": 33,
+      "home": 20
+     },
+     "game_id": "2026_13_GB_NO",
+     "game_type": "REG",
+     "home": "NO",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": -6.0,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 26.053794,
+      "home": 19.115268
+     },
+     "model_spread": -6.938526,
+     "model_total": 45.169062,
+     "pick": "GB",
+     "pick_prob": 0.721179,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.938526,
+      "line": -6.0,
+      "team": "GB"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.669062,
+      "line": 44.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "JAX",
+     "correct": true,
+     "final": {
+      "away": 9,
+      "home": 27
+     },
+     "game_id": "2026_13_JAX_CHI",
+     "game_type": "REG",
+     "home": "CHI",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": 3.0,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 23.545756,
+      "home": 25.023993
+     },
+     "model_spread": 1.478238,
+     "model_total": 48.569749,
+     "pick": "CHI",
+     "pick_prob": 0.594166,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.521762,
+      "line": 3.0,
+      "team": "JAX"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 6.069749,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LAC",
+     "correct": true,
+     "final": {
+      "away": 12,
+      "home": 20
+     },
+     "game_id": "2026_13_LAC_TB",
+     "game_type": "REG",
+     "home": "TB",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": 6.0,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 17.100183,
+      "home": 24.85909
+     },
+     "model_spread": 7.758907,
+     "model_total": 41.959273,
+     "pick": "TB",
+     "pick_prob": 0.701882,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.758907,
+      "line": -6.0,
+      "team": "TB"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.459273,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "SF",
+     "correct": true,
+     "final": {
+      "away": 33,
+      "home": 23
+     },
+     "game_id": "2026_13_SF_NYG",
+     "game_type": "REG",
+     "home": "NYG",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": -7.0,
+     "market_total": 47.5,
+     "model_score": {
+      "away": 26.700464,
+      "home": 22.093666
+     },
+     "model_spread": -4.606798,
+     "model_total": 48.79413,
+     "pick": "SF",
+     "pick_prob": 0.748882,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.393202,
+      "line": 7.0,
+      "team": "NYG"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.29413,
+      "line": 47.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "WAS",
+     "correct": false,
+     "final": {
+      "away": 20,
+      "home": 27
+     },
+     "game_id": "2026_13_WAS_TEN",
+     "game_type": "REG",
+     "home": "TEN",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "market_spread": -3.5,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 25.884129,
+      "home": 20.858441
+     },
+     "model_spread": -5.025688,
+     "model_total": 46.74257,
+     "pick": "WAS",
+     "pick_prob": 0.644168,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.525688,
+      "line": -3.5,
+      "team": "WAS"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 5.24257,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "MIA",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 41
+     },
+     "game_id": "2026_13_MIA_DEN",
+     "game_type": "REG",
+     "home": "DEN",
+     "kickoff": "2026-12-06T21:05:00Z",
+     "market_spread": 17.0,
+     "market_total": 37.0,
+     "model_score": {
+      "away": 12.49935,
+      "home": 26.649602
+     },
+     "model_spread": 14.150252,
+     "model_total": 39.148952,
+     "pick": "DEN",
+     "pick_prob": 0.929128,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.849748,
+      "line": 17.0,
+      "team": "MIA"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.148952,
+      "line": 37.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "PHI",
+     "correct": false,
+     "final": {
+      "away": 38,
+      "home": 39
+     },
+     "game_id": "2026_13_PHI_ARI",
+     "game_type": "REG",
+     "home": "ARI",
+     "kickoff": "2026-12-06T21:05:00Z",
+     "market_spread": -4.0,
+     "market_total": 38.0,
+     "model_score": {
+      "away": 23.859642,
+      "home": 20.617313
+     },
+     "model_spread": -3.242329,
+     "model_total": 44.476955,
+     "pick": "PHI",
+     "pick_prob": 0.655441,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.757671,
+      "line": 4.0,
+      "team": "ARI"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 6.476955,
+      "line": 38.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "BUF",
+     "correct": false,
+     "final": {
+      "away": 24,
+      "home": 26
+     },
+     "game_id": "2026_13_BUF_NE",
+     "game_type": "REG",
+     "home": "NE",
+     "kickoff": "2026-12-06T21:25:00Z",
+     "market_spread": -8.5,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 27.015588,
+      "home": 17.27997
+     },
+     "model_spread": -9.735618,
+     "model_total": 44.295559,
+     "pick": "BUF",
+     "pick_prob": 0.793133,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.235618,
+      "line": -8.5,
+      "team": "BUF"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.204441,
+      "line": 44.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "CAR",
+     "correct": true,
+     "final": {
+      "away": 17,
+      "home": 30
+     },
+     "game_id": "2026_13_CAR_MIN",
+     "game_type": "REG",
+     "home": "MIN",
+     "kickoff": "2026-12-06T21:25:00Z",
+     "market_spread": 7.0,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 19.6281,
+      "home": 26.397876
+     },
+     "model_spread": 6.769776,
+     "model_total": 46.025977,
+     "pick": "MIN",
+     "pick_prob": 0.72784,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.230224,
+      "line": 7.0,
+      "team": "CAR"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.525977,
+      "line": 44.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "HOU",
+     "correct": false,
+     "final": {
+      "away": 10,
+      "home": 13
+     },
+     "game_id": "2026_13_HOU_PIT",
+     "game_type": "REG",
+     "home": "PIT",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "market_spread": -2.0,
+     "market_total": 36.5,
+     "model_score": {
+      "away": 20.876322,
+      "home": 22.52977
+     },
+     "model_spread": 1.653448,
+     "model_total": 43.406092,
+     "pick": "HOU",
+     "pick_prob": 0.57227,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.653448,
+      "line": 2.0,
+      "team": "PIT"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 6.906092,
+      "line": 36.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DAL",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 36
+     },
+     "game_id": "2026_13_DAL_SEA",
+     "game_type": "REG",
+     "home": "SEA",
+     "kickoff": "2026-12-08T01:15:00Z",
+     "market_spread": 7.0,
+     "market_total": 51.5,
+     "model_score": {
+      "away": 22.331125,
+      "home": 27.678177
+     },
+     "model_spread": 5.347052,
+     "model_total": 50.009302,
+     "pick": "SEA",
+     "pick_prob": 0.728141,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.652948,
+      "line": 7.0,
+      "team": "DAL"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.490698,
+      "line": 51.5,
+      "side": "UNDER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    4,
+    14
+   ],
+   "total": [
+    8,
+    14
+   ],
+   "week": 13,
+   "winner": [
+    9,
+    14
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "GB",
+     "correct": true,
+     "final": {
+      "away": 13,
+      "home": 26
+     },
+     "game_id": "2026_12_GB_LA",
+     "game_type": "REG",
+     "home": "LA",
+     "kickoff": "2026-11-26T01:00:00Z",
+     "market_spread": 2.5,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 21.933017,
+      "home": 27.097051
+     },
+     "model_spread": 5.164034,
+     "model_total": 49.030069,
+     "pick": "LA",
+     "pick_prob": 0.578366,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.664034,
+      "line": -2.5,
+      "team": "LA"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 5.530069,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CHI",
+     "correct": true,
+     "final": {
+      "away": 39,
+      "home": 35
+     },
+     "game_id": "2026_12_CHI_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-11-26T18:00:00Z",
+     "market_spread": -1.0,
+     "market_total": 55.5,
+     "model_score": {
+      "away": 24.062877,
+      "home": 26.6004
+     },
+     "model_spread": 2.537522,
+     "model_total": 50.663277,
+     "pick": "CHI",
+     "pick_prob": 0.538061,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.537522,
+      "line": 1.0,
+      "team": "DET"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.836723,
+      "line": 55.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "PHI",
+     "correct": false,
+     "final": {
+      "away": 39,
+      "home": 38
+     },
+     "game_id": "2026_12_PHI_DAL",
+     "game_type": "REG",
+     "home": "DAL",
+     "kickoff": "2026-11-26T21:30:00Z",
+     "market_spread": 9.0,
+     "market_total": 48.0,
+     "model_score": {
+      "away": 22.004511,
+      "home": 28.420422
+     },
+     "model_spread": 6.41591,
+     "model_total": 50.424933,
+     "pick": "DAL",
+     "pick_prob": 0.784216,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.58409,
+      "line": 9.0,
+      "team": "PHI"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.424933,
+      "line": 48.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "KC",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 13
+     },
+     "game_id": "2026_12_KC_BUF",
+     "game_type": "REG",
+     "home": "BUF",
+     "kickoff": "2026-11-27T01:20:00Z",
+     "market_spread": 3.0,
+     "market_total": 46.0,
+     "model_score": {
+      "away": 21.223395,
+      "home": 26.735224
+     },
+     "model_spread": 5.511829,
+     "model_total": 47.958618,
+     "pick": "BUF",
+     "pick_prob": 0.598844,
+     "spread_correct": null,
+     "spread_pick": {
+      "edge": 2.511829,
+      "line": -3.0,
+      "team": "BUF"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.958618,
+      "line": 46.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DEN",
+     "correct": false,
+     "final": {
+      "away": 5,
+      "home": 27
+     },
+     "game_id": "2026_12_DEN_PIT",
+     "game_type": "REG",
+     "home": "PIT",
+     "kickoff": "2026-11-27T20:00:00Z",
+     "market_spread": -4.5,
+     "market_total": 37.0,
+     "model_score": {
+      "away": 24.161385,
+      "home": 18.858476
+     },
+     "model_spread": -5.302909,
+     "model_total": 43.01986,
+     "pick": "DEN",
+     "pick_prob": 0.673636,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.802909,
+      "line": -4.5,
+      "team": "DEN"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 6.01986,
+      "line": 37.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "ATL",
+     "correct": true,
+     "final": {
+      "away": 14,
+      "home": 28
+     },
+     "game_id": "2026_12_ATL_MIN",
+     "game_type": "REG",
+     "home": "MIN",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "market_spread": 6.5,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 18.559895,
+      "home": 25.412318
+     },
+     "model_spread": 6.852423,
+     "model_total": 43.972213,
+     "pick": "MIN",
+     "pick_prob": 0.71751,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.352423,
+      "line": -6.5,
+      "team": "MIN"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.472213,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "BAL",
+     "correct": true,
+     "final": {
+      "away": 23,
+      "home": 26
+     },
+     "game_id": "2026_12_BAL_HOU",
+     "game_type": "REG",
+     "home": "HOU",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "market_spread": 6.5,
+     "market_total": 47.5,
+     "model_score": {
+      "away": 20.009925,
+      "home": 28.018144
+     },
+     "model_spread": 8.008219,
+     "model_total": 48.028069,
+     "pick": "HOU",
+     "pick_prob": 0.716567,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.508219,
+      "line": -6.5,
+      "team": "HOU"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.528069,
+      "line": 47.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NO",
+     "correct": true,
+     "final": {
+      "away": 9,
+      "home": 19
+     },
+     "game_id": "2026_12_NO_CIN",
+     "game_type": "REG",
+     "home": "CIN",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "market_spread": 9.5,
+     "market_total": 48.0,
+     "model_score": {
+      "away": 18.938444,
+      "home": 29.05224
+     },
+     "model_spread": 10.113796,
+     "model_total": 47.990685,
+     "pick": "CIN",
+     "pick_prob": 0.801218,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.613796,
+      "line": -9.5,
+      "team": "CIN"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.009315,
+      "line": 48.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NYG",
+     "correct": true,
+     "final": {
+      "away": 34,
+      "home": 30
+     },
+     "game_id": "2026_12_NYG_IND",
+     "game_type": "REG",
+     "home": "IND",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "market_spread": -4.5,
+     "market_total": 42.0,
+     "model_score": {
+      "away": 23.364254,
+      "home": 20.811695
+     },
+     "model_spread": -2.552559,
+     "model_total": 44.175949,
+     "pick": "NYG",
+     "pick_prob": 0.67299,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.947441,
+      "line": 4.5,
+      "team": "IND"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.175949,
+      "line": 42.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NYJ",
+     "correct": true,
+     "final": {
+      "away": 23,
+      "home": 12
+     },
+     "game_id": "2026_12_NYJ_MIA",
+     "game_type": "REG",
+     "home": "MIA",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "market_spread": -6.0,
+     "market_total": 40.0,
+     "model_score": {
+      "away": 20.495151,
+      "home": 20.194086
+     },
+     "model_spread": -0.301065,
+     "model_total": 40.689237,
+     "pick": "NYJ",
+     "pick_prob": 0.710086,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 5.698935,
+      "line": 6.0,
+      "team": "MIA"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.689237,
+      "line": 40.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TEN",
+     "correct": true,
+     "final": {
+      "away": 20,
+      "home": 37
+     },
+     "game_id": "2026_12_TEN_JAX",
+     "game_type": "REG",
+     "home": "JAX",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "market_spread": 13.5,
+     "market_total": 47.0,
+     "model_score": {
+      "away": 15.48825,
+      "home": 31.742669
+     },
+     "model_spread": 16.254419,
+     "model_total": 47.230918,
+     "pick": "JAX",
+     "pick_prob": 0.884742,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.754419,
+      "line": -13.5,
+      "team": "JAX"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.230918,
+      "line": 47.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NE",
+     "correct": true,
+     "final": {
+      "away": 35,
+      "home": 10
+     },
+     "game_id": "2026_12_NE_LAC",
+     "game_type": "REG",
+     "home": "LAC",
+     "kickoff": "2026-11-29T21:05:00Z",
+     "market_spread": -3.0,
+     "market_total": 36.5,
+     "model_score": {
+      "away": 22.386896,
+      "home": 19.867762
+     },
+     "model_spread": -2.519135,
+     "model_total": 42.254658,
+     "pick": "NE",
+     "pick_prob": 0.622769,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.480865,
+      "line": 3.0,
+      "team": "LAC"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 5.754658,
+      "line": 36.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "SEA",
+     "correct": false,
+     "final": {
+      "away": 17,
+      "home": 20
+     },
+     "game_id": "2026_12_SEA_SF",
+     "game_type": "REG",
+     "home": "SF",
+     "kickoff": "2026-11-29T21:25:00Z",
+     "market_spread": -1.5,
+     "market_total": 41.0,
+     "model_score": {
+      "away": 22.788887,
+      "home": 21.910357
+     },
+     "model_spread": -0.87853,
+     "model_total": 44.699244,
+     "pick": "SEA",
+     "pick_prob": 0.559157,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.62147,
+      "line": 1.5,
+      "team": "SF"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 3.699244,
+      "line": 41.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "WAS",
+     "correct": true,
+     "final": {
+      "away": 27,
+      "home": 17
+     },
+     "game_id": "2026_12_WAS_ARI",
+     "game_type": "REG",
+     "home": "ARI",
+     "kickoff": "2026-11-29T21:25:00Z",
+     "market_spread": -6.5,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 24.935382,
+      "home": 22.316354
+     },
+     "model_spread": -2.619028,
+     "model_total": 47.251737,
+     "pick": "WAS",
+     "pick_prob": 0.729643,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.880972,
+      "line": 6.5,
+      "team": "ARI"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 5.751737,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LV",
+     "correct": false,
+     "final": {
+      "away": 16,
+      "home": 13
+     },
+     "game_id": "2026_12_LV_CLE",
+     "game_type": "REG",
+     "home": "CLE",
+     "kickoff": "2026-11-30T01:20:00Z",
+     "market_spread": 6.0,
+     "market_total": 38.0,
+     "model_score": {
+      "away": 17.698327,
+      "home": 24.665758
+     },
+     "model_spread": 6.967431,
+     "model_total": 42.364085,
+     "pick": "CLE",
+     "pick_prob": 0.698047,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.967431,
+      "line": -6.0,
+      "team": "CLE"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.364085,
+      "line": 38.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CAR",
+     "correct": false,
+     "final": {
+      "away": 38,
+      "home": 20
+     },
+     "game_id": "2026_12_CAR_TB",
+     "game_type": "REG",
+     "home": "TB",
+     "kickoff": "2026-12-01T01:15:00Z",
+     "market_spread": 3.0,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 20.261739,
+      "home": 23.584597
+     },
+     "model_spread": 3.322858,
+     "model_total": 43.846336,
+     "pick": "TB",
+     "pick_prob": 0.59849,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.322858,
+      "line": -3.0,
+      "team": "TB"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.346336,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    7,
+    15
+   ],
+   "total": [
+    9,
+    16
+   ],
+   "week": 12,
+   "winner": [
+    11,
+    16
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "IND",
+     "correct": true,
+     "final": {
+      "away": 3,
+      "home": 26
+     },
+     "game_id": "2026_11_IND_HOU",
+     "game_type": "REG",
+     "home": "HOU",
+     "kickoff": "2026-11-20T01:15:00Z",
+     "market_spread": 12.5,
+     "market_total": 44.0,
+     "model_score": {
+      "away": 20.015913,
+      "home": 27.7642
+     },
+     "model_spread": 7.748287,
+     "model_total": 47.780113,
+     "pick": "HOU",
+     "pick_prob": 0.857923,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 4.751713,
+      "line": 12.5,
+      "team": "IND"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 3.780113,
+      "line": 44.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "ARI",
+     "correct": true,
+     "final": {
+      "away": 7,
+      "home": 34
+     },
+     "game_id": "2026_11_ARI_KC",
+     "game_type": "REG",
+     "home": "KC",
+     "kickoff": "2026-11-22T18:00:00Z",
+     "market_spread": 15.5,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 14.630771,
+      "home": 29.664189
+     },
+     "model_spread": 15.033418,
+     "model_total": 44.29496,
+     "pick": "KC",
+     "pick_prob": 0.912536,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.466582,
+      "line": 15.5,
+      "team": "ARI"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.79496,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "BAL",
+     "correct": true,
+     "final": {
+      "away": 33,
+      "home": 35
+     },
+     "game_id": "2026_11_BAL_CAR",
+     "game_type": "REG",
+     "home": "CAR",
+     "kickoff": "2026-11-22T18:00:00Z",
+     "market_spread": 2.5,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 19.804856,
+      "home": 24.2226
+     },
+     "model_spread": 4.417744,
+     "model_total": 44.027455,
+     "pick": "CAR",
+     "pick_prob": 0.578546,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.917744,
+      "line": -2.5,
+      "team": "CAR"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.472545,
+      "line": 44.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "MIA",
+     "correct": true,
+     "final": {
+      "away": 9,
+      "home": 26
+     },
+     "game_id": "2026_11_MIA_BUF",
+     "game_type": "REG",
+     "home": "BUF",
+     "kickoff": "2026-11-22T18:00:00Z",
+     "market_spread": 16.5,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 13.806126,
+      "home": 31.339078
+     },
+     "model_spread": 17.532952,
+     "model_total": 45.145204,
+     "pick": "BUF",
+     "pick_prob": 0.924499,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.032952,
+      "line": -16.5,
+      "team": "BUF"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.645204,
+      "line": 44.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NO",
+     "correct": true,
+     "final": {
+      "away": 13,
+      "home": 21
+     },
+     "game_id": "2026_11_NO_CHI",
+     "game_type": "REG",
+     "home": "CHI",
+     "kickoff": "2026-11-22T18:00:00Z",
+     "market_spread": 11.5,
+     "market_total": 48.5,
+     "model_score": {
+      "away": 17.513048,
+      "home": 27.983019
+     },
+     "model_spread": 10.46997,
+     "model_total": 45.496067,
+     "pick": "CHI",
+     "pick_prob": 0.84209,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.03003,
+      "line": 11.5,
+      "team": "NO"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.003933,
+      "line": 48.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "TB",
+     "correct": true,
+     "final": {
+      "away": 21,
+      "home": 31
+     },
+     "game_id": "2026_11_TB_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-11-22T18:00:00Z",
+     "market_spread": 3.5,
+     "market_total": 48.5,
+     "model_score": {
+      "away": 20.831088,
+      "home": 26.634117
+     },
+     "model_spread": 5.803029,
+     "model_total": 47.465205,
+     "pick": "DET",
+     "pick_prob": 0.625195,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.303029,
+      "line": -3.5,
+      "team": "DET"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.034795,
+      "line": 48.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "TEN",
+     "correct": true,
+     "final": {
+      "away": 30,
+      "home": 51
+     },
+     "game_id": "2026_11_TEN_DAL",
+     "game_type": "REG",
+     "home": "DAL",
+     "kickoff": "2026-11-22T18:00:00Z",
+     "market_spread": 7.5,
+     "market_total": 54.5,
+     "model_score": {
+      "away": 21.676221,
+      "home": 31.176902
+     },
+     "model_spread": 9.500681,
+     "model_total": 52.853123,
+     "pick": "DAL",
+     "pick_prob": 0.750329,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.000681,
+      "line": -7.5,
+      "team": "DAL"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.646877,
+      "line": 54.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NYJ",
+     "correct": false,
+     "final": {
+      "away": 27,
+      "home": 24
+     },
+     "game_id": "2026_11_NYJ_LAC",
+     "game_type": "REG",
+     "home": "LAC",
+     "kickoff": "2026-11-22T21:05:00Z",
+     "market_spread": 3.0,
+     "market_total": 42.0,
+     "model_score": {
+      "away": 20.148879,
+      "home": 24.238478
+     },
+     "model_spread": 4.0896,
+     "model_total": 44.387357,
+     "pick": "LAC",
+     "pick_prob": 0.600789,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.0896,
+      "line": -3.0,
+      "team": "LAC"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.387357,
+      "line": 42.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "JAX",
+     "correct": false,
+     "final": {
+      "away": 18,
+      "home": 23
+     },
+     "game_id": "2026_11_JAX_NYG",
+     "game_type": "REG",
+     "home": "NYG",
+     "kickoff": "2026-11-22T21:25:00Z",
+     "market_spread": -5.5,
+     "market_total": 45.0,
+     "model_score": {
+      "away": 25.927077,
+      "home": 19.995231
+     },
+     "model_spread": -5.931847,
+     "model_total": 45.922308,
+     "pick": "JAX",
+     "pick_prob": 0.707873,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.431847,
+      "line": -5.5,
+      "team": "JAX"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.922308,
+      "line": 45.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LV",
+     "correct": true,
+     "final": {
+      "away": 24,
+      "home": 38
+     },
+     "game_id": "2026_11_LV_DEN",
+     "game_type": "REG",
+     "home": "DEN",
+     "kickoff": "2026-11-22T21:25:00Z",
+     "market_spread": 10.5,
+     "market_total": 41.0,
+     "model_score": {
+      "away": 15.744486,
+      "home": 28.275065
+     },
+     "model_spread": 12.530579,
+     "model_total": 44.019552,
+     "pick": "DEN",
+     "pick_prob": 0.827107,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.030579,
+      "line": -10.5,
+      "team": "DEN"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.019552,
+      "line": 41.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "PIT",
+     "correct": false,
+     "final": {
+      "away": 16,
+      "home": 19
+     },
+     "game_id": "2026_11_PIT_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-11-22T21:25:00Z",
+     "market_spread": -3.5,
+     "market_total": 37.5,
+     "model_score": {
+      "away": 20.88364,
+      "home": 19.188454
+     },
+     "model_spread": -1.695186,
+     "model_total": 40.072093,
+     "pick": "PIT",
+     "pick_prob": 0.637584,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.804814,
+      "line": 3.5,
+      "team": "PHI"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.572093,
+      "line": 37.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "MIN",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 35
+     },
+     "game_id": "2026_11_MIN_SF",
+     "game_type": "REG",
+     "home": "SF",
+     "kickoff": "2026-11-23T01:20:00Z",
+     "market_spread": 3.5,
+     "market_total": 45.5,
+     "model_score": {
+      "away": 21.746723,
+      "home": 24.906361
+     },
+     "model_spread": 3.159638,
+     "model_total": 46.653085,
+     "pick": "SF",
+     "pick_prob": 0.611673,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.340362,
+      "line": 3.5,
+      "team": "MIN"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.153085,
+      "line": 45.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CIN",
+     "correct": false,
+     "final": {
+      "away": 20,
+      "home": 22
+     },
+     "game_id": "2026_11_CIN_WAS",
+     "game_type": "REG",
+     "home": "WAS",
+     "kickoff": "2026-11-24T01:15:00Z",
+     "market_spread": -6.0,
+     "market_total": 55.0,
+     "model_score": {
+      "away": 27.172569,
+      "home": 23.437333
+     },
+     "model_spread": -3.735235,
+     "model_total": 50.609902,
+     "pick": "CIN",
+     "pick_prob": 0.717879,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.264765,
+      "line": 6.0,
+      "team": "WAS"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 4.390098,
+      "line": 55.0,
+      "side": "UNDER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    7,
+    13
+   ],
+   "total": [
+    5,
+    13
+   ],
+   "week": 11,
+   "winner": [
+    9,
+    13
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "WAS",
+     "correct": false,
+     "final": {
+      "away": 24,
+      "home": 21
+     },
+     "game_id": "2026_10_WAS_NYG",
+     "game_type": "REG",
+     "home": "NYG",
+     "kickoff": "2026-11-13T01:15:00Z",
+     "market_spread": 2.0,
+     "market_total": 41.0,
+     "model_score": {
+      "away": 21.150137,
+      "home": 23.078958
+     },
+     "model_spread": 1.92882,
+     "model_total": 44.229095,
+     "pick": "NYG",
+     "pick_prob": 0.556536,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.07118,
+      "line": 2.0,
+      "team": "WAS"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.229095,
+      "line": 41.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NE",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 35
+     },
+     "game_id": "2026_10_NE_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-11-15T14:30:00Z",
+     "market_spread": 2.5,
+     "market_total": 51.0,
+     "model_score": {
+      "away": 25.617913,
+      "home": 26.702593
+     },
+     "model_spread": 1.08468,
+     "model_total": 52.320506,
+     "pick": "DET",
+     "pick_prob": 0.571974,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.41532,
+      "line": 2.5,
+      "team": "NE"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.320506,
+      "line": 51.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "BUF",
+     "correct": true,
+     "final": {
+      "away": 31,
+      "home": 12
+     },
+     "game_id": "2026_10_BUF_NYJ",
+     "game_type": "REG",
+     "home": "NYJ",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": -7.5,
+     "market_total": 51.0,
+     "model_score": {
+      "away": 30.682424,
+      "home": 17.894832
+     },
+     "model_spread": -12.787592,
+     "model_total": 48.577256,
+     "pick": "BUF",
+     "pick_prob": 0.777054,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 5.287592,
+      "line": -7.5,
+      "team": "BUF"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.422744,
+      "line": 51.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "CAR",
+     "correct": false,
+     "final": {
+      "away": 20,
+      "home": 17
+     },
+     "game_id": "2026_10_CAR_NO",
+     "game_type": "REG",
+     "home": "NO",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": 1.0,
+     "market_total": 49.0,
+     "model_score": {
+      "away": 22.821449,
+      "home": 25.060828
+     },
+     "model_spread": 2.239379,
+     "model_total": 47.882277,
+     "pick": "NO",
+     "pick_prob": 0.522552,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.239379,
+      "line": -1.0,
+      "team": "NO"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.117723,
+      "line": 49.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "HOU",
+     "correct": false,
+     "final": {
+      "away": 24,
+      "home": 27
+     },
+     "game_id": "2026_10_HOU_CLE",
+     "game_type": "REG",
+     "home": "CLE",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": -4.5,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 23.791325,
+      "home": 19.393031
+     },
+     "model_spread": -4.398295,
+     "model_total": 43.184356,
+     "pick": "HOU",
+     "pick_prob": 0.672451,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.101705,
+      "line": 4.5,
+      "team": "CLE"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.684356,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "JAX",
+     "correct": true,
+     "final": {
+      "away": 40,
+      "home": 23
+     },
+     "game_id": "2026_10_JAX_TEN",
+     "game_type": "REG",
+     "home": "TEN",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": -10.5,
+     "market_total": 46.0,
+     "model_score": {
+      "away": 28.767485,
+      "home": 16.280867
+     },
+     "model_spread": -12.486617,
+     "model_total": 45.048352,
+     "pick": "JAX",
+     "pick_prob": 0.838425,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.986617,
+      "line": -10.5,
+      "team": "JAX"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.951648,
+      "line": 46.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "KC",
+     "correct": true,
+     "final": {
+      "away": 35,
+      "home": 13
+     },
+     "game_id": "2026_10_KC_ATL",
+     "game_type": "REG",
+     "home": "ATL",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": -3.0,
+     "market_total": 47.5,
+     "model_score": {
+      "away": 25.109299,
+      "home": 21.808695
+     },
+     "model_spread": -3.300603,
+     "model_total": 46.917994,
+     "pick": "KC",
+     "pick_prob": 0.622567,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.300603,
+      "line": -3.0,
+      "team": "KC"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.582006,
+      "line": 47.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "MIA",
+     "correct": true,
+     "final": {
+      "away": 22,
+      "home": 24
+     },
+     "game_id": "2026_10_MIA_IND",
+     "game_type": "REG",
+     "home": "IND",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": 4.5,
+     "market_total": 37.5,
+     "model_score": {
+      "away": 19.491917,
+      "home": 25.054077
+     },
+     "model_spread": 5.56216,
+     "model_total": 44.545993,
+     "pick": "IND",
+     "pick_prob": 0.651145,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.06216,
+      "line": -4.5,
+      "team": "IND"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 7.045993,
+      "line": 37.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "MIN",
+     "correct": false,
+     "final": {
+      "away": 30,
+      "home": 10
+     },
+     "game_id": "2026_10_MIN_GB",
+     "game_type": "REG",
+     "home": "GB",
+     "kickoff": "2026-11-15T18:00:00Z",
+     "market_spread": 2.5,
+     "market_total": 42.0,
+     "model_score": {
+      "away": 18.96247,
+      "home": 24.380201
+     },
+     "model_spread": 5.417731,
+     "model_total": 43.342671,
+     "pick": "GB",
+     "pick_prob": 0.580201,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.917731,
+      "line": -2.5,
+      "team": "GB"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.342671,
+      "line": 42.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LA",
+     "correct": true,
+     "final": {
+      "away": 34,
+      "home": 6
+     },
+     "game_id": "2026_10_LA_ARI",
+     "game_type": "REG",
+     "home": "ARI",
+     "kickoff": "2026-11-15T21:05:00Z",
+     "market_spread": -10.0,
+     "market_total": 38.0,
+     "model_score": {
+      "away": 28.493792,
+      "home": 19.448166
+     },
+     "model_spread": -9.045626,
+     "model_total": 47.941959,
+     "pick": "LA",
+     "pick_prob": 0.822257,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.954374,
+      "line": 10.0,
+      "team": "ARI"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 9.941959,
+      "line": 38.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "SEA",
+     "correct": true,
+     "final": {
+      "away": 21,
+      "home": 13
+     },
+     "game_id": "2026_10_SEA_LV",
+     "game_type": "REG",
+     "home": "LV",
+     "kickoff": "2026-11-15T21:05:00Z",
+     "market_spread": -6.5,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 27.099287,
+      "home": 18.551222
+     },
+     "model_spread": -8.548065,
+     "model_total": 45.65051,
+     "pick": "SEA",
+     "pick_prob": 0.735236,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.048065,
+      "line": -6.5,
+      "team": "SEA"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 5.15051,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "SF",
+     "correct": true,
+     "final": {
+      "away": 46,
+      "home": 40
+     },
+     "game_id": "2026_10_SF_DAL",
+     "game_type": "REG",
+     "home": "DAL",
+     "kickoff": "2026-11-15T21:25:00Z",
+     "market_spread": -4.0,
+     "market_total": 56.0,
+     "model_score": {
+      "away": 29.399122,
+      "home": 25.796779
+     },
+     "model_spread": -3.602343,
+     "model_total": 55.195901,
+     "pick": "SF",
+     "pick_prob": 0.656295,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.397657,
+      "line": 4.0,
+      "team": "DAL"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.804099,
+      "line": 56.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "PIT",
+     "correct": true,
+     "final": {
+      "away": 18,
+      "home": 38
+     },
+     "game_id": "2026_10_PIT_CIN",
+     "game_type": "REG",
+     "home": "CIN",
+     "kickoff": "2026-11-16T01:20:00Z",
+     "market_spread": 3.5,
+     "market_total": 49.5,
+     "model_score": {
+      "away": 21.7044,
+      "home": 25.197409
+     },
+     "model_spread": 3.493009,
+     "model_total": 46.901808,
+     "pick": "CIN",
+     "pick_prob": 0.616377,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.006991,
+      "line": 3.5,
+      "team": "PIT"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.598192,
+      "line": 49.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "LAC",
+     "correct": false,
+     "final": {
+      "away": 23,
+      "home": 20
+     },
+     "game_id": "2026_10_LAC_BAL",
+     "game_type": "REG",
+     "home": "BAL",
+     "kickoff": "2026-11-17T01:15:00Z",
+     "market_spread": 4.5,
+     "market_total": 39.0,
+     "model_score": {
+      "away": 17.106922,
+      "home": 20.551287
+     },
+     "model_spread": 3.444365,
+     "model_total": 37.65821,
+     "pick": "BAL",
+     "pick_prob": 0.647021,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.055635,
+      "line": 4.5,
+      "team": "LAC"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.34179,
+      "line": 39.0,
+      "side": "UNDER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    7,
+    14
+   ],
+   "total": [
+    6,
+    14
+   ],
+   "week": 10,
+   "winner": [
+    9,
+    14
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "JAX",
+     "correct": true,
+     "final": {
+      "away": 33,
+      "home": 10
+     },
+     "game_id": "2026_09_JAX_BAL",
+     "game_type": "REG",
+     "home": "BAL",
+     "kickoff": "2026-11-06T01:15:00Z",
+     "market_spread": -10.0,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 26.263087,
+      "home": 17.045963
+     },
+     "model_spread": -9.217123,
+     "model_total": 43.30905,
+     "pick": "JAX",
+     "pick_prob": 0.822583,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.782877,
+      "line": 10.0,
+      "team": "BAL"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.80905,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CIN",
+     "correct": true,
+     "final": {
+      "away": 34,
+      "home": 17
+     },
+     "game_id": "2026_09_CIN_ATL",
+     "game_type": "REG",
+     "home": "ATL",
+     "kickoff": "2026-11-08T14:30:00Z",
+     "market_spread": -3.5,
+     "market_total": 52.0,
+     "model_score": {
+      "away": 27.835106,
+      "home": 22.974152
+     },
+     "model_spread": -4.860954,
+     "model_total": 50.809257,
+     "pick": "CIN",
+     "pick_prob": 0.638725,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.360954,
+      "line": -3.5,
+      "team": "CIN"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.190743,
+      "line": 52.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "CLE",
+     "correct": true,
+     "final": {
+      "away": 22,
+      "home": 23
+     },
+     "game_id": "2026_09_CLE_NO",
+     "game_type": "REG",
+     "home": "NO",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": 3.5,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 17.93867,
+      "home": 24.551277
+     },
+     "model_spread": 6.612607,
+     "model_total": 42.489946,
+     "pick": "NO",
+     "pick_prob": 0.618238,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.112607,
+      "line": -3.5,
+      "team": "NO"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.010054,
+      "line": 42.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "DAL",
+     "correct": true,
+     "final": {
+      "away": 27,
+      "home": 23
+     },
+     "game_id": "2026_09_DAL_IND",
+     "game_type": "REG",
+     "home": "IND",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": -4.5,
+     "market_total": 51.5,
+     "model_score": {
+      "away": 26.071736,
+      "home": 25.312805
+     },
+     "model_spread": -0.758931,
+     "model_total": 51.384541,
+     "pick": "DAL",
+     "pick_prob": 0.667442,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.741069,
+      "line": 4.5,
+      "team": "IND"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.115459,
+      "line": 51.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "DEN",
+     "correct": true,
+     "final": {
+      "away": 26,
+      "home": 21
+     },
+     "game_id": "2026_09_DEN_CAR",
+     "game_type": "REG",
+     "home": "CAR",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": -2.5,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 23.82561,
+      "home": 20.446758
+     },
+     "model_spread": -3.378853,
+     "model_total": 44.272368,
+     "pick": "DEN",
+     "pick_prob": 0.600425,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.878853,
+      "line": -2.5,
+      "team": "DEN"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.227632,
+      "line": 44.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "DET",
+     "correct": true,
+     "final": {
+      "away": 19,
+      "home": 9
+     },
+     "game_id": "2026_09_DET_MIA",
+     "game_type": "REG",
+     "home": "MIA",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": -6.5,
+     "market_total": 50.0,
+     "model_score": {
+      "away": 27.006961,
+      "home": 21.832423
+     },
+     "model_spread": -5.174538,
+     "model_total": 48.839384,
+     "pick": "DET",
+     "pick_prob": 0.732585,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.325462,
+      "line": 6.5,
+      "team": "MIA"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.160616,
+      "line": 50.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "LA",
+     "correct": true,
+     "final": {
+      "away": 20,
+      "home": 13
+     },
+     "game_id": "2026_09_LA_WAS",
+     "game_type": "REG",
+     "home": "WAS",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": -4.5,
+     "market_total": 47.5,
+     "model_score": {
+      "away": 25.127106,
+      "home": 22.197301
+     },
+     "model_spread": -2.929805,
+     "model_total": 47.324406,
+     "pick": "LA",
+     "pick_prob": 0.671318,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.570195,
+      "line": 4.5,
+      "team": "WAS"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.175594,
+      "line": 47.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NYG",
+     "correct": true,
+     "final": {
+      "away": 19,
+      "home": 11
+     },
+     "game_id": "2026_09_NYG_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": -3.0,
+     "market_total": 38.5,
+     "model_score": {
+      "away": 22.733706,
+      "home": 19.1276
+     },
+     "model_spread": -3.606106,
+     "model_total": 41.861306,
+     "pick": "NYG",
+     "pick_prob": 0.617827,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.606106,
+      "line": -3.0,
+      "team": "NYG"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 3.361306,
+      "line": 38.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NYJ",
+     "correct": true,
+     "final": {
+      "away": 12,
+      "home": 35
+     },
+     "game_id": "2026_09_NYJ_KC",
+     "game_type": "REG",
+     "home": "KC",
+     "kickoff": "2026-11-08T18:00:00Z",
+     "market_spread": 9.5,
+     "market_total": 48.0,
+     "model_score": {
+      "away": 17.029332,
+      "home": 27.683359
+     },
+     "model_spread": 10.654027,
+     "model_total": 44.712692,
+     "pick": "KC",
+     "pick_prob": 0.802004,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.154027,
+      "line": -9.5,
+      "team": "KC"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.287308,
+      "line": 48.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "HOU",
+     "correct": true,
+     "final": {
+      "away": 44,
+      "home": 22
+     },
+     "game_id": "2026_09_HOU_LAC",
+     "game_type": "REG",
+     "home": "LAC",
+     "kickoff": "2026-11-08T21:05:00Z",
+     "market_spread": -5.0,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 24.348089,
+      "home": 19.076799
+     },
+     "model_spread": -5.271289,
+     "model_total": 43.424888,
+     "pick": "HOU",
+     "pick_prob": 0.686192,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.271289,
+      "line": -5.0,
+      "team": "HOU"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.924888,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LV",
+     "correct": true,
+     "final": {
+      "away": 17,
+      "home": 38
+     },
+     "game_id": "2026_09_LV_SF",
+     "game_type": "REG",
+     "home": "SF",
+     "kickoff": "2026-11-08T21:05:00Z",
+     "market_spread": 9.5,
+     "market_total": 52.0,
+     "model_score": {
+      "away": 19.367762,
+      "home": 31.291387
+     },
+     "model_spread": 11.923624,
+     "model_total": 50.659149,
+     "pick": "SF",
+     "pick_prob": 0.800753,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 2.423624,
+      "line": -9.5,
+      "team": "SF"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.340851,
+      "line": 52.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "ARI",
+     "correct": true,
+     "final": {
+      "away": 3,
+      "home": 17
+     },
+     "game_id": "2026_09_ARI_SEA",
+     "game_type": "REG",
+     "home": "SEA",
+     "kickoff": "2026-11-08T21:25:00Z",
+     "market_spread": 8.5,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 17.149688,
+      "home": 26.809525
+     },
+     "model_spread": 9.659837,
+     "model_total": 43.959213,
+     "pick": "SEA",
+     "pick_prob": 0.772966,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.159837,
+      "line": -8.5,
+      "team": "SEA"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.459213,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "GB",
+     "correct": false,
+     "final": {
+      "away": 45,
+      "home": 27
+     },
+     "game_id": "2026_09_GB_NE",
+     "game_type": "REG",
+     "home": "NE",
+     "kickoff": "2026-11-08T21:25:00Z",
+     "market_spread": 3.0,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 21.624517,
+      "home": 25.355582
+     },
+     "model_spread": 3.731065,
+     "model_total": 46.980099,
+     "pick": "NE",
+     "pick_prob": 0.60086,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.731065,
+      "line": -3.0,
+      "team": "NE"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.480099,
+      "line": 44.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TB",
+     "correct": true,
+     "final": {
+      "away": 24,
+      "home": 27
+     },
+     "game_id": "2026_09_TB_CHI",
+     "game_type": "REG",
+     "home": "CHI",
+     "kickoff": "2026-11-09T01:20:00Z",
+     "market_spread": 6.0,
+     "market_total": 47.5,
+     "model_score": {
+      "away": 18.719309,
+      "home": 25.108269
+     },
+     "model_spread": 6.38896,
+     "model_total": 43.827578,
+     "pick": "CHI",
+     "pick_prob": 0.699099,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.38896,
+      "line": -6.0,
+      "team": "CHI"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 3.672422,
+      "line": 47.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "BUF",
+     "correct": true,
+     "final": {
+      "away": 23,
+      "home": 6
+     },
+     "game_id": "2026_09_BUF_MIN",
+     "game_type": "REG",
+     "home": "MIN",
+     "kickoff": "2026-11-10T01:15:00Z",
+     "market_spread": -3.5,
+     "market_total": 45.5,
+     "model_score": {
+      "away": 25.854527,
+      "home": 22.156367
+     },
+     "model_spread": -3.69816,
+     "model_total": 48.010893,
+     "pick": "BUF",
+     "pick_prob": 0.641109,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.19816,
+      "line": -3.5,
+      "team": "BUF"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.510893,
+      "line": 45.5,
+      "side": "OVER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    9,
+    15
+   ],
+   "total": [
+    8,
+    15
+   ],
+   "week": 9,
+   "winner": [
+    14,
+    15
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "CAR",
+     "correct": true,
+     "final": {
+      "away": 19,
+      "home": 27
+     },
+     "game_id": "2026_08_CAR_GB",
+     "game_type": "REG",
+     "home": "GB",
+     "kickoff": "2026-10-30T00:15:00Z",
+     "market_spread": 3.5,
+     "market_total": 47.0,
+     "model_score": {
+      "away": 19.522892,
+      "home": 26.361348
+     },
+     "model_spread": 6.838457,
+     "model_total": 45.88424,
+     "pick": "GB",
+     "pick_prob": 0.625187,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.338457,
+      "line": -3.5,
+      "team": "GB"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.11576,
+      "line": 47.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "ARI",
+     "correct": false,
+     "final": {
+      "away": 33,
+      "home": 30
+     },
+     "game_id": "2026_08_ARI_DAL",
+     "game_type": "REG",
+     "home": "DAL",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 7.5,
+     "market_total": 54.5,
+     "model_score": {
+      "away": 22.797105,
+      "home": 29.80337
+     },
+     "model_spread": 7.006266,
+     "model_total": 52.600475,
+     "pick": "DAL",
+     "pick_prob": 0.74495,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.493734,
+      "line": 7.5,
+      "team": "ARI"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.899525,
+      "line": 54.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "ATL",
+     "correct": true,
+     "final": {
+      "away": 0,
+      "home": 16
+     },
+     "game_id": "2026_08_ATL_TB",
+     "game_type": "REG",
+     "home": "TB",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 2.0,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 21.649383,
+      "home": 23.222678
+     },
+     "model_spread": 1.573295,
+     "model_total": 44.872061,
+     "pick": "TB",
+     "pick_prob": 0.554168,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.426705,
+      "line": 2.0,
+      "team": "ATL"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.372061,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "BAL",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 36
+     },
+     "game_id": "2026_08_BAL_BUF",
+     "game_type": "REG",
+     "home": "BUF",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 3.0,
+     "market_total": 54.5,
+     "model_score": {
+      "away": 22.192035,
+      "home": 31.460252
+     },
+     "model_spread": 9.268217,
+     "model_total": 53.652288,
+     "pick": "BUF",
+     "pick_prob": 0.609325,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 6.268217,
+      "line": -3.0,
+      "team": "BUF"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.847712,
+      "line": 54.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "CLE",
+     "correct": true,
+     "final": {
+      "away": 6,
+      "home": 27
+     },
+     "game_id": "2026_08_CLE_PIT",
+     "game_type": "REG",
+     "home": "PIT",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 3.5,
+     "market_total": 39.0,
+     "model_score": {
+      "away": 17.96929,
+      "home": 21.744442
+     },
+     "model_spread": 3.775152,
+     "model_total": 39.713733,
+     "pick": "PIT",
+     "pick_prob": 0.619425,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.275152,
+      "line": -3.5,
+      "team": "PIT"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.713733,
+      "line": 39.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "IND",
+     "correct": true,
+     "final": {
+      "away": 7,
+      "home": 42
+     },
+     "game_id": "2026_08_IND_JAX",
+     "game_type": "REG",
+     "home": "JAX",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 10.0,
+     "market_total": 45.5,
+     "model_score": {
+      "away": 17.566032,
+      "home": 28.353527
+     },
+     "model_spread": 10.787494,
+     "model_total": 45.919559,
+     "pick": "JAX",
+     "pick_prob": 0.809396,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.787494,
+      "line": -10.0,
+      "team": "JAX"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.419559,
+      "line": 45.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LV",
+     "correct": false,
+     "final": {
+      "away": 38,
+      "home": 33
+     },
+     "game_id": "2026_08_LV_NYJ",
+     "game_type": "REG",
+     "home": "NYJ",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 1.5,
+     "market_total": 46.5,
+     "model_score": {
+      "away": 21.951878,
+      "home": 23.005389
+     },
+     "model_spread": 1.053512,
+     "model_total": 44.957267,
+     "pick": "NYJ",
+     "pick_prob": 0.539471,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.446488,
+      "line": 1.5,
+      "team": "LV"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.542733,
+      "line": 46.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "MIN",
+     "correct": true,
+     "final": {
+      "away": 15,
+      "home": 19
+     },
+     "game_id": "2026_08_MIN_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 3.5,
+     "market_total": 46.0,
+     "model_score": {
+      "away": 23.752795,
+      "home": 24.445721
+     },
+     "model_spread": 0.692925,
+     "model_total": 48.198516,
+     "pick": "DET",
+     "pick_prob": 0.609806,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.807075,
+      "line": 3.5,
+      "team": "MIN"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.198516,
+      "line": 46.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TEN",
+     "correct": true,
+     "final": {
+      "away": 36,
+      "home": 43
+     },
+     "game_id": "2026_08_TEN_CIN",
+     "game_type": "REG",
+     "home": "CIN",
+     "kickoff": "2026-11-01T18:00:00Z",
+     "market_spread": 13.5,
+     "market_total": 46.0,
+     "model_score": {
+      "away": 15.381714,
+      "home": 29.556152
+     },
+     "model_spread": 14.174438,
+     "model_total": 44.937865,
+     "pick": "CIN",
+     "pick_prob": 0.881154,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.674438,
+      "line": -13.5,
+      "team": "CIN"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.062135,
+      "line": 46.0,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "LAC",
+     "correct": true,
+     "final": {
+      "away": 9,
+      "home": 24
+     },
+     "game_id": "2026_08_LAC_LA",
+     "game_type": "REG",
+     "home": "LA",
+     "kickoff": "2026-11-01T21:05:00Z",
+     "market_spread": 6.5,
+     "market_total": 45.5,
+     "model_score": {
+      "away": 18.735633,
+      "home": 26.822426
+     },
+     "model_spread": 8.086792,
+     "model_total": 45.558059,
+     "pick": "LA",
+     "pick_prob": 0.718802,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.586792,
+      "line": -6.5,
+      "team": "LA"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.058059,
+      "line": 45.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "KC",
+     "correct": false,
+     "final": {
+      "away": 24,
+      "home": 28
+     },
+     "game_id": "2026_08_KC_DEN",
+     "game_type": "REG",
+     "home": "DEN",
+     "kickoff": "2026-11-01T21:25:00Z",
+     "market_spread": -1.0,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 20.146262,
+      "home": 22.200874
+     },
+     "model_spread": 2.054611,
+     "model_total": 42.347136,
+     "pick": "KC",
+     "pick_prob": 0.536574,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.054611,
+      "line": 1.0,
+      "team": "DEN"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.847136,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NE",
+     "correct": true,
+     "final": {
+      "away": 24,
+      "home": 19
+     },
+     "game_id": "2026_08_NE_MIA",
+     "game_type": "REG",
+     "home": "MIA",
+     "kickoff": "2026-11-01T21:25:00Z",
+     "market_spread": -7.0,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 26.862268,
+      "home": 19.56969
+     },
+     "model_spread": -7.292579,
+     "model_total": 46.431958,
+     "pick": "NE",
+     "pick_prob": 0.751286,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.292579,
+      "line": -7.0,
+      "team": "NE"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 4.931958,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "PHI",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 27
+     },
+     "game_id": "2026_08_PHI_WAS",
+     "game_type": "REG",
+     "home": "WAS",
+     "kickoff": "2026-11-02T01:20:00Z",
+     "market_spread": 6.0,
+     "market_total": 40.5,
+     "model_score": {
+      "away": 19.650785,
+      "home": 25.028489
+     },
+     "model_spread": 5.377703,
+     "model_total": 44.679274,
+     "pick": "WAS",
+     "pick_prob": 0.697339,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.622297,
+      "line": 6.0,
+      "team": "PHI"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.179274,
+      "line": 40.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CHI",
+     "correct": false,
+     "final": {
+      "away": 34,
+      "home": 17
+     },
+     "game_id": "2026_08_CHI_SEA",
+     "game_type": "REG",
+     "home": "SEA",
+     "kickoff": "2026-11-03T01:15:00Z",
+     "market_spread": 3.0,
+     "market_total": 46.5,
+     "model_score": {
+      "away": 20.276362,
+      "home": 24.35686
+     },
+     "model_spread": 4.080498,
+     "model_total": 44.633222,
+     "pick": "SEA",
+     "pick_prob": 0.600231,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.080498,
+      "line": -3.0,
+      "team": "SEA"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 1.866778,
+      "line": 46.5,
+      "side": "UNDER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    8,
+    14
+   ],
+   "total": [
+    5,
+    14
+   ],
+   "week": 8,
+   "winner": [
+    10,
+    14
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "NE",
+     "correct": true,
+     "final": {
+      "away": 24,
+      "home": 30
+     },
+     "game_id": "2026_07_NE_CHI",
+     "game_type": "REG",
+     "home": "CHI",
+     "kickoff": "2026-10-23T00:15:00Z",
+     "market_spread": 3.0,
+     "market_total": 50.5,
+     "model_score": {
+      "away": 23.492966,
+      "home": 22.940462
+     },
+     "model_spread": -0.552504,
+     "model_total": 46.433429,
+     "pick": "CHI",
+     "pick_prob": 0.588231,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.552504,
+      "line": 3.0,
+      "team": "NE"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.066571,
+      "line": 50.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "PIT",
+     "correct": true,
+     "final": {
+      "away": 16,
+      "home": 10
+     },
+     "game_id": "2026_07_PIT_NO",
+     "game_type": "REG",
+     "home": "NO",
+     "kickoff": "2026-10-25T13:30:00Z",
+     "market_spread": -3.0,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 24.131577,
+      "home": 22.053742
+     },
+     "model_spread": -2.077835,
+     "model_total": 46.185318,
+     "pick": "PIT",
+     "pick_prob": 0.614976,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.922165,
+      "line": 3.0,
+      "team": "NO"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.685318,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CIN",
+     "correct": true,
+     "final": {
+      "away": 35,
+      "home": 13
+     },
+     "game_id": "2026_07_CIN_BAL",
+     "game_type": "REG",
+     "home": "BAL",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": -3.0,
+     "market_total": 46.0,
+     "model_score": {
+      "away": 23.894604,
+      "home": 23.246725
+     },
+     "model_spread": -0.647879,
+     "model_total": 47.141329,
+     "pick": "CIN",
+     "pick_prob": 0.611207,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.352121,
+      "line": 3.0,
+      "team": "BAL"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.141329,
+      "line": 46.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CLE",
+     "correct": true,
+     "final": {
+      "away": 27,
+      "home": 24
+     },
+     "game_id": "2026_07_CLE_TEN",
+     "game_type": "REG",
+     "home": "TEN",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": -1.5,
+     "market_total": 37.0,
+     "model_score": {
+      "away": 20.111961,
+      "home": 17.260233
+     },
+     "model_spread": -2.851728,
+     "model_total": 37.372193,
+     "pick": "CLE",
+     "pick_prob": 0.566862,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.351728,
+      "line": -1.5,
+      "team": "CLE"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.372193,
+      "line": 37.0,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "IND",
+     "correct": true,
+     "final": {
+      "away": 10,
+      "home": 16
+     },
+     "game_id": "2026_07_IND_MIN",
+     "game_type": "REG",
+     "home": "MIN",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": 6.5,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 16.964043,
+      "home": 27.44922
+     },
+     "model_spread": 10.485177,
+     "model_total": 44.413264,
+     "pick": "MIN",
+     "pick_prob": 0.721745,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.985177,
+      "line": -6.5,
+      "team": "MIN"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.913264,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "MIA",
+     "correct": false,
+     "final": {
+      "away": 28,
+      "home": 25
+     },
+     "game_id": "2026_07_MIA_NYJ",
+     "game_type": "REG",
+     "home": "NYJ",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": 4.0,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 20.438007,
+      "home": 20.744713
+     },
+     "model_spread": 0.306706,
+     "model_total": 41.18272,
+     "pick": "NYJ",
+     "pick_prob": 0.629547,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 3.693294,
+      "line": 4.0,
+      "team": "MIA"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.68272,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "NYG",
+     "correct": false,
+     "final": {
+      "away": 27,
+      "home": 21
+     },
+     "game_id": "2026_07_NYG_HOU",
+     "game_type": "REG",
+     "home": "HOU",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": 10.5,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 18.052112,
+      "home": 28.217158
+     },
+     "model_spread": 10.165046,
+     "model_total": 46.26927,
+     "pick": "HOU",
+     "pick_prob": 0.817437,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.334954,
+      "line": 10.5,
+      "team": "NYG"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.76927,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "SF",
+     "correct": false,
+     "final": {
+      "away": 20,
+      "home": 29
+     },
+     "game_id": "2026_07_SF_ATL",
+     "game_type": "REG",
+     "home": "ATL",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": -2.5,
+     "market_total": 50.5,
+     "model_score": {
+      "away": 28.25424,
+      "home": 23.029041
+     },
+     "model_spread": -5.225199,
+     "model_total": 51.283281,
+     "pick": "SF",
+     "pick_prob": 0.602242,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.725199,
+      "line": -2.5,
+      "team": "SF"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.783281,
+      "line": 50.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TB",
+     "correct": false,
+     "final": {
+      "away": 43,
+      "home": 13
+     },
+     "game_id": "2026_07_TB_CAR",
+     "game_type": "REG",
+     "home": "CAR",
+     "kickoff": "2026-10-25T17:00:00Z",
+     "market_spread": 3.0,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 18.420798,
+      "home": 24.023285
+     },
+     "model_spread": 5.602487,
+     "model_total": 42.444083,
+     "pick": "CAR",
+     "pick_prob": 0.596749,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.602487,
+      "line": -3.0,
+      "team": "CAR"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.055917,
+      "line": 44.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "DEN",
+     "correct": true,
+     "final": {
+      "away": 30,
+      "home": 16
+     },
+     "game_id": "2026_07_DEN_ARI",
+     "game_type": "REG",
+     "home": "ARI",
+     "kickoff": "2026-10-25T20:05:00Z",
+     "market_spread": -4.5,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 25.747409,
+      "home": 20.699291
+     },
+     "model_spread": -5.048118,
+     "model_total": 46.446699,
+     "pick": "DEN",
+     "pick_prob": 0.672502,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.548118,
+      "line": -4.5,
+      "team": "DEN"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.946699,
+      "line": 43.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "GB",
+     "correct": true,
+     "final": {
+      "away": 17,
+      "home": 20
+     },
+     "game_id": "2026_07_GB_DET",
+     "game_type": "REG",
+     "home": "DET",
+     "kickoff": "2026-10-25T20:25:00Z",
+     "market_spread": 3.5,
+     "market_total": 55.5,
+     "model_score": {
+      "away": 25.207419,
+      "home": 28.404952
+     },
+     "model_spread": 3.197533,
+     "model_total": 53.612371,
+     "pick": "DET",
+     "pick_prob": 0.616866,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.302467,
+      "line": 3.5,
+      "team": "GB"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.887629,
+      "line": 55.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "LA",
+     "correct": true,
+     "final": {
+      "away": 35,
+      "home": 21
+     },
+     "game_id": "2026_07_LA_LV",
+     "game_type": "REG",
+     "home": "LV",
+     "kickoff": "2026-10-25T20:25:00Z",
+     "market_spread": -3.0,
+     "market_total": 48.5,
+     "model_score": {
+      "away": 26.705595,
+      "home": 23.925642
+     },
+     "model_spread": -2.779952,
+     "model_total": 50.631237,
+     "pick": "LA",
+     "pick_prob": 0.620008,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.220048,
+      "line": 3.0,
+      "team": "LV"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.131237,
+      "line": 48.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "KC",
+     "correct": true,
+     "final": {
+      "away": 3,
+      "home": 20
+     },
+     "game_id": "2026_07_KC_SEA",
+     "game_type": "REG",
+     "home": "SEA",
+     "kickoff": "2026-10-26T00:20:00Z",
+     "market_spread": 3.0,
+     "market_total": 42.5,
+     "model_score": {
+      "away": 20.864634,
+      "home": 22.406454
+     },
+     "model_spread": 1.54182,
+     "model_total": 43.271088,
+     "pick": "SEA",
+     "pick_prob": 0.587584,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 1.45818,
+      "line": 3.0,
+      "team": "KC"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.771088,
+      "line": 42.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DAL",
+     "correct": true,
+     "final": {
+      "away": 38,
+      "home": 21
+     },
+     "game_id": "2026_07_DAL_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-10-27T00:15:00Z",
+     "market_spread": -4.5,
+     "market_total": 44.0,
+     "model_score": {
+      "away": 22.07249,
+      "home": 23.631132
+     },
+     "model_spread": 1.558642,
+     "model_total": 45.703622,
+     "pick": "DAL",
+     "pick_prob": 0.663037,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 6.058642,
+      "line": 4.5,
+      "team": "PHI"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.703622,
+      "line": 44.0,
+      "side": "OVER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    5,
+    14
+   ],
+   "total": [
+    8,
+    14
+   ],
+   "week": 7,
+   "winner": [
+    10,
+    14
+   ]
+  },
+  {
+   "game_type": "REG",
+   "games": [
+    {
+     "away": "BAL",
+     "correct": false,
+     "final": {
+      "away": 10,
+      "home": 13
+     },
+     "game_id": "2026_06_BAL_CLE",
+     "game_type": "REG",
+     "home": "CLE",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": -3.0,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 22.337941,
+      "home": 19.792286
+     },
+     "model_spread": -2.545655,
+     "model_total": 42.130227,
+     "pick": "BAL",
+     "pick_prob": 0.625696,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 0.454345,
+      "line": 3.0,
+      "team": "CLE"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.630227,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CAR",
+     "correct": true,
+     "final": {
+      "away": 25,
+      "home": 14
+     },
+     "game_id": "2026_06_CAR_PHI",
+     "game_type": "REG",
+     "home": "PHI",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": -3.0,
+     "market_total": 39.5,
+     "model_score": {
+      "away": 22.092216,
+      "home": 21.510722
+     },
+     "model_spread": -0.581495,
+     "model_total": 43.602938,
+     "pick": "CAR",
+     "pick_prob": 0.608066,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.418505,
+      "line": 3.0,
+      "team": "PHI"
+     },
+     "tier": "LEAN",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 4.102938,
+      "line": 39.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "CHI",
+     "correct": true,
+     "final": {
+      "away": 31,
+      "home": 23
+     },
+     "game_id": "2026_06_CHI_ATL",
+     "game_type": "REG",
+     "home": "ATL",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": -1.5,
+     "market_total": 52.5,
+     "model_score": {
+      "away": 22.076719,
+      "home": 24.480982
+     },
+     "model_spread": 2.404262,
+     "model_total": 46.557701,
+     "pick": "CHI",
+     "pick_prob": 0.528679,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.904262,
+      "line": 1.5,
+      "team": "ATL"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 5.942299,
+      "line": 52.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NO",
+     "correct": true,
+     "final": {
+      "away": 34,
+      "home": 27
+     },
+     "game_id": "2026_06_NO_NYG",
+     "game_type": "REG",
+     "home": "NYG",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": -1.5,
+     "market_total": 46.5,
+     "model_score": {
+      "away": 19.820459,
+      "home": 24.587302
+     },
+     "model_spread": 4.766843,
+     "model_total": 44.40776,
+     "pick": "NO",
+     "pick_prob": 0.501951,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 6.266843,
+      "line": 1.5,
+      "team": "NYG"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.09224,
+      "line": 46.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "NYJ",
+     "correct": true,
+     "final": {
+      "away": 19,
+      "home": 26
+     },
+     "game_id": "2026_06_NYJ_NE",
+     "game_type": "REG",
+     "home": "NE",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": 7.5,
+     "market_total": 43.5,
+     "model_score": {
+      "away": 15.77605,
+      "home": 27.046149
+     },
+     "model_spread": 11.270098,
+     "model_total": 42.822199,
+     "pick": "NE",
+     "pick_prob": 0.755773,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.770098,
+      "line": -7.5,
+      "team": "NE"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.677801,
+      "line": 43.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "PIT",
+     "correct": true,
+     "final": {
+      "away": 26,
+      "home": 19
+     },
+     "game_id": "2026_06_PIT_TB",
+     "game_type": "REG",
+     "home": "TB",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": -2.5,
+     "market_total": 38.5,
+     "model_score": {
+      "away": 20.184413,
+      "home": 21.560181
+     },
+     "model_spread": 1.375768,
+     "model_total": 41.744595,
+     "pick": "PIT",
+     "pick_prob": 0.573241,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.875768,
+      "line": 2.5,
+      "team": "TB"
+     },
+     "tier": "LEAN",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 3.244595,
+      "line": 38.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "TEN",
+     "correct": false,
+     "final": {
+      "away": 26,
+      "home": 20
+     },
+     "game_id": "2026_06_TEN_IND",
+     "game_type": "REG",
+     "home": "IND",
+     "kickoff": "2026-10-18T17:00:00Z",
+     "market_spread": 6.5,
+     "market_total": 44.5,
+     "model_score": {
+      "away": 16.814892,
+      "home": 25.503141
+     },
+     "model_spread": 8.688249,
+     "model_total": 42.318032,
+     "pick": "IND",
+     "pick_prob": 0.72273,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 2.188249,
+      "line": -6.5,
+      "team": "IND"
+     },
+     "tier": "SOLID",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 2.181968,
+      "line": 44.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "ARI",
+     "correct": false,
+     "final": {
+      "away": 18,
+      "home": 16
+     },
+     "game_id": "2026_06_ARI_LA",
+     "game_type": "REG",
+     "home": "LA",
+     "kickoff": "2026-10-18T20:05:00Z",
+     "market_spread": 12.5,
+     "market_total": 51.5,
+     "model_score": {
+      "away": 20.470913,
+      "home": 31.002996
+     },
+     "model_spread": 10.532083,
+     "model_total": 51.473908,
+     "pick": "LA",
+     "pick_prob": 0.852641,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.967917,
+      "line": 12.5,
+      "team": "ARI"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.026092,
+      "line": 51.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "BUF",
+     "correct": true,
+     "final": {
+      "away": 33,
+      "home": 30
+     },
+     "game_id": "2026_06_BUF_LV",
+     "game_type": "REG",
+     "home": "LV",
+     "kickoff": "2026-10-18T20:25:00Z",
+     "market_spread": -5.5,
+     "market_total": 53.5,
+     "model_score": {
+      "away": 29.869864,
+      "home": 23.679153
+     },
+     "model_spread": -6.190711,
+     "model_total": 53.549017,
+     "pick": "BUF",
+     "pick_prob": 0.696111,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 0.690711,
+      "line": -5.5,
+      "team": "BUF"
+     },
+     "tier": "SOLID",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 0.049017,
+      "line": 53.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "LAC",
+     "correct": true,
+     "final": {
+      "away": 6,
+      "home": 22
+     },
+     "game_id": "2026_06_LAC_KC",
+     "game_type": "REG",
+     "home": "KC",
+     "kickoff": "2026-10-18T20:25:00Z",
+     "market_spread": 7.5,
+     "market_total": 41.5,
+     "model_score": {
+      "away": 16.286891,
+      "home": 25.718527
+     },
+     "model_spread": 9.431636,
+     "model_total": 42.005418,
+     "pick": "KC",
+     "pick_prob": 0.787467,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 1.931636,
+      "line": -7.5,
+      "team": "KC"
+     },
+     "tier": "STRONG",
+     "total_correct": false,
+     "total_pick": {
+      "edge": 0.505418,
+      "line": 41.5,
+      "side": "OVER"
+     }
+    },
+    {
+     "away": "DAL",
+     "correct": true,
+     "final": {
+      "away": 13,
+      "home": 23
+     },
+     "game_id": "2026_06_DAL_GB",
+     "game_type": "REG",
+     "home": "GB",
+     "kickoff": "2026-10-19T00:20:00Z",
+     "market_spread": 0.5,
+     "market_total": 53.5,
+     "model_score": {
+      "away": 22.6438,
+      "home": 27.951009
+     },
+     "model_spread": 5.307209,
+     "model_total": 50.594809,
+     "pick": "GB",
+     "pick_prob": 0.505321,
+     "spread_correct": true,
+     "spread_pick": {
+      "edge": 4.807209,
+      "line": -0.5,
+      "team": "GB"
+     },
+     "tier": "TOSS-UP",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 2.905191,
+      "line": 53.5,
+      "side": "UNDER"
+     }
+    },
+    {
+     "away": "WAS",
+     "correct": true,
+     "final": {
+      "away": 17,
+      "home": 23
+     },
+     "game_id": "2026_06_WAS_SF",
+     "game_type": "REG",
+     "home": "SF",
+     "kickoff": "2026-10-20T00:15:00Z",
+     "market_spread": 7.5,
+     "market_total": 52.0,
+     "model_score": {
+      "away": 19.563626,
+      "home": 30.685798
+     },
+     "model_spread": 11.122173,
+     "model_total": 50.249424,
+     "pick": "SF",
+     "pick_prob": 0.78096,
+     "spread_correct": false,
+     "spread_pick": {
+      "edge": 3.622173,
+      "line": -7.5,
+      "team": "SF"
+     },
+     "tier": "STRONG",
+     "total_correct": true,
+     "total_pick": {
+      "edge": 1.750576,
+      "line": 52.0,
+      "side": "UNDER"
+     }
+    }
+   ],
+   "season": 2026,
+   "spread": [
+    4,
+    12
+   ],
+   "total": [
+    5,
+    12
+   ],
+   "week": 6,
+   "winner": [
+    9,
+    12
+   ]
+  }
+ ]
+}
