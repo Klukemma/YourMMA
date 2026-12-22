@@ -302,6 +302,12 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
                                   player per team-game for red-zone and goal-to-go carries, targets
                                   and touchdowns; the measurement plan is in its docstring (sync +
                                   loaders)
+    nfl/engine/probe_lines.py     A1-02's one-off probe of past opening and closing prices (stopped;
+                                  see "What was tried and not shipped")
+    nfl/engine/probe_qb.py        F1-14's probe, Weeks 16-17 of 2026: on the dispatcher's runs before
+                                  a kickoff window, the quarterbacks ESPN names for each game about to
+                                  start (names only) -> nfl/data/qb_probe/; its report decides whether
+                                  a "QB differs from the projection" flag is wired (90% or more)
     nfl/data/                     snapshots (games, team games, QB games, injuries, approach and
                                   approach players), odds cache, pick log
     nfl/data/ncaa/                college snapshot: schedule and lines per season, teams, the live week

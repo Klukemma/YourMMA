@@ -651,6 +651,11 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     key_set = bool((api_key if api_key is not None else os.environ.get("ODDS_API_KEY", "")).strip())
     no.refresh_td(cache, upcoming, api_key=api_key, log=log, now=clock,
                   plan=no.month_plan(games, clock, cache, log) if key_set else None)
+    # F1-14's probe: on the dispatcher's runs before a kickoff window only,
+    # for two game weeks, what ESPN says about each game's quarterbacks.
+    if os.environ.get("ODDS_REFRESH") in ("lines", "final"):
+        import probe_qb
+        probe_qb.probe(games, now, log=log)
     # F1-20: when the schedule's posted lines (the fallback price) and
     # projected QBs were first seen as they are now.
     moved = no.note_schedule(cache, games[~games["played"] & (games["kickoff"] > now)], now=clock)
