@@ -85,7 +85,8 @@ def test_the_cache_was_bumped_for_the_underdog_ticket_and_the_page_reads_it():
     js = (APP / "app.js").read_text()
     assert "d.days" in js and '"underdog"' in js and "cannot_both_win" in js
     # the one plain line on the lottery, and the market chance in words
-    assert ("One underdog drawn by lot - likelier ones a little more often - plus favourites to 3-5x. "
+    # The band is the rule's own (I1-11), never typed.
+    assert ("One underdog drawn by lot - likelier ones a little more often - plus favourites to ${bandX(RULE().band)}. "
             "Each underdog's lot number is fixed for the day; until the ticket locks, a price move can "
             "still change which underdog is drawn.") in js
     assert "by the prices" in js and "Only one underdog fit" in js
@@ -287,7 +288,8 @@ def test_every_v2_leg_is_labelled_by_its_market_and_an_estimate_says_so():
     assert "Pays, est." not in ticket_of(card, "Mixed ticket") and ">Market<" in r["mixed"]
     # whose price: a prop's moneyline pair, a spread at the schedule's pair
     assert "its moneyline: best of books" in r["props"]
-    assert "priced at the schedule&#39;s posted price at the schedule&#39;s line" in r["mixed"]
+    # Every leg says whose price and when (I1-19); this file records no time.
+    assert "Schedule&#39;s posted price at the schedule&#39;s line · price time not recorded" in r["mixed"]
     assert r["band"] == "how often its real price paid 3-5x in the backtest: not measured yet"
     assert r["take"] == "Likeliest none · Underdog none · Mixed x3.90 · Props x3.90 est."
     # one plain line per kind, numbers read from the rule

@@ -423,11 +423,92 @@ const DESK = (() => {
     return { show, restart(name) { started[name] = false; } };
   }
 
+  /* ------------------------------------------------------------- freshness */
+  // I1-12: a data file the service worker served from the phone's cache,
+  // because the network failed or hung, carries x-desk-saved (when it was
+  // fetched). fetched() returns that time - "" when unknown - or undefined
+  // for a fresh copy, and remembers each file's ETag / Last-Modified for
+  // the re-check below.
+  const seen = {};
+  let checkedAt = Date.now();
+  function fetched(url, res) {
+    const h = res && res.headers;
+    if (!h) return undefined;
+    const saved = h.get("x-desk-saved");
+    if (saved == null) seen[url] = { etag: h.get("etag"), lm: h.get("last-modified") };
+    checkedAt = Date.now();
+    return saved == null ? undefined : saved;
+  }
+  const clock = (iso) => {
+    const t = new Date(iso);
+    return Number.isFinite(t.getTime())
+      ? t.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  };
+  // The line under the header (MMA, Soccer, Multi; the NFL app has its own
+  // freshness bar): "No connection: this is the copy saved on this phone".
+  function savedBar(at) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    let bar = document.getElementById("desk-saved");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-saved";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+      bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) reload(); });
+    }
+    const when = at ? clock(at) : "";
+    bar.innerHTML = `<b>No connection: this is the copy saved on this phone${when ? `, fetched ${esc(when)}` : ""}.</b>
+      <button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>`;
+  }
+  // I1-13: back on screen after ten minutes or more, ask each data file
+  // loaded fresh whether it changed (a HEAD request, which the service worker
+  // lets through); only when one has, a notice offers the newer picks.
+  const RECHECK = 10 * 60 * 1000;
+  const due = (last, now) => now - last >= RECHECK;
+  async function recheck() {
+    if (document.hidden || !due(checkedAt, Date.now())) return;
+    checkedAt = Date.now();
+    for (const [url, was] of Object.entries(seen)) {
+      if (!was.etag && !was.lm) continue;
+      try {
+        const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+        if (!r.ok) continue;
+        const etag = r.headers.get("etag"), lm = r.headers.get("last-modified");
+        if ((was.etag && etag && etag !== was.etag) || (!was.etag && was.lm && lm && lm !== was.lm)) {
+          toast("Newer picks are in.", "Show", () => reload(), 0);
+          return;
+        }
+      } catch (e) { return; }
+    }
+  }
+  document.addEventListener("visibilitychange", () => { recheck(); });
+
+  // I1-18: "did betting this make money?" in one wording for every app.
+  // r: { roi, interval: [lo, hi], bets, record: "Backtest" | "Live record",
+  // period: "2020 onward" }. The verdict follows the range: zero inside it
+  // (or on its edge) is "not distinguishable from zero"; all of it below,
+  // "lost money"; all above, "above zero in this record", with the warning
+  // that one of many records can clear zero by luck.
+  function verdict(r) {
+    r = r || {};
+    const head = [r.record || "This record", r.period].filter(Boolean).join(", ");
+    if (r.bets === 0 || (r.bets == null && r.roi == null)) return `${head}: nothing settled yet.`;
+    const what = r.bets != null ? `${head}, ${Number(r.bets).toLocaleString()} bets` : head;
+    if (r.roi == null) return `${what}: return not measured.`;
+    const iv = r.interval;
+    if (!Array.isArray(iv) || iv[0] == null || iv[1] == null) return `${what}: range not measured, so no verdict.`;
+    if (iv[0] <= 0 && iv[1] >= 0) return `${what}: not distinguishable from zero.`;
+    if (iv[1] < 0) return `${what}: lost money.`;
+    return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
+  }
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict };
 })();
 // desk.js:end
 
@@ -479,6 +560,9 @@ async function load(name) {
   if (embedded && embedded[name]) return embedded[name];
   const res = await fetch(`data/${name}.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${name}.json — ${res.status}`);
+  // A copy the phone saved, served because the network failed or hung, says so.
+  const saved = DESK.fetched(`data/${name}.json`, res);
+  if (saved !== undefined) DESK.savedBar(saved);
   return res.json();
 }
 
@@ -520,7 +604,7 @@ function doubtCard(fights, caveat) {
   const flagged = ranked.filter((f) => f.p_fail >= DOUBT_FLAG);
 
   const row = (f) => `<li>
-      <span><b>${esc(f.pick)}</b> <span class="mini">over ${esc(f.pick === f.red ? f.blue : f.red)}</span></span>
+      <span><button type="button" class="linkbtn inline" data-open-bout="${esc(f.red)}|${esc(f.blue)}"><b>${esc(f.pick)}</b></button> <span class="mini">over ${esc(f.pick === f.red ? f.blue : f.red)}</span></span>
       <span class="num ${doubtTone(f.p_fail)}">${Math.round(f.p_fail * 100)}%</span>
       <span class="meter ${doubtTone(f.p_fail)}" aria-hidden="true"><i style="width:${Math.round(f.p_fail * 100)}%"></i></span>
     </li>`;
@@ -655,6 +739,77 @@ function side(corner, name, record, share, picked) {
     </div>`;
 }
 
+// Once the card is over (I1-06): the graded summary from performance.json
+// (track_record.by_event, the row for this card's date), each pick tagged
+// won / lost / void. Null before the card or when the record is unreadable.
+let GRADED = null;
+const pairKey = (a, b) => [a, b].map((x) => String(x || "").trim().toLowerCase()).sort().join("|");
+function cardOver(d, perf, today = new Date()) {
+  const date = d.event && d.event.date;
+  if (!date) return null;
+  const local = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const row = ((perf && perf.track_record && perf.track_record.by_event) || []).find((r) => r.date === date);
+  if (row) {
+    const results = new Map((row.bouts || []).map((b) => [pairKey(b.red, b.blue), b]));
+    return { graded: row.graded, correct: row.correct, void: row.void || 0, results };
+  }
+  return date < local ? { graded: null } : null;
+}
+function overLine(o) {
+  if (!o) return "";
+  const head = o.graded == null ? "Card over · results not graded yet"
+    : `Card over · ${o.correct} of ${o.graded} picks right${o.void ? ` · ${o.void} void` : ""}`;
+  return `<div class="over"><b>${esc(head)}</b> <span class="mini">The next card appears here once it is predicted.</span></div>`;
+}
+const RESULT_TAG = { won: ["good", "Won"], lost: ["bad", "Lost"], void: ["flat", "Void"] };
+
+// "Compare these two" (I1-08): hidden until the fighter list has loaded and
+// both names are in it, then one tap opens Compare with the pair chosen.
+const compareLink = (f) => f.red && f.blue
+  ? `<button type="button" class="linkbtn" data-compare="${esc(f.red)}|${esc(f.blue)}" hidden>Compare these two ›</button>` : "";
+async function showCompareLinks() {
+  let n;
+  try { n = await load("names"); } catch (e) { return; }
+  const known = new Set(Object.values(n.names || {}));
+  document.querySelectorAll("[data-compare]").forEach((b) => {
+    b.hidden = !b.getAttribute("data-compare").split("|").every((x) => known.has(x));
+  });
+}
+// The chosen pair lives in the page address (?tab=compare&red=..&blue=..),
+// so a reload keeps it.
+function pairToUrl(red, blue) {
+  try {
+    const q = new URLSearchParams(location.search);
+    q.set("tab", "compare");
+    if (red) q.set("red", red); else q.delete("red");
+    if (blue) q.set("blue", blue); else q.delete("blue");
+    history.replaceState(null, "", `${location.pathname}?${q}`);
+  } catch (e) { /* a saved file may refuse */ }
+}
+let applyPair = null;
+// Open one bout and bring it into view (I1-14): from a YourMulti leg
+// (?bout=<red>|<blue>) or a "Most likely to be wrong" row. A bout no longer
+// on the card says so.
+function openBout(pair, fromLink = false) {
+  const m = [...document.querySelectorAll("#view-card details.match")].find((x) => x.getAttribute("data-bout") === pair);
+  if (!m) { DESK.toast(fromLink ? "That bout is not on the current card." : "That bout is not on the card."); return; }
+  m.open = true;
+  m.scrollIntoView({ block: "start", behavior: fromLink || DESK.calm() ? "auto" : "smooth" });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-open-bout]");
+  if (b) openBout(b.getAttribute("data-open-bout"));
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-compare]");
+  if (!b || !TABS) return;
+  const [red, blue] = b.getAttribute("data-compare").split("|");
+  pairToUrl(red, blue);
+  TABS.show("compare", false);
+  if (applyPair) applyPair(red, blue);
+  window.scrollTo({ top: 0 });
+});
+
 function boutRow(f, i) {
   const p = f.win_prob;
   const news = Array.isArray(f.intel) ? f.intel : [];
@@ -684,6 +839,11 @@ function boutRow(f, i) {
   // score nothing has measured, so they are not shown as if they meant
   // something. Everything else is one quiet line of facts.
   const tags = [];
+  const graded = GRADED && GRADED.results && GRADED.results.get(pairKey(f.red, f.blue));
+  if (graded && RESULT_TAG[graded.result]) {
+    const [tone, word] = RESULT_TAG[graded.result];
+    tags.push(`<span class="tag ${tone}">${graded.result === "won" ? icon("check", 'style="width:13px;height:13px"') + " " : ""}${word}</span>`);
+  }
   if (f.p_fail != null && f.p_fail >= DOUBT_FLAG)
     tags.push(`<span class="tag warn num" title="A second model's chance this pick loses">Doubt ${Math.round(f.p_fail * 100)}%</span>`);
   if (news.length)
@@ -798,17 +958,17 @@ function boutRow(f, i) {
           ${assumed}
         </div>
         ${lastFive}
-        ${closeBtn}
+        ${compareLink(f)}${closeBtn}
       </div>`;
   } else {
     detail = `<div class="detail">${pickPanel}${newsBlock(news)}${methodModel}
       <div class="note">No simulation: too much of these fighters' record is unmeasured, so the
       only honest answer is nothing.</div>
       ${lastFive}
-      ${closeBtn}</div>`;
+      ${compareLink(f)}${closeBtn}</div>`;
   }
 
-  return `<details class="match">
+  return `<details class="match" data-bout="${esc(f.red)}|${esc(f.blue)}">
     <summary>
       ${badges.length ? `<div class="match-top">${badges.join("")}${chev}</div>` : ""}
       <div class="sides">
@@ -885,9 +1045,10 @@ function ticketPanel(t) {
   return `<div class="panel">${head}
     <div class="stat3">
       <div><div class="k">Pays</div><div class="v">${mult(t.multiplier)}</div></div>
-      <div title="The chance every leg lands: each leg's blended chance (model and market), multiplied"><div class="k">Chance</div><div class="v">${chance(t.prob)}</div></div>
-      <div title="The same from the market's prices, the bookmaker's cut removed"><div class="k">Market</div><div class="v">${chance(t.market_prob)}</div></div>
+      <div><div class="k">Chance</div><div class="v">${chance(t.prob)}</div></div>
+      <div><div class="k">Market</div><div class="v">${chance(t.market_prob)}</div></div>
     </div>
+    <div class="mini">Chance: every leg landing, each leg's blended chance (model and market) multiplied. Market: the same from the prices, the bookmaker's cut removed.</div>
     <ul class="list">${(t.legs || []).map(legRow).join("")}</ul>
     <div class="mini">${esc(t.blurb)}</div>
     ${record}
@@ -954,6 +1115,9 @@ BOOT.card = async () => {
   catch (e) { return fail(el, e, "the card", () => BOOT.card()); }
   CARD = d;
   stamp();
+  let perf = null;
+  try { perf = await load("performance"); } catch (e) { perf = null; }
+  GRADED = cardOver(d, perf);
 
   const priced = d.fights.filter((f) => f.odds != null).length;
   // A refused bout keeps both fighters' records: for a UFC debutant the pro
@@ -987,6 +1151,7 @@ BOOT.card = async () => {
       <div class="facts">${[`${d.fights.length} picks`, d.fights.length ? `${priced} priced` : "",
         d.skipped?.length ? `<span class="warn">${d.skipped.length} not predicted</span>` : "",
         d.dataset_end ? `results to ${esc(shortDate(d.dataset_end))}` : ""].filter(Boolean).join(" · ")}</div>
+      ${overLine(GRADED)}
     </div>
     ${fold(d.caveats.model)}
     ${d.fights.length ? `<div class="matches">${d.fights.map(boutRow).join("")}</div>`
@@ -997,6 +1162,9 @@ BOOT.card = async () => {
     <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the card.</b>
       ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
       <div class="fold-body">${LEGEND}${about}</div></details>`;
+  showCompareLinks();
+  const want = new URLSearchParams(location.search).get("bout");
+  if (want) openBout(want, true);
 };
 
 // The header's second line: when the card was made and how far the data runs.
@@ -1028,7 +1196,7 @@ const inBand = (v, what) => {
 // A no-break space keeps each unit with its number, so a label wraps
 // between words and never strands "min" on a line of its own.
 const TAPE = [
-  ["Record", (s) => (s.cd_wins == null ? null
+  ["UFC record", (s) => (s.cd_wins == null ? null
     : `${Math.round(s.cd_wins)}–${Math.round(s.cd_losses)}`), "high"],
   ["UFC bouts", (s) => s.cd_bouts, "high", int],
   ["Win rate", (s) => s.cd_win_rate, "high", pct],
@@ -1238,17 +1406,31 @@ BOOT.compare = async () => {
     <div id="compare-out"></div>`;
 
   let redId = null, blueId = null;
-  attachPicker("pick-red", "list-red", (id) => { redId = id; renderCompare(redId, blueId); });
-  attachPicker("pick-blue", "list-blue", (id) => { blueId = id; renderCompare(redId, blueId); });
+  const keep = () => pairToUrl(redId && NAMES[redId], blueId && NAMES[blueId]);
+  attachPicker("pick-red", "list-red", (id) => { redId = id; keep(); renderCompare(redId, blueId); });
+  attachPicker("pick-blue", "list-blue", (id) => { blueId = id; keep(); renderCompare(redId, blueId); });
   $("compare-out").addEventListener("click", (e) => {
     const b = e.target.closest("[data-pair]");
     if (!b) return;
     [redId, blueId] = b.getAttribute("data-pair").split("|");
     $("pick-red").value = NAMES[redId];
     $("pick-blue").value = NAMES[blueId];
+    keep();
     renderCompare(redId, blueId);
   });
-  renderCompare(null, null);
+  // A pair by name, from a bout's link or the page address.
+  const idByName = (name) => (NAMES.order.find(([, x]) => x === name) || [])[0] || null;
+  applyPair = (red, blue) => {
+    const r = idByName(red), b = idByName(blue);
+    if (!r || !b) return;
+    [redId, blueId] = [r, b];
+    $("pick-red").value = NAMES[r];
+    $("pick-blue").value = NAMES[b];
+    renderCompare(redId, blueId);
+  };
+  const q = new URLSearchParams(location.search);
+  if (q.get("red") && q.get("blue")) applyPair(q.get("red"), q.get("blue"));
+  else renderCompare(null, null);
 };
 
 /* ---------------------------------------------------------------- record */
@@ -1408,7 +1590,7 @@ BOOT.record = async () => {
 
   const t = d.track_record;
   const meta = d.strategy_meta || {};
-  const from = meta.confirm_from ?? 2020;
+  const from = meta.confirm_from;
   const strategies = (d.strategies || []).map((s) => `
     <tr class="has-sub"><td><b>${esc(s.name)}</b></td>
       <td class="n">${s.bets == null ? "—" : s.bets.toLocaleString()}</td>
@@ -1421,11 +1603,11 @@ BOOT.record = async () => {
   // Does betting the picks make money? The answer, up front.
   const ms = (d.strategies || []).find((s) => s.name === "MODEL");
   const iv = ms && Array.isArray(ms.interval) && ms.interval[0] != null ? ms.interval : null;
-  const bettingTile = ms && ms.roi != null ? `<div class="tile wide"><div class="k">Betting every pick since ${esc(from)}</div>
+  const bettingTile = ms && ms.roi != null ? `<div class="tile wide"><div class="k">Betting every pick${from != null ? ` since ${esc(from)}` : ""}</div>
       <div class="v ${ms.roi >= 0 ? "gain" : "loss"}">${signed(ms.roi * 100, 1)}%</div>
       <div class="s">return a bet over ${ms.bets.toLocaleString()} priced bets${
-        iv ? `, somewhere between ${signed(iv[0] * 100, 1)}% and ${signed(iv[1] * 100, 1)}%` : ""}${
-        iv && iv[0] < 0 && iv[1] > 0 ? ": not distinguishable from zero" : ""}</div></div>` : "";
+        iv ? `, somewhere between ${signed(iv[0] * 100, 1)}% and ${signed(iv[1] * 100, 1)}%` : ""}.</div>
+      <div class="s">${esc(modelVerdict(d))}</div></div>` : "";
 
   const auc = (d.auc_by_year || []).filter((r) => r.auc != null);
   const acc = (d.auc_by_year || []).filter((r) => r.accuracy != null);
@@ -1482,8 +1664,7 @@ BOOT.record = async () => {
 
     ${roi.length ? `<div class="card">
       <h2>Return by year</h2>
-      <div class="mini">Model strategy, flat stakes. 2025 is absent because the
-        odds source has no prices for it.</div>
+      <div class="mini">Model strategy, flat stakes.${absentYears(roi)}</div>
       ${roiChart(roi)}
       <div class="legend">
         <span><i style="background:var(--gain)"></i>profit</span>
@@ -1504,8 +1685,33 @@ BOOT.record = async () => {
     ${fold(d.notes.leak)}`;
 };
 
+// The model strategy's verdict (DESK.verdict), from performance.json.
+function modelVerdict(perf) {
+  const ms = ((perf && perf.strategies) || []).find((s) => s.name === "MODEL");
+  const from = perf && perf.strategy_meta && perf.strategy_meta.confirm_from;
+  if (!ms) return "Betting every pick: the measured return could not be loaded.";
+  return DESK.verdict({ roi: ms.roi, interval: ms.interval, bets: ms.bets, record: "Backtest of betting every pick",
+    period: from != null ? `${from} onward` : "" });
+}
+// Years inside the chart's span with no priced bets, read off the data.
+function absentYears(rows) {
+  const ys = rows.map((r) => Number(r.label ?? r.year)).filter(Number.isFinite);
+  if (ys.length < 2) return "";
+  const have = new Set(ys), gone = [];
+  for (let y = Math.min(...ys); y <= Math.max(...ys); y++) if (!have.has(y)) gone.push(y);
+  return gone.length ? ` ${gone.join(", ")} ${gone.length === 1 ? "is" : "are"} absent: no priced bets on file.` : "";
+}
+
 /* ---------------------------------------------------------------- method */
-BOOT.method = () => {
+// Every figure on this page is read from card.json and performance.json;
+// what cannot be loaded is said, never typed in its place.
+BOOT.method = async () => {
+  let card = CARD, perf = null;
+  try { card = card || await load("card"); } catch (e) { card = null; }
+  try { perf = await load("performance"); } catch (e) { perf = null; }
+  const sims = card && (card.fights || []).map((f) => f.simulation && f.simulation.simulations).find(Number.isFinite);
+  const simLine = card && card.caveats && card.caveats.simulation;
+  const leak = perf && perf.notes && perf.notes.leak;
   $("view-method").innerHTML = `
     <div class="hero">
       <div class="eyebrow">What this is</div>
@@ -1519,18 +1725,16 @@ BOOT.method = () => {
         (the price with the bookmaker's cut removed), with the weight learned
         from earlier years. That blend is the percentage on the Card tab;
         "Model alone" in an opened bout is the number before it. A Monte Carlo
-        simulation then runs each matchup 20,000 times from both fighters'
+        simulation then runs each matchup ${sims ? `${sims.toLocaleString()} times` : "many times"} from both fighters'
         measured rates, which is where the method, round and duration come from.</p>
-      <p class="lede">The simulation is the weaker winner-picker of the two
-        (AUC 0.559 against the model's 0.66), so it is shown beside the model
+      <p class="lede">${simLine ? `${esc(simLine)} ` : ""}The simulation is shown beside the model
         and never instead of it. When they disagree they are using different
         information, and that is worth seeing rather than averaging away.</p>
     </div>
     <div class="card">
       <h2>What it does not do</h2>
       <ul class="plain">
-        <li>It does not beat the market. No strategy's return since 2020 is
-          distinguishable from zero: the measured figures, each with its range,
+        <li>${esc(modelVerdict(perf))} The measured figures, each with its range,
           are on the Record tab.</li>
         <li>It refuses fights it cannot describe rather than guessing. A name
           it does not recognise gets "no data", not a coin flip.</li>
@@ -1553,10 +1757,9 @@ BOOT.method = () => {
       <h2>Every number is point-in-time</h2>
       <p class="lede">A fighter is described only by bouts that had already
         happened when the fight took place.</p>
-      ${fold("Why this matters: the dataset's wins column is a fighter's lifetime record as of the day it was downloaded, pasted onto every fight of their career, so a model reading it could see how each career turned out. It inflated historical accuracy to 78% and a backtest to +16.2%. Both were fiction; the honest figures are the ones in this app.")}
+      ${fold(`Why this matters: the dataset's wins column is a fighter's lifetime record as of the day it was downloaded, pasted onto every fight of their career, so a model reading it could see how each career turned out. ${leak || "The note on what it did to the published figures could not be loaded."}`)}
     </div>
-    <div class="note">Built from UFC results. Nothing here is betting advice,
-      and the measured edge is not distinguishable from zero.</div>`;
+    <div class="note">Built from UFC results. Nothing here is betting advice. ${esc(modelVerdict(perf))}</div>`;
 };
 
 /* ------------------------------------------------------------------ boot */
@@ -1565,10 +1768,10 @@ DESK.init({
   name: "YourMMA",
   icon: "icons/icon-192.png",
   siblings: [{ name: "YourNFL", href: "../nfl/app/", blurb: "The NFL pick desk" },
-    { name: "YourSoccer", href: "../soccer/app/", blurb: "Europe's top five leagues" },
-    { name: "YourMulti", href: "../parlays/app/", blurb: "Same-day parlays, 3-5x" }],
+    { name: "YourSoccer", href: "../soccer/app/", blurb: "Soccer picks" },
+    { name: "YourMulti", href: "../parlays/app/", blurb: "Same-day parlays" }],
   stamp: () => (CARD && CARD.generated ? `Card updated ${DESK.ago(CARD.generated)}` : "Fetch the latest card"),
   onReload: () => location.reload(),
 });
-DESK.tabs(["card", "compare", "record", "method"], BOOT, "yourmma.tab", "card");
+const TABS = DESK.tabs(["card", "compare", "record", "method"], BOOT, "yourmma.tab", "card");
 setInterval(stamp, 60000);

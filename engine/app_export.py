@@ -1225,7 +1225,11 @@ def names_payload(name_by_id):
 
 
 def by_event(history, limit=10):
-    """Graded picks per card, newest first: [{date, event, graded, correct}].
+    """Graded picks per card, newest first: [{date, event, graded, correct,
+    void, bouts}]. bouts lists each pick as {red, blue, pick, result}
+    (won / lost / void) so the Card tab can tag its bouts; a void pick is one
+    whose bout was not graded (a no contest, a cancelled fight) and never
+    counts in graded or correct.
 
     Counted by grade.py's own rules, so the cards add up to its unique-bout
     record: picks logged after their card never count, a bout is its most
@@ -1255,16 +1259,31 @@ def by_event(history, limit=10):
             kept.append((pair, day(pick), pick))
         elif str(pick.get("timestamp") or "") > str(kept[twin][2].get("timestamp") or ""):
             kept[twin] = (pair, day(pick), pick)
+    # Void picks of a bout not graded under another log entry, one per bout.
+    voids = []
+    for pick in deduplicate((history or {}).get("predictions", [])):
+        if pick.get("status") != "void" or day(pick) is None:
+            continue
+        pair = tuple(sorted((norm_name(pick.get("red_corner")), norm_name(pick.get("blue_corner")))))
+        if any(p == pair and abs(d - day(pick)) <= DATE_TOLERANCE for p, d, _ in kept + voids):
+            continue
+        voids.append((pair, day(pick), pick))
+    word = {"correct": "won", "incorrect": "lost", "void": "void"}
     cards = {}
-    for _, _, pick in kept:
+    for _, _, pick in kept + voids:
         card = cards.setdefault(str(pick.get("event_date") or "")[:10],
-                                {"names": Counter(), "graded": 0, "correct": 0})
-        card["names"][pick.get("event_name") or ""] += 1
-        card["graded"] += 1
+                                {"names": Counter(), "graded": 0, "correct": 0, "void": 0, "bouts": []})
+        graded = pick["status"] != "void"
+        if graded:
+            card["names"][pick.get("event_name") or ""] += 1
+        card["graded"] += graded
         card["correct"] += pick["status"] == "correct"
-    rows = [{"date": date, "event": card["names"].most_common(1)[0][0],
-             "graded": card["graded"], "correct": card["correct"]}
-            for date, card in cards.items() if date]
+        card["void"] += not graded
+        card["bouts"].append({"red": pick.get("red_corner"), "blue": pick.get("blue_corner"),
+                              "pick": pick.get("predicted_winner"), "result": word[pick["status"]]})
+    rows = [{"date": date, "event": (card["names"] or Counter({"": 1})).most_common(1)[0][0],
+             "graded": card["graded"], "correct": card["correct"], "void": card["void"], "bouts": card["bouts"]}
+            for date, card in cards.items() if date and card["graded"]]
     return sorted(rows, key=lambda r: r["date"], reverse=True)[:limit]
 
 

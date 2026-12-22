@@ -1353,3 +1353,32 @@ def test_a_lotterys_every_v2_reading_carries_its_draws_mean():
     assert "without_extra_salts" not in got["mixed"] and "as_priced_salts" not in got["underdog_v2"]
     # an unsplit draws' block is every league's: never shown as another league set's
     assert bs._salts(salts(-0.07), bs.V2_WITHOUT_EXTRA) is None and bs._salts(salts(-0.07))["all"]["roi"] == -0.07
+
+
+def test_every_leg_says_whose_price_it_is_and_when_it_was_fetched():
+    """I1-19: each leg carries its price source and the source app's own
+    price time - the pick's corner's for UFC, the market's for NFL, the
+    match's (else the file's) for soccer - or None, never a guess; an
+    estimated prop has no fetched price."""
+    fight = _fight("A", "B", "A", 0.7, -250, 210)
+    fight.update(odds_seen="2026-11-12T10:00:00Z", odds_other_seen="2026-11-12T11:00:00Z")
+    game = _game("2026_10_WAS_NYG", "2026-11-13T01:15:00Z", "NYG", "WAS", "NYG", 0.555, -128.5, 108, 0.573)
+    game["market"]["as_of"] = "2026-11-12T09:00:00Z"
+    dated, undated = _match("e0"), _match("e1")
+    dated["prices_at"] = "2026-11-11T13:20:00Z"
+    files = {"card": _card(fights=[fight]), "week": {"games": [game, dict(_game("2026_10_A_B", "2026-11-13T18:00:00Z",
+                                                                                "B", "A", "B", 0.6, -150, 130))]},
+             "matches": {"matches": [dated, undated], "prices_at": "2026-11-10T13:20:00Z"}}
+    legs = {l["key"]: l for l in bs.live_legs(THU, files)}
+    assert legs["UFC:2026-11-14:A:B"]["price_at"] == "2026-11-12T10:00:00Z"            # the pick's corner
+    assert legs["NFL:2026_10_WAS_NYG"]["price_at"] == "2026-11-12T09:00:00Z"
+    assert legs["NFL:2026_10_A_B"]["price_at"] is None                                   # none on file
+    assert legs["Soccer:e0"]["price_at"] == "2026-11-11T13:20:00Z"
+    assert legs["Soccer:e1"]["price_at"] == "2026-11-10T13:20:00Z"                       # the file's
+    assert all(l["price_source"] for l in legs.values())
+    dogs = {d["key"]: d for d in bs.live_dogs(THU, files)}
+    assert dogs["UFC:2026-11-14:A:B"]["price_at"] == "2026-11-12T11:00:00Z"             # the dog's corner
+    # The time is logged with the leg but is not part of what a ticket commits to.
+    assert "price_at" in bs.LEG_FIELDS and "price_at" not in str(bs._leg_sig.__code__.co_consts)
+    v2 = bs.live_v2(THU, {"card": _method_card(), "week": None, "matches": None})
+    assert all(l["price_at"] is None for l in v2["legs"] if l.get("estimated"))

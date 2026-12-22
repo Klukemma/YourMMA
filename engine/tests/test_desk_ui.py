@@ -110,3 +110,140 @@ def test_every_script_parses_as_the_phone_runs_them():
         out = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0, 'utf8'))"],
                              input=src, capture_output=True, text=True)
         assert out.returncode == 0, f"{name}: {out.stderr[-400:]}"
+
+
+# ---------------------------------------------------------------- typed results (I1-11)
+
+# A result-shaped figure: a percentage, a year, a thousands figure, a decimal
+# of two or more places, or a "3-5x" multiplier.
+TYPED = re.compile(r"\d%|\b(?:19|20)\d\d\b|\b\d{1,3}(?:,\d{3})+\b|\b\d+\.\d{2,}\b|\b\d+(?:-\d+)?x\b")
+# Reviewed exceptions: definitions, glossary examples and fixed thresholds -
+# never a measured result. Each is (app, text on the line, why it may stay).
+ALLOWED = [
+    ("mma", "v > 0.07", "a display threshold for the model-vs-market gap, not a result"),
+    ("mma", '<b class="num">52%</b></dt>', "a glossary example of how a chance is printed"),
+    ("mma", "Doubt 28%", "a glossary example"),
+    ("mma", "At 50% or more", "the rule that turns a doubt figure gold, a definition"),
+    ("mma", "Finish 61%", "a glossary example"),
+    ("mma", "0.50 is a coin toss", "the definition of an AUC of a coin toss"),
+    ("mma", "> 0.02", "a display threshold"),
+    ("mma", "0.0001", "a division guard"),
+    ("mma", "50%;width:", "CSS positions"),
+    ("mma", "* 0.12 || 0.02", "chart padding"),
+    ("mma", "Math.max(0.02", "chart padding"),
+    ("mma", "50% is a coin toss", "the definition of a coin toss, drawn as the chart's rule"),
+    ("nfl", "< 0.05) return \"even\"", "a display threshold"),
+    ("nfl", "points_per_elo || 0.04", "the Elo scale's textbook default when the file has none"),
+    ("nfl", "0.693 is a coin toss", "the log loss of a coin toss, a definition"),
+    ("nfl", "it takes 52.4%", "the break-even rate at -110, arithmetic"),
+    ("nfl", '<b class="num">59%</b></dt>', "a glossary example"),
+    ("soccer", "s.miss < 0.0005", "a rounding threshold"),
+    ("soccer", '<b class="num">48%</b></dt>', "a glossary example"),
+    ("soccer", "Over 2.5 goals 58%", "a glossary example"),
+    ("soccer", "1.099", "the log loss of three even chances, a definition"),
+    ("parlays", "0.005", "a rounding threshold"),
+    ("parlays", "365.25", "days in a year"),
+    ("parlays", "the market rates under 50%", "the definition of an underdog"),
+    ("parlays", "a 45% one comes up about 1.5", "arithmetic illustrating the weighted lot"),
+]
+
+
+def _code(js):
+    js = re.sub(r"// desk\.js:begin.*?// desk\.js:end", "", js, flags=re.S)   # checked once, in shared/
+    js = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
+    return [ln for ln in js.splitlines() if not ln.strip().startswith("//")]
+
+
+def test_no_app_types_a_result_number():
+    """Rule 4: every result an app prints is read from its data. A typed
+    figure goes stale silently on the next run; this names it instead."""
+    found = []
+    sources = {name: _code((folder / "app.js").read_text()) for name, folder in APPS.items()}
+    sources["shared"] = _code((ROOT / "shared" / "desk.js").read_text())
+    for name, folder in APPS.items():
+        sources[f"{name} manifest"] = (folder / "manifest.json").read_text().splitlines()
+    for name, lines in sources.items():
+        for ln in lines:
+            if not TYPED.search(ln):
+                continue
+            if any(app == name and text in ln for app, text, _ in ALLOWED):
+                continue
+            found.append(f"{name}: {ln.strip()[:120]}")
+    assert found == []
+    # The sibling blurbs are words only.
+    for folder in APPS.values():
+        assert not re.search(r'blurb: "[^"]*\d', (folder / "app.js").read_text())
+
+
+def _desk(expr):
+    """Evaluate an expression against shared/desk.js in node, with a stub page."""
+    harness = r"""
+const fs = require("fs"), vm = require("vm");
+const noop = () => {};
+const el = () => ({ addEventListener: noop, setAttribute: noop, querySelector: () => null, querySelectorAll: () => [], classList: { add: noop, remove: noop } });
+const ctx = { console, setTimeout, clearTimeout, navigator: { userAgent: "node" }, location: { protocol: "file:", search: "" },
+  document: { addEventListener: noop, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [],
+    documentElement: el(), body: el(), createElement: el, readyState: "complete" },
+  matchMedia: () => ({ matches: false, addEventListener: noop }), addEventListener: noop };
+ctx.window = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8") + "\n;this.DESK = DESK;", ctx);
+process.stdout.write(JSON.stringify(vm.runInContext(process.argv[2], ctx)));
+"""
+    import json
+    out = subprocess.run(["node", "-e", harness, "--", str(ROOT / "shared" / "desk.js"), expr],
+                         capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+
+def test_one_wording_for_did_betting_this_make_money():
+    """I1-18: the verdict follows the range, at its edges too, and says what
+    the record is; a missing piece is said, never guessed."""
+    r = 'record: "Backtest", period: "2020 onward"'
+    out = _desk(f"""[
+      DESK.verdict({{{r}, roi: -0.002, interval: [-0.039, 0.034], bets: 2339}}),
+      DESK.verdict({{{r}, roi: 0.01, interval: [0, 0.03], bets: 100}}),
+      DESK.verdict({{{r}, roi: -0.05, interval: [-0.09, -0.01], bets: 100}}),
+      DESK.verdict({{{r}, roi: 0.05, interval: [0.01, 0.09], bets: 100}}),
+      DESK.verdict({{{r}, roi: 0.05, interval: null, bets: 100}}),
+      DESK.verdict({{record: "Live record", bets: 0}}),
+      DESK.verdict(null)]""")
+    assert out[0] == "Backtest, 2020 onward, 2,339 bets: not distinguishable from zero."
+    assert out[1].endswith(": not distinguishable from zero.")            # zero on the range's edge
+    assert out[2].endswith(": lost money.")
+    assert out[3].endswith("above zero in this record; with many records on these pages, one can clear zero by luck.")
+    assert out[4].endswith("range not measured, so no verdict.")
+    assert out[5] == "Live record: nothing settled yet." and out[6] == "This record: nothing settled yet."
+
+
+def test_the_back_on_screen_recheck_waits_ten_minutes():
+    """I1-13: a re-check only once ten minutes have passed since the last."""
+    assert _desk("[DESK.due(0, 599999), DESK.due(0, 600000), DESK.due(1000, 1000)]") == [False, True, False]
+
+
+# Tooltips a phone never shows (I1-10): each one left must only repeat what is
+# on the page already - a full name, a game's line in the opened table, or a
+# mark the visible legend explains. Anything else goes on screen.
+TOOLTIPS = {
+    "mma": ["UFC bouts only - no pro record found",      # the form legend explains the UFC mark
+            "Sherdog record matched by name only",        # ... and the * mark
+            "${esc(fightTip(b))}",                        # the opened bout lists each fight in full
+            "A second model's chance this pick loses",    # the legend's Doubt entry
+            "Fight-week news - shown, not applied"],      # the legend's News entry
+    "nfl": ["${esc(gameTip(b))}", "${esc(full)}", "${esc(unpricedWhy(p))}"],   # shown in the tables / note
+    "soccer": ["${esc(formTip(b))}", "${esc(PROV_TIP)}", "${esc(club.name)}", "${esc(r.club.name)}",
+               "${esc(leagueLabel(m.league, w))}", "${esc(leagueLabel(r.league, w))}",
+               "football-data.co.uk has not posted this match with its prices yet",   # the legend's No price yet
+               "No price was posted for this match", "${esc(plural(r.provisional, "],
+    "parlays": [],
+}
+
+
+def test_no_meaning_lives_only_in_a_tooltip():
+    for name, folder in APPS.items():
+        js = re.sub(r"// desk\.js:begin.*?// desk\.js:end", "", (folder / "app.js").read_text(), flags=re.S)
+        for tip in re.findall(r'title="([^"]*(?:"[^"]*)?)', js):
+            assert any(tip.startswith(ok) for ok in TOOLTIPS[name]), f"{name}: {tip[:80]}"
+    assert "Chance: every leg landing" in (APPS["parlays"] / "app.js").read_text()
+    assert "Chance: every leg landing" in (APPS["mma"] / "app.js").read_text()

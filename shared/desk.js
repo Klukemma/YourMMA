@@ -409,9 +409,90 @@ const DESK = (() => {
     return { show, restart(name) { started[name] = false; } };
   }
 
+  /* ------------------------------------------------------------- freshness */
+  // I1-12: a data file the service worker served from the phone's cache,
+  // because the network failed or hung, carries x-desk-saved (when it was
+  // fetched). fetched() returns that time - "" when unknown - or undefined
+  // for a fresh copy, and remembers each file's ETag / Last-Modified for
+  // the re-check below.
+  const seen = {};
+  let checkedAt = Date.now();
+  function fetched(url, res) {
+    const h = res && res.headers;
+    if (!h) return undefined;
+    const saved = h.get("x-desk-saved");
+    if (saved == null) seen[url] = { etag: h.get("etag"), lm: h.get("last-modified") };
+    checkedAt = Date.now();
+    return saved == null ? undefined : saved;
+  }
+  const clock = (iso) => {
+    const t = new Date(iso);
+    return Number.isFinite(t.getTime())
+      ? t.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  };
+  // The line under the header (MMA, Soccer, Multi; the NFL app has its own
+  // freshness bar): "No connection: this is the copy saved on this phone".
+  function savedBar(at) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    let bar = document.getElementById("desk-saved");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "desk-saved";
+      bar.className = "fresh";
+      bar.setAttribute("role", "status");
+      main.insertBefore(bar, main.firstChild);
+      bar.addEventListener("click", (e) => { if (e.target.closest("[data-retry-fresh]")) reload(); });
+    }
+    const when = at ? clock(at) : "";
+    bar.innerHTML = `<b>No connection: this is the copy saved on this phone${when ? `, fetched ${esc(when)}` : ""}.</b>
+      <button type="button" class="btn small ghost" data-retry-fresh>${icon("refresh")} Try again</button>`;
+  }
+  // I1-13: back on screen after ten minutes or more, ask each data file
+  // loaded fresh whether it changed (a HEAD request, which the service worker
+  // lets through); only when one has, a notice offers the newer picks.
+  const RECHECK = 10 * 60 * 1000;
+  const due = (last, now) => now - last >= RECHECK;
+  async function recheck() {
+    if (document.hidden || !due(checkedAt, Date.now())) return;
+    checkedAt = Date.now();
+    for (const [url, was] of Object.entries(seen)) {
+      if (!was.etag && !was.lm) continue;
+      try {
+        const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+        if (!r.ok) continue;
+        const etag = r.headers.get("etag"), lm = r.headers.get("last-modified");
+        if ((was.etag && etag && etag !== was.etag) || (!was.etag && was.lm && lm && lm !== was.lm)) {
+          toast("Newer picks are in.", "Show", () => reload(), 0);
+          return;
+        }
+      } catch (e) { return; }
+    }
+  }
+  document.addEventListener("visibilitychange", () => { recheck(); });
+
+  // I1-18: "did betting this make money?" in one wording for every app.
+  // r: { roi, interval: [lo, hi], bets, record: "Backtest" | "Live record",
+  // period: "2020 onward" }. The verdict follows the range: zero inside it
+  // (or on its edge) is "not distinguishable from zero"; all of it below,
+  // "lost money"; all above, "above zero in this record", with the warning
+  // that one of many records can clear zero by luck.
+  function verdict(r) {
+    r = r || {};
+    const head = [r.record || "This record", r.period].filter(Boolean).join(", ");
+    if (r.bets === 0 || (r.bets == null && r.roi == null)) return `${head}: nothing settled yet.`;
+    const what = r.bets != null ? `${head}, ${Number(r.bets).toLocaleString()} bets` : head;
+    if (r.roi == null) return `${what}: return not measured.`;
+    const iv = r.interval;
+    if (!Array.isArray(iv) || iv[0] == null || iv[1] == null) return `${what}: range not measured, so no verdict.`;
+    if (iv[0] <= 0 && iv[1] >= 0) return `${what}: not distinguishable from zero.`;
+    if (iv[1] < 0) return `${what}: lost money.`;
+    return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
+  }
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict };
 })();
