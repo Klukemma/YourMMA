@@ -351,6 +351,27 @@ file is made. There are 937 method markets since 2026-09, on 280 events. Compari
 method price estimator would need its own pre-registered test. Settled markets past Kalshi's
 cutoff (2026-11-02 at this run) are only in its `/historical` endpoints, which the probe also asks.
 
+### The PFL card (P1-02)
+
+The MMA app's Card tab has a UFC | PFL switch. The PFL side is `pfl_card.py` (mode `pfl`, run once a
+day by the dispatcher at `PFL_HOUR`, no credits). Each run:
+
+1. reads "List of PFL events" and this year's and next year's "<year> in Professional Fighters League"
+   pages on Wikipedia, and lists every dated PFL event;
+2. adds the PFL's new results to `data/world_bouts.csv.gz`, from the event pages or from the season
+   page's section for an event with no article of its own. It only appends: a bout already on file
+   (same date, same two fighters) is never changed, and nothing is dropped. Other promotions' results
+   stay as of the last full `harvest-world`;
+3. predicts the next event that lists bouts still to be fought, with the results model
+   (`world_model.py`: fitted on every bout on file, both fighters' states as of today);
+4. writes `app/data/pfl.json`. With no card announced it says why, and names the last event.
+
+The UFC model cannot be used here: UFCStats has no PFL fights. The results model is shown because the
+registered test P1-01 (`experiments/pfl_results_test.py`, run once) passed on PFL bouts. The app's
+sentence about it, the picks band, the calibration table and any band where it has been too sure are
+all built from that result file by `pfl_card.record_of`. It was never measured against prices, because
+there is no PFL price history on file, and the app says so.
+
 The statistics taken from Greco1899/scrape_ufc_stats, and the rows derived from
 them, are licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
 the source's own licence. The repository owner approved this licence on
