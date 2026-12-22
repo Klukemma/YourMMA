@@ -343,6 +343,14 @@ First run, at the pinned commit (2026-12-14):
 | [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), at the commit recorded beside each row in `data/greco_backfill.json` (the first run's: [`32a944381ee622963a979cc40fa6a9c12d401f4e`](https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e)) | per-fight statistics for the rows listed in `data/greco_backfill.json` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
 | Kalshi's public market data (no key) | a probe only (F1-08, `probe_kalshi.py`, mode `probe-kalshi`): its UFC markets, saved raw with a coverage and spread report in `data/kalshi_probe/`; no pick, price or app number reads it, and it would only ever be shown as "reference, Kalshi" | see Kalshi's terms |
 
+What the probe found (run on 2026-12-22, `data/kalshi_probe/report.json`). Kalshi's fight-winner
+markets cover 194 of 520 bouts in 2025 (37%) and 516 of 566 in 2026 (91%). The last quote before
+each card was tight in both years: a median bid-ask gap of 1 cent, at most 2 cents in 2026. Kalshi
+started part-way through 2025, so the fixed harvest rule (70% coverage) fails, and no 2025 "close"
+file is made. There are 937 method markets since 2026-09, on 280 events. Comparing them with the
+method price estimator would need its own pre-registered test. Settled markets past Kalshi's
+cutoff (2026-11-02 at this run) are only in its `/historical` endpoints, which the probe also asks.
+
 The statistics taken from Greco1899/scrape_ufc_stats, and the rows derived from
 them, are licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
 the source's own licence. The repository owner approved this licence on
