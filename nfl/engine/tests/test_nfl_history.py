@@ -77,3 +77,11 @@ def test_the_shipped_split_sentence_matches_the_registered_result():
     s = nx.split_sentence(shipped)
     words = {v["word"] for v in shipped["kinds"].values()}
     assert ("did not predict" in s) == (words == {"did not repeat"})
+
+
+def test_the_backtest_years_come_from_the_split_files_halves(tmp_path):
+    real = nx.history_payload({"picks": {}}, nx.TEAM_SPLIT)
+    halves = json.loads(nx.TEAM_SPLIT.read_text())["halves"]
+    assert real["backtest_years"] == [halves["A"][0], halves["B"][1]]
+    assert f"{halves['A'][0]}-{halves['B'][1]}" in real["basis"]
+    assert nx.history_payload({"picks": {}}, tmp_path / "none.json")["backtest_years"] is None

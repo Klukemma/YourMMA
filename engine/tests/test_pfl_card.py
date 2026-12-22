@@ -132,3 +132,6 @@ def test_the_shipped_sentence_is_built_from_the_registered_result():
     r = json.loads(pc.TEST.read_text())
     assert rec["verdict"] == r["verdict"]
     assert f"{r['accuracy_model']:.0%}" in rec["sentence"]
+    assert rec["picks_65"]["at_least"] == pc.PICKS_AT
+    assert all(c["bouts"] >= pc.OVER_MIN_BOUTS and c["mean_chance"] - c["favourite_won"] >= pc.OVER_GAP
+               for c in rec["overconfident"])

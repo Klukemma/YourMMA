@@ -62,6 +62,32 @@
  "record": {
   "accuracy_model": 0.6398348813209495,
   "bouts": 969,
+  "calibration": [
+   {
+    "band": "50%-60%",
+    "bouts": 489,
+    "favourite_won": 0.5357873210633947,
+    "mean_chance": 0.5379763545725426
+   },
+   {
+    "band": "60%-70%",
+    "bouts": 303,
+    "favourite_won": 0.7524752475247525,
+    "mean_chance": 0.648122694488366
+   },
+   {
+    "band": "70%-80%",
+    "bouts": 132,
+    "favourite_won": 0.7424242424242424,
+    "mean_chance": 0.7416727594030006
+   },
+   {
+    "band": "80%-100%",
+    "bouts": 45,
+    "favourite_won": 0.7111111111111111,
+    "mean_chance": 0.8363399469100338
+   }
+  ],
   "events": 93,
   "hi": -0.03311487767945976,
   "judged": [
@@ -73,7 +99,16 @@
   "log_loss_coin": 0.6931471805599453,
   "log_loss_model": 0.6397034940181993,
   "mean_d": -0.05344368654174602,
+  "overconfident": [
+   {
+    "band": "80%-100%",
+    "bouts": 45,
+    "favourite_won": 0.7111111111111111,
+    "mean_chance": 0.8363399469100338
+   }
+  ],
   "picks_65": {
+   "at_least": 0.65,
    "bouts": 313,
    "won": 0.731629392971246
   },

@@ -47,6 +47,9 @@ PFL = "Professional Fighters League"
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 SHOW_UPCOMING = 4
+PICKS_AT = 0.65          # P1-01's picks_65 band: the test's own threshold
+OVER_MIN_BOUTS = 30      # a calibration band named as too sure needs this many bouts
+OVER_GAP = 0.08          # and favourites winning this far below the chance given
 SCHEMA = 1
 
 
@@ -224,7 +227,12 @@ def record_of(path=TEST):
     rec = {k: r.get(k) for k in ("verdict", "bouts", "events", "accuracy_model", "log_loss_model",
                                  "log_loss_coin", "mean_d", "lo", "hi", "plan_registered_at",
                                  "last_pfl_bout_on_file", "judged")}
-    rec["picks_65"] = r.get("picks_65")
+    rec["picks_65"] = r.get("picks_65") and {**r["picks_65"], "at_least": PICKS_AT}
+    rec["calibration"] = r.get("calibration")
+    # A chance band whose favourites won clearly less often than the model
+    # said, with enough bouts to say so: named under the app's table.
+    rec["overconfident"] = [c for c in (r.get("calibration") or [])
+                            if c["bouts"] >= OVER_MIN_BOUTS and c["mean_chance"] - c["favourite_won"] >= OVER_GAP]
     span = f"{yr(r['judged'][0])}-{yr(r['last_pfl_bout_on_file'])}"
     if r["verdict"] == "PASS":
         rec["sentence"] = (

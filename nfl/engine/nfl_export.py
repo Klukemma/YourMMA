@@ -480,7 +480,10 @@ def history_payload(log, split_path=TEAM_SPLIT):
     """history.json: past cards, per-team records and the score miss."""
     path = Path(split_path)
     split = json.loads(path.read_text()) if path.exists() else None
-    return {"weeks": past_cards(log), "teams": team_records(log, split),
+    # The seasons the per-team backtest covers: the test's two halves.
+    years = ([split["halves"]["A"][0], split["halves"]["B"][1]]
+             if split and split.get("halves") else None)
+    return {"weeks": past_cards(log), "teams": team_records(log, split), "backtest_years": years,
             "split": ({"sentence": split_sentence(split), "registered_at": split.get("plan_registered_at"),
                        "halves": split.get("halves"),
                        "kinds": {k: {x: split["kinds"][k][x] for x in ("word", "r", "lo", "hi")}
@@ -488,7 +491,8 @@ def history_payload(log, split_path=TEAM_SPLIT):
                       if split else {"missing_reason": "the per-team test (N2-01) has no result file"}),
             "score_miss": score_miss(log),
             "basis": "picks logged before kickoff (prediction_history.json); the backtest is "
-                     "the 2016-2025 walk-forward the Record tab reports"}
+                     + (f"the {years[0]}-{years[1]} walk-forward the Record tab reports" if years
+                        else "the walk-forward the Record tab reports")}
 
 
 # ------------------------------------------------------------ touchdown meters

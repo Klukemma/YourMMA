@@ -26,7 +26,7 @@
 // not fail on a missing extra: a 404 on one icon should not cost the user an
 // offline app.
 
-const CACHE = "yourmma-v12";
+const CACHE = "yourmma-v13";
 // How long the page waits for the network before opening from the cache.
 const DATA_CAP = 10000;   // ms before a hung data request falls back to the saved copy
 const SHELL_WAIT = 2500;
@@ -49,6 +49,7 @@ const SHELL = [
   // only the fallback.
   "data/card.json",
   "data/performance.json",
+  "data/pfl.json",
   "data/names.json",
   "data/constants.json",
   "data/fighters.json",

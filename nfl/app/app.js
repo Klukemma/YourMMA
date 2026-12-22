@@ -851,7 +851,17 @@ function sideResult(g, kind) {
 }
 const sideTag = (label, r) => (r == null ? "" : `<span class="tag ${r === true ? "good" : r === false ? "bad" : "flat"}">${label} ${r === true ? "✓" : r === false ? "✗" : "push"}</span>`);
 const markOf = (r) => (r === true ? `<span class="tag good">✓</span>` : r === false ? `<span class="tag bad">✗</span>` : r === "push" ? `<span class="tag flat">push</span>` : "");
-const favBy = (g, m) => (m == null ? "—" : Math.abs(m) < 0.05 ? "even" : `${esc(m > 0 ? g.home : g.away)} by ${Math.abs(m).toFixed(1)}`);
+// A margin that rounds to nothing is "even", not "by 0.0".
+const favBy = (g, m) => {
+  if (m == null) return "—";
+  const by = Math.abs(m).toFixed(1);
+  return Number(by) === 0 ? "even" : `${esc(m > 0 ? g.home : g.away)} by ${by}`;
+};
+// The seasons the per-team backtest covers, from history.json.
+const backYears = (sep = "–") => {
+  const y = HISTORY && HISTORY.backtest_years;
+  return Array.isArray(y) && y.length === 2 ? `${y[0]}${sep}${y[1]}` : "";
+};
 
 // Under the bar: the spread and the total, the market's beside the model's
 // (and the final once there is one); the model's side only where its
@@ -905,7 +915,7 @@ function teamHistory(code, form, season) {
   const ou = live.over_under_push;
   const row = (label, k) => `<tr><td>${label}</td><td class="n">${esc(wl(live[k]))}${pctOf(live[k])}</td><td class="n">${esc(wl(back[k]))}${pctOf(back[k])}</td></tr>`;
   return `<div class="panel"><div class="eyebrow">${teamChip(code)} our calls in ${esc(code)} games</div>
-    <table class="tight hist"><thead><tr><th></th><th class="n">This season</th><th class="n">2016–25 backtest</th></tr></thead><tbody>
+    <table class="tight hist"><thead><tr><th></th><th class="n">This season</th><th class="n">${esc(backYears() ? `${backYears()} backtest` : "Backtest")}</th></tr></thead><tbody>
       ${row("Winner picks", "winner")}${row("Over/under side", "total")}${row("Spread side", "spread")}</tbody></table>
     ${ou && ou[0] + ou[1] + ou[2] ? `<div class="mini">${esc(code)} games this season against the total when we logged: ${esc(ou[0])} over, ${esc(ou[1])} under${ou[2] ? `, ${esc(ou[2])} on it` : ""}.</div>` : ""}
     </div>${formDetail(code, form, season)}`;
@@ -918,7 +928,7 @@ function scoreMissLine() {
 function historySheet(g) {
   const split = HISTORY && HISTORY.split;
   DESK.sheet(`<h2>Team history</h2>
-    <div class="mini">${esc(g.away)} at ${esc(g.home)} · right–wrong, from picks logged before kickoff; the backtest is the 2016–2025 walk-forward on the Record tab</div>
+    <div class="mini">${esc(g.away)} at ${esc(g.home)} · right–wrong, from picks logged before kickoff; the backtest is the ${esc(backYears() ? `${backYears()} ` : "")}walk-forward on the Record tab</div>
     ${HISTORY ? teamHistory(g.away, g.away_form, g.season) + teamHistory(g.home, g.home_form, g.season)
       : `<div class="note">This copy of the app has no history file yet; the next run adds it.</div>`}
     ${split ? `<p class="mini">${esc(split.sentence || split.missing_reason || "")}</p>` : ""}
