@@ -78,6 +78,7 @@ MODES_RUN_AS_THEIR_OWN_SCRIPT = {
     "fetch-fight-changes": "fetch_fight_changes.py",
     "harvest-injuries": "harvest_injuries.py",
     "probe-world": "probe_world.py",
+    "probe-kalshi": "probe_kalshi.py",
     "harvest-world": "harvest_world.py",
     "refresh-profiles": "refresh_profiles.py",
     "harvest-weights": "fight_night_weights.py",

@@ -1,9 +1,12 @@
 """F1-08's probe on a made-up API: what it saves, matches and reports, and
 that a failure is written down, never raised."""
 import json
+import sys
 from datetime import date
+from pathlib import Path
 
-import probe_kalshi as pk
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import probe_kalshi as pk  # noqa: E402
 
 
 def _api(calls):
