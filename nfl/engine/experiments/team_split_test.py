@@ -84,6 +84,23 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in team_split_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-22 (plan sha256 dcd5b491623d, registered at f7d48fd).
+  Result in team_split_test.json. Every kind: DID NOT REPEAT.
+    total   r +0.286, interval -0.070 to +0.577 (permutation p 0.11)
+    spread  r -0.054, interval -0.395 to +0.301 (p 0.77)
+    winner  r +0.219, interval -0.140 to +0.528 (p 0.23)
+  Pooled hit rates: totals 49.7% (2016-20) and 50.5% (2021-25); spread
+  50.8% and 48.9%; winners 66.4% and 66.5%. The between-team spread of
+  true rates the halves imply is 0 to 0.016 - well under the 0.051 the
+  test could detect. Following the 5 best totals teams of 2016-2020 hit
+  53.2% of their 406 games in 2021-2025 (the 5 worst: 49.4%); this is
+  secondary and decides nothing. The 2026 live log's team rates do not
+  line up with 2016-2025 either (totals r -0.12, spread +0.09, winners
+  +0.15; about 4-5 calls per team).
+  What ships: the per-team records, as history with their counts, and
+  beside them the sentence built from this file's word - a team's split
+  did not predict its next five seasons, so it is shown, not leaned on.
+
     python nfl/engine/experiments/team_split_test.py [--dry-run | --register]
 """
 import argparse
