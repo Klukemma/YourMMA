@@ -81,6 +81,7 @@ import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -95,6 +96,9 @@ import soccer_model as smod
 import soccer_schedule as ssch
 import soccer_scores as ssc
 import soccer_teams as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import market_record  # noqa: E402  (shared/market_record.py: the same scorer as the NFL's)
 
 AHEAD = timedelta(days=10)      # how far ahead the app shows fixtures (the feeds ask ESPN 10 days ahead)
 BEHIND = timedelta(days=4)      # how far back it shows full-time results
@@ -325,6 +329,30 @@ def backtest_summary(frame, preds, blended, weights, goals_used, leagues=None, i
 BEFORE_LEAGUES = "before every league"
 
 
+def vs_market(picks):
+    """G1-16: graded picks beside the market's own on the same matches
+    (shared/market_record.score), grouped by the week of kickoff. A pick
+    that was the market's own price (basis "raw": its chances are the
+    no-vig price) is left out and counted: it would be the market against
+    itself. A pick with no price logged scores ours only."""
+    rows, own = [], 0
+    for p in picks:
+        if p.get("void") or not p.get("final") or p.get("correct") is None or p.get("p_h") is None:
+            continue
+        outcome = p["final"].get("result")
+        if outcome not in ("H", "D", "A"):
+            continue
+        if p.get("basis") == "raw":
+            own += 1
+            continue
+        m = p.get("market")
+        k = pd.Timestamp(p["kickoff"]).tz_localize(None)
+        rows.append({"ours": {"H": p["p_h"], "D": p["p_d"], "A": p["p_a"]}, "ours_pick": p["pick"],
+                     "market": {"H": m["p_h"], "D": m["p_d"], "A": m["p_a"]} if m else None,
+                     "outcome": outcome, "group": f"{(k - pd.Timedelta(days=k.weekday())):%Y-%m-%d}"})
+    return dict(market_record.score(rows), market_own=own)
+
+
 def live_record(log):
     """The live record (soccer_log.record), pooled as the app has always read
     it, and per league, per group and per basis of the pick - a league's
@@ -335,6 +363,13 @@ def live_record(log):
     rec["by_group"] = sl.record(log, by=lambda p: p.get("group") or (
         slg.group_of(p["league"]) if p.get("league") in sd.ALL_LEAGUES else ""))
     rec["by_basis"] = sl.record(log, by=lambda p: p.get("basis") or BEFORE_LEAGUES)
+    picks = list(log["picks"].values())
+    rec["vs_market"] = vs_market(picks)
+    for key, of in (("by_league", lambda p: p.get("league") or ""),
+                    ("by_group", lambda p: p.get("group") or (
+                        slg.group_of(p["league"]) if p.get("league") in sd.ALL_LEAGUES else ""))):
+        for k, r in rec[key].items():
+            r["vs_market"] = vs_market([p for p in picks if of(p) == k])
     weeks = {}
     for p in log["picks"].values():
         if not p.get("final") or p.get("correct") is None:

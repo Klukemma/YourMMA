@@ -525,11 +525,42 @@ const DESK = (() => {
     return `${what}: above zero in this record; with many records on these pages, one can clear zero by luck.`;
   }
 
+  // G1-16: our record and the market's own on the same games, from an
+  // engine's vs_market block (shared/market_record.py): two lines, then
+  // the paired log-loss difference with its interval - or, on a small
+  // sample, that it is one. `unit`: "games" or "matches"; `groups`: what
+  // the interval is grouped on ("weeks"). Every number and its reading come from the block.
+  const vsMarket = (vm, unit = "games", groups = "weeks") => {
+    if (!vm || !vm.all) return "";
+    const n = (x) => Number(x).toLocaleString();
+    const p1 = (x) => (x == null ? "—" : `${(x * 100).toFixed(1)}%`);
+    const f = (x, d) => (x == null ? "—" : Number(x).toFixed(d));
+    const sg = (x) => (x == null ? "—" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(4)}`);
+    const count = (k, many) => `${n(k)} ${k === 1 ? ({ matches: "match", games: "game", weeks: "week", matchdays: "matchday", picks: "pick" }[many] || many) : many}`;
+    const own = vm.market_own ? `<p class="mini">${count(vm.market_own, "picks")} ${vm.market_own === 1 ? "was" : "were"} the market's own price, cut removed: left out, as there is nothing to compare.</p>` : "";
+    if (!vm.priced) return vm.all.games ? `<div class="vsm"><p class="mini">No price was logged, so there is no market record beside these.</p>${own}</div>`
+      : own ? `<div class="vsm">${own}</div>` : "";
+    const o = vm.ours, m = vm.market, d = vm.diff || {};
+    const partial = vm.priced < vm.all.games
+      ? `<p class="mini">${n(vm.priced)} of ${n(vm.all.games)} had a price logged before kickoff; both lines are those ${unit} only.</p>` : "";
+    const level = `${Math.round((d.level ?? vm.level) * 100)}%`;
+    const reading = vm.small
+      ? `A small sample - ${count(vm.priced, unit)} over ${count(d.groups, groups)}: the interval is rough, and which side it leans is not a finding.`
+      : d.lo == null ? ""
+      : d.lo <= 0 && d.hi >= 0 ? "The interval holds zero: no difference is shown."
+      : d.hi < 0 ? `Ours were closer than the market's on these ${unit}.` : `The market's were closer than ours on these ${unit}.`;
+    return `<div class="vsm">
+      <p><b>Ours</b> ${n(o.right)} of ${n(o.games)} right (${p1(o.rate)}) · log loss ${f(o.log_loss, 3)}</p>
+      <p><b>The market's favourite</b>, same ${unit}: ${n(m.right)} right (${p1(m.rate)}) · log loss ${f(m.log_loss, 3)}</p>
+      <p class="mini">Log loss, ours minus the market's: ${sg(d.mean)}${d.lo == null ? "" : `, ${level} interval ${sg(d.lo)} to ${sg(d.hi)} over ${count(d.groups, groups)}`}. Below zero means ours were closer. ${reading}</p>
+      ${partial}${own}</div>`;
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket };
 })();
 // desk.js:end
 

@@ -15,6 +15,7 @@ them. The MMA export's rules carry over unchanged:
 
 import json
 import math
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +26,9 @@ import nfl_data as nd
 import nfl_odds as no
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import market_record  # noqa: E402  (shared/market_record.py: the same scorer as soccer's)
 
 APP = nd.NFL / "app"
 APP_DATA = APP / "data"
@@ -200,6 +204,23 @@ def team_entry(code, state, record, rank, qb_names):
     }
 
 
+def vs_market(graded):
+    """G1-16: the graded picks beside the market's own on the same games
+    (shared/market_record.score): each game's outcome is the home side's
+    win or loss, our chance the logged home_prob, the market's its logged
+    market_prob (cut removed), grouped by week."""
+    rows = []
+    for p in graded:
+        if p.get("home_prob") is None:
+            continue
+        home_won = (p["pick"] == p["home"]) == bool(p["correct"])
+        hp, mp = float(p["home_prob"]), p.get("market_prob")
+        rows.append({"ours": {"home": hp, "away": 1 - hp}, "ours_pick": "home" if p["pick"] == p["home"] else "away",
+                     "market": None if mp is None else {"home": float(mp), "away": 1 - float(mp)},
+                     "outcome": "home" if home_won else "away", "group": f"{p['season']}-{int(p['week']):02d}"})
+    return market_record.score(rows)
+
+
 def track_record(log):
     """The live record of picks logged before kickoff, graded."""
     picks = list(log.get("picks", {}).values())
@@ -239,6 +260,7 @@ def track_record(log):
         "by_season": sorted(seasons.values(), key=lambda r: r["season"]),
         "by_week": sorted(weeks.values(), key=lambda r: (r["season"], r["week"])),
         "basis": "one pick per game, the last one logged before kickoff",
+        "vs_market": vs_market(graded),
     }
 
 
@@ -502,7 +524,8 @@ SGP_HISTORY_KEYS = ("generated", "through", "history_from", "current_season", "p
 # the confident games per period, the chosen pair and the objective that
 # chose it, every pair of the grid, SMALL with the game's best TD, and v1 on
 # the same games (all of it report-only but the choice).
-SGP2_HISTORY_KEYS = SGP_HISTORY_KEYS + ("confident_games", "chosen", "grid", "alt_small", "v1_same_games")
+SGP2_HISTORY_KEYS = SGP_HISTORY_KEYS + ("confident_games", "chosen", "grid", "alt_small", "v1_same_games",
+                                         "overlap")
 
 # v1, retired: said beside its meters.
 SGP_V1_RETIRED = (f"{sgp.VERSION} is retired: each game's tickets are built by {sgp2.VERSION} now. The "
