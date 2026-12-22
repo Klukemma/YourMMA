@@ -27,12 +27,12 @@ def _api(calls):
                  "title": "Will the fight end by KO/TKO?", "expected_expiration_time": "2026-10-02T05:00:00Z"}]}
         if "/historical/cutoff" in url:
             return {"market_settled_ts": "2026-01-01T00:00:00Z"}
-        if "/historical/markets" in url and "KXUFCFIGHT" in url:
+        if "/historical/markets?" in url and "KXUFCFIGHT" in url:
             return {"markets": [
                 {"ticker": "KXUFCFIGHT-25MAR01PH-P", "event_ticker": "KXUFCFIGHT-25MAR01PH",
                  "title": "Will Jiri Prochazka win?", "yes_sub_title": "Jiri Prochazka",
                  "expected_expiration_time": "2025-03-02T05:00:00Z"}]}
-        if "/historical/markets" in url:
+        if "/historical/markets?" in url:
             return {"markets": []}
         if "/series/KXUFCFIGHT/markets/KXUFCFIGHT-25MAR01AB-A/candlesticks" in url:
             import urllib.error
