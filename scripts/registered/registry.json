@@ -3484,6 +3484,24 @@
   },
   {
    "sport": "NFL",
+   "test": "wind_pass_yards_test",
+   "arm": "wind, 2016-2025",
+   "kind": "NFL passing yards MAE",
+   "n": 5522,
+   "effect": -0.17978239456648804,
+   "lo": -0.36023101257238854,
+   "hi": 0.0006662234394125,
+   "alpha": 0.05,
+   "se": 0.09206731246385165,
+   "mde": 0.2579344216701146,
+   "better": "lower",
+   "verdict": "FAIL",
+   "note": "recorded game wind: an upper bound on a forecast; week-clustered",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "sgp2_pair_test",
    "arm": "challenger minus incumbent, SMALL",
    "kind": "NFL ticket hit rate",
@@ -3509,6 +3527,11 @@
   }
  ],
  "kinds": {
+  "NFL passing yards MAE": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
   "NFL ticket hit rate": {
    "arms": 1,
    "yardstick": null,

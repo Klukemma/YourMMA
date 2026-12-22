@@ -139,6 +139,13 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   2024-2025. Of 6 games sampled per season from 2006 to 2025, 2006-2011 carry no price, 2012-2021 a
   current line only and 2022-2023 a close without an open. The stop rule fails, so the test was not
   registered.
+- **Wind and passing yards (F1-12), failed** (`nfl/engine/experiments/wind_pass_yards_test.py`,
+  registered and run once on 2026-12-22). The game's recorded wind was added to the passing-yards
+  ridge, as an upper bound on what any forecast could know. On 2016-2025 it moved the error by
+  -0.18 yards a QB-game, and the 95% interval reached 0 (-0.36 to +0.0007). So no forecast store
+  was started and the weather question for passing yards is closed. The effect is below what the
+  test could detect (0.25 yards), so this is not proof that wind does nothing. The gain was in
+  winds of 15 mph and up, which is only a hypothesis for a new test.
 
 ## Same-game tickets
 

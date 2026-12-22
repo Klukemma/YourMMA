@@ -82,6 +82,27 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in wind_pass_yards_test_plan.sha256 and main()
 refuses to run if it moves.
 
+  Run once, 2026-12-22 (plan sha256 e1e061fce1c0, registered
+  15:39:01Z). Result in wind_pass_yards_test.json. The baseline reproduced
+  nfl_props' pass_ridge exactly (largest gap 0.0).
+
+  VERDICT: FAIL. On 2016-2025 (5522 QB-games, 215 weeks) the wind moved
+  the absolute error by -0.180 yards a QB-game; the 95% interval, -0.360 to
+  +0.0007, reaches 0. MAE 56.49 -> 56.31. Nothing ships, step 2 (a
+  forecast store) is not started, and by the plan's rule the weather
+  question for passing yards is closed.
+
+  Reported, never a pass: the effect is smaller than the plan's smallest
+  detectable effect (0.25 yards), so this fail is not evidence that wind
+  does nothing - only that a whole-season effect this small cannot be
+  confirmed on ten seasons. 2016-2020 alone cleared (-0.31, interval -0.56
+  to -0.07); 2021-2025 did not (-0.05, -0.32 to +0.21); 2026 -0.10. The
+  gain sat in strong wind: 15-19 mph -2.46 yards (322 QB-games), 20+ mph
+  -3.57 (86); calm or roofed games moved by about +-0.1 and unknown-wind
+  games +0.70 (348). Choosing a strong-wind-only rule now would be choosing
+  after the result; at most it is a hypothesis for a new test. The dev
+  years (2014-2015) were +0.22 (interval -0.37 to +0.81).
+
     python nfl/engine/experiments/wind_pass_yards_test.py [--dry-run]
 """
 import argparse

@@ -106,6 +106,14 @@ def rows():
                 "n": n, "effect": p - be, "lo": c["wilson_lower"] - be, "hi": None, "alpha": 0.05, "se": se,
                 "mde": None if se is None else pc.mde(se, 0.05), "better": "higher", "verdict": wind["verdict"],
                 "note": "one-sided: the Wilson lower bound against break-even"})
+    wp = NFL / "wind_pass_yards_test.json"
+    if wp.exists():
+        w = json.loads(wp.read_text())
+        j = w["judged"]
+        out.append({"sport": "NFL", "test": "wind_pass_yards_test", "arm": "wind, 2016-2025", "kind": "NFL passing yards MAE",
+                    "n": j["rows"], "effect": j["diff"], "lo": j["lo"], "hi": j["hi"], "alpha": 0.05, "se": j["se_game"],
+                    "mde": pc.mde(j["se_game"], 0.05), "better": "lower", "verdict": w["verdict"],
+                    "note": "recorded game wind: an upper bound on a forecast; week-clustered"})
     pair = json.loads((NFL / "sgp2_pair_test.json").read_text())
     d = pair["pooled_small_hit_diff"]
     se = (d["hi"] - d["lo"]) / (2 * z)

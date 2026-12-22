@@ -1,0 +1,214 @@
+{
+ "generated": "2026-12-22T15:39:40Z",
+ "cut": "2026-12-22 00:00:00+00:00",
+ "z": 1.959964,
+ "features": [
+  "wind_mph",
+  "wind_strong",
+  "wind_unknown"
+ ],
+ "checks": {
+  "baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  }
+ },
+ "judged": {
+  "rows": 5522,
+  "diff": -0.17978239456648804,
+  "se": 0.08877702456720431,
+  "se_game": 0.09206731246385165,
+  "lo": -0.36023101257238854,
+  "hi": 0.0006662234394125,
+  "mae": {
+   "base": 56.490604777996275,
+   "candidate": 56.31082238342978
+  },
+  "over": {
+   "base": 0.49040202825063384,
+   "candidate": 0.4835204636001449
+  },
+  "weeks": 215
+ },
+ "parts": {
+  "2016-2020": {
+   "rows": 2674,
+   "diff": -0.3136450040986902,
+   "se": 0.13017027571748593,
+   "se_game": 0.12321288142733608,
+   "lo": -0.5551378160325375,
+   "hi": -0.0721521921648429,
+   "mae": {
+    "base": 57.850299778134946,
+    "candidate": 57.536654774036265
+   },
+   "over": {
+    "base": 0.49663425579655945,
+    "candidate": 0.4955123410620793
+   },
+   "weeks": 105
+  },
+  "2021-2025": {
+   "rows": 2848,
+   "diff": -0.05409818884699765,
+   "se": 0.12118420797811179,
+   "se_game": 0.13518645732514475,
+   "lo": -0.31905877849181763,
+   "hi": 0.21086240079782234,
+   "mae": {
+    "base": 55.21398103137729,
+    "candidate": 55.15988284253029
+   },
+   "over": {
+    "base": 0.4845505617977528,
+    "candidate": 0.4722612359550562
+   },
+   "weeks": 110
+  },
+  "2026": {
+   "rows": 446,
+   "diff": -0.09555271711519027,
+   "se": 0.16440286977366192,
+   "se_game": 0.13611294190446913,
+   "lo": -0.36232918318204116,
+   "hi": 0.17122374895166065,
+   "mae": {
+    "base": 54.74346017354655,
+    "candidate": 54.64790745643136
+   },
+   "over": {
+    "base": 0.515695067264574,
+    "candidate": 0.5112107623318386
+   },
+   "weeks": 15
+  }
+ },
+ "dev": {
+  "rows": 1068,
+  "diff": 0.2158600347084135,
+  "se": 0.31217482549156067,
+  "se_game": 0.3011698736340126,
+  "lo": -0.37442207549880036,
+  "hi": 0.8061421449156274,
+  "mae": {
+   "base": 56.24624487447535,
+   "candidate": 56.46210490918376
+  },
+  "over": {
+   "base": 0.5065543071161048,
+   "candidate": 0.5065543071161048
+  },
+  "weeks": 42
+ },
+ "bands": {
+  "under a roof": {
+   "rows": 1586,
+   "diff": 0.13224820302599422
+  },
+  "outdoor 0-9": {
+   "rows": 2372,
+   "diff": -0.105927077750659
+  },
+  "outdoor 10-14": {
+   "rows": 808,
+   "diff": -0.11713965786235636
+  },
+  "outdoor 15-19": {
+   "rows": 322,
+   "diff": -2.458730144384332
+  },
+  "outdoor 20+": {
+   "rows": 86,
+   "diff": -3.5669358045770356
+  },
+  "unknown": {
+   "rows": 348,
+   "diff": 0.6950328300786013
+  }
+ },
+ "pass": false,
+ "coefficients_2025_fit": {
+  "wind_mph": -0.17547330483463014,
+  "wind_strong": -0.03395202673960769,
+  "wind_unknown": -0.04550590426131241
+ },
+ "coverage": {
+  "2014": {
+   "qb_games": 534,
+   "open_air": 406,
+   "wind_recorded_open_air": 0.9852216748768473
+  },
+  "2015": {
+   "qb_games": 534,
+   "open_air": 410,
+   "wind_recorded_open_air": 0.9804878048780488
+  },
+  "2016": {
+   "qb_games": 534,
+   "open_air": 400,
+   "wind_recorded_open_air": 0.99
+  },
+  "2017": {
+   "qb_games": 534,
+   "open_air": 410,
+   "wind_recorded_open_air": 0.975609756097561
+  },
+  "2018": {
+   "qb_games": 534,
+   "open_air": 404,
+   "wind_recorded_open_air": 0.9752475247524752
+  },
+  "2019": {
+   "qb_games": 534,
+   "open_air": 412,
+   "wind_recorded_open_air": 0.9514563106796117
+  },
+  "2020": {
+   "qb_games": 538,
+   "open_air": 352,
+   "wind_recorded_open_air": 1.0
+  },
+  "2021": {
+   "qb_games": 570,
+   "open_air": 404,
+   "wind_recorded_open_air": 0.9455445544554455
+  },
+  "2022": {
+   "qb_games": 568,
+   "open_air": 396,
+   "wind_recorded_open_air": 0.5404040404040404
+  },
+  "2023": {
+   "qb_games": 570,
+   "open_air": 398,
+   "wind_recorded_open_air": 0.7939698492462312
+  },
+  "2024": {
+   "qb_games": 570,
+   "open_air": 374,
+   "wind_recorded_open_air": 0.9732620320855615
+  },
+  "2025": {
+   "qb_games": 570,
+   "open_air": 386,
+   "wind_recorded_open_air": 0.9792746113989638
+  },
+  "2026": {
+   "qb_games": 448,
+   "open_air": 314,
+   "wind_recorded_open_air": 0.2802547770700637
+  }
+ },
+ "verdict": "FAIL",
+ "seconds": 29.3,
+ "plan_sha256": "e1e061fce1c03de1c1e688ae3a39dbe024392c6d844af7443693848f688d8910",
+ "plan_registered_at": "2026-12-22T15:39:01Z",
+ "inputs": {
+  "games": "d0d88892402e5f33cdf365c4e62b036b8880872d2e8f942963c0734fcf79d1b0",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "415f0981330c9e16b6d09a20c46502b5c2a6d7a61ba5197c5bebe6ed758f8466",
+  "injuries": "902e78fc0148460c6615e109c50eddae9ed58ef29059e58b6e22056e1e874582"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-22, before this file computed any\nerror of any projection that reads wind.\n\n  The question. nfl_props projects a starting quarterback's passing yards\n  with a ridge that reads no weather. Adding the game's wind: is the\n  projection closer to what he threw?\n\n  UPPER BOUND, NOT A LIVE RULE. The wind is the schedule's recorded game\n  condition (nflverse games.csv, from the game's own report), not a\n  forecast that existed before kickoff. A forecast knows less, so a live\n  version can do no better than this. A pass ships nothing: it only earns\n  step 2 (a daily store of free Open-Meteo forecasts before each kickoff\n  and a backfill of day-ahead forecasts for 2024-2026), after which the\n  forecast version must pass this same rule. A fail closes the weather\n  question for passing yards.\n\n  What was seen before. nfl/VARIABLES.md and wind_totals_test.py (both\n  2026-12-20) report that recorded wind moves the final total under the\n  closing total (r -0.078 on 2006-2015, -0.084 on 2016-2025), and the\n  registered windy-under rule failed. No passing-yards error with wind has\n  been computed in this repository. Nothing below was tuned.\n\n  The features, from nfl/data/games.csv.gz by game_id:\n    wind_mph      the recorded wind (mph) where roof is \"outdoors\" or\n                  \"open\" and a wind is recorded; 0 under a dome or a closed\n                  roof (no wind reaches the field)\n    wind_strong   max(0, wind_mph - 10): strong wind may bite harder\n    wind_unknown  1 where roof is \"outdoors\" or \"open\" (or not recorded)\n                  and no wind is recorded, else 0 (wind_mph is then 0)\n  Nothing else (no temperature, no roof flag): the question is wind.\n\n  The baseline and the candidate. Baseline: nfl_props' shipped ridge for\n  passing yards (MODEL[\"pass\"], ridge_columns(\"pass\")), refitted here; it\n  must equal nfl_props.walk_forward's pass_ridge on every row to 1e-6, or\n  nothing is scored. Candidate: the same columns plus the three above, the\n  same learner (_RootRidge, alpha 10), the same walk-forward: season S\n  fitted on 2013 to S - 1 (nfl_props.TRAIN_FROM; snap counts, which the\n  props frame needs, start there - the proposal's \"fitted on 2006-2015\" is\n  not possible, so the judged span is the same and each season's fit uses\n  every earlier season from 2013).\n\n  The rows. Starting quarterbacks (nfl_props.measured(frame, \"pass\")),\n  labelled, kickoff before 2026-12-22T00:00Z. JUDGED: seasons 2016-2025.\n  2014-2015 (the dev years, used below for the power estimate) and 2026\n  are reported and never decide.\n\n  The measure. Per QB-game d = |candidate - yards| - |baseline - yards|.\n  Mean d, its standard error clustered by week (season and week: one\n  week's weather systems span several games), with G/(G-1).\n\n  The rule. PASS only if the 2016-2025 mean d has a two-sided 95% interval\n  (z = 1.96, week-clustered) entirely below 0.\n\n  Secondary, reported and never a reason to pass: each half (2016-2020,\n  2021-2025) and 2026; both MAEs; the over-share of each; mean d by wind\n  band (under a roof, outdoor 0-9, 10-14, 15-19, 20+ mph, unknown); the\n  candidate's wind coefficients (on the standardised scale) in the\n  2025-fitted model; wind coverage by season.\n\n  Smallest detectable effect (G1-03: from --dry-run, which scores no\n  judged row - its fits, like the walk-forward's, learn from the seasons\n  before the one they project, but no judged row's own yards are read and\n  no error on 2016-2026 is computed. The baseline's residuals on the dev years\n  2014-2015 (1068 QB-games, out of sample) are resampled onto the 2016-2025\n  rows' baseline projections, 200 times; d is scored against those\n  simulated yards with the candidate's projections, and the week-clustered\n  standard error averaged; 80% power at the two-sided z = 1.96):\n    0.250 yards a QB-game (predicted SE 0.089), on 5522 judged rows in\n    215 weeks.\n  The kind \"NFL passing yards MAE\" has fewer than 3 past effects\n  (scripts/registered/registry.json): no yardstick to compare with. A fail\n  smaller than this is not evidence that wind does nothing.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into wind_pass_yards_test_plan.sha256 at\n  registration, and main() refuses to run if either has moved.\n\n"
+}
