@@ -194,7 +194,7 @@ def log_pick(log, game, now, marks=None):
               "pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
               "tier", "model_spread", "market_spread", "spread_pick", "model_total",
               "market_total", "total_pick", "home_qb", "away_qb", "market", "home_td", "away_td",
-              "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets")
+              "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets", "rec_lines")
     out = {k: game.get(k) for k in fields}
     out["tickets"] = logged_tickets(entry.get("tickets"), game.get("tickets"))
     log["picks"][game["game_id"]] = dict(out, **keep, **(marks or {}), last_logged=stamp(now))
@@ -632,7 +632,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     upcoming = frame[~frame["played"] & (frame["kickoff"] > now)][["away", "home", "kickoff"]]
     clock = now.tz_localize("UTC").to_pydatetime()
     no.refresh(cache, upcoming, api_key=api_key, log=log, now=clock)
-    no.refresh_td(cache, upcoming, api_key=api_key, log=log, now=clock)
+    # B1-19: the month's credits, read only when a key can spend them.
+    key_set = bool((api_key if api_key is not None else os.environ.get("ODDS_API_KEY", "")).strip())
+    no.refresh_td(cache, upcoming, api_key=api_key, log=log, now=clock,
+                  plan=no.month_plan(games, clock, cache, log) if key_set else None)
     # F1-20: when the schedule's posted lines (the fallback price) and
     # projected QBs were first seen as they are now.
     moved = no.note_schedule(cache, games[~games["played"] & (games["kickoff"] > now)], now=clock)
@@ -714,6 +717,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                     injuries, season, week, row[side], before[side].get("id"), name)
             game.update(predict_game(row, models[season], market, tiers))
             out_now = off_roster(players.rosters, season, week)
+            rec_proj = {}
             for side in ("home", "away"):
                 game[f"{side}_td"], game[f"{side}_td_all"] = touchdown_picks(
                     td_live, players, row, side, game, market, full_injuries[side], out_now, season,
@@ -724,9 +728,14 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                 for p in game[f"{side}_players"]["offense"] + game[f"{side}_td"]:
                     if p.get("gsis_id") in proj:
                         p["proj"] = proj[p["gsis_id"]]
+                rec_proj.update({g: v.get("rec_yds") for g, v in proj.items()})
             td_prices = no.td_prices_for(cache, row["away"], row["home"], kickoff,
                                          _td_names(game, aliases), now=clock)
             attach_td_prices(game, td_prices)
+            # B1-19: the books' receiving-yards line beside our projection -
+            # logged, never shown as a pick.
+            game["rec_lines"] = no.yards_lines_for(cache, row["away"], row["home"], kickoff,
+                                                   _yards_names(game, rec_proj, aliases), rec_proj, now=clock)
             game["tickets"] = game_tickets(game, market, td_prices, first_seasons)
             log_pick(history, game, now, marks)
             # v2's as built, with any v1 tickets logged before (kept, retired).
@@ -939,6 +948,19 @@ def _td_names(game, aliases):
     list's name and the roster's - what nfl_odds.td_prices_for matches."""
     return [(p["gsis_id"], [p.get("name"), *sorted(aliases.get(p["gsis_id"], ()))])
             for side in ("home", "away") for p in game.get(f"{side}_td_all") or []]
+
+
+def _yards_names(game, projections, aliases):
+    """[(gsis_id, names)] of every player we project receiving yards for:
+    the names the game's lists give him and the roster's - what
+    nfl_odds.yards_lines_for matches the books' names on."""
+    listed = {}
+    for side in ("home", "away"):
+        for p in ((game.get(f"{side}_players") or {}).get("offense") or []) + (game.get(f"{side}_td_all") or []):
+            if p.get("gsis_id") and p.get("name"):
+                listed.setdefault(p["gsis_id"], set()).add(p["name"])
+    return [(g, sorted(listed.get(g, set()) | set(aliases.get(g, ())))) for g, v in projections.items()
+            if v is not None]
 
 
 def _roster_names_by_id(rosters, season):

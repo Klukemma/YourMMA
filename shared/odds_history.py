@@ -24,6 +24,8 @@ from pathlib import Path
 LINE_FIELDS = ("seen_at", "event_id", "commence_time", "home", "away", "book", "market", "side", "point", "price")
 TD_FIELDS = ("seen_at", "event_id", "commence_time", "home", "away", "player", "price", "best_price", "best_book",
              "books")
+# B1-19: each book's receiving-yards Over and Under, per player.
+YARDS_FIELDS = ("seen_at", "event_id", "commence_time", "home", "away", "player", "book", "side", "point", "price")
 
 
 def _stamp(t):

@@ -514,7 +514,10 @@ def test_the_spend_replay_counts_each_round_by_the_rules():
     sun, late = pd.Timestamp("2026-11-29 06:17"), pd.Timestamp("2026-11-29 15:47")
     spend = no.replay_spend([kickoff], [tue, sat, sun, late], refresh_runs=[sun])
     line = len(no.PARAMS["markets"].split(",")) * len(no.PARAMS["regions"].split(","))
-    assert spend == {"2026-11": {"lines": 3 * line, "td_window": 2, "td_early": 1, "total": 3 * line + 3}}
+    # B1-19: each window call could carry the receiving yards - counted
+    # apart from "total", which is the TD rules' own spend.
+    assert spend == {"2026-11": {"lines": 3 * line, "td_window": 2, "td_early": 1, "total": 3 * line + 3,
+                                 "yards_wanted": 2}}
     # A game first seen inside its window is bought there, never early too.
     assert no.replay_spend([kickoff], [sat])["2026-11"]["td_early"] == 0
     # The replay's books never post early, so every retry is made: with

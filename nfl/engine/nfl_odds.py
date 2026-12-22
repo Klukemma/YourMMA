@@ -131,7 +131,8 @@ def keep_history(kind, rows, arrived, log=print, root=None):
     """F1-04: append one paid answer's rows; never stops the run."""
     try:
         n = odds_history.append(root or HISTORY, _season_of(arrived), kind,
-                                odds_history.TD_FIELDS if kind == "td" else odds_history.LINE_FIELDS,
+                                {"td": odds_history.TD_FIELDS, "yards": odds_history.YARDS_FIELDS}.get(
+                                    kind, odds_history.LINE_FIELDS),
                                 rows, odds_history._stamp(arrived))
     except Exception as err:      # the history is kept beside the run, never in its way
         log(f"   [odds] history not kept ({kind}): {str(err)[:160]}")
@@ -159,6 +160,17 @@ TD_EARLY_TRIES = 3       # ...up to this many early calls a game in all
 # buys fresh lines and the anytime-TD prices of every game this close to
 # kickoff that has none bought this close yet.
 FINAL_TD_HOURS = 2
+# B1-19: the books' receiving-yards line rides on a window TD call (one more
+# credit a call, never on an early one) while the month's surplus covers it;
+# logged beside our projection, never shown as a pick.
+YARDS_MARKET = "player_reception_yds"
+YARDS_SOURCE = "US books' line, not Stake's"
+YARDS_MISSING = {
+    "credits": "not bought: the month's credits after every TD call and the reserve did not cover it",
+    "none": "no receiving-yards line bought for this game before kickoff",
+    "unposted": "the books posted no receiving-yards line for this game when asked",
+    "plan": "not bought: the month's credits could not be read",
+}
 FREE_TIER_CREDITS = 500  # the key's credits a month (the-odds-api's free tier), shared with MMA
 
 NAME_TO_CODE = {name: code for code, (name, *_rest) in nd.TEAMS.items()}
@@ -557,6 +569,114 @@ def parse_td_event(event):
         "commence_time": event.get("commence_time"), "books": books, "players": players}
 
 
+def parse_yards_event(event):
+    """B1-19: {player: {line, over, under, books, books_at_line}} from the
+    receiving-yards market of one per-event reply, and the book-by-book
+    rows for the history. The line is one a book offered (offered_line, the
+    lower-middle of the books' lines); the Over and Under are the consensus
+    (consensus_price) of the books at that line. A book quoting one side of
+    a player at two prices has neither counted."""
+    quotes, rows = {}, []
+    for book in event.get("bookmakers") or []:
+        title = book.get("title") or book.get("key")
+        mine, torn = {}, set()
+        for market in book.get("markets") or []:
+            if market.get("key") != YARDS_MARKET:
+                continue
+            for o in market.get("outcomes") or []:
+                who, side = str(o.get("description") or "").strip(), str(o.get("name") or "").strip().title()
+                try:
+                    price, point = float(o.get("price")), float(o.get("point"))
+                except (TypeError, ValueError):
+                    continue
+                if not who or side not in ("Over", "Under") or abs(price) < 100:
+                    continue
+                if (who, side) in mine and mine[(who, side)] != (point, price):
+                    torn.add((who, side))
+                mine[(who, side)] = (point, price)
+        for k in torn:
+            mine.pop(k)
+        for (who, side), (point, price) in mine.items():
+            quotes.setdefault(who, {}).setdefault(title, {})[side] = (point, price)
+            rows.append({"player": who, "book": title, "side": side, "point": point, "price": price})
+    players = {}
+    for who, books in quotes.items():
+        line = offered_line([pp for b in books.values() for pp, _ in b.values()])
+        at = {side: [pr for b in books.values() for sd, (pp, pr) in b.items() if sd == side and pp == line]
+              for side in ("Over", "Under")}
+        players[who] = {"line": line, "over": consensus_price(at["Over"]) if at["Over"] else None,
+                        "under": consensus_price(at["Under"]) if at["Under"] else None, "books": len(books),
+                        "books_at_line": sum(1 for b in books.values() if any(pp == line for pp, _ in b.values()))}
+    return players, rows
+
+
+def month_plan(games, now, cache, log=print):
+    """this_month for B1-19's guard, or None (and a log line) when the
+    month's credits cannot be read - an optional market is then not bought."""
+    try:
+        return this_month(games, now, cache)
+    except Exception as err:      # noqa: BLE001
+        log(f"   [odds] receiving yards: the month's credits could not be read ({str(err)[:120]}); not bought")
+        return None
+
+
+def yards_allowed(plan, td_calls):
+    """B1-19's guard: how many of this run's window TD calls may carry the
+    receiving-yards market (one more credit each) - the month's surplus
+    (this_month: after every call the runner's rules will still make, the
+    MMA engine's need and the reserve) less this run's own TD calls, each at
+    its full credit. None (the plan unread) buys none."""
+    if plan is None:
+        return 0
+    return max(0, int(plan["surplus"] - td_calls))
+
+
+def merge_yards(cache, key, players, event, now=None):
+    """Keep one game's receiving-yards lines, replacing older ones; never a
+    reply that came back after kickoff. True if kept."""
+    now = now or _now()
+    start = _parse_time(event["commence_time"]) if event.get("commence_time") else None
+    if start is None or start <= now:
+        return False
+    home, away = NAME_TO_CODE.get(event.get("home_team")), NAME_TO_CODE.get(event.get("away_team"))
+    cache.setdefault("yards", {})[key] = {"event_id": event.get("id"), "home": home, "away": away,
+                                          "commence_time": event.get("commence_time"), "seen": _stamp(now),
+                                          "players": players}
+    return True
+
+
+def yards_lines_for(cache, away, home, kickoff, players, projections, now=None):
+    """B1-19: {"players": [...], "missing": None or why} - for each player of
+    the game we project receiving yards for (`projections`, {gsis_id: our
+    rec_yds}), the books' line and both prices seen before kickoff, matched
+    as td_prices_for matches a TD price (`players`, [(gsis_id, names)]), and
+    our projection beside it. Labelled YARDS_SOURCE and est.: US books, not
+    Stake's."""
+    kickoff = pd.Timestamp(kickoff)
+    found = td_for_game({"td": cache.get("yards") or {}}, away, home, kickoff)
+    if found is not None and pd.Timestamp(_parse_time(found["seen"]).replace(tzinfo=None)) >= kickoff:
+        found = None
+    skipped = (cache.get("yards_skipped") or {}).get(game_key(away, home, kickoff))
+    if found is None:
+        return {"players": [], "missing": YARDS_MISSING[skipped] if skipped in YARDS_MISSING else YARDS_MISSING["none"]}
+    if not found.get("players"):
+        return {"players": [], "missing": YARDS_MISSING["unposted"]}
+    fake = {"td": {"k": {"home": home, "away": away, "commence_time": found["commence_time"], "seen": found["seen"],
+                         "players": {n: {"price": 0} for n in found["players"]}}}}
+    names = [(g, n) for g, n in players if projections.get(g) is not None]
+    matched = td_prices_for(fake, away, home, kickoff, names, now=now)
+    out = []
+    for g, _ in names:
+        m = matched.get(g) or {}
+        if m.get("missing") is None and m.get("feed_name") in found["players"]:
+            q = found["players"][m["feed_name"]]
+            out.append({"gsis_id": g, "feed_name": m["feed_name"], "match": m.get("match"),
+                        "proj": round(float(projections[g]), 1), "line": q["line"], "over": q["over"],
+                        "under": q["under"], "books": q["books"], "books_at_line": q["books_at_line"],
+                        "as_of": found["seen"], "source": YARDS_SOURCE, "est": True})
+    return {"players": out, "missing": None}
+
+
 def merge_td(cache, key, entry, now=None):
     """Keep one game's anytime-TD prices, replacing any older ones. A game
     that has started is skipped - its prices are in-play. True if kept.
@@ -665,10 +785,11 @@ def fetch_events(api_key, log=print):
     return _get(EVENTS_ENDPOINT, {}, api_key, log, [])
 
 
-def fetch_td(api_key, event_id, log=print):
-    """One game's anytime-TD prices: 1 credit. (status, event or None,
-    credits remaining)."""
-    return _get(EVENT_ODDS_ENDPOINT.format(event_id=event_id), TD_PARAMS, api_key, log, None)
+def fetch_td(api_key, event_id, log=print, yards=False):
+    """One game's anytime-TD prices: 1 credit, or 2 with the receiving-yards
+    market beside it (B1-19). (status, event or None, credits remaining)."""
+    params = dict(TD_PARAMS, markets=f"{TD_MARKET},{YARDS_MARKET}") if yards else TD_PARAMS
+    return _get(EVENT_ODDS_ENDPOINT.format(event_id=event_id), params, api_key, log, None)
 
 
 def _event_index(events):
@@ -713,7 +834,7 @@ def event_ids(cache, due, api_key, log=print):
     return out
 
 
-def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now=None, clock=None):
+def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now=None, clock=None, plan=None):
     """Buy anytime-TD prices for the games td_due() names, then the ones
     td_early_due() names (each game's early calls), one call each, if a
     key exists - the window's first, so the reserve leaves out an early call
@@ -739,7 +860,15 @@ def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now
         return "no key"
     ids = event_ids(cache, due, api_key, log)
     remaining, status, arrived = _last_credits(cache), None, now
-    calls = priced = early_calls = early_posted = early_retries = 0
+    calls = priced = early_calls = early_posted = early_retries = yards_calls = 0
+    # B1-19: the receiving-yards market on window calls only, while the
+    # month's surplus (`plan`, this_month - the run reads it; None buys
+    # none) covers it after this run's own TD calls.
+    allowed = yards_allowed(plan, sum(1 for g in due if g in ids)) if window else 0
+    skipped = cache.setdefault("yards_skipped", {})
+    gone = (pd.Timestamp(now.replace(tzinfo=None)) - pd.Timedelta(days=14)).strftime("%Y-%m-%d")
+    for k in [k for k in skipped if k[:10] < gone]:
+        del skipped[k]       # only the games still to be shown need their reason
     for g in due:
         if g not in ids:
             continue
@@ -748,7 +877,12 @@ def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now
                 "for the lines; no more TD calls")
             break
         tries = early_tries(td_for_game(cache, *g))
-        status, event, left = fetch_td(api_key, ids[g], log)
+        with_yards = g in window and allowed > 0
+        if g in window and not with_yards:
+            skipped[game_key(*g)] = "credits" if plan is not None else "plan"
+        status, event, left = fetch_td(api_key, ids[g], log, yards=with_yards)
+        allowed -= with_yards
+        yards_calls += with_yards
         arrived = _arrived(now, clock)
         calls += 1
         early_calls += g in early
@@ -762,6 +896,13 @@ def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now
             keep_history("td", [dict(q, seen_at=seen, event_id=entry["event_id"], commence_time=entry["commence_time"],
                                      home=entry["home"], away=entry["away"], player=who)
                                 for who, q in sorted(entry["players"].items())], arrived, log)
+        if key is not None and with_yards:
+            lines, book_rows = parse_yards_event(event)
+            skipped.pop(key, None)
+            keep_history("yards", [dict(r, seen_at=odds_history._stamp(arrived), event_id=entry["event_id"],
+                                        commence_time=entry["commence_time"], home=entry["home"], away=entry["away"])
+                                   for r in book_rows], arrived, log)
+            merge_yards(cache, key, lines, event, arrived)
         if key is not None and merge_td(cache, key, entry, arrived):
             priced += 1
             note_early_calls(cache, key, tries + (g in early))
@@ -771,10 +912,10 @@ def refresh_td(cache, upcoming, api_key=None, refresh_asked=None, log=print, now
             early_posted += g in early and bool(entry.get("players"))
     if calls:
         record_fetch(cache, status, priced, remaining, arrived, market=TD_MARKET, calls=calls,
-                     early=early_calls, early_posted=early_posted, early_retries=early_retries)
+                     early=early_calls, early_posted=early_posted, early_retries=early_retries, yards=yards_calls)
     log(f"   [odds] anytime TD: {len(due)} games due ({len(early)} early), {calls} calls ({early_calls} "
         f"early, {early_posted} of them posted, {early_retries} of them retries; {len(due) - len(ids)} "
-        f"without an event id), {priced} games priced. Credits left: {remaining}")
+        f"without an event id; {yards_calls} with receiving yards), {priced} games priced. Credits left: {remaining}")
     return "fetched" if calls and status == 200 else ("no event id" if not calls else f"failed ({status})")
 
 
@@ -927,7 +1068,8 @@ def replay_spend(kickoffs, runs, refresh_runs=()):
     for t in sorted(pd.Timestamp(r) for r in runs):
         now = t.to_pydatetime().replace(tzinfo=timezone.utc)
         upcoming = games[games["kickoff"] > t]
-        month = out.setdefault(_month(t), {"lines": 0, "td_window": 0, "td_early": 0, "total": 0})
+        month = out.setdefault(_month(t), {"lines": 0, "td_window": 0, "td_early": 0, "total": 0,
+                                           "yards_wanted": 0})
         if needs_fetch(cache, upcoming, t in refresh_runs, now):
             month["lines"] += line_cost
             for g in upcoming[upcoming["kickoff"] <= t + pd.Timedelta(days=WINDOW_DAYS)].itertuples(index=False):
@@ -936,6 +1078,7 @@ def replay_spend(kickoffs, runs, refresh_runs=()):
         window = td_due(cache, upcoming, t in refresh_runs, now)
         early = [g for g in td_early_due(cache, upcoming, now) if g not in window]
         month["td_window"] += td_cost * len(window)
+        month["yards_wanted"] += len(window)     # B1-19: one more credit each, not in "total"
         month["td_early"] += td_cost * sum(1 for g in early
                                            if not early_tries(td_for_game(cache, *g)))
         for away, home, kickoff in window + early:
@@ -954,7 +1097,7 @@ def round_cost(f):
     none posted, the counter unmoved; 2026-12-22: 16 calls, 2 of them early
     with nothing posted, 14 credits gone)."""
     if f.get("market") == TD_MARKET:
-        return f.get("calls", 0) - f.get("early", 0) + f.get("early_posted", 0)
+        return f.get("calls", 0) - f.get("early", 0) + f.get("early_posted", 0) + f.get("yards", 0)
     return len(PARAMS["markets"].split(",")) * len(PARAMS["regions"].split(","))
 
 
@@ -1113,8 +1256,17 @@ def budget(games, cache=None, workflow=WORKFLOW, ufc=None):
     gaps, ufc = others_spend(load() if cache is None else cache), ufc_spend(_load_ufc() if ufc is None else ufc)
     others = {m: max(gaps.get(m, 0), ufc.get(m, 0)) for m in set(gaps) | set(ufc)}
     others_most = max(others.values(), default=0)
+    # B1-19's guard, month by month: the receiving-yards add-on is bought
+    # only from what is left after the month's own calls, the others' most
+    # and the reserve.
+    yards = {}
+    for m, v in months.items():
+        room = max(0, FREE_TIER_CREDITS - v["total"] - others_most - TD_RESERVE_CREDITS)
+        bought = min(v["yards_wanted"], room)
+        yards[m] = {"wanted": v["yards_wanted"], "bought": bought,
+                    "spare": FREE_TIER_CREDITS - v["total"] - bought - others_most - TD_RESERVE_CREDITS}
     return {"season": season, "games": len(kickoffs), "runs": len(runs), "refresh_runs": len(refreshed),
-            "months": months, "busiest": busiest, "busiest_total": months[busiest]["total"],
+            "months": months, "busiest": busiest, "busiest_total": months[busiest]["total"], "yards": yards,
             "others": others, "others_most": others_most, "reserve": TD_RESERVE_CREDITS,
             "free_tier": FREE_TIER_CREDITS,
             "spare": FREE_TIER_CREDITS - months[busiest]["total"] - others_most - TD_RESERVE_CREDITS}
@@ -1133,6 +1285,10 @@ def budget_lines(b):
                f"+ the reserve {b['reserve']} = {b['busiest_total'] + b['others_most'] + b['reserve']:g} of "
                f"{b['free_tier']}; {b['spare']:g} to spare (est.: every call answered, a game's first early TD call "
                "counted as if the books had posted - an empty one is free - no manual refresh).")
+    for month, y in sorted((b.get("yards") or {}).items()):
+        share = f"{y['bought'] / y['wanted']:.0%}" if y["wanted"] else "none due"
+        out.append(f"  Receiving yards (B1-19) {month}: {y['bought']} of {y['wanted']} window calls ({share}), "
+                   f"{y['spare']:g} to spare after them.")
     return out
 
 
