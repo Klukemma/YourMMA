@@ -318,3 +318,14 @@ Sunday runs buy fresh prices (3 credits each). Run it by hand from the Actions t
 
 Data: [nflverse](https://github.com/nflverse) schedules with closing lines, team and player
 statistics, and injury reports. For entertainment and analysis, not betting advice.
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+- **Refitted on every predict run** (`nfl_predict.py`): Elo, rebuilt from the results on file; the winner,
+  margin and total models and the blend, walked forward season by season (`nfl_model.walk_forward`: the
+  blend learns from out-of-sample predictions); the touchdown and yards models (`fit_live`).
+- **Never refitted automatically:** the same-game ticket rules and their constants (v2's pair), the
+  confidence bands' cut points, the TD-price and credit rules (`nfl_odds.py`), and every feature list.
+  Each changes only through a registered test and a pull request.

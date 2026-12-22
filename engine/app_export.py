@@ -1378,6 +1378,8 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             "void_reasons": summary.get("void_reasons"),
             "by_engine": by_engine(summary),
             "by_event": by_event(history),
+            # G1-17 / D1-13: the live method and finish log loss (grade.method_live).
+            "method_live": summary.get("method_live"),
             "upcoming": upcoming(history),
         },
         "auc_by_year": auc_by_year or [],

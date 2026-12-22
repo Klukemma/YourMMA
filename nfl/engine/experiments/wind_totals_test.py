@@ -133,12 +133,10 @@ def check_plan(path=PLAN_FILE):
 
 
 def wilson_lower(wins, n, z=Z):
-    if n == 0:
-        return None
-    p = wins / n
-    centre = p + z * z / (2 * n)
-    margin = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (centre - margin) / (1 + z * z / n)
+    """A1-19: the shared Wilson interval in nfl_backtest (the formula this
+    test ran with, moved there unchanged)."""
+    import nfl_backtest as bt
+    return bt.wilson_lower(wins, n, z)
 
 
 def _payout(american):

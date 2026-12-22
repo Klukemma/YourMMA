@@ -30,6 +30,7 @@ import argparse
 import hashlib
 import json
 import os
+import math
 import re
 import sys
 from collections import Counter, defaultdict, namedtuple
@@ -197,7 +198,72 @@ def pick_record(pred, event_name, event_date, first_start=None,
         'market_fetched_at': market_fetched_at if market is not None else None,
         'code_hash': code_hash,
         'commit': commit,
+        # G1-17 / D1-13: the method chances and the finish chance the app
+        # shows (after the method calibration), graded live by method_live.
+        # Rows logged before these were kept have none: "not logged".
+        'method_probs': _method_probs(pred.get('method_probs')),
+        'p_finish': None if pred.get('p_finish') is None else float(pred['p_finish']),
     }
+
+
+METHOD_CLASSES = ('KO/TKO', 'Submission', 'Decision')
+METHOD_NOT_LOGGED = "not logged (picks before the method chances were kept)"
+
+
+def _method_probs(probs):
+    """The three method chances as floats, or None when any is missing."""
+    if not isinstance(probs, dict) or any(probs.get(k) is None for k in METHOD_CLASSES):
+        return None
+    return {k: float(probs[k]) for k in METHOD_CLASSES}
+
+
+def attach_shown(history, event_date, fights):
+    """D1-13: on each bout's newest logged pick, what the app showed beside
+    it - the method chances, the finish chance, each method prop leg's
+    estimate (method_price) and the round chart (the simulation's
+    finish_by_round). Returns the rows updated."""
+    newest = {}
+    for row in history.get('predictions') or []:
+        k = row.get('fight_id')
+        if k and (k not in newest or (row.get('timestamp') or '') >= (newest[k].get('timestamp') or '')):
+            newest[k] = row
+    n = 0
+    for f in fights or []:
+        row = newest.get(f"{event_date}_{f.get('red')}_{f.get('blue')}")
+        if row is None:
+            continue
+        legs = [{k: leg.get(k) for k in ('type', 'corner', 'chance', 'est_decimal', 'error_pct', 'source', 'market_chance',
+                                          'missing_reason')} for leg in f.get('method_legs') or []]
+        row['shown'] = {'method_probs': _method_probs(f.get('method_probs')), 'p_finish': f.get('p_finish'),
+                        'method_legs': legs or None,
+                        'finish_by_round': (f.get('simulation') or {}).get('finish_by_round')}
+        n += 1
+    return n
+
+
+def _ll(p):
+    return -math.log(min(max(float(p), 1e-12), 1 - 1e-12))
+
+
+def method_live(graded):
+    """G1-17 / D1-13: the live log loss of the method chances (three
+    classes) and of the finish chance (finish or decision), on graded bouts
+    whose pick logged them, with counts; the bouts that did not, counted."""
+    with_method = [r for r in graded if r.get('actual_method') in METHOD_CLASSES]
+    m = [r for r in with_method if _method_probs(r.get('method_probs'))]
+    f = [r for r in with_method if r.get('p_finish') is not None]
+    out = {'graded_with_a_method': len(with_method), 'not_logged': len(with_method) - len(m),
+           'not_logged_reason': METHOD_NOT_LOGGED}
+    out['method'] = ({'n': len(m), 'log_loss': sum(_ll(r['method_probs'][r['actual_method']]) for r in m) / len(m)}
+                     if m else {'n': 0, 'log_loss': None})
+    out['finish'] = ({'n': len(f), 'log_loss': sum(_ll(r['p_finish'] if r['actual_method'] != 'Decision'
+                                                       else 1 - r['p_finish']) for r in f) / len(f)}
+                     if f else {'n': 0, 'log_loss': None})
+    out['backtest'] = None
+    out['backtest_reason'] = "no backtest score of the shown method chances is stored yet"
+    out['market'] = None
+    out['market_reason'] = "method_odds.csv ends in December 2024, before the first logged method chances"
+    return out
 
 
 def categorise_method(method):
@@ -920,6 +986,7 @@ def write_back(graded, ungraded, path, index, now=None):
         'unique_bouts_graded': len(graded),
         'accuracy': round(sum(r['correct'] for r in graded) / len(graded), 4) if graded else None,
         'by_engine': engine_record(graded, index),
+        'method_live': method_live(graded),
     }
     report_parlays(grade_parlays(history, index, now=now), history)
     Path(path).write_text(json.dumps(history, indent=2))

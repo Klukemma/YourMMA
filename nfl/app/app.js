@@ -2597,6 +2597,17 @@ function roiCell(r) {
   return `<td class="n ${r.roi >= 0 ? "gain" : "loss"}">${signed(r.roi * 100, 1)}%<span class="mini">${esc(r.bets)} bets</span></td>`;
 }
 
+// A1-19: the pick against the closing market on the same games, the reading
+// ("a tie" when the interval holds zero) chosen by the engine's code.
+function vsMarketLine(r, period) {
+  const v = r && r.vs_market;
+  if (!v || v.word == null || v.lo == null || v.hi == null) return "";
+  const sgn = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(4);
+  const side = r.same_side_as_market != null ? ` It backed the market's favourite in ${pct(r.same_side_as_market, 0)} of them.` : "";
+  return `<div class="mini">Pick against the closing market, ${esc(period)}: ${esc(v.word)}. Log loss ${sgn(v.diff)} per game
+    (${pct(v.level, 0)} interval ${sgn(v.lo)} to ${sgn(v.hi)}, clustered by week; ${esc(v.games)} games).${side}</div>`;
+}
+
 function seasonChart(rows) {
   if (!rows || rows.length < 2) return "";
   const W = 640, H = 220, L = 64, R = 12, T = 14, B = 38;
@@ -2676,6 +2687,7 @@ function renderRecord(d) {
     <tbody>${wrow("elo", "Elo alone")}${wrow("model", "Model alone")}${wrow("blend", "Pick (blend)")}
     <tr><td>Market favourite</td><td class="n">${pct(mktDev.market_accuracy, 1)}</td><td class="n">${pct(mkt.market_accuracy, 1)}</td>
       <td class="n">${num(mkt.market_log_loss, 4)}</td></tr></tbody></table></div>
+    ${vsMarketLine((W.blend || {})[conf], conf)}
     ${seasonChart(b.by_season)}
     ${fold(`Every season predicted by models fitted only on the seasons before it. ${dev} is where choices were made; ${conf} was left untouched to judge them. Lower log loss is better; 0.693 is a coin toss.${
       t.log_loss != null ? ` Live so far: ${num(t.log_loss, 3)} over ${t.graded} games.` : ""}`)}</div>`;
@@ -2683,12 +2695,16 @@ function renderRecord(d) {
   const tiers = (b.tiers || {})[conf] || {};
   const tierRows = ["STRONG", "SOLID", "LEAN", "TOSS-UP"].map((k) => {
     const r = tiers[k] || {};
-    return `<tr><td><span class="tag ${TIER_TONE[k] || "flat"}">${esc(k)}</span></td><td class="n">${esc(r.picks ?? "—")}</td><td class="n">${pct(r.hit_rate, 1)}</td><td class="n">${pct(r.mean_prob, 1)}</td></tr>`;
+    // A1-19: the hit rate's interval under it, when the backtest has one.
+    const band = r.lo != null && r.hi != null ? `<div class="band-ci">${pct(r.lo, 0)}–${pct(r.hi, 0)}</div>` : "";
+    return `<tr><td><span class="tag ${TIER_TONE[k] || "flat"}">${esc(k)}</span></td><td class="n">${esc(r.picks ?? "—")}</td><td class="n">${pct(r.hit_rate, 1)}${band}</td><td class="n">${pct(r.mean_prob, 1)}</td></tr>`;
   }).join("");
+  const tierLevel = Object.values(tiers).map((r) => r && r.level).find((x) => x != null);
   const tierCard = `<div class="card"><h2>Confidence bands</h2>
     <div class="scroll"><table><thead><tr><th>Band</th><th class="n">Picks</th><th class="n">Won</th><th class="n">Said</th></tr></thead>
     <tbody>${tierRows}</tbody></table></div>
-    <div class="mini">${esc(conf)}. "Said" is the average probability the pick was given; "won" is how often it won.
+    <div class="mini">${esc(conf)}. "Said" is the average probability the pick was given; "won" is how often it won${
+      tierLevel != null ? `, with its ${pct(tierLevel, 0)} interval under it` : ""}.
       Close together means the percentages can be taken at face value.</div></div>`;
 
   const v = b.value || {};

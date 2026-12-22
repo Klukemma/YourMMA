@@ -392,3 +392,14 @@ four weeks after the newest pick's kickoff to `soccer/data/prediction_history/YY
 
     python soccer/engine/soccer_predict.py --no-sync   # locally, on the snapshot as it is
     python -m pytest soccer/engine/tests -q
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+- **Recomputed on every run** from the results on file: the team ratings (walked forward), each league's
+  recalibration of the market price for its latest season (`soccer_model.fit_recalibration`), and the
+  goals and scores numbers' walk-forward.
+- **Never refitted automatically:** which basis each league's pick ships on (`soccer_leagues.SHIPPED`:
+  recalibrated, raw price or model), the bands' floors and the leagues in the app. Each changes only through
+  a registered test and a pull request.

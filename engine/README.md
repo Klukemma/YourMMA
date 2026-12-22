@@ -787,3 +787,14 @@ point in time.
 - `predict_fight_prod()` is called three times per fight per run (card table,
   compact summary, bettability analysis). Worth caching before this sits behind
   an API.
+
+## What refits automatically, and what never does
+
+Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a library release cannot change a fit by itself; a version bump is its own pull request.
+
+- **Refitted on every predict run** (`predict_card.py`, on the dataset as it is that day): the winner
+  ensemble (logistic regression, random forest, XGBoost, MLP), its Platt calibration, and the method, finish
+  and round heads, on the temporal train / calibration / test split described under Model.
+- **Never refitted automatically:** the hyperparameters (`RUN_OPTUNA = False`: the pre-tuned values in the
+  file), the feature list, the market blend's weight and the method price estimator
+  (`engine/data/method_price.json`, frozen). Each changes only through a registered test and a pull request.
