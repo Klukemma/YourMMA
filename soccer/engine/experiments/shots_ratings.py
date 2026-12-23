@@ -165,6 +165,12 @@ DEFAULTS = dict(
     first_season=2006,
     # league -> rating pool (None: POOLS, one per country)
     pools=None,
+    # E1-19's candidate, OFF in the shipped model: (w_goals, w_sot, w_shots,
+    # w_xg) for a result that carries both sides' expected goals (hxg, axg)
+    # in a league-season whose results so far (that day's included) carry
+    # them on at least xg_share of rows; every other result as above.
+    # Registered in experiments/xg_form_test.py; read by no pick unless it passes.
+    xg_weights=None, xg_share=0.95,
 )
 
 
@@ -229,6 +235,8 @@ def rate(matches, **params):
     L = len(LEAGUES)
 
     def col(c):
+        if c not in m:                                   # a frame from before the column existed
+            return np.full(len(m), np.nan)
         return pd.to_numeric(m[c], errors="coerce").to_numpy(dtype=float)[order]
     hg, ag, hst, ast, hs, as_ = (col(c) for c in ("hg", "ag", "hst", "ast", "hs", "as"))
     red = np.nan_to_num(col("hr")) + np.nan_to_num(col("ar"))
@@ -237,6 +245,13 @@ def rate(matches, **params):
 
     CH = channels_of(P)
     C = len(CH)
+    XW = None if P["xg_weights"] is None else np.asarray(P["xg_weights"], dtype=float)
+    if XW is not None:
+        if C != 1 or XW.shape != (4,):
+            raise ValueError("xg_weights: (w_goals, w_sot, w_shots, w_xg), with one rating channel")
+        hxg, axg = col("hxg"), col("axg")
+        has_xg = ~np.isnan(hxg) & ~np.isnan(axg) & ~np.isnan(hg) & ~np.isnan(ag)
+        xg_rows = {}                                     # (league, season) -> [results, with xG]
     W = CH[:, :3]                                  # (C, 3) proxy weights
     kvec = CH[:, 3]
     k_hadv, boost, btau, shrink = P["k_hadv"], P["boost"], P["boost_tau"], P["shrink"]
@@ -438,6 +453,12 @@ def rate(matches, **params):
             f_up_h[i], f_rel_h[i], f_dead_h[i], f_rem_h[i] = stake.get(h, NOTHING)    # not in the roster: from
             f_up_a[i], f_rel_a[i], f_dead_a[i], f_rem_a[i] = stake.get(a, NOTHING)    # outside the league
         # -- today's results into the ratings
+        if XW is not None:                           # E1-19's candidate: the coverage so far, today's included
+            for i in range(d0, d1):
+                if hg[i] == hg[i] and ag[i] == ag[i]:
+                    c_ = xg_rows.setdefault((lg[i], season[i]), [0, 0])
+                    c_[0] += 1
+                    c_[1] += int(has_xg[i])
         for i in range(d0, d1):
             if hg[i] != hg[i] or ag[i] != ag[i]:
                 continue
@@ -452,6 +473,13 @@ def rate(matches, **params):
             den = np.where(nothing, 1.0, den)
             px_h = np.where(nothing, hg[i], (W @ comp_h) / den)
             px_a = np.where(nothing, ag[i], (W @ comp_a) / den)
+            if XW is not None and has_xg[i]:
+                c_ = xg_rows[(lg[i], season[i])]
+                if c_[1] >= P["xg_share"] * c_[0]:
+                    # expected goals are in goals already: no conversion rate
+                    dx = XW[:3] @ avail + XW[3]
+                    px_h = np.full(C, (XW[:3] @ comp_h + XW[3] * hxg[i]) / dx)
+                    px_a = np.full(C, (XW[:3] @ comp_a + XW[3] * axg[i]) / dx)
             r_h = px_h - np.exp(f_eh[i])
             r_a = px_a - np.exp(f_ea[i])
             kh = kvec * (1.0 + boost * math.exp(-n_tier[h] / btau) + sboost * math.exp(-gp[h] / stau))

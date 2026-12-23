@@ -1114,7 +1114,10 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         # (sync_all); data_synced_at None: this run did not sync.
         "feeds": {"at": feed_run.get("at"), "unmapped": feed_run.get("unmapped") or [],
                   "skipped_phase": feed_run.get("skipped_phase") or [],
-                  "data_problems": problems, "data_synced_at": synced_at},
+                  "data_problems": problems, "data_synced_at": synced_at,
+                  # E1-19: each league's latest season's results with expected
+                  # goals on file (stored, read by no model)
+                  "xg_coverage": sd.xg_coverage(matches)},
         "caveats": caveats, "basis": basis, "generated": sx.now_stamp(now),
         # How the goals and scores numbers and the pick's bands were measured,
         # by this run's own walk-forward, per group (the Method tab's table);
