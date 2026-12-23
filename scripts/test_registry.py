@@ -7,7 +7,8 @@ z), its standard error, the smallest effect it could see 80% of the time
 (MDE), and whether its interval cleared no change. Read from the committed
 result files beside each plan (*_plan.sha256): the UFC tests' event-bootstrap
 "delta" blocks, the NFL tests' game-clustered differences, the wind test's
-win rate against break-even and the ticket test's hit-rate difference.
+win rate against break-even, the ticket test's hit-rate difference and the
+upsets record's flat returns at the close.
 
 Per kind (three or more effects, over the arms that decided a test - not
 the slices reported beside one): the yardstick - the 75th percentile of the
@@ -112,6 +113,32 @@ def _nfl_clustered(test, data, parts, kind_of):
     return rows
 
 
+def _upset_rows():
+    """The upsets filter's past record (engine/experiments/upset_record_test.py,
+    prereg_v1's layout): each sport's flat return at the close with its
+    cluster-bootstrap 95% interval; soccer at the pre-match best price is its
+    secondary. Descriptive - no gate - so its verdict is not a rule on the
+    return."""
+    f = UFC / "upset_record_test.json"
+    if not f.exists():
+        return []
+    data = json.loads(f.read_text())
+    body = data["body"]
+    arms = [(s, r, f"{s} underdogs at the close") for s, r in body["by_sport"].items()]
+    arms += [("soccer", r, f"{k}, secondary") for k, r in (body.get("secondary") or {}).items()]
+    out = []
+    for sport, r, arm in arms:
+        if r.get("roi_lo") is None:
+            continue
+        se = (r["roi_hi"] - r["roi_lo"]) / (2 * _z(0.05))
+        out.append({"sport": sport, "test": "upset_record_test", "arm": arm,
+                    "kind": "underdog flat return at the close", "n": r["picks"], "effect": r["roi"],
+                    "lo": r["roi_lo"], "hi": r["roi_hi"], "alpha": 0.05, "se": se, "mde": pc.mde(se, 0.05),
+                    "better": "higher", "verdict": data.get("verdict"),
+                    "note": "descriptive, no gate: the record ships whatever it says (percentile bootstrap)"})
+    return out
+
+
 def rows():
     out = []
     for plan in sorted(UFC.glob("*_plan.sha256")):
@@ -205,6 +232,7 @@ def rows():
         for a in data.get("registry") or []:
             out.append(dict(sport="Soccer", test=name, mde=(pc.mde(a["se"], a["alpha"]) if a.get("se") else None),
                             verdict=data.get("verdict"), **a))
+    out += _upset_rows()
     for r in out:
         # A slice reported beside a test's decision (a year, debutants,
         # five-rounders, a post-hoc or reference look) did not decide it.

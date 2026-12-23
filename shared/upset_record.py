@@ -26,6 +26,7 @@ KEYS = ("min_decimal", "min_chance", "scope", "picks", "won", "mean_chance", "ma
 NOT_RUN = "the past record has not been measured yet (engine/experiments/upset_record_test.py)"
 MARKET = "The market is hard to beat."
 NOUN = {"NFL": "NFL underdogs", "UFC": "UFC underdogs", "soccer": "home or away underdogs"}
+PRICE = {"NFL": "the closing price", "UFC": "the closing price", "soccer": "the average closing price"}
 
 
 def price_words(sport, min_decimal):
@@ -54,7 +55,7 @@ def sentence(sport, r, min_decimal, min_chance):
     return (f"In {r['seasons']}, {r['picks']:,} {NOUN[sport]} at {price_words(sport, min_decimal)} that our "
             f"chances gave {min_chance * 100:.0f}% or more won {r['won']:,} ({pct(r['won'] / r['picks'])}); we "
             f"gave them {pct(r['mean_chance'])} on average and the market {pct(r['market_chance'])}. One unit on "
-            f"each at the closing price returned {pct(r['roi'], True)} (95% interval {pct(r['roi_lo'], True)} to "
+            f"each at {PRICE[sport]} returned {pct(r['roi'], True)} (95% interval {pct(r['roi_lo'], True)} to "
             f"{pct(r['roi_hi'], True)}): {reading(r['roi_lo'], r['roi_hi'])}. {MARKET}")
 
 

@@ -582,6 +582,21 @@ def pick_drift(path=DRIFT_TEST):
             "not_measured": {"extra": "their history has only the closing price, so there is no posted price to move from"}}
 
 
+def upset_record():
+    """matches.json's upset_record: how the home and away sides the quick
+    bar's Upsets filter shows (2.50 or more, our chance 30% or more, never
+    the draw) did over past seasons at the closing average price - the
+    pre-registered engine/experiments/upset_record_test.py's soccer line,
+    read through shared/upset_record.py (its shape is there), never typed
+    here."""
+    import sys
+    shared = str(sd.SOCCER.parent / "shared")
+    if shared not in sys.path:
+        sys.path.insert(0, shared)
+    import upset_record as upsets
+    return upsets.record("soccer")
+
+
 def sources(prices_at, feeds_at):
     """[{name, at, limit_h, why}] for matches.json (F1-16)."""
     return [

@@ -33,6 +33,7 @@ import nfl_sgp3 as sgp3
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as soccer's)
 import expected_range  # noqa: E402  (shared/expected_range.py: G1-20, the same range in every app)
+import upset_record as upsets  # noqa: E402  (shared/upset_record.py: the Upsets filter's past record)
 
 APP = nd.NFL / "app"
 APP_DATA = APP / "data"
@@ -224,6 +225,14 @@ def season_range(graded):
     return expected_range.block([(p.get("pick_prob"), bool(p["correct"])) for p in graded
                                  if p.get("season") is not None and int(p["season"]) == season],
                                 f"in the {season} season", replay=expected_range.replay("NFL"))
+
+
+def upset_record():
+    """week.json's upset_record: how the sides the quick bar's Upsets filter
+    shows (+150 or longer, our blend 30% or more) did over past seasons at
+    the closing moneyline - the pre-registered experiment's NFL line, read
+    through shared/upset_record.py (its shape is there), never typed here."""
+    return upsets.record("NFL")
 
 
 def vs_market(graded):
