@@ -168,6 +168,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
   game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
   no test; the chance is unchanged.
+- **Defences that funnel targets to tight ends or backs (B1-14), dropped at its gate**
+  (`nfl/engine/experiments/funnel_gate.py`, `funnel_gate.json`). Reading targets only, a
+  defence's share of targets to tight ends in the first half of a season correlated 0.13 with the
+  second half (backs 0.21) over 2014-2019, under the 0.3 gate. Not sticky enough to model; nothing
+  built.
 - **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
   (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
   weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
