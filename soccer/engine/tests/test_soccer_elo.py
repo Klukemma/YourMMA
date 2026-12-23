@@ -105,7 +105,22 @@ def test_a_club_needs_two_agreeing_home_grounds_for_a_country():
             ev("2", "UCL", "2015-11-01T19:00Z", "a", "c", country="Croatia"),
             ev("3", "UCL", "2015-12-01T19:00Z", "d", "a", country="Austria"),
             ev("4", "UCL", "2016-05-01T19:00Z", "a", "d", country="Spain", phase="final")]
-    assert sc.home_countries(rows) == {"a": "Croatia"}
+    got = sc.home_countries(rows)
+    assert {k: v for k, v in got.items() if k not in sc.CLUB_COUNTRY} == {"a": "Croatia"}
+    # a club whose venues name the wrong country, checked by hand, is its own
+    wrong = [ev("5", "UCL", "2015-10-01T19:00Z", "433", "b", country="Austria"),
+             ev("6", "UCL", "2015-11-01T19:00Z", "433", "c", country="Austria")]
+    assert sc.home_countries(wrong)["433"] == "Czechia"
+
+
+def test_a_match_espn_lists_twice_is_kept_once(tmp_path):
+    import espn_history as eh
+    for slug, eid in (("uefa.champions", "1"), ("uefa.champions", "2"), ("uefa.europa", "0")):
+        r = {k: "" for k in eh.COLUMNS}
+        r.update(event_id=eid, slug=slug, season="2011", kickoff_utc="2011-08-02T18:00Z", home_id="10", away_id="20")
+        eh.write_season(eh.read_season(slug, 2011, tmp_path) + [r], slug, 2011, tmp_path)
+    rows = sc.load_history(["UCL", "UEL"], root=tmp_path)
+    assert [(r["comp"], r["event_id"]) for r in rows] == [("UCL", "1")]
 
 
 def test_the_cup_club_table_names_football_data_clubs_only_once_checked():

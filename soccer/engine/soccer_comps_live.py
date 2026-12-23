@@ -283,7 +283,10 @@ def rate(matches, rows, params):
     g["main"] = g["main"].astype(bool)
     for c in ("p_h", "p_d", "p_a"):
         g[c] = np.nan
-    pools = [list(sc.CUPS)] + [[c] for c in sc.LEAGUES]
+    pools = []
+    for c in sc.COMPS:
+        if sc.pool_of(c) not in pools:
+            pools.append(sc.pool_of(c))
     for pool in pools:
         mine = g["comp"].isin(pool)
         tr = g[mine & g["main"] & g["y"].notna()]
@@ -546,9 +549,9 @@ def caveats(code, v, measured_any):
     m = sc.COMPS[code]
     out = []
     if m.kind == "cup":
-        out.append("Rated by a cross-league Elo: every football-data.co.uk league result since 2005-06 and "
-                   "ESPN's results of the three European cups, in which the leagues meet. A club from a "
-                   "country whose league is not on file is rated on its cup matches alone.")
+        out.append("Rated by a cross-league Elo: every football-data.co.uk league result since 2005-06, ESPN's "
+                   "results of the leagues it carries, and ESPN's results of the cups, in which the leagues meet. "
+                   "A club from a country whose league is not on file is rated on its cup matches alone.")
         out.append("Judged on the score at 90 minutes; a tie decided in extra time is graded on its 90 "
                    "minutes where ESPN's scoring plays give them, else void.")
     else:
@@ -694,7 +697,7 @@ def _merge_matches(path, codes, ver, measured_any, season, through, cards, resul
         d["leagues"][c] = league_payload(c, ver[c], measured_any, season.get(c), through.get(c))
     d["league_order"] = [c for c in d.get("league_order", []) if c not in sc.COMPS] + codes
     groups = d.setdefault("groups", {})
-    for g in ("cups", "more"):
+    for g in sc.GROUPS:
         mine = [c for c in codes if sc.COMPS[c].group == g]
         if mine:
             groups[g] = {"codes": mine, "name": sc.GROUP_NAMES[g],
@@ -725,7 +728,7 @@ def _merge_performance(path, codes, ver, rec):
         bl.pop(c, None)
     bl.update(rec)
     bg = t.setdefault("by_group", {})
-    for g in ("cups", "more"):
+    for g in sc.GROUPS:
         mine = [rec[c] for c in codes if sc.COMPS[c].group == g]
         if mine:
             bg[g] = {k: sum(x[k] for x in mine) for k in ("settled", "correct", "pending", "provisional",
