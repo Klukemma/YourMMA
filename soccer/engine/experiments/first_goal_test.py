@@ -176,6 +176,9 @@ def build(log=print):
     """Every candidate row (judged seasons and warm-up) with the three arms'
     forecasts; the outcome column is "first"."""
     espn, _ = gd.espn_frame(LEAGUES, WARM + SEASONS)
+    fc = constant(espn, WARM + SEASONS)
+    for j, o in enumerate(sg.OUTCOMES):
+        espn[f"C_{o}"] = fc[:, j]
     frame = sd.load_matches(leagues="all")
     joined, report = gd.join(espn, frame, LEAGUES)
     idx, mats, info, own, preds = gd.matrices(frame, log)
@@ -186,8 +189,7 @@ def build(log=print):
     fk = sg.first_goal(mats[k], info["lam"].to_numpy(float)[k], info["nu"].to_numpy(float)[k])
     fk[~market] = np.nan
     fm = sg.first_goal(own, preds.loc[idx, "lam"].to_numpy(float), preds.loc[idx, "nu"].to_numpy(float))[k]
-    fc = constant(joined, WARM + SEASONS)
-    for name, f in (("K", fk), ("M", fm), ("C", fc)):
+    for name, f in (("K", fk), ("M", fm)):
         for j, o in enumerate(sg.OUTCOMES):
             joined[f"{name}_{o}"] = f[:, j]
     return joined, report
