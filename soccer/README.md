@@ -15,7 +15,10 @@ use Add to Home Screen. `soccer/app/yoursoccer.html` is a single offline copy of
 Two kinds of source, with different jobs. Both are snapshotted into `soccer/data/` on GitHub's
 machines (the development sandbox cannot reach either).
 
-**football-data.co.uk** (`soccer_data.py`) is the source of record and the only source of prices:
+**football-data.co.uk** (`soccer_data.py`) is the source of record and the only source of prices
+the picks read. Since E1-04 every fixture price it posts is also kept each time it moves (its
+fixtures file is replaced whole on every sync, and only a logged pick kept its last price): one
+row per match and change, with when it was fetched, in `soccer/data/odds_history/` (kind `fd`).
 
 - the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1, and their second tiers
   (rated, never predicted - that is where promoted clubs come from), every season since 2005-06;
@@ -33,9 +36,16 @@ and results days after a round. So, for **schedule and scores only**, two free, 
   kickoff, whether ESPN calls the time valid, status (scheduled, live, final, postponed,
   cancelled, abandoned), score. Its betting lines are stored but not used: since 2026-12-22
   (F1-06), the one book's home/draw/away price on a board (DraftKings, or Bet 365) is kept with
-  the time it was seen, never once the match has started, in `soccer/data/odds_history/`. No pick
-  reads it until a pre-registered test, per league group on at least 150 matches, finds it close
-  to football-data.co.uk's average and scoring better than the model alone.
+  the time it was seen, never once the match has started, in `soccer/data/odds_history/` - and
+  since E1-04 its over/under line with both sides' current and opening prices beside it (kind
+  `espn-ou`). Its sportsbook links are never followed or kept. No pick reads it until the
+  pre-registered test `experiments/espn_price_test.py` (registered 2026-12-23, run once when 1,000
+  settled matches have an ESPN price seen at least 12 hours before football-data.co.uk's posting)
+  finds its price, margin removed, better than the model alone with a 95% bound below zero and
+  calibrated within 2 points per outcome and tercile; each league group is reported beside it
+  (too few under 150 matches), with its coverage per league and its gap to football-data.co.uk's
+  pick. On a pass a basis "ESPN price (est.)" would replace the model alone between ESPN's first
+  price and football-data.co.uk's posting; on a fail nothing changes.
 - **fixturedownload.com** (one request per league for the season): kickoff and score. A round
   with no real time yet carries a placeholder clock, read as "no time".
 

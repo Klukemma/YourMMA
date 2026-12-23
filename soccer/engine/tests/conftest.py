@@ -36,7 +36,10 @@ import pytest  # noqa: E402
 
 @pytest.fixture(autouse=True)
 def _espn_prices_in_tmp(tmp_path, monkeypatch):
-    """F1-06: a test's sync keeps ESPN's prices beside it, never in the
-    repository's soccer/data/odds_history."""
+    """F1-06 (and E1-04): a test's sync keeps ESPN's and football-data.co.uk's
+    prices beside it, never in the repository's soccer/data/odds_history."""
+    import soccer_data
     import soccer_feed
     monkeypatch.setattr(soccer_feed, "PRICES", tmp_path / "odds_history")
+    # E1-04: and football-data.co.uk's fixture prices the same way.
+    monkeypatch.setattr(soccer_data, "PRICES", tmp_path / "odds_history")

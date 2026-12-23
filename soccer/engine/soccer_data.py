@@ -1184,6 +1184,7 @@ def sync_fixtures(leagues="all", fetch=_fetch, log=print, path=FIXTURES, problem
     parts = [p for p in [kept] + fresh if len(p)]
     fx = order(pd.concat(parts, ignore_index=True)) if parts else frame([])
     fx["fetched_at"] = first_seen(fx, old, stamp)
+    keep_prices(price_changes(fx, archived(fx)), f"{stamp:%Y-%m-%dT%H:%M:%SZ}", log=log)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fx.to_csv(path, index=False)
     log(f"   fixtures: {len(fx)} still to play in {fx['league'].nunique()} leagues, fetched {stamp:%Y-%m-%d %H:%M} UTC")
@@ -1217,6 +1218,84 @@ def sync(seasons=None, full=False, today=None, fetch=_fetch, log=print,
 
 
 PRICE_COLUMNS = ("avg_h", "avg_d", "avg_a", "avg_o25", "avg_u25")
+# E1-04: every football-data.co.uk fixture price as it changes, kept beside
+# the snapshot (the fixtures file is replaced whole on every sync, and only a
+# logged pick kept its last price): one row a match each time any of these
+# moved, with the moment it was fetched, in
+# odds_history/<season>/<day>-fd.csv.gz (shared/odds_history). Appending never
+# stops a sync.
+PRICES = DATA / "odds_history"
+ARCHIVED = ("avg_h", "avg_d", "avg_a", "max_h", "max_d", "max_a", "ps_h", "ps_d", "ps_a",
+            "b365_h", "b365_d", "b365_a", "avg_o25", "avg_u25", "max_o25", "max_u25")
+FD_PRICE_FIELDS = ("seen_at", "league", "season", "match_id", "kickoff", "home", "away") + ARCHIVED
+
+
+ARCHIVE_DAYS = 30            # how far back a sync looks for a match's last kept price
+
+
+def archived(fx, root=None, days=ARCHIVE_DAYS):
+    """The last price kept for each match of `fx`'s seasons (the "fd" files
+    of the last `days` days; fixtures are posted a few days ahead), or None:
+    the first sync after the archive starts keeps every price on file."""
+    root = Path(root or PRICES)
+    files = []
+    for season in sorted({int(x) for x in fx["season"].dropna()}) if len(fx) else []:
+        files += sorted((root / str(season)).glob("*-fd.csv.gz"))[-days:]
+    parts = []
+    for f in files:
+        try:
+            parts.append(pd.read_csv(f))
+        except Exception:                          # noqa: BLE001 - an unreadable day: those prices kept again
+            continue
+    if not parts:
+        return None
+    t = pd.concat(parts, ignore_index=True).sort_values("seen_at", kind="mergesort")
+    return t.drop_duplicates("match_id", keep="last")
+
+
+def price_changes(fx, old):
+    """The rows of fixtures `fx` with a price whose prices are new: the match
+    has no price kept (`old`: archived()'s last kept price of each match) or
+    any ARCHIVED column moved."""
+    have = [c for c in ARCHIVED if c in fx]
+    priced = fx[have].notna().any(axis=1)
+    if old is None or not len(old):
+        return fx[priced]
+    prev = old.drop_duplicates("match_id", keep="last").set_index("match_id")
+
+    def same(row):
+        if row["match_id"] not in prev.index:
+            return False
+        p = prev.loc[row["match_id"]]
+        return all((pd.isna(row[c]) and pd.isna(p.get(c))) or (not pd.isna(row[c]) and not pd.isna(p.get(c))
+                   and abs(float(row[c]) - float(p[c])) < 1e-9) for c in have)
+    moved = fx.apply(lambda r: not same(r), axis=1) if len(fx) else pd.Series(dtype=bool)
+    return fx[priced & moved]
+
+
+def keep_prices(rows, seen_at, root=None, log=print):
+    """Append `rows` (fixtures whose prices changed) to the day's "fd" file
+    under PRICES, by season. Never raises. -> the rows kept."""
+    import sys as _sys
+    _sys.path.insert(0, str(SOCCER.parent / "shared"))
+    try:
+        import odds_history
+        root = Path(root or PRICES)
+        kept = 0
+        for season, part in rows.groupby("season"):
+            recs = []
+            for _, r in part.iterrows():
+                rec = {k: (None if pd.isna(r.get(k)) else r.get(k)) for k in FD_PRICE_FIELDS if k != "seen_at"}
+                rec["season"] = int(season)
+                rec["kickoff"] = None if pd.isna(r["kickoff"]) else f"{pd.Timestamp(r['kickoff']):%Y-%m-%dT%H:%M:%SZ}"
+                recs.append(dict(rec, seen_at=seen_at))
+            kept += odds_history.append(root, int(season), "fd", FD_PRICE_FIELDS, recs, seen_at)
+        if kept:
+            log(f"   fixtures: {kept} new or moved prices kept in {root.name}/")
+        return kept
+    except Exception as err:                       # noqa: BLE001 - kept beside the sync, never in its way
+        log(f"   fixtures: prices not kept ({err.__class__.__name__}: {str(err)[:120]})")
+        return 0
 
 
 def first_seen(fx, old, stamp):

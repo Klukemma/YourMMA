@@ -320,6 +320,11 @@ FEED = sd.DATA / "feed.json"
 PRICES = sd.DATA / "odds_history"
 PRICE_FIELDS = ("seen_at", "league", "season", "source_id", "kickoff", "time_confirmed", "home", "away", "book",
                 "home_dec", "draw_dec", "away_dec", "home_open", "draw_open", "away_open")
+# E1-04: the same block's over/under - its line and each side's current and
+# opening price - kept in a file of its own kind ("espn-ou"), so the 1X2
+# file's columns stay as they were. Never its sportsbook links.
+OU_FIELDS = ("seen_at", "league", "season", "source_id", "kickoff", "time_confirmed", "home", "away", "book",
+             "ou_line", "over_dec", "under_dec", "ou_line_open", "over_open", "under_open")
 SCHEMA = 1
 # Rows kept on file: three weeks back (soccer_log voids a pick whose match
 # has no result 21 days after kickoff; football-data.co.uk has every result
@@ -1164,7 +1169,41 @@ def espn_prices(comp):
         if None in now.values() or not book:
             continue
         out.append({"book": book, **{f"{k}_dec": v for k, v in now.items()},
-                    **{f"{k}_open": (opened[k] if None not in opened.values() else None) for k in opened}})
+                    **{f"{k}_open": (opened[k] if None not in opened.values() else None) for k in opened},
+                    **espn_total(o)})
+    return out
+
+
+def _ou_line(text):
+    """'o2.5' / 'u2.5' / 2.5 -> 2.5, or None."""
+    try:
+        return float(str(text).strip().lstrip("ouOU"))
+    except (TypeError, ValueError):
+        return None
+
+
+def espn_total(o):
+    """E1-04: one odds block's over/under - {ou_line, over_dec, under_dec,
+    ou_line_open, over_open, under_open}, each None where the block has
+    none. DraftKings' shape: "overUnder" (the line) and "total" with each
+    side's "close" (current) and "open" American price and line. A side
+    whose line differs from the other's is not a pair: left out."""
+    blank = dict.fromkeys(("ou_line", "over_dec", "under_dec", "ou_line_open", "over_open", "under_open"))
+    t = o.get("total")
+    if not isinstance(t, dict) or not all(isinstance(t.get(k), dict) for k in ("over", "under")):
+        return blank
+    out = dict(blank)
+    for when, suffix in (("close", ""), ("open", "_open")):
+        ov, un = t["over"].get(when) or {}, t["under"].get(when) or {}
+        lo, lu = _ou_line(ov.get("line")), _ou_line(un.get("line"))
+        line = lo if lo is not None and lo == lu else None
+        if line is None and when == "close":
+            line = _ou_line(o.get("overUnder")) if lo is None and lu is None else None
+        po, pu = _american_dec(ov.get("odds")), _american_dec(un.get("odds"))
+        if line is None or po is None or pu is None:
+            continue
+        out["ou_line" + suffix], out["over" + ("_dec" if not suffix else suffix)] = line, po
+        out["under" + ("_dec" if not suffix else suffix)] = pu
     return out
 
 
@@ -1436,9 +1475,28 @@ def keep_prices(prices, root=None, log=print):
                                        str(q["away_dec"])) not in have]
             if new:
                 kept += odds_history.append(root, season, "espn", PRICE_FIELDS, new, new[0]["seen_at"])
+            keep_totals(rows, root, season, day)
     except Exception as err:                         # noqa: BLE001 - kept beside the run, never in its way
         log(f"   feeds: ESPN prices not kept ({err.__class__.__name__}: {str(err)[:120]})")
     return kept
+
+
+def keep_totals(rows, root, season, day):
+    """E1-04: the over/under beside each kept 1X2 price, in the day's
+    "espn-ou" file, leaving out any match, book and line whose two prices
+    that file already holds. -> the rows kept."""
+    rows = [q for q in rows if q.get("ou_line") is not None and q.get("over_dec") is not None]
+    if not rows:
+        return 0
+    path = odds_history.path_for(root, season, "espn-ou", day)
+    have = set()
+    if path.exists():
+        import pandas as pd
+        old = pd.read_csv(path, dtype=str)
+        have = set(zip(old["source_id"], old["book"], old["ou_line"], old["over_dec"], old["under_dec"]))
+    new = [q for q in rows if (q["source_id"], q["book"], str(q["ou_line"]), str(q["over_dec"]),
+                               str(q["under_dec"])) not in have]
+    return odds_history.append(root, season, "espn-ou", OU_FIELDS, new, new[0]["seen_at"]) if new else 0
 
 
 # ------------------------------------------------------------- the snapshot
