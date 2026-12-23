@@ -98,6 +98,27 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in returning_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered 2b9eaca, 2026-12-23 (sha256 e59c980745f6...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (returning_test.json, 30 s). The three
+    baselines equalled the shipped models on every row (gap 0.0). 6,505
+    returning players were counted (5,496 on the report, 1,009 off it after
+    an Out week); 38,833 touchdown rows had one or more.
+  * ONE OF THREE PASSES:
+      R  rushing     MAE -0.025 yards (17.495 -> 17.470; SE 0.0083, bound
+                     -0.0048); 2014-19 -0.015, 2020-25 -0.031, 2026 -0.048.
+                     PASS: ships into the rushing model.
+      T  touchdowns  log loss -0.000041 (SE 0.000053, bound +0.000085);
+                     2014-19 +0.000054. FAIL.
+      C  receiving   MAE -0.004 yards (SE 0.0026, bound +0.0025), every part
+                     below 0 but the pooled bound is not. FAIL.
+    VERDICT: R ships, in a separate change (nfl_props live).
+  * Secondary: where the returned share at the player's position was 0.2
+    or more, rushing -1.17 yards (564 rows), receiving -0.21 (570),
+    touchdowns -0.0095 log loss (771). Returns read off the report after an
+    Out week (B) did slightly worse than those on it (A) in all three. The
+    top three per team-game scored 34.62% against 34.58%.
+
     python nfl/engine/experiments/returning_test.py [--dry-run | --register]
 """
 
