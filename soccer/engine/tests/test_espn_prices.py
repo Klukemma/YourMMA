@@ -62,3 +62,65 @@ def test_sync_keeps_them_beside_the_snapshot_not_in_it(tmp_path):
                    leagues=("D1",), days_back=0, days_ahead=2, log=lambda *_: None)
     assert all("home_dec" not in r for r in snap["rows"])
     assert list(Path(sf.PRICES).rglob("*-espn.csv.gz"))
+
+
+# ---------------------------------------------------------------- E1-04
+
+def _eng3():
+    return json.loads(gzip.open(FEEDS / "leagues" / "espn_eng.3_boards.json.gz").read())
+
+
+def test_the_over_under_beside_the_price_is_read_from_the_block():
+    """E1-04: DraftKings' block carries the over/under line with each side's
+    current and opening price; read from the recorded League One boards."""
+    rows = []
+    for ev in _eng3():
+        rows += sf.espn_prices((ev.get("competitions") or [{}])[0])
+    ou = [q for q in rows if q["ou_line"] is not None]
+    assert ou, "the recorded boards carry DraftKings' over/under"
+    q = ou[0]
+    assert q["ou_line"] in (1.5, 2.5, 3.5, 4.5) and q["over_dec"] > 1 and q["under_dec"] > 1
+    # One block on the board: o3.5 +125 / u3.5 -175 now, +120 / -175 at the open.
+    match = [x for x in ou if x["ou_line"] == 3.5 and x["over_dec"] == 2.25]
+    assert match and match[0]["under_dec"] == round(1 + 100 / 175, 4) and match[0]["over_open"] == 2.2
+    assert all("http" not in str(v) for x in rows for v in x.values())          # never a link
+
+
+def test_a_block_without_a_total_has_none_and_mismatched_lines_are_not_a_pair():
+    assert set(sf.espn_total({}).values()) == {None}
+    t = {"total": {"over": {"close": {"line": "o2.5", "odds": "-120"}},
+                   "under": {"close": {"line": "u3.5", "odds": "+100"}}}}
+    assert sf.espn_total(t)["ou_line"] is None
+
+
+def test_the_over_under_is_kept_in_its_own_file_and_only_once(tmp_path):
+    rows = []
+    for ev in _eng3():
+        comp = (ev.get("competitions") or [{}])[0]
+        for q in sf.espn_prices(comp):
+            rows.append(dict(q, seen_at="2026-10-29T10:00:00Z", league="E2", season=2026, source_id=str(ev["id"]),
+                             kickoff="2026-10-31T15:00:00Z", time_confirmed=True, home="A", away="B"))
+    one_x_two = sf.keep_prices(rows, root=tmp_path, log=lambda *_: None)
+    assert one_x_two == len(rows)
+    ou = pd.read_csv(next(tmp_path.rglob("*-espn-ou.csv.gz")))
+    assert list(ou.columns) == list(sf.OU_FIELDS) and len(ou) == sum(q["ou_line"] is not None for q in rows)
+    t = pd.read_csv(next(tmp_path.rglob("*-espn.csv.gz")))
+    assert list(t.columns) == list(sf.PRICE_FIELDS)                              # the 1X2 file is as it was
+    sf.keep_prices(rows, root=tmp_path, log=lambda *_: None)
+    assert len(pd.read_csv(next(tmp_path.rglob("*-espn-ou.csv.gz")))) == len(ou)
+
+
+def test_football_data_fixture_prices_are_kept_each_time_they_move(tmp_path):
+    """E1-04: the fixtures file is replaced whole on every sync; each new or
+    moved price is appended to the day's "fd" file, with when it was seen."""
+    import soccer_data as sd
+    head = "Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,MaxH,MaxD,MaxA,Avg>2.5,Avg<2.5\n"
+    body = "E0,26/12/2026,15:00,Fulham,Brighton,{h},3.6,1.9,4.2,3.8,2.0,1.8,2.0\n"
+    fixtures = tmp_path / "fixtures.csv"
+    for h in ("3.9", "3.9", "4.1"):
+        site = {sd.FIXTURES_URL: (head + body.format(h=h)).encode()}
+        sd.sync_fixtures(["E0"], fetch=site.get, log=lambda *_: None, path=fixtures)
+    kept = pd.read_csv(next(sd.PRICES.rglob("*-fd.csv.gz")))
+    assert list(kept.columns) == list(sd.FD_PRICE_FIELDS)
+    assert kept["avg_h"].tolist() == [3.9, 4.1]                                    # the repeat added nothing
+    assert kept["match_id"].unique().tolist() == ["E0-20261226-fulham-brighton"]
