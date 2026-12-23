@@ -4215,6 +4215,66 @@
   },
   {
    "sport": "NFL",
+   "test": "script_volume_test",
+   "arm": "R",
+   "kind": "NFL rushing yards MAE",
+   "n": 25390,
+   "effect": 0.0023204372543274986,
+   "lo": -0.0024402924553370594,
+   "hi": 0.007081166963992056,
+   "alpha": 0.01666574879122673,
+   "se": 0.0019886089012800994,
+   "mde": 0.006434385186253993,
+   "better": "lower",
+   "verdict": {
+    "ship": [],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "script_volume_test",
+   "arm": "C",
+   "kind": "NFL receiving yards MAE",
+   "n": 53463,
+   "effect": -0.0006512959490735553,
+   "lo": -0.003453582338833339,
+   "hi": 0.002150990440686228,
+   "alpha": 0.01666574879122673,
+   "se": 0.001170545693299826,
+   "mde": 0.0037874425001082454,
+   "better": "lower",
+   "verdict": {
+    "ship": [],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "script_volume_test",
+   "arm": "P",
+   "kind": "NFL passing yards MAE",
+   "n": 7038,
+   "effect": -0.02582596133558564,
+   "lo": -0.17084501176578154,
+   "hi": 0.11919308909461025,
+   "alpha": 0.01666574879122673,
+   "se": 0.060576044457057596,
+   "mde": 0.1960011356911124,
+   "better": "lower",
+   "verdict": {
+    "ship": [],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "median_map_test",
    "arm": "rec",
    "kind": "NFL yards median map MAE",
@@ -4328,14 +4388,20 @@
  ],
  "kinds": {
   "NFL passing yards MAE": {
-   "arms": 2,
-   "yardstick": null,
-   "reason": "fewer than 3 past effects of this kind"
+   "arms": 3,
+   "yardstick": 0.10302452661433743,
+   "not_cleared": 3,
+   "could_not_see_the_yardstick": 3,
+   "those": [
+    "air_yards_test P",
+    "script_volume_test P",
+    "wind_pass_yards_test wind, 2016-2025"
+   ]
   },
   "NFL receiving yards MAE": {
-   "arms": 6,
-   "yardstick": 0.010015138335535212,
-   "not_cleared": 5,
+   "arms": 7,
+   "yardstick": 0.009787283398275327,
+   "not_cleared": 6,
    "could_not_see_the_yardstick": 2,
    "those": [
     "own_injury_test C_own",
@@ -4343,9 +4409,9 @@
    ]
   },
   "NFL rushing yards MAE": {
-   "arms": 5,
-   "yardstick": 0.024694761649242496,
-   "not_cleared": 2,
+   "arms": 6,
+   "yardstick": 0.020757631361719153,
+   "not_cleared": 3,
    "could_not_see_the_yardstick": 0,
    "those": []
   },
