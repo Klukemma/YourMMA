@@ -898,6 +898,19 @@ document.addEventListener("click", (e) => {
   window.scrollTo({ top: 0 });
 });
 
+// D1-12: how a finish would arrive - P(KO/TKO | it ends early) - and whose
+// split it is. The engine's finish_split is the method estimator's when the
+// bout's legs were estimated (its registered test beat the model's split on
+// 2021-2024 finishes), else the model's own; an older card without the field
+// falls back to the model's three-way chances. {share, label} or null.
+function finishSplit(f) {
+  const s = f && f.finish_split;
+  if (s && s.ko != null) return { share: s.ko, label: s.source || "" };
+  const mp = f && f.method_probs;
+  return mp && (mp["KO/TKO"] + mp.Submission) > 0
+    ? { share: mp["KO/TKO"] / (mp["KO/TKO"] + mp.Submission), label: "the model's own split" } : null;
+}
+
 function boutRow(f, i) {
   const p = f.win_prob;
   const news = Array.isArray(f.intel) ? f.intel : [];
@@ -971,8 +984,7 @@ function boutRow(f, i) {
   // finish rather than as a third competitor to it.
   const pFin = f.p_finish != null ? f.p_finish
     : mp ? mp["KO/TKO"] + mp.Submission : null;
-  const koShare = mp && (mp["KO/TKO"] + mp.Submission) > 0
-    ? mp["KO/TKO"] / (mp["KO/TKO"] + mp.Submission) : null;
+  const split = finishSplit(f), koShare = split ? split.share : null;
 
   const methodModel = pFin == null ? "" : `
     <div class="panel">
@@ -983,7 +995,8 @@ function boutRow(f, i) {
       </div>
       <div class="mini">
         <b>${pFin >= 0.5 ? "Finish" : "Goes the distance"} ${pct(Math.max(pFin, 1 - pFin))}</b>${
-          koShare == null ? "" : ` · if it ends early, KO ${pct(koShare)} / submission ${pct(1 - koShare)}`}
+          koShare == null ? "" : ` · if it ends early, KO ${pct(koShare)} / submission ${pct(1 - koShare)}${
+            split.label ? ` (${esc(split.label)})` : ""}`}
       </div>
       ${f.p_finish_raw != null && Math.abs(f.p_finish_raw - pFin) > 0.02
         ? `<div class="mini">Calibrated from ${pct(f.p_finish_raw)}: the model

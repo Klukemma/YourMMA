@@ -839,6 +839,18 @@ The one group with a hint of signal, A6, uses new data, and that data is not
 point in time.
 
 
+### The KO/submission split comes from the method estimator (D1-12)
+
+Under the finish bar the app says how a finish would arrive. That split was the model's three-way
+method chances, never measured. `experiments/finish_split_test.py`, registered before it ran,
+scored it against `method_price`'s (the estimator taught on the books' six-way method prices,
+refitted each year on earlier books only) on the 858 finished 2021-2024 fights with a closing
+moneyline. Log loss of P(KO | finished): the estimator 0.617, the model 0.650, a constant split
+0.650 - the model's split was no better than always saying the usual KO share. The difference,
+-0.034, has an interval of -0.049 to -0.018: **PASS**. So the card's `finish_split` is the
+estimator's whenever the bout's method legs were estimated, and the model's own (labelled so,
+with the reason) when they were not.
+
 ## Known issues
 
 - **`TRUESKILL_BETA = 4.17` contradicts the data** (β ≈ 5.0, above). It feeds

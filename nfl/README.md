@@ -194,6 +194,14 @@ chance (the model alone and the market, for the pick), the moneyline with the be
 and every alert. An opened game opens every section at once, with one switch to fold them
 all, remembered per phone.
 
+**Shortlist (H1-01).** A star on a game's pick (in the opened game), on a scorer and on a
+ticket puts it in one list, opened from the ★ pill on Week, TD and Parlays. Each row shows our
+chance now (and when starred, if it changed), the price, the player's status and kickoff; a
+ticket shows its stake box, and one rebuilt by a later run says so. Spread and total picks
+have no star, since they are not labelled bets. The list's top repeats the data's own
+sentences on how hard the market is to beat. Stars belong to one week: another week's are
+cleared with a notice. They stay on the phone, or for the open page if storage is blocked.
+
 Is a team's record worth leaning on? A pre-registered test (`experiments/team_split_test.py`,
 run once) asked whether a team's record in 2016-2020 predicted its record in 2021-2025. On
 totals, winners and the spread, it did not. The card's sentence is built from that result

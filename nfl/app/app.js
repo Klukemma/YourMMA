@@ -1214,7 +1214,7 @@ function tdLastMissing(missing) {
   const games = missing.map((b) => `${esc(shortDay(b.date))} ${awayMark(b)}${esc(b.opponent)}`).join(", ");
   return `<div class="mini tdnoodds">No box score on file yet for ${games}: each player's last games leave it out.</div>`;
 }
-const tdCtx = (g, side) => ({ code: g[side], season: g.season, missing: g[`${side}_td_last5_missing`] });
+const tdCtx = (g, side) => ({ code: g[side], season: g.season, missing: g[`${side}_td_last5_missing`], g: g.game_id });
 
 function tdItem(p, shared = null, ctx = {}) {
   const result = p.played === false ? ` <span class="st questionable">Did not play</span>`
@@ -1226,7 +1226,7 @@ function tdItem(p, shared = null, ctx = {}) {
   const chance = p.prob == null ? `<span class="num lead dim" title="${esc(unpricedWhy(p))}">—</span>`
     : `<span class="num lead">${pct(p.prob)}</span>`;
   return `<li class="tdp">${chance}
-    <span class="who"><b>${esc(p.name)}</b> <span class="mini">${esc(p.position)}</span>${statusBadge(p)}${result}${note ? `<div class="mini">${note}</div>` : ""}</span>
+    <span class="who">${tdStar(p, ctx)}<b>${esc(p.name)}</b> <span class="mini">${esc(p.position)}</span>${statusBadge(p)}${result}${note ? `<div class="mini">${note}</div>` : ""}</span>
     ${tdOdds(p)}${tdMeters(p.meters)}${tdLast(p, ctx)}</li>`;
 }
 
@@ -1728,7 +1728,7 @@ function stakingPanel(s) {
 function ticketCard(g, t, s) {
   const n = (s && s.legs && s.legs[t.kind]) || (t.legs || []).length;
   const rule = ((s && s.caveats && s.caveats.tickets) || {})[t.kind];
-  const top = `<div class="tkt-head"><b>${esc(kindName(t.kind))}</b><span class="mini">${esc(n)} legs</span>${resultChip(t.result)}</div>`;
+  const top = `<div class="tkt-head">${ticketStar(g, t)}<b>${esc(kindName(t.kind))}</b><span class="mini">${esc(n)} legs</span>${resultChip(t.result)}</div>`;
   // An unbuilt ticket is its name and why: the slot's words are in the rule's fold.
   if (!t.built) return `<div class="tkt off" data-kind="${esc(t.kind)}">${top}<div class="mini"><b>Not built:</b> ${esc(t.reason)}</div></div>`;
   const head = `${top}${rule ? `<div class="mini">${esc(rule)}</div>` : ""}`;
@@ -2162,7 +2162,7 @@ function gameRow(g, d) {
   const kp = keyPlayers(g.away, g.away_players) + keyPlayers(g.home, g.home_players);
   const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
   const detail = () => `
-      ${openAllBar()}
+      ${openAllBar(d.__past ? "" : pickStar(g))}
       ${pickPanel}
       ${phase(g) === "upcoming" ? DESK.sub("Fair prices · check Stake's price", fairPanel(g)) : ""}
       <div class="panel"><div class="eyebrow">Quarterbacks</div>
@@ -2218,7 +2218,7 @@ function fillDetail(m) {
 // Every section of an opened game, open at once (the default) or folded to
 // its title, as the owner last chose on this phone.
 let OPEN_ALL = (() => { try { return localStorage.getItem("yournfl-open-all") !== "0"; } catch (e) { return true; } })();
-const openAllBar = () => `<div class="openall"><button type="button" class="linkbtn" data-openall>${
+const openAllBar = (star = "") => `<div class="openall">${star ? `<span class="starpick">${star} <span class="mini">Star the pick</span></span>` : ""}<button type="button" class="linkbtn" data-openall>${
   OPEN_ALL ? "Fold every section" : "Open every section"}</button></div>`;
 function setFolds(box, open) {
   if (box) box.querySelectorAll("details.fold").forEach((f) => { f.open = open; });
@@ -2280,6 +2280,139 @@ function valueOffSentence(d) {
     ? `Backing the model where it disagreed with the price passed its backtest from a ${pct(d.value_enabled_at)} edge; Record shows the live result.`
     : "No game is labelled a bet.";
 }
+
+// ---------------------------------------------------------------- the shortlist
+// H1-01: a star on a game's pick (in the opened game), on a scorer and on a
+// ticket puts it in one list for the week, opened from the star pill on
+// Week, TD and Parlays. Spread and total picks have no star: they are not
+// labelled bets (the caveats say why). Stars belong to one week; another
+// week's are cleared, and the list says so once. With phone storage blocked
+// they last while the page is open.
+const STAR_KEY = "yournfl.stars";
+let STARS = null;
+const weekKey = (d) => (d ? `${d.season}-${d.game_type || "REG"}-${String(d.week).padStart(2, "0")}` : "");
+function starsWrite(st) { STARS = st; DESK.store.set(STAR_KEY, JSON.stringify(st)); }
+function stars(d = WEEK) {
+  let st = STARS;
+  if (!st) { try { st = JSON.parse(DESK.store.get(STAR_KEY) || "null"); } catch (e) { st = null; } }
+  if (!st || typeof st !== "object" || !Array.isArray(st.items)) st = { week: weekKey(d), label: d && d.label, items: [] };
+  if (d && st.week !== weekKey(d)) {
+    st = { week: weekKey(d), label: d.label, items: [], cleared: st.items.length ? (st.label || st.week) : st.cleared || null };
+    starsWrite(st);
+  }
+  STARS = st;
+  return st;
+}
+const starred = (id) => stars().items.some((x) => x.id === id);
+const liveGame = (id) => !!(WEEK && (WEEK.games || []).some((x) => x.game_id === id && phase(x) === "upcoming"));
+function starBtn(id, what) {
+  const on = starred(id);
+  return `<button type="button" class="star" data-star="${esc(id)}" aria-pressed="${on}" aria-label="${on ? "Remove" : "Star"} ${esc(what)}">${on ? "★" : "☆"}</button>`;
+}
+const pickStar = (g) => (g.pick && g.pick_prob != null && liveGame(g.game_id) ? starBtn(`pick:${g.game_id}`, `the ${g.pick} pick`) : "");
+const tdStar = (p, ctx) => (ctx.g && p.prob != null && liveGame(ctx.g) ? starBtn(`td:${ctx.g}:${p.gsis_id || p.name}`, p.name) : "");
+const ticketStar = (g, t) => (t.built && liveGame(g.game_id) ? starBtn(`tkt:${g.game_id}:${t.kind}`, `the ${kindName(t.kind)} ticket`) : "");
+function findScorer(g, pid) {
+  for (const side of ["away", "home"]) {
+    for (const k of [`${side}_td`, `${side}_td_all`]) {
+      const p = (g[k] || []).find((x) => (x.gsis_id || x.name) === pid);
+      if (p) return { p, code: g[side] };
+    }
+  }
+  return null;
+}
+// What a star points at in this week's file, and its chance now.
+function starTarget(id, d = WEEK) {
+  const [type, gid, ...rest] = String(id).split(":");
+  const g = ((d && d.games) || []).find((x) => x.game_id === gid);
+  if (!g) return { type, g: null };
+  if (type === "pick") return { type, g, chance: g.pick_prob };
+  if (type === "td") { const f = findScorer(g, rest.join(":")); return f ? { type, g, p: f.p, code: f.code, chance: f.p.prob } : { type, g }; }
+  if (type === "tkt") { const t = (g.tickets || []).find((x) => x.kind === rest[0] && x.built); return t ? { type, g, t, chance: t.chance, sig: sgpId(g, t) } : { type, g }; }
+  return { type, g: null };
+}
+function toggleStar(id) {
+  const st = stars();
+  const i = st.items.findIndex((x) => x.id === id);
+  if (i >= 0) st.items.splice(i, 1);
+  else {
+    const t = starTarget(id);
+    if (!t.g) return;
+    st.items.push({ id, at: t.chance ?? null, sig: t.sig || null });
+  }
+  starsWrite(st);
+  const on = i < 0;
+  [...document.querySelectorAll("[data-star]")].filter((b) => b.getAttribute("data-star") === id).forEach((b) => {
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "★" : "☆";
+    b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^(Star|Remove) /, on ? "Remove " : "Star "));
+  });
+  starPills();
+}
+const starPill = () => `<button type="button" class="starpill" data-stars hidden></button>`;
+function starPills() {
+  const st = stars();
+  const n = st.items.length;
+  document.querySelectorAll("[data-stars]").forEach((b) => {
+    b.hidden = !n && !st.cleared;
+    b.textContent = `★ ${n}`;
+    b.setAttribute("aria-label", `Your shortlist: ${n} starred`);
+  });
+}
+const nowThen = (now, at) => now == null ? `<span class="mini">no chance now</span>`
+  : `<b class="num">${pct(now, 1)}</b>${at != null && pct(at, 1) !== pct(now, 1) ? ` <span class="mini">(${pct(at, 1)} when starred)</span>` : ""}`;
+function starRow(item) {
+  const t = starTarget(item.id);
+  const un = starBtn(item.id, "this");
+  if (!t.g) return `<li class="starrow">${un}<span class="mini">No longer in this week's file.</span></li>`;
+  const g = t.g;
+  const ph = phase(g);
+  const when = `<span class="mini">${teamChip(g.away)} at ${teamChip(g.home)} · ${esc(kickTime(g.kickoff))}${STATUS_WORD[ph] ? ` · ${esc(STATUS_WORD[ph])}` : ""}</span>`;
+  if (t.type === "pick") {
+    const m = g.market || {};
+    const side = g.pick === g.home ? "home" : "away";
+    const price = m[`${side}_ml`] != null ? `${odds(m[`${side}_ml`])}${m[`best_${side}_ml`] != null ? ` <span class="mini">best ${odds(m[`best_${side}_ml`])}</span>` : ""}` : `<span class="mini">no price</span>`;
+    return `<li class="starrow">${un}<div><b>${teamChip(g.pick)} to win</b> ${resultTag(g)}<div>${nowThen(t.chance, item.at)} · ${price}</div>${when}</div></li>`;
+  }
+  if (t.type === "td") {
+    if (!t.p) return `<li class="starrow">${un}<div><span class="mini">This scorer is no longer on this week's list.</span>${when}</div></li>`;
+    const p = t.p;
+    const res = p.scored === true ? ` <span class="st scored">Scored</span>` : p.scored === false ? ` <span class="st questionable">No TD</span>` : "";
+    return `<li class="starrow">${un}<div><b>${esc(p.name)}</b> <span class="mini">${esc(t.code)} ${esc(p.position)}</span>${statusBadge(p)}${res}
+      <div>${nowThen(t.chance, item.at)} to score · ${tdOdds(p)}</div>${when}</div></li>`;
+  }
+  if (!t.t) return `<li class="starrow">${un}<div><span class="mini">This ticket is not built this week any more.</span>${when}</div></li>`;
+  const rebuilt = item.sig && t.sig !== item.sig ? `<div class="note warnbox">Rebuilt since you starred it: these are the new legs.</div>` : "";
+  // The row's star stands for the ticket's own, which is left out here.
+  const card = ticketCard(g, t.t, WEEK.sgp).replace(/<button type="button" class="star"[^>]*>[★☆]<\/button>/, "");
+  return `<li class="starrow tk">${un}<div><b>${esc(kindName(t.t.kind))} ticket</b> ${nowThen(t.chance, item.at)}<div>${when}</div>${rebuilt}${card}</div></li>`;
+}
+function starSheet() {
+  const st = stars();
+  const games = new Map(((WEEK && WEEK.games) || []).map((g) => [g.game_id, g]));
+  const kick = (it) => { const g = games.get(String(it.id).split(":")[1]); return g ? g.kickoff || "" : "~"; };
+  const order = { pick: 0, td: 1, tkt: 2 };
+  const items = [...st.items].sort((a, b) => kick(a).localeCompare(kick(b)) || order[a.id.split(":")[0]] - order[b.id.split(":")[0]]);
+  const edge = WEEK && WEEK.sgp && WEEK.sgp.caveats && WEEK.sgp.caveats.edge;
+  const cleared = st.cleared ? `<div class="note">Your stars from ${esc(st.cleared)} were cleared: this is a new week.</div>` : "";
+  DESK.sheet(`<h2>★ Your shortlist</h2>
+    <div class="note"><p style="margin:0">${esc(valueOffSentence(WEEK))}</p>${edge ? `<p style="margin:6px 0 0">${esc(edge)}</p>` : ""}</div>
+    ${cleared}
+    ${items.length ? `<ul class="list starlist">${items.map(starRow).join("")}</ul>`
+      : `<div class="empty">Nothing starred. Tap ☆ on a pick in an opened game, on a scorer or on a ticket.</div>`}`);
+  if (st.cleared) { st.cleared = null; starsWrite(st); starPills(); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-star],[data-stars]");
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (b.hasAttribute("data-stars")) { starSheet(); return; }
+  toggleStar(b.getAttribute("data-star"));
+  // In the shortlist, an unstarred row goes.
+  const row = b.closest(".starrow");
+  if (row && b.getAttribute("aria-pressed") === "false") row.remove();
+}, true);
 
 // ---------------------------------------------------------------- the live week
 // live:begin
@@ -2548,7 +2681,7 @@ const BOOT = {
       ${DESK.banner()}
       <div class="hero">
         <div class="eyebrow">${esc(d.season)} season</div>
-        <h1>${esc(d.label)}</h1>
+        <h1>${esc(d.label)}${starPill()}</h1>
         <div class="facts">${[`${games.length} games`, `${predicted} picks`, finals ? `${finals} final` : "", results,
           d.data_through ? `results to ${esc(shortDate(d.data_through))}` : "",
           (d.byes || []).length ? `Bye: ${d.byes.map(esc).join(", ")}` : ""].filter(Boolean).join(" · ")}</div>
@@ -2565,6 +2698,7 @@ const BOOT = {
       <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the week.</b>
         ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
         <div class="fold-body">${legend(d.tiers)}${notes}</div></details>`;
+    starPills();
     el.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
       const k = b.getAttribute("data-filter");
       el.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -2610,7 +2744,7 @@ const BOOT = {
         <div id="td-hits"></div></div>`;
     const o = m && m.overall;
     el.innerHTML = `
-      <div class="hero"><div class="eyebrow">${esc(d.season)} season · ${esc(d.label)}</div><h1>Touchdowns</h1>
+      <div class="hero"><div class="eyebrow">${esc(d.season)} season · ${esc(d.label)}</div><h1>Touchdowns${starPill()}</h1>
         <p class="lede">Every player you can bet on to score a rushing or receiving touchdown, his chance if he plays, and how our touchdown picks have done.</p></div>
       ${o ? `<div class="card"><h2>Our touchdown picks, live</h2>${tdMeters(o, "big")}
         <div class="mini">${esc(TD_LEGEND)}</div>
@@ -2625,6 +2759,7 @@ const BOOT = {
     };
     show(upcoming ? "upcoming" : "all");
     el.querySelectorAll("[data-tdf]").forEach((b) => b.addEventListener("click", () => show(b.getAttribute("data-tdf"))));
+    starPills();
     wireTdSearch(el, games);
     const go = el.querySelector("[data-goto-record]");
     if (go) go.addEventListener("click", () => document.getElementById("tab-record").click());
@@ -2674,7 +2809,7 @@ const BOOT = {
         esc(kinds.map(kindName).join(", "))}, built before kickoff, every leg from that one game. ${esc(confident)} of ${esc(games.length)} games here are confident.`
       : `${kinds.length ? `${esc(kinds.length)} same-game tickets a game - ${esc(kinds.map(kindName).join(", "))} - ` : "Same-game tickets "}built before kickoff from the engine's own chances, every leg from that one game, and how each kind has done.`;
     el.innerHTML = `
-      <div class="hero"><div class="eyebrow">${esc(d.season)} season · ${esc(d.label)}</div><h1>Parlays</h1>
+      <div class="hero"><div class="eyebrow">${esc(d.season)} season · ${esc(d.label)}</div><h1>Parlays${starPill()}</h1>
         <p class="lede">${lede}</p></div>
       ${c.edge ? `<div class="note warnbox">${esc(c.edge)}</div>` : ""}
       ${c.bias ? `<div class="note warnbox">${esc(c.bias)}</div>` : ""}
@@ -2688,6 +2823,7 @@ const BOOT = {
       ${c.est_erratum ? `<div class="mini">${esc(c.est_erratum)}</div>` : ""}
       ${c.exact ? `<div class="mini">${esc(c.exact)}</div>` : ""}
       ${s ? sgpRules(s, ["est", "exact"]) : ""}`;
+    starPills();
     const show = (k) => {
       el.querySelectorAll("[data-sgpf]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-sgpf") === k)));
       el.querySelectorAll(".sgpgame").forEach((x) => { x.hidden = k === "upcoming" && x.getAttribute("data-status") !== "upcoming"; });

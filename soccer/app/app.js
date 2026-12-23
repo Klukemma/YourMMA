@@ -1273,7 +1273,9 @@ const LEGEND = `<dl class="gloss">
   <dt><span class="badge gold">Provisional</span></dt><dd>A result from the free feeds that football-data.co.uk has not posted yet.
     A pick graded on it is graded again on football-data.co.uk's result; a dashed edge marks it in a club's last five.</dd>
   <dt><b>Time to be confirmed</b></dt><dd>The feeds do not agree on the kickoff time, or only one lists it: the pick closes at
-    midnight UK time on match day - or earlier, at any source's earlier time. <b>Date to be confirmed</b>: they list
+    midnight UK time on match day - or earlier, at any source's earlier time. Where only ESPN lists the match, at a time it
+    marks valid that its read on match day has not moved, the pick stays open until an hour before that time instead, so the
+    afternoon's prices can still reach it. <b>Date to be confirmed</b>: they list
     different days. A kickoff listed a week or more out can still move by days, even earlier, after both feeds agree on it:
     every run reads them again, and a pick logged after the real kickoff is void.</dd>
   <dt><span class="badge gold">Postponed</span></dt><dd>As the feeds report it. Not picked; a pick logged before it was
@@ -1894,7 +1896,8 @@ function methodHtml(d = MATCHES, failed = false) {
       <li>A match is predicted only from matches played on earlier days - the same rule for the backtest and for this weekend.</li>
       <li>Promoted clubs carry their rating up from the second tier, so a club is not a stranger in August.</li>
       <li>A pick is logged before kickoff and frozen when the match starts; the live record grades only those. Where the
-        kickoff time is not confirmed, the pick closes at midnight UK time on match day instead.</li>
+        kickoff time is not confirmed, the pick closes at midnight UK time on match day instead - or, for a match only ESPN
+        lists at a time it marks valid and has not moved on match day, an hour before that time.</li>
     </ul></div>
   <div class="card"><h2>Between football-data.co.uk's postings</h2>
     <ul class="plain">

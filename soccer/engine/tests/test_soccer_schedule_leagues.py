@@ -178,7 +178,11 @@ def test_where_pairings_repeat_each_meeting_is_its_own_match_and_a_fixture_joins
                                      "ESPN": pd.Timestamp("2026-11-09 12:00")}
     nxt = s.info["SC0-20261115-rangers-celtic"]
     assert nxt["source"] == ssch.FEED_SOURCE and nxt["moved_from"] is None
-    assert nxt["freeze_at"] == pd.Timestamp("2026-11-15 00:00")          # ESPN alone: not confirmed, 00:00 UK
+    # ESPN alone: not confirmed, so 00:00 UK - except, before its day, the
+    # E1-02 close at ESPN's time less 60 minutes (soccer_schedule.same_day_close)
+    assert nxt["freeze_at"] == pd.Timestamp("2026-11-15 14:00") and nxt["close_rule"] == ssch.SAME_DAY_RULE
+    off = run(res, fx, rows, leagues=slg.in_app(), same_day=False).info["SC0-20261115-rangers-celtic"]
+    assert off["freeze_at"] == pd.Timestamp("2026-11-15 00:00")
     # Each meeting under its own key, and the fixture's own day beside its feed match's.
     assert s.status == {K("2026-11-09"): "scheduled", K("2026-11-15"): "scheduled", K("2026-11-08"): "scheduled"}
     assert s.feed_kickoff[K("2026-11-08")] == s.feed_kickoff[K("2026-11-09")] == pd.Timestamp("2026-11-09 12:00")

@@ -1396,3 +1396,45 @@ def test_past_cards_leave_out_todays_team_records_and_every_card_can_open_all(tm
     assert 'class="tmini"' not in out["past"] and 'data-sheet="hist"' not in out["past"]
     # The opened card has the one switch for every section.
     assert "data-openall" in out["detail"]
+
+
+@needs_node
+def test_the_shortlist_says_a_starred_ticket_was_rebuilt(tmp_path):
+    # H1-01: a ticket starred before a later run rebuilt it shows the new legs.
+    week, _ = _sgp_week()
+    g = next(x for x in week["games"] if any(t.get("built") for t in x.get("tickets") or []))
+    t = next(t for t in g["tickets"] if t.get("built"))
+    key = f"{week['season']}-{week.get('game_type', 'REG')}-{int(week['week']):02d}"
+    item = {"id": f"tkt:{g['game_id']}:{t['kind']}", "at": 0.5, "sig": "an older build"}
+    store = {"yournfl.stars": json.dumps({"week": key, "label": week.get("label"), "items": [item]})}
+    out = _render(tmp_path, week, store=store, evaluate=f"starRow(stars().items[0])")["evaled"]
+    assert "Rebuilt since you starred it" in out and 'class="tkt"' in out and "when starred" in out
+    # The same build says nothing.
+    same = _render(tmp_path, week, store=store,
+                   evaluate=f"(() => {{ const it = stars().items[0]; it.sig = starTarget(it.id).sig; return starRow(it); }})()")["evaled"]
+    assert "Rebuilt" not in same and 'class="tkt"' in same
+
+
+@needs_node
+def test_last_weeks_stars_are_cleared_with_a_notice(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z")
+    week = {"season": 2026, "week": 7, "game_type": "REG", "label": "Week 7", "games": [g]}
+    old = {"week": "2026-REG-06", "label": "Week 6", "items": [{"id": "pick:2026_06_LV_KC", "at": 0.7, "sig": None}]}
+    out = _render(tmp_path, week, store={"yournfl.stars": json.dumps(old)}, evaluate="stars()")["evaled"]
+    assert out["week"] == "2026-REG-07" and out["items"] == [] and out["cleared"] == "Week 6"
+
+
+@needs_node
+def test_stars_work_with_phone_storage_blocked(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z")
+    week = {"season": 2026, "week": 7, "game_type": "REG", "label": "Week 7", "games": [g]}
+    expr = ("(() => { toggleStar('pick:2026_07_LV_KC'); const one = stars().items.length;"
+            " const row = starRow(stars().items[0]); toggleStar('pick:2026_07_LV_KC');"
+            " return {one, row, none: stars().items.length, btn: pickStar(WEEK.games[0])}; })()")
+    out = _render(tmp_path, week, no_storage=True, evaluate=expr)["evaled"]
+    assert out["one"] == 1 and out["none"] == 0
+    assert "to win" in out["row"] and "80.0%" in out["row"]
+    assert 'data-star="pick:2026_07_LV_KC"' in out["btn"]
+    # Only a pick, a scorer and a ticket can be starred: no spread or total star.
+    js = (APP / "app.js").read_text()
+    assert set(re.findall(r"starBtn\(`(\w+):", js)) == {"pick", "td", "tkt"}
