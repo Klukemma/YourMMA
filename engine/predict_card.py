@@ -2930,6 +2930,7 @@ _LAST_ODDS_PAYLOAD = []
 _LAST_ODDS_STATUS = None
 _LAST_ODDS_REMAINING = None
 _LAST_ODDS_USED = None      # the call's own cost (x-requests-last), F1-03
+_LAST_ODDS_PLAN = None      # D1-04: how the call asked (odds_provider.ufc_plan)
 
 # Sportsbooks to fetch (in order of preference)
 PREFERRED_BOOKS = ['draftkings', 'fanduel', 'betmgm', 'caesars', 'pointsbetus', 'bovada', 'betonlineag']
@@ -2952,14 +2953,15 @@ def fetch_mma_odds(api_key=None):
         return None
 
     url = "https://api.the-odds-api.com/v4/sports/mma_mixed_martial_arts/odds"
-    params = {
-        'apiKey': key,
-        'regions': 'us',
-        'markets': 'h2h',
-        'oddsFormat': 'american'
-    }
+    # D1-04: `regions: us` unless the sharp books are switched on, when the
+    # US books and Pinnacle / Betfair are named (recorded only; the sharp
+    # books never reach odds_data below or the cache's best price).
+    import odds_provider as _odds_provider
+    global _LAST_ODDS_PAYLOAD, _LAST_ODDS_STATUS, _LAST_ODDS_REMAINING, _LAST_ODDS_USED, _LAST_ODDS_PLAN
+    _LAST_ODDS_PLAN = _odds_provider.ufc_plan()
+    params = {'apiKey': key, **_LAST_ODDS_PLAN['params']}
+    print(f"  [Odds] Asking: {_LAST_ODDS_PLAN['why']}")
 
-    global _LAST_ODDS_PAYLOAD, _LAST_ODDS_STATUS, _LAST_ODDS_REMAINING, _LAST_ODDS_USED
     try:
         response = requests.get(url, params=params, timeout=10)
         _LAST_ODDS_STATUS = response.status_code
@@ -3008,6 +3010,8 @@ def fetch_mma_odds(api_key=None):
                 key=lambda x: PREFERRED_BOOKS.index(x['key']) if x['key'] in PREFERRED_BOOKS else 999)
 
             for book in sorted_books:
+                if _odds_provider.is_sharp(book):
+                    continue          # D1-04: recorded, never read here
                 for market in book.get('markets', []):
                     if market.get('key') == 'h2h':
                         for outcome in market.get('outcomes', []):
@@ -3260,12 +3264,31 @@ else:
     load_odds()
     if _LAST_ODDS_STATUS == 200:
         _odds_cache.keep_history(_LAST_ODDS_PAYLOAD)
+        _odds_cache.keep_spread(_LAST_ODDS_PAYLOAD)
+        import odds_provider as _odds_provider
+        _odds_provider.record_answer(_LAST_ODDS_PLAN or {}, _LAST_ODDS_PAYLOAD, _LAST_ODDS_USED,
+                                     bouts=[f[:2] for f in _card_fights])
     _parsed = _odds_cache.parse_events(_LAST_ODDS_PAYLOAD)
     _added, _refreshed = _odds_cache.merge(_cache, _parsed)
     _odds_cache.record_fetch(_cache, _LAST_ODDS_STATUS, len(_parsed),
                              _LAST_ODDS_REMAINING, used=_LAST_ODDS_USED)
     print(f"       {_added} new, {_refreshed} already known. "
           f"Credits left: {_LAST_ODDS_REMAINING or 'unknown'}")
+
+# D1-01: on fight day, the card's fight-day price - bought, or why not - is
+# one row of odds_snapshots.csv beside Monday's early one. Only a run that
+# logs picks (predict mode: PREDICTIONS_LOG unset) writes it.
+if "PREDICTIONS_LOG" not in os.environ and _odds_cache.fight_day(EVENT_DATE, _card_first_start()):
+    _bought = bool(ODDS_API_KEY) and _should_fetch and _LAST_ODDS_STATUS == 200
+    _odds_cache.log_snapshot(
+        "fight_day", str(EVENT_DATE)[:10], EVENT_NAME, _bought,
+        "bought" if _bought else ("no API key" if not ODDS_API_KEY else
+                                  _why if not _should_fetch else f"the call answered {_LAST_ODDS_STATUS}"),
+        status=_LAST_ODDS_STATUS if _should_fetch else None,
+        used=_LAST_ODDS_USED if _should_fetch else None,
+        left=_LAST_ODDS_REMAINING if _should_fetch else None,
+        bouts=len(_card_fights),
+        priced=sum(1 for f in _card_fights if _odds_cache.find(_cache, *f) is not None))
 
 # Serve the card from the cache, so a fight priced on an earlier run is still
 # priced on this one without another call - each bout from its own entry, so a
@@ -4444,6 +4467,12 @@ for _card_fight in _app_card['fights']:
 if _method_estimator['missing']:
     print(f"   [method legs] {_method_estimator['missing']}")
 # END OF THE METHOD LEGS
+
+# D1-12: the split under the finish bar - KO or submission, if it ends early
+# - is the estimator's when the legs were estimated (its registered test beat
+# the model's split on 2021-2024 finishes), else the model's, labelled so.
+for _card_fight in _app_card['fights']:
+    _card_fight['finish_split'] = _app_export.finish_split_payload(_card_fight)
 
 # D1-13: what the app shows beside each logged pick (the method and finish
 # chances, the prop legs' estimates, the round chart), on the pick's row -

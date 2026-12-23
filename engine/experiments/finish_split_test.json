@@ -1,0 +1,67 @@
+{
+ "generated": "2026-12-23T01:44:23Z",
+ "z": 1.959964,
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "fights": 858,
+ "events": 167,
+ "mean_d": -0.0338010449034749,
+ "se_fight": 0.007980846977515922,
+ "se_event": 0.0071709570482587645,
+ "lo": -0.04944321766891492,
+ "hi": -0.018158872138034885,
+ "pass": true,
+ "market": {
+  "log_loss": 0.6166525537201167,
+  "accuracy": 0.6643356643356644,
+  "mean_r": 0.6234382712144552
+ },
+ "model": {
+  "log_loss": 0.6504535986235915,
+  "accuracy": 0.6153846153846154,
+  "mean_r": 0.5763810871121211
+ },
+ "constant": {
+  "log_loss": 0.6498465924096367,
+  "accuracy": 0.6480186480186481,
+  "mean_r": 0.6281683073283635
+ },
+ "ko_share": 0.6480186480186481,
+ "by_year": [
+  {
+   "year": 2021,
+   "fights": 233,
+   "mean_d": -0.031365695249238025
+  },
+  {
+   "year": 2022,
+   "fights": 251,
+   "mean_d": -0.03888920424204497
+  },
+  {
+   "year": 2023,
+   "fights": 208,
+   "mean_d": -0.03561571018526672
+  },
+  {
+   "year": 2024,
+   "fights": 166,
+   "mean_d": -0.027251997294097843
+  }
+ ],
+ "spearman_market_model": 0.7161748981386752,
+ "verdict": "PASS",
+ "seconds": 29.9,
+ "plan_sha256": "a42cfe7b69053129fc9a06f32642283855576c8abe8d531fa7f1ae46ab6cf2de",
+ "plan_registered_at": "2026-12-23T01:43:49Z",
+ "inputs": {
+  "archive": "e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66",
+  "parlay_legs": "8a7107fdc882578cf83fc89e246d047b2ce4390c82f79b2b65a1350c99d21c9d",
+  "method_price": "d845a174c148a004bfd5aacb9fd5f366e3951b07772f08bbd421d705f548af38"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file scored either\nsplit against how any fight ended.\n\n  The question. Under the app's finish bar (\"if it ends early, KO x% /\n  submission y%\") the split comes from the model's three-way method chances\n  (predict_card: xgb_method_prod, class-weighted; the distilled finish\n  chance and the calibration replace its P(finish) and keep its split, and\n  the cage-control step moves KO and submission in proportion). That split\n  was never measured. method_price.py, the estimator taught on the books'\n  six-way method prices and already used live for the prop estimates, gives\n  a split too. If it predicts how finishes end better, the bar's split, the\n  finish bar and the prop estimates all come from one market-taught source.\n\n  What was seen before. method_price_fit.py measured the estimator's PRICE\n  error on 2021-2024 (against prop prices, never outcomes). method_blend\n  measured the market against the model on finish-or-distance (AUC 0.660\n  against 0.594). Nobody has scored either split against KO vs submission.\n\n  The fights. Archive bouts (engine/data/UFC_with_mmr_rebuilt_dedup.csv)\n  dated 2021-01-01 to 2024-12-31 that ended by KO/TKO or by submission\n  (feature_frame's target_method), that are rows of\n  experiments/parlay_legs.csv.gz (joined by fight_id) with a closing\n  moneyline method_price can read (moneyline_chance of dec_red_close,\n  dec_blue_close not None). Decisions, draws and no contests give no row.\n\n  The two splits, for the chance r = P(KO/TKO | the fight is finished):\n    MODEL   walk-forward by year Y: an XGBoost three-way classifier as\n            predict_card fits xgb_method_prod (500 trees, depth 5, eta 0.05,\n            subsample and colsample 0.8, alpha 0.1, lambda 1.0, seed 42,\n            softprob, early stopping 50 rounds on the last 10% by date,\n            class weights n / (3 x class count) on the first 90%) on every\n            valid archive bout with a three-way method dated before 1\n            January Y, all of feature_frame's feature_cols (as X_valid).\n            r = P(KO/TKO) / (P(KO/TKO) + P(Submission)).\n    MARKET  method_price.fit_before(Y): the estimator refitted on the\n            six-way books dated before 1 January Y at the dev choice in\n            data/method_price.json (alpha 10, 3 prior fights; chosen on\n            2016-2020). Features of the fight as method_price reads them:\n            the closing moneyline's no-vig chance, division and scheduled\n            rounds from the archive, both records from parlay_legs.\n            r = (c_red KO + c_blue KO) / (c_red KO + c_blue KO + c_red Sub\n            + c_blue Sub), c the estimate's market_chance.\n\n  The measure. y = 1 for KO/TKO, 0 for submission. Per fight\n  d = log loss of MARKET's r minus MODEL's r (clipped to [0.001, 0.999]).\n  The mean of d over the fights, and its standard error two ways: per fight\n  (each fight is one row) and clustered by event (event name and date),\n  CR1. The wider of the two gives the interval, z = 1.959964.\n\n  The rule. PASS only if the upper bound is below 0.\n    PASS  the app's split under the finish bar comes from method_price for\n          every bout with a moneyline, and says so; a bout with none keeps\n          the model's split and is labelled as the model's.\n    FAIL  nothing changes; the result is recorded.\n\n  Secondary, reported and never a reason to pass: each split's log loss and\n  accuracy at a half; a constant split (the KO share of finishes in the\n  years before Y) beside both; by year; the mean r of each against the KO\n  share that happened; the fighter-pair-free check that the two splits\n  rank fights the same way (Spearman between them).\n\n  Smallest detectable effect (G1-03: from --dry-run, which makes both\n  splits on the judged fights and scores neither. scripts/power_check.py's\n  predicted_se reads the two predictions and the market's split as the\n  outcome chance, events as clusters; the fights are chosen by whether they\n  finished, read from the archive, never by how):\n    0.0225 log loss per fight (predicted SE 0.0080) on 858 fights in\n    167 events; the mean |r(MARKET) - r(MODEL)| is 0.090.\n  For scale: the model's split is uncalibrated, so the gap between the two\n  can be large; a fail smaller than this is not evidence that the\n  estimator's split is no better. The kind \"UFC KO vs submission log loss\"\n  has no past effects in scripts/registered/registry.json: no yardstick.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into finish_split_test_plan.sha256 at\n  registration, and main() refuses to run if any has moved.\n\n"
+}

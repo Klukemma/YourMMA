@@ -215,6 +215,31 @@ prediction", and every check is kept in `data/card_check.json`. After four cards
 measured against the post-event record of changes (`fetch_fight_changes.py`): the share of real
 changes flagged before fight day, with at most one false alarm per card.
 
+### Early-week and sharp-book prices (D1-01, D1-04) - switched off
+
+Every paid UFC answer is kept in `data/odds_history/` (F1-04), each book's price with the time
+it was seen, and from D1-04 each bout's spread across the books (the `-spread` day files: the
+standard deviation of the books' no-margin chances). Two more prices are built and **switched off
+until the owner turns them on** with repository variables (Settings -> Secrets and variables ->
+Actions -> Variables):
+
+- `UFC_EARLY_ODDS=on`: the Monday sync buys the coming card's price once (`early_odds.py`,
+  1 credit a card week), so each card has an early-week and a fight-day price from the same
+  source. It buys nothing below 100 credits left (the NFL engine shares the key) or when the
+  month's credit plan does not cover it. Every card week gets a row in `data/odds_snapshots.csv`
+  for each snapshot: bought, or why not.
+- `UFC_SHARP_BOOKS=on`: the UFC call names the US books plus Pinnacle and the Betfair exchange
+  (`odds_provider.ufc_plan`). Those two go to the ledger only: the best price and the median that
+  every pick, edge, blend and parlay reads stay the US books' (`odds_cache.parse_events`). The
+  billing rule this relies on - a named list of up to ten books costs one credit - is not
+  confirmed, so the first call checks its own cost and Pinnacle's coverage of the card, and goes
+  back to `regions: us` for good if it billed more than one credit or Pinnacle priced under half
+  the bouts (`data/sharp_books_check.json`). The US book list is re-read once a quarter.
+
+Registered before any of these prices existed: `experiments/line_move_test.py` asks, once 800
+bouts have both snapshots, whether the line moves between Monday and fight day in the direction
+the model disagreed with Monday's price. `--count` says how far along it is.
+
 ### While Kaggle lags
 
 The Kaggle dataset stopped at 2026-08-08, and UFCStats answers scripts with a
@@ -813,6 +838,18 @@ Columns rebuilt from the data we already have (A1-A5) do not move the model.
 The one group with a hint of signal, A6, uses new data, and that data is not
 point in time.
 
+
+### The KO/submission split comes from the method estimator (D1-12)
+
+Under the finish bar the app says how a finish would arrive. That split was the model's three-way
+method chances, never measured. `experiments/finish_split_test.py`, registered before it ran,
+scored it against `method_price`'s (the estimator taught on the books' six-way method prices,
+refitted each year on earlier books only) on the 858 finished 2021-2024 fights with a closing
+moneyline. Log loss of P(KO | finished): the estimator 0.617, the model 0.650, a constant split
+0.650 - the model's split was no better than always saying the usual KO share. The difference,
+-0.034, has an interval of -0.049 to -0.018: **PASS**. So the card's `finish_split` is the
+estimator's whenever the bout's method legs were estimated, and the model's own (labelled so,
+with the reason) when they were not.
 
 ## Known issues
 

@@ -102,6 +102,13 @@ jobs:
           # Passed as data, never spliced into the script; sync_greco refuses
           # anything but latest, pinned or a 40-hex commit.
           GRECO_REF: ${{ inputs.greco_ref || 'latest' }}
+          # D1-01 / D1-04, both SWITCHED OFF until the owner sets these
+          # repository variables to "on" (Settings -> Secrets and variables
+          # -> Actions -> Variables): the Monday early-week price (1 credit a
+          # card week) and Pinnacle / Betfair named beside the US books
+          # (recorded only; engine/odds_provider.py).
+          UFC_EARLY_ODDS: ${{ vars.UFC_EARLY_ODDS || 'off' }}
+          UFC_SHARP_BOOKS: ${{ vars.UFC_SHARP_BOOKS || 'off' }}
         # pipefail matters: without it the step's status is tee's, so a failing
         # sync reports green.
         run: |
@@ -344,6 +351,10 @@ jobs:
             # file and failed the whole sync.
             if [ "${{ inputs.dry_run }}" != "true" ]; then
               env -u PREDICTIONS_LOG python engine/grade.py --write 2>&1 | tee -a sync.log
+              # D1-01: the coming card's early-week price, once, when switched
+              # on and the credit plan covers it; otherwise the reason is
+              # logged (engine/data/odds_snapshots.csv). Never fails the sync.
+              python engine/early_odds.py 2>&1 | tee -a sync.log || true
             fi
           fi
 
@@ -450,7 +461,7 @@ jobs:
       - name: Commit the app data
         if: ${{ !inputs.dry_run }}
         run: |
-          PATHS="app/data/ app/yourmma.html engine/data/prediction_history.json engine/data/odds_cache.json engine/data/odds_history engine/data/odds.csv engine/data/opening_odds.csv engine/data/ufc_rounds.csv.gz engine/data/method_odds.csv engine/data/fight_changes.csv engine/data/intel_history.csv engine/data/intel_history_scouted.csv engine/data/intel_history_pending.csv engine/data/intel_scout_log.csv engine/data/injury_sentences.jsonl.gz engine/data/injury_pages.csv engine/data/world_year_pages.json engine/data/world_bouts.csv.gz engine/data/fighter_profiles.jsonl.gz engine/data/world_pages.csv engine/data/fight_night_weights.csv engine/data/sherdog_records.jsonl.gz engine/data/sherdog_ufc_records.jsonl.gz engine/data/world_model_contender.json engine/data/kalshi_probe engine/data/card_check.json engine/tests/fixtures/wiki/ engine/tests/fixtures/sherdog/ engine/tests/fixtures/ufcstats/"
+          PATHS="app/data/ app/yourmma.html engine/data/prediction_history.json engine/data/odds_cache.json engine/data/odds_history engine/data/odds_snapshots.csv engine/data/sharp_books_check.json engine/data/odds.csv engine/data/opening_odds.csv engine/data/ufc_rounds.csv.gz engine/data/method_odds.csv engine/data/fight_changes.csv engine/data/intel_history.csv engine/data/intel_history_scouted.csv engine/data/intel_history_pending.csv engine/data/intel_scout_log.csv engine/data/injury_sentences.jsonl.gz engine/data/injury_pages.csv engine/data/world_year_pages.json engine/data/world_bouts.csv.gz engine/data/fighter_profiles.jsonl.gz engine/data/world_pages.csv engine/data/fight_night_weights.csv engine/data/sherdog_records.jsonl.gz engine/data/sherdog_ufc_records.jsonl.gz engine/data/world_model_contender.json engine/data/kalshi_probe engine/data/card_check.json engine/tests/fixtures/wiki/ engine/tests/fixtures/sherdog/ engine/tests/fixtures/ufcstats/"
           if [ -z "$(git status --porcelain -- $PATHS)" ]; then
             echo "App data and odds unchanged."
             exit 0

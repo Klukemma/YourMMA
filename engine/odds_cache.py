@@ -73,6 +73,132 @@ def keep_history(payload, seen=None, root=None, log=print):
         return 0
 
 
+def _sharp(book):
+    """D1-04: a book recorded beside the US books, never read by the headline."""
+    import odds_provider
+    return isinstance(book, dict) and odds_provider.is_sharp(book)
+
+
+def _no_vig_home(book, home, away):
+    """One book's no-margin chance of the home side, or None."""
+    import market_blend
+    price = {}
+    for market in book.get("markets") or []:
+        if market.get("key") != "h2h":
+            continue
+        for o in market.get("outcomes") or []:
+            price[o.get("name")] = o.get("price")
+    try:
+        return market_blend.devig(float(price[home]), float(price[away]))
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
+SPREAD_FIELDS = ("seen_at", "event_id", "commence_time", "home", "away", "us_books", "us_mean_home",
+                 "us_sd_home", "all_books", "all_sd_home", "pinnacle_home", "betfair_home")
+
+
+def spread_rows(payload, seen_at):
+    """D1-04 / D1-07: per bout and fetch, how far the books disagree - the
+    standard deviation of their no-margin chances of the home side, over the
+    US books and over every book - and the sharp books' own chances. Read
+    from the answer; nothing the headline reads."""
+    import statistics
+    out = []
+    for ev in payload or []:
+        if not isinstance(ev, dict) or not ev.get("home_team") or not ev.get("away_team"):
+            continue
+        home, away = ev["home_team"], ev["away_team"]
+        us, every, sharp = [], [], {}
+        for book in ev.get("bookmakers") or []:
+            q = _no_vig_home(book, home, away)
+            if q is None:
+                continue
+            every.append(q)
+            if _sharp(book):
+                sharp[str(book.get("key")).lower()] = q
+            else:
+                us.append(q)
+        if not every:
+            continue
+        sd = lambda xs: statistics.pstdev(xs) if len(xs) > 1 else None   # noqa: E731
+        out.append({"seen_at": seen_at, "event_id": ev.get("id"), "commence_time": ev.get("commence_time"),
+                    "home": home, "away": away, "us_books": len(us),
+                    "us_mean_home": statistics.fmean(us) if us else None, "us_sd_home": sd(us),
+                    "all_books": len(every), "all_sd_home": sd(every),
+                    "pinnacle_home": sharp.get("pinnacle"), "betfair_home": sharp.get("betfair_ex_eu")})
+    return out
+
+
+def keep_spread(payload, seen=None, root=None, log=print):
+    """Append spread_rows to the ledger's day file of kind "spread". Never
+    stops the run: returns the rows kept, 0 on any error (said in the log)."""
+    import sys
+    sys.path.insert(0, str(ENGINE.parent / "shared"))
+    try:
+        import odds_history as oh
+        stamp = oh._stamp(seen)
+        return oh.append(root or HISTORY, stamp[:4], "spread", SPREAD_FIELDS, spread_rows(payload, stamp), stamp)
+    except Exception as err:      # the ledger is kept beside the run, never in its way
+        log(f"       [Odds] spread not kept: {str(err)[:160]}")
+        return 0
+
+
+# D1-01: one row per card week and snapshot - the early-week price (Monday's
+# run, engine/early_odds.py) and the fight-day price (the dispatcher's
+# predict run) - fetched, or why not. The forward line-move test
+# (experiments/line_move_test.py) counts its fights from the ledger; this
+# says why a week has no pair.
+SNAPSHOTS = ENGINE / "data" / "odds_snapshots.csv"
+SNAPSHOT_FIELDS = ("run_at", "kind", "card_date", "event", "fetched", "status", "credits_used",
+                   "credits_left", "card_bouts", "card_bouts_priced", "reason")
+
+
+FIGHT_DAY_HOURS = 24
+
+
+def fight_day(event_date, first_start=None, now=None):
+    """Whether `now` is fight day for the card: within FIGHT_DAY_HOURS before
+    its first bout (the feed's commence time), or - with none known - the
+    card's own date or the day before it (UTC)."""
+    now = now or datetime.now(timezone.utc)
+    if isinstance(now, str):
+        now = _utc(now)
+    if first_start:
+        try:
+            gap = (_utc(first_start) - now).total_seconds() / 3600.0
+            return 0 <= gap <= FIGHT_DAY_HOURS
+        except (TypeError, ValueError):
+            pass
+    try:
+        day = datetime.strptime(str(event_date)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return False
+    return now.date() in (day, day - timedelta(days=1))
+
+
+def log_snapshot(kind, card_date, event, fetched, reason, *, status=None, used=None, left=None,
+                 bouts=None, priced=None, now=None, path=None, log=print):
+    """Append one snapshot row; never raises."""
+    import csv
+    path = Path(path or SNAPSHOTS)
+    try:
+        new = not path.exists()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=SNAPSHOT_FIELDS, lineterminator="\n")
+            if new:
+                w.writeheader()
+            w.writerow({"run_at": now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "kind": kind, "card_date": card_date, "event": event, "fetched": int(bool(fetched)),
+                        "status": status, "credits_used": used, "credits_left": left,
+                        "card_bouts": bouts, "card_bouts_priced": priced, "reason": reason})
+        return True
+    except Exception as err:      # noqa: BLE001
+        log(f"       [Odds] snapshot not logged: {str(err)[:160]}")
+        return False
+
+
 def empty():
     return {"schema": SCHEMA, "fights": {}, "fetches": []}
 
@@ -140,7 +266,9 @@ def parse_events(events):
     (odds_a/odds_b, book_a/book_b) and every book's price beside it
     (prices_a/prices_b, see _book_prices). The best price is what every
     pick, edge, blend and parlay reads; the per-book prices only feed the
-    card's median pair.
+    card's median pair. Both come from the US books only: a book in
+    odds_provider.SHARP_BOOKS (Pinnacle, the Betfair exchange; D1-04) is
+    recorded in the odds ledger and never read here.
 
     An event with no usable h2h market is skipped rather than stored empty: a
     fight recorded with no price would satisfy the "already have it" test and
@@ -161,6 +289,8 @@ def parse_events(events):
 
         offers = {home: [], away: []}
         for book in event.get("bookmakers", []):
+            if _sharp(book):
+                continue
             title = book.get("title") or book.get("key")
             for market in book.get("markets", []):
                 if market.get("key") != "h2h":
