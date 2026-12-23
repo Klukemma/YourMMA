@@ -70,6 +70,26 @@ or graded and before any quote of a v3 slip was typed.
 POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes.
 
+  STEP 1 run once, 2026-12-23 (plan c9c93036e9f8, registered
+  2026-12-23T11:39:29Z, pushed before the run). Result in
+  sgp3_medium_replay.json.
+    3,295 games of 2014-2025; MEDIUM built by v2 in 958, by v3 in 957.
+    CHANGED 381: the total's side 318, the TD's team 23, both 39, v3
+    unbuilt 1 (no TD on the pick's team at the floor).
+    Both built and decided, 380 games: v2 hit 16.8% (64), v3 23.2% (88);
+    mean product chance 18.2% and 17.4%. R = 0.727, SE 0.119,
+    BAR = 0.960. So v3 replaces v2's MEDIUM only if Stake's v3 quote is, at
+    the median of at least 15 paired games, more than 0.960 of its v2
+    quote - shortened by under about 4%.
+    Report-only: 2014-2019 R 0.762 (SE 0.177), 2020-2025 R 0.696 (SE
+    0.161). LARGE changed through the use cap in 51 games. SMALL changed in
+    1 game: nfl_sgp3's docstring says the dropped fallback fired in none of
+    1,016 replayed SMALL tickets (the approved spec's count); this replay
+    found it fired once in 3,295 games, so the tidy is not quite free -
+    that game gets no SMALL under v3. The docstring keeps its words; this
+    note corrects them. The measured SE (0.119) came in under the dry
+    run's prediction (0.163), as the plan expected from the shared legs.
+
     python nfl/engine/experiments/sgp3_medium_test.py --dry-run
     python nfl/engine/experiments/sgp3_medium_test.py --register
     python nfl/engine/experiments/sgp3_medium_test.py --replay

@@ -33,6 +33,12 @@ replay counts how often (report-only).
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
 
+# FOUND IN THE REPLAY (experiments/sgp3_medium_test.py, run once
+# 2026-12-23): the docstring's "fired in none of the 1,016 replayed SMALL
+# tickets" is the approved spec's count; this rule's own replay found SMALL
+# changed in one game of 2014-2025 (sgp3_medium_replay.json small_changed).
+# The docstring keeps its words - it is the rule as registered.
+
 VERSION = "sgp-v3"
 UNDER_BY = 0.05
 KINDS = sgp2.KINDS
