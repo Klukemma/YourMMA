@@ -89,6 +89,19 @@ season's count of right picks against its range.
 POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in expected_range_replay_plan.sha256.
 
+  2026-12-23, run once (expected_range_replay.json): PASS. 35 of 350 units
+  fell outside their 90% range; the exact expected count was 30.8 and the
+  bound 39.6. By sport: NFL 1 of 10 outside (2021, fewer right than the
+  range; expected 0.86, bound 2.31) - within; soccer 26 of 325 (13 above,
+  13 below; expected 28.6, bound 37.0) - within; UFC 8 of 15 years, all
+  above the range (2011, 2012, 2013, 2017, 2020, 2022, 2023, 2024; expected
+  1.34, bound 3.15) - over its bound, as the shipped blend's known
+  underconfidence (slope 1.33) predicted. So, as the plan says, the UFC
+  line carries REPLAY_MISSED beside its caveat (shared/expected_range.
+  replay reads this file); the NFL and soccer lines carry nothing more. No
+  unit had fewer than 20 picks. The pooled pass rests mostly on soccer's
+  325 units; NFL's pass on 10 seasons is weak evidence, as the plan said.
+
     python engine/experiments/expected_range_replay.py [--dry-run | --register]
 """
 import contextlib
