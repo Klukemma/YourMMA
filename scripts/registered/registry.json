@@ -3999,6 +3999,46 @@
   },
   {
    "sport": "NFL",
+   "test": "air_yards_test",
+   "arm": "C",
+   "kind": "NFL receiving yards MAE",
+   "n": 53463,
+   "effect": 0.000911463819940805,
+   "lo": -0.003890280588117569,
+   "hi": 0.005713208227999179,
+   "alpha": 0.02500017652240416,
+   "se": 0.0021422969608540974,
+   "mde": 0.006604747018931905,
+   "better": "lower",
+   "verdict": {
+    "ship": [],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "air_yards_test",
+   "arm": "P",
+   "kind": "NFL passing yards MAE",
+   "n": 7038,
+   "effect": 0.026266658662186852,
+   "lo": -0.05095354948365859,
+   "hi": 0.10348686680803229,
+   "alpha": 0.02500017652240416,
+   "se": 0.034451774848686285,
+   "mde": 0.1062155533927731,
+   "better": "lower",
+   "verdict": {
+    "ship": [],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "median_map_test",
    "arm": "rec",
    "kind": "NFL yards median map MAE",
@@ -4112,14 +4152,14 @@
  ],
  "kinds": {
   "NFL passing yards MAE": {
-   "arms": 1,
+   "arms": 2,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL receiving yards MAE": {
-   "arms": 3,
-   "yardstick": 0.027494749744021565,
-   "not_cleared": 2,
+   "arms": 4,
+   "yardstick": 0.01886887150840833,
+   "not_cleared": 3,
    "could_not_see_the_yardstick": 0,
    "those": []
   },

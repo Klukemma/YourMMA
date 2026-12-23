@@ -1,0 +1,250 @@
+{
+ "generated": "2026-12-23T11:08:44Z",
+ "cut": "2026-12-23 00:00:00+00:00",
+ "z": 2.2414,
+ "features": {
+  "C": [
+   "ew_air_share",
+   "sw_air_share",
+   "adot",
+   "yac_per_rec"
+  ],
+  "P": [
+   "team_adot",
+   "qb_adot"
+  ]
+ },
+ "priors": {
+  "RB": [
+   0.6364402494522164,
+   7.893508893508893
+  ],
+  "FB": [
+   1.580232558139535,
+   6.3730612244897955
+  ],
+  "WR": [
+   11.402248829714662,
+   4.292420256494574
+  ],
+  "TE": [
+   7.657053982243536,
+   4.57529075698837
+  ],
+  "None": [
+   8.569949417321075,
+   5.122286311199927
+  ],
+  "pass": 8.489146184949561,
+  "team": 8.499703820032787
+ },
+ "checks": {
+  "rec_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  },
+  "pass_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  }
+ },
+ "C": {
+  "pooled": {
+   "rows": 53463,
+   "games": 3519,
+   "diff": 0.000911463819940805,
+   "se": 0.002150185215984736,
+   "se_game": 0.0021422969608540974
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 24305,
+    "games": 1602,
+    "diff": -0.0020212486091952674,
+    "se": 0.004373000249018031,
+    "se_game": 0.004357583059401677
+   },
+   "2020-2025": {
+    "rows": 25837,
+    "games": 1693,
+    "diff": 0.0033158448267927216,
+    "se": 0.0016411227845611724,
+    "se_game": 0.0016267216539333422
+   },
+   "2026": {
+    "rows": 3321,
+    "games": 224,
+    "diff": 0.003668941542349498,
+    "se": 0.0032999733097991385,
+    "se_game": 0.003449126987867311
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.005713208227999179,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": -0.019165426942504855,
+   "2015": -0.002989030079155685,
+   "2016": 0.015565450290199704,
+   "2017": 0.0013228724801624106,
+   "2018": -0.0015639941345213385,
+   "2019": -0.005502514812126068,
+   "2020": 0.005640134556673392,
+   "2021": 0.003084017439705502,
+   "2022": 0.003641256680198964,
+   "2023": 0.003346190336778159,
+   "2024": 0.0036206055210292404,
+   "2025": 0.0005522780819007798,
+   "2026": 0.003668941542349498
+  },
+  "by_position": {
+   "RB": {
+    "rows": 13345,
+    "games": 3516,
+    "diff": 0.00036611087530528,
+    "se": 0.002879115941526066,
+    "se_game": 0.0028482664980204473
+   },
+   "WR": {
+    "rows": 27372,
+    "games": 3519,
+    "diff": 0.0029337319822990626,
+    "se": 0.003729492915949658,
+    "se_game": 0.0036244373447683023
+   },
+   "TE": {
+    "rows": 12746,
+    "games": 3517,
+    "diff": -0.002860369625368242,
+    "se": 0.002847715254173302,
+    "se_game": 0.002920913121165006
+   }
+  },
+  "projected_60_plus": {
+   "rows": 3754,
+   "games": 2494,
+   "diff": 0.027124013928297937,
+   "se": 0.016067154401123534,
+   "se_game": 0.015912362529292366
+  },
+  "mae": {
+   "base": 18.826864624033057,
+   "candidate": 18.827776087852996
+  },
+  "over": {
+   "base": 0.4967547649776481,
+   "candidate": 0.4969231056992687
+  },
+  "big_over": {
+   "rows": 3754,
+   "base": 0.45631326584976023,
+   "candidate": 0.45737879595098563
+  },
+  "scored": true
+ },
+ "P": {
+  "pooled": {
+   "rows": 7038,
+   "games": 3519,
+   "diff": 0.026266658662186852,
+   "se": 0.03427680743562404,
+   "se_game": 0.034451774848686285
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 3204,
+    "games": 1602,
+    "diff": 0.05867836558920755,
+    "se": 0.050666430385464,
+    "se_game": 0.05044241502296608
+   },
+   "2020-2025": {
+    "rows": 3386,
+    "games": 1693,
+    "diff": -0.004196699939939976,
+    "se": 0.048687292786578996,
+    "se_game": 0.049205025636395804
+   },
+   "2026": {
+    "rows": 448,
+    "games": 224,
+    "diff": 0.024708228377872565,
+    "se": 0.15268212069319156,
+    "se_game": 0.15687031329191226
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.10348686680803229,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": 0.09967535636047682,
+   "2015": 0.5743456179580338,
+   "2016": -0.03590423618706671,
+   "2017": -0.06877127366759142,
+   "2018": -0.04510750756599215,
+   "2019": -0.1721677633626152,
+   "2020": -0.08430340955136047,
+   "2021": 0.012723750862081636,
+   "2022": 0.09666346965258099,
+   "2023": 0.0602452176416358,
+   "2024": 0.15447649574311484,
+   "2025": -0.2691290474409916,
+   "2026": 0.024708228377872565
+  },
+  "by_position": {
+   "QB": {
+    "rows": 7038,
+    "games": 3519,
+    "diff": 0.026266658662186852,
+    "se": 0.03427680743562404,
+    "se_game": 0.034451774848686285
+   }
+  },
+  "projected_250_plus": {
+   "rows": 2445,
+   "games": 1858,
+   "diff": -0.047748431430073776,
+   "se": 0.05933274119938359,
+   "se_game": 0.05936491224148333
+  },
+  "mae": {
+   "base": 56.35550156388009,
+   "candidate": 56.381768222542284
+  },
+  "over": {
+   "base": 0.49445865302642794,
+   "candidate": 0.49843705598181304
+  },
+  "big_over": {
+   "rows": 2445,
+   "base": 0.49325153374233127,
+   "candidate": 0.498159509202454
+  },
+  "scored": true
+ },
+ "verdict": {
+  "ship": [],
+  "not_scored": []
+ },
+ "seconds": 40.2,
+ "plan_sha256": "e7bc42ec9aba09792028ffeb10ce1b87f50bd0020ed9f708e307360cdf93e9ee",
+ "plan_registered_at": "2026-12-23T11:08:02Z",
+ "inputs": {
+  "games": "f2d1ba836e6da1db3a0ddef3b6b961a318d81413881102e699030e30fd2bf1e5",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "415f0981330c9e16b6d09a20c46502b5c2a6d7a61ba5197c5bebe6ed758f8466",
+  "injuries": "902e78fc0148460c6615e109c50eddae9ed58ef29059e58b6e22056e1e874582",
+  "player_air": "f40f2091720f52a38cb121693e69471f4e4287237737777afa4ed01bf4aadd44",
+  "approach": "41cef71d215b861dc5c8e5c2230ecc049b40e341a3d816f723d62229252297d8",
+  "approach_players": "256a6f0894a1797fe30255de8383e4ef445ac1231c1d0e4ecb87d9c27bcdc136",
+  "props_design": "aa9588c250e414f7a44c931b7d6dc5c0823ddd49fd7a57668ef3014d5eb38544"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file computed any\nerror of a model that reads these features.\n\n  The question. Receiving yards are targets x catch rate x (depth + run\n  after the catch). The yards models know targets and yards per target but\n  not how far downfield a player is thrown to, or what he does after the\n  catch. The weekly player stats carry both (air yards, yards after catch);\n  nfl_data now keeps them (player_air.csv.gz, sync-props-data, from the\n  nflverse stats_player_week columns receiving_air_yards,\n  receiving_yards_after_catch, passing_air_yards). Does depth help?\n\n  What was seen before. No error of any model. Coverage only: the league's\n  receiving air yards per target were 7.2, 5.4 and 3.2 in 2006-2008 against\n  8.3-8.7 in 2009-2013 (passing air yards per attempt 8.2-8.7 throughout),\n  so receiving air yards are incomplete before 2009 and the features start\n  there. The approver's size guess:\n  around the shipped who-else-is-out feature's -0.05 yards. Nothing below\n  was tuned: the decays and the prior weight are nfl_props' own\n  (PropsParams: 0.25 and 0.10 for weighted means, 0.5 kept into a new\n  season, 0.05 per game and 40 pseudo-targets for an efficiency).\n\n  The features, read before each game from every earlier game from 2009 on\n  (nfl_data.load_player_air joined to\n  load_player_games on game and player; a missing value counts 0; games in\n  nfl_data's schedule order, folded once played):\n    ew_air_share, sw_air_share  his share of his team's receiving air yards\n               in a game (the team's sum over its players' lines; a game\n               whose team sum is not above 0 is skipped), weighted at 0.25\n               and 0.10, the weights times 0.5 at a new season; 0 with no\n               such game\n    adot       his air yards per target: (A + 40 x prior) / (T + 40), with A\n               and T his air yards and targets, each game's added after\n               the sums are multiplied by 0.95; prior: his position's air\n               yards per target in 2009-2012\n    yac_per_rec his yards after the catch per reception, the same way\n               (prior: his position's 2009-2012 rate)\n    team_adot  his team's passing air yards per pass attempt in a game,\n               weighted at 0.25 with 0.5 kept at a new season (prior, with\n               no game: the league's 2009-2012 rate)\n    qb_adot    the player's own passing air yards per attempt, as adot\n               (prior: the league's 2009-2012 rate for quarterbacks)\n  Position: the player's latest box-score position (RB, FB, WR, TE; any\n  other reads the overall rate).\n\n  The candidates, a family of two (props_design.py, the vacated design),\n  each against the shipped model refitted (it must equal nfl_props'\n  walk-forward on every row to 1e-6, or nothing is scored):\n    C  receiving  nfl_props.ridge_columns(\"rec\") + ew_air_share,\n                  sw_air_share, adot, yac_per_rec\n    P  passing    nfl_props.ridge_columns(\"pass\") + team_adot, qb_adot\n  (\"on top of whatever is shipped then\": receiving reads B1-09's last-game\n  columns; the receiving projection's median map (B1-11) is applied after\n  the model and is not part of this comparison, which is of the model's\n  own projection.)\n\n  The rows. Seasons 2014-2026, labelled, kickoff before 2026-12-23T00:00Z:\n  the rows nfl_props measures receiving and passing on. The input files and\n  props_design.py are hashed into air_yards_test_plan.sha256 at\n  registration and main() refuses to run if any has moved.\n\n  The rule: a candidate passes only if BOTH\n    (a) pooled 2014-2026: mean + z x SE(game) < 0, z = 2.2414, the\n        two-sided 1 - 0.05/2 normal quantile (the family of two);\n    (b) the mean is <= 0 in each of 2014-2019, 2020-2025 and 2026 alone.\n  Each candidate that passes ships into its own model in a separate change\n  that reproduces these features on the same rows. This test changes\n  nothing live.\n\n  Secondary, reported and never a reason to ship: each season, by\n  position; the rows projected 60 yards or more (receiving) and 250 or\n  more (passing), with their over-shares.\n\n  Smallest detectable effect (G1-03: from --dry-run, props_design's\n  predictors, which read no judged outcome; 80% power at z = 2.2414):\n    C  0.0066 yards (predicted SE 0.0021, 53463 rows in 3519 games); the\n       typical past effect of this kind is 0.02749: this test can see it.\n    P  0.1053 yards (predicted SE 0.0342, 7038 rows in 3519 games); no\n       yardstick for 'NFL passing yards MAE' (fewer than 3 past effects).\n    The figures assume the null (outcomes centred on the baseline,\n    2013's residuals drawn by fifth of the projection). A fail smaller\n    than these is not evidence that depth says nothing.\n\n  One run. The result file is never overwritten.\n\n"
+}
