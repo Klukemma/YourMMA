@@ -520,7 +520,7 @@ def logged_card(p, r, form=None, ids=None):
 
 # ------------------------------------------------------------------ the app
 
-def in_play(rows, now):
+def in_play(rows, now, errors=None):
     """Rule (a) per competition: {code: (in the app, why not)}."""
     out = {}
     last = {}
@@ -539,7 +539,9 @@ def in_play(rows, now):
                              f"{last[c].date().isoformat()} and no fixture is posted. It comes in by the same rule "
                              f"when its season starts.")
         else:
-            out[c] = (False, "Not in the app: ESPN's history of it is not on file yet (espn_history.py).")
+            err = (errors or {}).get(sc.COMPS[c].slug)
+            out[c] = (False, "Not in the app: no history of it on file - ESPN's scoreboard "
+                             + (f"answered {err}" if err else "has given no season of it") + " (espn_history.py).")
     return out
 
 
@@ -643,7 +645,7 @@ def add(out_dir, now, matches=None, refresh_first=False, log=print, log_path=LOG
     g = rate(matches, rows, params)
     gi = {str(e): i for i, e in zip(g.index, g["event_id"])}
     ids = sc.club_map()
-    play = in_play(rows, now)
+    play = in_play(rows, now, eh.load_index(root / "index.json").get("_errors"))
     codes = [c for c in sc.COMPS if play[c][0]]
     hist = load_log(log_path)
     form = Form(matches, rows, ids)
