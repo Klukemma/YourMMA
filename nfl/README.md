@@ -165,6 +165,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **Air yards and target depth (B1-20)** (`nfl/engine/experiments/air_yards_test.py`, registered
+  and run once on 2026-12-23; family of two). A receiver's share of his team's air yards, how far
+  downfield he is thrown to and what he gains after the catch; the team's and the passer's depth
+  for passing. Neither passed: receiving +0.001 yards (the test could see 0.007), passing +0.03.
+  Nothing shipped.
 - **True medians for the yards numbers (B1-11)** (`nfl/engine/experiments/median_map_test.py`,
   registered and run once on 2026-12-23). A map fitted on earlier seasons moves each projection to
   the middle outcome of projections like it, keeping the order of players. Receiving passed and

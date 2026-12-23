@@ -35,7 +35,8 @@ MIN_KIND = 3
 # (result file stem, arms) of the props tests on experiments/props_design.py.
 PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
                ("returning_test", ["T", "R", "C"]),
-               ("last_game_test", ["T", "R", "C"])]
+               ("last_game_test", ["T", "R", "C"]),
+               ("air_yards_test", ["C", "P"])]
 
 
 def _z(alpha):

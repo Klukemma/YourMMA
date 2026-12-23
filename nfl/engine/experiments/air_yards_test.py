@@ -89,6 +89,21 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in air_yards_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered 3d42a22, 2026-12-23 (sha256 e7bc42ec9aba...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (air_yards_test.json). Both baselines
+    equalled the shipped models on every row (gap 0.0).
+  * NEITHER PASSES:
+      C  receiving  MAE +0.0009 yards (18.827 -> 18.828; SE 0.0021, bound
+                    +0.0057); 2014-19 -0.002, 2020-25 +0.003, 2026 +0.004.
+                    FAIL.
+      P  passing    MAE +0.026 yards (SE 0.034, bound +0.103); 2014-19
+                    +0.059. FAIL.
+    VERDICT: nothing ships. The receiving test could see 0.0066 yards and
+    the effect is under that: depth and run-after-catch add nothing the
+    model's targets and yards per target do not already carry. The data
+    (player_air.csv.gz) stays for other uses.
+
     python nfl/engine/experiments/air_yards_test.py [--dry-run | --register]
 """
 
