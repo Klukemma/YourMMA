@@ -1285,9 +1285,6 @@ const LEGEND = `<dl class="gloss">
 </dl>`;
 
 let MATCHES = null;
-// Tests set window.__YOURSOCCER_EAGER__ to draw the folded results at once.
-const EAGER = !!(typeof window !== "undefined" && window.__YOURSOCCER_EAGER__);
-let DONE_DRAW = null;
 // A match named in the address (?match=<id>, from a YourMulti leg; I1-14),
 // shown once above the picker, opened, whatever leagues are chosen - the
 // saved choice is left as it was. One no longer in the file says so.
@@ -1299,12 +1296,6 @@ function linked(d, ctx) {
   return `<div class="card linked"><div class="eyebrow">Opened from YourMulti</div>
     <div class="matches">${matchRow(m, d, { ...ctx, named: true }).replace("<details class=\"match\"", "<details open class=\"match\"")}</div></div>`;
 }
-document.addEventListener("toggle", (e) => {
-  const f = e.target;
-  if (!f || !f.open || !f.matches || !f.matches("details[data-done]")) return;
-  const body = f.querySelector("[data-done-body]");
-  if (body && !body.childElementCount && DONE_DRAW) body.innerHTML = DONE_DRAW();
-}, true);
 // The header's second line: when the picks were made.
 function stamp() {
   const s = $("stamp");
@@ -1333,12 +1324,12 @@ function renderMatches(el, d) {
   const picks = matches.filter((m) => m.pick).length;
   const alone = matches.filter((m) => m.pick && !m.market && phase(m) === "upcoming").length;
   // Finished matches leave their day for one folded card under the slate
-  // (I1-05): the tab opens on what can still be bet. Kicked-off matches stay.
-  // The finished cards are drawn only when the fold is opened.
-  const open = matches.filter((m) => phase(m) !== "final");
-  const done = matches.filter((m) => phase(m) === "final").reverse();
+  // The owner wants every match's complete card (this replaces I1-05's
+  // "Results so far" fold): finished matches stay in their day, with the
+  // pick as logged before kickoff and the score.
+  const done = matches.filter((m) => phase(m) === "final");
   const byDay = new Map();
-  for (const m of open) {
+  for (const m of matches) {
     const k = m.kickoff ? dayKey(m.kickoff) : NO_DATE;
     if (!byDay.has(k)) byDay.set(k, []);
     byDay.get(k).push(m);
@@ -1348,11 +1339,6 @@ function renderMatches(el, d) {
       <div class="matches">${list.map((m) => matchRow(m, d, ctx)).join("")}</div></div>`).join("");
   const graded = done.filter((m) => m.pick && m.score);
   const right = graded.filter((m) => m.correct).length;
-  DONE_DRAW = () => `<div class="matches">${done.map((m) => matchRow(m, d, ctx)).join("")}</div>`;
-  const doneCard = done.length ? `<div class="card results" id="results-so-far"><details class="cardfold" data-done>
-      <summary><div class="cf-head"><h2>Results so far · ${esc(done.length)}</h2>${icon("chevron")}</div>
-        <div class="take">${graded.length ? `${esc(right)} of ${esc(graded.length)} picks right` : "No pick graded yet"}. Newest first; tap to see each match.</div></summary>
-      <div class="cardfold-body" data-done-body>${EAGER ? DONE_DRAW() : ""}</div></details></div>` : "";
   // The picker, and within the top five its leagues side by side, by their
   // country's short name, in the engine's order, as before.
   const present = new Set(Object.keys(counts));
@@ -1398,6 +1384,7 @@ function renderMatches(el, d) {
       <h1>Matches</h1>
       <div class="facts">${[plural(matches.length, "match", "matches"),
         `${plural(picks, "pick", "picks")}${alone ? `, ${alone} the model alone` : ""}`,
+        graded.length ? `${esc(right)} of ${esc(graded.length)} picks right so far` : "",
         throughOf(dated, w, d.model_through || d.data_through),
         provCount ? `<span class="warn">${esc(plural(provCount, "provisional result", "provisional results"))}</span>` : "",
         d.prices_at ? `prices fetched ${esc(localStamp(d.prices_at))}` : ""].filter(Boolean).join(" · ")}</div>
@@ -1405,8 +1392,7 @@ function renderMatches(el, d) {
     ${fold(d.caveats && d.caveats.model)}
     ${linked(d, ctx)}
     ${pick}
-    ${open.length ? `<div class="days">${days}</div>` : done.length ? `<div class="empty">Every match here has finished. The next round appears once the free feeds list it.</div>` : ""}
-    ${doneCard}
+    ${matches.length ? `<div class="days">${days}</div>` : ""}
     ${matches.length ? "" : `<div class="empty">${empty} in the next ten days. The fixtures come from the free feeds as soon as they list them, and their prices on Tuesday and Friday afternoons (UK time).</div>`}
     ${leagueNotes(kind === "league" ? codes : shownLeagues, w)}
     ${resultsCard}

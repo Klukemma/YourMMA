@@ -114,3 +114,56 @@ def test_injury_reports_keep_every_season_and_sync_injuries_touches_nothing_else
     inj = nd.load_injuries(nd.INJURIES)
     assert sorted(inj["full_name"]) == ["Keep Me", "N E", "New Row"]
     assert not nd.TEAM_GAMES.exists()
+
+
+def test_sync_extra_writes_only_its_own_files_and_keeps_a_season_it_cannot_fetch(monkeypatch, tmp_path):
+    """The props files (B1-07, B1-16, B1-20, A1-13) live in files of their
+    own: sync_extra writes them and nothing else, records the columns each
+    source had, and a source that fails keeps what is on file."""
+    import io
+    import json
+    for name in ("PLAYER_AIR", "DRAFT", "DEF_SNAPS", "ROSTER_HISTORY", "EXTRA_COLUMNS", "GAMES",
+                 "PLAYER_GAMES", "SNAPS", "PLAYER_IDS", "INJURIES"):
+        monkeypatch.setattr(nd, name, tmp_path / f"{name.lower()}.csv.gz")
+    nd._write(pd.DataFrame({"season": [2013], "week": [1], "game_id": ["old"], "team": ["KC"],
+                            "player": ["Kept"], "defense_snaps": [50]}), nd.DEF_SNAPS)
+    stats = ("player_id,player_display_name,position,season,week,game_id,team,receiving_air_yards,"
+             "receiving_yards_after_catch,passing_air_yards,passing_yards_after_catch,targets\n"
+             "a,A,WR,{s},1,g{s},OAK,55,12,0,0,6\nb,B,LB,{s},1,g{s},OAK,0,0,0,0,0\n")
+    snaps = ("game_id,season,game_type,week,player,pfr_player_id,position,team,offense_snaps,offense_pct,"
+             "defense_snaps,defense_pct,st_snaps,st_pct\n"
+             "g{s},{s},REG,1,D,d1,CB,KC,0,0,60,0.9,3,0.1\ng{s},{s},REG,1,O,o1,WR,KC,50,0.8,0,0,2,0.1\n")
+    roster = ("season,week,game_type,team,gsis_id,full_name,position,status,status_description_abbr\n"
+              "{s},1,REG,KC,a,A,WR,RES,R01\n{s},1,REG,KC,c,C,CB,ACT,A01\n")
+    players = ("gsis_id,pfr_id,display_name,position,draft_year,draft_round,draft_pick,draft_team,rookie_season\n"
+               "a,pa,A,WR,2012,1,7,KC,2012\n")
+
+    def fake_read(url, **kw):
+        s = next((y for y in (2012, 2013, 2014) if str(y) in url), None)
+        if "snap_counts_2013" in url:
+            raise OSError("404 Not Found")
+        if "stats_player_week" in url:
+            return pd.read_csv(io.StringIO(stats.format(s=s)))
+        if "snap_counts" in url:
+            return pd.read_csv(io.StringIO(snaps.format(s=s)))
+        if "roster_weekly" in url:
+            return pd.read_csv(io.StringIO(roster.format(s=s)))
+        if "players.csv" in url:
+            return pd.read_csv(io.StringIO(players))
+        raise AssertionError(f"sync_extra must not fetch {url}")
+    monkeypatch.setattr(nd, "_read", fake_read)
+    out = nd.sync_extra(seasons=[2012, 2013, 2014], log=lambda *_: None)
+    assert out["fetched"]["air"] == [2012, 2013, 2014] and out["fetched"]["def"] == [2014]
+    assert out["fetched"]["roster"] == [2012, 2013, 2014]
+    air = nd.load_player_air(nd.PLAYER_AIR)
+    assert set(air["player_id"]) == {"a"} and set(air["team"]) == {"LV"}
+    assert air["receiving_air_yards"].tolist() == [55, 55, 55]
+    d = nd.load_def_snaps(nd.DEF_SNAPS)
+    assert sorted(d["player"]) == ["D", "Kept"]            # 2013 kept as it was; the WR left out
+    r = nd.load_roster_history(nd.ROSTER_HISTORY)
+    assert set(r["gsis_id"]) == {"a"} and set(r["status"]) == {"RES"}
+    assert nd.load_draft(nd.DRAFT)["draft_round"].tolist() == [1]
+    cols = json.loads(nd.EXTRA_COLUMNS.read_text())
+    assert "draft_round" in cols["players"] and "st_snaps" in cols["snap_counts"]
+    for name in ("GAMES", "PLAYER_GAMES", "SNAPS", "PLAYER_IDS", "INJURIES"):
+        assert not getattr(nd, name).exists()

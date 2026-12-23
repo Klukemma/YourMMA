@@ -48,7 +48,7 @@ on:
       mode:
         description: "predict = this week's picks; sync = data only; backtest = report; ncaa-sync = college football data; probe-ncaa = save the college football sources' answers"
         type: choice
-        options: [predict, sync, sync-injuries, backtest, ncaa-sync, probe-ncaa, probe-pbp, probe-lines]
+        options: [predict, sync, sync-injuries, sync-props-data, backtest, ncaa-sync, probe-ncaa, probe-pbp, probe-lines]
         default: predict
       refresh_odds:
         description: "predict only: buy today's prices even if every game has one on file (3 credits)"
@@ -141,6 +141,12 @@ jobs:
             # into nfl/data/injuries.csv.gz - for the vacated-usage test.
             # No statistic is fetched, so nothing else on file changes.
             python nfl/engine/nfl_data.py --injuries 2>&1 | tee nfl.log
+          elif [ "$MODE" = "sync-props-data" ]; then
+            # The props tests' own files, every season (nfl_data.sync_extra):
+            # air yards, draft position, defensive snap counts and weekly
+            # roster status, each into a file of its own under nfl/data/, so
+            # no file a model or a registered test reads can move.
+            python nfl/engine/nfl_data.py --extra 2>&1 | tee nfl.log
           elif [ "$MODE" = "backtest" ]; then
             python nfl/engine/nfl_data.py 2>&1 | tee nfl.log
             python nfl/engine/nfl_backtest.py 2>&1 | tee -a nfl.log

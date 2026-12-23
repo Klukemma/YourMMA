@@ -802,7 +802,7 @@ function teamRow(g, side) {
       <span class="mark"></span>
       <div class="who">${teamChip(code)}<span class="nm" title="${esc(full)}">${esc(name)}</span>${lead}</div>
       ${right}
-      <div class="sub">${recLine(g[`${side}_form`])}</div>
+      <div class="sub">${formLine(g[`${side}_form`])}</div>
     </div>`;
 }
 
@@ -876,7 +876,15 @@ function quickFacts(g, d) {
   const total = g.market_total == null && g.model_total == null ? "" : `<div class="qf"><span class="k">Total</span><span class="v">${
     g.market_total == null ? "" : `${num(g.market_total, 1)} <span class="mini">market</span> · `}model ${num(g.model_total, 1)}${
     tp ? ` · <b>${esc(String(tp.side).toLowerCase())}</b>` : ""}${fin ? ` · final ${esc(g.score.home + g.score.away)}` : ""}</span></div>`;
-  return spread || total ? `<div class="quick">${spread}${total}</div>` : "";
+  // Whose chance the pick is: the model alone and the market (its cut
+  // removed), each for the picked side - where they disagree is the story.
+  const side = (x) => (x == null || !g.pick ? null : g.pick === g.home ? x : 1 - x);
+  const chance = g.pick && (g.model_prob != null || g.market_prob != null) ? `<div class="qf"><span class="k">Chance</span><span class="v">${esc(g.pick)} · model ${
+    g.model_prob == null ? "—" : pct(side(g.model_prob), 1)} · market ${g.market_prob == null ? `<span class="mini">no price</span>` : pct(side(g.market_prob), 1)}</span></div>` : "";
+  const m = g.market || {};
+  const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
+    m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini nowrap">best ${esc(g.away)} ${esc(odds(m.best_away_ml))} · ${esc(g.home)} ${esc(odds(m.best_home_ml))}</span>` : ""}</span></div>`;
+  return chance || ml || spread || total ? `<div class="quick">${chance}${ml}${spread}${total}</div>` : "";
 }
 
 let HISTORY = null;     // history.json (N2-01): past cards, per-team records
@@ -894,10 +902,12 @@ function teamMini(g) {
       ${row("Winner picks", "winner")}${row("Over/under side", "total")}</div>`;
 }
 
-function quickButtons(g) {
+// A past week's card leaves out the team history: its records run to today,
+// not to that game's kickoff.
+function quickButtons(g, past = false) {
   const td = (g.away_td || []).length || (g.home_td || []).length;
-  return `<div class="qbtns">${td ? `<button type="button" class="qbtn" data-sheet="td" data-g="${esc(g.game_id)}">TD scorers</button>` : ""}
-    <button type="button" class="qbtn" data-sheet="hist" data-g="${esc(g.game_id)}">${icon("chart")} Team history</button></div>`;
+  const hist = past ? "" : `<button type="button" class="qbtn" data-sheet="hist" data-g="${esc(g.game_id)}">${icon("chart")} Team history</button>`;
+  return td || hist ? `<div class="qbtns">${td ? `<button type="button" class="qbtn" data-sheet="td" data-g="${esc(g.game_id)}">TD scorers</button>` : ""}${hist}</div>` : "";
 }
 
 function tdSheet(g, d) {
@@ -956,6 +966,46 @@ function pastCard(c) {
 function pastWeek(w) {
   return `<ul class="pcards">${(w.games || []).map(pastCard).join("")}</ul>`;
 }
+// A past week as the app showed it: its archived week file (nfl_archive.py)
+// drawn with the same full game card, the final beside each prediction.
+// Without an archive - or offline, before it was ever opened - the
+// summary cards from the pick log stand in, and say why.
+const PAST = new Map();
+function weekCalls(w) {
+  return [["Winner picks", w.winner], ["Over/under side", w.total], ["Spread side", w.spread]]
+    .filter(([, r]) => r && r[1]).map(([k, r]) => `${k} ${esc(wl(r))}`).join(" · ");
+}
+function pastDays(payload) {
+  const byDay = new Map();
+  for (const g of payload.games || []) {
+    const k = dayKey(g.kickoff);
+    if (!byDay.has(k)) byDay.set(k, []);
+    byDay.get(k).push(g);
+  }
+  return [...byDay.entries()].map(([day, list]) => `<div class="day"><div class="eyebrow">${esc(day)}</div>
+      <div class="matches">${list.map((g) => gameRow(g, payload)).join("")}</div></div>`).join("");
+}
+async function showPast(body, w) {
+  const head = `<div class="mini pastcalls">${weekCalls(w) || "Not graded yet."}</div>`;
+  if (!w.archive) {
+    body.innerHTML = `${head}<div class="note">This week's full cards were not kept; here are its picks and finals.</div>${pastWeek(w)}`;
+    return;
+  }
+  body.innerHTML = head + DESK.skeleton(2);
+  let payload = PAST.get(w.archive);
+  if (!payload) {
+    try {
+      payload = await load(w.archive.replace(/\.json$/, ""));
+      payload.__past = true;
+      PAST.set(w.archive, payload);
+    } catch (e) {
+      body.innerHTML = `${head}<div class="note">The full cards could not be loaded (${esc(e.message)}); here are its picks and finals.</div>${pastWeek(w)}`;
+      return;
+    }
+  }
+  if (body.getAttribute("data-showing") !== w.archive) return;
+  body.innerHTML = `${head}<div class="days past">${pastDays(payload)}</div>`;
+}
 function pastWeeks(d) {
   const weeks = ((HISTORY && HISTORY.weeks) || []).filter((w) => !(w.season === d.season && w.week === d.week && (w.game_type || "REG") === (d.game_type || "REG")));
   if (!weeks.length) return "";
@@ -963,24 +1013,31 @@ function pastWeeks(d) {
   const chip = (w, i) => `<button type="button" class="wkchip" data-pastwk="${i}" aria-pressed="${i === 0}">${esc(weekName(w))}<span class="num">${esc(wl(w.winner))}</span></button>`;
   return `<div class="card" id="past-weeks"><details class="cardfold" id="past-weeks-fold">
       <summary><div class="cf-head"><h2>${icon("calendar")} Past weeks · ${esc(weeks.length)}</h2>${icon("chevron")}</div>
-        <div class="take">${won[1] ? `Winner picks ${esc(wl(won))} so far. ` : ""}Each week's cards: our pick, the model's score and the final.</div></summary>
+        <div class="take">${won[1] ? `Winner picks ${esc(wl(won))} so far. ` : ""}Each week's full prediction cards as they stood before kickoff, with the finals.</div></summary>
       <div class="cardfold-body"><div class="wkchips" role="group" aria-label="Pick a week">${weeks.map(chip).join("")}</div>
-        <div data-pastbody>${pastWeek(weeks[0])}</div>${scoreMissLine()}</div></details></div>`;
+        <div data-pastbody></div>${scoreMissLine()}</div></details></div>`;
 }
 function wirePastWeeks(el, d) {
   const box = el.querySelector("#past-weeks");
   const go = el.querySelector("[data-gopast]");
   if (go) go.hidden = !box;
   if (!box) return;
+  const weeks = HISTORY.weeks.filter((w) => !(w.season === d.season && w.week === d.week && (w.game_type || "REG") === (d.game_type || "REG")));
+  const body = box.querySelector("[data-pastbody]");
+  const show = (i) => {
+    const w = weeks[i];
+    body.setAttribute("data-showing", w.archive || `summary-${i}`);
+    box.querySelectorAll("[data-pastwk]").forEach((x) => x.setAttribute("aria-pressed", String(Number(x.getAttribute("data-pastwk")) === i)));
+    showPast(body, w);
+  };
+  // Drawn when the card first opens: a week's archive is a large file.
+  const fold = box.querySelector("details");
+  fold.addEventListener("toggle", () => { if (fold.open && !body.hasAttribute("data-showing")) show(0); });
   if (go) go.addEventListener("click", () => {
-    box.querySelector("details").open = true;
+    fold.open = true;
     box.scrollIntoView({ block: "start", behavior: DESK.calm() ? "auto" : "smooth" });
   });
-  const weeks = HISTORY.weeks.filter((w) => !(w.season === d.season && w.week === d.week && (w.game_type || "REG") === (d.game_type || "REG")));
-  box.querySelectorAll("[data-pastwk]").forEach((b) => b.addEventListener("click", () => {
-    box.querySelectorAll("[data-pastwk]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    box.querySelector("[data-pastbody]").innerHTML = pastWeek(weeks[Number(b.getAttribute("data-pastwk"))]);
-  }));
+  box.querySelectorAll("[data-pastwk]").forEach((b) => b.addEventListener("click", () => show(Number(b.getAttribute("data-pastwk")))));
 }
 
 function qbText(qb) {
@@ -2042,11 +2099,8 @@ function gameRow(g, d) {
     if (qb && qb.injury_status) tags.push(`<span class="tag warn">${esc(g[side])} QB ${esc(qb.injury_status)}</span>`);
     if (qb && qb.replaced) tags.push(`<span class="tag warn">${esc(g[side])} backup QB</span>`);
   }
-  // A top player out gets a chip only when the alert lines above do not
-  // already say so.
-  const shown = (g.alerts || []).slice(0, 2);
-  const mvpOut = (g.alerts || []).filter((a) => a.role === "most valuable player" && a.status !== "questionable" && !shown.includes(a));
-  for (const a of mvpOut) tags.push(`<span class="tag bad">${esc(a.team)} top player ${esc(AVAIL_WORD[a.status] || a.status)}</span>`);
+  // A top player out is said by his alert line on the card itself (every
+  // alert now shows there), so he needs no chip as well.
   const injured = (g.home_injuries_total ?? (g.home_injuries || []).length)
     + (g.away_injuries_total ?? (g.away_injuries || []).length);
   tags.push(resultTag(g));
@@ -2108,12 +2162,12 @@ function gameRow(g, d) {
   const kp = keyPlayers(g.away, g.away_players) + keyPlayers(g.home, g.home_players);
   const forms = formDetail(g.away, g.away_form, g.season) + formDetail(g.home, g.home_form, g.season);
   const detail = () => `
+      ${openAllBar()}
       ${pickPanel}
       ${phase(g) === "upcoming" ? DESK.sub("Fair prices · check Stake's price", fairPanel(g)) : ""}
       <div class="panel"><div class="eyebrow">Quarterbacks</div>
         <dl class="kv"><dt>${esc(g.away)}</dt><dd>${qbText(g.away_qb)}</dd><dt>${esc(g.home)}</dt><dd>${qbText(g.home_qb)}</dd></dl></div>
       ${qbAlert}
-      ${(g.alerts || []).length > 2 ? g.alerts.slice(2).map(alertLine).join("") : ""}
       ${DESK.sub(`Injury report · ${injured ? `${injured} listed` : "none listed"} · the pick reads only the quarterback; touchdown chances and yards count who is Out or Doubtful`,
         `<div class="two">${injuryList(g.away, g.away_injuries, g.away_injuries_total)}${injuryList(g.home, g.home_injuries, g.home_injuries_total)}</div>`)}
       ${DESK.sub(`Player news · ${(g.news || []).length} · shown, not applied`, newsList(g.news))}
@@ -2128,6 +2182,7 @@ function gameRow(g, d) {
       ${DESK.sub("Last 5 games", forms && `<div class="two">${forms}</div>`)}
       ${DESK.closer(`${g.away} at ${g.home}`)}`;
   DETAILS.set(g.game_id, detail);
+  CARD_SRC.set(g.game_id, { g, d });
   const cd = ph === "upcoming" ? `<span class="cd" data-cd>${esc(countdown(g.kickoff))}</span>` : "";
 
   return `<details class="match" data-status="${esc(ph)}" data-game="${esc(g.game_id)}" data-kick="${esc(g.kickoff)}"${
@@ -2138,11 +2193,10 @@ function gameRow(g, d) {
       ${bar}
       <div class="pickline">${pickLine}${ph === "final" ? ["total", "spread"].map((k) => sideTag(k === "total" ? "O/U side" : "Spread side", sideResult(g, k))).join("") : ""}</div>
       ${quickFacts(g, d)}
-      ${teamMini(g)}
+      ${d.__past ? "" : teamMini(g)}
       ${tdPeek(g)}
-      ${quickButtons(g)}
-      ${(g.alerts || []).slice(0, 2).map(alertLine).join("")}
-      ${(g.alerts || []).length > 2 ? `<div class="mini">+${g.alerts.length - 2} more in the detail</div>` : ""}
+      ${quickButtons(g, d.__past)}
+      ${(g.alerts || []).map(alertLine).join("")}
     </summary>
     <div class="detail" data-detail>${EAGER ? detail() : ""}</div>
   </details>`;
@@ -2152,12 +2206,32 @@ function gameRow(g, d) {
 // week builds tens of thousands of elements otherwise, most never seen. A
 // test sets window.__YOURNFL_EAGER__ to draw everything at once.
 const DETAILS = new Map();
+const CARD_SRC = new Map();      // game_id -> {g, d}: the game and the week file it came from
 function fillDetail(m) {
   const box = m && m.querySelector(":scope > [data-detail]");
   if (!box || box.childElementCount) return;
   const draw = DETAILS.get(m.getAttribute("data-game"));
   if (draw) box.innerHTML = draw();
+  setFolds(box, OPEN_ALL);
 }
+
+// Every section of an opened game, open at once (the default) or folded to
+// its title, as the owner last chose on this phone.
+let OPEN_ALL = (() => { try { return localStorage.getItem("yournfl-open-all") !== "0"; } catch (e) { return true; } })();
+const openAllBar = () => `<div class="openall"><button type="button" class="linkbtn" data-openall>${
+  OPEN_ALL ? "Fold every section" : "Open every section"}</button></div>`;
+function setFolds(box, open) {
+  if (box) box.querySelectorAll("details.fold").forEach((f) => { f.open = open; });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-openall]");
+  if (!b) return;
+  e.preventDefault();
+  OPEN_ALL = !OPEN_ALL;
+  try { localStorage.setItem("yournfl-open-all", OPEN_ALL ? "1" : "0"); } catch (err) { /* private mode */ }
+  document.querySelectorAll("details.match[open] > [data-detail]").forEach((box) => setFolds(box, OPEN_ALL));
+  document.querySelectorAll("[data-openall]").forEach((x) => { x.textContent = OPEN_ALL ? "Fold every section" : "Open every section"; });
+});
 
 // Regular-season weeks 17-18 only (caveats.rest, from the engine): teams may
 // rest starters and nothing the model reads can see it. Said once above each
@@ -2302,9 +2376,9 @@ function wireMatches(el) {
     if (q) {
       e.preventDefault();
       e.stopPropagation();
-      const g = WEEK && (WEEK.games || []).find((x) => x.game_id === q.getAttribute("data-g"));
-      if (!g) return;
-      if (q.getAttribute("data-sheet") === "td") tdSheet(g, WEEK); else historySheet(g);
+      const src = CARD_SRC.get(q.getAttribute("data-g"));
+      if (!src) return;
+      if (q.getAttribute("data-sheet") === "td") tdSheet(src.g, src.d); else historySheet(src.g);
       return;
     }
     const t = e.target.closest("[data-jump],[data-closegame]");
@@ -2444,13 +2518,12 @@ const BOOT = {
     const predicted = games.filter((g) => g.pick).length;
     const count = (s) => games.filter((g) => phase(g) === s).length;
     const finals = count("final"), live = count("started"), upcoming = count("upcoming");
-    // Finished games leave their day for one folded card under the slate
-    // (H1-04): the week opens on what can still be bet. The Final filter
-    // opens that card.
-    const open = games.filter((g) => phase(g) !== "final");
+    // Every game keeps its full card in its day, finished ones too: the
+    // owner wants the complete prediction beside the result, not a summary
+    // (this replaces H1-04's fold). The filter narrows to one state.
     const done = games.filter((g) => phase(g) === "final");
     const byDay = new Map();
-    for (const g of open) {
+    for (const g of games) {
       const k = dayKey(g.kickoff);
       if (!byDay.has(k)) byDay.set(k, []);
       byDay.get(k).push(g);
@@ -2461,10 +2534,7 @@ const BOOT = {
     const right = done.filter((g) => g.pick && g.score && g.score.home !== g.score.away
       && ((g.score.home > g.score.away ? g.home : g.away) === g.pick)).length;
     const graded = done.filter((g) => g.pick && g.score && g.score.home !== g.score.away).length;
-    const results = done.length ? `<div class="card results" id="week-results"><details class="cardfold" id="week-results-fold">
-        <summary><div class="cf-head"><h2>Results so far · ${esc(done.length)}</h2>${icon("chevron")}</div>
-          <div class="take">${graded ? `${esc(right)} of ${esc(graded)} picks right` : "No pick graded yet"}. Tap to see each game.</div></summary>
-        <div class="cardfold-body"><div class="matches">${done.map((g) => gameRow(g, d)).join("")}</div></div></details></div>` : "";
+    const results = done.length ? `${graded ? `${esc(right)} of ${esc(graded)} picks right so far` : "no pick graded yet"}` : "";
     // A filter only when the week has games in more than one state.
     const states = [["all", "All", games.length], ["upcoming", "Upcoming", upcoming],
       ["started", "Kicked off", live], ["final", "Final", finals]].filter(([k, , n]) => k === "all" || n);
@@ -2479,7 +2549,7 @@ const BOOT = {
       <div class="hero">
         <div class="eyebrow">${esc(d.season)} season</div>
         <h1>${esc(d.label)}</h1>
-        <div class="facts">${[`${games.length} games`, `${predicted} picks`, finals ? `${finals} final` : "",
+        <div class="facts">${[`${games.length} games`, `${predicted} picks`, finals ? `${finals} final` : "", results,
           d.data_through ? `results to ${esc(shortDate(d.data_through))}` : "",
           (d.byes || []).length ? `Bye: ${d.byes.map(esc).join(", ")}` : ""].filter(Boolean).join(" · ")}</div>
         <div class="nextko" data-next>${nextKick(games)}</div>
@@ -2489,24 +2559,17 @@ const BOOT = {
       ${fold(d.caveats && d.caveats.model)}
       ${restNote(d)}
       ${seg}
-      ${open.length ? `<div class="days" id="week-days">${days}</div>` : games.length ? "" : `<div class="empty">No games this week.</div>`}
-      ${results}
+      ${games.length ? `<div class="days" id="week-days">${days}</div>` : `<div class="empty">No games this week.</div>`}
       ${pastWeeks(d)}
       ${upsetCard(games, d)}
       <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the week.</b>
         ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
         <div class="fold-body">${legend(d.tiers)}${notes}</div></details>`;
-    const daysEl = el.querySelector("#week-days"), resCard = el.querySelector("#week-results");
     el.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
       const k = b.getAttribute("data-filter");
       el.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      if (daysEl) daysEl.hidden = k === "final";
-      if (resCard) {
-        resCard.hidden = k === "upcoming" || k === "started";
-        if (k === "final") resCard.querySelector("details").open = true;
-      }
-      el.querySelectorAll("#week-days details.match").forEach((m) => { m.hidden = k !== "all" && k !== "final" && m.getAttribute("data-status") !== k; });
-      el.querySelectorAll("[data-day]").forEach((day) => {
+      el.querySelectorAll("#week-days details.match").forEach((m) => { m.hidden = k !== "all" && m.getAttribute("data-status") !== k; });
+      el.querySelectorAll("#week-days [data-day]").forEach((day) => {
         day.hidden = ![...day.querySelectorAll("details.match")].some((m) => !m.hidden);
       });
     }));

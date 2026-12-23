@@ -22,6 +22,7 @@ deployed but files.
 | `names.json` | `engine/build_app_data.py` | id to display name, for the search box |
 | `performance.json` | `engine/build_app_data.py` | track record, the three strategies, AUC and ROI by year |
 | `constants.json` | `engine/build_app_data.py` | the league baselines and weights `matchup.js` needs |
+| `cards/<date>-<event>.json`, `cards/index.json` | `engine/card_archive.py` (called by `predict_card.py`) | each earlier card's full `card.json` as it stood before the first bout, drawn by the Card tab's **Past cards** with the same bout card and each pick's result from `performance.json` |
 
 `build_app_data.py` runs in seconds and needs only the dataset. `card.json` is
 written at the end of a full `predict_card.py` run, because it needs the
@@ -29,7 +30,11 @@ trained model.
 
     python3 engine/build_app_data.py
 
-CI refreshes the first four on every sync.
+CI refreshes the first four on every sync. The past cards were backfilled from
+git history once (`python3 engine/card_archive.py --backfill`); after that,
+`predict_card.py` archives the card on file before another event replaces it.
+An opened bout opens every section at once, with one switch to fold them all,
+remembered per phone.
 
 ## Why matchup.js is not trusted
 
