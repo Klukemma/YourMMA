@@ -1620,9 +1620,9 @@ function stakeResult(oddsText, stakeText, bin = null) {
 // map does not ship or has no numbers for the kind.
 function linkedChance(t, s) {
   const L = s && s.links;
-  const c = L && L.ships && t && t.built && t.chance != null ? (L.coefficients || {})[t.kind] : null;
+  const c = L && L.ships && L.clip && t && t.built && t.chance != null ? (L.coefficients || {})[t.kind] : null;
   if (!c) return null;
-  const [lo, hi] = L.clip || [0.001, 0.999];
+  const [lo, hi] = L.clip;
   const clip = (p) => Math.min(Math.max(p, lo), hi);
   const legs = t.legs || [];
   const tds = legs.filter((l) => String(l.key).startsWith("TD:"));
