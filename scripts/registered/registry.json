@@ -2867,6 +2867,23 @@
   },
   {
    "sport": "UFC",
+   "test": "finish_split_test",
+   "arm": "estimator minus model, 2021-2024",
+   "kind": "UFC KO vs submission log loss",
+   "n": 858,
+   "effect": -0.0338010449034749,
+   "lo": -0.04944321766891492,
+   "hi": -0.018158872138034885,
+   "alpha": 0.05,
+   "se": 0.007980846977515922,
+   "mde": 0.022359022920230166,
+   "better": "lower",
+   "verdict": "PASS",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
    "test": "stacked_blend",
    "arm": "all_years.arms.stack",
    "kind": "UFC win log loss, blend",
@@ -3572,6 +3589,72 @@
   },
   {
    "sport": "NFL",
+   "test": "returning_test",
+   "arm": "T",
+   "kind": "NFL touchdown log loss",
+   "n": 84728,
+   "effect": -4.131148498686768e-05,
+   "lo": -0.0001672771842833471,
+   "hi": 8.465421430961173e-05,
+   "alpha": 0.01666574879122673,
+   "se": 5.2617251168120056e-05,
+   "mde": 0.0001702494951318085,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "R"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "returning_test",
+   "arm": "R",
+   "kind": "NFL rushing yards MAE",
+   "n": 25390,
+   "effect": -0.024694761649242496,
+   "lo": -0.04463271182437261,
+   "hi": -0.004756811474112381,
+   "alpha": 0.01666574879122673,
+   "se": 0.008328299989611576,
+   "mde": 0.0269472242859523,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "R"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "returning_test",
+   "arm": "C",
+   "kind": "NFL receiving yards MAE",
+   "n": 53463,
+   "effect": -0.0035821418175990185,
+   "lo": -0.009695550716784638,
+   "hi": 0.0025312670815866006,
+   "alpha": 0.01666574879122673,
+   "se": 0.0025536378025002586,
+   "mde": 0.008262604696624314,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "R"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "wind_pass_yards_test",
    "arm": "wind, 2016-2025",
    "kind": "NFL passing yards MAE",
@@ -3621,12 +3704,12 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL receiving yards MAE": {
-   "arms": 1,
+   "arms": 2,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL rushing yards MAE": {
-   "arms": 1,
+   "arms": 2,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },
@@ -3641,9 +3724,9 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL touchdown log loss": {
-   "arms": 5,
-   "yardstick": 0.00034942519187328836,
-   "not_cleared": 2,
+   "arms": 6,
+   "yardstick": 0.0002971950118069193,
+   "not_cleared": 3,
    "could_not_see_the_yardstick": 0,
    "those": []
   },
@@ -3653,6 +3736,11 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL vacated usage R loss": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "UFC KO vs submission log loss": {
    "arms": 1,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"

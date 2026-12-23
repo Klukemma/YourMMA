@@ -33,7 +33,8 @@ YARDSTICK_Q = 0.75
 SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_year")
 MIN_KIND = 3
 # (result file stem, arms) of the props tests on experiments/props_design.py.
-PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"])]
+PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
+               ("returning_test", ["T", "R", "C"])]
 
 
 def _z(alpha):
@@ -64,6 +65,22 @@ def _ufc_rows(test, data):
     return out
 
 
+def _ufc_listed(test, data):
+    """A UFC result that lists its own deciding arms under "registry" (the
+    D1 tests: {arm, kind, n, effect, lo, hi, alpha, se, better}), or the
+    KO/submission split test (D1-12), whose result has one difference."""
+    if isinstance(data.get("registry"), list):
+        return [dict(sport="UFC", test=test, mde=(pc.mde(a["se"], a["alpha"]) if a.get("se") else None), **a)
+                for a in data["registry"]]
+    if test == "finish_split_test":
+        se = max(data["se_fight"], data["se_event"])
+        return [{"sport": "UFC", "test": test, "arm": "estimator minus model, 2021-2024",
+                 "kind": "UFC KO vs submission log loss", "n": data["fights"], "effect": data["mean_d"],
+                 "lo": data["lo"], "hi": data["hi"], "alpha": 0.05, "se": se, "mde": pc.mde(se, 0.05),
+                 "better": "lower"}]
+    return []
+
+
 def _nfl_clustered(test, data, parts, kind_of):
     z = data["z"]
     alpha = 2 * (1 - NormalDist().cdf(z))
@@ -84,7 +101,7 @@ def rows():
         f = UFC / f"{name}.json"
         if f.exists():
             data = json.loads(f.read_text())
-            got = _ufc_rows(name, data)
+            got = _ufc_rows(name, data) + _ufc_listed(name, data)
             for r in got:
                 r["verdict"] = data.get("verdict")
             out += got
