@@ -1,0 +1,231 @@
+{
+ "checks": {
+  "kickoff_sources_disagree": {
+   "checked": 1523,
+   "flagged": 2,
+   "hits": {
+    "checked": 802,
+    "flagged": 2,
+    "share": 0.0024937655860349127
+   },
+   "misses": {
+    "checked": 721,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "not_checked": 0,
+   "what": "the kickoff sources gave different times for the match"
+  },
+  "result_corrected": {
+   "checked": 1523,
+   "flagged": 0,
+   "hits": {
+    "checked": 802,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "misses": {
+    "checked": 721,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "not_checked": 0,
+   "what": "the result the pick was graded on was later corrected"
+  },
+  "result_provisional": {
+   "checked": 1523,
+   "flagged": 3,
+   "hits": {
+    "checked": 802,
+    "flagged": 2,
+    "share": 0.0024937655860349127
+   },
+   "misses": {
+    "checked": 721,
+    "flagged": 1,
+    "share": 0.0013869625520110957
+   },
+   "not_checked": 0,
+   "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
+  }
+ },
+ "flagged_picks": [
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-22T21:45:41Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[E2-20261222-mansfield-leytonorient].final"
+    }
+   ],
+   "id": "E2-20261222-mansfield-leytonorient",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "kickoff_sources_disagree",
+     "logged_kickoff": "2026-11-07T18:00:00Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[F1-20261107-auxerre-parisfc].kickoff_sources",
+     "times": {
+      "ESPN": "2026-11-07T18:00:00Z",
+      "fixturedownload.com": "2026-11-07T16:15:00Z",
+      "football-data.co.uk": "2026-11-07T18:00:00Z"
+     }
+    }
+   ],
+   "id": "F1-20261107-auxerre-parisfc",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "kickoff_sources_disagree",
+     "logged_kickoff": "2026-11-07T20:05:00Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[F1-20261107-parissg-troyes].kickoff_sources",
+     "times": {
+      "ESPN": "2026-11-07T20:05:00Z",
+      "fixturedownload.com": "2026-11-07T19:45:00Z",
+      "football-data.co.uk": "2026-11-07T20:05:00Z"
+     }
+    }
+   ],
+   "id": "F1-20261107-parissg-troyes",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-22T21:45:59Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261222-spbraga-academicoviseu].final"
+    }
+   ],
+   "id": "P1-20261222-spbraga-academicoviseu",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN + fixturedownload.com",
+     "seen_at": "2026-12-23T14:59:36Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261222-splisbon-estoril].final"
+    }
+   ],
+   "id": "P1-20261222-splisbon-estoril",
+   "missed": false
+  }
+ ],
+ "graded": 1523,
+ "log": "soccer/data/prediction_history.json (with its monthly archive)",
+ "misses": 721,
+ "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
+ "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
+ "sport": "soccer",
+ "through": "2026-12-22T20:45:00Z",
+ "worst": [
+  {
+   "flags": [],
+   "id": "SP1-20261128-realmadrid-alaves",
+   "kickoff": "2026-11-28T20:00:00Z",
+   "league": "SP1",
+   "loss": 3.209079,
+   "pick": "H",
+   "pick_prob": 0.8750962964379618,
+   "result": "A"
+  },
+  {
+   "flags": [],
+   "id": "N1-20261205-willemii-feyenoord",
+   "kickoff": "2026-12-05T15:30:00Z",
+   "league": "N1",
+   "loss": 2.75552,
+   "pick": "A",
+   "pick_prob": 0.8258431278862873,
+   "result": "H"
+  },
+  {
+   "flags": [],
+   "id": "N1-20261121-feyenoord-excelsior",
+   "kickoff": "2026-11-21T17:45:00Z",
+   "league": "N1",
+   "loss": 2.688132,
+   "pick": "H",
+   "pick_prob": 0.8188608522318527,
+   "result": "A"
+  },
+  {
+   "flags": [],
+   "id": "BRA-20261203-flamengorj-chapecoensesc",
+   "kickoff": "2026-12-03T00:30:00Z",
+   "league": "BRA",
+   "loss": 2.669084,
+   "pick": "H",
+   "pick_prob": 0.8960865230931181,
+   "result": "D"
+  },
+  {
+   "flags": [],
+   "id": "D1-20261120-bayernmunich-fckoln",
+   "kickoff": "2026-11-20T19:30:00Z",
+   "league": "D1",
+   "loss": 2.594596,
+   "pick": "H",
+   "pick_prob": 0.8814561644800545,
+   "result": "D"
+  },
+  {
+   "flags": [],
+   "id": "SWE-20261129-vasterassk-hammarby",
+   "kickoff": "2026-11-29T14:00:00Z",
+   "league": "SWE",
+   "loss": 2.351601,
+   "pick": "A",
+   "pick_prob": 0.7473412577292765,
+   "result": "H"
+  },
+  {
+   "flags": [],
+   "id": "F1-20261205-lens-lehavre",
+   "kickoff": "2026-12-05T19:45:00Z",
+   "league": "F1",
+   "loss": 2.344582,
+   "pick": "H",
+   "pick_prob": 0.7478331098556862,
+   "result": "A"
+  },
+  {
+   "flags": [],
+   "id": "I1-20261205-napoli-lecce",
+   "kickoff": "2026-12-05T19:45:00Z",
+   "league": "I1",
+   "loss": 2.330671,
+   "pick": "H",
+   "pick_prob": 0.7403292223600554,
+   "result": "A"
+  },
+  {
+   "flags": [],
+   "id": "ROU-20261121-dinamobucuresti-petrolul",
+   "kickoff": "2026-11-21T18:30:00Z",
+   "league": "ROU",
+   "loss": 2.225734,
+   "pick": "H",
+   "pick_prob": 0.7121683716064259,
+   "result": "A"
+  },
+  {
+   "flags": [],
+   "id": "E0-20261205-bournemouth-hull",
+   "kickoff": "2026-12-05T15:00:00Z",
+   "league": "E0",
+   "loss": 2.208059,
+   "pick": "H",
+   "pick_prob": 0.7133207660541964,
+   "result": "A"
+  }
+ ]
+}
