@@ -168,6 +168,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
   game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
   no test; the chance is unchanged.
+- **A change of starting quarterback (B1-15)** (`nfl/engine/experiments/qb_change_test.py`,
+  registered and run once on 2026-12-23; family of three). Who gets the ball when the starter
+  changes: the change by position, the new starter's rating against the passers the player had,
+  and how much the new starter runs. None passed: touchdowns worse (+0.00016), rushing mixed,
+  receiving -0.009 yards with its interval just reaching 0. Nothing shipped.
 - **The opponent's defenders out (A1-13)** (`nfl/engine/experiments/opp_defense_test.py`,
   registered and run once on 2026-12-23; family of three). How much of the opposing defence's
   usual playing time is listed Out or Doubtful, backs and front seven apart. All three arms were

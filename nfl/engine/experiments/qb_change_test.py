@@ -77,6 +77,23 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in qb_change_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered 08ff64a, 2026-12-23 (sha256 1d8ae0d2badb...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (qb_change_test.json). The three baselines
+    equalled the shipped models on every row (gap 0.0). 841 of 7,038
+    team-games (11.9%) had a change of starter.
+  * NONE PASSES:
+      T  touchdowns  log loss +0.000161 (SE 0.000071, bound +0.000332);
+                     worse in every period. FAIL.
+      R  rushing     MAE -0.003 yards (SE 0.0055, bound +0.0096); 2014-19
+                     +0.003, 2026 +0.021. FAIL.
+      C  receiving   MAE -0.009 yards (SE 0.0040, bound +0.0002); every
+                     period below 0 but the pooled bound is not. FAIL.
+    VERDICT: nothing ships. Receiving came closest (tight ends after a
+    change -0.056 yards, 1,495 rows); with the plan's underpowered
+    receiving arm (it could see 0.013 yards) this fail is not evidence of
+    no effect there.
+
     python nfl/engine/experiments/qb_change_test.py [--dry-run | --register]
 """
 
