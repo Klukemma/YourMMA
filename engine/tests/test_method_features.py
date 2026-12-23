@@ -160,7 +160,18 @@ def test_the_new_blocks_are_held_out_of_the_winner_model():
 def test_the_method_models_are_given_everything():
     src = _source()
     assert "feature_cols = SPEC_FEATURES + bespoke_features + METHOD_ONLY_FEATURES" in src
-    assert "feature_cols_winner = SPEC_FEATURES + bespoke_features" in src
+    assert ("feature_cols_winner = [c for c in SPEC_FEATURES + bespoke_features\n"
+            "                       if c not in WINNER_REMOVED]") in src
+
+
+def test_the_style_table_leaves_only_the_winner_model():
+    """D1-16: the removal its registered test allowed, and nothing more."""
+    src = _source()
+    assert "WINNER_REMOVED = ('archetype_matchup', 'archetype_clash')" in src
+    import json
+    result = json.loads((ENGINE / "experiments" / "hand_typed_test.json").read_text())
+    assert result["remove"] == ["archetype_clash", "archetype_matchup"]
+    assert "'archetype_matchup'," in src and "'prime_wc'" not in src.split("WINNER_REMOVED")[1][:80]
 
 
 def test_the_differences_stay_in_the_winner_model():
