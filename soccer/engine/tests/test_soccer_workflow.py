@@ -203,3 +203,21 @@ def test_tuesday_and_friday_afternoons_run_hourly_for_the_priced_picks():
                  "63 closed at 00:00 UK on their own match day", "No slot can price them",
                  "For 65 of them a run did start", "the midnight close stays", "about 67 Actions minutes"):
         assert said in flat, said
+
+
+def test_the_history_mode_runs_only_its_own_free_script_and_its_files_are_committed():
+    """sync-history: ESPN's past results (espn_history.py) - no Odds API key,
+    no other script - into soccer/data/espn_history/, under the commit's
+    soccer/data/."""
+    soccer = (WF / "soccer.yml").read_text()
+    assert "options: [predict, sync, probe, probe-leagues, sync-history]" in soccer
+    branch = soccer.split('elif [ "$MODE" = "sync-history" ]; then')[1].split("else")[0]
+    assert branch.strip() == 'python soccer/engine/espn_history.py --only "$COMPETITIONS" 2>&1 | tee soccer.log'
+    assert "COMPETITIONS: ${{ inputs.competitions }}" in soccer
+    # the Odds API key reaches the run only when it was dispatched with the
+    # paid comp_odds (predict), and the history script never reads it
+    keys = [ln.strip() for ln in soccer.splitlines() if "ODDS_API_KEY" in ln and not ln.strip().startswith("#")]
+    assert keys == ["ODDS_API_KEY: ${{ inputs.comp_odds && secrets.ODDS_API_KEY || '' }}"]
+    assert "ODDS" not in (WF.parents[1] / "soccer" / "engine" / "espn_history.py").read_text()
+    import espn_history as eh
+    assert str(eh.OUT).endswith("soccer/data/espn_history")

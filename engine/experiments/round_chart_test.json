@@ -1,0 +1,76 @@
+{
+ "generated": "2026-12-23T10:53:31Z",
+ "bouts": 5427,
+ "events": 459,
+ "rps_proposed": 0.21899007742842996,
+ "rps_pooled": 0.2291384224724859,
+ "mean_d": -0.010148345044055882,
+ "lo": -0.013136143800046969,
+ "hi": -0.007052111449586258,
+ "pass": true,
+ "by_year": {
+  "2016": -0.013838345568574885,
+  "2017": -0.001795533855305769,
+  "2018": -0.009670047562460399,
+  "2019": -0.017039112426812244,
+  "2020": -0.006047239900495949,
+  "2021": -0.006358099385177513,
+  "2022": -0.009987346848038817,
+  "2023": -0.009045696530845478,
+  "2024": -0.014811012268255448,
+  "2025": -0.01761963250257232,
+  "2026": -0.004381988431295856
+ },
+ "by_k": {
+  "3": {
+   "bouts": 4898,
+   "mean_d": -0.00946696978930128
+  },
+  "5": {
+   "bouts": 529,
+   "mean_d": -0.016457184359345185
+  }
+ },
+ "finish_bar": {
+  "log_loss": 0.7179833749378746,
+  "pooled_log_loss": 0.6953398246516401,
+  "mean_f": 0.5042103963053541,
+  "finished": 0.5054357840427492
+ },
+ "simulator": {
+  "bouts": 4294,
+  "rps_simulator": 0.21470210327588882,
+  "rps_proposed": 0.2161490709965168,
+  "rps_pooled": 0.22758050358922607,
+  "proposed_minus_simulator": 0.0014469677206279926,
+  "lo": -0.0008123738221869584,
+  "hi": 0.0037358883737723535,
+  "finish_share_simulated": 0.5213285980437821,
+  "finish_share_actual": 0.49534233814625056
+ },
+ "registry": [
+  {
+   "arm": "proposed minus pooled",
+   "kind": "UFC round chart RPS",
+   "n": 5427,
+   "effect": -0.010148345044055882,
+   "lo": -0.013136143800046969,
+   "hi": -0.007052111449586258,
+   "alpha": 0.05,
+   "se": 0.0015520775765424037,
+   "better": "lower"
+  }
+ ],
+ "verdict": "PASS",
+ "seconds": 664.4,
+ "plan_sha256": "c50df6b736a68aa7c5559af0a48d66122d5ab64b927caa49900e2c1a4cceda62",
+ "plan_registered_at": "2026-12-23T02:04:16Z",
+ "inputs": {
+  "archive": "e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66",
+  "method_odds": "e51e0ce8042e0166f814f6a42cdb592b41dba1b756bd73bd7ebbca84d4a61a47",
+  "finish_distil": "0c6f8e3c26615704856c266f104c47bd07415882093cbbdfef84af8eae66cd26",
+  "method_calibration": "b23b5bfd0b6551540efc95ab6807ffc32c9de82dc9aed9d4f48f1334af80d495",
+  "feature_frame": "0e65aceb53323a5f1508c2c6ea27cb62e86cd933efedb7734a1f3a299eb46e77"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file scored any chart\nagainst how a fight ended.\n\n  The question. A bout's view leads with \"finish or distance\" (the finish\n  bar: predict_card's distilled finish student, calibrated). Beside it, a\n  round-by-round chart comes from the 20,000-run simulator, which finishes\n  55% of fights where the sport finishes 47% (fight_report.py). Two numbers\n  for one thing that disagree mislead. The proposed chart: P(distance) =\n  1 - the finish bar, and the finish chance split across rounds by a small\n  walk-forward model per scheduled length. It agrees with the bar by\n  construction. Is it a better chart?\n\n  The comparator. The approval asks for the simulator's chart replayed\n  point in time, else pooled round shares, saying so. The simulator cannot\n  be replayed point in time: its league rates, judge noise and finish\n  hazards were fitted on the whole archive (simulate.py), so a replay reads\n  the results it is scored on. The PRIMARY comparator is therefore the\n  POOLED chart: for a k-round bout in year Y, the shares of {round 1, ...,\n  round k, distance} among k-round bouts before Y. The simulator's chart\n  (point-in-time rates, whole-archive constants, so flattered) is reported\n  beside it and is never a reason to pass.\n\n  The fights. Archive bouts (feature_frame's frame, valid rows with a\n  three-way method: KO/TKO, submission, decision) dated 2016-01-01 on,\n  scheduled for 3 or 5 rounds (total_rounds), the outcome: finished in\n  round r (finish_round, 1 <= r <= k) or the distance (a decision). A\n  finish whose round is outside 1..k gives no row.\n\n  The proposed chart, walk-forward by year Y (2016 on), every piece fitted\n  on bouts dated before 1 January Y, as predict_card builds it:\n    1. the three-class rows before Y in date order, the first 90% the fit\n       window and the last 10% the calibration window; a StandardScaler on\n       the fit window's feature matrix (feature_frame's feature_cols).\n    2. the student: finish_distil.fit on the fit window's scaled rows, its\n       targets the market's P(finish) from data/method_odds.csv\n       (finish_distil.load_targets, the fight keyed by both names and the\n       date, as predict_card keys it). No outcome is read.\n    3. the calibrator: method_calibration.fit_calibrator of the student on\n       the calibration window against whether each fight was finished.\n    4. f = the calibrator applied to the student, for each bout of Y:\n       the finish bar's replay. (predict_card's cage-control step, which\n       lowers P(finish) for grinders afterwards, is not replayed: stated\n       here, the same for the proposed chart's every year.)\n    5. the split: per k in (3, 5), a multinomial logistic regression\n       (sklearn, C 1.0, lbfgs) of the finishing round on logit(s), s the\n       student's raw prediction (which never saw an outcome), fitted on the\n       finished k-round bouts before Y. Fewer than 30 such bouts, or a round\n       with none: that year's k uses the pooled finish-round shares.\n    chart = (f x P(round 1 | finish), ..., f x P(round k | finish), 1 - f).\n\n  The measure. The ranked probability score over the k + 1 ordered\n  outcomes: RPS = sum over j = 1..k of (cumulative forecast to j -\n  cumulative outcome to j) squared, divided by k. Per bout d = RPS of the\n  proposed chart minus RPS of the pooled chart. The mean of d over the\n  bouts, its interval the event bootstrap (model_compare.bootstrap_interval,\n  4,000 draws, seed 0, alpha 0.05; an event is its name and date).\n\n  The rule. PASS only if the upper end is below 0.\n    PASS  the card's round chart becomes the proposed chart (beside the\n          finish bar, with its distance share), and the simulation panel\n          keeps its own method split and drops its round chart.\n    FAIL  nothing changes; the result is recorded.\n  In either case the simulation caveat's numbers (its finish share against\n  the sport's) are read from this result's secondary numbers instead of\n  being typed: the caveat itself stays.\n\n  Secondary, reported and never a reason to pass: the simulator's chart on\n  the bouts it can simulate (both corners with fight_report's minimum prior\n  bouts and at most half the rates assumed; 2,000 runs each, seed the\n  bout's index), with the proposed and pooled charts on the same bouts, and\n  the simulator's finish share against the real one there; d by year and by\n  k; the finish bar's own log loss and the pooled finish share's.\n\n  Smallest detectable effect (G1-03: --dry-run makes the proposed and the\n  pooled charts on the judged bouts and scores neither. scripts/\n  power_check.py's predicted_se is for log loss, not RPS; so the dry run\n  predicts the RPS difference's standard error the same way: draws of the\n  outcome from the proposed chart itself (the outcome chance - no market\n  prices rounds), 200 draws, events as clusters):\n    0.00381 RPS per bout (predicted SE 0.00136) on 5,427 bouts in 459\n    events. For scale, the mean |proposed - pooled| P(distance) is 0.118.\n    The simulator secondary runs on the bouts it can simulate (about two\n    in three, 2,000 runs each, about 0.12 s a bout).\n  No past effect of the kind \"UFC round chart RPS\" exists in scripts/\n  registered/registry.json: no yardstick.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into round_chart_test_plan.sha256 at\n  registration, and main() refuses to run if any has moved.\n\n"
+}

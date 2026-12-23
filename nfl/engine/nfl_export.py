@@ -27,6 +27,7 @@ import nfl_data as nd
 import nfl_odds as no
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
+import nfl_sgp_links as sgp_links
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as soccer's)
@@ -146,16 +147,21 @@ def caveats(backtest, td=None, props=None, week=None, game_type=None):
         out["td"] = (
             f"Chance of a rushing or receiving touchdown, if he plays - from his recent carries, "
             f"targets and snaps, his team's expected points from the betting line, how his coach "
-            f"shares out touchdowns near the goal line against this defence, and the carries and "
-            f"targets of teammates listed Out or Doubtful. In {period} "
+            f"shares out touchdowns near the goal line against this defence, the carries and "
+            f"targets of teammates listed Out or Doubtful, his last game, and for a player new to "
+            f"the league where he was drafted. In {period} "
             f"each team's most likely scorer scored {pct(top['hit_rate'])} of the time "
             f"(the model said {pct(top['mean_prob'])}). Measured, and shown, not applied.")
         groups = td.get("by_usage") or {}
-        hidden = [k for k, ok in (groups.get("ships") or {}).items() if not ok]
+        held = groups.get("held") or {}
+        hidden = [k for k, ok in (groups.get("ships") or {}).items() if not ok or k in held]
         dev = "-".join(str(y) for y in (td.get("periods") or {}).get("dev", ("", "")))
         if hidden:
             said = []
             for name in hidden:
+                if name in held:     # measured well enough, kept blank for another reason
+                    said.append(("no NFL game" if name == "no history" else name) + f": {held[name]}")
+                    continue
                 # The period where the group missed most is the one that keeps it off.
                 measured = [(k, r) for k, r in ((k, (groups.get(k) or {}).get(name)) for k in (dev, period))
                             if r and r.get("ratio") is not None]
@@ -371,7 +377,47 @@ TEAM_SPLIT = nd.NFL / "engine" / "experiments" / "team_split_test.json"
 SPLIT_KINDS = (("total", "totals"), ("winner", "winners"), ("spread", "the spread"))
 CARD_KEYS = ("game_id", "kickoff", "away", "home", "game_type", "pick", "pick_prob", "tier",
              "market_spread", "market_total", "model_spread", "model_total", "final", "correct",
-             "spread_correct", "total_correct", "spread_pick", "total_pick")
+             "spread_correct", "total_correct", "spread_pick", "total_pick", "model_prob", "market_prob")
+
+
+def market_side(p):
+    """The market's own pick as logged before kickoff: the side its no-vig
+    chance (market_prob, the home team's) favoured, that chance, and - once
+    final - whether that side won (None on a tie, a coin-flip price or no
+    price). The owner's comparison of our picks with the market's."""
+    mp = p.get("market_prob")
+    if mp is None or mp == 0.5:
+        return {"market_pick": None, "market_pick_prob": None, "market_correct": None}
+    side = "home" if mp > 0.5 else "away"
+    f = p.get("final") or {}
+    won = None
+    if f.get("home") is not None and f.get("away") is not None and f["home"] != f["away"]:
+        won = (f["home"] > f["away"]) == (side == "home")
+    return {"market_pick": p.get(side), "market_pick_prob": mp if side == "home" else 1 - mp, "market_correct": won}
+
+
+def model_side(p):
+    """The model alone's pick (model_prob, the home team's chance before the
+    market blend) and, once final, whether it won (None on a tie or 0.5)."""
+    mp = p.get("model_prob")
+    if mp is None or mp == 0.5:
+        return {"model_pick": None, "model_correct": None}
+    side = "home" if mp > 0.5 else "away"
+    f = p.get("final") or {}
+    won = None
+    if f.get("home") is not None and f.get("away") is not None and f["home"] != f["away"]:
+        won = (f["home"] > f["away"]) == (side == "home")
+    return {"model_pick": p.get(side), "model_correct": won}
+
+
+def score_off(p):
+    """How far the model's score was from the final, in points: the total
+    and the home margin. None until final or without the model's score."""
+    f = p.get("final") or {}
+    if p.get("model_total") is None or p.get("model_spread") is None or f.get("home") is None or f.get("away") is None:
+        return None
+    return {"total": abs(p["model_total"] - (f["home"] + f["away"])),
+            "margin": abs(p["model_spread"] - (f["home"] - f["away"]))}
 
 
 def model_score(spread, total):
@@ -393,14 +439,31 @@ def past_cards(log):
         w = weeks.setdefault(key, {"season": key[0], "week": key[1], "game_type": key[2], "games": []})
         card = {k: p.get(k) for k in CARD_KEYS}
         card["model_score"] = model_score(p.get("model_spread"), p.get("model_total"))
+        card.update(market_side(p))
+        card.update(model_side(p))
+        card["score_off"] = score_off(p)
         w["games"].append(card)
     out = []
     for key in sorted(weeks, reverse=True):
         w = weeks[key]
         w["games"].sort(key=lambda g: (str(g.get("kickoff") or ""), g["game_id"]))
-        for kind, field in (("winner", "correct"), ("total", "total_correct"), ("spread", "spread_correct")):
+        for kind, field in (("winner", "correct"), ("total", "total_correct"), ("spread", "spread_correct"),
+                            ("market_winner", "market_correct")):
             done = [g for g in w["games"] if g.get(field) is not None]
             w[kind] = [sum(1 for g in done if g[field]), len(done)]
+        # Our pick against the market's favourite: how often they were the
+        # same side; and where the model alone and the market differed, who
+        # was right.
+        both = [g for g in w["games"] if g.get("pick") and g.get("market_pick")]
+        w["same_as_market"] = [sum(1 for g in both if g["pick"] == g["market_pick"]), len(both)]
+        split_games = [g for g in w["games"] if g.get("model_pick") and g.get("market_pick") and g["model_pick"] != g["market_pick"]]
+        graded = [g for g in split_games if g.get("model_correct") is not None and g.get("market_correct") is not None]
+        w["model_vs_market"] = {"games": len(split_games), "graded": len(graded),
+                                "model_right": sum(1 for g in graded if g["model_correct"]),
+                                "market_right": sum(1 for g in graded if g["market_correct"])}
+        off = [g["score_off"] for g in w["games"] if g.get("score_off")]
+        w["score_off"] = ({"games": len(off), "total": sum(o["total"] for o in off) / len(off),
+                           "margin": sum(o["margin"] for o in off) / len(off)} if off else None)
         out.append(w)
     return out
 
@@ -416,7 +479,7 @@ def team_records(log, split=None):
     def rec(code):
         code = nd.FRANCHISE.get(code, code)
         return teams.setdefault(code, {"live": {"winner": [0, 0], "total": [0, 0], "spread": [0, 0],
-                                                "over_under_push": [0, 0, 0]}})
+                                                "market_winner": [0, 0], "over_under_push": [0, 0, 0]}})
     for p in log.get("picks", {}).values():
         if p.get("void") or not p.get("final"):
             continue
@@ -426,6 +489,11 @@ def team_records(log, split=None):
                 if p.get(field) is not None:
                     live[kind][0] += int(bool(p[field]))
                     live[kind][1] += 1
+            # The market's favourite in the same games, beside our winner picks.
+            mc = market_side(p)["market_correct"]
+            if mc is not None:
+                live["market_winner"][0] += int(mc)
+                live["market_winner"][1] += 1
             line, f = p.get("market_total"), p["final"]
             if line is not None and f.get("home") is not None and f.get("away") is not None:
                 total = f["home"] + f["away"]
@@ -854,6 +922,25 @@ def sgp_v1_block(log, history=None):
     }
 
 
+PRICE_DRIFT = nd.NFL / "engine" / "experiments" / "price_drift_test.py"
+
+
+def price_timing():
+    """C1-11: when to place the bet - the pre-registered drift check's
+    verdict and its sentence once it has run (experiments/price_drift_test.
+    json), else how many games are ready of the 250 it needs. Never a drift
+    computed outside that test; a failure to read it says why."""
+    import importlib.util
+    try:
+        spec = importlib.util.spec_from_file_location("price_drift_test", PRICE_DRIFT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.status()
+    except Exception as e:      # the panel says why, never a number dressed as one
+        return {"state": "missing", "rows": None, "needed": None,
+                "text": f"When to place the bet: the check could not be read ({type(e).__name__})."}
+
+
 def sgp_block(log, history=None, v1_history=None):
     """week.json's "sgp": v2's (sgp-v2, nfl_sgp2) ticket meters, history and
     live, the pair it was chosen with and the grid, and its rule's words -
@@ -890,6 +977,11 @@ def sgp_block(log, history=None, v1_history=None):
                numbers, not SMALL's pick's-team clause, whose motivating
                seasons overlap CONFIRM
       v1       sgp_v1_block: v1's history and live meters, retired
+      price_timing  price_timing(): C1-11's when-to-bet sentence, or how many
+               games its pre-registered check still waits for
+      links    nfl_sgp_links.block(): C1-01's map from a ticket's product
+               chance and leg pairs to its chance with same-game links
+               (the stake box's fair odds), or why it does not ship
     """
     logged, live = _live(log, sgp2)
     live["confident_games"] = sum(
@@ -909,4 +1001,6 @@ def sgp_block(log, history=None, v1_history=None):
         "live": live,
         "caveats": caveats,
         "v1": sgp_v1_block(log, v1_history),
+        "price_timing": price_timing(),
+        "links": sgp_links.block(),
     }

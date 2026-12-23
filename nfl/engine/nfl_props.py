@@ -180,6 +180,31 @@ better; -0.75 yards after a missed practice). The same tag failed for
 receiving yards and touchdowns, so they do not read it. build() reads the
 snapshot's reports; project_team() takes the game's (`tags`,
 nfl_injury_tag.tags_for()).
+
+RETURNING TEAMMATES. Rushing also reads nfl_returning.RET_YARDS: when a
+teammate who missed games is back (on the game's report but not Out or
+Doubtful, or off it after an Out week), the share his teammates took while
+he was away is handed back. Shipped by experiments/returning_test.py (B1-06,
+pre-registered, run once on 2026-12-23: rushing MAE -0.025 yards over
+2014-2026, every period better; -1.2 yards where a large share returned).
+It failed for receiving yards and touchdowns. build() computes the
+returning rows from the snapshot; project_team() takes the game's
+(`returning`).
+
+TRUE MEDIANS. The live receiving projection goes through a monotone map
+fitted on earlier seasons' out-of-sample projections (nfl_median_map),
+moving each to the middle outcome of projections like it. Shipped by
+experiments/median_map_test.py (B1-11, pre-registered, run once on
+2026-12-23); rushing and passing failed and are not mapped. walk_forward()
+adds the mapped walk-forward ("rec_median") and report() measures it.
+
+THE LAST GAME. Rushing and receiving also read nfl_last_game.LAST: the
+player's snap share in his last game, whether it was under half his usual
+share, and how far his carry and target shares moved from his averages in
+it. Shipped by experiments/last_game_test.py (B1-09, pre-registered, run
+once on 2026-12-23: rushing MAE -0.071 yards, receiving -0.045, every
+period better). The partial-game flag compares with nfl_td's weighted snap
+share, so build() takes nfl_td's table (`last`).
 """
 
 import json
@@ -199,6 +224,9 @@ from threadpoolctl import threadpool_limits   # ships with scikit-learn, a requi
 
 import nfl_data as nd
 import nfl_injury_tag as nit
+import nfl_last_game as nlg
+import nfl_median_map as nmm
+import nfl_returning as nret
 import nfl_td as nt
 import nfl_vacated as nv
 
@@ -277,13 +305,21 @@ VACATED = {"rush": nv.VAC_YARDS, "rec": nv.VAC_YARDS}
 # The player's own injury tag, for the stat it was measured on
 # (nfl_injury_tag; experiments/own_injury_test.py passed for rushing only).
 OWN_TAG = {"rush": nit.OWN}
+# Returning teammates, for the stat it was measured on (nfl_returning;
+# experiments/returning_test.py passed for rushing only).
+RETURNING = {"rush": nret.RET_YARDS}
+# Last-game snap signals, for the stats they were measured on
+# (nfl_last_game; experiments/last_game_test.py passed for both).
+LAST_GAME = {"rush": nlg.LAST, "rec": nlg.LAST}
 
 
 def ridge_columns(stat):
     """The ridge's columns for one stat: RIDGE_FEATURES, plus who else is
-    out for rushing and receiving, plus the player's own injury tag for
-    rushing."""
-    return RIDGE_FEATURES + VACATED.get(stat, []) + OWN_TAG.get(stat, [])
+    out for rushing and receiving, plus the player's own injury tag and
+    returning teammates for rushing, plus last-game snap signals for
+    rushing and receiving."""
+    return (RIDGE_FEATURES + VACATED.get(stat, []) + OWN_TAG.get(stat, []) + RETURNING.get(stat, [])
+            + LAST_GAME.get(stat, []))
 LABELS = list(YARDS.values())
 META = ["game_id", "season", "week", "game_type", "kickoff", "team", "opponent", "gsis_id",
         "name", "position", "started"]
@@ -420,23 +456,31 @@ def _derive(frame):
     return frame
 
 
-def build(games, lines, params=PropsParams(), listed=None, injuries=None):
+def build(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None, last=None):
     """One row per (game, player) who took an offensive snap: META, pre-game
     FEATURES (with nfl_vacated.VAC_YARDS and nfl_injury_tag.OWN), and the
     yardage LABELS (NaN until the game is played and its box score is in).
     `lines` is prop_lines(); `listed` nfl_td's out lists (nfl_td.out_listed(),
     read from the snapshot when None); `injuries` the injury reports (the
-    snapshot's when None)."""
-    return build_with_state(games, lines, params, listed, injuries)[0]
+    snapshot's when None); `returning` the returning teammates
+    (nfl_returning.returning(), computed from `lines` and `injuries` when
+    None); `last` nfl_last_game.table() of nfl_td's frame (nfl_td's
+    state["last_table"]; computed from nfl_td.build_base() when None)."""
+    return build_with_state(games, lines, params, listed, injuries, returning, last)[0]
 
 
-def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=None):
+def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None,
+                     last=None):
     """build(), plus every player's and team's state after the last game
     played - what the live projection reads."""
     if injuries is None:
         injuries = nd.load_injuries()
     if listed is None:
         listed = nt.out_listed(games, injuries=injuries)
+    if returning is None:
+        returning = nret.returning(games, lines, injuries)
+    if last is None:
+        last = nlg.table(games, lines, nt.build_base(games, lines))
     with_stats = set(lines.loc[lines["has_stats"], "game_id"])
     stats = lines[list(STATS)].to_numpy(float)
     label_cols = [_I[c] for c in LABELS]
@@ -499,7 +543,8 @@ def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=N
                        pd.DataFrame(np.array(labels, float).reshape(-1, len(LABELS)), columns=LABELS)],
                       axis=1)
     frame = nit.add_own(nv.add_vacated(_derive(frame), listed, "yards"), nit.report_lines(injuries))
-    return frame, {"players": players, "teams": teams, "params": params}
+    frame = nlg.add_last(nret.add_returning(frame, returning, "yards"), last[0])
+    return frame, {"players": players, "teams": teams, "params": params, "last": last[1]}
 
 
 # ---------------------------------------------------------------- the model
@@ -621,6 +666,10 @@ def walk_forward(frame, start=DEV[0], end=None, kinds=KINDS, stats=tuple(YARDS))
     for stat in stats:
         if f"{stat}_{MODEL[stat]}" in out:
             out[stat] = out[f"{stat}_{MODEL[stat]}"]
+            # The live projection's median map (nfl_median_map), walk-forward,
+            # when the projections reach back to the seasons it is fitted on.
+            if stat in nmm.MAPPED and start <= nmm.FROM:
+                out[f"{stat}_median"] = nmm.walk(frame, out[stat], stat)
     return out
 
 
@@ -685,6 +734,19 @@ def report(frame, preds):
                 "push": {k: float((y == p[k]).mean()) for k in kinds},
                 "over_by_bin": over_by_bin(p[chosen], y, BIN_EDGES[stat]),
             }
+            if f"{stat}_median" in preds:
+                # What the live projection shows: MODEL's through the median
+                # map, on the rows it covers (from nfl_median_map.FIRST).
+                ms = sel & preds[f"{stat}_median"].notna()
+                if ms.any():
+                    ym = frame.loc[ms, col].to_numpy(float)
+                    pm = preds.loc[ms, f"{stat}_median"].to_numpy(float)
+                    pr = preds.loc[ms, f"{stat}_{chosen}"].to_numpy(float)
+                    period[stat]["median_map"] = {
+                        "rows": int(ms.sum()), "from": nmm.FIRST,
+                        "mae": float(np.abs(pm - ym).mean()), "mae_unmapped": float(np.abs(pr - ym).mean()),
+                        "over": float((ym > pm).mean()), "over_unmapped": float((ym > pr).mean()),
+                        "over_by_bin": over_by_bin(pm, ym, BIN_EDGES[stat])}
         out[f"{lo}-{hi}"] = period
     out["dev_choice"] = {}
     for stat, r in out[f"{DEV[0]}-{DEV[1]}"].items():
@@ -718,16 +780,20 @@ def summary(rep):
 @dataclass
 class PropsLive:
     """What the weekly run projects from: MODEL fitted for each stat on
-    every season before `season`, and the state after every game played."""
+    every season before `season`, the state after every game played, and
+    the median maps of the stats nfl_median_map maps (None: unmapped)."""
     season: int
     models: dict
     state: dict
+    maps: dict = None
 
 
-def fit_live(season=None, games=None, lines=None, built=None):
+def fit_live(season=None, games=None, lines=None, built=None, preds=None):
     """The live models for `season` (default: the season of the next game
-    still to be played). `built` - build_with_state()'s result - saves a
-    rebuild when the caller has one."""
+    still to be played), and the median maps (nfl_median_map) of the stats
+    it maps. `built` - build_with_state()'s result - saves a rebuild when
+    the caller has one; `preds` - walk_forward() of its frame from
+    nfl_median_map.FROM - saves the walk-forward the maps are fitted on."""
     if games is None and (built is None or season is None):
         games = nd.load_games()
     if built is None:
@@ -737,7 +803,17 @@ def fit_live(season=None, games=None, lines=None, built=None):
         future = games.loc[~games["played"], "season"]
         season = int(future.min()) if len(future) else int(games["season"].max())
     train = frame[frame["season"].between(TRAIN_FROM, season - 1)]
-    return PropsLive(season, {s: fit(train, s) for s in YARDS}, state)
+    maps = {}
+    for stat in nmm.MAPPED:
+        col = f"{stat}_{MODEL[stat]}"
+        if preds is None or col not in preds:
+            past = frame[frame["season"] <= season - 1]
+            p = walk_forward(past, start=nmm.FROM, end=season - 1, kinds=(MODEL[stat],), stats=(stat,))[col] \
+                if len(past) else pd.Series(dtype=float)
+            maps[stat] = nmm.fit_for(past, p, stat, season) if len(p) else None
+        else:
+            maps[stat] = nmm.fit_for(frame, preds[col], stat, season)
+    return PropsLive(season, {s: fit(train, s) for s in YARDS}, state, maps)
 
 
 def candidates(live, team, roster=None, min_usage=MIN_USAGE):
@@ -771,11 +847,13 @@ def expected_starter(live, team, pool, starter=None):
 
 
 def _project(live, pool, team, implied_for, implied_against, home, playoff, starter, listed=None,
-             tags=None):
+             tags=None, returning=None):
     """The projection dicts of `pool`, in its order; passing yards for
     `starter` only. `listed`: the game's out list (nfl_td.listed_for());
     `tags`: {gsis_id: nfl_injury_tag.OWN values} of the game's report
-    (nfl_injury_tag.tags_for()), None for no one listed."""
+    (nfl_injury_tag.tags_for()), None for no one listed; `returning`: the
+    game's returning teammates (nfl_returning.returned() of
+    nfl_td.listed_for()), None for no one."""
     if not pool:
         return []
     p = live.state["params"]
@@ -794,7 +872,13 @@ def _project(live, pool, team, implied_for, implied_against, home, playoff, star
     tags = tags or {}
     for j, c in enumerate(nit.OWN):
         rows[c] = [float(tags.get(g, [0.0] * len(nit.OWN))[j]) for g, _ in pool]
+    ret = returning if returning is not None else pd.DataFrame(columns=nret.RET_COLUMNS)
+    rows = nret.add_returning(rows, ret.assign(game_id=LIVE_GAME, team=team), "yards")
+    rows = nlg.add_live(rows, live.state.get("last") or {})
     proj = {s: live.models[s].predict(rows) for s in YARDS}
+    for s, m in (live.maps or {}).items():
+        if m is not None:
+            proj[s] = m.predict(proj[s])
     out = []
     for j, (gsis, pl) in enumerate(pool):
         c = {"gsis_id": gsis, "name": pl.name, "position": pl.position}
@@ -822,7 +906,7 @@ class _Debut:
 
 def project_team(live, team, implied_for, implied_against, home, exclude=(), roster=None,
                  playoff=False, starter=None, min_usage=MIN_USAGE, starter_name=None, listed=None,
-                 tags=None):
+                 tags=None, returning=None):
     """Every candidate's projected (median) passing, rushing and receiving
     yards in `team`'s next game, IF HE PLAYS. Most total yards first;
     unrounded (the app rounds for display).
@@ -846,7 +930,9 @@ def project_team(live, team, implied_for, implied_against, home, exclude=(), ros
     instead of the most-recent-game rule; listed: the game's out list
     (nfl_td.listed_for(): who else is out), None for no one; tags: each
     player's own injury tag on the game's report
-    (nfl_injury_tag.tags_for()), None for no one listed.
+    (nfl_injury_tag.tags_for()), None for no one listed; returning: the
+    game's returning teammates (nfl_returning.returned() of
+    nfl_td.listed_for() for nfl_returning.ids_for()), None for no one.
     """
     exclude = set(exclude or ())
     pool = [(g, pl) for g, pl in candidates(live, team, roster, min_usage) if g not in exclude]
@@ -860,19 +946,21 @@ def project_team(live, team, implied_for, implied_against, home, exclude=(), ros
         qb = starter
     else:
         qb = expected_starter(live, team, pool, None)
-    out = _project(live, pool, team, implied_for, implied_against, home, playoff, qb, listed, tags)
+    out = _project(live, pool, team, implied_for, implied_against, home, playoff, qb, listed, tags, returning)
     out.sort(key=lambda c: -sum(c[k] or 0.0 for k in LIVE_KEY.values()))
     return out
 
 
 def project_player(live, gsis_id, team, implied_for, implied_against, home, exclude=(), roster=None,
-                   playoff=False, starter=None, min_usage=MIN_USAGE, listed=None, tags=None):
+                   playoff=False, starter=None, min_usage=MIN_USAGE, listed=None, tags=None,
+                   returning=None):
     """One player's projection exactly as project_team() gives it - IF HE
     PLAYS; pass_yds only if he is the expected starter (name him `starter`
     for a quarterback's yards if he starts) - or None when he is not one of
     `team`'s candidates or is excluded."""
     got = [c for c in project_team(live, team, implied_for, implied_against, home, exclude, roster,
-                                   playoff, starter, min_usage, listed=listed, tags=tags)
+                                   playoff, starter, min_usage, listed=listed, tags=tags,
+                                   returning=returning)
            if c["gsis_id"] == gsis_id]
     return got[0] if got else None
 

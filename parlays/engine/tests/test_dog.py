@@ -127,3 +127,28 @@ def test_two_tickets_that_cannot_both_win_are_flagged():
     assert sdy.opposes(t, likeliest)
     assert not sdy.opposes(sdy.build_dog([F("g3", 0.80, 1.25)], [D("g4", 0.38, 2.5)]), likeliest)
     assert math.isclose(t["multiplier"], 2.5 * 1.25)
+
+
+def test_c1_16_the_price_slope_plan_is_registered_and_states_its_power():
+    """experiments/dog_price_test.py (C1-16): registered before any slope
+    was fitted; its OLS slope and day-clustered SE behave."""
+    import json
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    import dog_price_test as dpt
+    text = " ".join(dpt.plan_text().split())
+    assert "Smallest detectable effect" in text and "PRIOR EXPOSURE" in text
+    assert json.loads(dpt.PLAN_FILE.read_text())["sha256"] == dpt.plan_sha256()
+    b, se = dpt.slope([1.0, 2.0, 3.0, 4.0], [0.0, 1.0, 2.0, 3.0], ["a", "b", "c", "d"])
+    assert abs(b - 1.0) < 1e-12 and se < 1e-12
+
+
+
+def test_c1_16_the_run_is_the_registered_plans_and_the_readme_follows_it():
+    import json
+    import dog_price_test as dpt
+    r = json.loads(dpt.OUT.read_text())
+    assert r["plan_sha256"] == json.loads(dpt.PLAN_FILE.read_text())["sha256"]
+    capped = [s for s in dpt.SPORTS if all(r["sports"][s][p]["hi"] < 0 for p in dpt.PERIODS)]
+    assert r["capped"] == capped
+    if not capped:
+        assert "no underdog v3 is built" in (Path(__file__).resolve().parents[2] / "README.md").read_text()

@@ -42,6 +42,23 @@ that file's, and `engine/tests/test_dog_measure.py` holds them to it.
 None of the four kinds' 95% intervals lies above zero; UNDERDOG v2 and MIXED's lies wholly below it. No v2 ticket is an edge: every leg pays the bookmaker's margin - a prop's book a median 22.6% across its six outcomes against 4.0% for the same fights' moneyline pair - and the market is hard to beat. The json's 17 v2 caveats say what these records leave out or cannot know (the extra leagues and the NFL lines priced at the close, the estimate's error, the end of the props history and the cards without an estimate, the over/under league set chosen by a rule that read results, the prior exposure, among others); every one stays, the page shows them, and the figures here are that file's - `engine/tests/test_v2_measure.py` holds them to it.
 <!-- end of the v2 figures -->
 
+**The margin's reading (C1-18).** Every "by the prices" figure here removes the bookmaker's margin
+proportionally. `engine/devig.py` holds four readings (proportional, additive, power, Shin), and a
+pre-registered test (`engine/experiments/devig_test.py`, run once, result in `devig_test.json`) scored them
+on every priced event in the leg files. No method read the outcomes best in both the first years and the
+last three, so the proportional reading stays and no other column is shown; the test's notes give the
+numbers, among them that proportional reads favourites a little low.
+
+**LIKELIEST v3 (C1-17), not shipped.** A version that takes, from the same pool and band, the ticket paying
+the least margin and skips the costliest fifth of days was fixed in `engine/sameday.py` and tested once
+(`engine/experiments/sameday_v3_test.py`, result in `sameday_v3_test.json`). It paid less margin in both
+periods, but in the last three years it left fewer days with a ticket than the bar fixed before the run,
+so it failed and nothing live builds it; the test's notes give the numbers.
+
+**No price cap on the underdog (C1-16).** Whether longer underdogs lose more within UFC or the NFL was tested once
+(`engine/experiments/dog_price_test.py`, result in `dog_price_test.json`): neither sport's slope cleared zero in both
+periods, so the underdog ticket keeps its 2.00-4.00 band and no underdog v3 is built; the test's notes give the numbers.
+
 **Live** (`engine/build_sameday.py`, run by `.github/workflows/parlays.yml` after any sport's
 runner and on a schedule): reads `app/data/card.json`, `nfl/app/data/week.json` and
 `soccer/app/data/matches.json`; never uses a leg whose start has passed; rebuilds a day's

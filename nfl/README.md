@@ -109,6 +109,15 @@ Every game card also carries:
   logged before kickoff and graded. Rushing also reads the player's own line on the injury
   report - Questionable, Doubtful or Out, and whether he missed or was limited in his last
   practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
+  It also hands back the share a returning teammate's stand-ins took while he was out
+  (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
+  Rushing and receiving also read the player's last game on its own - his snap share, whether
+  he left early or lost his role, and how far his shares moved (`nfl_last_game.py`, shipped by
+  a pre-registered test, B1-09); the touchdown chance reads the same, and for a player new to
+  the league where he was drafted (`nfl_draft_prior.py`, B1-16).
+  The receiving number is then moved to the middle outcome of projections like it, so a
+  team's top receivers go over about half the time (`nfl_median_map.py`, shipped by a
+  pre-registered test, B1-11; the performance report measures it as `median_map`).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 
@@ -156,7 +165,66 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   loss, 2014-2019 worse) and receiving yards (2026 worse), and Questionable teammates counted at
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
-  scored) but not the family's, so nothing changed there.
+  scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
+  game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
+  no test; the chance is unchanged.
+- **The game script's run/pass mix (B1-13)** (`nfl/engine/experiments/script_volume_test.py`,
+  registered and run once on 2026-12-23; family of three). The team's expected designed runs and
+  dropbacks from the spread, total, home field and its own pass habit, times the player's share.
+  None passed: rushing +0.002 yards, receiving -0.0007, passing -0.03 with a wide interval.
+  Implied points and the player's own volume already carry it; nothing shipped.
+- **A change of starting quarterback (B1-15)** (`nfl/engine/experiments/qb_change_test.py`,
+  registered and run once on 2026-12-23; family of three). Who gets the ball when the starter
+  changes: the change by position, the new starter's rating against the passers the player had,
+  and how much the new starter runs. None passed: touchdowns worse (+0.00016), rushing mixed,
+  receiving -0.009 yards with its interval just reaching 0. Nothing shipped.
+- **The opponent's defenders out (A1-13)** (`nfl/engine/experiments/opp_defense_test.py`,
+  registered and run once on 2026-12-23; family of three). How much of the opposing defence's
+  usual playing time is listed Out or Doubtful, backs and front seven apart. All three arms were
+  worse: touchdown log loss +0.00007, rushing +0.003 yards, receiving +0.004 yards. The implied
+  points already carry it; nothing shipped.
+- **Defences that funnel targets to tight ends or backs (B1-14), dropped at its gate**
+  (`nfl/engine/experiments/funnel_gate.py`, `funnel_gate.json`). Reading targets only, a
+  defence's share of targets to tight ends in the first half of a season correlated 0.13 with the
+  second half (backs 0.21) over 2014-2019, under the 0.3 gate. Not sticky enough to model; nothing
+  built.
+- **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
+  (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
+  weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
+  players who took a snap that week, over the 1% gate, so it stopped. The bad rows are 2013-2015's
+  (reserve status with an active code); from 2017 on none snapped. Re-opening it on the reserve
+  codes, or from 2016 on, is the owner's call.
+- **A 50% range beside each yards number (B1-12)** (`nfl/engine/experiments/band_test.py`,
+  registered and run once on 2026-12-23). The range half of past games like his fell in, to be
+  shown only where it was measured to hold half the games in every group of 300 or more. None of
+  receiving, rushing or passing passed (overall 48-52%, but quarterbacks' small rushing numbers
+  held 39-41% and receivers projected 5-10 yards 57%), so no range is shown. The plan warned the
+  rule fails a perfect range by chance 74-97% of the time; some of these misses are larger than
+  that noise.
+- **Where a player was drafted (B1-16)** (`nfl/engine/experiments/draft_prior_test.py`, registered
+  and run once on 2026-12-23; one test). The draft pick and years since the draft, in full at a
+  player's first game and fading as he plays. It passed and shipped into the touchdown chance:
+  log loss -0.0010 over every row, better in 2014-2019, 2020-2025 and 2026, and -0.032 on
+  players' first games. Players with no NFL game still show no chance: their group now measures
+  within the shipping rule, but the bet stands whenever he is active, so his chance of getting an
+  offensive snap has to be measured first.
+- **Air yards and target depth (B1-20)** (`nfl/engine/experiments/air_yards_test.py`, registered
+  and run once on 2026-12-23; family of two). A receiver's share of his team's air yards, how far
+  downfield he is thrown to and what he gains after the catch; the team's and the passer's depth
+  for passing. Neither passed: receiving +0.001 yards (the test could see 0.007), passing +0.03.
+  Nothing shipped.
+- **True medians for the yards numbers (B1-11)** (`nfl/engine/experiments/median_map_test.py`,
+  registered and run once on 2026-12-23). A map fitted on earlier seasons moves each projection to
+  the middle outcome of projections like it, keeping the order of players. Receiving passed and
+  shipped: each team's top three receivers went over 50.3% of the time (51.8-51.9% before) and the
+  average miss fell 0.06 yards. Rushing failed (its 80+ group moved half a point further from
+  50%), and passing failed (no closer to 50%). A check on the games through 2027 can still take
+  the receiving map back.
+- **Last-game snap signals (B1-09)** (`nfl/engine/experiments/last_game_test.py`, registered and
+  run once on 2026-12-23; family of three). The player's last game read on its own: his snap share,
+  whether it was under half his usual share (an injury exit or a benching), and how far his
+  carry and target shares moved. All three passed and shipped: touchdown log loss -0.00027,
+  rushing -0.071 yards, receiving -0.045 yards, better in 2014-2019, 2020-2025 and 2026 each.
 - **Returning teammates (B1-06)** (`nfl/engine/experiments/returning_test.py`, registered and run
   once on 2026-12-23; family of three). When a starter comes back, the share his teammates took
   while he was out is handed back. It passed for rushing yards (-0.025 yards, every period
@@ -192,6 +260,15 @@ kickoff, with the finals and how each call went. `engine/nfl_archive.py` keeps t
 backfilled from git history with `python engine/nfl_archive.py --backfill`), and each run
 fills in late finals. A past card leaves out the team records and the history sheet, which
 run to today. A week with no archive shows the pick-log summary and says why.
+
+Ours beside the market. A finished game's card grades three picks on the final - ours, the
+market's favourite (its no-vig chance logged before kickoff) and the model alone - and shows
+our predicted score beside the final with how far off it was. Each past week's header adds
+the market favourites' record, how often our pick was the market's side, who was right where
+the model alone and the market differed, and the average score miss; each team's record in
+the closed card adds the market favourite's beside our winner picks (`history.json`, from
+the pick log). Every paid odds answer is kept in `data/odds_history/` (F1-04,
+`shared/odds_history.py`), one file a day and kind.
 
 Cards are complete. The owner asked for every piece of information on the card, so two
 earlier slimming changes were reversed: the closed card shows each team's last-five dots

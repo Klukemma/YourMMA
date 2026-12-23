@@ -79,6 +79,22 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in hand_typed_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-23 (plan sha256 6456b0c4ffff, registered and pushed at
+  ed59550 before the run; 561 s). Result in hand_typed_test.json, rows in
+  hand_typed_test_rows.csv.gz. 4,510 decision-set fights, 3,252 priced.
+  Log-loss delta, arm minus baseline, alpha 0.0167, wider interval:
+    A   model +0.00056 [-0.00058, +0.00169]   blend +0.00009 [-0.00023, +0.00042]
+    B   model +0.00119 [-0.00056, +0.00300]   blend +0.00052 [+0.00002, +0.00100]
+    AB  model +0.00125 [-0.00053, +0.00319]   blend +0.00064 [+0.00014, +0.00114]
+  VERDICT: REMOVE archetype_matchup and archetype_clash (A does no harm on
+  both bars; B and AB fail the model-alone bar, so the plan's "one of A, B"
+  case applies). prime_wc_diff stays. B's model-alone interval is too wide
+  to tell (it spans zero), but its blend interval lies just above zero, so
+  the age-prime windows seem to carry a little the market does not; they
+  stay typed by hand, measured now rather than assumed.
+  Shipped: feature_frame's WINNER_REMOVED drops the two columns from
+  feature_cols_winner only; the method, finish and round models keep them.
+
     python engine/experiments/hand_typed_test.py [--dry-run | --register]
 """
 import argparse

@@ -125,6 +125,40 @@ seen); the run reads those decisions and never re-decides them:
   match up by its pairing and its day (`soccer_schedule.key`), and a pick is never graded against,
   moved onto or hidden behind another meeting of the same clubs.
 
+## The European cups and ESPN's other leagues
+
+football-data.co.uk has no file for the Champions League, the Europa League, the Conference
+League or a dozen leagues ESPN carries (the Saudi Pro League, the A-League, K League 1, Croatia,
+Czechia, Israel, Colombia, Chile, Uruguay, Egypt) - no result, no price. They come in apart from
+the 38, and never change those leagues' numbers:
+
+- **Results**: ESPN's free scoreboard (`espn_history.py`, `soccer/data/espn_history/<slug>/<season>.csv.gz`
+  with `index.json`), fetched only on GitHub's machines - the `sync-history` mode for the past, and
+  every predict run for the current season and the ten days ahead (`soccer_comps_live.refresh`,
+  three minutes at most). One request at a time with a pause, User-Agent `lines-probe/1.0`; a
+  complete season is never asked again. Each event keeps the score at 90 minutes where ESPN gives
+  it (normal time; after extra time only where its scoring plays add up to the final score).
+- **The rating**: one walk-forward Elo over every football-data.co.uk result and ESPN's results of
+  these competitions (`soccer_elo.py`): a club is its league's level plus its standing in it, and
+  only a tie between two leagues - a European cup match - moves a league. A cup club is the
+  football-data.co.uk club where `soccer_comps.CUP_CLUBS` (checked by hand) or soccer_feed's
+  tables map its ESPN id; every other one is ESPN's alone (`CUP_CLUBS_NOT` lists the ones checked
+  and left apart, with why). An ordered logit, fitted on earlier seasons, turns the rating gap
+  into home, draw and away.
+- **What ships** is decided by `experiments/comps_test.py`, pre-registered and run once: per
+  competition, the model against the competition's own earlier home/draw/away rates AND against
+  the plain home edge, in log loss, in a development and a confirmation period. Passed: the model
+  alone's pick. Failed or not yet measured: "No pick until the price is posted", with the test's
+  numbers; a price ESPN shows (one book, marked est.) then gives the pick, as in a league whose
+  model alone did not pass. No goals or scores number for any of them: the Elo prices no goals.
+- **The app**: two groups, "European cups" and "More leagues (ESPN)", after football-data.co.uk's
+  leagues in `league_order`; each with its own caveats, Record row (`backtest.by_league`, from the
+  test's result file) and live record (`soccer/data/comps_log.json`, graded on the 90 minutes; a
+  tie decided in extra time with no 90-minute reading is void, said so). No table of their own.
+- **Prices (paid, OFF)**: a predict run dispatched with `comp_odds` asks The Odds API for each
+  competition with a key (`soccer_comps.COMPS`) and a fixture in the window - 1 credit each - and
+  keeps every answer. The dispatcher's `SOCCER_COMP_ODDS` is off: it needs the owner's go-ahead.
+
 ## What the app shows, and why
 
 What follows is how the model and the pick were chosen, on the top five (the numbers in this
@@ -157,6 +191,16 @@ was not shipped.) So:
 - **The model's own view** - the shots-based ratings, the best of the three - is shown beside
   every pick, labelled "Model alone", and drives the club ratings on the Tables tab. It is never
   blended into the pick. Where no price was posted it is all there is, and the app says so.
+- **Live log loss by how the pick was made (E1-16, since 2026-12-23).** The Record tab shows,
+  for each basis (recalibrated market, raw market, model alone) and league group, the log loss of
+  the chances each settled pick was logged with, +-2 standard errors from that cell's own picks,
+  beside the backtest's for the same leagues (each league's confirmation period in
+  `soccer_leagues.SHIPPED`, weighted as the cell's live picks are spread over its leagues; the
+  extra leagues' on closing prices). A cell with fewer than 100 settled picks shows "too few yet
+  (n)". Written by each run into `performance.json` (`track_record.log_loss_grid`,
+  `soccer_predict.live_log_loss`). No per-league alarm: about ten picks a week per league cannot
+  show a fault within a season. On 2026-12-23 it reproduced the independent count it was checked
+  against (model alone 393 settled picks at 1.040, against 392 at 1.039 a few days earlier).
 - **Goals:** the over/under 2.5 market with the cut removed. The model's own chance is shown
   beside it (log loss 0.6752 against the market's 0.6707 on 2016-2025).
 - **No match is labelled a bet.** Betting the model wherever it disagreed with the price, at the
@@ -257,6 +301,19 @@ the model's where it is), `score_source`, `band` and `band_basis`; both teams to
 over/under 2.5 (the side its chance favoured) and counted on the Record tab. That call, measured: right in
 55.6% of 2016-2025 matches against 53.7% for always "yes" (2006-2015: 53.7% against 51.0%). Picks logged
 before it carry none of these and say so.
+
+## A closing-price yardstick, checked on DEV (E1-11 stage 1)
+
+Every 1X2 candidate for the pick has died at 0.5 to 1.7 standard errors on results.
+`experiments/close_yardstick.py` (registered and run once on 2026-12-23, DEV only: the 22 European
+divisions, 2012-2015, 29,637 matches) asked whether Pinnacle's closing price, recalibrated as the
+pick is, is a less noisy yardstick. It **passed its rule**: 8 to 23 times less noisy than results on
+the two built candidates and four deliberate distortions of the pick, and right-signed on every
+distortion with far fewer matches. **But on the lo_d candidate it disagreed with results** (results:
+better; the yardstick: worse, well outside results' interval) - a candidate that moves away from the
+close is scored down by it. So it may only ever be a second criterion beside results, never the only
+one, and no pick changed. Pinnacle's close went stale in July 2025: a later use needs the average or
+the Betfair Exchange close (stored since 2026-12-23), checked again first.
 
 ## Point in time
 

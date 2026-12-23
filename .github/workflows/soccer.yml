@@ -15,6 +15,17 @@ name: Soccer predictions
 #   sync      football-data.co.uk snapshot only (every season with full=true)
 #   probe     save what the free fixture feeds return (probe_feeds.py) as
 #             test fixtures - the sandbox cannot reach them
+#   predict also brings the European cups' and ESPN's other leagues' results
+#             up to date (soccer_comps_live, three minutes of ESPN at most);
+#             with comp_odds (PAID, off unless dispatched with it) it asks The
+#             Odds API for their prices - 1 credit per competition in play.
+#   sync-history  past results from ESPN's free scoreboard for the
+#             competitions football-data.co.uk does not carry - the European
+#             cups, the Saudi Pro League, the A-League, ... (espn_history.py,
+#             soccer/data/espn_history/): one request at a time, a pause
+#             between them, a season that is complete never asked again, and a
+#             time budget - a later run goes on where it stopped. Free: no
+#             Odds API.
 #
 # On a schedule it runs predict every month: the app carries every league
 # with a current season (soccer_leagues.in_app()), and the calendar-year
@@ -113,12 +124,20 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "predict = this week's picks; sync = data only; probe = save the fixture feeds as test fixtures"
+        description: "predict = this week's picks; sync = data only; probe = save the fixture feeds as test fixtures; sync-history = ESPN's past results of the competitions football-data.co.uk does not carry"
         type: choice
-        options: [predict, sync, probe, probe-leagues]
+        options: [predict, sync, probe, probe-leagues, sync-history]
         default: predict
       full:
         description: "sync only: rebuild every season since 2005-06, not just this one"
+        type: boolean
+        default: false
+      competitions:
+        description: "sync-history only: ESPN slugs, comma-separated (empty: every one, in espn_history.py's order)"
+        type: string
+        default: ""
+      comp_odds:
+        description: "predict only: The Odds API's prices of the European cups and ESPN's other leagues (PAID: 1 credit per competition in play; the dispatcher's switch is off)"
         type: boolean
         default: false
   schedule:
@@ -176,6 +195,12 @@ jobs:
         run: python -m pytest soccer/engine/tests -q -m "not snapshot"
 
       - name: Run
+        env:
+          COMPETITIONS: ${{ inputs.competitions }}
+          # Paid, and only when asked (comp_odds): soccer_comps_live reads the
+          # key only then.
+          COMP_ODDS: ${{ inputs.comp_odds }}
+          ODDS_API_KEY: ${{ inputs.comp_odds && secrets.ODDS_API_KEY || '' }}
         run: |
           set -o pipefail
           MODE="${{ inputs.mode || 'predict' }}"
@@ -187,6 +212,8 @@ jobs:
             # Every league the app could add, in each of its sources, saved
             # under tests/fixtures/feeds/leagues/ (probe_leagues.py).
             python soccer/engine/probe_leagues.py 2>&1 | tee soccer.log
+          elif [ "$MODE" = "sync-history" ]; then
+            python soccer/engine/espn_history.py --only "$COMPETITIONS" 2>&1 | tee soccer.log
           else
             python soccer/engine/soccer_predict.py 2>&1 | tee soccer.log
           fi

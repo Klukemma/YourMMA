@@ -884,7 +884,34 @@ function quickFacts(g, d) {
   const m = g.market || {};
   const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
     m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini nowrap">best ${esc(g.away)} ${esc(odds(m.best_away_ml))} · ${esc(g.home)} ${esc(odds(m.best_home_ml))}</span>` : ""}</span></div>`;
-  return chance || ml || spread || total ? `<div class="quick">${chance}${ml}${spread}${total}</div>` : "";
+  return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}</div>` : "";
+}
+// A finished game: our pick, the market's favourite and the model alone,
+// each graded on the final (the market's from its no-vig chance logged
+// before kickoff; a tie or a coin-flip price grades nothing).
+function sideOf(g, homeChance) {
+  if (homeChance == null || homeChance === 0.5) return null;
+  const team = homeChance > 0.5 ? g.home : g.away;
+  const s = g.score;
+  const won = s && s.home !== s.away ? (s.home > s.away) === (team === g.home) : null;
+  return { team, chance: homeChance > 0.5 ? homeChance : 1 - homeChance, won };
+}
+function finalPicks(g) {
+  if (!(g.status === "final" && g.score)) return "";
+  const ours = g.pick ? { team: g.pick, chance: g.pick_prob, won: g.score.home === g.score.away ? null : (g.score.home > g.score.away) === (g.pick === g.home) } : null;
+  const mk = sideOf(g, g.market_prob), md = sideOf(g, g.model_prob);
+  const part = (label, x) => x ? `<span class="nowrap">${label} <b>${esc(x.team)}</b> ${x.chance != null ? pct(x.chance, 1) : ""} ${markOf(x.won)}</span>` : "";
+  const items = [part("ours", ours), mk ? part("market", mk) : `<span class="mini">market: no price</span>`, part("model alone", md)].filter(Boolean);
+  return `<div class="qf"><span class="k">Picks</span><span class="v">${items.join(" · ")}</span></div>`;
+}
+// Our predicted score beside the final, and how far off it was.
+function scoreRow(g) {
+  if (!(g.status === "final" && g.score)) return "";
+  const ms = modelScore(g.model_spread, g.model_total);
+  if (!ms) return `<div class="qf"><span class="k">Score</span><span class="v">final ${esc(g.away)} ${esc(g.score.away)}–${esc(g.score.home)} ${esc(g.home)} <span class="mini">· no model score was logged</span></span></div>`;
+  const offT = Math.abs(g.model_total - (g.score.home + g.score.away)), offM = Math.abs(g.model_spread - (g.score.home - g.score.away));
+  return `<div class="qf"><span class="k">Score</span><span class="v"><span class="nowrap">ours ${esc(g.away)} ${esc(ms.text.away)}–${esc(ms.text.home)} ${esc(g.home)}</span> · <span class="nowrap"><b>final ${esc(g.score.away)}–${esc(g.score.home)}</b></span>
+    <div class="mini">off by ${num(offT, 1)} on the total, ${num(offM, 1)} on the margin</div></span></div>`;
 }
 
 let HISTORY = null;     // history.json (N2-01): past cards, per-team records
@@ -897,9 +924,9 @@ function teamMini(g) {
   const a = t(g.away), h = t(g.home);
   if (!a && !h) return "";
   const row = (label, k) => `<span class="k">${label}</span><span class="n">${esc(wl(a && a[k]))}</span><span class="n">${esc(wl(h && h[k]))}</span>`;
-  return `<div class="tmini" aria-label="Our record in their games this season, right–wrong">
-      <span class="k hd">Our calls in their games, right–wrong</span><span class="n hd">${esc(g.away)}</span><span class="n hd">${esc(g.home)}</span>
-      ${row("Winner picks", "winner")}${row("Over/under side", "total")}</div>`;
+  return `<div class="tmini" aria-label="Our picks and the market favourite in their games this season, right–wrong">
+      <span class="k hd">In their games this season, right–wrong</span><span class="n hd">${esc(g.away)}</span><span class="n hd">${esc(g.home)}</span>
+      ${row("Winner picks", "winner")}${row("Market favourite", "market_winner")}${row("Over/under side", "total")}</div>`;
 }
 
 // A past week's card leaves out the team history: its records run to today,
@@ -956,11 +983,13 @@ function pastCard(c) {
     ? `O/U ${num(c.market_total, 1)}: model ${num(c.model_total, 1)}, ${esc(String(c.total_pick.side).toLowerCase())} ${markOf(res(c.total_correct))}` : "";
   const spr = c.spread_pick ? `Spread side ${esc(line(c.spread_pick.team, c.spread_pick.line))} ${markOf(res(c.spread_correct))}` : "";
   const win = c.pick ? `Pick <b>${esc(c.pick)}</b> <span class="num">${pct(c.pick_prob)}</span> ${markOf(c.correct)}` : "No pick";
+  const mkt = c.market_pick ? `Market <b>${esc(c.market_pick)}</b> <span class="num">${pct(c.market_pick_prob)}</span> ${markOf(c.market_correct)}` : "Market: no price";
+  const off = c.score_off ? `off by ${num(c.score_off.total, 1)} on the total, ${num(c.score_off.margin, 1)} on the margin` : "";
   return `<li class="pcard">
       <div class="pc-top"><span class="mini">${esc(c.kickoff ? dayKey(c.kickoff) : "")}</span>${c.tier ? `<span class="tag ${TIER_TONE[c.tier] || "flat"}">${esc(c.tier)}</span>` : ""}</div>
       <div class="pc-score"><span>${teamChip(c.away)}</span><span class="num big">${f ? esc(f.away) : "–"}</span><span class="dash">–</span><span class="num big">${f ? esc(f.home) : "–"}</span><span>${teamChip(c.home)}</span></div>
-      <div class="pc-line mini">${ms ? `model ${esc(ms.text.away)}–${esc(ms.text.home)}` : "no model score"}${f ? "" : " · not graded yet"}</div>
-      <div class="pc-calls">${[win, tot, spr].filter(Boolean).map((x) => `<span>${x}</span>`).join("")}</div>
+      <div class="pc-line mini">${ms ? `our score ${esc(ms.text.away)}–${esc(ms.text.home)}` : "no model score"}${f ? (off ? ` · ${off}` : "") : " · not graded yet"}</div>
+      <div class="pc-calls">${[win, mkt, tot, spr].filter(Boolean).map((x) => `<span>${x}</span>`).join("")}</div>
     </li>`;
 }
 function pastWeek(w) {
@@ -972,8 +1001,17 @@ function pastWeek(w) {
 // summary cards from the pick log stand in, and say why.
 const PAST = new Map();
 function weekCalls(w) {
-  return [["Winner picks", w.winner], ["Over/under side", w.total], ["Spread side", w.spread]]
+  const ours = [["Winner picks", w.winner], ["Market favourites", w.market_winner], ["Over/under side", w.total], ["Spread side", w.spread]]
     .filter(([, r]) => r && r[1]).map(([k, r]) => `${k} ${esc(wl(r))}`).join(" · ");
+  if (!ours) return "";
+  const same = w.same_as_market && w.same_as_market[1]
+    ? `Our pick was the market's favourite in ${esc(w.same_as_market[0])} of ${esc(w.same_as_market[1])} games.` : "";
+  const mv = w.model_vs_market;
+  const split = mv && mv.games ? (mv.graded
+    ? `Where the model alone and the market picked different sides (${esc(mv.graded)}): model right ${esc(mv.model_right)}, market right ${esc(mv.market_right)}.`
+    : `The model alone and the market picked different sides in ${esc(mv.games)}, not graded yet.`) : mv ? "The model alone and the market picked the same side in every game." : "";
+  const off = w.score_off ? `Our score was off by ${num(w.score_off.total, 1)} points on the total and ${num(w.score_off.margin, 1)} on the margin, on average over ${esc(w.score_off.games)} games.` : "";
+  return [ours, [same, split].filter(Boolean).join(" "), off].filter(Boolean).map((x) => `<div>${x}</div>`).join("");
 }
 function pastDays(payload) {
   const byDay = new Map();
@@ -1467,6 +1505,39 @@ function stakeResult(oddsText, stakeText, bin = null) {
     <span class="mini">${money(st)} at ${num(o.decimal)} decimal (${esc(odds(o.american))}) · Stake's price implies ${pct(1 / o.decimal, 1)}</span>${tooShort(o, bin)}`;
 }
 
+// C1-01: the ticket's chance with same-game links - the pre-registered map
+// per kind from week.json's sgp.links (nfl_sgp_links.py computes the same),
+// applied to the product chance and the ticket's leg pairs. null when the
+// map does not ship or has no numbers for the kind.
+function linkedChance(t, s) {
+  const L = s && s.links;
+  const c = L && L.ships && t && t.built && t.chance != null ? (L.coefficients || {})[t.kind] : null;
+  if (!c) return null;
+  const [lo, hi] = L.clip || [0.001, 0.999];
+  const clip = (p) => Math.min(Math.max(p, lo), hi);
+  const legs = t.legs || [];
+  const tds = legs.filter((l) => String(l.key).startsWith("TD:"));
+  if (tds.some((l) => !l.team)) return null;      // as nfl_sgp_links: no team, no linked chance
+  const res = legs.find((l) => /^(WIN|SPREAD):/.test(l.key));
+  const tot = legs.find((l) => /^TOTAL:/.test(l.key));
+  const team = res ? res.key.split(":")[1] : null;
+  const n = tds.length;
+  const x = { n_over: tot && tot.key === "TOTAL:OVER" ? n : 0, n_under: tot && tot.key === "TOTAL:UNDER" ? n : 0,
+    n_own: team ? tds.filter((l) => l.team === team).length : 0,
+    n_other: team ? tds.filter((l) => l.team && l.team !== team).length : 0, n_tdtd: n * (n - 1) / 2 };
+  const p = clip(t.chance);
+  const z = c.a + c.b * Math.log(p / (1 - p)) + (L.pairs || Object.keys(x)).reduce((a, k) => a + c[k] * x[k], 0);
+  return clip(1 / (1 + Math.exp(-z)));
+}
+function fairLine(t, s, fair) {
+  const lc = linkedChance(t, s);
+  if (lc == null) {
+    const why = s && s.links && s.links.reason ? ` (${esc(s.links.reason)})` : "";
+    return `<div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not${why}. What you type stays on this phone.</div>`;
+  }
+  return `<div class="mini">Est. chance with same-game links: <b class="num">${pct(lc, 1)}</b>${EST} · fair odds <b class="num">${num(1 / lc)}</b> (${esc(odds(americanOf(1 / lc)))}). ${esc(s.links.words)} What you type stays on this phone.</div>`;
+}
+
 function stakeBox(g, t, s) {
   const id = sgpId(g, t);
   const saved = sgpSaved(id) || {};
@@ -1479,7 +1550,7 @@ function stakeBox(g, t, s) {
       <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
     </div>
     <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, bin)}</div>
-    <div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not. What you type stays on this phone.</div>
+    ${fairLine(t, s, fair)}
   </div>`;
 }
 
@@ -1627,9 +1698,15 @@ document.addEventListener("change", fairInput);
 const SGP_RESULT = { won: ["good", "Won"], lost: ["bad", "Lost"], void: ["flat", "Void"] };
 const resultChip = (r) => (SGP_RESULT[r] ? ` <span class="tag ${SGP_RESULT[r][0]}">${SGP_RESULT[r][1]}</span>` : "");
 
-function legItem(leg, result) {
+// C1-08: a touchdown leg's player as the game's injury report lists him
+// (week.json's injury_status, every listed player by gsis id), a fact
+// shown on the leg, never a change to its chance.
+const legStatus = (g, leg) => (leg.kind === "TD" && leg.gsis_id && g && g.injury_status ? g.injury_status[leg.gsis_id] || null : null);
+
+function legItem(leg, result, status) {
   const who = leg.kind === "TD"
-    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}`
+    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}${
+      status ? ` <span class="st ${esc(String(status).toLowerCase())}" data-leg-status>${esc(status)}</span>` : ""}`
     : leg.kind === "WIN" ? `<b>${esc(leg.label)}</b>`
     : `<b>${leg.kind === "SPREAD" ? esc(line(leg.team, leg.line)) : esc(leg.label)}</b> <span class="mini">${esc(String(leg.kind).toLowerCase())}</span>`;
   const notes = [];
@@ -1701,6 +1778,13 @@ function runChance(p, n, run) {
   return hit;
 }
 
+// C1-11: when to place the bet - the payload's sentence (the pre-registered
+// drift check's verdict with its numbers, or how many games it waits for).
+function priceTiming(s) {
+  const p = s && s.price_timing;
+  return p && p.text ? `<p class="mini">${esc(p.text)}</p>` : "";
+}
+
 function stakingPanel(s) {
   const h = s && s.history;
   if (!h) return "";
@@ -1722,7 +1806,7 @@ function stakingPanel(s) {
       STREAK_RUNS.map((r) => `${r}+ losses in a row: <b class="num">${pct(runChance(mt.hit_rate, STREAK_NEXT, r), 0)}</b>`).join(" · ")}</li>`;
   }).join("") : "";
   const streaks = runs ? `<p>The chance of a losing run somewhere in the next ${STREAK_NEXT} tickets of one kind, if each hits at its replay rate:</p><ul class="plain">${runs}</ul>` : "";
-  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}</div>`);
+  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}${priceTiming(s)}</div>`);
 }
 
 function ticketCard(g, t, s) {
@@ -1744,7 +1828,7 @@ function ticketCard(g, t, s) {
   const bars = t.confident != null && s && s.confident != null && (t.confident !== s.confident || t.td_floor !== s.td_floor)
     ? `<div class="mini">Built with the bars ${barPct(t.confident)} and ${barPct(t.td_floor)}; the rule now holds ${barPct(s.confident)} and ${barPct(s.td_floor)}.</div>` : "";
   return `<div class="tkt" data-kind="${esc(t.kind)}">${head}
-    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key])).join("")}</ul>
+    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key], legStatus(g, leg))).join("")}</ul>
     <div class="tkt-row"><span class="k">Chance</span><span><b class="num">${pct(t.chance, 1)}</b> <span class="mini">the product of the legs' chances</span>${kindRecord(t.kind, t.chance, s)}</span></div>
     <div class="tkt-row"><span class="k">Payout</span><span>${est}${paid}</span></div>
     ${t.version && s && s.version && t.version !== s.version ? `<div class="mini">Built by rule ${esc(t.version)}; this week's rule is ${esc(s.version)}.</div>` : ""}

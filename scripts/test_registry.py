@@ -34,7 +34,13 @@ SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_yea
 MIN_KIND = 3
 # (result file stem, arms) of the props tests on experiments/props_design.py.
 PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
-               ("returning_test", ["T", "R", "C"])]
+               ("returning_test", ["T", "R", "C"]),
+               ("last_game_test", ["T", "R", "C"]),
+               ("air_yards_test", ["C", "P"]),
+               ("draft_prior_test", ["D"]),
+               ("opp_defense_test", ["T", "R", "C"]),
+               ("qb_change_test", ["T", "R", "C"]),
+               ("script_volume_test", ["R", "C", "P"])]
 
 
 def _z(alpha):
@@ -53,7 +59,7 @@ def _ufc_rows(test, data):
                 blend = any("blend" in p or p in ("S", "P", "SP", "stack", "stack+thin", "stack+FL") for p in path)
                 se = pc.observed_se(d, o["alpha"])
                 out.append({"sport": "UFC", "test": test, "arm": ".".join(path),
-                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend") else "model alone"),
+                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend", "market_offset_test") else "model alone"),
                             "n": o.get("n"), "effect": d["mean"], "lo": d["event_low"], "hi": d["event_high"],
                             "alpha": o["alpha"], "se": se, "mde": pc.mde(se, o["alpha"]), "better": "lower"})
                 return
@@ -78,6 +84,17 @@ def _ufc_listed(test, data):
                  "kind": "UFC KO vs submission log loss", "n": data["fights"], "effect": data["mean_d"],
                  "lo": data["lo"], "hi": data["hi"], "alpha": 0.05, "se": se, "mde": pc.mde(se, 0.05),
                  "better": "lower"}]
+    if test == "stat_robbed_test" and "market" in data:
+        # D1-15: the signed residual of robbed / lucky fighters' next fights,
+        # two arms at alpha 0.05 / 2; positive means the next price was wrong.
+        out = []
+        for arm in ("market", "blend"):
+            a = data[arm]
+            se = pc.observed_se({"event_low": a["event"][0], "event_high": a["event"][1]}, 0.025)
+            out.append({"sport": "UFC", "test": test, "arm": arm, "kind": "UFC next-fight signed residual",
+                        "n": a["n"], "effect": a["mean"], "lo": a["low"], "hi": a["high"], "alpha": 0.025,
+                        "se": se, "mde": pc.mde(se, 0.025), "better": "higher"})
+        return out
     return []
 
 
@@ -101,7 +118,7 @@ def rows():
         f = UFC / f"{name}.json"
         if f.exists():
             data = json.loads(f.read_text())
-            got = _ufc_rows(name, data) + _ufc_listed(name, data)
+            got = _ufc_rows(name, data) or _ufc_listed(name, data)
             for r in got:
                 r["verdict"] = data.get("verdict")
             out += got
@@ -128,7 +145,7 @@ def rows():
     # The props tests on the shared vacated design (props_design.py): each
     # arm's game-clustered difference, kind by its model.
     kind = {"T": "NFL touchdown log loss", "R": "NFL rushing yards MAE", "C": "NFL receiving yards MAE",
-            "P": "NFL passing yards MAE"}
+            "P": "NFL passing yards MAE", "D": "NFL touchdown log loss"}
     for name, arms in PROPS_TESTS:
         f = NFL / f"{name}.json"
         if not f.exists():
@@ -139,6 +156,19 @@ def rows():
         for r in got:
             r["verdict"] = data.get("verdict")
         out += got
+    mm = NFL / "median_map_test.json"
+    if mm.exists():
+        m = json.loads(mm.read_text())
+        for stat in ("rec", "rush", "pass"):
+            x = m.get(stat) or {}
+            if not x.get("scored"):
+                continue
+            p = x["pooled"]
+            out.append({"sport": "NFL", "test": "median_map_test", "arm": stat, "kind": "NFL yards median map MAE",
+                        "n": p["rows"], "effect": p["diff"], "lo": p["diff"] - z * p["se_game"],
+                        "hi": p["diff"] + z * p["se_game"], "alpha": 0.05, "se": p["se_game"],
+                        "mde": pc.mde(p["se_game"], 0.05), "better": "lower", "verdict": m.get("verdict"),
+                        "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share"})
     wp = NFL / "wind_pass_yards_test.json"
     if wp.exists():
         w = json.loads(wp.read_text())

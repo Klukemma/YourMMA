@@ -302,7 +302,11 @@ def test_each_ticket_shows_its_legs_chance_and_est_payout_from_the_payload(tmp_p
         assert t["built"], t["kind"]
         assert f'<b class="num">{_pct(t["chance"])}</b> <span class="mini">the product of the legs\' chances</span>' in card
         assert f'returns <b class="num">${stake * t["est_payout"]:.2f}</b> <span class="est">est.</span>' in card
-        assert f'Fair odds at the product chance: <b class="num">{1 / t["chance"]:.2f}</b>' in card
+        import nfl_sgp_links as links                     # C1-01: the linked chance when its test passed
+        lc = links.linked_chance(t, s["links"])
+        assert (f'Fair odds at the product chance: <b class="num">{1 / t["chance"]:.2f}</b>' if lc is None else
+                f'Est. chance with same-game links: <b class="num">{_pct(lc)}</b> <span class="est">est.</span> · '
+                f'fair odds <b class="num">{1 / lc:.2f}</b>') in card
         for leg in t["legs"]:
             assert f'<span class="num lead">{_pct(leg["chance"], 0)}</span>' in card
             assert f'<span class="mini num"> {leg["decimal"]:.2f}</span> <span class="est">est.</span>' in card
@@ -385,7 +389,9 @@ def test_stakes_quote_gives_the_exact_payout_and_stays_on_the_phone(tmp_path):
     other = _ticket_html(page, "2026_07_LV_KC", "medium")
     assert f'value="{week["sgp"]["stake"]:g}"' in other
     blocked = _render(tmp_path, week, no_storage=True)["parlays"]
-    assert "Parlays" in blocked and 'value="+450"' not in blocked and "Fair odds at the product chance" in blocked
+    assert "Parlays" in blocked and 'value="+450"' not in blocked
+    # C1-01: the fair-odds line is the linked chance's when its test passed, else the product's
+    assert ("Est. chance with same-game links" if week["sgp"]["links"]["ships"] else "Fair odds at the product chance") in blocked
 
 
 @needs_node
@@ -1323,6 +1329,32 @@ def test_a_quote_too_short_for_even_the_bands_most_generous_hit_rate_is_said_and
 
 
 @needs_node
+def test_the_stake_box_fair_odds_use_the_same_game_links_when_their_test_passed(tmp_path):
+    """C1-01: with sgp.links shipping, each built ticket's stake box shows the
+    linked chance and its fair odds, computed in the page exactly as
+    nfl_sgp_links.linked_chance computes it; without it, the product line
+    stays and says why."""
+    import nfl_sgp_links as links
+    week, games = _sgp_week()
+    built = [t for t in games["priced"]["tickets"] if t["built"]]
+    fake = {"ships": True, "pairs": list(links.PAIRS), "clip": [0.001, 0.999], "words": "WORDS", "reason": None,
+            "coefficients": {k: {"a": -0.1, "b": 1.05, "n_over": 0.2, "n_under": -0.15, "n_own": 0.05,
+                                 "n_other": -0.3, "n_tdtd": 0.1} for k in ("small", "medium", "large", "rookie")}}
+    on = json.loads(json.dumps(week))
+    on["sgp"]["links"] = fake
+    expr = "WEEK.games.find((g) => g.game_id === '2026_07_LV_KC').tickets.filter((t) => t.built).map((t) => [linkedChance(t, WEEK.sgp), fairLine(t, WEEK.sgp, 1 / t.chance)])"
+    got = _render(tmp_path, on, evaluate=expr)["evaled"]
+    assert len(got) == len(built) > 0
+    for (lc, line), t in zip(got, built):
+        assert abs(lc - links.linked_chance(t, fake)) < 1e-12
+        assert "Est. chance with same-game links" in line and "WORDS" in line and "product chance" not in line
+    off = json.loads(json.dumps(week))
+    off["sgp"]["links"] = {"ships": False, "reason": "the same-game links test did not pass"}
+    line = _render(tmp_path, off, evaluate="fairLine(WEEK.games.find((g) => g.game_id === '2026_07_LV_KC').tickets.find((t) => t.built), WEEK.sgp, 2.5)")["evaled"]
+    assert "Fair odds at the product chance" in line and "did not pass" in line
+
+
+@needs_node
 def test_before_staking_says_no_edge_the_shared_legs_and_losing_runs_from_the_file(tmp_path):
     """C1-20: the Kelly line carries the payload's no-edge words; the
     overlap is the replay block's (or says why it is missing); each kind's
@@ -1438,3 +1470,46 @@ def test_stars_work_with_phone_storage_blocked(tmp_path):
     # Only a pick, a scorer and a ticket can be starred: no spread or total star.
     js = (APP / "app.js").read_text()
     assert set(re.findall(r"starBtn\(`(\w+):", js)) == {"pick", "td", "tkt"}
+
+
+@needs_node
+def test_a_final_card_grades_ours_the_market_and_the_model_and_shows_our_score_beside_the_final(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2020-10-25T17:00:00Z", status="final", score={"home": 17, "away": 24},
+                     model_prob=0.45, market_prob=0.78, model_spread=7.0, model_total=45.0)
+    html = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [g]})["week"]
+    closed = html.split("</summary>", 1)[0]
+    assert '<span class="k">Picks</span>' in closed and "ours <b>KC</b>" in closed and "market <b>KC</b>" in closed
+    assert "model alone <b>LV</b>" in closed
+    assert '<span class="k">Score</span>' in closed and "final 24–17" in closed and "ours LV 19–26 KC" in closed
+    assert "off by 4.0 on the total, 14.0 on the margin" in closed
+    # A game still to play has neither row.
+    up = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-10-25T20:25:00Z")
+    html2 = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [up]})["week"]
+    assert '<span class="k">Picks</span>' not in html2 and '<span class="k">Score</span>' not in html2
+
+
+@needs_node
+def test_a_ticket_td_leg_shows_the_players_injury_status_exactly_when_he_is_listed(tmp_path):
+    """C1-08: the badge is the game's injury report, by gsis id: on every TD
+    leg of a listed player, on no other leg."""
+    week, games = _sgp_week()
+    game = next(g for g in week["games"] if g["game_id"] == "2026_07_LV_KC")
+    tds = [leg for t in game["tickets"] for leg in t["legs"] if leg["kind"] == "TD" and leg.get("gsis_id")]
+    assert len({leg["gsis_id"] for leg in tds}) >= 2
+    listed = tds[0]["gsis_id"]
+    game["injury_status"] = {listed: "Questionable", "00-NOT-ON-A-LEG": "Out"}
+    page = _render(tmp_path, week)["parlays"]
+    for t in game["tickets"]:
+        card = _ticket_html(page, "2026_07_LV_KC", t["kind"])
+        for leg in t["legs"]:
+            item = card.split(f"<b>{leg.get('name') or leg.get('label')}</b>", 1)[1].split("</li>", 1)[0] \
+                if leg["kind"] == "TD" else ""
+            if leg["kind"] == "TD" and leg.get("gsis_id") == listed:
+                assert '<span class="st questionable" data-leg-status>Questionable</span>' in item
+            elif leg["kind"] == "TD":
+                assert "data-leg-status" not in item
+    assert page.count("data-leg-status") == sum(
+        1 for t in game["tickets"] for leg in t["legs"] if leg["kind"] == "TD" and leg.get("gsis_id") == listed)
+    # A game without the field (an older week.json) shows no badge.
+    del game["injury_status"]
+    assert "data-leg-status" not in _render(tmp_path, week)["parlays"]
