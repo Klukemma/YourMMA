@@ -607,8 +607,53 @@ const DESK = (() => {
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
+  // The quick view (the owner's): one day, and/or only the high-confidence
+  // picks, across every league or card at once - the high-confidence ones
+  // with the best payout on top. Days are the phone's own calendar days.
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayOf = (iso, now = Date.now()) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const diff = Math.round((dayStart(t) - dayStart(now)) / 86400000);
+    return diff < 0 ? "past" : diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff <= 6 ? "week" : "later";
+  };
+  const QUICK_DAYS = [["all", "All"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "7 days"]];
+  const inDay = (day, iso, now = Date.now()) => {
+    if (day === "all") return true;
+    const k = dayOf(iso, now);
+    return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
+  };
+  const quickGet = (key) => {
+    try { const q = JSON.parse(sessionStorage.getItem(key) || "null"); if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high }; }
+    catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false };
+  };
+  const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
+  // counts: {all, today, tomorrow, week, high} - high counts within the chosen day.
+  const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
+      <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
+        counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
+      <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+    </div>`;
+  // A click on the bar: the new choice (kept for this visit), or null.
+  const quickClick = (e, key) => {
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qclear]");
+    if (!t) return null;
+    const q = quickGet(key);
+    if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
+    else if (t.hasAttribute("data-qhigh")) q.high = !q.high;
+    else { q.day = "all"; q.high = false; }
+    quickSet(key, q);
+    return q;
+  };
+  const quickOn = (q) => q.day !== "all" || q.high;
+  // Best payout first; an item with no price goes last, in its first order.
+  const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
+    .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
+
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout };
 })();
 // desk.js:end
 
@@ -2875,15 +2920,85 @@ function stamp() {
   s.textContent = made ? `Updated ${made}` : "Pick Desk";
 }
 
+// The quick view (the owner's): one day, and/or only the high-confidence
+// picks - the Strong and Solid tiers, each with its measured record - with
+// the games still to play sorted by the best moneyline on file for the
+// picked side, the biggest payout first.
+const QKEY = "yournfl-quick";
+const HIGH_TIERS = new Set(["STRONG", "SOLID"]);
+const TIER_WORD = { STRONG: "Strong", SOLID: "Solid", LEAN: "Lean", "TOSS-UP": "Toss-up" };
+const isHigh = (g) => !!g.pick && HIGH_TIERS.has(g.tier);
+// The pick's best moneyline on file and its book, as American odds and decimal.
+function payOf(g) {
+  const m = g.market || {};
+  const home = g.pick === g.home;
+  const ml = home ? (m.best_home_ml ?? m.home_ml) : (m.best_away_ml ?? m.away_ml);
+  if (ml == null) return null;
+  const dec = ml > 0 ? 1 + ml / 100 : 1 + 100 / Math.abs(ml);
+  return { ml, dec, book: home ? (m.best_home_ml != null ? m.best_home_book : null) : (m.best_away_ml != null ? m.best_away_book : null) };
+}
+function quickWeek(games, d, q) {
+  const live = games.filter((g) => DESK.dayOf(g.kickoff) !== "past");
+  const counts = { all: null, high: 0 };
+  for (const k of ["today", "tomorrow", "week"]) counts[k] = live.filter((g) => DESK.inDay(k, g.kickoff)).length;
+  const inWindow = live.filter((g) => DESK.inDay(q.day, g.kickoff));
+  counts.high = inWindow.filter(isHigh).length;
+  const bar = DESK.quickBar(q, counts);
+  if (!DESK.quickOn(q)) return { bar, html: null };
+  const dayWord = { all: "From today on", today: "Today", tomorrow: "Tomorrow", week: "The next 7 days" }[q.day];
+  const tierRec = (t) => (d.tiers || {})[t];
+  let html;
+  if (q.high) {
+    const list = inWindow.filter(isHigh);
+    const open = DESK.byPayout(list.filter((g) => phase(g) === "upcoming"), (g) => (payOf(g) || {}).dec ?? null);
+    const rest = list.filter((g) => phase(g) !== "upcoming");
+    const rank = (g, i) => {
+      const pay = payOf(g);
+      const rec = tierRec(g.tier);
+      return `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(g.pick)} · ${esc(TIER_WORD[g.tier] || g.tier)} ${pct(g.pick_prob)}</span>
+        <span>· ${pay ? `pays <b>${esc(odds(pay.ml))}</b> <span class="mini">(${esc(pay.dec.toFixed(2))}${pay.book ? `, best: ${esc(pay.book)}` : ""})</span>` : `<span class="mini">no price on file</span>`}</span>${
+        rec && rec.picks ? `<span class="mini">· the tier was right ${pct(rec.hit_rate)} of ${esc(rec.picks.toLocaleString())} past picks</span>` : ""}</div>`;
+    };
+    html = `${open.length ? `<div class="eyebrow">${esc(dayWord)} · still to play, biggest payout first</div>
+        <div class="quicklist">${open.map((g, i) => `<div>${rank(g, i)}<div class="matches">${gameRow(g, d)}</div></div>`).join("")}</div>` : ""}
+      ${rest.length ? `<div class="eyebrow" style="margin-top:14px">${esc(dayWord)} · kicked off or final</div>
+        <div class="matches">${rest.map((g) => gameRow(g, d)).join("")}</div>` : ""}
+      ${list.length ? "" : `<div class="empty">No Strong or Solid pick ${q.day === "all" ? "to come this week" : esc(dayWord.toLowerCase())}.</div>`}`;
+  } else {
+    const inDays = new Map();
+    for (const g of inWindow) {
+      const k = dayKey(g.kickoff);
+      if (!inDays.has(k)) inDays.set(k, []);
+      inDays.get(k).push(g);
+    }
+    html = inWindow.length ? `<div class="days">${[...inDays.entries()].map(([day, list]) =>
+      `<div class="day" data-day><div class="eyebrow sticky-head"><span class="hd">${esc(day)}</span></div>
+        <div class="matches">${list.map((g) => gameRow(g, d)).join("")}</div></div>`).join("")}</div>`
+      : `<div class="empty">No games ${esc(dayWord.toLowerCase())}.</div>`;
+  }
+  const note = `<p class="mini quicknote">${q.high
+    ? "High confidence: the Strong and Solid tiers, the model's surest. A bigger payout means the market rates the pick less likely: it is not a better bet by itself, and the market is hard to beat."
+    : ""} <button type="button" class="qclear" data-qclear>Show the whole week</button></p>`;
+  return { bar, html: note + html };
+}
+document.addEventListener("click", (e) => {
+  if (DESK.quickClick(e, QKEY) && WEEK) BOOT.week(true);
+});
+
 const BOOT = {
-  async week() {
+  async week(reuse = false) {
     const el = $("view-week");
-    el.innerHTML = DESK.skeleton(4);
     let d;
-    try { d = await load("week"); } catch (e) { return fail(el, e, "the week", () => BOOT.week()); }
-    WEEK = d;
-    // history.json (N2-01) is optional: an older saved copy has none.
-    try { HISTORY = await load("history"); } catch (e) { HISTORY = null; }
+    // The quick view's buttons redraw from the file already loaded.
+    if (reuse && WEEK) d = WEEK;
+    else {
+      el.innerHTML = DESK.skeleton(4);
+      try { d = await load("week"); } catch (e) { return fail(el, e, "the week", () => BOOT.week()); }
+      WEEK = d;
+      // history.json (N2-01) is optional: an older saved copy has none.
+      try { HISTORY = await load("history"); } catch (e) { HISTORY = null; }
+    }
     stamp();
     DETAILS.clear();
     const games = d.games || [];
@@ -2913,6 +3028,7 @@ const BOOT = {
     const seg = states.length > 2
       ? `<div class="seg" role="group" aria-label="Show games">${states.map(([k, label, n]) =>
           `<button type="button" data-filter="${k}" aria-pressed="${k === "all"}">${label} <span class="num" data-count="${k}">${n}</span></button>`).join("")}</div>` : "";
+    const qv = quickWeek(games, d, DESK.quickGet(QKEY));
     const notes = ["tiers", "value_off", "lines", "players", "news", "injuries"]
       .filter((k) => d.caveats && d.caveats[k])
       .map((k) => `<p style="margin:0">${esc(d.caveats[k])}</p>`).join("");
@@ -2930,8 +3046,9 @@ const BOOT = {
       ${sinceLine(d)}
       ${fold(d.caveats && d.caveats.model)}
       ${restNote(d)}
-      ${seg}
-      ${games.length ? `<div class="days" id="week-days">${days}</div>` : `<div class="empty">No games this week.</div>`}
+      ${qv.bar}
+      ${qv.html != null ? qv.html : `${seg}
+      ${games.length ? `<div class="days" id="week-days">${days}</div>` : `<div class="empty">No games this week.</div>`}`}
       ${pastWeeks(d)}
       ${upsetCard(games, d)}
       <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the week.</b>

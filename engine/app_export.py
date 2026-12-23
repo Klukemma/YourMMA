@@ -1433,6 +1433,27 @@ def expected_range(history, today=None):
                     f"since {since} ({current['label'].lower()}, the engine shown now)", replay=er.replay("UFC"))
 
 
+# The quick view's "high confidence" (the owner's): a pick the model gives
+# this chance or more. Not a measured band - the card's bet labels are not
+# shown for that reason - so its own record rides with it.
+HIGH_CONFIDENCE = 0.65
+
+
+def high_confidence(history, at_least=HIGH_CONFIDENCE):
+    """The engine shown now's graded picks at `at_least` or more, one per
+    bout as the record counts them: {at_least, bouts, right, scope}."""
+    from grade import ENGINE_VERSIONS, SMALL_SAMPLE, engine_version
+    from ufc_miss_audit import bouts
+    current = ENGINE_VERSIONS[-1]
+    picks = [p for _, _, p in bouts(history)
+             if engine_version(p) == current["key"] and p.get("win_probability") is not None
+             and float(p["win_probability"]) >= at_least]
+    return {"at_least": at_least, "bouts": len(picks),
+            "right": sum(p["status"] == "correct" for p in picks),
+            "small_sample": len(picks) < SMALL_SAMPLE,
+            "scope": f"since {current['from']} ({current['label'].lower()}, the engine shown now)"}
+
+
 def performance_payload(history, auc_by_year=None, backtest=None,
                         strategies=None):
     """The track record and what the strategies actually returned.
@@ -1476,6 +1497,7 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             "near_close": summary.get("near_close"),
             # G1-20: this year's count right against the range its chances expected.
             "expected_range": expected_range(history),
+            "high_confidence": high_confidence(history),
             "upcoming": upcoming(history),
         },
         "auc_by_year": auc_by_year or [],

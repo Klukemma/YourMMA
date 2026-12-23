@@ -1603,3 +1603,31 @@ def test_a_ticket_td_leg_shows_the_players_injury_status_exactly_when_he_is_list
     # A game without the field (an older week.json) shows no badge.
     del game["injury_status"]
     assert "data-leg-status" not in _render(tmp_path, week)["parlays"]
+
+
+@needs_node
+def test_the_quick_view_lists_strong_and_solid_picks_biggest_payout_first(tmp_path):
+    # The owner: high-confidence picks, the best payouts on top.
+    m = lambda home_ml, away_ml, **kw: dict(TICKETS_MARKET, home_ml=home_ml, away_ml=away_ml, **kw)
+    games = [
+        _ticket_game("2099_01_LV_KC", kickoff="2099-01-05T18:00:00Z", tier="STRONG", pick_prob=0.8,
+                     market=m(-300.0, 250.0, best_home_ml=-280.0, best_home_book="BookA")),
+        _ticket_game("2099_01_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-01-05T21:00:00Z", tier="SOLID",
+                     pick="BUF", pick_prob=0.68, market=m(-180.0, 150.0)),
+        _ticket_game("2099_01_DAL_PHI", home="PHI", away="DAL", kickoff="2099-01-06T01:00:00Z", tier="LEAN",
+                     pick="PHI", pick_prob=0.58, market=m(-130.0, 110.0)),
+        _ticket_game("2099_01_CHI_GB", home="GB", away="CHI", kickoff="2099-01-06T18:00:00Z", tier="SOLID",
+                     pick="GB", pick_prob=0.7, market={}),
+    ]
+    week = {"season": 2098, "week": 18, "label": "Week 18", "games": games,
+            "tiers": {"STRONG": {"hit_rate": 0.82, "picks": 573}, "SOLID": {"hit_rate": 0.73, "picks": 770}}}
+    out = _render(tmp_path, week, evaluate='quickWeek(WEEK.games, WEEK, {day: "all", high: true})')["evaled"]
+    html = out["html"]
+    order = [html.index(f'data-game="{g}"') for g in ("2099_01_NYJ_BUF", "2099_01_LV_KC", "2099_01_CHI_GB")]
+    assert order == sorted(order)                       # -180 pays more than -280; no price last
+    assert 'data-game="2099_01_DAL_PHI"' not in html    # a LEAN pick is not high confidence
+    assert "pays <b>−280</b>" in html and "best: BookA" in html and "no price on file" in html
+    assert "the tier was right 82% of 573 past picks" in html
+    assert 'data-qhigh aria-pressed="true">High confidence <span class="num">3</span>' in out["bar"]
+    # Off, the week is drawn as before.
+    assert _render(tmp_path, week, evaluate='quickWeek(WEEK.games, WEEK, {day: "all", high: false}).html')["evaled"] is None

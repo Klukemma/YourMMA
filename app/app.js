@@ -613,8 +613,53 @@ const DESK = (() => {
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
+  // The quick view (the owner's): one day, and/or only the high-confidence
+  // picks, across every league or card at once - the high-confidence ones
+  // with the best payout on top. Days are the phone's own calendar days.
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayOf = (iso, now = Date.now()) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const diff = Math.round((dayStart(t) - dayStart(now)) / 86400000);
+    return diff < 0 ? "past" : diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff <= 6 ? "week" : "later";
+  };
+  const QUICK_DAYS = [["all", "All"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "7 days"]];
+  const inDay = (day, iso, now = Date.now()) => {
+    if (day === "all") return true;
+    const k = dayOf(iso, now);
+    return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
+  };
+  const quickGet = (key) => {
+    try { const q = JSON.parse(sessionStorage.getItem(key) || "null"); if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high }; }
+    catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false };
+  };
+  const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
+  // counts: {all, today, tomorrow, week, high} - high counts within the chosen day.
+  const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
+      <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
+        counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
+      <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+    </div>`;
+  // A click on the bar: the new choice (kept for this visit), or null.
+  const quickClick = (e, key) => {
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qclear]");
+    if (!t) return null;
+    const q = quickGet(key);
+    if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
+    else if (t.hasAttribute("data-qhigh")) q.high = !q.high;
+    else { q.day = "all"; q.high = false; }
+    quickSet(key, q);
+    return q;
+  };
+  const quickOn = (q) => q.day !== "all" || q.high;
+  // Best payout first; an item with no price goes last, in its first order.
+  const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
+    .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
+
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout };
 })();
 // desk.js:end
 
@@ -1287,7 +1332,94 @@ document.addEventListener("click", (e) => {
   BOOT.card();
 });
 
+// The quick view (the owner's): one day, and/or only the high-confidence
+// picks, across UFC and PFL whatever the switch holds; with high confidence
+// on, the bouts still to fight sort by the pick's price on file, the biggest
+// payout first. The card's bet labels are not measured, so high confidence
+// is a chance (the engine's, from performance.json) with its own record.
+const QKEY = "yourmma-quick";
+async function quickData() {
+  const get = async (name) => { try { return await load(name); } catch (e) { return null; } };
+  return { card: CARD || (CARD = await get("card")), pfl: PFLD || (PFLD = await get("pfl")),
+    perf: PERF || (PERF = await get("performance")) };
+}
+const highOf = (perf) => ((perf && perf.track_record) || {}).high_confidence || null;
+function quickItems({ card, pfl }) {
+  const items = [];
+  const ev = (card && card.event) || {};
+  const when = ev.first_start || (ev.date ? `${ev.date}T12:00:00` : null);
+  for (const f of (card && card.fights) || []) {
+    items.push({ promo: "UFC", f, when, event: ev.name, chance: f.pick == null ? null : f.win_prob, dec: f.decimal ?? null });
+  }
+  if (pfl && pfl.event && pfl.chances_shown !== false) {
+    for (const b of pfl.bouts || []) {
+      items.push({ promo: "PFL", b, when: `${b.date || pfl.event.date}T12:00:00`, event: pfl.event.name,
+        chance: b.pick == null || b.p_a == null ? null : Math.max(b.p_a, 1 - b.p_a), dec: null });
+    }
+  }
+  return items;
+}
+function quickMma(data, q) {
+  const hc = highOf(data.perf);
+  const isHigh = (x) => hc && x.chance != null && x.chance >= hc.at_least;
+  const live = quickItems(data).filter((x) => DESK.dayOf(x.when) !== "past");
+  const counts = { all: null, high: 0 };
+  for (const k of ["today", "tomorrow", "week"]) counts[k] = live.filter((x) => DESK.inDay(k, x.when)).length;
+  const inWindow = live.filter((x) => DESK.inDay(q.day, x.when));
+  counts.high = inWindow.filter(isHigh).length;
+  const bar = DESK.quickBar(q, counts);
+  if (!DESK.quickOn(q)) return { bar, html: null };
+  const dayWord = { all: "From today on", today: "Today", tomorrow: "Tomorrow", week: "The next 7 days" }[q.day];
+  const row = (x, i) => x.f ? boutRow(x.f, i) : pflBout(x.b, i);
+  const record = hc ? `Picks at ${pct(hc.at_least)} or more were right ${esc(hc.right)} of ${esc(hc.bouts)} ${esc(hc.scope)}${
+    hc.small_sample ? ": a small sample, so read it loosely" : ""}.` : "No high-confidence record on file yet.";
+  let html;
+  if (q.high) {
+    const list = inWindow.filter(isHigh);
+    const open = DESK.byPayout(list, (x) => x.dec);
+    const rank = (x, i) => {
+      const who = x.f ? x.f.pick : x.b.pick;
+      const price = x.f && x.f.odds != null ? `pays <b>${esc(odds(x.f.odds))}</b> <span class="mini">(${esc(Number(x.dec).toFixed(2))}${x.f.book ? `, ${esc(x.f.book)}` : ""})</span>`
+        : `<span class="mini">${x.promo === "PFL" ? "results model, no prices" : "no price on file"}</span>`;
+      return `<div class="qrank"><span class="n">${i + 1}</span><span>${esc(who)} · ${pct(x.chance)}</span><span>· ${price}</span>
+        <span class="mini">· ${esc(x.promo)}: ${esc(x.event || "")}</span></div>`;
+    };
+    html = list.length ? `<div class="eyebrow">${esc(dayWord)} · biggest payout first</div>
+        <div class="quicklist">${open.map((x, i) => `<div>${rank(x, i)}<div class="matches">${row(x, i)}</div></div>`).join("")}</div>`
+      : `<div class="empty">No pick at ${hc ? pct(hc.at_least) : "the high-confidence level"} or more ${q.day === "all" ? "on a card still to come" : esc(dayWord.toLowerCase())}.</div>`;
+  } else {
+    const groups = new Map();
+    for (const x of inWindow) {
+      const k = `${x.promo}: ${x.event || ""}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(x);
+    }
+    html = inWindow.length ? [...groups.entries()].map(([k, list]) => `<div class="eyebrow">${esc(k)} · ${esc(longDate(list[0].when.slice(0, 10)))}</div>
+        <div class="matches">${list.map(row).join("")}</div>`).join("")
+      : `<div class="empty">No card ${esc(dayWord.toLowerCase())}. A UFC card appears once the weekly run posts it; a PFL card once its bouts are announced.</div>`;
+  }
+  const note = `<p class="mini quicknote">UFC and PFL together. ${q.high
+    ? `High confidence: picks the model gives ${hc ? pct(hc.at_least) : "a high chance"} or more. ${record} A bigger payout means the market rates the pick less likely: it is not a better bet by itself, and the market is hard to beat.`
+    : ""} <button type="button" class="qclear" data-qclear>Back to the card</button></p>`;
+  return { bar, html: note + html };
+}
+async function quickCard(el, q) {
+  el.innerHTML = DESK.skeleton(3);
+  const data = await quickData();
+  GRADED = data.card ? cardOver(data.card, data.perf) : null;
+  const qv = quickMma(data, q);
+  el.innerHTML = `${DESK.banner()}
+    <div class="hero"><div class="eyebrow">Quick view</div><h1>Fights</h1></div>
+    ${qv.bar}${qv.html}`;
+  showCompareLinks();
+}
+document.addEventListener("click", (e) => {
+  if (DESK.quickClick(e, QKEY)) BOOT.card();
+});
+
 BOOT.card = async () => {
+  const q = DESK.quickGet(QKEY);
+  if (DESK.quickOn(q)) return quickCard($("view-card"), q);
   if (LEAGUE === "pfl") return pflCard();
   const el = $("view-card");
   el.innerHTML = leagueSwitch() + DESK.skeleton(4);
@@ -1328,9 +1460,11 @@ BOOT.card = async () => {
   const about = [d.caveats.intel, d.caveats.simulation].filter(Boolean)
     .map((t) => `<p style="margin:0">${esc(t)}</p>`).join("");
 
+  const qbar = quickMma(await quickData(), DESK.quickGet(QKEY)).bar;
   el.innerHTML = `
     ${leagueSwitch()}
     ${DESK.banner()}
+    ${qbar}
     <div class="hero">
       <div class="eyebrow">${esc(longDate(d.event.date))}</div>
       <h1>${esc(d.event.name ?? "Fight card")}</h1>
@@ -1497,6 +1631,8 @@ async function pflCard() {
   try { d = PFLD || (PFLD = await load("pfl")); }
   catch (e) { return fail(el, e, "the PFL card", () => { PFLD = null; BOOT.card(); }); }
   if (LEAGUE !== "pfl") return;
+  const qbar = quickMma(await quickData(), DESK.quickGet(QKEY)).bar;
+  if (LEAGUE !== "pfl") return;
   const s = $("stamp");
   if (s) s.textContent = d.generated ? `PFL updated ${DESK.ago(d.generated)}` : "Fight Desk";
   const cav = d.caveats || {};
@@ -1509,7 +1645,7 @@ async function pflCard() {
     <div class="mini">Bouts appear once Wikipedia lists them; checked daily.</div></div>` : "";
   if (!d.event) {
     const last = d.last_event ? `Last event: ${d.last_event.name}, ${shortDate(d.last_event.date)}.` : "";
-    el.innerHTML = `${leagueSwitch()}${DESK.banner()}
+    el.innerHTML = `${leagueSwitch()}${DESK.banner()}${qbar}
       <div class="hero"><div class="eyebrow">PFL</div><h1>No PFL card to predict yet</h1>
         <div class="facts">${esc(d.missing_reason || "no card on file")}${d.data_through ? ` · results to ${esc(shortDate(d.data_through))}` : ""}</div></div>
       <div class="empty">${esc(last)} The next card appears here once its bouts are announced; checked daily.</div>
@@ -1518,7 +1654,7 @@ async function pflCard() {
   }
   const picks = d.bouts.filter((b) => b.pick != null).length;
   const fresh = d.bouts.filter((b) => b.a.new || b.b.new).length;
-  el.innerHTML = `${leagueSwitch()}${DESK.banner()}
+  el.innerHTML = `${leagueSwitch()}${DESK.banner()}${qbar}
     <div class="hero">
       <div class="eyebrow">${esc(longDate(d.event.date))} · PFL</div>
       <h1>${esc(d.event.name)}</h1>

@@ -614,3 +614,25 @@ def test_a_fighters_display_name_is_from_their_latest_bout_in_either_corner():
     swapped = df.assign(r_id=["p1", "x2", "x3"], r_name=["Patricio Freire", "Aaron Pico", "Dooho Choi"],
                         b_id=["x1", "p1", "p1"], b_name=["Dan Ige", "Patricio Pitbull", "Patricio Pitbull"])
     assert bad.latest_names(swapped)["p1"] == "Patricio Pitbull"
+
+
+def test_high_confidence_counts_the_engine_shown_nows_picks_at_the_level_one_per_bout():
+    # The quick view's "high confidence" carries its own record: the engine
+    # shown now's graded picks at 65% or more, one per bout.
+    import app_export as ax
+
+    def pick(red, blue, prob, status, stamp="2026-11-02T10:00:00", date="2026-11-08"):
+        return {"red_corner": red, "blue_corner": blue, "predicted_winner": red, "win_probability": prob,
+                "status": status, "correct": status == "correct", "timestamp": stamp, "event_date": date,
+                "event_name": "UFC Test"}
+    history = {"predictions": [
+        pick("A One", "B One", 0.70, "correct"),
+        pick("A One", "B One", 0.72, "correct", stamp="2026-11-01T10:00:00"),   # the same bout, logged earlier
+        pick("C Two", "D Two", 0.66, "incorrect"),
+        pick("E Three", "F Three", 0.60, "correct"),                             # under the level
+        pick("G Four", "H Four", 0.80, "correct", stamp="2026-09-20T10:00:00", date="2026-09-27"),  # an older engine
+        pick("I Five", "J Five", 0.90, "pending"),                               # not graded
+    ]}
+    hc = ax.high_confidence(history)
+    assert (hc["at_least"], hc["bouts"], hc["right"], hc["small_sample"]) == (0.65, 2, 1, True)
+    assert "the engine shown now" in hc["scope"]
