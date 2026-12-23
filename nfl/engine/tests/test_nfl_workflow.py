@@ -134,7 +134,7 @@ def test_ncaa_sync_is_a_mode_with_the_full_flag_and_the_token():
     token only for GitHub's API, and its files under nfl/data/ - which the
     Commit step already takes."""
     text = (WF / "nfl.yml").read_text()
-    assert "options: [predict, sync, sync-injuries, backtest, ncaa-sync, probe-ncaa, probe-pbp, probe-lines]" in text
+    assert "options: [predict, sync, sync-injuries, sync-props-data, backtest, ncaa-sync, probe-ncaa, probe-pbp, probe-lines]" in text
     run = text.split("- name: Run")[1].split("- name:")[0]
     step = run.split('"$MODE" = "ncaa-sync"')[1].split("elif")[0]
     assert "python nfl/engine/ncaa_data.py ${{ inputs.full && '--full' || '' }}" in step
@@ -252,3 +252,11 @@ def test_sync_injuries_is_a_mode_that_fetches_only_the_injury_reports():
     step = run.split('"$MODE" = "sync-injuries"')[1].split("elif")[0]
     assert "python nfl/engine/nfl_data.py --injuries" in step
     assert "nfl_approach" not in step and "--full" not in step
+
+
+def test_sync_props_data_is_a_mode_that_writes_only_the_props_files():
+    text = (WF / "nfl.yml").read_text()
+    run = text.split("- name: Run")[1].split("- name:")[0]
+    step = run.split('"$MODE" = "sync-props-data"')[1].split("elif")[0]
+    assert "python nfl/engine/nfl_data.py --extra" in step
+    assert "nfl_approach" not in step and "--full" not in step and "--injuries" not in step

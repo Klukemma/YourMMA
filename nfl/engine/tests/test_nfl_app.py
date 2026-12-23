@@ -67,9 +67,10 @@ def test_the_app_has_its_own_storage_key_and_no_module_syntax():
 
 def test_every_team_row_shows_the_record_and_the_opened_game_its_last_five():
     js = (APP / "app.js").read_text()
-    # H1-03: the closed card keeps the record; the last-five dots and scores
-    # are in the opened game.
-    assert "recLine(g[`${side}_form`])" in js and "formLine(g[`${side}_form`])" not in js
+    # The owner wants complete cards (this replaces H1-03's slimmer card):
+    # the closed card shows the record and the last-five dots; the opened
+    # game the full last-five table.
+    assert "formLine(g[`${side}_form`])" in js and "recLine(g[`${side}_form`])" not in js
     assert "formDetail(g.away, g.away_form, g.season)" in js and "formDetail(g.home, g.home_form, g.season)" in js
 
 
@@ -1130,30 +1131,35 @@ def test_the_method_sentence_on_betting_is_the_files_own(tmp_path):
 
 
 @needs_node
-def test_finished_games_fold_into_results_so_far_under_the_slate(tmp_path):
+def test_finished_games_keep_their_full_card_in_their_day(tmp_path):
     done = _ticket_game("2026_07_LV_KC", kickoff="2020-10-25T17:00:00Z", status="final", score={"home": 27, "away": 20})
     lost = _ticket_game("2026_07_DEN_SF", home="SF", away="DEN", kickoff="2020-10-25T17:00:00Z", status="final",
                         score={"home": 10, "away": 13})
     ahead = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-10-25T20:25:00Z")
     week = {"season": 2026, "week": 7, "label": "Week 7", "games": [done, lost, ahead]}
     html = _render(tmp_path, week)["week"]
-    days, results = html.split('id="week-days"')[1].split('id="week-results"')
-    assert 'data-game="2026_07_NYJ_BUF"' in days and "2026_07_LV_KC" not in days
-    assert 'data-game="2026_07_LV_KC"' in results and 'data-game="2026_07_DEN_SF"' in results
-    assert "Results so far · 2" in results and "1 of 2 picks right" in results
+    # The owner wants every game's complete card (this replaces H1-04's
+    # "Results so far" fold): finished games stay in their day.
+    assert 'id="week-results"' not in html and "Results so far" not in html
+    days = html.split('id="week-days"')[1]
+    for gid in ("2026_07_NYJ_BUF", "2026_07_LV_KC", "2026_07_DEN_SF"):
+        assert f'data-game="{gid}"' in days
+    assert 'data-status="final" data-game="2026_07_LV_KC"' in days
+    hero = html.split('class="hero"')[1].split("</div>")[0:4]
+    assert "1 of 2 picks right so far" in " ".join(hero)
     assert 'data-filter="final"' in html
 
 
 @needs_node
-def test_the_closed_card_keeps_the_record_and_the_opened_game_the_last_five(tmp_path):
+def test_the_closed_card_shows_the_record_and_last_five_and_the_opened_game_the_table(tmp_path):
     form = {"record": {"wins": 9, "losses": 4, "ties": 0},
             "last5": [{"result": "W", "code": "7", "score": "27-20", "opponent": "DEN", "home": True,
                        "date": "2026-10-18", "season": 2026, "week": 6, "game_type": "REG"}]}
     g = _ticket_game("2026_07_LV_KC", kickoff="2099-10-25T20:25:00Z", home_form=form)
     html = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [g]})["week"]
     closed, opened = html.split("</summary>", 1)
-    assert '<span class="rec num">9-4</span>' in closed and 'class="res w"' not in closed
-    assert "Likeliest TD" not in closed
+    # Complete cards: the record and the last-five dots on the closed card.
+    assert '<span class="rec num">9-4</span>' in closed and 'class="res w"' in closed
     assert 'class="res w"' in opened and "27-20" in opened
 
 
@@ -1374,3 +1380,19 @@ def test_every_price_shown_has_its_age_or_why_not(tmp_path):
     assert ("unchanged since we first saw it " + _esc(_local_stamp("2026-10-23T15:00:00Z"))) in out["free"]
     assert "at least that old" in out["free"]
     assert "has not noted it yet" in out["unnoted"]
+
+
+@needs_node
+def test_past_cards_leave_out_todays_team_records_and_every_card_can_open_all(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2020-10-25T17:00:00Z", status="final", score={"home": 27, "away": 20})
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [g]}
+    expr = ("(() => { HISTORY = {teams: {KC: {live: {winner: [1, 2], total: [1, 2]}}, LV: {live: {winner: [2, 2], total: [0, 2]}}}};"
+            " const past = Object.assign({}, WEEK, {__past: true});"
+            " return {past: gameRow(WEEK.games[0], past), live: gameRow(WEEK.games[0], WEEK),"
+            " detail: DETAILS.get(WEEK.games[0].game_id)()}; })()")
+    out = _render(tmp_path, week, evaluate=expr)["evaled"]
+    # A past week's card: no records that run to today, no team-history sheet.
+    assert 'class="tmini"' in out["live"] and 'data-sheet="hist"' in out["live"]
+    assert 'class="tmini"' not in out["past"] and 'data-sheet="hist"' not in out["past"]
+    # The opened card has the one switch for every section.
+    assert "data-openall" in out["detail"]
