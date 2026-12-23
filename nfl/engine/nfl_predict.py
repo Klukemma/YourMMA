@@ -680,7 +680,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     td_live = ntd.fit_live(season, games=games, built=td_built)
     td_ships = ntd.shipped_groups(td_report)
     props_built = nprops.build_with_state(games, nprops.load_lines(), listed=td_built[1]["listed"],
-                                          injuries=injuries)
+                                          injuries=injuries, last=td_built[1]["last_table"])
     props_report = nprops.report(props_built[0], nprops.walk_forward(props_built[0]))
     props_live = nprops.fit_live(season, games=games, built=props_built)
     news = nnews.load(news_path)

@@ -111,6 +111,9 @@ Every game card also carries:
   practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
   It also hands back the share a returning teammate's stand-ins took while he was out
   (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
+  Rushing and receiving also read the player's last game on its own - his snap share, whether
+  he left early or lost his role, and how far his shares moved (`nfl_last_game.py`, shipped by
+  a pre-registered test, B1-09); the touchdown chance reads the same.
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 

@@ -190,6 +190,14 @@ pre-registered, run once on 2026-12-23: rushing MAE -0.025 yards over
 It failed for receiving yards and touchdowns. build() computes the
 returning rows from the snapshot; project_team() takes the game's
 (`returning`).
+
+THE LAST GAME. Rushing and receiving also read nfl_last_game.LAST: the
+player's snap share in his last game, whether it was under half his usual
+share, and how far his carry and target shares moved from his averages in
+it. Shipped by experiments/last_game_test.py (B1-09, pre-registered, run
+once on 2026-12-23: rushing MAE -0.071 yards, receiving -0.045, every
+period better). The partial-game flag compares with nfl_td's weighted snap
+share, so build() takes nfl_td's table (`last`).
 """
 
 import json
@@ -209,6 +217,7 @@ from threadpoolctl import threadpool_limits   # ships with scikit-learn, a requi
 
 import nfl_data as nd
 import nfl_injury_tag as nit
+import nfl_last_game as nlg
 import nfl_returning as nret
 import nfl_td as nt
 import nfl_vacated as nv
@@ -291,13 +300,18 @@ OWN_TAG = {"rush": nit.OWN}
 # Returning teammates, for the stat it was measured on (nfl_returning;
 # experiments/returning_test.py passed for rushing only).
 RETURNING = {"rush": nret.RET_YARDS}
+# Last-game snap signals, for the stats they were measured on
+# (nfl_last_game; experiments/last_game_test.py passed for both).
+LAST_GAME = {"rush": nlg.LAST, "rec": nlg.LAST}
 
 
 def ridge_columns(stat):
     """The ridge's columns for one stat: RIDGE_FEATURES, plus who else is
     out for rushing and receiving, plus the player's own injury tag and
-    returning teammates for rushing."""
-    return RIDGE_FEATURES + VACATED.get(stat, []) + OWN_TAG.get(stat, []) + RETURNING.get(stat, [])
+    returning teammates for rushing, plus last-game snap signals for
+    rushing and receiving."""
+    return (RIDGE_FEATURES + VACATED.get(stat, []) + OWN_TAG.get(stat, []) + RETURNING.get(stat, [])
+            + LAST_GAME.get(stat, []))
 LABELS = list(YARDS.values())
 META = ["game_id", "season", "week", "game_type", "kickoff", "team", "opponent", "gsis_id",
         "name", "position", "started"]
@@ -434,7 +448,7 @@ def _derive(frame):
     return frame
 
 
-def build(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None):
+def build(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None, last=None):
     """One row per (game, player) who took an offensive snap: META, pre-game
     FEATURES (with nfl_vacated.VAC_YARDS and nfl_injury_tag.OWN), and the
     yardage LABELS (NaN until the game is played and its box score is in).
@@ -442,11 +456,13 @@ def build(games, lines, params=PropsParams(), listed=None, injuries=None, return
     read from the snapshot when None); `injuries` the injury reports (the
     snapshot's when None); `returning` the returning teammates
     (nfl_returning.returning(), computed from `lines` and `injuries` when
-    None)."""
-    return build_with_state(games, lines, params, listed, injuries, returning)[0]
+    None); `last` nfl_last_game.table() of nfl_td's frame (nfl_td's
+    state["last_table"]; computed from nfl_td.build_base() when None)."""
+    return build_with_state(games, lines, params, listed, injuries, returning, last)[0]
 
 
-def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None):
+def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None,
+                     last=None):
     """build(), plus every player's and team's state after the last game
     played - what the live projection reads."""
     if injuries is None:
@@ -455,6 +471,8 @@ def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=N
         listed = nt.out_listed(games, injuries=injuries)
     if returning is None:
         returning = nret.returning(games, lines, injuries)
+    if last is None:
+        last = nlg.table(games, lines, nt.build_base(games, lines))
     with_stats = set(lines.loc[lines["has_stats"], "game_id"])
     stats = lines[list(STATS)].to_numpy(float)
     label_cols = [_I[c] for c in LABELS]
@@ -517,8 +535,8 @@ def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=N
                        pd.DataFrame(np.array(labels, float).reshape(-1, len(LABELS)), columns=LABELS)],
                       axis=1)
     frame = nit.add_own(nv.add_vacated(_derive(frame), listed, "yards"), nit.report_lines(injuries))
-    frame = nret.add_returning(frame, returning, "yards")
-    return frame, {"players": players, "teams": teams, "params": params}
+    frame = nlg.add_last(nret.add_returning(frame, returning, "yards"), last[0])
+    return frame, {"players": players, "teams": teams, "params": params, "last": last[1]}
 
 
 # ---------------------------------------------------------------- the model
@@ -817,6 +835,7 @@ def _project(live, pool, team, implied_for, implied_against, home, playoff, star
         rows[c] = [float(tags.get(g, [0.0] * len(nit.OWN))[j]) for g, _ in pool]
     ret = returning if returning is not None else pd.DataFrame(columns=nret.RET_COLUMNS)
     rows = nret.add_returning(rows, ret.assign(game_id=LIVE_GAME, team=team), "yards")
+    rows = nlg.add_live(rows, live.state.get("last") or {})
     proj = {s: live.models[s].predict(rows) for s in YARDS}
     out = []
     for j, (gsis, pl) in enumerate(pool):
