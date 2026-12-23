@@ -145,6 +145,30 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in comps_test_plan.sha256 and main() refuses to run
 if it moves.
 
+  Registered 2026-12-23T19:06:29Z (pushed before the run), run once the same
+  evening: comps_test.json. Read it for the numbers; in words:
+
+  - THE MODEL: K_LEAGUE 10, UNKNOWN_L -100 (the dry run's candidate, chosen
+    again on DEV; K_LEAGUE 0 - no league level - was the worst pair).
+  - EVERY competition with history PASSED: below its own rates and below the
+    home edge alone in both periods, and every paired interval clear of
+    zero - UCL, UEL, UECL, LIB; KSA, AUS, ISR, COL, CHI, URU. The cups'
+    margins are the widest (a cup puts clubs of very different strength
+    together, which a cup's own rates cannot see); the leagues' narrowest in
+    AUS, COL and CHI, still above their smallest detectable effects.
+  - KOR, CRO, CZE, EGY: no history (ESPN answered HTTP 400 on their day walk;
+    Czechia's teams page lists no club) - not measured, not in the app.
+  - In a league the home edge alone is a constant (no neutral grounds), so
+    there it is the league's own rates refitted: the two baselines agree.
+  - What passing means: better than knowing nothing about the clubs. It is
+    NOT a comparison with the betting market, which no history here has;
+    in the football-data.co.uk leagues the model alone scored worse than
+    the market in every group measured, so these picks carry the caveat
+    that no price was measured.
+  - Matches left out (main stage, no 90-minute reading): 2 in UCL, 2 in LIB.
+    ESPN lists a few placeholder sides ("A/B", the winner of a tie still to
+    play) - kept as ESPN's own clubs; they are a handful of rows.
+
     python soccer/engine/experiments/comps_test.py [--dry-run | --register]
 """
 import argparse
