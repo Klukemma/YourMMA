@@ -76,8 +76,11 @@ def test_the_check_asks_for_the_same_thing_the_engine_does():
     source = (ENGINE / "predict_card.py").read_text()
     block = source[source.index("def fetch_mma_odds"):]
     block = block[:block.index("try:")]
-    for key, value in check_odds.PARAMS.items():
-        assert f"'{key}': '{value}'" in block, (key, value)
+    # D1-04: the engine asks through odds_provider.ufc_plan, which with the
+    # sharp books switched off (the default) is exactly this request.
+    import odds_provider
+    assert odds_provider.ufc_plan(env={})["params"] == check_odds.PARAMS
+    assert "_odds_provider.ufc_plan()" in block and "**_LAST_ODDS_PLAN['params']" in block
     assert check_odds.ENDPOINT in block
 
 

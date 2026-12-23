@@ -48,4 +48,8 @@ def _odds_history_in_tmp(tmp_path, monkeypatch):
     """F1-04: a test never adds to engine/data/odds_history."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     import odds_cache
+    import odds_provider
     monkeypatch.setattr(odds_cache, "HISTORY", tmp_path / "odds_history")
+    # D1-01 / D1-04: nor to the snapshot log or the sharp-book check.
+    monkeypatch.setattr(odds_cache, "SNAPSHOTS", tmp_path / "odds_snapshots.csv")
+    monkeypatch.setattr(odds_provider, "SHARP_CHECK", tmp_path / "sharp_books_check.json")
