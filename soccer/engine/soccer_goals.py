@@ -75,8 +75,8 @@ POSITION_SHARE = None
 # group; anything else (SUB, an empty one) is "U", read as the mean of all.
 _GROUPS = (("G", ("G", "GK")),
            ("D", ("CD", "CB", "D", "LB", "RB", "LWB", "RWB", "SW", "WB")),
-           ("M", ("CM", "DM", "AM", "LM", "RM", "M", "CDM", "CAM", "LAM", "RAM")),
-           ("F", ("F", "CF", "ST", "S", "LW", "RW", "LF", "RF", "SS", "W")))
+           ("M", ("CM", "DM", "AM", "LM", "RM", "M", "CDM", "CAM", "LAM", "RAM", "LCM", "RCM", "LDM", "RDM")),
+           ("F", ("F", "CF", "ST", "S", "LW", "RW", "LF", "RF", "SS", "W", "LCF", "RCF")))
 
 
 _WORDS = (("G", ("goalkeeper", "keeper")), ("D", ("defender", "back", "sweeper")),

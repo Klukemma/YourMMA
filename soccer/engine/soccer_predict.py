@@ -1221,6 +1221,8 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         # The first-goal and likeliest-scorer tests' verdicts and numbers
         # (soccer_goals.measured), which the cards print beside theirs.
         "goals_measured": goals_measured,
+        # The Upsets filter's past record (engine/experiments/upset_record_test.py).
+        "upset_record": sx.upset_record(),
     }, out_dir)
     # The combined frame, so a league whose season has fixtures but no
     # results yet still has its clubs (and their ratings) listed; with the

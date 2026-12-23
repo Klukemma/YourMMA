@@ -125,12 +125,12 @@ seen); the run reads those decisions and never re-decides them:
   match up by its pairing and its day (`soccer_schedule.key`), and a pick is never graded against,
   moved onto or hidden behind another meeting of the same clubs.
 
-## The European cups and ESPN's other leagues
+## The European cups, the Copa Libertadores and ESPN's other leagues
 
 football-data.co.uk has no file for the Champions League, the Europa League, the Conference
-League or a dozen leagues ESPN carries (the Saudi Pro League, the A-League, K League 1, Croatia,
-Czechia, Israel, Colombia, Chile, Uruguay, Egypt) - no result, no price. They come in apart from
-the 38, and never change those leagues' numbers:
+League, the Copa Libertadores or a dozen leagues ESPN carries (the Saudi Pro League, the
+A-League, K League 1, Croatia, Czechia, Israel, Colombia, Chile, Uruguay, Egypt) - no result, no
+price. They come in apart from the 38, and never change those leagues' numbers:
 
 - **Results**: ESPN's free scoreboard (`espn_history.py`, `soccer/data/espn_history/<slug>/<season>.csv.gz`
   with `index.json`), fetched only on GitHub's machines - the `sync-history` mode for the past, and
@@ -140,19 +140,27 @@ the 38, and never change those leagues' numbers:
   it (normal time; after extra time only where its scoring plays add up to the final score).
 - **The rating**: one walk-forward Elo over every football-data.co.uk result and ESPN's results of
   these competitions (`soccer_elo.py`): a club is its league's level plus its standing in it, and
-  only a tie between two leagues - a European cup match - moves a league. A cup club is the
+  only a tie between two leagues - a cup match - moves a league. The Libertadores links
+  Argentina's, Brazil's and Mexico's football-data.co.uk clubs with Colombia's, Chile's and
+  Uruguay's from ESPN's league history. A match ESPN lists twice is kept once. A cup club is the
   football-data.co.uk club where `soccer_comps.CUP_CLUBS` (checked by hand) or soccer_feed's
   tables map its ESPN id; every other one is ESPN's alone (`CUP_CLUBS_NOT` lists the ones checked
-  and left apart, with why). An ordered logit, fitted on earlier seasons, turns the rating gap
-  into home, draw and away.
+  and left apart, with why). An ordered logit, fitted on earlier seasons of the same
+  continent's cups (or of the league itself), turns the rating gap into home, draw and away. A
+  one-match final is neutral; the Libertadores' two-legged finals (to 2018) are not.
 - **What ships** is decided by `experiments/comps_test.py`, pre-registered and run once: per
   competition, the model against the competition's own earlier home/draw/away rates AND against
   the plain home edge, in log loss, in a development and a confirmation period. Passed: the model
   alone's pick. Failed or not yet measured: "No pick until the price is posted", with the test's
   numbers; a price ESPN shows (one book, marked est.) then gives the pick, as in a league whose
   model alone did not pass. No goals or scores number for any of them: the Elo prices no goals.
-- **The app**: two groups, "European cups" and "More leagues (ESPN)", after football-data.co.uk's
-  leagues in `league_order`; each with its own caveats, Record row (`backtest.by_league`, from the
+  The result is `experiments/comps_test.json`, with notes after the plan; a competition with no
+  history on ESPN (K League 1, Croatia, Czechia and Egypt so far: ESPN refused the day walk or
+  listed no club) is not measured and not in the app, with the reason in `not_in_app`. Copa
+  Sudamericana and the domestic cups are not in yet: no history fetched, no test.
+- **The app**: three groups, "European cups", "South American cups" and "More leagues (ESPN)",
+  after football-data.co.uk's leagues in `league_order`; each with its own caveats, Record row
+  (`backtest.by_league`, from the
   test's result file) and live record (`soccer/data/comps_log.json`, graded on the 90 minutes; a
   tie decided in extra time with no 90-minute reading is void, said so). No table of their own.
 - **Prices (paid, OFF)**: a predict run dispatched with `comp_odds` asks The Odds API for each
@@ -527,3 +535,14 @@ market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetR
 the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
 sentence shows under the list; until it is on file the list says it is not measured yet. The note
 says most still lose and the market is hard to beat.
+
+The past record (`matches.json` `upset_record`, from `soccer_export.upset_record`): the
+pre-registered `engine/experiments/upset_record_test.py` replayed the filter (home or away, never the
+draw) over the 37 leagues' 2019-2025 seasons, before the app logged anything, with the shipped pick's
+chance and football-data.co.uk's **closing average** price - its best closing price is not on file,
+and the live filter sees the best pre-match price. It carries the picks, how many won, our mean
+chance and the market's beside the share that won, and the flat 1-unit return with its bootstrap 95%
+interval, and one sentence built from those numbers by `shared/upset_record.py` (never typed in the
+app), ending "The market is hard to beat." Its secondary, the 22 European divisions at the best
+pre-match price, is in the result file. It is descriptive: it ships whatever it says. Until the
+result is on file every number is null with a `reason`.

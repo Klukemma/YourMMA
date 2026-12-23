@@ -853,6 +853,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "caveats": cav, "as_of": stamp(now),
         "sgp": nx.sgp_block(history, nx.load_sgp_history(sgp2_history), nx.load_sgp_history(sgp_history)),
         "first_td": nftd.record(),
+        # The Upsets filter's past record (engine/experiments/upset_record_test.py).
+        "upset_record": nx.upset_record(),
     }, out_dir)
     teams = teams_payload(games, state, qb_names, now, season, players)
     for t in teams["teams"]:

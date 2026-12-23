@@ -1454,6 +1454,18 @@ def high_confidence(history, at_least=HIGH_CONFIDENCE):
             "scope": f"since {current['from']} ({current['label'].lower()}, the engine shown now)"}
 
 
+def upset_record():
+    """The quick bar's Upsets filter's past record for the UFC: the
+    pre-registered experiments/upset_record_test.py's line, read through
+    shared/upset_record.py (its shape is there) - never typed here."""
+    import sys
+    shared = str(Path(__file__).resolve().parents[1] / "shared")
+    if shared not in sys.path:
+        sys.path.insert(0, shared)
+    import upset_record as ur
+    return ur.record("UFC")
+
+
 def performance_payload(history, auc_by_year=None, backtest=None,
                         strategies=None):
     """The track record and what the strategies actually returned.
@@ -1498,6 +1510,8 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             # G1-20: this year's count right against the range its chances expected.
             "expected_range": expected_range(history),
             "high_confidence": high_confidence(history),
+            # The Upsets filter's past record (+150 or longer, our chance 30% or more).
+            "upset_record": upset_record(),
             "upcoming": upcoming(history),
         },
         "auc_by_year": auc_by_year or [],

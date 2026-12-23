@@ -693,6 +693,14 @@ def add(out_dir, now, matches=None, refresh_first=False, log=print, log_path=LOG
     return {"codes": codes, "upcoming": len(upcoming), "logged": logged, "graded": graded}
 
 
+COMPS_NOTE = " Beyond football-data.co.uk's leagues (the European cups, the Copa Libertadores and the leagues " \
+             "rated from ESPN's results)"
+
+
+def _names(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
 def _merge_matches(path, codes, ver, measured_any, season, through, cards, results, play):
     d = json.loads(path.read_text())
     for c in codes:
@@ -707,6 +715,21 @@ def _merge_matches(path, codes, ver, measured_any, season, through, cards, resul
                                           "no goals."}
         else:
             groups.pop(g, None)
+    # The model caveat on top of the matches says every pick is its league's
+    # market price: true of football-data.co.uk's leagues, not of these.
+    cav = d.setdefault("caveats", {})
+    if cav.get("model") or codes:
+        cav["model"] = (cav.get("model") or "").split(COMPS_NOTE)[0].rstrip()
+        if codes:
+            label = lambda m: m.name if m.group != "more" else f"{m.name} ({m.country})"  # noqa: E731
+            by = lambda ok: [label(sc.COMPS[c]) for c in codes if bool(ver[c].get("pass")) == ok]  # noqa: E731
+            alone, waits = by(True), by(False)
+            cav["model"] = (cav["model"] + COMPS_NOTE + ":" + " no price of theirs was ever measured. "
+                            + (f"The pick is the model alone's in {_names(alone)}, where it beat the competition's "
+                               "own rates and the home edge alone in both measured periods. " if alone else "")
+                            + (f"{_names(waits)} {'has' if len(waits) == 1 else 'have'} no pick until a price is "
+                               "posted. " if waits else "")
+                            + "Each one's own numbers are with it.").strip()
     d["matches"] = [m for m in d.get("matches", []) if m.get("league") not in sc.COMPS] + cards
     d["results"] = [r for r in d.get("results", []) if r.get("league") not in sc.COMPS] + results
     nia = d.setdefault("not_in_app", {})
