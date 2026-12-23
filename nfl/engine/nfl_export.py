@@ -145,16 +145,21 @@ def caveats(backtest, td=None, props=None, week=None, game_type=None):
         out["td"] = (
             f"Chance of a rushing or receiving touchdown, if he plays - from his recent carries, "
             f"targets and snaps, his team's expected points from the betting line, how his coach "
-            f"shares out touchdowns near the goal line against this defence, and the carries and "
-            f"targets of teammates listed Out or Doubtful. In {period} "
+            f"shares out touchdowns near the goal line against this defence, the carries and "
+            f"targets of teammates listed Out or Doubtful, his last game, and for a player new to "
+            f"the league where he was drafted. In {period} "
             f"each team's most likely scorer scored {pct(top['hit_rate'])} of the time "
             f"(the model said {pct(top['mean_prob'])}). Measured, and shown, not applied.")
         groups = td.get("by_usage") or {}
-        hidden = [k for k, ok in (groups.get("ships") or {}).items() if not ok]
+        held = groups.get("held") or {}
+        hidden = [k for k, ok in (groups.get("ships") or {}).items() if not ok or k in held]
         dev = "-".join(str(y) for y in (td.get("periods") or {}).get("dev", ("", "")))
         if hidden:
             said = []
             for name in hidden:
+                if name in held:     # measured well enough, kept blank for another reason
+                    said.append(("no NFL game" if name == "no history" else name) + f": {held[name]}")
+                    continue
                 # The period where the group missed most is the one that keeps it off.
                 measured = [(k, r) for k, r in ((k, (groups.get(k) or {}).get(name)) for k in (dev, period))
                             if r and r.get("ratio") is not None]
