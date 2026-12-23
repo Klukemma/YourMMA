@@ -200,6 +200,15 @@ backfilled from git history with `python engine/nfl_archive.py --backfill`), and
 fills in late finals. A past card leaves out the team records and the history sheet, which
 run to today. A week with no archive shows the pick-log summary and says why.
 
+Ours beside the market. A finished game's card grades three picks on the final - ours, the
+market's favourite (its no-vig chance logged before kickoff) and the model alone - and shows
+our predicted score beside the final with how far off it was. Each past week's header adds
+the market favourites' record, how often our pick was the market's side, who was right where
+the model alone and the market differed, and the average score miss; each team's record in
+the closed card adds the market favourite's beside our winner picks (`history.json`, from
+the pick log). Every paid odds answer is kept in `data/odds_history/` (F1-04,
+`shared/odds_history.py`), one file a day and kind.
+
 Cards are complete. The owner asked for every piece of information on the card, so two
 earlier slimming changes were reversed: the closed card shows each team's last-five dots
 again (H1-03 had moved them into the opened game), and finished games keep their full card
