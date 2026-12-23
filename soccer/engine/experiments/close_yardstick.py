@@ -74,6 +74,23 @@ distortion was scored against the closing price.
   what this check measures.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
+
+  2026-12-23, run once (close_yardstick.json): PASS on the rule, 29,637
+  rows. Noise ratio 23.3 for lo_d and 14.6 for dmax (7,302 top-five rows
+  each); 8.1 to 13.2 for the distortions. Each distortion is worse on the
+  yardstick with its bound above 0, and it needs 12 to 2,752 matches to see
+  one where results need 15,411 to 1.5 million.
+
+  The warning that comes with it, which the rule did not test: on lo_d the
+  yardstick and results DISAGREE. Results say lo_d is better (-0.00035,
+  SE 0.00031); the yardstick says it is worse (+0.00025, SE 0.000013),
+  outside results' 95% interval. That is the critique's worry in the
+  flesh: a candidate that moves the draw away from where the close puts it
+  is scored down by a yardstick built on the close, recalibrated or not.
+  So it stays what the plan says - a second criterion, never the only one -
+  and a later test that uses it must also report results, and say which
+  way each points. c*'s weights per held-out season: beta 1.044-1.061,
+  c_draw 0.035-0.049, c_away 0.011-0.031.
 """
 
 import argparse

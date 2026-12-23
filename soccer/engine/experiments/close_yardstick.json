@@ -1,0 +1,188 @@
+{
+ "verdict": "PASS",
+ "a_noise_ratio_candidates": {
+  "lo_d": 23.336704173291764,
+  "dmax": 14.553390234858453
+ },
+ "a_passes": true,
+ "b_right_direction": {
+  "draw +1": true,
+  "draw -1": true,
+  "beta +0.03": true,
+  "beta -0.03": true
+ },
+ "comparisons": {
+  "draw +1": {
+   "results": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 0.00015958311817484708,
+    "se": 0.00013037044667405746,
+    "sd": 0.022647159537871924,
+    "lo": -9.593826397022526e-05,
+    "hi": 0.0004151045003199194
+   },
+   "yardstick": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 0.00010593894808947948,
+    "se": 9.91897410226115e-06,
+    "sd": 0.0007425836968325295,
+    "lo": 8.649811593211532e-05,
+    "hi": 0.00012537978024684365
+   },
+   "noise_ratio": 13.143541391476962,
+   "n_results": 77365.93426868018,
+   "n_yardstick": 188.7451047305091,
+   "yardstick_mean_in_results_ci": true
+  },
+  "draw -1": {
+   "results": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 0.0003675129219014774,
+    "se": 0.00013419295231424446,
+    "sd": 0.02327772993442824,
+    "lo": 0.00010449956631184158,
+    "hi": 0.0006305262774911133
+   },
+   "yardstick": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 0.00042774629836580126,
+    "se": 1.014835974722152e-05,
+    "sd": 0.0007561656308467356,
+    "lo": 0.000407855878602198,
+    "hi": 0.00044763671812940453
+   },
+   "noise_ratio": 13.2231173959895,
+   "n_results": 15411.049382187945,
+   "n_yardstick": 12.004872087235993,
+   "yardstick_mean_in_results_ci": true
+  },
+  "beta +0.03": {
+   "results": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 9.89459134220497e-05,
+    "se": 6.0317739128600005e-05,
+    "sd": 0.010724185314496216,
+    "lo": -1.9274683831397682e-05,
+    "hi": 0.0002171665106754971
+   },
+   "yardstick": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 8.558265831259142e-05,
+    "se": 7.480333812687383e-06,
+    "sd": 0.0008165666784935584,
+    "lo": 7.09214733317414e-05,
+    "hi": 0.00010024384329344143
+   },
+   "noise_ratio": 8.06350901430297,
+   "n_results": 45126.233345883025,
+   "n_yardstick": 349.7099202568337,
+   "yardstick_mean_in_results_ci": true
+  },
+  "beta -0.03": {
+   "results": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 1.713056824155787e-05,
+    "se": 6.0303873389993806e-05,
+    "sd": 0.010725966875749627,
+    "lo": -0.00010106285266338795,
+    "hi": 0.00013532398914650368
+   },
+   "yardstick": {
+    "n": 29637,
+    "weeks": 185,
+    "mean": 3.0493823351014908e-05,
+    "se": 7.182178357989332e-06,
+    "sd": 0.0008162497461981673,
+    "lo": 1.6417012327776707e-05,
+    "hi": 4.457063437425311e-05
+   },
+   "noise_ratio": 8.396320779602028,
+   "n_results": 1506002.0158859487,
+   "n_yardstick": 2752.4443508436743,
+   "yardstick_mean_in_results_ci": true
+  },
+  "lo_d": {
+   "results": {
+    "n": 7302,
+    "weeks": 155,
+    "mean": -0.0003541518012293199,
+    "se": 0.0003057322956112115,
+    "sd": 0.02744621778834965,
+    "lo": -0.0009533760942646524,
+    "hi": 0.0002450724918060126
+   },
+   "yardstick": {
+    "n": 7302,
+    "weeks": 155,
+    "mean": 0.00025451736936239554,
+    "se": 1.3100920050274876e-05,
+    "sd": 0.0009280635542649961,
+    "lo": 0.0002288400376969786,
+    "hi": 0.0002801947010278125
+   },
+   "noise_ratio": 23.336704173291764,
+   "n_results": null,
+   "n_yardstick": 51.07598763514093,
+   "yardstick_mean_in_results_ci": false
+  },
+  "dmax": {
+   "results": {
+    "n": 7302,
+    "weeks": 155,
+    "mean": 9.191728448169139e-07,
+    "se": 0.00025953994121316647,
+    "sd": 0.021770441373491906,
+    "lo": -0.0005077697684951057,
+    "hi": 0.0005096081141847396
+   },
+   "yardstick": {
+    "n": 7302,
+    "weeks": 155,
+    "mean": 7.593643278933729e-05,
+    "se": 1.7833641304519776e-05,
+    "sd": 0.0011882284524131473,
+    "lo": 4.0983137843565484e-05,
+    "hi": 0.00011088972773510909
+   },
+   "noise_ratio": 14.553390234858453,
+   "n_results": 2154945474.7332406,
+   "n_yardstick": 940.5799142367848,
+   "yardstick_mean_in_results_ci": true
+  }
+ },
+ "yardstick_weights": {
+  "2012": [
+   1.06139,
+   0.0374,
+   0.01053
+  ],
+  "2013": [
+   1.04531,
+   0.04893,
+   0.0311
+  ],
+  "2014": [
+   1.04447,
+   0.03497,
+   0.02458
+  ],
+  "2015": [
+   1.04354,
+   0.03746,
+   0.0173
+  ]
+ },
+ "rows": 29637,
+ "generated": "2026-12-23T02:04:47Z",
+ "seconds": 24.4,
+ "plan_sha256": "d026777d7aea52831ab8c88abd481c225b1a692d229a789a47c9f86c7a75d67c",
+ "plan_registered_at": "2026-12-23T02:04:10Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before any candidate or\ndistortion was scored against the closing price.\n\n  The question. Every 1X2 candidate for the pick has died at 0.5 to 1.7\n  standard errors on results. A forecast's distance to the closing price is\n  the usual way to judge skill with fewer matches - but the close carries\n  the biases the pick corrects. Would a yardstick built on the close, put\n  through the pick's own kind of recalibration first, see small real\n  differences with fewer matches than results, and point the right way?\n\n  The rows. DEV only: every match of the 22 European divisions\n  (soccer_data.MAIN) in seasons 2012 to 2015 (2012-13 to 2015-16; Pinnacle's\n  closing price starts in 2012-13) with a result, the full pre-match average\n  price and the full Pinnacle closing price (psc_h, psc_d, psc_a). The\n  frame: soccer_data.load_matches(leagues=MAIN), seasons up to 2015 (no\n  CONFIRM season is loaded).\n\n  The yardstick c*. Pinnacle's close with its margin removed (1/price over\n  their sum), recalibrated as the pick is - p proportional to\n  q^beta * exp(c) - with one (beta, c_draw, c_away) for the 22 divisions,\n  fitted on the results of the OTHER three seasons of 2012-2015 (leave one\n  season out: no closing price exists before 2012-13; c* is a yardstick,\n  never a forecast, and no CONFIRM season enters it). For a forecast p, its\n  score on a match is the cross-entropy -sum_k c*_k log p_k; on results,\n  its log loss.\n\n  The comparisons. Each is a forecast against a reference on the same rows;\n  per match, d_r = log loss difference (forecast less reference) and d_c =\n  cross-entropy difference against c*.\n    Candidates (the ones already built, each against the pick it was built\n    against - soccer_model.pick, the top five's - on its own rows, the top\n    five's 2012-2015 matches it has a number for):\n      lo_d   experiments/draws_from_goals.py, CHOSEN\n      dmax   experiments/price_dispersion.py, CHOSEN\n    Distortions of the shipped pick (soccer_model.pick_leagues with\n    soccer_leagues.PICK_WEIGHTS and its raw leagues, every row):\n      draw +1   p_d + 0.01, home and away scaled to keep the sum 1\n      draw -1   p_d - 0.01, the same\n      beta +0.03   p_k proportional to p_k * q_k^0.03 (q the no-vig\n                   pre-match average): the recalibration's beta 0.03 higher\n      beta -0.03   p_k proportional to p_k * q_k^-0.03\n  The measures. For each comparison: the mean of d_r and of d_c, each with\n  its standard error clustered by ISO week of the match date; the NOISE\n  RATIO = SE(d_r) / SE(d_c); and the matches each needs to see the mean at\n  1.96 standard errors, from the per-match standard deviations: n_r =\n  (1.96 sd_r / mean_r)^2 where mean_r > 0, n_c likewise (infinite where the\n  mean is not above 0).\n\n  The rule. PASS when BOTH: (a) the noise ratio is at least 3 for each of\n  the two candidates; and (b) for each of the four distortions, the\n  yardstick points the right way - mean d_c > 0 (the distortion is worse)\n  with its lower 95% bound above 0 on the full rows - and sees it with\n  fewer matches than results do (n_c < n_r). Anything else fails. Reported\n  beside it, deciding nothing: each comparison's mean d_r and d_c side by\n  side (whether the yardstick's mean sits within results' 95% interval),\n  the noise ratio of the distortions, and c*'s fitted weights per season.\n\n  If it passes: the yardstick may be used as a registered SECOND criterion\n  of later 1X2 tests (never the only one), and stage 2 (E1-12's part) may\n  be planned. After July 2025 Pinnacle's close is stale, so a later use\n  must swap in the average close, or the Betfair Exchange's (stored since\n  2026-12-23) where a league has it on 95% of rows with an overround of\n  0.99-1.03 - checked again before that use. If it fails: nothing uses it;\n  the README says so with these numbers. Either way no pick changes.\n\n  Smallest detectable effect: on results, 0.00037 a match in log loss at\n  the full rows (29,637), at 80% power and 5% two-sided - from --dry-run,\n  which scores no result: power_check's predicted standard error (three\n  outcomes, clustered by week; 0.00013) of the draw +1 distortion against\n  the pick, outcomes drawn from the pick. The yardstick's own power is\n  what this check measures.\n\n"
+}

@@ -268,6 +268,19 @@ over/under 2.5 (the side its chance favoured) and counted on the Record tab. Tha
 55.6% of 2016-2025 matches against 53.7% for always "yes" (2006-2015: 53.7% against 51.0%). Picks logged
 before it carry none of these and say so.
 
+## A closing-price yardstick, checked on DEV (E1-11 stage 1)
+
+Every 1X2 candidate for the pick has died at 0.5 to 1.7 standard errors on results.
+`experiments/close_yardstick.py` (registered and run once on 2026-12-23, DEV only: the 22 European
+divisions, 2012-2015, 29,637 matches) asked whether Pinnacle's closing price, recalibrated as the
+pick is, is a less noisy yardstick. It **passed its rule**: 8 to 23 times less noisy than results on
+the two built candidates and four deliberate distortions of the pick, and right-signed on every
+distortion with far fewer matches. **But on the lo_d candidate it disagreed with results** (results:
+better; the yardstick: worse, well outside results' interval) - a candidate that moves away from the
+close is scored down by it. So it may only ever be a second criterion beside results, never the only
+one, and no pick changed. Pinnacle's close went stale in July 2025: a later use needs the average or
+the Betfair Exchange close (stored since 2026-12-23), checked again first.
+
 ## Point in time
 
 Every model predicts a match only from matches on earlier days, checked by
