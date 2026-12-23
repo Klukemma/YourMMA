@@ -1,0 +1,1484 @@
+{
+ "generated": "2026-12-23T18:49:16Z",
+ "cut": "2026-12-23 00:00:00+00:00",
+ "judged": [
+  2006,
+  2025
+ ],
+ "alpha": 0.025,
+ "z": 2.2414,
+ "resamples": 10000,
+ "seed": 20261223,
+ "rows": 5431,
+ "seasons": 20,
+ "outcomes": {
+  "home": 3019,
+  "away": 2381,
+  "none": 31
+ },
+ "log_loss": {
+  "A": 0.7179515172238204,
+  "M": 0.6995164939809984,
+  "O": 0.7017627706646474,
+  "R": 0.7015641134125339
+ },
+ "calibration": {
+  "A": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 5431,
+     "mean_chance": 0.5680847832906144,
+     "observed": 0.5558828944945682
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 5431,
+     "mean_chance": 0.5680847832906144,
+     "observed": 0.5558828944945682
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    }
+   ],
+   "likelier_overall": {
+    "games": 5431,
+    "mean_chance": 0.5680847832906144,
+    "observed": 0.5558828944945682
+   },
+   "none": {
+    "mean_chance": 0.0064202573117617045,
+    "observed": 0.005707972749033327
+   }
+  },
+  "M": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 404,
+     "mean_chance": 0.34977676505688454,
+     "observed": 0.4084158415841584
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 466,
+     "mean_chance": 0.42496026544367893,
+     "observed": 0.4206008583690987
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 867,
+     "mean_chance": 0.4724490948760444,
+     "observed": 0.461361014994233
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 488,
+     "mean_chance": 0.5272416329944495,
+     "observed": 0.5737704918032787
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 1233,
+     "mean_chance": 0.5783473044634443,
+     "observed": 0.5693430656934306
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 848,
+     "mean_chance": 0.6263360908672518,
+     "observed": 0.589622641509434
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 572,
+     "mean_chance": 0.6718868180595606,
+     "observed": 0.6520979020979021
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 553,
+     "mean_chance": 0.7491901485461238,
+     "observed": 0.72875226039783
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 1421,
+     "mean_chance": 0.5254126375049553,
+     "observed": 0.5503166783954961
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 1683,
+     "mean_chance": 0.5777998951613246,
+     "observed": 0.5763517528223411
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 1050,
+     "mean_chance": 0.6252626876808323,
+     "observed": 0.5866666666666667
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 1277,
+     "mean_chance": 0.707623720120574,
+     "observed": 0.6750195771339076
+    }
+   ],
+   "likelier_overall": {
+    "games": 5431,
+    "mean_chance": 0.6037948617399922,
+    "observed": 0.5947339348186338
+   },
+   "none": {
+    "mean_chance": 0.005187992247106608,
+    "observed": 0.005707972749033327
+   }
+  },
+  "O": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 261,
+     "mean_chance": 0.3614818343160261,
+     "observed": 0.4444444444444444
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 384,
+     "mean_chance": 0.4268656387413518,
+     "observed": 0.4088541666666667
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 710,
+     "mean_chance": 0.4776826498436486,
+     "observed": 0.447887323943662
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 1015,
+     "mean_chance": 0.5257597218047119,
+     "observed": 0.5280788177339901
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 1117,
+     "mean_chance": 0.5753678179410369,
+     "observed": 0.5666965085049239
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 950,
+     "mean_chance": 0.6241005501277304,
+     "observed": 0.6031578947368421
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 605,
+     "mean_chance": 0.6730459702254309,
+     "observed": 0.6495867768595042
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 389,
+     "mean_chance": 0.7429284074937244,
+     "observed": 0.7532133676092545
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 1786,
+     "mean_chance": 0.522991731880419,
+     "observed": 0.5347144456886898
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 1470,
+     "mean_chance": 0.5748952022652356,
+     "observed": 0.5673469387755102
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 1123,
+     "mean_chance": 0.6237231425076375,
+     "observed": 0.5948352626892253
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 1052,
+     "mean_chance": 0.699299614280098,
+     "observed": 0.6815589353612167
+    }
+   ],
+   "likelier_overall": {
+    "games": 5431,
+    "mean_chance": 0.5920205236102126,
+    "observed": 0.5844227582397349
+   },
+   "none": {
+    "mean_chance": 0.005759892152863118,
+    "observed": 0.005707972749033327
+   }
+  },
+  "R": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 195,
+     "mean_chance": 0.3709221279289261,
+     "observed": 0.40512820512820513
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 583,
+     "mean_chance": 0.4280036588088687,
+     "observed": 0.3979416809605489
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 1162,
+     "mean_chance": 0.4690145143009879,
+     "observed": 0.48623063683304646
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 1658,
+     "mean_chance": 0.5290326548974772,
+     "observed": 0.5651387213510254
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 1159,
+     "mean_chance": 0.5728680218044768,
+     "observed": 0.6160483175150993
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 496,
+     "mean_chance": 0.6200829947741985,
+     "observed": 0.7076612903225806
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 164,
+     "mean_chance": 0.6676948301210024,
+     "observed": 0.774390243902439
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 14,
+     "mean_chance": 0.7259675334544664,
+     "observed": 1.0
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 2899,
+     "mean_chance": 0.5282934414694733,
+     "observed": 0.5446705760607106
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 1685,
+     "mean_chance": 0.5722985873630994,
+     "observed": 0.6083086053412463
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 640,
+     "mean_chance": 0.619624978685289,
+     "observed": 0.6828125
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 207,
+     "mean_chance": 0.671827568618113,
+     "observed": 0.748792270531401
+    }
+   ],
+   "likelier_overall": {
+    "games": 5431,
+    "mean_chance": 0.5581797274147229,
+    "observed": 0.5884735776100166
+   },
+   "none": {
+    "mean_chance": 0.005187992247106608,
+    "observed": 0.005707972749033327
+   }
+  }
+ },
+ "results": {
+  "M": {
+   "log_loss": 0.6995164939809984,
+   "pooled": {
+    "rows": 5431,
+    "mean": -0.018435023242822052,
+    "lo": -0.025253184053125412,
+    "hi": -0.011544992040936347,
+    "se_boot": 0.0030928336168970505
+   },
+   "parts": {
+    "2006-2015": {
+     "rows": 2670,
+     "mean": -0.017672832333092123,
+     "log_loss": 0.6973346681822069,
+     "log_loss_A": 0.715007500515299
+    },
+    "2016-2025": {
+     "rows": 2761,
+     "mean": -0.01917209304687092,
+     "log_loss": 0.7016264088244512,
+     "log_loss_A": 0.7207985018713221
+    }
+   },
+   "by_season": {
+    "2006": 0.03458376039144688,
+    "2007": -0.039731407967867075,
+    "2008": -0.003199824420740554,
+    "2009": -0.041805925747679,
+    "2010": -0.026469555833562818,
+    "2011": -0.03591802687991127,
+    "2012": -0.023726531889814086,
+    "2013": -0.007309888823271286,
+    "2014": -0.015951434073826702,
+    "2015": -0.017199488085695314,
+    "2016": -0.009603524193165427,
+    "2017": -0.019465730748261526,
+    "2018": -0.007618967552865563,
+    "2019": -0.00909626609364398,
+    "2020": -0.022979629915889987,
+    "2021": -0.015758511812473074,
+    "2022": -0.018511545044203277,
+    "2023": -0.03994095433209716,
+    "2024": -0.0162799076462808,
+    "2025": -0.030725507646003094
+   },
+   "season_2026": {
+    "rows": 224,
+    "mean": -0.02216212257123114,
+    "log_loss": 0.6848956247757376,
+    "log_loss_A": 0.7070577473469688
+   },
+   "rule": {
+    "a": true,
+    "b": true,
+    "pass": true
+   }
+  },
+  "O": {
+   "log_loss": 0.7017627706646474,
+   "pooled": {
+    "rows": 5431,
+    "mean": -0.016188746559172965,
+    "lo": -0.022136500816209534,
+    "hi": -0.010292409162179895,
+    "se_boot": 0.0026377368337378495
+   },
+   "parts": {
+    "2006-2015": {
+     "rows": 2670,
+     "mean": -0.016186422101443068,
+     "log_loss": 0.698821078413856,
+     "log_loss_A": 0.715007500515299
+    },
+    "2016-2025": {
+     "rows": 2761,
+     "mean": -0.01619099440493132,
+     "log_loss": 0.7046075074663908,
+     "log_loss_A": 0.7207985018713221
+    }
+   },
+   "by_season": {
+    "2006": 0.011603077684632536,
+    "2007": -0.03128763709511493,
+    "2008": 0.0010742957218201612,
+    "2009": -0.03869470966220153,
+    "2010": -0.011351746227410899,
+    "2011": -0.022163986839791715,
+    "2012": -0.0266387094525281,
+    "2013": -0.008842372050262556,
+    "2014": -0.013209221251496503,
+    "2015": -0.022353211842077152,
+    "2016": -0.013728785414872234,
+    "2017": -0.013282272349617963,
+    "2018": -0.017663689435306867,
+    "2019": -0.0015349031673984397,
+    "2020": -0.014177794879840729,
+    "2021": -0.013534969796328766,
+    "2022": -0.019809828510848688,
+    "2023": -0.030275996508717914,
+    "2024": -0.012196306182029359,
+    "2025": -0.024433221492629217
+   },
+   "season_2026": {
+    "rows": 224,
+    "mean": -0.02289425320677691,
+    "log_loss": 0.6841634941401918,
+    "log_loss_A": 0.7070577473469688
+   },
+   "rule": {
+    "a": true,
+    "b": true,
+    "pass": true
+   }
+  },
+  "R": {
+   "log_loss": 0.7015641134125339,
+   "pooled": {
+    "rows": 5431,
+    "mean": -0.016387403811286515,
+    "lo": -0.02138825962008104,
+    "hi": -0.011258872471258952,
+    "se_boot": 0.0022825164103870764
+   },
+   "parts": {
+    "2006-2015": {
+     "rows": 2670,
+     "mean": -0.017003242225073694,
+     "log_loss": 0.6980042582902253,
+     "log_loss_A": 0.715007500515299
+    },
+    "2016-2025": {
+     "rows": 2761,
+     "mean": -0.015791862860612207,
+     "log_loss": 0.7050066390107098,
+     "log_loss_A": 0.7207985018713221
+    }
+   },
+   "by_season": {
+    "2006": -0.002420679883459724,
+    "2007": -0.024271772674727455,
+    "2008": -0.007969629370125872,
+    "2009": -0.032566292300906595,
+    "2010": -0.017524429491043794,
+    "2011": -0.02565005585256355,
+    "2012": -0.02206042434421982,
+    "2013": -0.003979178707119475,
+    "2014": -0.017790482443790553,
+    "2015": -0.015799477182780092,
+    "2016": 0.0016289848096370286,
+    "2017": -0.010854684881410387,
+    "2018": -0.009974571571434993,
+    "2019": -0.017232891152541112,
+    "2020": -0.022413930195704538,
+    "2021": -0.013549012339990058,
+    "2022": -0.012329966273284918,
+    "2023": -0.03176831411760985,
+    "2024": -0.015234132861384123,
+    "2025": -0.024861246812341437
+   },
+   "season_2026": {
+    "rows": 224,
+    "mean": -0.012159464968536355,
+    "log_loss": 0.6948982823784325,
+    "log_loss_A": 0.7070577473469688
+   }
+  }
+ },
+ "season_2026_calibration": {
+  "A": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 224,
+     "mean_chance": 0.5588896020539151,
+     "observed": 0.5758928571428571
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 224,
+     "mean_chance": 0.5588896020539151,
+     "observed": 0.5758928571428571
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 0,
+     "mean_chance": null,
+     "observed": null
+    }
+   ],
+   "likelier_overall": {
+    "games": 224,
+    "mean_chance": 0.5588896020539151,
+    "observed": 0.5758928571428571
+   },
+   "none": {
+    "mean_chance": 0.005776636713735558,
+    "observed": 0.004464285714285714
+   }
+  },
+  "M": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 16,
+     "mean_chance": 0.3610182058030144,
+     "observed": 0.4375
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 21,
+     "mean_chance": 0.43023948456674466,
+     "observed": 0.3333333333333333
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 50,
+     "mean_chance": 0.47199597918445063,
+     "observed": 0.58
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 13,
+     "mean_chance": 0.5376555212589231,
+     "observed": 0.38461538461538464
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 58,
+     "mean_chance": 0.5755454980557174,
+     "observed": 0.5689655172413793
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 36,
+     "mean_chance": 0.6258091397930635,
+     "observed": 0.6666666666666666
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 16,
+     "mean_chance": 0.6684285978686424,
+     "observed": 0.875
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 14,
+     "mean_chance": 0.7360295590462593,
+     "observed": 0.7142857142857143
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 65,
+     "mean_chance": 0.5263080366662432,
+     "observed": 0.4461538461538462
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 79,
+     "mean_chance": 0.573940229468857,
+     "observed": 0.5949367088607594
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 47,
+     "mean_chance": 0.6240700942835552,
+     "observed": 0.6382978723404256
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 33,
+     "mean_chance": 0.7007109688382939,
+     "observed": 0.7878787878787878
+    }
+   ],
+   "likelier_overall": {
+    "games": 224,
+    "mean_chance": 0.5893127540818586,
+    "observed": 0.5892857142857143
+   },
+   "none": {
+    "mean_chance": 0.005101261678554446,
+    "observed": 0.004464285714285714
+   }
+  },
+  "O": {
+   "home": [
+    {
+     "from": 0.0,
+     "to": 0.4,
+     "games": 10,
+     "mean_chance": 0.3656329041724897,
+     "observed": 0.5
+    },
+    {
+     "from": 0.4,
+     "to": 0.45,
+     "games": 14,
+     "mean_chance": 0.42704215878150403,
+     "observed": 0.5
+    },
+    {
+     "from": 0.45,
+     "to": 0.5,
+     "games": 44,
+     "mean_chance": 0.47530251517010513,
+     "observed": 0.45454545454545453
+    },
+    {
+     "from": 0.5,
+     "to": 0.55,
+     "games": 42,
+     "mean_chance": 0.5286556986180136,
+     "observed": 0.5714285714285714
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 45,
+     "mean_chance": 0.5792699603959212,
+     "observed": 0.4666666666666667
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 42,
+     "mean_chance": 0.6257921889781676,
+     "observed": 0.7619047619047619
+    },
+    {
+     "from": 0.65,
+     "to": 0.7,
+     "games": 18,
+     "mean_chance": 0.6727679093692137,
+     "observed": 0.7222222222222222
+    },
+    {
+     "from": 0.7,
+     "to": 1.0,
+     "games": 9,
+     "mean_chance": 0.7320073181527005,
+     "observed": 0.7777777777777778
+    }
+   ],
+   "likelier": [
+    {
+     "from": 0.0,
+     "to": 0.55,
+     "games": 86,
+     "mean_chance": 0.5243373093715493,
+     "observed": 0.5581395348837209
+    },
+    {
+     "from": 0.55,
+     "to": 0.6,
+     "games": 59,
+     "mean_chance": 0.5767022035440518,
+     "observed": 0.4745762711864407
+    },
+    {
+     "from": 0.6,
+     "to": 0.65,
+     "games": 49,
+     "mean_chance": 0.624427682827517,
+     "observed": 0.6938775510204082
+    },
+    {
+     "from": 0.65,
+     "to": 1.0,
+     "games": 30,
+     "mean_chance": 0.6891612265771392,
+     "observed": 0.7666666666666667
+    }
+   ],
+   "likelier_overall": {
+    "games": 224,
+    "mean_chance": 0.5820992494237268,
+    "observed": 0.59375
+   },
+   "none": {
+    "mean_chance": 0.004778493607118606,
+    "observed": 0.004464285714285714
+   }
+  }
+ },
+ "models": {
+  "A": {
+   "2006": {
+    "kind": "constant",
+    "params": {
+     "none": 0.006242197253433208,
+     "home_share": 0.5829145728643216
+    },
+    "games": 801
+   },
+   "2007": {
+    "kind": "constant",
+    "params": {
+     "none": 0.009363295880149813,
+     "home_share": 0.5746691871455577
+    },
+    "games": 1068
+   },
+   "2008": {
+    "kind": "constant",
+    "params": {
+     "none": 0.008988764044943821,
+     "home_share": 0.5804988662131519
+    },
+    "games": 1335
+   },
+   "2009": {
+    "kind": "constant",
+    "params": {
+     "none": 0.00749063670411985,
+     "home_share": 0.5786163522012578
+    },
+    "games": 1602
+   },
+   "2010": {
+    "kind": "constant",
+    "params": {
+     "none": 0.00749063670411985,
+     "home_share": 0.5773584905660377
+    },
+    "games": 1869
+   },
+   "2011": {
+    "kind": "constant",
+    "params": {
+     "none": 0.007022471910112359,
+     "home_share": 0.5766148043375766
+    },
+    "games": 2136
+   },
+   "2012": {
+    "kind": "constant",
+    "params": {
+     "none": 0.006658343736995423,
+     "home_share": 0.5756179304566401
+    },
+    "games": 2403
+   },
+   "2013": {
+    "kind": "constant",
+    "params": {
+     "none": 0.006741573033707865,
+     "home_share": 0.5712669683257918
+    },
+    "games": 2670
+   },
+   "2014": {
+    "kind": "constant",
+    "params": {
+     "none": 0.006128702757916241,
+     "home_share": 0.5731414868105515
+    },
+    "games": 2937
+   },
+   "2015": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005930087390761548,
+     "home_share": 0.5701726844583987
+    },
+    "games": 3204
+   },
+   "2016": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005473926822241429,
+     "home_share": 0.5680764774044033
+    },
+    "games": 3471
+   },
+   "2017": {
+    "kind": "constant",
+    "params": {
+     "none": 0.0056179775280898875,
+     "home_share": 0.5719666397632499
+    },
+    "games": 3738
+   },
+   "2018": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005742821473158552,
+     "home_share": 0.5728277247614264
+    },
+    "games": 4005
+   },
+   "2019": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005852059925093633,
+     "home_share": 0.5714622086178479
+    },
+    "games": 4272
+   },
+   "2020": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005728133950209297,
+     "home_share": 0.5683580766674052
+    },
+    "games": 4539
+   },
+   "2021": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005407653910149751,
+     "home_share": 0.5658720200752823
+    },
+    "games": 4808
+   },
+   "2022": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005497741998821913,
+     "home_share": 0.5650542941757157
+    },
+    "games": 5093
+   },
+   "2023": {
+    "kind": "constant",
+    "params": {
+     "none": 0.0055793193230425885,
+     "home_share": 0.5655507761361511
+    },
+    "games": 5377
+   },
+   "2024": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005828329212292476,
+     "home_share": 0.5645763012968555
+    },
+    "games": 5662
+   },
+   "2025": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005885320329577938,
+     "home_share": 0.5629228687415426
+    },
+    "games": 5947
+   },
+   "2026": {
+    "kind": "constant",
+    "params": {
+     "none": 0.005776636713735558,
+     "home_share": 0.5621368624919303
+    },
+    "games": 6232
+   }
+  },
+  "M": {
+   "2006": {
+    "kind": "points",
+    "params": {
+     "k": 0.1264991870516708,
+     "a0": 0.05191986665281139,
+     "a1": 2.4622908340043117
+    },
+    "games": 801
+   },
+   "2007": {
+    "kind": "points",
+    "params": {
+     "k": 0.11627919335745832,
+     "a0": 0.07130951454397197,
+     "a1": 1.8627364928877732
+    },
+    "games": 1068
+   },
+   "2008": {
+    "kind": "points",
+    "params": {
+     "k": 0.11741435921223844,
+     "a0": 0.10070560814428542,
+     "a1": 1.8445358763138908
+    },
+    "games": 1335
+   },
+   "2009": {
+    "kind": "points",
+    "params": {
+     "k": 0.12155029295577954,
+     "a0": 0.11276936604073655,
+     "a1": 1.6810640579519565
+    },
+    "games": 1602
+   },
+   "2010": {
+    "kind": "points",
+    "params": {
+     "k": 0.12107222880581328,
+     "a0": 0.10905136925542723,
+     "a1": 1.6824121149288775
+    },
+    "games": 1869
+   },
+   "2011": {
+    "kind": "points",
+    "params": {
+     "k": 0.12218581428950648,
+     "a0": 0.10794876879768209,
+     "a1": 1.6974862938618165
+    },
+    "games": 2136
+   },
+   "2012": {
+    "kind": "points",
+    "params": {
+     "k": 0.12300792067788846,
+     "a0": 0.10344204948552663,
+     "a1": 1.720467237007993
+    },
+    "games": 2403
+   },
+   "2013": {
+    "kind": "points",
+    "params": {
+     "k": 0.1217144807813357,
+     "a0": 0.08574377990340819,
+     "a1": 1.7287264114140217
+    },
+    "games": 2670
+   },
+   "2014": {
+    "kind": "points",
+    "params": {
+     "k": 0.12342683613478361,
+     "a0": 0.1017796056092273,
+     "a1": 1.6715547068320467
+    },
+    "games": 2937
+   },
+   "2015": {
+    "kind": "points",
+    "params": {
+     "k": 0.12356639662304417,
+     "a0": 0.0933057087232411,
+     "a1": 1.6479658659430478
+    },
+    "games": 3204
+   },
+   "2016": {
+    "kind": "points",
+    "params": {
+     "k": 0.1250607368908635,
+     "a0": 0.08859943812334636,
+     "a1": 1.638794686355564
+    },
+    "games": 3471
+   },
+   "2017": {
+    "kind": "points",
+    "params": {
+     "k": 0.12394507395026716,
+     "a0": 0.10911637335537254,
+     "a1": 1.6181780602777853
+    },
+    "games": 3738
+   },
+   "2018": {
+    "kind": "points",
+    "params": {
+     "k": 0.12309686917855273,
+     "a0": 0.11606938878946237,
+     "a1": 1.608690450119118
+    },
+    "games": 4005
+   },
+   "2019": {
+    "kind": "points",
+    "params": {
+     "k": 0.12213232573001592,
+     "a0": 0.11508939895433706,
+     "a1": 1.5727388629089634
+    },
+    "games": 4272
+   },
+   "2020": {
+    "kind": "points",
+    "params": {
+     "k": 0.12242270879732034,
+     "a0": 0.10935591465792618,
+     "a1": 1.528156870188208
+    },
+    "games": 4539
+   },
+   "2021": {
+    "kind": "points",
+    "params": {
+     "k": 0.12328605693032765,
+     "a0": 0.1054274636058631,
+     "a1": 1.5223957061972002
+    },
+    "games": 4808
+   },
+   "2022": {
+    "kind": "points",
+    "params": {
+     "k": 0.12228368825445776,
+     "a0": 0.10611235042729188,
+     "a1": 1.5068565152084759
+    },
+    "games": 5093
+   },
+   "2023": {
+    "kind": "points",
+    "params": {
+     "k": 0.12191777304517026,
+     "a0": 0.11092011860336835,
+     "a1": 1.499173308833873
+    },
+    "games": 5377
+   },
+   "2024": {
+    "kind": "points",
+    "params": {
+     "k": 0.12109133704472436,
+     "a0": 0.10547899411889204,
+     "a1": 1.5303286491352546
+    },
+    "games": 5662
+   },
+   "2025": {
+    "kind": "points",
+    "params": {
+     "k": 0.12059970047734275,
+     "a0": 0.10101024793410503,
+     "a1": 1.5301411414378863
+    },
+    "games": 5947
+   },
+   "2026": {
+    "kind": "points",
+    "params": {
+     "k": 0.1209997399809973,
+     "a0": 0.09986171312694912,
+     "a1": 1.5379900776489113
+    },
+    "games": 6232
+   }
+  },
+  "O": {
+   "2006": {
+    "kind": "points",
+    "params": {
+     "k": 0.1191777764444345,
+     "a0": 0.08972429863860133,
+     "a1": 1.8967723615294423
+    },
+    "games": 801
+   },
+   "2007": {
+    "kind": "points",
+    "params": {
+     "k": 0.11016503287765875,
+     "a0": 0.0905232501213391,
+     "a1": 1.5240459761429008
+    },
+    "games": 1068
+   },
+   "2008": {
+    "kind": "points",
+    "params": {
+     "k": 0.11126877563219009,
+     "a0": 0.1107451231471576,
+     "a1": 1.6024015829516753
+    },
+    "games": 1335
+   },
+   "2009": {
+    "kind": "points",
+    "params": {
+     "k": 0.11543797574249376,
+     "a0": 0.12784160748839632,
+     "a1": 1.443972672556574
+    },
+    "games": 1602
+   },
+   "2010": {
+    "kind": "points",
+    "params": {
+     "k": 0.11538770343560267,
+     "a0": 0.1205619423697719,
+     "a1": 1.5007048002688606
+    },
+    "games": 1869
+   },
+   "2011": {
+    "kind": "points",
+    "params": {
+     "k": 0.1167512455161347,
+     "a0": 0.12488260463446939,
+     "a1": 1.4574876187470207
+    },
+    "games": 2136
+   },
+   "2012": {
+    "kind": "points",
+    "params": {
+     "k": 0.11786667484517152,
+     "a0": 0.12187575537012035,
+     "a1": 1.459530212104632
+    },
+    "games": 2403
+   },
+   "2013": {
+    "kind": "points",
+    "params": {
+     "k": 0.11720133964136517,
+     "a0": 0.10147092136839424,
+     "a1": 1.4840921634415742
+    },
+    "games": 2670
+   },
+   "2014": {
+    "kind": "points",
+    "params": {
+     "k": 0.11907475638968593,
+     "a0": 0.11612156193504765,
+     "a1": 1.4515825743242052
+    },
+    "games": 2937
+   },
+   "2015": {
+    "kind": "points",
+    "params": {
+     "k": 0.1194716265730004,
+     "a0": 0.10830146397419325,
+     "a1": 1.4274898999498853
+    },
+    "games": 3204
+   },
+   "2016": {
+    "kind": "points",
+    "params": {
+     "k": 0.12110299420433218,
+     "a0": 0.10102593246520401,
+     "a1": 1.439500402215444
+    },
+    "games": 3471
+   },
+   "2017": {
+    "kind": "points",
+    "params": {
+     "k": 0.12019740974905,
+     "a0": 0.11889681834367047,
+     "a1": 1.4409909356980513
+    },
+    "games": 3738
+   },
+   "2018": {
+    "kind": "points",
+    "params": {
+     "k": 0.1195990064636262,
+     "a0": 0.12447898355031942,
+     "a1": 1.4271043301555117
+    },
+    "games": 4005
+   },
+   "2019": {
+    "kind": "points",
+    "params": {
+     "k": 0.11889835899032902,
+     "a0": 0.1191505106197393,
+     "a1": 1.4328392785837774
+    },
+    "games": 4272
+   },
+   "2020": {
+    "kind": "points",
+    "params": {
+     "k": 0.11924156784797468,
+     "a0": 0.11121689958949117,
+     "a1": 1.3899358655263767
+    },
+    "games": 4539
+   },
+   "2021": {
+    "kind": "points",
+    "params": {
+     "k": 0.12022538306508415,
+     "a0": 0.10348962470764768,
+     "a1": 1.3792701711116435
+    },
+    "games": 4808
+   },
+   "2022": {
+    "kind": "points",
+    "params": {
+     "k": 0.11935428071322252,
+     "a0": 0.10162289966232667,
+     "a1": 1.3744539170592986
+    },
+    "games": 5093
+   },
+   "2023": {
+    "kind": "points",
+    "params": {
+     "k": 0.119041377800185,
+     "a0": 0.10466542182886547,
+     "a1": 1.3755423669675961
+    },
+    "games": 5377
+   },
+   "2024": {
+    "kind": "points",
+    "params": {
+     "k": 0.11819964937022567,
+     "a0": 0.0981856372413997,
+     "a1": 1.4012073815108927
+    },
+    "games": 5662
+   },
+   "2025": {
+    "kind": "points",
+    "params": {
+     "k": 0.11775444611829347,
+     "a0": 0.09263810622986808,
+     "a1": 1.3962862987687967
+    },
+    "games": 5947
+   },
+   "2026": {
+    "kind": "points",
+    "params": {
+     "k": 0.11807216921051111,
+     "a0": 0.09016231085707928,
+     "a1": 1.400509987164319
+    },
+    "games": 6232
+   }
+  }
+ },
+ "verdict": {
+  "ship": "M",
+  "passed": [
+   "M",
+   "O"
+  ],
+  "failed": []
+ },
+ "registry": [
+  {
+   "arm": "M",
+   "kind": "NFL first touchdown log loss",
+   "n": 5431,
+   "effect": -0.018435023242822052,
+   "lo": -0.025253184053125412,
+   "hi": -0.011544992040936347,
+   "alpha": 0.025,
+   "se": 0.0030928336168970505,
+   "better": "lower"
+  },
+  {
+   "arm": "O",
+   "kind": "NFL first touchdown log loss",
+   "n": 5431,
+   "effect": -0.016188746559172965,
+   "lo": -0.022136500816209534,
+   "hi": -0.010292409162179895,
+   "alpha": 0.025,
+   "se": 0.0026377368337378495,
+   "better": "lower"
+  }
+ ],
+ "seconds": 0.8,
+ "plan_sha256": "d609a1edea67d06534ba1d1d750c083f8bfb24368d08c46c919b18a51fafb911",
+ "plan_registered_at": "2026-12-23T18:48:58Z",
+ "inputs": {
+  "rows": "eabe5f0780ee15f5073e3cba96dfffeaebb1be8c520d5753442b43e901205fe9",
+  "nfl_first_td.py": "a130713ed62eccb5e6c5b41ff59c4404de38569120a7c0dfe8e88370ca9156e7"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file computed any log\nloss, any fitted coefficient, or any relation between a line or a model's\nnumber and the first touchdown.\n\n  The question. Before kickoff, which side is likelier to score the game's\n  first touchdown, and how likely is it? The app would show it on each game\n  card (\"First TD: KC 58%\") only if a chance computed from what was known\n  before kickoff beats a constant home share, walk-forward.\n\n  What was seen before. Building nfl/data/first_td.csv.gz\n  (nfl_first_td.py) counted, over all 7,497 games of 1999 through 2026 week\n  15 at once, the side that scored first: home 4,184, away 3,266, no\n  touchdown 47. That count was read to check the extraction: every game's\n  first touchdown agreed with the first six-point jump in its running\n  score. Nothing else was looked at: no arm, no line or model number set\n  against the outcome, no season's split. Nothing below was tuned.\n\n  The outcome. first_td_side in nfl/data/first_td.csv.gz: \"home\", \"away\"\n  or none. Any touchdown counts (offence, defence or special teams), as a\n  \"first team to score a touchdown\" bet is settled.\n\n  The arms (THE MODEL in nfl_first_td.py; fitted by nfl_first_td.fit):\n    A  constant: P(no TD) and the home share of first touchdowns, from the\n       training games. The baseline.\n    M  the market: kind \"points\" on the closing total_line and spread_line\n       in games.csv (nflverse; spread_line is the home side's expected\n       margin). Implied home and away points; P(no TD) = exp(-k T);\n       P(home first | a TD) logistic in log(home points / away points).\n    O  our own model: the same form on nfl_model.walk_forward's total_pred\n       and margin. These are the engine's own expected total and home\n       margin, from a model fitted on seasons before S that reads no price.\n  The family is M and O, each judged against A.\n\n  Point in time. Closing lines are known at kickoff. nfl_model's\n  predictions for season S come from models fitted on seasons before S,\n  on features built before each kickoff (nfl_features). Each arm's\n  coefficients for season S are fitted on the first touchdowns of seasons\n  2003 to S - 1 only (nfl_first_td.walk_forward, TRAIN_FROM 2003: the first\n  season nfl_model predicts out of sample). Live, M would read the lines at\n  the run, before kickoff (the books' consensus, else the schedule's posted\n  line), and O the model's numbers for the game.\n\n  The rows. Every game of 2006-2025, regular season and playoffs, with a\n  first-touchdown row, a closing total and spread, and nfl_model's\n  total_pred and margin. Every arm is scored on the same rows and trained\n  on the same rows (seasons 2003 to S - 1 with all of these). A neutral-site\n  game keeps the schedule's home side.\n\n  The measure. Per game, the three-way log loss: -log of the chance given\n  to what happened (home first, away first, or no touchdown). For each\n  game, d = loss(arm) - loss(A).\n\n  The rule. An arm passes only if BOTH\n    (a) over the pooled rows, the upper end of the bootstrap interval of\n        mean d is below 0. The interval is two-sided at alpha 0.025 per\n        arm (0.05 shared by the two): 10,000 resamples of games, numpy\n        default_rng(20261223), the same resamples for both arms,\n        percentiles 1.25 and 98.75;\n    (b) mean d <= 0 in 2006-2015 alone and in 2016-2025 alone.\n  If both pass, the one with the lower pooled log loss ships. If one\n  passes, that one ships. If neither passes, nothing is shown and the\n  result is recorded as failed.\n\n  Calibration, reported for every arm and shown beside the chance if one\n  ships. Over the pooled rows:\n    P(home first) in bins [0, .40), [.40, .45), [.45, .50), [.50, .55),\n      [.55, .60), [.60, .65), [.65, .70), [.70, 1]: games, mean chance,\n      and the share where home scored first;\n    the likelier side's chance, max(P(home), P(away)), in bins [0, .55),\n      [.55, .60), [.60, .65), [.65, 1]: games, mean chance, and the share\n      where that side scored first;\n    P(no TD): the mean chance against the share of games with none.\n  Calibration is reported, never a reason to ship.\n\n  Secondary, reported and never a reason to ship: each season's mean d;\n  2026 to date (kickoff before 2026-12-23T00:00Z), each arm fitted on\n  2003-2025; R, M's form with a0 = 0 and a1 = 1 fixed (each side's share of\n  the expected points, unfitted) with M's k; each season's fitted\n  coefficients; the likelier side's hit rate per arm.\n\n  Smallest detectable effect (G1-03: from --dry-run, which reads no judged\n  outcome. Each arm is fitted once on 2003-2005, which are never judged,\n  and nfl_first_td.FirstTd.predict gives its chances on the judged rows.\n  The SE is the three-way form of scripts/power_check.predicted_se (equal\n  to it for two outcomes), each game its own event, with M's chances as the\n  outcome chances; 80% power at z = 2.2414):\n    M  0.01292 log loss (predicted SE 0.00419, 5431 games)\n    O  0.01002 log loss (predicted SE 0.00325, 5431 games)\n  Fitted on three seasons only, the dry run's chances may spread wider\n  than the walk-forward's, which would make these numbers larger than the\n  test's own. The kind \"NFL first touchdown log loss\" has no past effects\n  (scripts/registered/registry.json), so there is no yardstick to compare\n  with. A fail smaller than these is not evidence that the lines say\n  nothing about the first touchdown.\n\n  One run; the result file is never overwritten. The plan's text and the\n  inputs (the scored table's input and outcome columns for every game that\n  kicked off before 2026-12-23T00:00Z, and nfl_first_td.py) are hashed into\n  first_td_test_plan.sha256 at registration, and main() refuses to run if\n  either has moved.\n\n"
+}
