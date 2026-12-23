@@ -106,7 +106,9 @@ Every game card also carries:
   - receiving: 18 off, against 20.
 
   Players went over about half the time, as a middle number should. Each team's leaders are
-  logged before kickoff and graded.
+  logged before kickoff and graded. Rushing also reads the player's own line on the injury
+  report - Questionable, Doubtful or Out, and whether he missed or was limited in his last
+  practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 
