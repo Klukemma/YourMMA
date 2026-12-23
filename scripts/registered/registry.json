@@ -2986,6 +2986,23 @@
   },
   {
    "sport": "UFC",
+   "test": "round_chart_test",
+   "mde": 0.004348277595805796,
+   "arm": "proposed minus pooled",
+   "kind": "UFC round chart RPS",
+   "n": 5427,
+   "effect": -0.010148345044055882,
+   "lo": -0.013136143800046969,
+   "hi": -0.007052111449586258,
+   "alpha": 0.05,
+   "se": 0.0015520775765424037,
+   "better": "lower",
+   "verdict": "PASS",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
    "test": "stacked_blend",
    "arm": "all_years.arms.stack",
    "kind": "UFC win log loss, blend",
@@ -3997,6 +4014,11 @@
    ]
   },
   "UFC KO vs submission log loss": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "UFC round chart RPS": {
    "arms": 1,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"

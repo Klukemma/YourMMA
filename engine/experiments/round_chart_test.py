@@ -95,6 +95,34 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in round_chart_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Run once, 2026-12-23, AT THE REGISTRATION COMMIT 662b00b (a separate
+  checkout of it): between registration and the run, feature_frame.py
+  changed (D1-16 took two columns out of feature_cols_winner, which this
+  test does not read - it reads the full feature matrix), so its hash no
+  longer matched in the working tree and main() refused, as it should.
+  Every input at 662b00b matched the registered hashes. 664 s. Result in
+  round_chart_test.json, rows in round_chart_test_rows.csv.gz.
+  PASS. 5,427 bouts in 459 events, 2016-2026. RPS: proposed 0.2190, pooled
+  0.2291; d -0.0101, interval -0.0131 to -0.0071. Better in every year
+  (-0.0018 in 2017 to -0.0176 in 2025), and for 3-round (-0.0095, 4,898
+  bouts) and 5-round bouts (-0.0165, 529).
+  Secondary, and worth reading:
+  * The simulator's chart, on the 4,294 bouts it could simulate (its
+    constants fitted on the whole archive, so flattered), scored RPS
+    0.2147 against the proposed chart's 0.2161 there: proposed minus
+    simulator +0.0014, interval -0.0008 to +0.0037 - no measurable
+    difference either way. It finished 52.1% of those bouts where 49.5%
+    were finished. The proposed chart ships by the plan's rule, and the
+    reason is agreement with the finish bar, not a measured gain over the
+    simulator.
+  * The replayed finish bar itself (student + isotonic, without the cage-
+    control step) scored log loss 0.718 on finish-or-distance, WORSE than
+    the pooled finish share's 0.695, while its mean (50.4%) matched the
+    real share (50.5%). The RPS gain comes with confident misses the log
+    loss punishes. This is not what this test judged, but the finish bar
+    is the app's lead method number: D1-13's live grade of p_finish will
+    show whether the live bar does the same.
+
     python engine/experiments/round_chart_test.py [--dry-run | --register]
 """
 import argparse

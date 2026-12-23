@@ -880,6 +880,21 @@ The +-2% cage-size and altitude adjustments, which nothing could ever measure, w
 outright. Five live cards from 2026-06-20 to 2026-11-07 had set `cage_size: 'small'` on every bout
 (the commit lists them); a context that still names either key is now warned about and ignored.
 
+### The round chart is built from the finish bar (D1-11)
+
+The round-by-round chart came from the simulator, which finishes more fights than happen, so it
+and the finish bar disagreed about the same thing. Now P(distance) is 1 - the finish bar, and the
+finish chance is split across rounds by a small model per scheduled length (`round_chart.py`).
+`experiments/round_chart_test.py`, registered first, replayed it walk-forward on 5,427 bouts from
+2016 against pooled round shares (the simulator cannot be replayed point in time): ranked
+probability score 0.2190 against 0.2291, interval -0.0131 to -0.0071, better every year - PASS.
+Two secondary readings matter: on the 4,294 bouts the simulator could run, its chart (flattered
+by whole-archive constants) scored about the same (difference +0.0014, interval -0.0008 to
++0.0037), so the gain is agreement, not accuracy over the simulator; and the replayed finish bar
+scored worse than a constant on finish-or-distance log loss (0.718 against 0.695), with the right
+average but confident misses. The live grade of `p_finish` (D1-13) will say whether the live bar
+does the same. The simulation caveat now reads its finish share from that result.
+
 ## Known issues
 
 - **`TRUESKILL_BETA = 4.17` contradicts the data** (β ≈ 5.0, above). It feeds

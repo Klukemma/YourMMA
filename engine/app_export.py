@@ -67,13 +67,35 @@ def parlay_caveat(measured=None):
 
 MODEL_CAVEAT = model_caveat()
 
-SIMULATION_CAVEAT = (
-    "20,000 simulations from both fighters' measured rates. As a winner "
-    "picker this is weaker than the model (AUC 0.559 against 0.66), so the "
-    "model's probability is the headline. Method and round are where the "
-    "simulation is the only source, and there it finishes 55% of fights "
-    "where the sport finishes 47% - read DEC as firmer and SUB as softer."
-)
+ROUND_CHART_TEST = Path(__file__).resolve().parent / "experiments" / "round_chart_test.json"
+
+
+def simulation_caveat(measured=None):
+    """The simulation's caveat. Its finish share against the real one is
+    READ from experiments/round_chart_test.json (the simulator replayed on
+    the bouts it could simulate, D1-11), never typed; without that file the
+    caveat says it is not measured."""
+    if measured is None:
+        try:
+            measured = json.loads(ROUND_CHART_TEST.read_text())
+        except (OSError, ValueError):
+            measured = {}
+    text = ("20,000 simulations from both fighters' measured rates. As a winner picker it is "
+            "weaker than the model (fight_report.py), so the model's probability is the headline; "
+            "its method split is a second opinion beside the finish bar, and the round chart is "
+            "built from the finish bar, not from it.")
+    sim = (measured or {}).get("simulator") or {}
+    try:
+        n, made, real = int(sim["bouts"]), float(sim["finish_share_simulated"]), float(sim["finish_share_actual"])
+    except (KeyError, TypeError, ValueError):
+        return text + " Its finish share is not measured on this build."
+    lean = (" - read its DEC as firmer than it says." if made > real + 0.005 else
+            " - read its DEC as softer than it says." if made < real - 0.005 else ".")
+    return text + (f" Replayed on {n:,} bouts since {min((measured.get('by_year') or {'2016': 0}))}, "
+                   f"it finished {made:.0%} of them where {real:.0%} were finished{lean}")
+
+
+SIMULATION_CAVEAT = simulation_caveat()
 
 FLAG_CAVEAT = (
     "A second model, fitted only on bets that had already settled, guessing "
@@ -456,6 +478,9 @@ def card_payload(event_name, event_date, fights, skipped=(), parlays=None,
             # The app leads with the first and explains itself with the pair.
             "p_finish": _clean(fight.get("p_finish")),
             "p_finish_raw": _clean(fight.get("p_finish_raw")),
+            # D1-11: the round chart, built from p_finish so the two agree
+            # (round_chart.py); None keeps the simulation's chart.
+            "round_chart": round_chart_payload(fight.get("round_chart")),
             "round": fight.get("round"),
             "recommendation": fight.get("recommendation"),
             "parlay_tier": fight.get("parlay_tier"),
@@ -539,6 +564,17 @@ def sources(cache=None):
     at = max(t) if t else None
     return [{"name": "The books' prices", "at": at, "limit_h": odds_cache.STALE_AFTER_DAYS * 24,
              "why": None if at else "none bought yet"}]
+
+
+def round_chart_payload(chart):
+    """{"by_round", "distance", "source"} with clean numbers, or None."""
+    if not chart or not chart.get("by_round"):
+        return None
+    rounds = [_clean(v) for v in chart["by_round"]]
+    distance = _clean(chart.get("distance"))
+    if distance is None or any(v is None for v in rounds):
+        return None
+    return {"by_round": rounds, "distance": distance, "source": chart.get("source")}
 
 
 def _simulation_payload(summary):
