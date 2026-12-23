@@ -207,8 +207,8 @@ def log_pick(log, game, now, marks=None):
               "pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
               "tier", "model_spread", "market_spread", "spread_pick", "model_total",
               "market_total", "total_pick", "home_qb", "away_qb", "market", "home_td", "away_td",
-              "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets", "rec_lines",
-              "first_td")
+              "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets", "first_td",
+              "rec_lines")
     out = {k: game.get(k) for k in fields}
     out["tickets"] = logged_tickets(entry.get("tickets"), game.get("tickets"))
     out["qb_log"] = qb_log(entry.get("qb_log"), game, now)
