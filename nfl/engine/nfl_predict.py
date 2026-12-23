@@ -72,6 +72,7 @@ import nfl_form as nform
 import nfl_model as nm
 import nfl_news as nnews
 import nfl_odds as no
+import nfl_td_blend as td_blend
 import nfl_players as nplayers
 import nfl_injury_tag as ninj
 import nfl_props as nprops
@@ -900,13 +901,22 @@ def game_legs(game, market, td_prices, first):
                        "team": game[side], "prob": p["prob"],
                        "rookie": sgp.is_rookie(first, p["gsis_id"], game["season"]),
                        "decimal": dec((td_prices.get(p["gsis_id"]) or {}).get("price"))})
-    return sgp.game_legs(game["home"], game["away"], p_home=game.get("home_prob"),
+    # C1-05 with B1-01: once B1-01's test passes, a priced TD chance is the
+    # books blend before the legs are ranked (nfl_td_blend); until then, as is.
+    td = td_blend.blend_candidates(td, {g: no.td_price(v) for g, v in (td_prices or {}).items()},
+                                   game.get("kickoff"))
+    legs = sgp.game_legs(game["home"], game["away"], p_home=game.get("home_prob"),
                          spread_line=m.get("spread"),
                          home_spread_price=dec(m.get("spread_price_home")),
                          away_spread_price=dec(m.get("spread_price_away")),
                          total_line=m.get("total"), over_price=dec(m.get("total_price_over")),
                          under_price=dec(m.get("total_price_under")),
                          home_ml=dec(m.get("home_ml")), away_ml=dec(m.get("away_ml")), td=td)
+    blended = {f"TD:{c['gsis_id']}": c["p_model"] for c in td if c.get("blended")}
+    for leg in legs:
+        if leg["key"] in blended:
+            leg["p_model"] = blended[leg["key"]]      # the model's own chance, kept beside the blend
+    return legs
 
 
 def game_tickets(game, market, td_prices, first, version=LIVE_VERSION):
