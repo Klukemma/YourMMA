@@ -116,7 +116,8 @@ def refresh(today, log=print, fetch=None, root=sc.DATA, ahead=AHEAD, budget_s=RE
     import time
     fetch = fetch or eh.get
     try:
-        eh.sync(budget_s=budget_s, fetch=fetch, log=log, root=root, today=today, pause=pause)
+        eh.sync(only=[m.slug for m in sc.COMPS.values()], budget_s=budget_s, fetch=fetch, log=log, root=root,
+                today=today, pause=pause)
     except Exception as err:                       # noqa: BLE001 - the history on file is used
         log(f"   comps: history sync failed ({err.__class__.__name__}: {err})")
     idx = eh.load_index(root / "index.json")

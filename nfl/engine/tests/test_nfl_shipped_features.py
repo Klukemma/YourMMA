@@ -14,6 +14,7 @@ import pytest
 
 import nfl_coach as nc
 import nfl_data as nd
+import nfl_draft_prior as ndp
 import nfl_injury_tag as nit
 import nfl_last_game as nlg
 import nfl_median_map as nmm
@@ -25,6 +26,7 @@ import nfl_vacated as nv
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
 import coach_td as ct  # noqa: E402
+import draft_prior_test as dpt  # noqa: E402
 import last_game_test as lg  # noqa: E402
 import median_map_test as mm  # noqa: E402
 import own_injury_test as ot  # noqa: E402
@@ -67,7 +69,8 @@ def test_the_parameters_and_columns_are_the_tested_ones():
     assert nv.VAC_TD == vt.VAC_TD and nv.VAC_YARDS == vt.VAC_YARDS
     assert nv.OUT_STATUSES == vt.OUT_STATUSES and nv.TEAM_CODES == vt.TEAM_CODES
     assert nv.MIN_DENOM == vt.MIN_DENOM
-    assert nt.FEATURES == ct.FEATURE_SETS["coach"] + vt.VAC_TD + lg.LAST
+    assert nt.FEATURES == ct.FEATURE_SETS["coach"] + vt.VAC_TD + lg.LAST + dpt.DRAFT
+    assert ndp.DRAFT == dpt.DRAFT and ndp.UNDRAFTED == dpt.UNDRAFTED and ndp.MAX_YEARS == dpt.MAX_YEARS
     assert npp.ridge_columns("rush") == npp.RIDGE_FEATURES + vt.VAC_YARDS + ot.OWN + rt.RET_YARDS + lg.LAST
     assert nret.RET_YARDS == rt.RET_YARDS and nret.KEEP == rt.KEEP and nret.OUT_STATUSES == rt.OUT_STATUSES
     assert npp.ridge_columns("rec") == npp.RIDGE_FEATURES + vt.VAC_YARDS + lg.LAST
@@ -143,3 +146,11 @@ def test_the_receiving_median_map_is_the_tests(inputs):
     assert (got.notna() == want.notna()).all() and got.notna().sum() > 40000
     assert np.nanmax(np.abs(got - want)) <= 1e-9
     assert "rush_median" not in p
+
+
+def test_the_draft_columns_are_the_tests(inputs):
+    """B1-16: the touchdown model's draft columns are draft_prior_test's,
+    row for row."""
+    frame, _ = inputs[2]
+    _equal(frame, dpt.add_draft(frame.drop(columns=ndp.DRAFT), nd.load_draft()), ndp.DRAFT)
+    assert (frame["dp_fade"] == 1).sum() > 1000

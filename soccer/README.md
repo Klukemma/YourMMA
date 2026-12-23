@@ -125,6 +125,40 @@ seen); the run reads those decisions and never re-decides them:
   match up by its pairing and its day (`soccer_schedule.key`), and a pick is never graded against,
   moved onto or hidden behind another meeting of the same clubs.
 
+## The European cups and ESPN's other leagues
+
+football-data.co.uk has no file for the Champions League, the Europa League, the Conference
+League or a dozen leagues ESPN carries (the Saudi Pro League, the A-League, K League 1, Croatia,
+Czechia, Israel, Colombia, Chile, Uruguay, Egypt) - no result, no price. They come in apart from
+the 38, and never change those leagues' numbers:
+
+- **Results**: ESPN's free scoreboard (`espn_history.py`, `soccer/data/espn_history/<slug>/<season>.csv.gz`
+  with `index.json`), fetched only on GitHub's machines - the `sync-history` mode for the past, and
+  every predict run for the current season and the ten days ahead (`soccer_comps_live.refresh`,
+  three minutes at most). One request at a time with a pause, User-Agent `lines-probe/1.0`; a
+  complete season is never asked again. Each event keeps the score at 90 minutes where ESPN gives
+  it (normal time; after extra time only where its scoring plays add up to the final score).
+- **The rating**: one walk-forward Elo over every football-data.co.uk result and ESPN's results of
+  these competitions (`soccer_elo.py`): a club is its league's level plus its standing in it, and
+  only a tie between two leagues - a European cup match - moves a league. A cup club is the
+  football-data.co.uk club where `soccer_comps.CUP_CLUBS` (checked by hand) or soccer_feed's
+  tables map its ESPN id; every other one is ESPN's alone (`CUP_CLUBS_NOT` lists the ones checked
+  and left apart, with why). An ordered logit, fitted on earlier seasons, turns the rating gap
+  into home, draw and away.
+- **What ships** is decided by `experiments/comps_test.py`, pre-registered and run once: per
+  competition, the model against the competition's own earlier home/draw/away rates AND against
+  the plain home edge, in log loss, in a development and a confirmation period. Passed: the model
+  alone's pick. Failed or not yet measured: "No pick until the price is posted", with the test's
+  numbers; a price ESPN shows (one book, marked est.) then gives the pick, as in a league whose
+  model alone did not pass. No goals or scores number for any of them: the Elo prices no goals.
+- **The app**: two groups, "European cups" and "More leagues (ESPN)", after football-data.co.uk's
+  leagues in `league_order`; each with its own caveats, Record row (`backtest.by_league`, from the
+  test's result file) and live record (`soccer/data/comps_log.json`, graded on the 90 minutes; a
+  tie decided in extra time with no 90-minute reading is void, said so). No table of their own.
+- **Prices (paid, OFF)**: a predict run dispatched with `comp_odds` asks The Odds API for each
+  competition with a key (`soccer_comps.COMPS`) and a fixture in the window - 1 credit each - and
+  keeps every answer. The dispatcher's `SOCCER_COMP_ODDS` is off: it needs the owner's go-ahead.
+
 ## What the app shows, and why
 
 What follows is how the model and the pick were chosen, on the top five (the numbers in this

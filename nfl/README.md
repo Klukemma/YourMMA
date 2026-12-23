@@ -113,7 +113,8 @@ Every game card also carries:
   (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
   Rushing and receiving also read the player's last game on its own - his snap share, whether
   he left early or lost his role, and how far his shares moved (`nfl_last_game.py`, shipped by
-  a pre-registered test, B1-09); the touchdown chance reads the same.
+  a pre-registered test, B1-09); the touchdown chance reads the same, and for a player new to
+  the league where he was drafted (`nfl_draft_prior.py`, B1-16).
   The receiving number is then moved to the middle outcome of projections like it, so a
   team's top receivers go over about half the time (`nfl_median_map.py`, shipped by a
   pre-registered test, B1-11; the performance report measures it as `median_map`).
@@ -165,6 +166,26 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
+  (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
+  weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
+  players who took a snap that week, over the 1% gate, so it stopped. The bad rows are 2013-2015's
+  (reserve status with an active code); from 2017 on none snapped. Re-opening it on the reserve
+  codes, or from 2016 on, is the owner's call.
+- **A 50% range beside each yards number (B1-12)** (`nfl/engine/experiments/band_test.py`,
+  registered and run once on 2026-12-23). The range half of past games like his fell in, to be
+  shown only where it was measured to hold half the games in every group of 300 or more. None of
+  receiving, rushing or passing passed (overall 48-52%, but quarterbacks' small rushing numbers
+  held 39-41% and receivers projected 5-10 yards 57%), so no range is shown. The plan warned the
+  rule fails a perfect range by chance 74-97% of the time; some of these misses are larger than
+  that noise.
+- **Where a player was drafted (B1-16)** (`nfl/engine/experiments/draft_prior_test.py`, registered
+  and run once on 2026-12-23; one test). The draft pick and years since the draft, in full at a
+  player's first game and fading as he plays. It passed and shipped into the touchdown chance:
+  log loss -0.0010 over every row, better in 2014-2019, 2020-2025 and 2026, and -0.032 on
+  players' first games. Players with no NFL game still show no chance: their group now measures
+  within the shipping rule, but the bet stands whenever he is active, so his chance of getting an
+  offensive snap has to be measured first.
 - **Air yards and target depth (B1-20)** (`nfl/engine/experiments/air_yards_test.py`, registered
   and run once on 2026-12-23; family of two). A receiver's share of his team's air yards, how far
   downfield he is thrown to and what he gains after the catch; the team's and the passer's depth
