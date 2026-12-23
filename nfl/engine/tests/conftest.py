@@ -64,5 +64,6 @@ READS = {
     "nfl/data/sgp2_backtest.json": "the replay's history, read as the meters' input and for its shape",
     "nfl/data/sgp_backtest.json": "the replay's history, read as the meters' input and for its shape",
     "nfl/app/data/week.json": "read for its shape only: an older week still draws",
+    "nfl/app/data/weeks/*": "the past weeks' full cards, read for their shape only: every archived week still draws",
 }
 data_reads.install(globals(), ".github/workflows/nfl.yml", READS)
