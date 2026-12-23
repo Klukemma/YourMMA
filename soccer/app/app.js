@@ -730,12 +730,19 @@ const ordinal = (n) => {
 // five, one group, and everything below falls back to how it read them.
 const LEAGUES_KEY = "yoursoccer.leagues";
 const DEFAULT_CHOICE = "g:top";
-const GROUP_ORDER = ["top", "europe", "extra"];
+const GROUP_ORDER = ["top", "cups", "europe", "extra", "more"];
 // "extra": the leagues football-data.co.uk files apart (soccer_leagues
 // GROUP_NAMES: "extra leagues") - nine of its fifteen are European, so it is
 // not called the rest of the world.
-const GROUP_LABEL = { top: "Top five", europe: "Other European", extra: "More leagues" };
-const GROUP_PROSE = { top: "the top five", europe: "the other European divisions", extra: "the extra leagues" };
+// "cups" and "more": the competitions football-data.co.uk does not carry
+// (soccer_comps) - the European cups, and leagues rated from ESPN's results.
+const GROUP_LABEL = { top: "Top five", europe: "Other European", extra: "More leagues", cups: "European cups",
+  more: "More leagues (ESPN)" };
+const GROUP_PROSE = { top: "the top five", europe: "the other European divisions", extra: "the extra leagues",
+  cups: "the European cups", more: "the leagues rated from ESPN's results" };
+// A competition rated by the cross-league Elo (soccer_comps_live): no bands,
+// no goals numbers, no table of its own were measured for it.
+const eloRated = (league) => !!league && league.rated_by === "elo";
 
 // Every league the files name, in the engine's order (league_order:
 // soccer_data's), with what matches.json says about each, merged over what
@@ -1165,10 +1172,10 @@ function matchRow(m, d, ctx = {}) {
   const lead = [
     ["Pick", m.pick ? `<b>${esc(pickName(m, m.pick))}${m.pick === "D" ? "" : " to win"}</b> <span class="num">${pct(m.pick_prob, 1)}</span>
       <span class="mini">${!m.market ? (notYet ? "No price yet - the model alone" : "model alone - no market price")
-        : esc(pickHow(m, league, d))}</span>` : waits ? `— <span class="mini">${esc(waitWhy)}</span>` : "—"],
-    ["Band", bandText(m, d, w)],
-    ["Price", price == null ? "—" : `<span class="num">${odds(price)}</span> <span class="mini">average${
-      priceOf(m, m.pick, "best") != null ? ` · best ${odds(priceOf(m, m.pick, "best"))}` : ""}</span>`],
+        : esc(m.pick_note || pickHow(m, league, d))}</span>` : waits ? `— <span class="mini">${esc(waitWhy)}</span>` : "—"],
+    ["Band", eloRated(league) && !m.band ? `— <span class="mini">no bands were measured for this competition</span>` : bandText(m, d, w)],
+    ["Price", price == null ? "—" : `<span class="num">${odds(price)}</span> <span class="mini">${m.price_source ? esc(m.price_source) : `average${
+      priceOf(m, m.pick, "best") != null ? ` · best ${odds(priceOf(m, m.pick, "best"))}` : ""}`}</span>`],
   ];
   const built = [
     ["Model alone", three(m.model)],
@@ -1177,6 +1184,7 @@ function matchRow(m, d, ctx = {}) {
   ];
   if (m.prices_at) built.push(["Prices fetched", esc(localStamp(m.prices_at))]);
   if (m.logged_at) built.push(["Logged", `${esc(localStamp(m.logged_at))} <span class="mini">before kickoff</span>`]);
+  if (m.void) lead.push(["Void", `<span class="mini">${esc(m.void)}</span>`]);
   // When the match is, and where that comes from: said wherever it is not
   // simply football-data.co.uk's confirmed kickoff.
   if (m.time_confirmed === false && m.kickoff && ph === "upcoming") lead.push(["Kickoff",
@@ -1230,7 +1238,7 @@ function matchRow(m, d, ctx = {}) {
         <details class="fold"><summary><span class="clip">How the number is built: model alone, market, prices, when priced</span><span class="more">Show</span></summary>
           <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(built)}</dl></div></details>
       </div>
-      ${m.pick || m.p_o25 != null || m.scores ? goalsPanel(m, d, w) : ""}
+      ${eloRated(league) ? "" : m.pick || m.p_o25 != null || m.scores ? goalsPanel(m, d, w) : ""}
       ${DESK.sub("Last 5 matches", forms && `<div class="two">${forms}</div>`)}
       ${about}
       ${DESK.closer(`${m.home.name} v ${m.away.name}`)}
@@ -1542,15 +1550,15 @@ function ring(share, colour = "var(--gain)") {
 // The live tiles for one tally (soccer_log.record's counts): pooled, a
 // group's or a league's own - never one read off another. t null: the file
 // keeps no such tally, so every number is missing.
-function liveTiles(t, what) {
+function liveTiles(t, what, noGoals) {
   if (!t) return `<div class="tile wide"><div class="k">Live so far</div><div class="v">—</div>
       <div class="s">not counted per ${esc(what)} in this file</div></div>`;
   return `<div class="tile wide"><div class="k">Live so far</div><div class="v">${t.settled ? `${esc(t.correct)}-${esc(t.settled - t.correct)}` : "—"}</div>
         <div class="s">${t.settled ? `${pct(t.correct / t.settled, 1)}${t.provisional ? ` · <span title="${esc(PROV_TIP)}">${esc(t.provisional)} provisional</span>` : ""} · ${esc(t.pending ?? 0)} still to play · logged before kickoff` : `no settled picks yet · ${esc(t.pending ?? 0)} logged`}</div></div>
-      <div class="tile"><div class="k">Over / under 2.5</div><div class="v">${t.ou_settled ? `${esc(t.ou_correct)}-${esc(t.ou_settled - t.ou_correct)}` : "—"}</div>
+      ${noGoals ? "" : `<div class="tile"><div class="k">Over / under 2.5</div><div class="v">${t.ou_settled ? `${esc(t.ou_correct)}-${esc(t.ou_settled - t.ou_correct)}` : "—"}</div>
         <div class="s">live, the side the chance favoured</div></div>
       <div class="tile"><div class="k">Both score</div><div class="v">${t.btts_settled ? `${esc(t.btts_correct)}-${esc(t.btts_settled - t.btts_correct)}` : "—"}</div>
-        <div class="s">${t.btts_settled ? "live, the side the chance favoured" : "logged with each pick; none settled yet"}</div></div>`;
+        <div class="s">${t.btts_settled ? "live, the side the chance favoured" : "logged with each pick; none settled yet"}</div></div>`}`;
 }
 
 // How often picks in each band won, for the groups given: matches.json's
@@ -1674,21 +1682,28 @@ function renderRecord(d, md) {
     const pl = src && src.periods ? { dev: span(src.periods.dev), conf: span(src.periods.confirm) }
       : kind === "all" ? { dev: "Earlier", conf: "Later" } : { dev, conf };
     const x = w.meta[choice] || {};
-    const pickLabel = kind === "league" ? (x.pick === "raw" ? "Pick (market, cut removed)" : x.pick === "recalibrated" ? "Pick (market, recalibrated)" : "Pick")
+    const pickLabel = kind === "league" ? (x.pick === "raw" ? "Pick (market, cut removed)" : x.pick === "recalibrated" ? "Pick (market, recalibrated)"
+      : x.pick === "model" ? "Pick (the model alone)" : x.pick === "none" ? "Pick (none until priced)" : "Pick")
       : "Pick (each league's market)";
     hero = `<div class="tile hero-tile">${ring(C.accuracy)}
-        <div><div class="k">Picks right, ${esc(kind === "all" ? "every league" : pl.conf)}</div><div class="v">${pct(C.accuracy, 1)}</div>
-        <div class="s">${src ? `of ${C.matches == null ? "—" : C.matches.toLocaleString()} matches${kind === "all" ? ", each league on its own later seasons" : ""}, each picked only from the ones before · betting favourite ${pct(C.market_accuracy, 1)}`
+        <div><div class="k">Picks right${src ? `, ${esc(kind === "all" ? "every league" : pl.conf)}` : ""}</div><div class="v">${pct(C.accuracy, 1)}</div>
+        <div class="s">${src && eloRated(x) && C.accuracy == null ? esc(src.not_measured ? `not measured: ${src.not_measured}` : x.lead || "")
+          : src ? `of ${C.matches == null ? "—" : C.matches.toLocaleString()} matches${kind === "all" ? ", each league on its own later seasons" : ""}, each picked only from the ones before · betting favourite ${pct(C.market_accuracy, 1)}`
           : `not measured for ${esc(choiceName(choice, w, true))} in this file`}</div></div></div>`;
     const r3 = (label, acc, ll) => `<tr><td>${esc(label)}</td><td class="n">${pct(D[acc], 1)}</td><td class="n">${pct(C[acc], 1)}</td><td class="n">${num(C[ll], 4)}</td></tr>`;
     winners = `<div class="card"><h2>Picking results</h2>
     <div class="scroll"><table><thead><tr><th></th><th class="n">${esc(pl.dev)}</th><th class="n">${esc(pl.conf)}</th><th class="n">Log loss</th></tr></thead>
     <tbody>${r3("Model alone", "model_accuracy", "model_log_loss")}${r3(pickLabel, "accuracy", "log_loss")}${r3("Betting favourite", "market_accuracy", "market_log_loss")}
-    <tr><td>${esc(kind === "league" ? "The league's own rates" : "The leagues' own rates")}</td><td class="n">—</td><td class="n">—</td><td class="n">${num(C.base_log_loss, 4)}</td></tr></tbody></table></div>
+    <tr><td>${esc(kind === "league" ? "The league's own rates" : "The leagues' own rates")}</td><td class="n">—</td><td class="n">—</td><td class="n">${num(C.base_log_loss, 4)}</td></tr>${
+      C.home_log_loss != null ? `<tr><td>The home edge alone</td><td class="n">—</td><td class="n">—</td><td class="n">${num(C.home_log_loss, 4)}</td></tr>` : ""}</tbody></table></div>
+    ${eloRated(x) ? `<div class="mini">${esc(src && src.not_measured ? `Not measured: ${src.not_measured}.`
+      : "No betting favourite: no price of this competition is on file. Its picks are the model alone's only where it beat both its own rates and the home edge alone in both periods; else none until a price is posted.")}</div>` : ""}
     ${fold(`Every match predicted only from matches on earlier days, ${kind === "all" ? "each league on its own seasons: the earlier ones are where choices were made, the later ones were left untouched to judge them"
       : `${pl.dev} is where choices were made; ${pl.conf} was left untouched to judge them`}. Each league is measured against the price its history has (closing prices where it has no pre-match ones, as its caveats say). "Own rates": the league's home, draw and away frequencies from earlier seasons. Three results, so log loss for three even chances is 1.099; lower is better.`)}</div>`;
   }
-  const tiles = `<div class="tiles">${hero}${liveTiles(t, kind === "league" ? "league" : "group")}</div>`;
+  // A competition the Elo rates (or a group of them) has no goals numbers: no tiles for them.
+  const noGoals = kind === "league" ? eloRated(w.meta[choice]) : kind === "group" && (w.groups[g] || { codes: [] }).codes.every((c) => eloRated(w.meta[c]));
+  const tiles = `<div class="tiles">${hero}${liveTiles(t, kind === "league" ? "league" : "group", noGoals)}</div>`;
   // G1-16: this choice's live picks beside the market's own on the same
   // matches - a league's against its own, never read off the pooled one.
   const vsHtml = t ? DESK.vsMarket(t.vs_market, "matches", "weeks") : "";

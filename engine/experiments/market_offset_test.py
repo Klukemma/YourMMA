@@ -76,6 +76,30 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in market_offset_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Registered 2026-12-23 at 97566a3; run once the same day, 157 s. Result
+  in market_offset_test.json, rows in market_offset_test_rows.csv.gz.
+  FAIL. Settings as the dry run chose them (100 trees, depth 2, learning
+  rate 0.05, lambda 10). On 3,252 priced decision-set fights in 312
+  events, negative = the market-offset model is better:
+    PRIMARY  against the market alone  -0.00155 [-0.00446, +0.00140]  not met
+    GATE     against the shipped blend -0.00379 [-0.00696, -0.00055]  met
+  The interval is the event bootstrap's; the fighter bootstrap's alone was
+  [-0.00355, +0.00049]. Six of the eight years lean the model's way (2020
+  -0.0052, 2021 -0.0039, 2026 -0.0036; 2019 +0.0010, 2023 +0.0002). The
+  correction moves the price by 0.027 on average. Secondary: the shipped
+  blend against the market alone, +0.00224 [-0.00022, +0.00461] - the
+  blend is worse than the close it blends, as found before.
+  Reading: our winner features add nothing MEASURABLE to the close. The
+  test was at the edge of its power (0.00421 against the typical 0.00414),
+  the point estimate leans toward a small gain and the interval allows one
+  up to 0.0045, so this is not evidence that there is none - only that it
+  is too small to see in eight years of priced fights. And the gate says
+  that, if anything is used beside the close, starting from the close
+  beats blending with it. Per the plan, the README now says so and adds
+  the rule: a new winner-feature idea first passes a check against the
+  market's misses (experiments/residual_harness.py) before a model_compare
+  arm. Nothing shown changes.
+
     python engine/experiments/market_offset_test.py [--dry-run | --register]
 """
 import argparse

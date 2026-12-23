@@ -11,6 +11,8 @@ import json
 
 import pytest
 
+import soccer_comps as sc
+import soccer_comps_live as live
 import soccer_data as sd
 import soccer_export as sx
 import soccer_leagues as slg
@@ -42,13 +44,20 @@ def _switched():
 
 def test_every_league_in_the_app_is_listed_with_every_caveat():
     m = _switched()
-    assert m["league_order"] == [c for c in sd.ALL_LEAGUES if c in m["league_order"]]
-    assert set(m["league_order"]) <= set(slg.SHIPPED) and set(m["league_order"]) <= set(m["leagues"])
+    # the European cups and ESPN's other leagues (soccer_comps_live) come after
+    # football-data.co.uk's, in soccer_comps' order, with their own caveats
+    fd = [c for c in m["league_order"] if c not in sc.COMPS]
+    comps = [c for c in m["league_order"] if c in sc.COMPS]
+    assert m["league_order"] == fd + comps and comps == [c for c in sc.COMPS if c in comps]
+    assert fd == [c for c in sd.ALL_LEAGUES if c in fd]
+    assert set(fd) <= set(slg.SHIPPED) and set(m["league_order"]) <= set(m["leagues"])
     for e in m["matches"] + m["results"]:
         assert e["league"] in m["leagues"], e.get("match_id")
+    ver, _, measured = live.verdicts()
     for code, lg in m["leagues"].items():
-        assert lg["caveats"] == slg.caveats(code), code
-    assert set(m["not_in_app"]) == set(slg.SHIPPED) - set(m["league_order"])
+        want = live.caveats(code, ver[code], measured) if code in sc.COMPS else slg.caveats(code)
+        assert lg["caveats"] == want, code
+    assert set(m["not_in_app"]) - set(sc.COMPS) == set(slg.SHIPPED) - set(fd)
 
 
 def test_each_leagues_record_is_the_one_measured():
@@ -56,7 +65,11 @@ def test_each_leagues_record_is_the_one_measured():
     perf = _payload("performance")
     rows = perf["backtest"]["by_league"]
     assert [r["code"] for r in rows] == _payload("matches")["league_order"]
+    ver, _, _ = live.verdicts()
     for r in rows:
+        if r["code"] in sc.COMPS:
+            assert r == live.backtest_row(r["code"], ver[r["code"]]), r["code"]
+            continue
         m = slg.SHIPPED[r["code"]]["measured"]
         for period in ("dev", "confirm"):
             got, want = r[period], m[period]

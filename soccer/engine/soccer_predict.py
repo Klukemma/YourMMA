@@ -1204,11 +1204,25 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
             "data_problems": problems, "pick": blended, "preds": preds}
 
 
+def comps(sync=True, out_dir=sx.APP_DATA, log=print):
+    """The European cups and ESPN's other leagues (soccer_comps_live), added
+    to the files run() wrote: their results brought up to date from ESPN
+    (sync), rated, logged and graded. A failure leaves run()'s files as they
+    are, said in the log - never fails the run."""
+    try:
+        import soccer_comps_live
+        log("5. the European cups and ESPN's other leagues")
+        soccer_comps_live.add(out_dir, now_utc(), refresh_first=sync, log=log)
+    except Exception as err:                       # noqa: BLE001 - run()'s files stand
+        log(f"   comps: not added ({err.__class__.__name__}: {str(err)[:200]}); the app shows run()'s leagues")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-sync", action="store_true")
     a = ap.parse_args(argv)
     run(sync=not a.no_sync)
+    comps(sync=not a.no_sync)
     import soccer_standalone
     soccer_standalone.build()
 
