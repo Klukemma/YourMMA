@@ -157,6 +157,13 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **Returning teammates (B1-06)** (`nfl/engine/experiments/returning_test.py`, registered and run
+  once on 2026-12-23; family of three). When a starter comes back, the share his teammates took
+  while he was out is handed back. It passed for rushing yards (-0.025 yards, every period
+  better; -1.2 yards where a large share returned) and shipped there. It failed for touchdowns
+  (2014-2019 worse) and receiving yards (pooled interval reached 0). A teammate counts as back only
+  with a sign before kickoff: on the game's injury report but not Out or Doubtful, or off it after
+  an Out week.
 - **Goal-line expected TDs (B1-04), stopped at its first gate**
   (`nfl/engine/experiments/goal_line_gate.py`, 2014-2019 only). The approver's kill switch: on
   2014-2019 the player's own red-zone and goal-to-go shares, added on top of the coach set, made the
