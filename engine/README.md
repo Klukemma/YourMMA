@@ -799,6 +799,20 @@ does not contain: camp changes, injuries, weight-cut trouble, late
 replacements. No amount of rearranging the columns we have will recover
 what was never recorded.
 
+### Our features against the closing line (D1-08): nothing measurable
+
+`experiments/market_offset_test.py`, registered first, asked the bigger question once: a
+model that starts FROM the de-vigged close (XGBoost with the close as its starting point) and
+learns only a correction from all our winner features, walked forward by year from 2018 on the
+3,252 priced decision-set fights. Against the market alone: -0.00155 [-0.00446, +0.00140] -
+FAIL, nothing measurable (the point estimate leans to a small gain, and the test was at the edge
+of its power, so a gain under about 0.004 is not ruled out). Against the shipped blend it is
+better, -0.00379 [-0.00696, -0.00055]: starting from the close beats blending with it.
+
+The rule that follows: **a new winner-feature idea first passes a check against the market's
+misses (`experiments/residual_harness.py`: does the feature explain what the close got wrong?)
+before it gets a `model_compare` arm.**
+
 ### Six candidate feature groups: none ships
 
 Six new feature groups were built and tested once against the shipped
