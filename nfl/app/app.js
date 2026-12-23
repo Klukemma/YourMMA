@@ -1565,8 +1565,9 @@ function quotesBody(s) {
   const pairs = w && w.show ? `<p class="mini">v3 MEDIUM: <b class="num">${tally(quotePairs(es, w.version))}</b> of ${tally(w.min_pairs)} games with both quotes typed before kickoff.</p>` : "";
   if (!es.length) return `<p class="mini">No quotes yet. Type Stake's odds in a ticket's box: each quote is kept on this phone with the ticket's kind, the slip's shape, its est. payout and the date. Nothing is sent anywhere.</p>${pairs}`;
   const sm = quoteSummary(es);
-  const rows = (gs, name) => gs.map((g) => `<li><span class="who">${esc(name(g.key))}</span><span class="end nowrap"><span class="num">${tally(g.quotes)}</span> ${g.quotes === 1 ? "quote" : "quotes"}${
-    g.median != null ? ` · median <b class="num">${num(g.median)}</b>` : g.with_est < QUOTE_MIN ? ` · <span class="mini">median from ${QUOTE_MIN} with an est. payout</span>` : ""}</span></li>`).join("");
+  const rows = (gs, name) => gs.map((g) => `<li><span class="who"><b>${esc(name(g.key))}</b><span class="mini"> · <span class="num">${tally(g.quotes)}</span> ${g.quotes === 1 ? "quote" : "quotes"}${
+    g.median == null ? ` · median from ${QUOTE_MIN} with an est. payout` : ""}</span></span>${
+    g.median != null ? `<span class="end nowrap"><span class="mini">median</span> <b class="num">${num(g.median)}</b></span>` : ""}</li>`).join("");
   return `<p class="mini">Stake's quote over the est. payout (the books' prices multiplied): under 1 means Stake's builder pays less than the legs' prices together.</p>
     <h3>By kind</h3><ul class="list">${rows(sm.kinds, kindName)}</ul>
     <h3>By shape</h3><ul class="list">${rows(sm.shapes, (k) => k)}</ul>${pairs}
