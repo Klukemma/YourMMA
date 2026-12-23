@@ -68,3 +68,24 @@ def test_the_audit_checks_every_graded_pick_cites_its_rows_and_voids_nothing(tmp
     ma.audit(copy.deepcopy(before), games, path=tmp_path / "miss_audit.json")
     assert (tmp_path / "miss_audit.json").read_bytes() == first       # the same inputs, the same flags
     assert "generated" not in json.loads(first)
+
+
+def test_g1_20_the_season_range_counts_the_latest_season_and_each_ticket_kind_has_one():
+    import nfl_export as nx
+    import nfl_sgp2 as sgp2
+    graded = [{"season": 2025, "pick_prob": 0.9, "correct": False}] + \
+             [{"season": 2026, "pick_prob": 0.7, "correct": k < 9} for k in range(12)]
+    er = nx.season_range(graded)
+    assert (er["right"], er["settled"], er["scope"]) == (9, 12, "in the 2026 season")
+    assert er["lo"] <= 9 <= er["hi"] and er["word"] == "inside"
+    assert nx.season_range([])["reason"] == "nothing settled yet"
+
+    def ticket(kind, result, chance):
+        return {"version": sgp2.VERSION, "kind": kind, "built": True, "result": result, "chance_graded": chance,
+                "chance": chance, "legs": []}
+    log = {"picks": {f"g{k}": {"season": 2026, "kickoff": f"2026-12-{10 + k}T18:00:00Z", "tickets_graded": True,
+                               "tickets": [ticket("small", "won" if k % 2 else "lost", 0.5),
+                                           ticket("large", "lost", 0.05)]} for k in range(6)}}
+    kinds = nx._live(log, sgp2)[1]["kinds"]
+    assert (kinds["small"]["expected_range"]["right"], kinds["small"]["expected_range"]["settled"]) == (3, 6)
+    assert kinds["large"]["expected_range"]["right"] == 0 and kinds["rookie"]["expected_range"]["settled"] == 0

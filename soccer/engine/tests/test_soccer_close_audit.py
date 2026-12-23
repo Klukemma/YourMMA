@@ -65,3 +65,17 @@ def test_the_audit_checks_every_settled_pick_and_voids_nothing(tmp_path):
     first = (tmp_path / "miss_audit.json").read_bytes()
     ma.audit(copy.deepcopy(before), path=tmp_path / "miss_audit.json")
     assert (tmp_path / "miss_audit.json").read_bytes() == first
+
+
+def test_g1_20_the_season_range_reads_each_leagues_current_season_priced_or_not():
+    import soccer_predict as sp
+    picks = [{"league": "E0", "season": 2025, "final": {"result": "H"}, "correct": True, "pick_prob": 0.9}] + \
+            [{"league": "E0", "season": 2026, "final": {"result": "H"}, "correct": k < 5, "pick_prob": 0.5,
+              "market": None} for k in range(10)] + \
+            [{"league": "USA", "season": 2026, "final": {"result": "A"}, "correct": True, "pick_prob": 0.6},
+             {"league": "USA", "season": 2026, "void": "no result", "pick_prob": 0.6}]
+    pooled = sp.season_range(picks)
+    assert (pooled["right"], pooled["settled"], pooled["scope"]) == (6, 11, "in each league's current season")
+    e0 = sp.season_range([p for p in picks if p["league"] == "E0"], one_league=True)
+    assert (e0["right"], e0["settled"], e0["scope"]) == (5, 10, "in its 2026-27 season")
+    assert sp.season_range([p for p in picks if p["league"] == "USA"], True)["scope"] == "in its 2026 season"
