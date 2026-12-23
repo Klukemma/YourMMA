@@ -82,6 +82,24 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in finish_split_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Run once, 2026-12-23 (plan sha256 a42cfe7b6905, registered and pushed at
+  57f5859 before the run). Result in finish_split_test.json, per-fight rows
+  in finish_split_test_rows.csv.gz. PASS.
+    858 finished fights in 167 events, 2021-2024. Log loss of the
+    KO-vs-submission split: the estimator's 0.617, the model's 0.650.
+    Mean d -0.0338, interval -0.0494 to -0.0182 (the per-fight SE, 0.0080,
+    was the wider; event-clustered 0.0072).
+  Secondary: the model's split scored no better than a constant (the KO
+  share of earlier years' finishes, 0.650); the estimator beat the model
+  in each year (d -0.031, -0.039, -0.036, -0.027). Accuracy at a half:
+  estimator 66.4%, model 61.5%, constant 64.8%. 64.8% of the finishes were
+  KO/TKO; the estimator's mean r 0.623, the model's 0.576. The two rank
+  fights alike (Spearman 0.72).
+  What ships, as the plan says: the split under the finish bar comes from
+  method_price for every bout with a moneyline (app_export's finish_split,
+  "market-trained estimate"); a bout with none keeps the model's split,
+  labelled as the model's.
+
     python engine/experiments/finish_split_test.py [--dry-run | --register]
 """
 import argparse
