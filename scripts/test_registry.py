@@ -36,7 +36,8 @@ MIN_KIND = 3
 PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
                ("returning_test", ["T", "R", "C"]),
                ("last_game_test", ["T", "R", "C"]),
-               ("air_yards_test", ["C", "P"])]
+               ("air_yards_test", ["C", "P"]),
+               ("draft_prior_test", ["D"])]
 
 
 def _z(alpha):
@@ -130,7 +131,7 @@ def rows():
     # The props tests on the shared vacated design (props_design.py): each
     # arm's game-clustered difference, kind by its model.
     kind = {"T": "NFL touchdown log loss", "R": "NFL rushing yards MAE", "C": "NFL receiving yards MAE",
-            "P": "NFL passing yards MAE"}
+            "P": "NFL passing yards MAE", "D": "NFL touchdown log loss"}
     for name, arms in PROPS_TESTS:
         f = NFL / f"{name}.json"
         if not f.exists():
