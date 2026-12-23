@@ -169,3 +169,11 @@ confidence is a chance: the pick at `app_export.HIGH_CONFIDENCE` or more, with i
 `performance.json` (`track_record.high_confidence`: the engine shown now's graded picks at that level,
 one per bout, flagged when under 100). The bouts sort by the pick's price on file, the biggest payout
 first; PFL bouts have no prices and go last.
+
+**Upsets** (the owner's: "high paying underdogs with a decent chance to pull an upset"): beside High
+confidence, the underdogs the market pays +150 or more on (decimal 2.5, the best price on file) that
+our shown chance gives 30% or more - never the draw - the biggest payout first, with ours, the
+market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetRule` hold the bar;
+the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
+sentence shows under the list; until it is on file the list says it is not measured yet. The note
+says most still lose and the market is hard to beat.

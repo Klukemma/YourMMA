@@ -519,3 +519,11 @@ matches from today on; High confidence keeps the Strong and Solid bands (each ca
 measured record) and sorts the matches still to play by the best price on file for the picked side,
 the biggest payout first, with "no price yet" last. The note says plainly that a bigger payout means
 the market rates the pick less likely, not a better bet. The choice is kept for the visit only.
+
+**Upsets** (the owner's: "high paying underdogs with a decent chance to pull an upset"): beside High
+confidence, the underdogs the market pays +150 or more on (decimal 2.5, the best price on file) that
+our shown chance gives 30% or more - never the draw - the biggest payout first, with ours, the
+market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetRule` hold the bar;
+the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
+sentence shows under the list; until it is on file the list says it is not measured yet. The note
+says most still lose and the market is hard to beat.

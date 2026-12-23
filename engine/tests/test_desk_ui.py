@@ -355,7 +355,7 @@ def test_the_quick_bar_marks_the_choice_and_counts_and_defaults_with_storage_blo
     assert 'data-qday="tomorrow" aria-pressed="false">Tomorrow <span class="num">0</span>' in html
     assert 'data-qhigh aria-pressed="true">High confidence <span class="num">3</span>' in html
     # No session storage on this page: the default, the whole view.
-    assert _desk('DESK.quickGet("x")') == {"day": "all", "high": False}
+    assert _desk('DESK.quickGet("x")') == {"day": "all", "high": False, "dog": False}
     assert _desk('DESK.quickOn({day: "all", high: false})') is False
 
 
@@ -364,3 +364,22 @@ def test_every_app_offers_the_quick_view_with_the_market_caveat():
         code = (ROOT / app).read_text().split("// desk.js:end", 1)[1]
         assert "DESK.quickBar(" in code and "DESK.byPayout(" in code and "DESK.quickClick(" in code, app
         assert "it is not a better bet by itself, and the market is hard to beat" in code, app
+
+
+def test_an_upset_is_an_underdog_paying_well_with_a_decent_chance_and_its_note_says_how_measured():
+    # The owner: "high paying underdogs with a decent chance to pull an upset".
+    assert _desk("[[3.0, 0.35], [2.4, 0.4], [3.4, 0.28], [null, 0.4], [2.6, null]].map(([d, c]) => DESK.isUpset(d, c))") \
+        == [True, False, False, False, False]
+    # The record's own bar wins over the app's default.
+    assert _desk("DESK.isUpset(2.6, 0.33, DESK.upsetRule({min_decimal: 2.8, min_chance: 0.3}))") is False
+    bare = _desk("DESK.upsetNote(null)")
+    assert "+150 or more (2.5 decimal)" in bare and "30% or more" in bare
+    assert "not measured yet" in bare and "the market is hard to beat" in bare
+    done = _desk('DESK.upsetNote({min_decimal: 2.5, min_chance: 0.3, sentence: "Such underdogs won 41 of 120."})')
+    assert "Such underdogs won 41 of 120." in done and "not measured yet" not in done
+
+
+def test_every_app_offers_the_upsets_filter_from_its_own_record():
+    for app, rec in (("app/app.js", "upset_record"), ("nfl/app/app.js", "d.upset_record"), ("soccer/app/app.js", "d.upset_record")):
+        code = (ROOT / app).read_text().split("// desk.js:end", 1)[1]
+        assert "function dogOf(" in code and "DESK.isUpset(" in code and "DESK.upsetNote(" in code and rec in code, app
