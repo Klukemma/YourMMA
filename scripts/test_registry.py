@@ -102,7 +102,7 @@ def rows():
         f = UFC / f"{name}.json"
         if f.exists():
             data = json.loads(f.read_text())
-            got = _ufc_rows(name, data) + _ufc_listed(name, data)
+            got = _ufc_rows(name, data) or _ufc_listed(name, data)
             for r in got:
                 r["verdict"] = data.get("verdict")
             out += got

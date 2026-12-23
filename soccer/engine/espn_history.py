@@ -8,13 +8,19 @@ GitHub's machines (soccer.yml, mode sync-history - free, no Odds API).
 
 HOW IT ASKS. ESPN's scoreboard answers one day per request (a date range is
 an HTTP 400 - soccer_feed's probe). Each answer also carries the season's
-CALENDAR - a whitelist of the days that have events - and the season's
-start and end. So, per competition: ask one day, read that season's
-calendar, ask each listed day up to today, write the season, then ask the
-day after the season's end (the next season). A season ESPN has nothing
-for is one request. A season whose end has passed and whose every day was
-answered is COMPLETE and never asked again; the season in play is asked
-again on every run (its days up to today).
+CALENDAR and the season's start and end. So, for a cup: ask one day, read
+that season's calendar, ask each listed day up to today, write the season,
+then ask the day after the season's end (between two seasons ESPN answers
+the last one: a fortnight on). The first run (2026-12-23, 9,973 requests)
+found that a past season's calendar lists nearly every day of its year
+(UCL 2004-2018: 339-371 days for about 210 events), so a LEAGUE is asked one
+club's schedule at a time instead (sync_by_teams: the clubs ESPN lists now
+seed the season in play, every opponent met is followed, and a season's
+clubs seed the one before) - about 20 requests a season, not 360; where the
+schedules answer nothing it is walked by day. A season whose end has passed
+and whose every request was answered is COMPLETE and never asked again; one
+the budget interrupted is resumed where it stopped; the season in play is
+asked again on every run.
 
 POLITE. One request at a time, PAUSE seconds apart, User-Agent
 "lines-probe/1.0"; a competition stops after FAILS_IN_A_ROW failed requests
@@ -55,7 +61,7 @@ OUT = ROOT / "data" / "espn_history"
 INDEX = OUT / "index.json"
 UA = {"User-Agent": "lines-probe/1.0"}
 BOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day}&limit=300"
-PAUSE = 0.4
+PAUSE = 0.3
 FAILS_IN_A_ROW = 5
 BUDGET_S = 100 * 60
 TIMEOUT = 30
@@ -87,6 +93,13 @@ COMPETITIONS = {
     "fra.coupe_de_france": (2008, "01-15"),
 }
 
+# Leagues are asked one club's schedule at a time (sync_by_teams: a season of a
+# 16-club league is about 20 requests, not one per day of the calendar - ESPN's
+# calendars for past seasons list nearly every day of the year); the cups day
+# by day, whose boards carry the scoring plays the score at 90 minutes is read
+# from. A league whose schedules answer nothing is walked by day instead.
+BY_TEAM = {"ksa.1", "aus.1", "kor.1", "cro.1", "cze.1", "isr.1", "col.1", "chi.1", "uru.1", "egy.1"}
+
 COLUMNS = ["event_id", "slug", "season", "phase", "kickoff_utc", "status", "state", "completed",
            "home_id", "home", "home_abbr", "away_id", "away", "away_abbr", "hg", "ag", "hg90", "ag90",
            "pen_h", "pen_a", "neutral", "venue_country", "leg", "note", "book", "odds_h", "odds_d", "odds_a",
@@ -112,6 +125,10 @@ def get(url):
 # ------------------------------------------------------------------ parsing
 
 def _int(x):
+    """A goal count: a number, a string, or a team schedule's
+    {"value": 2.0, "displayValue": "2"}."""
+    if isinstance(x, dict):
+        x = x.get("value", x.get("displayValue"))
     try:
         return int(float(x))
     except (TypeError, ValueError):
@@ -278,20 +295,39 @@ def board(slug, day, fetch=get):
         return "unreadable", None
 
 
+def _merge_write(rows, slug, year, root):
+    """What is on file stays: a re-fetch only adds or updates events, and a
+    final score on file is never dropped. Returns (events, finals)."""
+    old = {r["event_id"]: r for r in read_season(slug, year, root)}
+    for k, r in rows.items():
+        if k in old and old[k].get("hg") not in (None, "") and r.get("hg") is None:
+            continue
+        old[k] = r
+    if old:
+        write_season(list(old.values()), slug, year, root)
+    finals = sum(1 for r in old.values() if str(r.get("completed")) in ("True", "true") and r.get("hg") not in (None, ""))
+    return len(old), finals
+
+
+def _next_day(day, n):
+    return (date.fromisoformat(day) + timedelta(days=n)).isoformat()
+
+
 def sync_competition(slug, index, today, budget, fetch=get, log=print, root=OUT, pause=PAUSE):
-    """Walk `slug`'s seasons from its first, as the module's notes say.
-    Updates index[slug] in place; returns the number of requests made."""
+    """Walk `slug`'s seasons day by day, from its first, as the module's
+    notes say. Updates index[slug] in place; returns the requests made.
+    A season interrupted (the budget, a failed day) is resumed: the days
+    after the last one asked, and the days that failed."""
     first, md = COMPETITIONS[slug]
     seasons = index.setdefault(slug, {})
     day = f"{first}-{md}"
     asked, fails = 0, 0
-    seen_years = set()
-    while day <= today.isoformat() and not budget.spent():
-        # a season already complete on file: jump past it without asking
+    tday = today.isoformat()
+    while day <= tday and not budget.spent():
         done = next((s for s, v in seasons.items() if v.get("complete") and v.get("start", "9") <= day
                      <= v.get("end", "0")), None)
         if done:
-            day = (date.fromisoformat(seasons[done]["end"]) + timedelta(days=1)).isoformat()
+            day = _next_day(seasons[done]["end"], 1)
             continue
         status, payload = board(slug, day, fetch)
         asked += 1
@@ -302,7 +338,7 @@ def sync_competition(slug, index, today, budget, fetch=get, log=print, root=OUT,
             if status == 404 or fails >= FAILS_IN_A_ROW:
                 index.setdefault("_errors", {})[slug] = f"{status} at {day}"
                 return asked
-            day = (date.fromisoformat(day) + timedelta(days=365)).isoformat()
+            day = _next_day(day, 30)
             continue
         fails = 0
         league = (payload.get("leagues") or [{}])[0]
@@ -310,38 +346,52 @@ def sync_competition(slug, index, today, budget, fetch=get, log=print, root=OUT,
         year = season.get("year")
         start = str(league.get("calendarStartDate") or season.get("startDate") or "")[:10]
         end = str(league.get("calendarEndDate") or season.get("endDate") or "")[:10]
-        # ESPN answering a date outside any season it has with another
-        # season's block (its current one): nothing for that date
-        if year is None or not start or not end or not (start <= day <= end) or year in seen_years:
-            log(f"   {slug} {day}: no season of its own (ESPN answered season {year} {start}..{end})")
-            day = (date.fromisoformat(day) + timedelta(days=365)).isoformat()
+        if year is None or not start or not end:
+            log(f"   {slug} {day}: no season block; a year on")
+            day = _next_day(day, 365)
             continue
-        seen_years.add(year)
+        if day < start:
+            # ESPN's first season (or the next) starts later: go there
+            log(f"   {slug} {day}: before ESPN's season {year} ({start}..{end}); on to its start")
+            day = start
+            continue
+        if day > end:
+            # between two seasons: ESPN answers the last one; a fortnight on
+            log(f"   {slug} {day}: between seasons (ESPN answered {year} {start}..{end}); a fortnight on")
+            day = _next_day(day, 14)
+            continue
+        info = seasons.get(str(year)) or {}
         listed = calendar_days(league)
         if league.get("calendarIsWhitelist") is False:      # the calendar lists the days WITHOUT events
             every, d0 = [], date.fromisoformat(start)
-            while d0.isoformat() <= min(end, today.isoformat()):
+            while d0.isoformat() <= min(end, tday):
                 every.append(d0.isoformat())
                 d0 += timedelta(days=1)
             listed = sorted(set(every) - set(listed))
-        days = [d for d in listed if start <= d <= end and d <= today.isoformat()]
+        days = [d for d in listed if start <= d <= end and d <= tday]
+        # resuming: only the days after the last one asked, and those that failed
+        through, missing = info.get("asked_through"), set(info.get("missing_days") or [])
+        if through:
+            days = [d for d in days if d > through or d in missing]
         rows = {}
         for e in payload.get("events") or []:
             r = parse_event(e, slug, stamp(now_utc()))
             if r:
                 rows[r["event_id"]] = r
-        ok = True
+        missing = set()
+        last = through or ""
         for d in days:
             if d == day:
+                last = max(last, d)
                 continue
             if budget.spent():
-                ok = False
                 break
             st, p = board(slug, d, fetch)
             asked += 1
             time.sleep(pause)
+            last = max(last, d)
             if p is None:
-                ok = False
+                missing.add(d)
                 fails += 1
                 log(f"   {slug} {d}: {st}")
                 if fails >= FAILS_IN_A_ROW:
@@ -352,27 +402,136 @@ def sync_competition(slug, index, today, budget, fetch=get, log=print, root=OUT,
                 r = parse_event(e, slug, stamp(now_utc()))
                 if r:
                     rows[r["event_id"]] = r
-        # what is on file stays: a re-fetch only adds or updates events
-        old = {r["event_id"]: r for r in read_season(slug, year, root)}
-        for k, r in rows.items():
-            if k in old and old[k].get("hg") not in (None, "") and r.get("hg") is None:
-                continue                                   # a final score on file is never dropped
-            old[k] = r
-        if old:
-            write_season(list(old.values()), slug, year, root)
-        finals = sum(1 for r in old.values() if str(r.get("completed")) in ("True", "true") and r.get("hg") not in (None, ""))
-        complete = ok and end < today.isoformat() and fails == 0
-        seasons[str(year)] = {"start": start, "end": end, "days": len(days), "events": len(old), "finals": finals,
-                              "complete": complete, "name": season.get("displayName"),
-                              "fetched_at": stamp(now_utc())}
-        log(f"   {slug} {year} ({start}..{end}): {len(days)} days, {len(old)} events, {finals} final"
+        events, finals = _merge_write(rows, slug, year, root)
+        walked = all(d <= last for d in days)
+        complete = walked and not missing and end < tday
+        seasons[str(year)] = {"start": start, "end": end, "days": len(listed), "events": events, "finals": finals,
+                              "complete": complete, "name": season.get("displayName"), "route": "days",
+                              "asked_through": None if complete or end >= tday else last,
+                              "missing_days": sorted(missing), "fetched_at": stamp(now_utc())}
+        log(f"   {slug} {year} ({start}..{end}): {len(days)} days asked, {events} events, {finals} final"
             f"{'' if complete else ' - not complete'}")
         if fails >= FAILS_IN_A_ROW:
             index.setdefault("_errors", {})[slug] = f"{FAILS_IN_A_ROW} failures in a row in {year}"
             return asked
-        nxt = (date.fromisoformat(end) + timedelta(days=1)).isoformat()
-        day = nxt if nxt > day else (date.fromisoformat(day) + timedelta(days=365)).isoformat()
+        if not walked:
+            return asked                                   # the budget ran out inside this season
+        day = _next_day(end, 1)
     return asked
+
+
+# ------------------------------------------------------------------ by team
+
+TEAMS = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams"
+SCHEDULE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams/{team}/schedule?season={year}"
+MAX_TEAMS = 80
+
+
+def _json(fetch, url):
+    status, body = fetch(url)
+    if status != 200:
+        return status, None
+    try:
+        return status, json.loads(body)
+    except ValueError:
+        return "unreadable", None
+
+
+def season_of_day(slug, today):
+    """ESPN's year of the season in play on `today`: the year it starts."""
+    first, md = COMPETITIONS[slug]
+    month = int(md[:2])
+    calendar = month <= 7 and slug not in CROSS_YEAR
+    return today.year if calendar or today.month >= 7 else today.year - 1
+
+
+# Leagues whose season crosses the new year although their mid-season day is
+# in the first half of the year (the A-League: October to May).
+CROSS_YEAR = {"aus.1"}
+
+
+def sync_by_teams(slug, index, today, budget, fetch=get, log=print, root=OUT, pause=PAUSE):
+    """A league's seasons one club's schedule at a time (one request per club
+    and season instead of one per day): start from the clubs ESPN lists now
+    and those of the season after, and follow every opponent met. Returns
+    (requests, worked): worked False when no schedule answered with an
+    event for the season in play (the caller then walks the days)."""
+    first, _ = COMPETITIONS[slug]
+    seasons = index.setdefault(slug, {})
+    asked = 0
+    st, teams = _json(fetch, TEAMS.format(slug=slug))
+    asked += 1
+    time.sleep(pause)
+    if teams is None:
+        log(f"   {slug} teams: {st}")
+        index.setdefault("_errors", {})[slug] = f"teams page {st}"
+        return asked, False
+    seeds = []
+    for sp in (teams.get("sports") or [{}]):
+        for lg in sp.get("leagues") or [{}]:
+            for t in lg.get("teams") or []:
+                tid = str((t.get("team") or {}).get("id") or "")
+                if tid:
+                    seeds.append(tid)
+    if not seeds:
+        index.setdefault("_errors", {})[slug] = "teams page lists no club"
+        return asked, False
+    current = season_of_day(slug, today)
+    worked = None
+    for year in range(current, first - 1, -1):              # newest first: its clubs seed the season before
+        if budget.spent():
+            break
+        info = seasons.get(str(year)) or {}
+        if info.get("complete"):
+            seeds = info.get("teams") or seeds
+            continue
+        queue, seen, rows, failed = list(dict.fromkeys(seeds)), set(), {}, 0
+        played = set()
+        while queue and len(seen) < MAX_TEAMS and not budget.spent():
+            tid = queue.pop(0)
+            if tid in seen:
+                continue
+            seen.add(tid)
+            st, p = _json(fetch, SCHEDULE.format(slug=slug, team=tid, year=year))
+            asked += 1
+            time.sleep(pause)
+            if p is None:
+                failed += 1
+                continue
+            for e in p.get("events") or []:
+                ey = (e.get("season") or {}).get("year")
+                if ey is not None and int(ey) != year:
+                    continue
+                lslug = (e.get("league") or {}).get("slug")
+                if lslug and lslug != slug:
+                    continue
+                r = parse_event(e, slug, stamp(now_utc()))
+                if not r:
+                    continue
+                rows[r["event_id"]] = r
+                for side in ("home_id", "away_id"):
+                    played.add(r[side])
+                    if r[side] not in seen:
+                        queue.append(r[side])
+        if year == current:
+            worked = bool(rows)
+            if not worked:
+                log(f"   {slug} {year}: no club's schedule had an event - the days instead")
+                return asked, False
+        if not rows and not failed:
+            log(f"   {slug} {year}: no events in any club's schedule; earlier seasons not asked")
+            seasons[str(year)] = {"events": 0, "finals": 0, "complete": True, "route": "teams", "teams": [],
+                                  "fetched_at": stamp(now_utc())}
+            break
+        events, finals = _merge_write(rows, slug, year, root)
+        complete = not queue and not failed and year < current
+        seasons[str(year)] = {"events": events, "finals": finals, "complete": complete, "route": "teams",
+                              "teams": sorted(played), "asked": len(seen), "failed": failed,
+                              "fetched_at": stamp(now_utc())}
+        log(f"   {slug} {year} (by club): {len(seen)} schedules, {len(played)} clubs, {events} events, {finals} final"
+            f"{'' if complete else ' - not complete'}")
+        seeds = sorted(played) or seeds
+    return asked, True
 
 
 def sync(only=None, budget_s=BUDGET_S, fetch=get, log=print, root=OUT, index_path=None, today=None, pause=PAUSE):
@@ -388,6 +547,11 @@ def sync(only=None, budget_s=BUDGET_S, fetch=get, log=print, root=OUT, index_pat
             break
         log(f"{slug}")
         try:
+            if slug in BY_TEAM:
+                n, worked = sync_by_teams(slug, index, today, budget, fetch, log, root, pause)
+                total += n
+                if worked:
+                    continue
             total += sync_competition(slug, index, today, budget, fetch, log, root, pause)
         except Exception as err:                         # noqa: BLE001 - one competition never stops the rest
             index.setdefault("_errors", {})[slug] = f"{err.__class__.__name__}: {err}"[:200]
