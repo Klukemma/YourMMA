@@ -83,6 +83,27 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in last_game_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered cd5d876, 2026-12-23 (sha256 2eb6b9bc1795...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (last_game_test.json, 69 s). The three
+    baselines equalled the shipped models on every row (gap 0.0).
+  * ALL THREE PASS:
+      T  touchdowns  log loss -0.000266 (0.39769 -> 0.39742; SE 0.000090,
+                     bound -0.000050); 2014-19 -0.00037, 2020-25 -0.00017,
+                     2026 -0.00023.
+      R  rushing     MAE -0.071 yards (17.470 -> 17.399; SE 0.0118, bound
+                     -0.043); 2014-19 -0.080, 2020-25 -0.068, 2026 -0.031.
+      C  receiving   MAE -0.045 yards (18.872 -> 18.827; SE 0.0060, bound
+                     -0.030); 2014-19 -0.050, 2020-25 -0.044, 2026 -0.016.
+    VERDICT: all three ship, each into its own model, in a separate change.
+  * Secondary: after a partial game, touchdowns -0.0011 log loss (10,033
+    rows), rushing -0.24 yards (2,834), receiving -0.22 (4,552); after a
+    share change above 0.2, -0.0014, -0.43 and -0.08. The touchdown top
+    three per team-game scored 34.55% against 34.58%; the share over the
+    projection stayed at 50.4% (rushing) and 49.7% (receiving). Every
+    season but three (touchdowns 2020, 2022, 2024, each under +0.00007)
+    was better.
+
     python nfl/engine/experiments/last_game_test.py [--dry-run | --register]
 """
 
