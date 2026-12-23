@@ -14,10 +14,18 @@ These are graded facts like `final`: written once and kept, never read by a
 model, and not shown on the phone (performance.json's
 track_record.close_record counts them).
 """
+import sys
+from pathlib import Path
+
 import pandas as pd
 
 import soccer_backtest as bt
 import soccer_log as sl
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import forward_status  # noqa: E402
+
+FORWARD = Path(__file__).resolve().parent / "experiments" / "close_move_forward.py"
 
 CLOSE_SOURCE = "football-data.co.uk closing average prices (AvgCH/D/A), margin removed in proportion"
 NO_CLOSE = "football-data.co.uk posted this match with no closing average price"
@@ -83,6 +91,8 @@ def record(log, by=None):
                 "missing": missing, "median_price_age_h": ages[len(ages) // 2] if ages else None}
     picks = list(log.get("picks", {}).values())
     out = {"source": CLOSE_SOURCE, "all": tally(picks),
+           # G1-05's forward test: registered, then judged once after 2027-06-30.
+           "forward_test": forward_status.status(FORWARD),
            "note": "graded facts beside each pick, never a model input and not shown on the phone"}
     if by is not None:
         groups = {}

@@ -15,13 +15,21 @@ made-up number. These are graded facts like `final`: written once and kept,
 never read by a model. Nothing here is shown on the phone: the record that
 reads them is performance.json's track_record.close_record.
 
-The forward test registered on them (experiments/close_move_test.py) asks
+The forward test registered on them (experiments/close_move_forward.py) asks
 whether the price moved toward our raw model between the first logged price
 and kickoff.
 """
+import sys
+from pathlib import Path
+
 import pandas as pd
 
 import nfl_odds as no
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import forward_status  # noqa: E402
+
+FORWARD = Path(__file__).resolve().parent / "experiments" / "close_move_forward.py"
 
 CLOSE_SOURCE = "nflverse schedule (games.csv.gz): closing moneylines, cut removed"
 NO_CLOSE = "nflverse's schedule has no closing moneyline for this game"
@@ -125,4 +133,6 @@ def record(log):
     return {"source": CLOSE_SOURCE, "target_share": COVERAGE_TARGET,
             "target": "at least 240 of 272 regular-season games a season with a close, every gap with its reason",
             "by_season": out,
+            # G1-05's forward test: registered, then judged once after the 2027 regular season.
+            "forward_test": forward_status.status(FORWARD),
             "note": "graded facts beside each pick, never a model input and not shown on the phone"}

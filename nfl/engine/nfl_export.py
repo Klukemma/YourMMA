@@ -32,6 +32,7 @@ import nfl_sgp3 as sgp3
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as soccer's)
+import expected_range  # noqa: E402  (shared/expected_range.py: G1-20, the same range in every app)
 
 APP = nd.NFL / "app"
 APP_DATA = APP / "data"
@@ -212,6 +213,19 @@ def team_entry(code, state, record, rank, qb_names):
     }
 
 
+def season_range(graded):
+    """G1-20: the latest season's graded picks - the chance the pick was
+    logged with, and whether it was right - against the range those chances
+    expected (shared/expected_range.py), with the replay's NFL line."""
+    seasons = [int(p["season"]) for p in graded if p.get("season") is not None]
+    if not seasons:
+        return expected_range.block([], "this season")
+    season = max(seasons)
+    return expected_range.block([(p.get("pick_prob"), bool(p["correct"])) for p in graded
+                                 if p.get("season") is not None and int(p["season"]) == season],
+                                f"in the {season} season", replay=expected_range.replay("NFL"))
+
+
 def vs_market(graded):
     """G1-16: the graded picks beside the market's own on the same games
     (shared/market_record.score): each game's outcome is the home side's
@@ -369,6 +383,8 @@ def track_record(log, games=None):
         "qb_check": qb_check(picks, games),
         # G1-05: the closing price beside each graded pick - coverage only.
         "close_record": nfl_close.record(log),
+        # G1-20: this season's count right against the range its chances expected.
+        "expected_range": season_range(graded),
     }
 
 
@@ -879,9 +895,19 @@ def _live(log, rule):
     logged = [p for p in (log.get("picks") or {}).values()
               if any(t.get("version") == rule.VERSION for t in p.get("tickets") or [])]
     tickets = [t for p in logged for t in p["tickets"] if t.get("version") == rule.VERSION]
+    kinds = rule.summarise(tickets)
+    # G1-20: each kind's season-to-date count of tickets that landed against
+    # the range the product chances (of the legs that stood) expected.
+    season = max((int(p["season"]) for p in logged if p.get("season") is not None), default=None)
+    for kind, m in kinds.items():
+        decided = [t for p in logged if p.get("season") is not None and int(p["season"]) == season
+                   for t in p["tickets"] if t.get("version") == rule.VERSION and t.get("kind") == kind
+                   and t.get("built") and t.get("result") in (sgp.WON, sgp.LOST) and t.get("chance_graded") is not None]
+        m["expected_range"] = expected_range.block([(t["chance_graded"], t["result"] == sgp.WON) for t in decided],
+                                                   f"in the {season} season" if season else "this season")
     return logged, {"games": len(logged), "graded_games": sum(bool(p.get("tickets_graded")) for p in logged),
                     "first_kickoff": min((p["kickoff"] for p in logged), default=None),
-                    "kinds": rule.summarise(tickets)}
+                    "kinds": kinds}
 
 
 def _v1_caveats():
