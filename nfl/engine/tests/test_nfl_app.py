@@ -302,7 +302,11 @@ def test_each_ticket_shows_its_legs_chance_and_est_payout_from_the_payload(tmp_p
         assert t["built"], t["kind"]
         assert f'<b class="num">{_pct(t["chance"])}</b> <span class="mini">the product of the legs\' chances</span>' in card
         assert f'returns <b class="num">${stake * t["est_payout"]:.2f}</b> <span class="est">est.</span>' in card
-        assert f'Fair odds at the product chance: <b class="num">{1 / t["chance"]:.2f}</b>' in card
+        import nfl_sgp_links as links                     # C1-01: the linked chance when its test passed
+        lc = links.linked_chance(t, s["links"])
+        assert (f'Fair odds at the product chance: <b class="num">{1 / t["chance"]:.2f}</b>' if lc is None else
+                f'Est. chance with same-game links: <b class="num">{_pct(lc)}</b> <span class="est">est.</span> · '
+                f'fair odds <b class="num">{1 / lc:.2f}</b>') in card
         for leg in t["legs"]:
             assert f'<span class="num lead">{_pct(leg["chance"], 0)}</span>' in card
             assert f'<span class="mini num"> {leg["decimal"]:.2f}</span> <span class="est">est.</span>' in card
@@ -385,7 +389,9 @@ def test_stakes_quote_gives_the_exact_payout_and_stays_on_the_phone(tmp_path):
     other = _ticket_html(page, "2026_07_LV_KC", "medium")
     assert f'value="{week["sgp"]["stake"]:g}"' in other
     blocked = _render(tmp_path, week, no_storage=True)["parlays"]
-    assert "Parlays" in blocked and 'value="+450"' not in blocked and "Fair odds at the product chance" in blocked
+    assert "Parlays" in blocked and 'value="+450"' not in blocked
+    # C1-01: the fair-odds line is the linked chance's when its test passed, else the product's
+    assert ("Est. chance with same-game links" if week["sgp"]["links"]["ships"] else "Fair odds at the product chance") in blocked
 
 
 @needs_node
@@ -1320,6 +1326,32 @@ def test_a_quote_too_short_for_even_the_bands_most_generous_hit_rate_is_said_and
     for k in ("fair", "long", "few"):
         assert "most generous" not in out[k] and "Pays" in out[k]
     assert not re.search(r"value|edge|good price", out["long"], re.I)
+
+
+@needs_node
+def test_the_stake_box_fair_odds_use_the_same_game_links_when_their_test_passed(tmp_path):
+    """C1-01: with sgp.links shipping, each built ticket's stake box shows the
+    linked chance and its fair odds, computed in the page exactly as
+    nfl_sgp_links.linked_chance computes it; without it, the product line
+    stays and says why."""
+    import nfl_sgp_links as links
+    week, games = _sgp_week()
+    built = [t for t in games["priced"]["tickets"] if t["built"]]
+    fake = {"ships": True, "pairs": list(links.PAIRS), "clip": [0.001, 0.999], "words": "WORDS", "reason": None,
+            "coefficients": {k: {"a": -0.1, "b": 1.05, "n_over": 0.2, "n_under": -0.15, "n_own": 0.05,
+                                 "n_other": -0.3, "n_tdtd": 0.1} for k in ("small", "medium", "large", "rookie")}}
+    on = json.loads(json.dumps(week))
+    on["sgp"]["links"] = fake
+    expr = "WEEK.games.find((g) => g.game_id === '2026_07_LV_KC').tickets.filter((t) => t.built).map((t) => [linkedChance(t, WEEK.sgp), fairLine(t, WEEK.sgp, 1 / t.chance)])"
+    got = _render(tmp_path, on, evaluate=expr)["evaled"]
+    assert len(got) == len(built) > 0
+    for (lc, line), t in zip(got, built):
+        assert abs(lc - links.linked_chance(t, fake)) < 1e-12
+        assert "Est. chance with same-game links" in line and "WORDS" in line and "product chance" not in line
+    off = json.loads(json.dumps(week))
+    off["sgp"]["links"] = {"ships": False, "reason": "the same-game links test did not pass"}
+    line = _render(tmp_path, off, evaluate="fairLine(WEEK.games.find((g) => g.game_id === '2026_07_LV_KC').tickets.find((t) => t.built), WEEK.sgp, 2.5)")["evaled"]
+    assert "Fair odds at the product chance" in line and "did not pass" in line
 
 
 @needs_node

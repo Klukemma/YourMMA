@@ -31,3 +31,25 @@ def test_the_plan_is_registered_and_states_its_power():
     text = " ".join(slt.plan_text().split())
     assert "Smallest detectable effect" in text and "LINKS SHIPS" in text
     assert json.loads(slt.PLAN_FILE.read_text())["sha256"] == slt.plan_sha256()
+
+
+def test_the_run_is_the_registered_plans_and_the_shipped_map_is_its_own():
+    """The links block ships exactly when the result says so, with the
+    result's coefficients; the live chance is the test's map."""
+    import nfl_sgp_links as links
+    r = json.loads(slt.OUT.read_text())
+    assert r["plan_sha256"] == json.loads(slt.PLAN_FILE.read_text())["sha256"]
+    ok = all(r["test"][f"links_minus_{k}"]["hi"] < 0 for k in ("prod", "bin")) and \
+        r["live"]["log_loss"]["LINKS"] <= min(r["live"]["log_loss"]["PROD"], r["live"]["log_loss"]["BIN"])
+    assert r["verdict"]["ships"] == ok
+    b = links.block()
+    assert b["ships"] == ok
+    if ok:
+        assert b["coefficients"] == r["coefficients"]
+        t = {"built": True, "kind": "medium", "chance": 0.18,
+             "legs": [{"key": "TD:x", "team": "KC"}, {"key": "WIN:KC"}, {"key": "TOTAL:OVER"}]}
+        df = pd.DataFrame([dict(kind="medium", prod=0.18, **slt.pair_counts(["TD:x", "WIN:KC", "TOTAL:OVER"],
+                                                                           {"TD:x": "KC"}))])
+        coef = {k: [v["a"], v["b"]] + [v[c] for c in slt.PAIRS] for k, v in r["coefficients"].items()}
+        assert abs(links.linked_chance(t, b) - float(slt.links(coef, df)[0])) < 1e-9
+        assert links.linked_chance(dict(t, legs=[{"key": "TD:x"}, {"key": "WIN:KC"}]), b) is None   # no team

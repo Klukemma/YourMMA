@@ -26,6 +26,7 @@ import nfl_data as nd
 import nfl_odds as no
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
+import nfl_sgp_links as sgp_links
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as soccer's)
@@ -975,6 +976,9 @@ def sgp_block(log, history=None, v1_history=None):
       v1       sgp_v1_block: v1's history and live meters, retired
       price_timing  price_timing(): C1-11's when-to-bet sentence, or how many
                games its pre-registered check still waits for
+      links    nfl_sgp_links.block(): C1-01's map from a ticket's product
+               chance and leg pairs to its chance with same-game links
+               (the stake box's fair odds), or why it does not ship
     """
     logged, live = _live(log, sgp2)
     live["confident_games"] = sum(
@@ -995,4 +999,5 @@ def sgp_block(log, history=None, v1_history=None):
         "caveats": caveats,
         "v1": sgp_v1_block(log, v1_history),
         "price_timing": price_timing(),
+        "links": sgp_links.block(),
     }

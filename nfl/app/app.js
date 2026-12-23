@@ -1505,6 +1505,39 @@ function stakeResult(oddsText, stakeText, bin = null) {
     <span class="mini">${money(st)} at ${num(o.decimal)} decimal (${esc(odds(o.american))}) · Stake's price implies ${pct(1 / o.decimal, 1)}</span>${tooShort(o, bin)}`;
 }
 
+// C1-01: the ticket's chance with same-game links - the pre-registered map
+// per kind from week.json's sgp.links (nfl_sgp_links.py computes the same),
+// applied to the product chance and the ticket's leg pairs. null when the
+// map does not ship or has no numbers for the kind.
+function linkedChance(t, s) {
+  const L = s && s.links;
+  const c = L && L.ships && t && t.built && t.chance != null ? (L.coefficients || {})[t.kind] : null;
+  if (!c) return null;
+  const [lo, hi] = L.clip || [0.001, 0.999];
+  const clip = (p) => Math.min(Math.max(p, lo), hi);
+  const legs = t.legs || [];
+  const tds = legs.filter((l) => String(l.key).startsWith("TD:"));
+  if (tds.some((l) => !l.team)) return null;      // as nfl_sgp_links: no team, no linked chance
+  const res = legs.find((l) => /^(WIN|SPREAD):/.test(l.key));
+  const tot = legs.find((l) => /^TOTAL:/.test(l.key));
+  const team = res ? res.key.split(":")[1] : null;
+  const n = tds.length;
+  const x = { n_over: tot && tot.key === "TOTAL:OVER" ? n : 0, n_under: tot && tot.key === "TOTAL:UNDER" ? n : 0,
+    n_own: team ? tds.filter((l) => l.team === team).length : 0,
+    n_other: team ? tds.filter((l) => l.team && l.team !== team).length : 0, n_tdtd: n * (n - 1) / 2 };
+  const p = clip(t.chance);
+  const z = c.a + c.b * Math.log(p / (1 - p)) + (L.pairs || Object.keys(x)).reduce((a, k) => a + c[k] * x[k], 0);
+  return clip(1 / (1 + Math.exp(-z)));
+}
+function fairLine(t, s, fair) {
+  const lc = linkedChance(t, s);
+  if (lc == null) {
+    const why = s && s.links && s.links.reason ? ` (${esc(s.links.reason)})` : "";
+    return `<div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not${why}. What you type stays on this phone.</div>`;
+  }
+  return `<div class="mini">Est. chance with same-game links: <b class="num">${pct(lc, 1)}</b>${EST} · fair odds <b class="num">${num(1 / lc)}</b> (${esc(odds(americanOf(1 / lc)))}). ${esc(s.links.words)} What you type stays on this phone.</div>`;
+}
+
 function stakeBox(g, t, s) {
   const id = sgpId(g, t);
   const saved = sgpSaved(id) || {};
@@ -1517,7 +1550,7 @@ function stakeBox(g, t, s) {
       <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
     </div>
     <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, bin)}</div>
-    <div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not. What you type stays on this phone.</div>
+    ${fairLine(t, s, fair)}
   </div>`;
 }
 

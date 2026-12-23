@@ -86,6 +86,26 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in sgp_links_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-23 (plan sha256 in sgp_links_test_plan.sha256,
+  registered at the commit "Register C1-01"). Result in
+  sgp_links_test.json. VERDICT: SHIPS.
+    TEST (7,354 tickets, 1,693 games; hit 19.7%): log loss PROD 0.43201,
+         BIN 0.43395, LINKS 0.42773. LINKS - PROD -0.00428 (SE 0.00121;
+         -0.00665 to -0.00190); LINKS - BIN -0.00622 (SE 0.00173; -0.00962
+         to -0.00282): both clear zero.
+    LIVE (107 tickets, 35 games of 2026): PROD 0.49364, BIN 0.50080, LINKS
+         0.49237: not worse than either.
+  Reported, never gating: LINKS beat PROD in every kind on TEST and in
+  both replays (v1 -0.00465, v2 -0.00290). Mean chance on TEST: PROD
+  18.3%, LINKS 19.2%, hit 19.7% - the product reads the tickets low.
+  The coefficients' split between the intercept and the team counts is
+  not identified where every ticket of a kind has one result leg and one
+  TD with a team (SMALL: a -5.73 with c_OWN 5.77, c_OTHER 5.13); the
+  predictions are. So the live map (nfl_sgp_links.linked_chance) gives no
+  linked chance - the product line, with the reason - for a ticket whose
+  TD leg has no team, where those numbers would extrapolate; every logged
+  ticket's TD leg carries its team.
+
     python nfl/engine/experiments/sgp_links_test.py --dry-run    the power line (fits nothing, no result read)
     python nfl/engine/experiments/sgp_links_test.py --register   hash the plan and inputs (once)
     python nfl/engine/experiments/sgp_links_test.py              the test, once
