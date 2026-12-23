@@ -401,6 +401,36 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
   version's rule, beside the game's v2 tickets. week.json's `sgp` block is v2's - its history,
   the chosen pair and the whole grid, its live meters and its rule's sentences - with v1's
   history and live meters under `sgp.v1`, labelled retired.
+- **The stake box's fair odds know that same-game legs move together (C1-01).** A ticket's
+  chance on the card is still its legs' chances multiplied together. The stake box's fair odds
+  use a small map per ticket kind that adjusts that product by the pairs the ticket holds
+  (a scorer with the OVER or the UNDER, with his own team's result or the other team's, two
+  scorers): `nfl_sgp_links.py`, fitted on v1's 2014-2019 replay by a pre-registered test
+  (`experiments/sgp_links_test.py`, run once; result in `sgp_links_test.json`) that it passed
+  on 2020-2025 and was not worse on the 2026 live tickets. The map's numbers are read from that
+  file. A ticket whose touchdown leg has no team keeps the product line, with why.
+- **v3's MEDIUM, judged on Stake's own quotes (C1-02).** `nfl_sgp3.py` changes MEDIUM only:
+  its scorer from the pick's team and the OVER unless the UNDER is clearly likelier. It is a
+  shadow: where it differs from v2's MEDIUM, its slip is shown under v2's with a second odds
+  box, logged and graded with the pick, and never counted in v2's meters. A pre-registered
+  test (`experiments/sgp3_medium_test.py`) set its bar once from the 2014-2025 replay
+  (`sgp3_medium_replay.json`); v3 replaces MEDIUM only if, over at least 15 games with both
+  quotes typed before kickoff, the median of Stake's v3 quote over its v2 quote clears that
+  bar. A linked slip lands more often, but Stake's builder may shorten it by more than that.
+- **My quotes (C1-14).** Each quote typed in a stake box stays on the phone with the ticket's
+  kind, est. payout, slip shape, game and when it was typed. The Parlays tab's "My quotes"
+  shows, per kind and per shape, how many and the median of Stake's price over the est.
+  payout (from five quotes); Copy puts them on the clipboard as a backup and as the file the
+  v3 test reads. Nothing is sent anywhere.
+- **When to place the bet (C1-11).** Each logged pick keeps the first prices it was made with
+  (`first.first_prices`), so a pre-registered check (`experiments/price_drift_test.py`) can ask
+  whether the pick's price shortens from the first price seen a day or more before kickoff to
+  the close. It runs once 250 games have both; until then the Parlays tab's "Before staking"
+  says how many are ready, counted from the data.
+- **TD chances blended with the books' price, once tested (C1-05 with B1-01).** If B1-01's
+  test (`experiments/td_price_blend.py`) passes, the tickets rank their touchdown legs on the
+  same blend (`nfl_td_blend.py`), the model's own chance kept beside it; until then nothing
+  changes.
 - Nothing here is called a bet or an edge: the market is hard to beat, and a parlay
   multiplies the margin of every leg.
 

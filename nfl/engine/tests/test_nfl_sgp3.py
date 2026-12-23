@@ -99,3 +99,24 @@ def test_the_third_slot_still_competes_with_another_players_td_as_v2s_does():
     legs = _legs(over=0.48, td=(("kc1", "KC", 0.45), ("lv1", "LV", 0.50)))
     m = {t["kind"]: t for t in sgp3.build_tickets(legs, "KC", 0.8)}["medium"]
     assert _keys(m) == ["TD:kc1", "TD:lv1", "WIN:KC"]
+
+
+def test_a_logged_shadow_is_graded_with_its_game_and_kept_out_of_v2s_ticket():
+    """grade_tickets grades v3's shadow beside v2's MEDIUM (its TD player
+    counted as playing from the box score), leaving v2's grade its own."""
+    import pandas as pd
+    import nfl_predict as npd
+    legs = _legs(over=0.48)
+    v2 = sgp2.build_tickets(legs, "KC", 0.8)
+    for t in v2:
+        t["version"] = sgp2.VERSION
+    v3 = sgp3.build_tickets(legs, "KC", 0.8)
+    med = next(t for t in v2 if t["kind"] == "medium")
+    med["shadow_v3"] = dict(sgp3.medium_shadow(v2, v3), version=sgp3.VERSION, shadow=True)
+    log = {"picks": {"g": {"home": "KC", "away": "LV", "final": {"home": 31, "away": 24}, "tickets": v2}}}
+    box = pd.DataFrame({"game_id": "g", "player_id": ["kc1", "kc2", "lv1"], "rushing_tds": [1.0, 0.0, 0.0],
+                        "receiving_tds": [0.0, 0.0, 1.0]})
+    assert npd.grade_tickets(log, box) == 1
+    m = next(t for t in log["picks"]["g"]["tickets"] if t["kind"] == "medium")
+    assert m["result"] in (sgp.WON, sgp.LOST) and m["shadow_v3"]["result"] == sgp.WON   # kc1 scored, KC won, 55 > 47.5
+    assert set(m["shadow_v3"]["leg_results"]) == {leg["key"] for leg in m["shadow_v3"]["legs"]}

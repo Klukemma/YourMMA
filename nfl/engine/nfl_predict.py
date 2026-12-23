@@ -73,6 +73,7 @@ import nfl_model as nm
 import nfl_news as nnews
 import nfl_odds as no
 import nfl_td_blend as td_blend
+import nfl_sgp3 as sgp3
 import nfl_players as nplayers
 import nfl_injury_tag as ninj
 import nfl_props as nprops
@@ -408,7 +409,9 @@ def grade_tickets(log, player_games, snaps=None, player_ids=None):
             continue
         box = by_game.get_group(gid)
         tds = dict(zip(box["player_id"], box["rushing_tds"].fillna(0) + box["receiving_tds"].fillna(0)))
-        legs = {leg["gsis_id"]: leg for t in tickets for leg in t.get("legs") or [] if leg["kind"] == "TD"}
+        # C1-02: a v3 shadow's TD legs too, so it is graded with the game.
+        legs = {leg["gsis_id"]: leg for t in tickets for x in (t, t.get("shadow_v3") or {})
+                for leg in x.get("legs") or [] if leg["kind"] == "TD"}
         played = {g: True if g in tds else _played(snap_index, gid, leg) for g, leg in legs.items()}
         if any(v is None for v in played.values()):
             continue                  # no box line and no snap counts yet: wait
@@ -419,6 +422,8 @@ def grade_tickets(log, player_games, snaps=None, player_ids=None):
             rule = TICKET_RULES.get(t.get("version"))
             if rule is not None:
                 t.update(rule.grade_ticket(t, result))
+            if t.get("shadow_v3"):         # C1-02: report-only, never in v2's meters
+                t["shadow_v3"] = sgp3.grade_ticket(t["shadow_v3"], result)
         p["tickets_graded"] = True
         graded += 1
     return graded
@@ -952,7 +957,27 @@ def game_tickets(game, market, td_prices, first, version=LIVE_VERSION):
         t.update(version=version, est=True, **extra)
         for leg in t["legs"]:
             leg.update(_leg_price(leg, game, m, td_prices))
+    if version == sgp2.VERSION:
+        _shadow_v3(tickets, legs, game, m, td_prices, extra)
     return tickets
+
+
+def _shadow_v3(tickets, legs, game, m, td_prices, extra):
+    """C1-02: v3's MEDIUM (nfl_sgp3) beside v2's, as `shadow_v3` on v2's
+    MEDIUM, only where it differs - priced, flagged `shadow`, with its
+    `shape` - so the stake box can take Stake's quote for both slips. It is
+    logged and graded with the pick, never counted in v2's meters, and no
+    live ticket is v3's until experiments/sgp3_medium_test.py decides."""
+    v3 = sgp3.build_tickets(legs, extra.get("pick"), extra.get("pick_prob"))
+    shadow = sgp3.medium_shadow(tickets, v3)
+    medium = next((t for t in tickets if t["kind"] == "medium"), None)
+    if shadow is None or medium is None or not medium["built"]:
+        return
+    shadow = dict(shadow, version=sgp3.VERSION, est=True, shadow=True, change=sgp3.change(medium, shadow),
+                  shape=sgp3.shape(shadow) if shadow["built"] else None, **extra)
+    for leg in shadow["legs"]:
+        leg.update(_leg_price(leg, game, m, td_prices))
+    medium["shadow_v3"] = shadow
 
 
 def attach_td_prices(game, td_prices):
