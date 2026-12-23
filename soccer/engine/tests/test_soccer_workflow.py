@@ -237,6 +237,5 @@ def test_the_goals_modes_run_only_their_own_free_script_and_their_files_are_comm
     assert "soccer/data/" in paths and "soccer/engine/tests/fixtures/feeds/" in paths
     src = (WF.parents[1] / "soccer" / "engine" / "espn_goals.py").read_text()
     assert "ODDS" not in src and '"lines-probe/1.0"' in src
-    import espn_goals as eg
-    assert str(eg.OUT).endswith("soccer/data/espn_goals")
-    assert str(eg.PROBE_OUT).endswith("soccer/engine/tests/fixtures/feeds/goals")
+    assert 'OUT = ROOT / "data" / "espn_goals"' in src            # (the tests point OUT at a temporary folder)
+    assert 'PROBE_OUT = ENGINE / "tests" / "fixtures" / "feeds" / "goals"' in src

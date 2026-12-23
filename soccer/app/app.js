@@ -1181,6 +1181,58 @@ function goalsPanel(m, d, w) {
   return `<div class="panel"><div class="eyebrow">Goals and scores</div><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
 }
 
+// First goal and likeliest scorers: begin
+// The first goal (soccer_goals.first_goal, from the card's own score
+// matrix) and each club's likeliest scorers "if he plays" - on a card only
+// where their pre-registered tests passed; every measured number beside them
+// is read from goals_measured (the tests' result files), never typed here.
+const FG_ARM = { market: "K", model: "M" };
+const FG_FROM = { market: "the market's score chances", model: "the model's own score chances" };
+function firstGoalLine(m) {
+  const f = m.first_goal;
+  if (!f) return "";
+  return `<div class="factline num">First goal: ${esc(m.home.code)} ${pct(f.home)} · ${esc(m.away.code)} ${pct(f.away)} · no goal ${pct(f.none)}</div>`;
+}
+function firstGoalRecord(f, g) {
+  const a = g && g.arms && g.arms[FG_ARM[f.source]];
+  if (!a || a.n == null) return "";
+  const big = a.in_the_large || {};
+  const said = ["home", "away", "none"].filter((o) => big[o]).map((o) => `${o === "none" ? "no goal" : `${o} side first`} said ${
+    pct(big[o].mean_p)}, happened ${pct(big[o].observed)}`).join("; ");
+  return `measured on ${esc(g.seasons || "")}, ${esc((g.leagues || []).length)} leagues, ${a.n.toLocaleString()} matches: log loss ${
+    num(a.log_loss, 3)} against ${num(a.log_loss_constant, 3)} for each league's earlier rates${said ? ` (${said})` : ""}`;
+}
+function scorerList(club, list) {
+  if (!list || !list.length) return `<span class="mini">${esc(club.name)}: not enough of its matches on file</span>`;
+  return `<span class="nowrap"><b>${esc(club.code)}</b></span> ${list.map((x) => `<span class="nowrap">${esc(x.name || "unnamed")} <span class="num">${
+    pct(x.p)}</span> <span class="mini">${esc(x.goals)} in ${esc(x.apps)}</span></span>`).join(" · ")}`;
+}
+function scorersRecord(s) {
+  if (!s || s.rows == null) return "";
+  const ll = s.log_loss || {}, t = s.listed_top3 || {};
+  return `measured on ${esc(s.seasons || "")}, ${s.rows.toLocaleString()} player-matches: log loss ${num(ll.share, 3)} against ${
+    num(ll.raw, 3)} for his raw scoring rate and ${num(ll.position, 3)} for an equal share by position${
+    t.share_played != null ? `. Of the players listed, ${pct(t.share_played)} took the field; of those, ${pct(t.observed)} scored where it said ${pct(t.mean_p)} on average` : ""}`;
+}
+function goalsWhoPanel(m, d) {
+  const g = (d && d.goals_measured) || {};
+  const rows = [];
+  if (m.first_goal) {
+    const f = m.first_goal;
+    rows.push(["First goal", `<span class="nowrap">${esc(m.home.code)} <span class="num">${pct(f.home, 1)}</span></span> · <span class="nowrap">${
+      esc(m.away.code)} <span class="num">${pct(f.away, 1)}</span></span> · <span class="nowrap">no goal <span class="num">${pct(f.none, 1)}</span></span>
+      <span class="mini"><br>from ${esc(FG_FROM[f.source] || "the score chances")}, read as two steady scoring rates; ${firstGoalRecord(f, g.first_goal)}</span>`]);
+  }
+  if (m.scorers) {
+    rows.push(["Likeliest scorers", `${scorerList(m.home, m.scorers.home)}<br>${scorerList(m.away, m.scorers.away)}
+      <span class="mini"><br>each one's chance to score if he plays - whether he will play is not measured, so a player
+      injured or left out can be listed; goals in his club's recent league matches on file; ${scorersRecord(g.scorers)}</span>`]);
+  }
+  if (!rows.length) return "";
+  return `<div class="panel"><div class="eyebrow">First goal and scorers</div><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
+}
+// First goal and likeliest scorers: end
+
 // What the pick is, for this match: its league's own (soccer_leagues: the
 // market recalibrated, or the raw price where recalibrating scored worse on
 // its development seasons) - from the match's basis where the file has it,
@@ -1295,6 +1347,7 @@ function matchRow(m, d, ctx = {}) {
       ${bar}
       <div class="pickline">${pickLine}</div>
       ${facts.length ? `<div class="factline num">${facts.join(" · ")}</div>` : ""}
+      ${firstGoalLine(m)}
     </summary>
     <div class="detail">
       <div class="panel"><div class="eyebrow">The pick</div>
@@ -1303,6 +1356,7 @@ function matchRow(m, d, ctx = {}) {
           <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(built)}</dl></div></details>
       </div>
       ${eloRated(league) ? "" : m.pick || m.p_o25 != null || m.scores ? goalsPanel(m, d, w) : ""}
+      ${goalsWhoPanel(m, d)}
       ${DESK.sub("Last 5 matches", forms && `<div class="two">${forms}</div>`)}
       ${about}
       ${DESK.closer(`${m.home.name} v ${m.away.name}`)}

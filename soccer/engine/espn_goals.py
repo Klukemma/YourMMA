@@ -345,8 +345,8 @@ def parse_summary(summary, match):
 
 # ------------------------------------------------------------------ files
 
-def season_path(slug, season, root=OUT, players=False):
-    return root / slug / f"{season}{'_players' if players else ''}.csv.gz"
+def season_path(slug, season, root=None, players=False):
+    return (root or OUT) / slug / f"{season}{'_players' if players else ''}.csv.gz"
 
 
 def _write(path, rows, columns, key):
@@ -371,46 +371,50 @@ def _read(path):
     return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
 
 
-def read_matches(slug, season, root=OUT):
+def read_matches(slug, season, root=None):
     return _read(season_path(slug, season, root))
 
 
-def read_players(slug, season, root=OUT):
+def read_players(slug, season, root=None):
     return _read(season_path(slug, season, root, players=True))
 
 
-def read_names(slug, root=OUT):
+def read_names(slug, root=None):
+    root = root or OUT
     return {r["athlete_id"]: r["name"] for r in _read(root / slug / "names.csv.gz")}
 
 
-def write_season(slug, season, matches, players, root=OUT):
+def write_season(slug, season, matches, players, root=None):
     _write(season_path(slug, season, root), matches.values(), MATCH_COLUMNS,
            key=lambda r: (str(r.get("kickoff_utc")), str(r["event_id"])))
     _write(season_path(slug, season, root, players=True), players, PLAYER_COLUMNS,
            key=lambda r: (str(r["event_id"]), str(r["team_id"]), -int(r.get("start") or 0), str(r["athlete_id"])))
 
 
-def write_names(slug, names, root=OUT):
+def write_names(slug, names, root=None):
+    root = root or OUT
     old = read_names(slug, root)
     old.update({k: v for k, v in names.items() if v})
     _write(root / slug / "names.csv.gz", [{"athlete_id": k, "name": v} for k, v in old.items()],
            ["athlete_id", "name"], key=lambda r: r["athlete_id"])
 
 
-def load_index(root=OUT):
-    p = root / "index.json"
+def load_index(root=None):
+    p = (root or OUT) / "index.json"
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-def save_index(index, root=OUT):
+def save_index(index, root=None):
+    root = root or OUT
     root.mkdir(parents=True, exist_ok=True)
     (root / "index.json").write_text(json.dumps(index, indent=1, sort_keys=True) + "\n")
 
 
-def load(codes=LEAGUES, seasons=None, root=OUT):
+def load(codes=LEAGUES, seasons=None, root=None):
     """Every stored match and player row of the leagues `codes` (football-data
     codes), as two lists of dicts with "league" (the code) and "season"
     added; seasons: an iterable of ESPN years (default every one on file)."""
+    root = root or OUT
     ms, ps = [], []
     for code in codes:
         slug = slug_of(code)
@@ -502,10 +506,11 @@ def summarise(slug, year, todo, matches, players, names, fetch, budget, pause, l
     return asked, fails
 
 
-def sync_league(code, index, today, budget, fetch=get, log=print, root=OUT, pause=PAUSE, first=FIRST_SEASON,
+def sync_league(code, index, today, budget, fetch=None, log=print, root=None, pause=PAUSE, first=FIRST_SEASON,
                 years=None):
     """One league's seasons, newest first (the module's notes). Returns the
     requests made."""
+    fetch, root = fetch or get, root or OUT
     slug = slug_of(code)
     seasons = index.setdefault(slug, {})
     asked = 0
@@ -557,9 +562,10 @@ def sync_league(code, index, today, budget, fetch=get, log=print, root=OUT, paus
     return asked
 
 
-def sync(only=None, budget_s=BUDGET_S, fetch=get, log=print, root=OUT, today=None, pause=PAUSE):
+def sync(only=None, budget_s=BUDGET_S, fetch=None, log=print, root=None, today=None, pause=PAUSE):
     """Season by season, newest first, across the leagues: the season in play
     of every league first (what the app reads), then each earlier one."""
+    fetch, root = fetch or get, root or OUT
     index = load_index(root)
     index.pop("_errors", None)
     today = today or now_utc().date()
@@ -582,12 +588,13 @@ def sync(only=None, budget_s=BUDGET_S, fetch=get, log=print, root=OUT, today=Non
     return index
 
 
-def refresh(feed_path=None, budget_s=REFRESH_BUDGET_S, fetch=get, log=print, root=OUT, pause=PAUSE):
+def refresh(feed_path=None, budget_s=REFRESH_BUDGET_S, fetch=None, log=print, root=None, pause=PAUSE):
     """The predict run's step: the summaries of the finals the feeds' ESPN
     rows list (soccer/data/feed.json) in LEAGUES that are not on file yet,
     into their season's file. Never fails the run; returns the summaries
     asked."""
     import soccer_feed as sfeed
+    fetch, root = fetch or get, root or OUT
     feed_path = Path(feed_path or sfeed.FEED)
     try:
         rows = json.loads(feed_path.read_text()).get("rows") or []
@@ -663,10 +670,11 @@ def _prune(s):
     return out
 
 
-def probe(fetch=get, log=print, out=PROBE_OUT, today=None):
+def probe(fetch=None, log=print, out=None, today=None):
     """A few raw answers saved as test fixtures (gzipped JSON): per league, a
     club's schedule this season and the summary of its latest final; for the
     first league also 2019's. ~20 requests."""
+    fetch, out = fetch or get, out or PROBE_OUT
     out.mkdir(parents=True, exist_ok=True)
     today = today or now_utc().date()
     report = {}
