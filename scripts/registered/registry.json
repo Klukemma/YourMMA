@@ -3377,6 +3377,40 @@
   },
   {
    "sport": "UFC",
+   "test": "stat_robbed_test",
+   "arm": "market",
+   "kind": "UFC next-fight signed residual",
+   "n": 861,
+   "effect": -0.006231622389114275,
+   "lo": -0.04226785806425882,
+   "hi": 0.029003486069627316,
+   "alpha": 0.025,
+   "se": 0.01500020862122291,
+   "mde": 0.04624600260189695,
+   "better": "higher",
+   "verdict": "FAIL",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "stat_robbed_test",
+   "arm": "blend",
+   "kind": "UFC next-fight signed residual",
+   "n": 862,
+   "effect": -0.008295264671196118,
+   "lo": -0.043912601100213555,
+   "hi": 0.026546950557374466,
+   "alpha": 0.025,
+   "se": 0.014924377481935003,
+   "mde": 0.04601221338246892,
+   "better": "higher",
+   "verdict": "FAIL",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
    "test": "stats_backfill",
    "arm": "blocks.2023.compare",
    "kind": "UFC win log loss, model alone",
@@ -4230,6 +4264,11 @@
   },
   "UFC KO vs submission log loss": {
    "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "UFC next-fight signed residual": {
+   "arms": 2,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },

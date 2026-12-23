@@ -79,6 +79,26 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in stat_robbed_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Registered 2026-12-23 at 7efb191; run once the same day, 349 s. Result in
+  stat_robbed_test.json (no rows file: the plan names none).
+  Step 1 passed: 845 flagged decisions, 862 marked sides (381 robbed, 481
+  lucky), over the 800 floor.
+  Step 2 - FAIL. Signed, band-adjusted residual (positive = robbed
+  fighters beat their next price and lucky ones fell short of it), the
+  wider of the event and fighter intervals at alpha 0.025:
+    market alone  -0.0062  [-0.0423, +0.0290]   (861 sides; 1 had no cell)
+    blend         -0.0083  [-0.0439, +0.0265]   (862 sides)
+  Secondary: robbed fighters alone -0.0196 [-0.0762, +0.0330] (380) - if
+  anything they did a little WORSE than the next price, the opposite of
+  the idea; lucky fighters alone +0.0035 [-0.0435, +0.0512] (481). Raw
+  (unadjusted) means: -0.0076 market, -0.0084 blend.
+  Reading: no sign that the next price misreads a decision the statistics
+  disagreed with; the market seems to read the fight, not only the result.
+  The test could see an effect of about five points of win chance and no
+  smaller (0.049 predicted; the intervals came out a little wider), so a
+  small mispricing is not ruled out - but the point estimate points the
+  wrong way. No feature test follows; nothing shown changes.
+
     python engine/experiments/stat_robbed_test.py [--dry-run | --register]
 """
 import argparse
