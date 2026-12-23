@@ -221,6 +221,8 @@ def test_a_candidate_comes_from_the_last_three_matches_before_the_day_and_his_sh
 def test_position_groups_read_espns_line_up_places():
     assert [sg.position_group(p) for p in ("CD-L", "LB", "AM-R", "DM", "F", "CF-R", "G", "SUB", "", None)] == \
         ["D", "D", "M", "M", "F", "F", "G", "U", "U", "U"]
+    assert [sg.position_group(p) for p in ("Goalkeeper", "Center Defender", "Left Back", "Attacking Midfielder",
+                                           "Forward", "Substitute")] == ["G", "D", "D", "M", "F", "U"]
 
 
 def test_club_matches_keep_only_matches_whose_goals_add_up_and_that_have_line_ups():
@@ -349,3 +351,13 @@ def test_the_card_prints_the_first_goal_and_the_scorers_with_the_measured_number
         assert got in panel, got
     assert _render("goalsWhoPanel(m, d)", {"home": m["home"], "away": m["away"]}, d) == ""
     assert _render("firstGoalLine(m)", {"home": m["home"], "away": m["away"]}, d) == ""
+
+
+def test_a_substitution_filed_with_its_own_clock_is_read_too():
+    s = _summary()
+    s["rosters"][0]["roster"][0].update(subbedOut={"didSub": True, "clock": {"displayValue": "64'"}}, plays=[])
+    s["rosters"][0]["roster"][1].update(subbedIn={"didSub": True, "clock": {"displayValue": "64'"}},
+                                        subbedOut={"didSub": False}, plays=[])
+    _, rows, _ = eg.parse_summary(s, {"home_id": "1", "away_id": "2", "hg": 2, "ag": 0})
+    by = {r["athlete_id"]: r for r in rows}
+    assert (by["9"]["on"], by["9"]["off"]) == (0, 64) and (by["14"]["on"], by["14"]["off"]) == (64, None)

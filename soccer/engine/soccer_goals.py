@@ -79,10 +79,20 @@ _GROUPS = (("G", ("G", "GK")),
            ("F", ("F", "CF", "ST", "S", "LW", "RW", "LF", "RF", "SS", "W")))
 
 
+_WORDS = (("G", ("goalkeeper", "keeper")), ("D", ("defender", "back", "sweeper")),
+          ("M", ("midfield",)), ("F", ("forward", "striker", "winger", "wing")))
+
+
 def position_group(pos):
+    """G D M F from ESPN's abbreviation ("CD-L") or its name ("Center
+    Defender"); "U" for a substitute's place or none."""
     head = str(pos or "").upper().split("-")[0].strip()
     for g, names in _GROUPS:
         if head in names:
+            return g
+    low = str(pos or "").lower()
+    for g, words in _WORDS:
+        if any(w in low for w in words):
             return g
     return "U"
 

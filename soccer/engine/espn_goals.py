@@ -304,15 +304,22 @@ def players_of(summary, goals, red=None):
             sub_in, sub_out = _flag(e.get("subbedIn")), _flag(e.get("subbedOut"))
             if not start and not sub_in:
                 continue                                   # on the bench and never came on
-            subs = _sub_minutes(e)
-            on = 0 if start else (subs[0] if subs else None)
-            off = None
-            if sub_out:
-                outs = subs[1:] if (sub_in and not start) else subs
-                off = outs[-1] if outs else None
+            if isinstance(e.get("subbedIn"), dict) or isinstance(e.get("subbedOut"), dict):
+                # the other shape: each substitution carries its own clock
+                def at(x):
+                    return _minute(((x or {}).get("clock") or {}).get("displayValue"))[0] if isinstance(x, dict) else None
+                on = 0 if start else at(e.get("subbedIn"))
+                off = at(e.get("subbedOut")) if sub_out else None
+            else:
+                subs = _sub_minutes(e)
+                on = 0 if start else (subs[0] if subs else None)
+                off = None
+                if sub_out:
+                    outs = subs[1:] if (sub_in and not start) else subs
+                    off = outs[-1] if outs else None
             if aid in red and (off is None or red[aid] < off):
                 off = red[aid]
-            pos = (e.get("position") or {}).get("abbreviation") or ""
+            pos = (e.get("position") or {}).get("abbreviation") or (e.get("position") or {}).get("name") or ""
             rows.append({"team_id": tid, "athlete_id": aid, "pos": pos, "start": int(start),
                          "on": on, "off": off, "goals": scored.get(aid, 0), "og": owned.get(aid, 0)})
             names[aid] = a.get("displayName") or a.get("fullName") or ""
