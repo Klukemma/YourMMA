@@ -510,3 +510,12 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
 - **Never refitted automatically:** which basis each league's pick ships on (`soccer_leagues.SHIPPED`:
   recalibrated, raw price or model), the bands' floors and the leagues in the app. Each changes only through
   a registered test and a pull request.
+
+## Quick view (the owner's)
+
+Above the league picker: **All · Today · Tomorrow · 7 days** and **High confidence**, across every
+league whatever the picker holds (`DESK.quickBar`, shared by the three apps). A day shows that day's
+matches from today on; High confidence keeps the Strong and Solid bands (each card shows its band's
+measured record) and sorts the matches still to play by the best price on file for the picked side,
+the biggest payout first, with "no price yet" last. The note says plainly that a bigger payout means
+the market rates the pick less likely, not a better bet. The choice is kept for the visit only.

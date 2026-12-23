@@ -327,3 +327,40 @@ def test_g1_20_the_expected_range_line_prints_the_blocks_own_numbers_and_words()
     assert "<b>95 of 130 right</b> in the 2026 season; our chances expected 88–101 (90% range). That is inside the range." in out[0]
     assert "Outside the range means X." in out[0]
     assert "Expected range in the 2027 season: nothing settled yet." in out[1] and out[2] == ""
+
+
+# ---------------------------------------------------------------- the quick view
+# The owner: "a day filter so I can see what games are today no matter the
+# league, and which have high confidence ... and across the high confidence
+# the ones with the best payouts on top" - in soccer, the NFL and MMA alike.
+
+def test_the_quick_view_puts_the_biggest_payout_first_and_the_unpriced_last():
+    out = _desk('DESK.byPayout([{n:"a",d:1.4},{n:"b",d:null},{n:"c",d:2.1},{n:"d",d:1.4},{n:"e"}], (x) => x.d ?? null).map((x) => x.n)')
+    assert out == ["c", "a", "d", "b", "e"]
+
+
+def test_the_quick_view_reads_days_on_the_phones_own_calendar():
+    now = "new Date(2026, 11, 23, 15, 0).getTime()"
+    at = lambda d, h: f"new Date(2026, 11, {d}, {h}, 30).toISOString()"
+    out = _desk(f'[[23,1],[23,23],[24,0],[29,12],[31,12],[22,23]].map(([d,h]) => DESK.dayOf(new Date(2026, 11, d, h, 30).toISOString(), {now}))')
+    assert out == ["today", "today", "tomorrow", "week", "later", "past"]
+    assert _desk(f'["today","tomorrow","week","all"].map((k) => DESK.inDay(k, {at(24, 9)}, {now}))') == [False, True, True, True]
+    assert _desk(f'DESK.dayOf(null, {now})') is None
+
+
+def test_the_quick_bar_marks_the_choice_and_counts_and_defaults_with_storage_blocked():
+    html = _desk('DESK.quickBar({day: "today", high: true}, {all: null, today: 7, tomorrow: 0, week: 150, high: 3})')
+    assert 'data-qday="today" aria-pressed="true">Today <span class="num">7</span>' in html
+    assert 'data-qday="all" aria-pressed="false">All</button>' in html          # no count on All
+    assert 'data-qday="tomorrow" aria-pressed="false">Tomorrow <span class="num">0</span>' in html
+    assert 'data-qhigh aria-pressed="true">High confidence <span class="num">3</span>' in html
+    # No session storage on this page: the default, the whole view.
+    assert _desk('DESK.quickGet("x")') == {"day": "all", "high": False}
+    assert _desk('DESK.quickOn({day: "all", high: false})') is False
+
+
+def test_every_app_offers_the_quick_view_with_the_market_caveat():
+    for app in ("app/app.js", "nfl/app/app.js", "soccer/app/app.js"):
+        code = (ROOT / app).read_text().split("// desk.js:end", 1)[1]
+        assert "DESK.quickBar(" in code and "DESK.byPayout(" in code and "DESK.quickClick(" in code, app
+        assert "it is not a better bet by itself, and the market is hard to beat" in code, app

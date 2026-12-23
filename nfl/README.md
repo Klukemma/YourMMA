@@ -527,3 +527,11 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
 - **Never refitted automatically:** the same-game ticket rules and their constants (v2's pair), the
   confidence bands' cut points, the TD-price and credit rules (`nfl_odds.py`), and every feature list.
   Each changes only through a registered test and a pull request.
+
+## Quick view (the owner's)
+
+Above the week: **All · Today · Tomorrow · 7 days** and **High confidence** (`DESK.quickBar`, shared
+by the three apps). High confidence keeps the Strong and Solid tiers, each with its measured record
+(`week.json` tiers), and sorts the games still to play by the picked side's best moneyline on file,
+the biggest payout first, with its book; a game with no price goes last. A bigger payout means the
+market rates the pick less likely, and the note says so.

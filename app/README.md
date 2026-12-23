@@ -160,3 +160,12 @@ tags stay, since they are self-contained and iOS reads them.
 
 Rebuild it whenever the data moves - it is a snapshot, and the footer says when
 it was taken.
+
+## Quick view (the owner's)
+
+On the Card tab, UFC and PFL together: **All · Today · Tomorrow · 7 days** and **High confidence**
+(`DESK.quickBar`, shared by the three apps). The engine's bet labels are not measured, so high
+confidence is a chance: the pick at `app_export.HIGH_CONFIDENCE` or more, with its own record in
+`performance.json` (`track_record.high_confidence`: the engine shown now's graded picks at that level,
+one per bout, flagged when under 100). The bouts sort by the pick's price on file, the biggest payout
+first; PFL bouts have no prices and go last.

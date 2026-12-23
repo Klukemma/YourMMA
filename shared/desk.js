@@ -599,6 +599,51 @@ const DESK = (() => {
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
+  // The quick view (the owner's): one day, and/or only the high-confidence
+  // picks, across every league or card at once - the high-confidence ones
+  // with the best payout on top. Days are the phone's own calendar days.
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayOf = (iso, now = Date.now()) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const diff = Math.round((dayStart(t) - dayStart(now)) / 86400000);
+    return diff < 0 ? "past" : diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff <= 6 ? "week" : "later";
+  };
+  const QUICK_DAYS = [["all", "All"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "7 days"]];
+  const inDay = (day, iso, now = Date.now()) => {
+    if (day === "all") return true;
+    const k = dayOf(iso, now);
+    return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
+  };
+  const quickGet = (key) => {
+    try { const q = JSON.parse(sessionStorage.getItem(key) || "null"); if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high }; }
+    catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false };
+  };
+  const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
+  // counts: {all, today, tomorrow, week, high} - high counts within the chosen day.
+  const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
+      <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
+        counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
+      <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+    </div>`;
+  // A click on the bar: the new choice (kept for this visit), or null.
+  const quickClick = (e, key) => {
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qclear]");
+    if (!t) return null;
+    const q = quickGet(key);
+    if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
+    else if (t.hasAttribute("data-qhigh")) q.high = !q.high;
+    else { q.day = "all"; q.high = false; }
+    quickSet(key, q);
+    return q;
+  };
+  const quickOn = (q) => q.day !== "all" || q.high;
+  // Best payout first; an item with no price goes last, in its first order.
+  const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
+    .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
+
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout };
 })();
