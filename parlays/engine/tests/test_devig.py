@@ -98,3 +98,16 @@ def test_the_day_clustered_se_of_a_constant_difference_is_zero():
     w = np.array([0.25, 0.25, 0.25, 0.25])
     mean, se = dt.clustered([0.1, 0.1, 0.1, 0.1], w, ev)
     assert math.isclose(mean, 0.1) and se == 0.0
+
+
+def test_the_run_is_the_registered_plans_and_its_verdict_is_read_from_it():
+    """Run once: the result carries the plan it ran under; the README's
+    sentence follows the verdict on file."""
+    r = json.loads(dt.OUT.read_text())
+    assert r["plan_sha256"] == json.loads(dt.PLAN_FILE.read_text())["sha256"]
+    lows = {r["periods"][p]["lowest"] for p in dt.PERIODS}
+    assert (r["verdict"]["method"] != "proportional") == (len(lows) == 1 and lows != {"proportional"} and all(
+        r["periods"][p]["vs_proportional"][next(iter(lows))]["below_zero"] for p in dt.PERIODS))
+    readme = (ENGINE.parent / "README.md").read_text()
+    if r["verdict"]["method"] == "proportional":
+        assert "the proportional reading stays and no other column is shown" in readme

@@ -97,6 +97,26 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in devig_test_plan.sha256 and main() refuses to run
 if it moves.
 
+  Run once, 2026-12-23 (plan sha256 4132b02b6ab9, registered at 28afaca).
+  Result in devig_test.json. VERDICT: PROPORTIONAL STAYS - no method has
+  the lowest score in both periods, so nothing replaces proportional in
+  any report column, and C1-16 and C1-17 read the proportional chance.
+    FIRST  (146,328 events, 2,366 days): shin lowest, -0.00162 log loss
+           against proportional (SE 0.00026; interval clears zero);
+           additive -0.00154 (0.00063), power -0.00147 (0.00030).
+    LAST3  (62,398 events, 1,013 days): power lowest, -0.00090 (SE
+           0.00096; interval does not clear zero); shin -0.00065 (0.00094),
+           additive +0.00177 (0.00235) - its floor on the 408 props fights.
+  Reported, never gating: on soccer 1X2 all three rivals beat proportional
+  in both periods (about -0.0006 a match, SE 0.0001-0.0002), and on the
+  UFC moneylines too (power -0.0012 and -0.0028); proportional reads the
+  favourite low in every family but the NFL moneylines' FIRST years (UFC
+  moneyline favourites 1.7 and 3.8 points under the share that won). The
+  test was not powered for LAST3's pooled score (its smallest detectable
+  effect for power was 0.00278): the miss is not evidence that the
+  proportional reading is as good, only that no single method won both
+  periods by the rule fixed before the run.
+
     python parlays/engine/experiments/devig_test.py --build      the events file (prices and outcomes)
     python parlays/engine/experiments/devig_test.py --dry-run    the power line (prices only)
     python parlays/engine/experiments/devig_test.py --register   hash the plan and the events file
