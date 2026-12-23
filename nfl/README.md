@@ -162,8 +162,20 @@ also shows our record this season in each team's games (winner picks and the mod
 over/under side), each team's likeliest touchdown scorer, and two buttons. **TD scorers**
 opens both teams' touchdown lists. **Team history** opens each team's record this season and
 in the 2016-2025 backtest, on winners, the total side and the spread side, with its last five
-games. **Past weeks** is every logged week as cards: our pick, the model's score, the final
-and how each call went.
+games. **Past weeks** shows each earlier week's full prediction cards as they stood before
+kickoff, with the finals and how each call went. `engine/nfl_archive.py` keeps the last
+`week.json` of each week in `app/data/weeks/<season>-<type>-<week>.json` (weeks 6-15 were
+backfilled from git history with `python engine/nfl_archive.py --backfill`), and each run
+fills in late finals. A past card leaves out the team records and the history sheet, which
+run to today. A week with no archive shows the pick-log summary and says why.
+
+Cards are complete. The owner asked for every piece of information on the card, so two
+earlier slimming changes were reversed: the closed card shows each team's last-five dots
+again (H1-03 had moved them into the opened game), and finished games keep their full card
+in their day (H1-04 had folded them into "Results so far"). The closed card also shows the
+chance (the model alone and the market, for the pick), the moneyline with the best price,
+and every alert. An opened game opens every section at once, with one switch to fold them
+all, remembered per phone.
 
 Is a team's record worth leaning on? A pre-registered test (`experiments/team_split_test.py`,
 run once) asked whether a team's record in 2016-2020 predicted its record in 2021-2025. On
