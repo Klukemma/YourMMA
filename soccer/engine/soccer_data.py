@@ -110,8 +110,9 @@ TWO SHAPES OF FILE.
          " J1 League", "Denmark "), every season since 2012 (CHN since 2014).
          No statistics, no over/under, no pre-match price. Read by
          parse_extra(), into the same columns: AvgC* -> avgc_*, PSC* ->
-         psc_*; every pre-match column stays empty. MaxC*, BFEC* and B365C*
-         are not kept, as for the main divisions (no column takes them).
+         psc_*, and since 2026-12-23 BFEC* -> bfec_* (E1-11); every
+         pre-match column stays empty. MaxC* and B365C* are not kept, as for
+         the main divisions (no column takes them).
   Their fixtures, new_league_fixtures.csv, carry PRE-MATCH prices (PS*,
   Max*, Avg*, BFE*, B365*, collected at the main fixtures' Friday/Tuesday
   moments), read into avg_*/max_*/ps_*/b365_*. So an extra league's
@@ -494,7 +495,21 @@ SOURCES = {
     "avgc_h": ["AvgCH"], "avgc_d": ["AvgCD"], "avgc_a": ["AvgCA"],
     "psc_h": ["PSCH"], "psc_d": ["PSCD"], "psc_a": ["PSCA"],
     "avgc_o25": ["AvgC>2.5"], "avgc_u25": ["AvgC<2.5"],
+    # Added 2026-12-23, at the end so every earlier column keeps its place
+    # (a season file synced before has none of them; the loader reads them
+    # as missing). E1-19: each side's expected goals, which football-data.co.uk
+    # began publishing in 2026-27 for some divisions - its method unknown;
+    # stored, read by no model until its registered test
+    # (experiments/xg_form_test.py) passes. E1-11 (E1-14's part): the Betfair
+    # Exchange's pre-match and closing prices, for the closing-price yardstick
+    # after Pinnacle went stale; read by no pick.
+    "hxg": ["HxG"], "axg": ["AxG"],
+    "bfe_h": ["BFEH"], "bfe_d": ["BFED"], "bfe_a": ["BFEA"],
+    "bfec_h": ["BFECH"], "bfec_d": ["BFECD"], "bfec_a": ["BFECA"],
 }
+# The columns the snapshot had before 2026-12-23's additions (above).
+COLUMNS_BEFORE_XG = (["match_id", "league", "season", "date", "time", "kickoff", "home", "away"]
+                     + list(SOURCES)[:list(SOURCES).index("hxg")])
 COLUMNS = (["match_id", "league", "season", "date", "time", "kickoff", "home", "away"]
            + list(SOURCES))
 INTEGER = ["season", "hg", "ag", "hthg", "htag", "hs", "as", "hst", "ast",
@@ -1210,6 +1225,10 @@ def sync(seasons=None, full=False, today=None, fetch=_fetch, log=print,
     merged = load_matches(matches_path, leagues=leagues)
     log(f"   matches: {len(merged)} on file in {merged['league'].nunique()} leagues, "
         f"{merged['result'].notna().sum()} with a result")
+    xg = {k: v for k, v in xg_coverage(merged).items() if v["with_xg"]}
+    if xg:
+        log("   expected goals (E1-19, stored only): " + ", ".join(
+            f"{k} {v['with_xg']}/{v['results']}" for k, v in sorted(xg.items())))
     if problems:
         log(f"   KEPT ON FILE after a failed or unreadable download: {', '.join(problems)}")
     if BLANKED:
@@ -1296,6 +1315,24 @@ def keep_prices(rows, seen_at, root=None, log=print):
     except Exception as err:                       # noqa: BLE001 - kept beside the sync, never in its way
         log(f"   fixtures: prices not kept ({err.__class__.__name__}: {str(err)[:120]})")
         return 0
+
+
+def xg_coverage(matches, season=None):
+    """E1-19: per league, how many of a season's results carry both sides'
+    expected goals (hxg, axg) - {league: {"season", "results", "with_xg"}},
+    each league on its own latest season (or `season`), only leagues with a
+    result in it. Logged by the run, kept in matches.json."""
+    if "hxg" not in matches or not len(matches):
+        return {}
+    done = matches[matches["result"].notna()]
+    out = {}
+    for lg, g in done.groupby("league"):
+        s = int(g["season"].max()) if season is None else season
+        g = g[g["season"] == s]
+        if len(g):
+            n = int((g["hxg"].notna() & g["axg"].notna()).sum())
+            out[lg] = {"season": s, "results": int(len(g)), "with_xg": n}
+    return out
 
 
 def first_seen(fx, old, stamp):

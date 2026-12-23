@@ -26,7 +26,21 @@ row per match and change, with when it was fetched, in `soccer/data/odds_history
 - two prices: the **pre-match** average, collected Friday afternoon for weekend games and
   Tuesday afternoon for midweek ones - the same moment the fixtures file the app predicts from
   is published - and the **closing** price;
-- kickoff times, on the UK clock, converted to UTC.
+- kickoff times, on the UK clock, converted to UTC;
+- **stored, read by no model or pick (since 2026-12-23):** each side's **expected goals** (`hxg`,
+  `axg`; E1-19), which football-data.co.uk began publishing in 2026-27 for some divisions - its
+  method is not stated - with each league's coverage of its latest season logged by every sync and
+  kept in `matches.json` (`feeds.xg_coverage`); and the **Betfair Exchange's** pre-match and closing
+  prices (`bfe_*`, `bfec_*`; the extra leagues' history files carry the closing ones), for the
+  closing-price yardstick (E1-11). Season files synced before have none of them (read as missing).
+  Whether expected goals improve the model is one pre-registered test, `experiments/xg_form_test.py`
+  (registered 2026-12-23, plan hash in `xg_form_test_plan.sha256`): expected goals take half of the
+  shots-on-target and shots share (weights fixed now: goals 0.35, shots on target 0.15, shots 0.10,
+  expected goals 0.25) in league-seasons with them on at least 95% of results, scored against the
+  model as shipped on every 2026-27 and 2027-28 match after each club's first 5, one look on or after
+  2028-07-01; pass = at least 1,500 matches and the upper 95% bound of the log-loss difference below
+  0. Its smallest detectable effect is about 0.0019 a match at 5,000 matches (0.0016 at 7,000), so a
+  real but small gain may well not show. Corners are not used; the referee is not stored.
 
 It posts the weekend's fixtures only on Friday afternoon, the midweek's on Tuesday afternoon,
 and results days after a round. So, for **schedule and scores only**, two free, unofficial feeds
