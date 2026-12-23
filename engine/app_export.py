@@ -1082,6 +1082,41 @@ def method_legs_unbuilt(fight, error):
                                 "missing": f"Not estimated on this run ({kind})."})
 
 
+FINISH_SPLIT_SOURCES = {"estimator": "market-trained estimate", "model": "the model's own split"}
+
+
+def finish_split_payload(fight):
+    """D1-12: how a finish would arrive - {"ko", "source", "note"} - read
+    from the fight's method legs (method_legs_payload) when they were
+    estimated, else the model's own three-way split.
+
+    ko is P(KO/TKO | the fight is finished). From the legs it is both
+    corners' KO/TKO market chances over both corners' KO/TKO and submission
+    market chances: method_price's split, which the registered test
+    (experiments/finish_split_test.py) found better than the model's on
+    2021-2024 finishes; from the model it is KO/TKO over KO/TKO plus
+    submission of method_probs. source names which; note says why a bout
+    fell back to the model (the first leg's missing_reason). None when
+    neither exists."""
+    legs = fight.get("method_legs") or []
+    total = {"KO/TKO": 0.0, "Submission": 0.0}
+    priced = [l for l in legs if l.get("type") in total and l.get("market_chance") is not None]
+    if len(priced) == 4:
+        for leg in priced:
+            total[leg["type"]] += float(leg["market_chance"])
+        both = total["KO/TKO"] + total["Submission"]
+        if both > 0:
+            return {"ko": _clean(total["KO/TKO"] / both), "source": FINISH_SPLIT_SOURCES["estimator"],
+                    "note": None}
+    probs = _method_probs(fight.get("method_probs"))
+    reason = next((l.get("missing_reason") for l in legs if l.get("missing_reason")), None)
+    if probs and (probs["KO/TKO"] + probs["Submission"]) > 0:
+        return {"ko": _clean(probs["KO/TKO"] / (probs["KO/TKO"] + probs["Submission"])),
+                "source": FINISH_SPLIT_SOURCES["model"],
+                "note": reason or "The method estimator gave no split for this bout."}
+    return None
+
+
 def parlay_records(entries, event_name, event_date, first_start=None, timestamp=None):
     """prediction_history.json's "parlays" rows for one run of the card: ONE
     PER BAND, each leg by both full names and its corner so

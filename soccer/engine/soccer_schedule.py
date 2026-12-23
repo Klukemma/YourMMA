@@ -44,6 +44,20 @@ So, one rule each:
       kickoff. A source's time that has passed while ESPN still lists the
       match as scheduled later is not the kickoff and is left out. Where
       the sources' times differ, each is kept (kickoff_sources) for the card.
+      EXCEPT (E1-02, ESPN_SAME_DAY): a match only ESPN lists (no
+      fixturedownload row, no football-data.co.uk fixture), scheduled at a
+      time ESPN marks valid, closes at that time less SAME_DAY_LEAD (60
+      min) - before 00:00 UK on its day (the pick is open then either way)
+      and after it only on a read made on the match's own UK day that is
+      unchanged since the read before (same_day_close); otherwise 00:00 UK
+      as above. A pre-registered check of every committed feed snapshot
+      (experiments/espn_close_check.py, run once 2026-12-23: 526 matches,
+      none whose real kickoff came before such a read less 60 minutes, 1
+      time changed - later) passed before it shipped. Its picks carry
+      close_rule "espn_same_day"; the run switches the rule off itself when
+      more than 1% of them are void (soccer_predict.same_day_guard). Every
+      other guard stands: ESPN's "under way" stops a pick, and a pick
+      logged at or after the real kickoff is void.
   POSTPONED or CANCELLED (per ESPN) on football-data.co.uk's date for it: not
       picked, shown as such (with the pick, where one was logged before -
       soccer_predict). A feed match ESPN says has started, finished or was
@@ -263,6 +277,38 @@ def closes(kickoff, confirmed, others=(), now=None, espn_later=False):
     return t
 
 
+# E1-02: an ESPN-only match's pick closes this long before ESPN's valid
+# same-day time (CLOSE in the notes); ESPN_SAME_DAY switches the rule.
+SAME_DAY_LEAD = pd.Timedelta(minutes=60)
+ESPN_SAME_DAY = True
+SAME_DAY_RULE = "espn_same_day"
+
+
+def _uk_date(t):
+    return t.tz_localize("UTC").tz_convert(sd.UK).strftime("%Y-%m-%d")
+
+
+def same_day_close(f, now):
+    """E1-02: when an ESPN-only match's pick closes under the same-day rule -
+    ESPN's kickoff less SAME_DAY_LEAD - or None (the 00:00 UK close stands).
+    The match must be ESPN's alone (no fixturedownload row), scheduled, at a
+    time ESPN marks valid. Before 00:00 UK on its day the pick is open
+    either way; from then on only a read on the match's own UK day
+    (espn_read_at), unchanged since the read before it (espn_seen_at
+    earlier), keeps it open."""
+    if not f or f.get("sources") != ["espn"] or f.get("status") != "scheduled" or f.get("status_espn") != "scheduled":
+        return None
+    k = naive(f.get("kickoff_espn"))
+    if k is None:
+        return None
+    if naive(now) < midnight_uk(k):
+        return k - SAME_DAY_LEAD
+    read, seen = naive(f.get("espn_read_at")), naive(f.get("espn_seen_at"))
+    if read is None or seen is None or not seen < read or _uk_date(read) != _uk_date(k):
+        return None
+    return k - SAME_DAY_LEAD
+
+
 def sources_of(kick_fd, f):
     """Each source's kickoff where they differ ({name: naive UTC}), else None."""
     times = {FD_SOURCE: kick_fd, "ESPN": naive((f or {}).get("kickoff_espn")),
@@ -318,7 +364,7 @@ def _blank(league, season, day, kickoff, home, away):
 
 
 def schedule(matches, fixtures, feed, now, ahead=pd.Timedelta(days=10), behind=pd.Timedelta(days=4), log=print,
-             leagues=None):
+             leagues=None, same_day=None):
     """football-data.co.uk's results and fixtures, and the feed's reconciled
     matches, as one Schedule (the rules are in this module's docstring).
 
@@ -326,8 +372,12 @@ def schedule(matches, fixtures, feed, now, ahead=pd.Timedelta(days=10), behind=p
     feeds' matches and the fixtures of every other league are left out
     (`matches` never: the model learns from every league's results). None:
     the feeds' matches of the five (sd.TOP) and every fixture, as before
-    every league was measured."""
+    every league was measured.
+
+    same_day: whether the E1-02 close (same_day_close) applies - default
+    ESPN_SAME_DAY; soccer_predict passes False once its guard trips."""
     now = naive(now)
+    same_day = ESPN_SAME_DAY if same_day is None else same_day
     played = played_pairs(matches)
     if leagues is None:
         feed = [m for m in feed if m["league"] in sd.TOP]
@@ -460,8 +510,13 @@ def schedule(matches, fixtures, feed, now, ahead=pd.Timedelta(days=10), behind=p
         extra.append(row)
         close = closes(kick, f["time_confirmed"], (f.get("kickoff_espn"), f.get("kickoff_fd")), now,
                        espn_scheduled_later(f, now))
+        early = same_day_close(f, now) if same_day and not f["time_confirmed"] else None
+        rule = None
+        if early is not None and early > close:
+            close, rule = early, SAME_DAY_RULE
         out.info[row["match_id"]] = {
             "source": FEED_SOURCE, "time_confirmed": bool(f["time_confirmed"]), "freeze_at": close,
+            "close_rule": rule,
             "kickoff_fd": None, "kickoff_feed": kick, "kickoff_sources": sources_of(moved_from.get(key_), f),
             "feed_confirmed": bool(f["time_confirmed"]), "feed_id": f["match_id"],
             "moved_from": moved_from.get(key_)}

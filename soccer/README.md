@@ -15,7 +15,10 @@ use Add to Home Screen. `soccer/app/yoursoccer.html` is a single offline copy of
 Two kinds of source, with different jobs. Both are snapshotted into `soccer/data/` on GitHub's
 machines (the development sandbox cannot reach either).
 
-**football-data.co.uk** (`soccer_data.py`) is the source of record and the only source of prices:
+**football-data.co.uk** (`soccer_data.py`) is the source of record and the only source of prices
+the picks read. Since E1-04 every fixture price it posts is also kept each time it moves (its
+fixtures file is replaced whole on every sync, and only a logged pick kept its last price): one
+row per match and change, with when it was fetched, in `soccer/data/odds_history/` (kind `fd`).
 
 - the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1, and their second tiers
   (rated, never predicted - that is where promoted clubs come from), every season since 2005-06;
@@ -23,7 +26,21 @@ machines (the development sandbox cannot reach either).
 - two prices: the **pre-match** average, collected Friday afternoon for weekend games and
   Tuesday afternoon for midweek ones - the same moment the fixtures file the app predicts from
   is published - and the **closing** price;
-- kickoff times, on the UK clock, converted to UTC.
+- kickoff times, on the UK clock, converted to UTC;
+- **stored, read by no model or pick (since 2026-12-23):** each side's **expected goals** (`hxg`,
+  `axg`; E1-19), which football-data.co.uk began publishing in 2026-27 for some divisions - its
+  method is not stated - with each league's coverage of its latest season logged by every sync and
+  kept in `matches.json` (`feeds.xg_coverage`); and the **Betfair Exchange's** pre-match and closing
+  prices (`bfe_*`, `bfec_*`; the extra leagues' history files carry the closing ones), for the
+  closing-price yardstick (E1-11). Season files synced before have none of them (read as missing).
+  Whether expected goals improve the model is one pre-registered test, `experiments/xg_form_test.py`
+  (registered 2026-12-23, plan hash in `xg_form_test_plan.sha256`): expected goals take half of the
+  shots-on-target and shots share (weights fixed now: goals 0.35, shots on target 0.15, shots 0.10,
+  expected goals 0.25) in league-seasons with them on at least 95% of results, scored against the
+  model as shipped on every 2026-27 and 2027-28 match after each club's first 5, one look on or after
+  2028-07-01; pass = at least 1,500 matches and the upper 95% bound of the log-loss difference below
+  0. Its smallest detectable effect is about 0.0019 a match at 5,000 matches (0.0016 at 7,000), so a
+  real but small gain may well not show. Corners are not used; the referee is not stored.
 
 It posts the weekend's fixtures only on Friday afternoon, the midweek's on Tuesday afternoon,
 and results days after a round. So, for **schedule and scores only**, two free, unofficial feeds
@@ -33,9 +50,16 @@ and results days after a round. So, for **schedule and scores only**, two free, 
   kickoff, whether ESPN calls the time valid, status (scheduled, live, final, postponed,
   cancelled, abandoned), score. Its betting lines are stored but not used: since 2026-12-22
   (F1-06), the one book's home/draw/away price on a board (DraftKings, or Bet 365) is kept with
-  the time it was seen, never once the match has started, in `soccer/data/odds_history/`. No pick
-  reads it until a pre-registered test, per league group on at least 150 matches, finds it close
-  to football-data.co.uk's average and scoring better than the model alone.
+  the time it was seen, never once the match has started, in `soccer/data/odds_history/` - and
+  since E1-04 its over/under line with both sides' current and opening prices beside it (kind
+  `espn-ou`). Its sportsbook links are never followed or kept. No pick reads it until the
+  pre-registered test `experiments/espn_price_test.py` (registered 2026-12-23, run once when 1,000
+  settled matches have an ESPN price seen at least 12 hours before football-data.co.uk's posting)
+  finds its price, margin removed, better than the model alone with a 95% bound below zero and
+  calibrated within 2 points per outcome and tercile; each league group is reported beside it
+  (too few under 150 matches), with its coverage per league and its gap to football-data.co.uk's
+  pick. On a pass a basis "ESPN price (est.)" would replace the model alone between ESPN's first
+  price and football-data.co.uk's posting; on a fail nothing changes.
 - **fixturedownload.com** (one request per league for the season): kickoff and score. A round
   with no real time yet carries a placeholder clock, read as "no time".
 
@@ -133,6 +157,16 @@ was not shipped.) So:
 - **The model's own view** - the shots-based ratings, the best of the three - is shown beside
   every pick, labelled "Model alone", and drives the club ratings on the Tables tab. It is never
   blended into the pick. Where no price was posted it is all there is, and the app says so.
+- **Live log loss by how the pick was made (E1-16, since 2026-12-23).** The Record tab shows,
+  for each basis (recalibrated market, raw market, model alone) and league group, the log loss of
+  the chances each settled pick was logged with, +-2 standard errors from that cell's own picks,
+  beside the backtest's for the same leagues (each league's confirmation period in
+  `soccer_leagues.SHIPPED`, weighted as the cell's live picks are spread over its leagues; the
+  extra leagues' on closing prices). A cell with fewer than 100 settled picks shows "too few yet
+  (n)". Written by each run into `performance.json` (`track_record.log_loss_grid`,
+  `soccer_predict.live_log_loss`). No per-league alarm: about ten picks a week per league cannot
+  show a fault within a season. On 2026-12-23 it reproduced the independent count it was checked
+  against (model alone 393 settled picks at 1.040, against 392 at 1.039 a few days earlier).
 - **Goals:** the over/under 2.5 market with the cut removed. The model's own chance is shown
   beside it (log loss 0.6752 against the market's 0.6707 on 2016-2025).
 - **No match is labelled a bet.** Betting the model wherever it disagreed with the price, at the
@@ -234,6 +268,19 @@ over/under 2.5 (the side its chance favoured) and counted on the Record tab. Tha
 55.6% of 2016-2025 matches against 53.7% for always "yes" (2006-2015: 53.7% against 51.0%). Picks logged
 before it carry none of these and say so.
 
+## A closing-price yardstick, checked on DEV (E1-11 stage 1)
+
+Every 1X2 candidate for the pick has died at 0.5 to 1.7 standard errors on results.
+`experiments/close_yardstick.py` (registered and run once on 2026-12-23, DEV only: the 22 European
+divisions, 2012-2015, 29,637 matches) asked whether Pinnacle's closing price, recalibrated as the
+pick is, is a less noisy yardstick. It **passed its rule**: 8 to 23 times less noisy than results on
+the two built candidates and four deliberate distortions of the pick, and right-signed on every
+distortion with far fewer matches. **But on the lo_d candidate it disagreed with results** (results:
+better; the yardstick: worse, well outside results' interval) - a candidate that moves away from the
+close is scored down by it. So it may only ever be a second criterion beside results, never the only
+one, and no pick changed. Pinnacle's close went stale in July 2025: a later use needs the average or
+the Betfair Exchange close (stored since 2026-12-23), checked again first.
+
 ## Point in time
 
 Every model predicts a match only from matches on earlier days, checked by
@@ -241,7 +288,8 @@ Every model predicts a match only from matches on earlier days, checked by
 that date's predictions not to move) on dates in both periods, and re-checked by an independent
 judge with a stricter version (prices and match statistics scrambled too). The recalibration
 for a season is fitted on earlier seasons only. A pick is logged before kickoff and frozen when
-the match starts - or at 00:00 UK time on match day where the kickoff time is not confirmed, or
+the match starts - or at 00:00 UK time on match day where the kickoff time is not confirmed (an hour
+before ESPN's same-day time for a match only ESPN lists, E1-02), or
 earlier still where any source lists an earlier kickoff (see the rules below) - and the live record
 grades only those (`soccer_log.py`); a pick logged at or after a match's real kickoff is void, never
 graded. A real run reads the clock again after its sync, so a pick is never logged at a moment
@@ -271,6 +319,17 @@ was answered.
 - **Close (freeze).** At the shown kickoff where that time is confirmed (football-data.co.uk's own,
   or ESPN and fixturedownload agreeing); at **00:00 UK time on match day** where it is not - and
   **earlier**, at any source's time before that, so no pick stays open past any source's kickoff.
+  **Except (E1-02, since 2026-12-23):** a match only ESPN lists, at a time ESPN marks valid, closes
+  **60 minutes before ESPN's time** when a read on the match's own UK day finds that time unchanged
+  since the read before; without such a read, 00:00 UK as above. So a Tuesday or Friday match in a
+  league only ESPN covers can still get that afternoon's football-data.co.uk price instead of the
+  model alone. It shipped only after a pre-registered check of every committed feed snapshot
+  (`experiments/espn_close_check.py`, run once): 526 such matches, none whose real kickoff came
+  before the read's time less 60 minutes, one time changed (an MLS match 15 minutes later). Its
+  picks carry `close_rule: "espn_same_day"`; each run counts them (`performance.json`
+  `track_record.same_day_close`: picks, how many priced, void, by week) and switches the rule off by
+  itself once more than 1% of them are void. A pick logged at or after the real kickoff is still
+  void, and ESPN's "under way" still stops a pick.
   (A source's time that has passed while ESPN still lists the match as scheduled later is not the
   kickoff, and is left out.) After it closes and before the shown kickoff, the card is "Locked" with
   the pick as logged. A pick whose freeze time has passed keeps its pick, its chances and its freeze

@@ -85,3 +85,26 @@ def test_the_backtest_years_come_from_the_split_files_halves(tmp_path):
     assert real["backtest_years"] == [halves["A"][0], halves["B"][1]]
     assert f"{halves['A'][0]}-{halves['B'][1]}" in real["basis"]
     assert nx.history_payload({"picks": {}}, tmp_path / "none.json")["backtest_years"] is None
+
+
+def test_past_cards_grade_the_market_and_the_model_alone_and_the_score_miss():
+    import nfl_export as nx
+    pick = {"season": 2026, "week": 7, "game_type": "REG", "game_id": "g1", "away": "LV", "home": "KC",
+            "kickoff": "2026-10-25T17:00:00Z", "pick": "KC", "pick_prob": 0.8, "correct": False,
+            "model_prob": 0.45, "market_prob": 0.78, "model_spread": 7.0, "model_total": 45.0,
+            "final": {"home": 17, "away": 24}}
+    (w,) = nx.past_cards({"picks": {"g1": pick}})
+    (c,) = w["games"]
+    # The market favoured KC and lost; the model alone picked LV and won.
+    assert c["market_pick"] == "KC" and c["market_correct"] is False and abs(c["market_pick_prob"] - 0.78) < 1e-9
+    assert c["model_pick"] == "LV" and c["model_correct"] is True
+    assert c["score_off"] == {"total": 4.0, "margin": 14.0}
+    assert w["market_winner"] == [0, 1] and w["same_as_market"] == [1, 1]
+    assert w["model_vs_market"] == {"games": 1, "graded": 1, "model_right": 1, "market_right": 0}
+    assert w["score_off"] == {"games": 1, "total": 4.0, "margin": 14.0}
+    # No price: no market pick, said, never a guess.
+    (w2,) = nx.past_cards({"picks": {"g1": dict(pick, market_prob=None)}})
+    assert w2["games"][0]["market_pick"] is None and w2["market_winner"] == [0, 0]
+    # Each team's record carries the market favourite's beside ours.
+    teams = nx.team_records({"picks": {"g1": pick}})
+    assert teams["KC"]["live"]["market_winner"] == [0, 1] and teams["KC"]["live"]["winner"] == [0, 1]

@@ -1273,7 +1273,9 @@ const LEGEND = `<dl class="gloss">
   <dt><span class="badge gold">Provisional</span></dt><dd>A result from the free feeds that football-data.co.uk has not posted yet.
     A pick graded on it is graded again on football-data.co.uk's result; a dashed edge marks it in a club's last five.</dd>
   <dt><b>Time to be confirmed</b></dt><dd>The feeds do not agree on the kickoff time, or only one lists it: the pick closes at
-    midnight UK time on match day - or earlier, at any source's earlier time. <b>Date to be confirmed</b>: they list
+    midnight UK time on match day - or earlier, at any source's earlier time. Where only ESPN lists the match, at a time it
+    marks valid that its read on match day has not moved, the pick stays open until an hour before that time instead, so the
+    afternoon's prices can still reach it. <b>Date to be confirmed</b>: they list
     different days. A kickoff listed a week or more out can still move by days, even earlier, after both feeds agree on it:
     every run reads them again, and a pick logged after the real kickoff is void.</dd>
   <dt><span class="badge gold">Postponed</span></dt><dd>As the feeds report it. Not picked; a pick logged before it was
@@ -1285,9 +1287,6 @@ const LEGEND = `<dl class="gloss">
 </dl>`;
 
 let MATCHES = null;
-// Tests set window.__YOURSOCCER_EAGER__ to draw the folded results at once.
-const EAGER = !!(typeof window !== "undefined" && window.__YOURSOCCER_EAGER__);
-let DONE_DRAW = null;
 // A match named in the address (?match=<id>, from a YourMulti leg; I1-14),
 // shown once above the picker, opened, whatever leagues are chosen - the
 // saved choice is left as it was. One no longer in the file says so.
@@ -1299,12 +1298,6 @@ function linked(d, ctx) {
   return `<div class="card linked"><div class="eyebrow">Opened from YourMulti</div>
     <div class="matches">${matchRow(m, d, { ...ctx, named: true }).replace("<details class=\"match\"", "<details open class=\"match\"")}</div></div>`;
 }
-document.addEventListener("toggle", (e) => {
-  const f = e.target;
-  if (!f || !f.open || !f.matches || !f.matches("details[data-done]")) return;
-  const body = f.querySelector("[data-done-body]");
-  if (body && !body.childElementCount && DONE_DRAW) body.innerHTML = DONE_DRAW();
-}, true);
 // The header's second line: when the picks were made.
 function stamp() {
   const s = $("stamp");
@@ -1333,12 +1326,12 @@ function renderMatches(el, d) {
   const picks = matches.filter((m) => m.pick).length;
   const alone = matches.filter((m) => m.pick && !m.market && phase(m) === "upcoming").length;
   // Finished matches leave their day for one folded card under the slate
-  // (I1-05): the tab opens on what can still be bet. Kicked-off matches stay.
-  // The finished cards are drawn only when the fold is opened.
-  const open = matches.filter((m) => phase(m) !== "final");
-  const done = matches.filter((m) => phase(m) === "final").reverse();
+  // The owner wants every match's complete card (this replaces I1-05's
+  // "Results so far" fold): finished matches stay in their day, with the
+  // pick as logged before kickoff and the score.
+  const done = matches.filter((m) => phase(m) === "final");
   const byDay = new Map();
-  for (const m of open) {
+  for (const m of matches) {
     const k = m.kickoff ? dayKey(m.kickoff) : NO_DATE;
     if (!byDay.has(k)) byDay.set(k, []);
     byDay.get(k).push(m);
@@ -1348,11 +1341,6 @@ function renderMatches(el, d) {
       <div class="matches">${list.map((m) => matchRow(m, d, ctx)).join("")}</div></div>`).join("");
   const graded = done.filter((m) => m.pick && m.score);
   const right = graded.filter((m) => m.correct).length;
-  DONE_DRAW = () => `<div class="matches">${done.map((m) => matchRow(m, d, ctx)).join("")}</div>`;
-  const doneCard = done.length ? `<div class="card results" id="results-so-far"><details class="cardfold" data-done>
-      <summary><div class="cf-head"><h2>Results so far · ${esc(done.length)}</h2>${icon("chevron")}</div>
-        <div class="take">${graded.length ? `${esc(right)} of ${esc(graded.length)} picks right` : "No pick graded yet"}. Newest first; tap to see each match.</div></summary>
-      <div class="cardfold-body" data-done-body>${EAGER ? DONE_DRAW() : ""}</div></details></div>` : "";
   // The picker, and within the top five its leagues side by side, by their
   // country's short name, in the engine's order, as before.
   const present = new Set(Object.keys(counts));
@@ -1398,6 +1386,7 @@ function renderMatches(el, d) {
       <h1>Matches</h1>
       <div class="facts">${[plural(matches.length, "match", "matches"),
         `${plural(picks, "pick", "picks")}${alone ? `, ${alone} the model alone` : ""}`,
+        graded.length ? `${esc(right)} of ${esc(graded.length)} picks right so far` : "",
         throughOf(dated, w, d.model_through || d.data_through),
         provCount ? `<span class="warn">${esc(plural(provCount, "provisional result", "provisional results"))}</span>` : "",
         d.prices_at ? `prices fetched ${esc(localStamp(d.prices_at))}` : ""].filter(Boolean).join(" · ")}</div>
@@ -1405,8 +1394,7 @@ function renderMatches(el, d) {
     ${fold(d.caveats && d.caveats.model)}
     ${linked(d, ctx)}
     ${pick}
-    ${open.length ? `<div class="days">${days}</div>` : done.length ? `<div class="empty">Every match here has finished. The next round appears once the free feeds list it.</div>` : ""}
-    ${doneCard}
+    ${matches.length ? `<div class="days">${days}</div>` : ""}
     ${matches.length ? "" : `<div class="empty">${empty} in the next ten days. The fixtures come from the free feeds as soon as they list them, and their prices on Tuesday and Friday afternoons (UK time).</div>`}
     ${leagueNotes(kind === "league" ? codes : shownLeagues, w)}
     ${resultsCard}
@@ -1594,6 +1582,41 @@ function bandsCard(md, groups, w, league) {
       "Model's own": the model's own picks at the same edges - the rate a pick made by the model alone (no price yet) is shown with.</div>`);
 }
 
+// E1-16: the live log loss of each settled pick's chances, by how the pick
+// was made and by league group, beside the backtest's for the same leagues
+// (performance.json track_record.log_loss_grid). Every number is the file's;
+// a cell with fewer settled picks than the file's minimum shows no value.
+const LL_BASIS = { recalibrated: "Market, recalibrated", raw: "Market, cut removed", model: "Model alone (no price yet)" };
+function logLossCard(G, groups, w, league) {
+  if (!G || !Array.isArray(G.cells)) return "";
+  const cell = (c) => {
+    const live = c.n < G.min || c.se == null
+      ? `<td class="n" style="white-space:normal"><span class="mini">too few yet (${esc(c.n)})</span></td>`
+      : `<td class="n" style="white-space:normal">${num(c.log_loss, 3)}<span class="mini">±${num(2 * c.se, 3)}</span><span class="mini">${
+        esc(c.n.toLocaleString())} picks</span>${c.provisional ? `<span class="mini">${esc(c.provisional)} provisional</span>` : ""}</td>`;
+    const bt = c.backtest == null ? `<td class="n">—<span class="mini">not measured</span></td>`
+      : `<td class="n" style="white-space:normal">${num(c.backtest, 3)}<span class="mini">${esc((c.backtest_matches || 0).toLocaleString())} matches</span><span class="mini nowrap">${
+        esc((c.backtest_periods || []).join(", "))}</span>${c.closing_picks ? `<span class="mini">closing prices</span>` : ""}</td>`;
+    return `<tr><td>${esc(LL_BASIS[c.basis] || c.basis)}</td>${live}${bt}</tr>`;
+  };
+  const body = groups.map((g) => {
+    const cs = G.cells.filter((c) => c.group === g);
+    return cs.length ? `${groups.length > 1 || league ? `<tr class="grp"><td colspan="3">${esc((w.groups[g] || {}).name || g)}</td></tr>` : ""}${
+      cs.map(cell).join("")}` : "";
+  }).join("");
+  if (!body) return "";
+  return DESK.cardFold("Live log loss, by how the pick was made",
+    `The log loss of each settled pick's chances, beside the backtest's for the same leagues${
+      league ? ` - counted over its group, ${esc(GROUP_PROSE[w.group[league]] || w.group[league])}, not over the league alone` : ""}. Lower is better.`,
+    `<div class="scroll"><table><thead><tr><th>How picked</th><th class="n">Live</th><th class="n">Backtest</th></tr></thead>
+    <tbody>${body}</tbody></table></div>
+    <div class="mini">Live: the chances each pick was logged with before kickoff, graded on the result, ± two standard errors from
+      the cell's own picks; a cell with fewer than ${esc(G.min)} settled picks shows "too few yet" and its count. Backtest: each
+      league's later seasons, weighted as the cell's live picks are spread over its leagues; "closing prices" where a league's history
+      has no pre-match price, while its live picks use the pre-match one.${G.no_basis ? ` ${esc(plural(G.no_basis, "settled pick", "settled picks"))}
+      from before every league have no basis logged and are not in the table.` : ""}</div>`);
+}
+
 // The Record tab for the picker's choice: every league pooled, a group or one
 // league, each read off its own measurement - soccer_backtest.record's rows
 // are soccer_leagues.SHIPPED to the digit, each league on its own periods.
@@ -1744,11 +1767,13 @@ function renderRecord(d, md) {
   const first = topScope || !firsts.length ? per.dev[0] : Math.min(...firsts);
 
   const drift = driftCard(d.drift, kind === "all" ? Object.keys(w.groups) : g ? [g] : [], w);
+  const lossGrid = logLossCard(T.log_loss_grid, kind === "all" ? Object.keys(w.groups) : g ? [g] : [], w,
+    kind === "league" ? choice : null);
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against full-time results; the backtest replays every season since ${esc(first)}.</p></div>
     ${picker(w, choice, "record")}${quick(w, choice, new Set(w.order))}
-    ${tiles}${liveNote}${vsCard}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
+    ${tiles}${liveNote}${vsCard}${lossGrid}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
     ${kind === "league" ? leagueNotes([choice], w) : ""}`;
 }
 
@@ -1908,7 +1933,8 @@ function methodHtml(d = MATCHES, failed = false) {
       <li>A match is predicted only from matches played on earlier days - the same rule for the backtest and for this weekend.</li>
       <li>Promoted clubs carry their rating up from the second tier, so a club is not a stranger in August.</li>
       <li>A pick is logged before kickoff and frozen when the match starts; the live record grades only those. Where the
-        kickoff time is not confirmed, the pick closes at midnight UK time on match day instead.</li>
+        kickoff time is not confirmed, the pick closes at midnight UK time on match day instead - or, for a match only ESPN
+        lists at a time it marks valid and has not moved on match day, an hour before that time.</li>
     </ul></div>
   <div class="card"><h2>Between football-data.co.uk's postings</h2>
     <ul class="plain">

@@ -304,3 +304,14 @@ def test_an_old_input_is_named_only_when_an_event_is_close():
     assert got[0] == "Before the next start: The books' prices 31 h old."
     assert got[1] == "" and got[2] == "" and got[4] == ""
     assert got[3] == "Before the next start: News: none read yet."
+
+
+def test_no_text_is_set_under_eleven_pixels():
+    # H1-17: a home-screen web app has no page zoom, and the small print
+    # ("est.", the books' prices, form dots) is what a bet is read from.
+    pages = [ROOT / "shared" / "desk.css"] + [d / "index.html" for d in APPS.values()]
+    small = [(p.relative_to(ROOT).as_posix(), m.group(0)) for p in pages
+             for m in re.finditer(r"font-size:\s*([0-9.]+)px", p.read_text()) if float(m.group(1)) < 11]
+    assert small == []
+    # The phone's "more contrast" setting darkens the faint text.
+    assert "@media (prefers-contrast:more)" in (ROOT / "shared" / "desk.css").read_text()

@@ -66,13 +66,16 @@ import nfl_approach as nap
 import nfl_backtest as bt
 import nfl_data as nd
 import nfl_export as nx
+import nfl_archive as narchive
 import nfl_features as nf
 import nfl_form as nform
 import nfl_model as nm
 import nfl_news as nnews
 import nfl_odds as no
 import nfl_players as nplayers
+import nfl_injury_tag as ninj
 import nfl_props as nprops
+import nfl_returning as nret
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
 import nfl_td as ntd
@@ -676,7 +679,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     td_report = ntd.report(td_built[0], ntd.walk_forward(td_built[0]))
     td_live = ntd.fit_live(season, games=games, built=td_built)
     td_ships = ntd.shipped_groups(td_report)
-    props_built = nprops.build_with_state(games, nprops.load_lines(), listed=td_built[1]["listed"])
+    props_built = nprops.build_with_state(games, nprops.load_lines(), listed=td_built[1]["listed"],
+                                          injuries=injuries)
     props_report = nprops.report(props_built[0], nprops.walk_forward(props_built[0]))
     props_live = nprops.fit_live(season, games=games, built=props_built)
     news = nnews.load(news_path)
@@ -744,7 +748,12 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                     week, ships=td_ships)
                 proj, game[f"{side}_leaders"] = yardage(props_live, players, row, side, game, market,
                                                         full_injuries[side], out_now, season, week,
-                                                        td_live=td_live)
+                                                        td_live=td_live,
+                                                        tags=ninj.tags_for(injuries, season, week, row[side]),
+                                                        returning=nret.returned(ntd.listed_for(
+                                                            td_live, row["game_id"], row[side],
+                                                            nret.ids_for(injuries, games, row["game_id"],
+                                                                         row[side]))))
                 for p in game[f"{side}_players"]["offense"] + game[f"{side}_td"]:
                     if p.get("gsis_id") in proj:
                         p["proj"] = proj[p["gsis_id"]]
@@ -792,6 +801,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     last_played = games[games["played"]]["kickoff"].max()
     trained_on = models[season].trained_on
     cav = nx.caveats(backtest, td_report, props_report, week, game_type)
+    # Past weeks keep their full cards: the week week.json holds now is
+    # archived before another week replaces it (nfl_archive.py).
+    narchive.roll(Path(out_dir) / "week.json", {"season": season, "week": week, "game_type": game_type},
+                  games, Path(out_dir) / "weeks")
     nx.write("week", {
         "season": season, "week": week, "game_type": game_type, "label": week_label(week, game_type),
         "sources": nx.sources(cache, news),
@@ -817,7 +830,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "props": props_report,
         "trained_on": trained_on, "caveats": cav, "data_through": nd.eastern_day(last_played),
     }, out_dir)
-    nx.write("history", nx.history_payload(history), out_dir)
+    narchive.refresh(games, Path(out_dir) / "weeks")
+    nx.write("history", nx.history_payload(history, archive_dir=Path(out_dir) / "weeks"), out_dir)
     return out_games
 
 
@@ -1065,12 +1079,16 @@ def _bettable(players, row, side, season, week):
     return list(zip(rows["gsis_id"], rows["full_name"], rows["position"]))
 
 
-def yardage(live, players, row, side, game, market, injuries, off, season, week, td_live=None):
+def yardage(live, players, row, side, game, market, injuries, off, season, week, td_live=None, tags=None,
+            returning=None):
     """Every likely player's projected (median) yards for a game still to
     come, if he plays: {gsis: {pass_yds, rush_yds, rec_yds}}, and the
     team's projected leaders - passer, rusher, receiver. Who else is out is
     read through `td_live`'s state (nfl_td.listed_for()); None reads no
-    one out."""
+    one out. `tags`: each player's own injury tag on the game's report
+    (nfl_injury_tag.tags_for(), read by the rushing model); None reads no
+    one listed. `returning`: the game's returning teammates
+    (nfl_returning.returned(), read by the rushing model); None, no one."""
     home = side == "home"
     implied_for, implied_against = _implied(game, market, home)
     status, exclude, roster = _who_plays(players, row, side, injuries, off, season, week)
@@ -1080,7 +1098,8 @@ def yardage(live, players, row, side, game, market, injuries, off, season, week,
                                roster=roster, playoff=row["game_type"] != "REG", starter=starter,
                                starter_name=named,
                                listed=None if td_live is None else ntd.listed_for(
-                                   td_live, row["game_id"], row[side], listed_out(injuries)))
+                                   td_live, row["game_id"], row[side], listed_out(injuries)),
+                               tags=tags, returning=returning)
     by_id = {p["gsis_id"]: {k: p[k] for k in ("pass_yds", "rush_yds", "rec_yds")} for p in proj}
     leaders = {}
     for key, word in (("pass_yds", "passing"), ("rush_yds", "rushing"), ("rec_yds", "receiving")):

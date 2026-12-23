@@ -10,6 +10,8 @@ import pandas as pd
 import pytest
 
 import nfl_data as nd
+import nfl_injury_tag as nit
+import nfl_returning as nret
 import nfl_features as nf
 import nfl_props as npp
 import nfl_td as nt
@@ -259,10 +261,14 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
                           for s in npp.YARDS], axis=1)
     # Who else is out, read live as nfl_predict reads it: nfl_td's state with
     # the same games still to play, and the week's injury report.
-    outs = nv.out_lists(nd.load_injuries())
+    injuries = nd.load_injuries()
+    outs = nv.out_lists(injuries)
     td_live = nt.TdLive(SEASON, None, nt.build_base_with_state(g, nt.load_lines(), outs=outs)[1])
     matched = {s: 0 for s in npp.YARDS}
-    with_out = 0
+    with_out = tagged = 0
+    tags_all = {}
+    for team in set(g.loc[g["kickoff"] == kickoff, "home"]) | set(g.loc[g["kickoff"] == kickoff, "away"]):
+        tags_all.update(nit.tags_for(injuries, SEASON, WEEK, team))
     for game in g[g["kickoff"] == kickoff].itertuples():
         for team, home in ((game.home, True), (game.away, False)):
             rows = full[(full["game_id"] == game.game_id) & (full["team"] == team)]
@@ -273,7 +279,10 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
             got = npp.project_team(live, team, npp.implied_points(game.total_line, game.spread_line, home),
                                    npp.implied_points(game.total_line, game.spread_line, not home), home,
                                    roster=rows["gsis_id"], playoff=game.game_type != "REG", min_usage=0.0,
-                                   listed=listed)
+                                   listed=listed, tags=nit.tags_for(injuries, SEASON, WEEK, team),
+                                   returning=nret.returned(nt.listed_for(
+                                       td_live, game.game_id, team, nret.ids_for(injuries, g, game.game_id, team))))
+            tagged += sum(1 for c in got if any(tags_all.get(c["gsis_id"], [0])))
             for c in got:
                 if c["position"] != position[c["gsis_id"]]:   # a player relisted this week reads his new position
                     continue
@@ -283,6 +292,7 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
                         matched[s] += 1
     assert matched["pass"] >= 10 and matched["rush"] > 80 and matched["rec"] > 100, matched
     assert with_out >= 3
+    assert tagged >= 3          # the own injury tag (B1-08) is read live as the backtest read it
 
 
 

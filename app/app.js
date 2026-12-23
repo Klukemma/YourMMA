@@ -898,6 +898,19 @@ document.addEventListener("click", (e) => {
   window.scrollTo({ top: 0 });
 });
 
+// D1-12: how a finish would arrive - P(KO/TKO | it ends early) - and whose
+// split it is. The engine's finish_split is the method estimator's when the
+// bout's legs were estimated (its registered test beat the model's split on
+// 2021-2024 finishes), else the model's own; an older card without the field
+// falls back to the model's three-way chances. {share, label} or null.
+function finishSplit(f) {
+  const s = f && f.finish_split;
+  if (s && s.ko != null) return { share: s.ko, label: s.source || "" };
+  const mp = f && f.method_probs;
+  return mp && (mp["KO/TKO"] + mp.Submission) > 0
+    ? { share: mp["KO/TKO"] / (mp["KO/TKO"] + mp.Submission), label: "the model's own split" } : null;
+}
+
 function boutRow(f, i) {
   const p = f.win_prob;
   const news = Array.isArray(f.intel) ? f.intel : [];
@@ -971,8 +984,7 @@ function boutRow(f, i) {
   // finish rather than as a third competitor to it.
   const pFin = f.p_finish != null ? f.p_finish
     : mp ? mp["KO/TKO"] + mp.Submission : null;
-  const koShare = mp && (mp["KO/TKO"] + mp.Submission) > 0
-    ? mp["KO/TKO"] / (mp["KO/TKO"] + mp.Submission) : null;
+  const split = finishSplit(f), koShare = split ? split.share : null;
 
   const methodModel = pFin == null ? "" : `
     <div class="panel">
@@ -983,7 +995,8 @@ function boutRow(f, i) {
       </div>
       <div class="mini">
         <b>${pFin >= 0.5 ? "Finish" : "Goes the distance"} ${pct(Math.max(pFin, 1 - pFin))}</b>${
-          koShare == null ? "" : ` · if it ends early, KO ${pct(koShare)} / submission ${pct(1 - koShare)}`}
+          koShare == null ? "" : ` · if it ends early, KO ${pct(koShare)} / submission ${pct(1 - koShare)}${
+            split.label ? ` (${esc(split.label)})` : ""}`}
       </div>
       ${f.p_finish_raw != null && Math.abs(f.p_finish_raw - pFin) > 0.02
         ? `<div class="mini">Calibrated from ${pct(f.p_finish_raw)}: the model
@@ -1028,7 +1041,7 @@ function boutRow(f, i) {
     const simPick = sim.red_win == null || sim.blue_win == null ? null : sim.red_win >= sim.blue_win ? f.red : f.blue;
     const disagrees = simPick != null && f.pick != null && simPick !== f.pick;
     detail = `
-      <div class="detail">
+      <div class="detail">${openAllBar()}
         ${pickPanel}
         ${newsBlock(news)}
         ${methodModel}
@@ -1049,7 +1062,7 @@ function boutRow(f, i) {
         ${compareLink(f)}${closeBtn}
       </div>`;
   } else {
-    detail = `<div class="detail">${pickPanel}${newsBlock(news)}${methodModel}
+    detail = `<div class="detail">${openAllBar()}${pickPanel}${newsBlock(news)}${methodModel}
       <div class="note">No simulation: too much of these fighters' record is unmeasured, so the
       only honest answer is nothing.</div>
       ${lastFive}
@@ -1253,6 +1266,7 @@ BOOT.card = async () => {
   DESK.staleBar(d.sources, [ev.first_start || (ev.date ? `${ev.date}T23:59:59Z` : null)].filter(Boolean));
   let perf = null;
   try { perf = await load("performance"); } catch (e) { perf = null; }
+  PERF = perf;
   GRADED = cardOver(d, perf);
 
   const priced = d.fights.filter((f) => f.odds != null).length;
@@ -1296,13 +1310,93 @@ BOOT.card = async () => {
     ${skipped}
     ${d.fights.length ? parlayTickets(d) : ""}
     ${d.fights.length ? doubtCard(d.fights, d.caveats.flag) : ""}
+    ${pastCardsSection()}
     <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the card.</b>
       ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
       <div class="fold-body">${LEGEND}${about}</div></details>`;
   showCompareLinks();
+  wirePastCards(el);
   const want = new URLSearchParams(location.search).get("bout");
   if (want) openBout(want, true);
 };
+
+/* ------------------------------------------------------------ past cards */
+// Every earlier UFC card's full predictions as they stood before the first
+// bout (engine/card_archive.py keeps the last card.json of each event),
+// drawn with the same bout card, each pick tagged with how it went from the
+// track record (performance.json's by_event), as the live card is once over.
+let PERF = null;
+const PAST_CARDS = new Map();
+
+// An opened bout opens every section at once (the default), with one switch
+// to fold them all, as the owner last chose on this phone.
+let OPEN_ALL = (() => { try { return localStorage.getItem("yourmma-open-all") !== "0"; } catch (e) { return true; } })();
+const openAllBar = () => `<div class="openall"><button type="button" class="linkbtn" data-openall>${
+  OPEN_ALL ? "Fold every section" : "Open every section"}</button></div>`;
+const setFolds = (box, open) => box && box.querySelectorAll(".detail details.fold").forEach((x) => { x.open = open; });
+document.addEventListener("toggle", (e) => {
+  const m = e.target;
+  if (m && m.matches && m.matches("details.match") && m.open) setFolds(m, OPEN_ALL);
+}, true);
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-openall]");
+  if (!b) return;
+  e.preventDefault();
+  OPEN_ALL = !OPEN_ALL;
+  try { localStorage.setItem("yourmma-open-all", OPEN_ALL ? "1" : "0"); } catch (err) { /* private mode */ }
+  document.querySelectorAll("details.match[open]").forEach((m) => setFolds(m, OPEN_ALL));
+  document.querySelectorAll("[data-openall]").forEach((x) => { x.textContent = OPEN_ALL ? "Fold every section" : "Open every section"; });
+});
+const pastCardsSection = () => `<div class="card" id="past-cards"><details class="cardfold">
+    <summary><div class="cf-head"><h2>${icon("calendar")} Past cards</h2>${icon("chevron")}</div>
+      <div class="take">Each earlier card's full predictions as they stood before the first bout, with how each pick went.</div></summary>
+    <div class="cardfold-body"><div class="chips past-chips" data-pastchips role="group" aria-label="Pick a card"></div><div data-pastcard></div></div></details></div>`;
+function wirePastCards(el) {
+  const box = el.querySelector("#past-cards");
+  if (!box) return;
+  const fold = box.querySelector("details");
+  const body = box.querySelector("[data-pastcard]"), chips = box.querySelector("[data-pastchips]");
+  let idx = null;
+  const show = (i) => {
+    chips.querySelectorAll("[data-pc]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-pc")) === i)));
+    showPastCard(body, idx[i]);
+  };
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open || idx) return;
+    body.innerHTML = DESK.skeleton(2);
+    try { idx = (await load("cards/index")).cards || []; }
+    catch (e) { idx = null; body.innerHTML = `<div class="note">Past cards could not be loaded: ${esc(e.message)}.</div>`; return; }
+    const now = CARD && CARD.event;
+    idx = idx.filter((r) => !(now && r.date === now.date && r.name === now.name));
+    if (!idx.length) { body.innerHTML = `<div class="empty">No earlier card on file yet.</div>`; return; }
+    chips.innerHTML = idx.map((r, i) => `<button type="button" class="chip" data-pc="${i}" aria-pressed="${i === 0}">${esc(shortDate(r.date))} · ${esc(r.name || "card")}</button>`).join("");
+    chips.querySelectorAll("[data-pc]").forEach((b) => b.addEventListener("click", () => show(Number(b.getAttribute("data-pc")))));
+    show(0);
+  });
+}
+async function showPastCard(body, r) {
+  body.setAttribute("data-showing", r.key);
+  body.innerHTML = DESK.skeleton(2);
+  let c = PAST_CARDS.get(r.key);
+  if (!c) {
+    try { c = await load(r.file.replace(/\.json$/, "")); PAST_CARDS.set(r.key, c); }
+    catch (e) { body.innerHTML = `<div class="note">That card could not be loaded: ${esc(e.message)}.</div>`; return; }
+  }
+  if (body.getAttribute("data-showing") !== r.key) return;
+  const graded = cardOver(c, PERF);
+  // The bout card reads the graded results from GRADED: this card's, while it is drawn.
+  const live = GRADED;
+  let bouts;
+  try { GRADED = graded; bouts = (c.fights || []).map(boutRow).join(""); } finally { GRADED = live; }
+  // A past card with no row in the track record had no pick logged before
+  // its first bout, or none graded since: it is not part of the record.
+  const how = !graded || graded.graded == null ? "not in the track record: no graded pick on file for this card"
+    : `${graded.correct} of ${graded.graded} picks right${graded.void ? ` · ${graded.void} void` : ""}`;
+  const skipped = (c.skipped || []).length ? `<div class="mini" style="margin-top:8px">Not predicted: ${
+    c.skipped.map((x) => `${esc(x.fight || [x.red, x.blue].filter(Boolean).join(" vs "))} (${esc(x.reason || "no reason given")})`).join("; ")}</div>` : "";
+  body.innerHTML = `<div class="past-head"><b>${esc(c.event.name || "Card")}</b><div class="mini">${esc(longDate(c.event.date))} · ${esc(how)}</div></div>
+    ${bouts ? `<div class="matches">${bouts}</div>` : `<div class="empty">No bout was predicted on this card.</div>`}${skipped}`;
+}
 
 /* ------------------------------------------------------------------ PFL */
 // P1-02. The results model's card: who beat whom, in every promotion - no

@@ -243,6 +243,18 @@ def main():
     except json.JSONDecodeError:
         payload = []
     result = describe(response.status_code, response.headers, payload)
+    # Every paid answer is kept (F1-04), this check's included.
+    if response.status_code == 200 and isinstance(payload, list) and payload:
+        import odds_cache
+        kept = odds_cache.keep_history(payload)
+        print(f"  kept {kept} price rows in the odds ledger")
+    # D1-04: this call asks `regions: us`, so it is also the re-read of the US
+    # book list a sharp-book call names (odds_provider.US_BOOKS, kept in
+    # data/sharp_books_check.json). The UFC fetch re-reads it on its own
+    # once a quarter; a new US book is named in the log either way.
+    if response.status_code == 200 and isinstance(payload, list):
+        odds_provider.record_answer({"kind": "us", "recheck": True}, payload,
+                                    response.headers.get("x-requests-last"))
     if result.pop("probe", False):
         result["probes"] = probe(key)
     return 0 if report(result) else 1

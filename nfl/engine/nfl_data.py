@@ -345,6 +345,127 @@ def sync_injuries(seasons=None, log=print):
     return {"seasons": seasons, "fetched": sorted(got)}
 
 
+# ---------------------------------------------------------------- props data (B1-07, B1-16, B1-20, A1-13)
+#
+# Four files the touchdown and yards tests read, each written beside the
+# snapshot by sync_extra() (nfl.yml mode sync-props-data) and by nothing
+# else, so no file another model or registered test reads can move:
+#   player_air.csv.gz     air yards and yards after the catch per player-game
+#                         (nflverse's weekly player stats, which the snapshot
+#                         drops), offence positions, every season
+#   draft.csv.gz          where each player was drafted (nflverse's players
+#                         file, which player_ids drops)
+#   def_snaps.csv.gz      defensive snap counts of every defender, 2013 on
+#                         (snaps.csv.gz keeps defenders for the last two
+#                         seasons only)
+#   roster_history.csv.gz the weekly roster status (active, inactive,
+#                         reserve...) of every offensive player, 2009 on
+# extra_columns.json records the columns each source had when it was read:
+# the check the approver asked for before any test names a column.
+
+PLAYER_AIR = DATA / "player_air.csv.gz"
+DRAFT = DATA / "draft.csv.gz"
+DEF_SNAPS = DATA / "def_snaps.csv.gz"
+ROSTER_HISTORY = DATA / "roster_history.csv.gz"
+EXTRA_COLUMNS = DATA / "extra_columns.json"
+AIR_COLUMNS = ["player_id", "season", "week", "game_id", "team", "position",
+               "receiving_air_yards", "receiving_yards_after_catch",
+               "passing_air_yards", "passing_yards_after_catch"]
+DRAFT_COLUMNS = ["gsis_id", "pfr_id", "display_name", "position", "birth_date", "rookie_season",
+                 "entry_year", "draft_year", "draft_round", "draft_pick", "draft_team",
+                 "years_of_experience"]
+DEF_SNAP_COLUMNS = ["game_id", "season", "game_type", "week", "player", "pfr_player_id", "position",
+                    "team", "defense_snaps", "defense_pct", "st_snaps", "st_pct"]
+DEFENSE_POSITIONS = ("DE", "DT", "NT", "DL", "LB", "ILB", "OLB", "MLB", "CB", "S", "SS", "FS", "DB")
+ROSTER_HISTORY_COLUMNS = ["season", "week", "game_type", "team", "gsis_id", "position", "status",
+                          "status_description_abbr"]
+FIRST_ROSTER_SEASON = 2009     # nflverse's injury reports start here too
+
+
+def sync_extra(seasons=None, log=print):
+    """The four props files (above), every season unless `seasons`. Each
+    file stands alone: a source that cannot be read keeps what is on file
+    for it, and the others still refresh."""
+    import json
+    now = current_season()
+    seen, got = {}, {"air": {}, "def": {}, "roster": {}}
+    every = seasons or list(range(FIRST_SEASON, now + 1))
+    for season in every:
+        try:
+            pl = _read(PLAYER_URL.format(season=season))
+            seen.setdefault("stats_player_week", sorted(pl.columns))
+            pl = pl[pl["position"].isin(OFFENSE_POSITIONS)]
+            got["air"][season] = pl[[c for c in AIR_COLUMNS if c in pl.columns]]
+        except Exception as err:
+            log(f"   player stats {season}: not fetched, keeping what is on file ({str(err)[:120]})")
+        if season >= FIRST_SNAP_SEASON:
+            try:
+                sn = _read(SNAP_URL.format(season=season))
+                seen.setdefault("snap_counts", sorted(sn.columns))
+                sn = sn[sn["position"].isin(DEFENSE_POSITIONS)]
+                got["def"][season] = sn[[c for c in DEF_SNAP_COLUMNS if c in sn.columns]]
+            except Exception as err:
+                log(f"   snap counts {season}: not fetched ({str(err)[:120]})")
+        if season >= FIRST_ROSTER_SEASON:
+            try:
+                ro = _read(ROSTER_URL.format(season=season))
+                seen.setdefault("roster_weekly", sorted(ro.columns))
+                ro = ro[ro["position"].isin(OFFENSE_POSITIONS)]
+                got["roster"][season] = ro[[c for c in ROSTER_HISTORY_COLUMNS if c in ro.columns]]
+            except Exception as err:
+                log(f"   rosters {season}: not fetched ({str(err)[:120]})")
+        log(f"   {season}: {len(got['air'].get(season, [])):,} player-games, "
+            f"{len(got['def'].get(season, [])):,} defender snap lines, "
+            f"{len(got['roster'].get(season, [])):,} roster lines")
+    for kind, path, key in (("air", PLAYER_AIR, ["season", "week", "game_id", "player_id"]),
+                            ("def", DEF_SNAPS, ["season", "week", "game_id", "team", "player"]),
+                            ("roster", ROSTER_HISTORY, ["season", "week", "team", "gsis_id"])):
+        if got[kind]:
+            _write(_merge_seasons(path, pd.concat(got[kind].values()), list(got[kind]), key), path)
+    try:
+        ids = _read(PLAYERS_URL)
+        seen["players"] = sorted(ids.columns)
+        _write(ids[[c for c in DRAFT_COLUMNS if c in ids.columns]].dropna(subset=["gsis_id"])
+               .sort_values("gsis_id").reset_index(drop=True), DRAFT)
+    except Exception as err:
+        log(f"   players: not fetched, keeping what is on file ({str(err)[:120]})")
+    if seen:
+        old = json.loads(EXTRA_COLUMNS.read_text()) if EXTRA_COLUMNS.exists() else {}
+        old.update(seen)
+        EXTRA_COLUMNS.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
+    for name, cols in (("stats_player_week", AIR_COLUMNS), ("snap_counts", DEF_SNAP_COLUMNS),
+                       ("roster_weekly", ROSTER_HISTORY_COLUMNS), ("players", DRAFT_COLUMNS)):
+        missing = sorted(set(cols) - set(seen.get(name, cols)))
+        if missing:
+            log(f"   {name}: columns not in the source {missing}")
+    return {"seasons": every, "fetched": {k: sorted(v) for k, v in got.items()}, "columns": sorted(seen)}
+
+
+def load_player_air(path=PLAYER_AIR):
+    a = _optional(path, AIR_COLUMNS)
+    if len(a):
+        a["team"] = a["team"].map(franchise)
+    return a
+
+
+def load_draft(path=DRAFT):
+    return _optional(path, DRAFT_COLUMNS)
+
+
+def load_def_snaps(path=DEF_SNAPS):
+    s = _optional(path, DEF_SNAP_COLUMNS)
+    if len(s):
+        s["team"] = s["team"].map(franchise)
+    return s
+
+
+def load_roster_history(path=ROSTER_HISTORY):
+    r = _optional(path, ROSTER_HISTORY_COLUMNS)
+    if len(r):
+        r["team"] = r["team"].map(franchise)
+    return r
+
+
 def load_games(path=GAMES):
     """The schedule, one row per game, in franchise codes, with UTC kickoffs.
 
@@ -484,6 +605,11 @@ if __name__ == "__main__":
         out = sync_injuries(seasons=seasons)
         if not out["fetched"]:
             raise SystemExit("no injury report fetched")
+    elif "--extra" in sys.argv:
+        print("Syncing the props files (air yards, draft, defensive snaps, roster history)")
+        out = sync_extra(seasons=seasons)
+        if not any(out["fetched"].values()):
+            raise SystemExit("nothing fetched")
     else:
         print("Syncing nflverse" + (" (every season)" if full else ""))
         sync(seasons=seasons, full=full)

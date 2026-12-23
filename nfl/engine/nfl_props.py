@@ -170,6 +170,26 @@ yards of mean absolute error over 2014-2026, every period better; -1.5 and
 report() measures the models as they are. Passing does not read them. The
 out list's shares are nfl_td's: build() takes nfl_td's list (`listed`), and
 project_team() the game's (nfl_td.listed_for()).
+
+THE PLAYER'S OWN TAG. Rushing also reads nfl_injury_tag.OWN: his own
+Questionable, Doubtful or Out status on the game's final injury report and
+his final practice status (did not practise, limited). Shipped by
+experiments/own_injury_test.py (B1-08 with C1-08, pre-registered, run once
+on 2026-12-23: rushing MAE -0.009 yards over 2014-2026, every period
+better; -0.75 yards after a missed practice). The same tag failed for
+receiving yards and touchdowns, so they do not read it. build() reads the
+snapshot's reports; project_team() takes the game's (`tags`,
+nfl_injury_tag.tags_for()).
+
+RETURNING TEAMMATES. Rushing also reads nfl_returning.RET_YARDS: when a
+teammate who missed games is back (on the game's report but not Out or
+Doubtful, or off it after an Out week), the share his teammates took while
+he was away is handed back. Shipped by experiments/returning_test.py (B1-06,
+pre-registered, run once on 2026-12-23: rushing MAE -0.025 yards over
+2014-2026, every period better; -1.2 yards where a large share returned).
+It failed for receiving yards and touchdowns. build() computes the
+returning rows from the snapshot; project_team() takes the game's
+(`returning`).
 """
 
 import json
@@ -188,6 +208,8 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits   # ships with scikit-learn, a required dependency
 
 import nfl_data as nd
+import nfl_injury_tag as nit
+import nfl_returning as nret
 import nfl_td as nt
 import nfl_vacated as nv
 
@@ -263,12 +285,19 @@ RIDGE_FEATURES = [c for c in FEATURES if c not in ROOTED]
 HGB_FEATURES = RAW_FEATURES   # a tree is indifferent to roots and products of what it has
 # Who else is out, for the stats it was measured on (nfl_vacated).
 VACATED = {"rush": nv.VAC_YARDS, "rec": nv.VAC_YARDS}
+# The player's own injury tag, for the stat it was measured on
+# (nfl_injury_tag; experiments/own_injury_test.py passed for rushing only).
+OWN_TAG = {"rush": nit.OWN}
+# Returning teammates, for the stat it was measured on (nfl_returning;
+# experiments/returning_test.py passed for rushing only).
+RETURNING = {"rush": nret.RET_YARDS}
 
 
 def ridge_columns(stat):
     """The ridge's columns for one stat: RIDGE_FEATURES, plus who else is
-    out for rushing and receiving."""
-    return RIDGE_FEATURES + VACATED.get(stat, [])
+    out for rushing and receiving, plus the player's own injury tag and
+    returning teammates for rushing."""
+    return RIDGE_FEATURES + VACATED.get(stat, []) + OWN_TAG.get(stat, []) + RETURNING.get(stat, [])
 LABELS = list(YARDS.values())
 META = ["game_id", "season", "week", "game_type", "kickoff", "team", "opponent", "gsis_id",
         "name", "position", "started"]
@@ -405,20 +434,27 @@ def _derive(frame):
     return frame
 
 
-def build(games, lines, params=PropsParams(), listed=None):
+def build(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None):
     """One row per (game, player) who took an offensive snap: META, pre-game
-    FEATURES (with nfl_vacated.VAC_YARDS), and the yardage LABELS (NaN until
-    the game is played and its box score is in). `lines` is prop_lines();
-    `listed` nfl_td's out lists (nfl_td.out_listed(), read from the
-    snapshot when None)."""
-    return build_with_state(games, lines, params, listed)[0]
+    FEATURES (with nfl_vacated.VAC_YARDS and nfl_injury_tag.OWN), and the
+    yardage LABELS (NaN until the game is played and its box score is in).
+    `lines` is prop_lines(); `listed` nfl_td's out lists (nfl_td.out_listed(),
+    read from the snapshot when None); `injuries` the injury reports (the
+    snapshot's when None); `returning` the returning teammates
+    (nfl_returning.returning(), computed from `lines` and `injuries` when
+    None)."""
+    return build_with_state(games, lines, params, listed, injuries, returning)[0]
 
 
-def build_with_state(games, lines, params=PropsParams(), listed=None):
+def build_with_state(games, lines, params=PropsParams(), listed=None, injuries=None, returning=None):
     """build(), plus every player's and team's state after the last game
     played - what the live projection reads."""
+    if injuries is None:
+        injuries = nd.load_injuries()
     if listed is None:
-        listed = nt.out_listed(games)
+        listed = nt.out_listed(games, injuries=injuries)
+    if returning is None:
+        returning = nret.returning(games, lines, injuries)
     with_stats = set(lines.loc[lines["has_stats"], "game_id"])
     stats = lines[list(STATS)].to_numpy(float)
     label_cols = [_I[c] for c in LABELS]
@@ -480,8 +516,9 @@ def build_with_state(games, lines, params=PropsParams(), listed=None):
     frame = pd.concat([meta, pd.DataFrame(rows, columns=RAW_FEATURES, dtype=float),
                        pd.DataFrame(np.array(labels, float).reshape(-1, len(LABELS)), columns=LABELS)],
                       axis=1)
-    return nv.add_vacated(_derive(frame), listed, "yards"), {"players": players, "teams": teams,
-                                                             "params": params}
+    frame = nit.add_own(nv.add_vacated(_derive(frame), listed, "yards"), nit.report_lines(injuries))
+    frame = nret.add_returning(frame, returning, "yards")
+    return frame, {"players": players, "teams": teams, "params": params}
 
 
 # ---------------------------------------------------------------- the model
@@ -752,9 +789,14 @@ def expected_starter(live, team, pool, starter=None):
     return max(qbs, key=lambda g: qbs[g].recent.stats[_I["attempts"]])
 
 
-def _project(live, pool, team, implied_for, implied_against, home, playoff, starter, listed=None):
+def _project(live, pool, team, implied_for, implied_against, home, playoff, starter, listed=None,
+             tags=None, returning=None):
     """The projection dicts of `pool`, in its order; passing yards for
-    `starter` only. `listed`: the game's out list (nfl_td.listed_for())."""
+    `starter` only. `listed`: the game's out list (nfl_td.listed_for());
+    `tags`: {gsis_id: nfl_injury_tag.OWN values} of the game's report
+    (nfl_injury_tag.tags_for()), None for no one listed; `returning`: the
+    game's returning teammates (nfl_returning.returned() of
+    nfl_td.listed_for()), None for no one."""
     if not pool:
         return []
     p = live.state["params"]
@@ -770,6 +812,11 @@ def _project(live, pool, team, implied_for, implied_against, home, playoff, star
     rows.insert(3, "position", [pl.position for _, pl in pool])
     listed = listed if listed is not None else pd.DataFrame(columns=nv.LISTED_COLUMNS)
     rows = nv.add_vacated(rows, listed.assign(game_id=LIVE_GAME, team=team), "yards")
+    tags = tags or {}
+    for j, c in enumerate(nit.OWN):
+        rows[c] = [float(tags.get(g, [0.0] * len(nit.OWN))[j]) for g, _ in pool]
+    ret = returning if returning is not None else pd.DataFrame(columns=nret.RET_COLUMNS)
+    rows = nret.add_returning(rows, ret.assign(game_id=LIVE_GAME, team=team), "yards")
     proj = {s: live.models[s].predict(rows) for s in YARDS}
     out = []
     for j, (gsis, pl) in enumerate(pool):
@@ -797,7 +844,8 @@ class _Debut:
 
 
 def project_team(live, team, implied_for, implied_against, home, exclude=(), roster=None,
-                 playoff=False, starter=None, min_usage=MIN_USAGE, starter_name=None, listed=None):
+                 playoff=False, starter=None, min_usage=MIN_USAGE, starter_name=None, listed=None,
+                 tags=None, returning=None):
     """Every candidate's projected (median) passing, rushing and receiving
     yards in `team`'s next game, IF HE PLAYS. Most total yards first;
     unrounded (the app rounds for display).
@@ -819,7 +867,11 @@ def project_team(live, team, implied_for, implied_against, home, exclude=(), ros
     reserve or otherwise not playing (an excluded starter hands pass_yds
     to the next quarterback); roster: gsis ids to draw candidates from
     instead of the most-recent-game rule; listed: the game's out list
-    (nfl_td.listed_for(): who else is out), None for no one.
+    (nfl_td.listed_for(): who else is out), None for no one; tags: each
+    player's own injury tag on the game's report
+    (nfl_injury_tag.tags_for()), None for no one listed; returning: the
+    game's returning teammates (nfl_returning.returned() of
+    nfl_td.listed_for() for nfl_returning.ids_for()), None for no one.
     """
     exclude = set(exclude or ())
     pool = [(g, pl) for g, pl in candidates(live, team, roster, min_usage) if g not in exclude]
@@ -833,19 +885,22 @@ def project_team(live, team, implied_for, implied_against, home, exclude=(), ros
         qb = starter
     else:
         qb = expected_starter(live, team, pool, None)
-    out = _project(live, pool, team, implied_for, implied_against, home, playoff, qb, listed)
+    out = _project(live, pool, team, implied_for, implied_against, home, playoff, qb, listed, tags, returning)
     out.sort(key=lambda c: -sum(c[k] or 0.0 for k in LIVE_KEY.values()))
     return out
 
 
 def project_player(live, gsis_id, team, implied_for, implied_against, home, exclude=(), roster=None,
-                   playoff=False, starter=None, min_usage=MIN_USAGE, listed=None):
+                   playoff=False, starter=None, min_usage=MIN_USAGE, listed=None, tags=None,
+                   returning=None):
     """One player's projection exactly as project_team() gives it - IF HE
     PLAYS; pass_yds only if he is the expected starter (name him `starter`
     for a quarterback's yards if he starts) - or None when he is not one of
     `team`'s candidates or is excluded."""
     got = [c for c in project_team(live, team, implied_for, implied_against, home, exclude, roster,
-                                   playoff, starter, min_usage, listed=listed) if c["gsis_id"] == gsis_id]
+                                   playoff, starter, min_usage, listed=listed, tags=tags,
+                                   returning=returning)
+           if c["gsis_id"] == gsis_id]
     return got[0] if got else None
 
 

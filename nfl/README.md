@@ -106,7 +106,11 @@ Every game card also carries:
   - receiving: 18 off, against 20.
 
   Players went over about half the time, as a middle number should. Each team's leaders are
-  logged before kickoff and graded.
+  logged before kickoff and graded. Rushing also reads the player's own line on the injury
+  report - Questionable, Doubtful or Out, and whether he missed or was limited in his last
+  practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
+  It also hands back the share a returning teammate's stand-ins took while he was out
+  (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 
@@ -147,6 +151,33 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   test could detect (0.25 yards), so this is not proof that wind does nothing. The gain was in
   winds of 15 mph and up, which is only a hypothesis for a new test.
 
+- **The player's own injury tag (B1-08 with C1-08)** (`nfl/engine/experiments/own_injury_test.py`,
+  registered and run once on 2026-12-23; family of four, the vacated design). The player's own
+  Questionable or Doubtful tag and his final practice status passed for rushing yards only
+  (-0.009 yards, every period better) and shipped there. They failed for touchdowns (-0.00003 log
+  loss, 2014-2019 worse) and receiving yards (2026 worse), and Questionable teammates counted at
+  their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
+  2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
+  scored) but not the family's, so nothing changed there.
+- **Last-game snap signals (B1-09)** (`nfl/engine/experiments/last_game_test.py`, registered and
+  run once on 2026-12-23; family of three). The player's last game read on its own: his snap share,
+  whether it was under half his usual share (an injury exit or a benching), and how far his
+  carry and target shares moved. All three passed and shipped: touchdown log loss -0.00027,
+  rushing -0.071 yards, receiving -0.045 yards, better in 2014-2019, 2020-2025 and 2026 each.
+- **Returning teammates (B1-06)** (`nfl/engine/experiments/returning_test.py`, registered and run
+  once on 2026-12-23; family of three). When a starter comes back, the share his teammates took
+  while he was out is handed back. It passed for rushing yards (-0.025 yards, every period
+  better; -1.2 yards where a large share returned) and shipped there. It failed for touchdowns
+  (2014-2019 worse) and receiving yards (pooled interval reached 0). A teammate counts as back only
+  with a sign before kickoff: on the game's injury report but not Out or Doubtful, or off it after
+  an Out week.
+- **Goal-line expected TDs (B1-04), stopped at its first gate**
+  (`nfl/engine/experiments/goal_line_gate.py`, 2014-2019 only). The approver's kill switch: on
+  2014-2019 the player's own red-zone and goal-to-go shares, added on top of the coach set, made the
+  touchdown log loss worse (+0.00005, SE 0.00008), so the yard-bucket version was not built.
+- **Weather forecasts for passing yards (A1-16)** are the same work as F1-12 above and close with
+  it: no forecast store was started.
+
 ## The game card at a glance (N2-01)
 
 The closed card shows, beside each team's chance, **the model's score**: its home margin and
@@ -162,8 +193,37 @@ also shows our record this season in each team's games (winner picks and the mod
 over/under side), each team's likeliest touchdown scorer, and two buttons. **TD scorers**
 opens both teams' touchdown lists. **Team history** opens each team's record this season and
 in the 2016-2025 backtest, on winners, the total side and the spread side, with its last five
-games. **Past weeks** is every logged week as cards: our pick, the model's score, the final
-and how each call went.
+games. **Past weeks** shows each earlier week's full prediction cards as they stood before
+kickoff, with the finals and how each call went. `engine/nfl_archive.py` keeps the last
+`week.json` of each week in `app/data/weeks/<season>-<type>-<week>.json` (weeks 6-15 were
+backfilled from git history with `python engine/nfl_archive.py --backfill`), and each run
+fills in late finals. A past card leaves out the team records and the history sheet, which
+run to today. A week with no archive shows the pick-log summary and says why.
+
+Ours beside the market. A finished game's card grades three picks on the final - ours, the
+market's favourite (its no-vig chance logged before kickoff) and the model alone - and shows
+our predicted score beside the final with how far off it was. Each past week's header adds
+the market favourites' record, how often our pick was the market's side, who was right where
+the model alone and the market differed, and the average score miss; each team's record in
+the closed card adds the market favourite's beside our winner picks (`history.json`, from
+the pick log). Every paid odds answer is kept in `data/odds_history/` (F1-04,
+`shared/odds_history.py`), one file a day and kind.
+
+Cards are complete. The owner asked for every piece of information on the card, so two
+earlier slimming changes were reversed: the closed card shows each team's last-five dots
+again (H1-03 had moved them into the opened game), and finished games keep their full card
+in their day (H1-04 had folded them into "Results so far"). The closed card also shows the
+chance (the model alone and the market, for the pick), the moneyline with the best price,
+and every alert. An opened game opens every section at once, with one switch to fold them
+all, remembered per phone.
+
+**Shortlist (H1-01).** A star on a game's pick (in the opened game), on a scorer and on a
+ticket puts it in one list, opened from the ★ pill on Week, TD and Parlays. Each row shows our
+chance now (and when starred, if it changed), the price, the player's status and kickoff; a
+ticket shows its stake box, and one rebuilt by a later run says so. Spread and total picks
+have no star, since they are not labelled bets. The list's top repeats the data's own
+sentences on how hard the market is to beat. Stars belong to one week: another week's are
+cleared with a notice. They stay on the phone, or for the open page if storage is blocked.
 
 Is a team's record worth leaning on? A pre-registered test (`experiments/team_split_test.py`,
 run once) asked whether a team's record in 2016-2020 predicted its record in 2021-2025. On

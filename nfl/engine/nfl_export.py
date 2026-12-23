@@ -368,7 +368,47 @@ TEAM_SPLIT = nd.NFL / "engine" / "experiments" / "team_split_test.json"
 SPLIT_KINDS = (("total", "totals"), ("winner", "winners"), ("spread", "the spread"))
 CARD_KEYS = ("game_id", "kickoff", "away", "home", "game_type", "pick", "pick_prob", "tier",
              "market_spread", "market_total", "model_spread", "model_total", "final", "correct",
-             "spread_correct", "total_correct", "spread_pick", "total_pick")
+             "spread_correct", "total_correct", "spread_pick", "total_pick", "model_prob", "market_prob")
+
+
+def market_side(p):
+    """The market's own pick as logged before kickoff: the side its no-vig
+    chance (market_prob, the home team's) favoured, that chance, and - once
+    final - whether that side won (None on a tie, a coin-flip price or no
+    price). The owner's comparison of our picks with the market's."""
+    mp = p.get("market_prob")
+    if mp is None or mp == 0.5:
+        return {"market_pick": None, "market_pick_prob": None, "market_correct": None}
+    side = "home" if mp > 0.5 else "away"
+    f = p.get("final") or {}
+    won = None
+    if f.get("home") is not None and f.get("away") is not None and f["home"] != f["away"]:
+        won = (f["home"] > f["away"]) == (side == "home")
+    return {"market_pick": p.get(side), "market_pick_prob": mp if side == "home" else 1 - mp, "market_correct": won}
+
+
+def model_side(p):
+    """The model alone's pick (model_prob, the home team's chance before the
+    market blend) and, once final, whether it won (None on a tie or 0.5)."""
+    mp = p.get("model_prob")
+    if mp is None or mp == 0.5:
+        return {"model_pick": None, "model_correct": None}
+    side = "home" if mp > 0.5 else "away"
+    f = p.get("final") or {}
+    won = None
+    if f.get("home") is not None and f.get("away") is not None and f["home"] != f["away"]:
+        won = (f["home"] > f["away"]) == (side == "home")
+    return {"model_pick": p.get(side), "model_correct": won}
+
+
+def score_off(p):
+    """How far the model's score was from the final, in points: the total
+    and the home margin. None until final or without the model's score."""
+    f = p.get("final") or {}
+    if p.get("model_total") is None or p.get("model_spread") is None or f.get("home") is None or f.get("away") is None:
+        return None
+    return {"total": abs(p["model_total"] - (f["home"] + f["away"])),
+            "margin": abs(p["model_spread"] - (f["home"] - f["away"]))}
 
 
 def model_score(spread, total):
@@ -390,14 +430,31 @@ def past_cards(log):
         w = weeks.setdefault(key, {"season": key[0], "week": key[1], "game_type": key[2], "games": []})
         card = {k: p.get(k) for k in CARD_KEYS}
         card["model_score"] = model_score(p.get("model_spread"), p.get("model_total"))
+        card.update(market_side(p))
+        card.update(model_side(p))
+        card["score_off"] = score_off(p)
         w["games"].append(card)
     out = []
     for key in sorted(weeks, reverse=True):
         w = weeks[key]
         w["games"].sort(key=lambda g: (str(g.get("kickoff") or ""), g["game_id"]))
-        for kind, field in (("winner", "correct"), ("total", "total_correct"), ("spread", "spread_correct")):
+        for kind, field in (("winner", "correct"), ("total", "total_correct"), ("spread", "spread_correct"),
+                            ("market_winner", "market_correct")):
             done = [g for g in w["games"] if g.get(field) is not None]
             w[kind] = [sum(1 for g in done if g[field]), len(done)]
+        # Our pick against the market's favourite: how often they were the
+        # same side; and where the model alone and the market differed, who
+        # was right.
+        both = [g for g in w["games"] if g.get("pick") and g.get("market_pick")]
+        w["same_as_market"] = [sum(1 for g in both if g["pick"] == g["market_pick"]), len(both)]
+        split_games = [g for g in w["games"] if g.get("model_pick") and g.get("market_pick") and g["model_pick"] != g["market_pick"]]
+        graded = [g for g in split_games if g.get("model_correct") is not None and g.get("market_correct") is not None]
+        w["model_vs_market"] = {"games": len(split_games), "graded": len(graded),
+                                "model_right": sum(1 for g in graded if g["model_correct"]),
+                                "market_right": sum(1 for g in graded if g["market_correct"])}
+        off = [g["score_off"] for g in w["games"] if g.get("score_off")]
+        w["score_off"] = ({"games": len(off), "total": sum(o["total"] for o in off) / len(off),
+                           "margin": sum(o["margin"] for o in off) / len(off)} if off else None)
         out.append(w)
     return out
 
@@ -413,7 +470,7 @@ def team_records(log, split=None):
     def rec(code):
         code = nd.FRANCHISE.get(code, code)
         return teams.setdefault(code, {"live": {"winner": [0, 0], "total": [0, 0], "spread": [0, 0],
-                                                "over_under_push": [0, 0, 0]}})
+                                                "market_winner": [0, 0], "over_under_push": [0, 0, 0]}})
     for p in log.get("picks", {}).values():
         if p.get("void") or not p.get("final"):
             continue
@@ -423,6 +480,11 @@ def team_records(log, split=None):
                 if p.get(field) is not None:
                     live[kind][0] += int(bool(p[field]))
                     live[kind][1] += 1
+            # The market's favourite in the same games, beside our winner picks.
+            mc = market_side(p)["market_correct"]
+            if mc is not None:
+                live["market_winner"][0] += int(mc)
+                live["market_winner"][1] += 1
             line, f = p.get("market_total"), p["final"]
             if line is not None and f.get("home") is not None and f.get("away") is not None:
                 total = f["home"] + f["away"]
@@ -476,14 +538,22 @@ def score_miss(log):
             "market_margin": mean([abs(line - m) for m, line in ms]), "market_margin_games": len(ms)}
 
 
-def history_payload(log, split_path=TEAM_SPLIT):
-    """history.json: past cards, per-team records and the score miss."""
+def history_payload(log, split_path=TEAM_SPLIT, archive_dir=None):
+    """history.json: past cards, per-team records and the score miss. A
+    week whose full cards are archived (nfl_archive.py) names its file."""
     path = Path(split_path)
     split = json.loads(path.read_text()) if path.exists() else None
     # The seasons the per-team backtest covers: the test's two halves.
     years = ([split["halves"]["A"][0], split["halves"]["B"][1]]
              if split and split.get("halves") else None)
-    return {"weeks": past_cards(log), "teams": team_records(log, split), "backtest_years": years,
+    weeks = past_cards(log)
+    files = ({p.stem: f"weeks/{p.name}" for p in Path(archive_dir).glob("*-*-*.json")}
+             if archive_dir is not None and Path(archive_dir).exists() else {})
+    for w in weeks:
+        f = files.get(f"{w['season']}-{w['game_type']}-{int(w['week']):02d}")
+        if f:
+            w["archive"] = f
+    return {"weeks": weeks, "teams": team_records(log, split), "backtest_years": years,
             "split": ({"sentence": split_sentence(split), "registered_at": split.get("plan_registered_at"),
                        "halves": split.get("halves"),
                        "kinds": {k: {x: split["kinds"][k][x] for x in ("word", "r", "lo", "hi")}

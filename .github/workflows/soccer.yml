@@ -15,6 +15,13 @@ name: Soccer predictions
 #   sync      football-data.co.uk snapshot only (every season with full=true)
 #   probe     save what the free fixture feeds return (probe_feeds.py) as
 #             test fixtures - the sandbox cannot reach them
+#   sync-history  past results from ESPN's free scoreboard for the
+#             competitions football-data.co.uk does not carry - the European
+#             cups, the Saudi Pro League, the A-League, ... (espn_history.py,
+#             soccer/data/espn_history/): one request at a time, a pause
+#             between them, a season that is complete never asked again, and a
+#             time budget - a later run goes on where it stopped. Free: no
+#             Odds API.
 #
 # On a schedule it runs predict every month: the app carries every league
 # with a current season (soccer_leagues.in_app()), and the calendar-year
@@ -49,7 +56,10 @@ name: Soccer predictions
 # ten days ahead with no confirmed time and picked by the model alone, and
 # that pick closes at midnight - so their priced pick needs a run between
 # football-data.co.uk's Tuesday/Friday posting and 00:00 UK on match day,
-# not merely one before kickoff.
+# not merely one before kickoff. Since E1-02 (2026-12-23), a match only ESPN
+# lists at a valid time that a match-day read finds unchanged closes 60
+# minutes before that time instead (soccer_schedule.same_day_close), so the
+# dispatcher's run on the posting afternoon can price it.
 #
 # GITHUB'S DELAYS, measured (gh run list, the 26 scheduled runs of Oct 26 -
 # Nov 11, each against its slot): every run started late, 3.0 to 10.6 hours
@@ -110,14 +120,18 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "predict = this week's picks; sync = data only; probe = save the fixture feeds as test fixtures"
+        description: "predict = this week's picks; sync = data only; probe = save the fixture feeds as test fixtures; sync-history = ESPN's past results of the competitions football-data.co.uk does not carry"
         type: choice
-        options: [predict, sync, probe, probe-leagues]
+        options: [predict, sync, probe, probe-leagues, sync-history]
         default: predict
       full:
         description: "sync only: rebuild every season since 2005-06, not just this one"
         type: boolean
         default: false
+      competitions:
+        description: "sync-history only: ESPN slugs, comma-separated (empty: every one, in espn_history.py's order)"
+        type: string
+        default: ""
   schedule:
     - cron: "47 13 * * FRI"   # the weekend's fixtures and prices
     - cron: "47 16 * * FRI"   # ...and prices posted later in the afternoon
@@ -173,6 +187,8 @@ jobs:
         run: python -m pytest soccer/engine/tests -q -m "not snapshot"
 
       - name: Run
+        env:
+          COMPETITIONS: ${{ inputs.competitions }}
         run: |
           set -o pipefail
           MODE="${{ inputs.mode || 'predict' }}"
@@ -184,6 +200,8 @@ jobs:
             # Every league the app could add, in each of its sources, saved
             # under tests/fixtures/feeds/leagues/ (probe_leagues.py).
             python soccer/engine/probe_leagues.py 2>&1 | tee soccer.log
+          elif [ "$MODE" = "sync-history" ]; then
+            python soccer/engine/espn_history.py --only "$COMPETITIONS" 2>&1 | tee soccer.log
           else
             python soccer/engine/soccer_predict.py 2>&1 | tee soccer.log
           fi

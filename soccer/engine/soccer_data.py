@@ -110,8 +110,9 @@ TWO SHAPES OF FILE.
          " J1 League", "Denmark "), every season since 2012 (CHN since 2014).
          No statistics, no over/under, no pre-match price. Read by
          parse_extra(), into the same columns: AvgC* -> avgc_*, PSC* ->
-         psc_*; every pre-match column stays empty. MaxC*, BFEC* and B365C*
-         are not kept, as for the main divisions (no column takes them).
+         psc_*, and since 2026-12-23 BFEC* -> bfec_* (E1-11); every
+         pre-match column stays empty. MaxC* and B365C* are not kept, as for
+         the main divisions (no column takes them).
   Their fixtures, new_league_fixtures.csv, carry PRE-MATCH prices (PS*,
   Max*, Avg*, BFE*, B365*, collected at the main fixtures' Friday/Tuesday
   moments), read into avg_*/max_*/ps_*/b365_*. So an extra league's
@@ -494,7 +495,21 @@ SOURCES = {
     "avgc_h": ["AvgCH"], "avgc_d": ["AvgCD"], "avgc_a": ["AvgCA"],
     "psc_h": ["PSCH"], "psc_d": ["PSCD"], "psc_a": ["PSCA"],
     "avgc_o25": ["AvgC>2.5"], "avgc_u25": ["AvgC<2.5"],
+    # Added 2026-12-23, at the end so every earlier column keeps its place
+    # (a season file synced before has none of them; the loader reads them
+    # as missing). E1-19: each side's expected goals, which football-data.co.uk
+    # began publishing in 2026-27 for some divisions - its method unknown;
+    # stored, read by no model until its registered test
+    # (experiments/xg_form_test.py) passes. E1-11 (E1-14's part): the Betfair
+    # Exchange's pre-match and closing prices, for the closing-price yardstick
+    # after Pinnacle went stale; read by no pick.
+    "hxg": ["HxG"], "axg": ["AxG"],
+    "bfe_h": ["BFEH"], "bfe_d": ["BFED"], "bfe_a": ["BFEA"],
+    "bfec_h": ["BFECH"], "bfec_d": ["BFECD"], "bfec_a": ["BFECA"],
 }
+# The columns the snapshot had before 2026-12-23's additions (above).
+COLUMNS_BEFORE_XG = (["match_id", "league", "season", "date", "time", "kickoff", "home", "away"]
+                     + list(SOURCES)[:list(SOURCES).index("hxg")])
 COLUMNS = (["match_id", "league", "season", "date", "time", "kickoff", "home", "away"]
            + list(SOURCES))
 INTEGER = ["season", "hg", "ag", "hthg", "htag", "hs", "as", "hst", "ast",
@@ -755,6 +770,12 @@ def frame(rows, columns=COLUMNS, blanked=None):
     for c in INTEGER:
         df[c] = whole(df[c], c, blanked)
     df["kickoff"] = pd.to_datetime(df["kickoff"])
+    # A price or number column a file does not have at all (E1-19's hxg in a
+    # season before 2026-27) is all None: read as missing numbers, as the
+    # loader reads it back from the snapshot (NaN, not None).
+    for c in df.columns:
+        if c in SOURCES and c not in INTEGER and c not in TEXT and df[c].dtype == object and df[c].isna().all():
+            df[c] = df[c].astype(float)
     return df
 
 
@@ -1184,6 +1205,7 @@ def sync_fixtures(leagues="all", fetch=_fetch, log=print, path=FIXTURES, problem
     parts = [p for p in [kept] + fresh if len(p)]
     fx = order(pd.concat(parts, ignore_index=True)) if parts else frame([])
     fx["fetched_at"] = first_seen(fx, old, stamp)
+    keep_prices(price_changes(fx, archived(fx)), f"{stamp:%Y-%m-%dT%H:%M:%SZ}", log=log)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fx.to_csv(path, index=False)
     log(f"   fixtures: {len(fx)} still to play in {fx['league'].nunique()} leagues, fetched {stamp:%Y-%m-%d %H:%M} UTC")
@@ -1209,6 +1231,10 @@ def sync(seasons=None, full=False, today=None, fetch=_fetch, log=print,
     merged = load_matches(matches_path, leagues=leagues)
     log(f"   matches: {len(merged)} on file in {merged['league'].nunique()} leagues, "
         f"{merged['result'].notna().sum()} with a result")
+    xg = {k: v for k, v in xg_coverage(merged).items() if v["with_xg"]}
+    if xg:
+        log("   expected goals (E1-19, stored only): " + ", ".join(
+            f"{k} {v['with_xg']}/{v['results']}" for k, v in sorted(xg.items())))
     if problems:
         log(f"   KEPT ON FILE after a failed or unreadable download: {', '.join(problems)}")
     if BLANKED:
@@ -1217,6 +1243,102 @@ def sync(seasons=None, full=False, today=None, fetch=_fetch, log=print,
 
 
 PRICE_COLUMNS = ("avg_h", "avg_d", "avg_a", "avg_o25", "avg_u25")
+# E1-04: every football-data.co.uk fixture price as it changes, kept beside
+# the snapshot (the fixtures file is replaced whole on every sync, and only a
+# logged pick kept its last price): one row a match each time any of these
+# moved, with the moment it was fetched, in
+# odds_history/<season>/<day>-fd.csv.gz (shared/odds_history). Appending never
+# stops a sync.
+PRICES = DATA / "odds_history"
+ARCHIVED = ("avg_h", "avg_d", "avg_a", "max_h", "max_d", "max_a", "ps_h", "ps_d", "ps_a",
+            "b365_h", "b365_d", "b365_a", "avg_o25", "avg_u25", "max_o25", "max_u25")
+FD_PRICE_FIELDS = ("seen_at", "league", "season", "match_id", "kickoff", "home", "away") + ARCHIVED
+
+
+ARCHIVE_DAYS = 30            # how far back a sync looks for a match's last kept price
+
+
+def archived(fx, root=None, days=ARCHIVE_DAYS):
+    """The last price kept for each match of `fx`'s seasons (the "fd" files
+    of the last `days` days; fixtures are posted a few days ahead), or None:
+    the first sync after the archive starts keeps every price on file."""
+    root = Path(root or PRICES)
+    files = []
+    for season in sorted({int(x) for x in fx["season"].dropna()}) if len(fx) else []:
+        files += sorted((root / str(season)).glob("*-fd.csv.gz"))[-days:]
+    parts = []
+    for f in files:
+        try:
+            parts.append(pd.read_csv(f))
+        except Exception:                          # noqa: BLE001 - an unreadable day: those prices kept again
+            continue
+    if not parts:
+        return None
+    t = pd.concat(parts, ignore_index=True).sort_values("seen_at", kind="mergesort")
+    return t.drop_duplicates("match_id", keep="last")
+
+
+def price_changes(fx, old):
+    """The rows of fixtures `fx` with a price whose prices are new: the match
+    has no price kept (`old`: archived()'s last kept price of each match) or
+    any ARCHIVED column moved."""
+    have = [c for c in ARCHIVED if c in fx]
+    priced = fx[have].notna().any(axis=1)
+    if old is None or not len(old):
+        return fx[priced]
+    prev = old.drop_duplicates("match_id", keep="last").set_index("match_id")
+
+    def same(row):
+        if row["match_id"] not in prev.index:
+            return False
+        p = prev.loc[row["match_id"]]
+        return all((pd.isna(row[c]) and pd.isna(p.get(c))) or (not pd.isna(row[c]) and not pd.isna(p.get(c))
+                   and abs(float(row[c]) - float(p[c])) < 1e-9) for c in have)
+    moved = fx.apply(lambda r: not same(r), axis=1) if len(fx) else pd.Series(dtype=bool)
+    return fx[priced & moved]
+
+
+def keep_prices(rows, seen_at, root=None, log=print):
+    """Append `rows` (fixtures whose prices changed) to the day's "fd" file
+    under PRICES, by season. Never raises. -> the rows kept."""
+    import sys as _sys
+    _sys.path.insert(0, str(SOCCER.parent / "shared"))
+    try:
+        import odds_history
+        root = Path(root or PRICES)
+        kept = 0
+        for season, part in rows.groupby("season"):
+            recs = []
+            for _, r in part.iterrows():
+                rec = {k: (None if pd.isna(r.get(k)) else r.get(k)) for k in FD_PRICE_FIELDS if k != "seen_at"}
+                rec["season"] = int(season)
+                rec["kickoff"] = None if pd.isna(r["kickoff"]) else f"{pd.Timestamp(r['kickoff']):%Y-%m-%dT%H:%M:%SZ}"
+                recs.append(dict(rec, seen_at=seen_at))
+            kept += odds_history.append(root, int(season), "fd", FD_PRICE_FIELDS, recs, seen_at)
+        if kept:
+            log(f"   fixtures: {kept} new or moved prices kept in {root.name}/")
+        return kept
+    except Exception as err:                       # noqa: BLE001 - kept beside the sync, never in its way
+        log(f"   fixtures: prices not kept ({err.__class__.__name__}: {str(err)[:120]})")
+        return 0
+
+
+def xg_coverage(matches, season=None):
+    """E1-19: per league, how many of a season's results carry both sides'
+    expected goals (hxg, axg) - {league: {"season", "results", "with_xg"}},
+    each league on its own latest season (or `season`), only leagues with a
+    result in it. Logged by the run, kept in matches.json."""
+    if "hxg" not in matches or not len(matches):
+        return {}
+    done = matches[matches["result"].notna()]
+    out = {}
+    for lg, g in done.groupby("league"):
+        s = int(g["season"].max()) if season is None else season
+        g = g[g["season"] == s]
+        if len(g):
+            n = int((g["hxg"].notna() & g["axg"].notna()).sum())
+            out[lg] = {"season": s, "results": int(len(g)), "with_xg": n}
+    return out
 
 
 def first_seen(fx, old, stamp):
