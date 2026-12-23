@@ -160,3 +160,29 @@ tags stay, since they are self-contained and iOS reads them.
 
 Rebuild it whenever the data moves - it is a snapshot, and the footer says when
 it was taken.
+
+## Quick view (the owner's)
+
+On the Card tab, UFC and PFL together: **All · Today · Tomorrow · 7 days** and **High confidence**
+(`DESK.quickBar`, shared by the three apps). The engine's bet labels are not measured, so high
+confidence is a chance: the pick at `app_export.HIGH_CONFIDENCE` or more, with its own record in
+`performance.json` (`track_record.high_confidence`: the engine shown now's graded picks at that level,
+one per bout, flagged when under 100). The bouts sort by the pick's price on file, the biggest payout
+first; PFL bouts have no prices and go last.
+
+**Upsets** (the owner's: "high paying underdogs with a decent chance to pull an upset"): beside High
+confidence, the underdogs the market pays +150 or more on (decimal 2.5, the best price on file) that
+our shown chance gives 30% or more - never the draw - the biggest payout first, with ours, the
+market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetRule` hold the bar;
+the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
+sentence shows under the list; until it is on file the list says it is not measured yet. The note
+says most still lose and the market is hard to beat.
+
+The past record (`performance.json` `track_record.upset_record`, from `app_export.upset_record`):
+the pre-registered `engine/experiments/upset_record_test.py` replayed the filter over UFC fights of
+2011-2024, before the app logged anything, with the shipped blend's chance and the **closing**
+moneyline on file (the live filter sees pre-match prices). It carries the picks, how many won, our
+mean chance and the market's beside the share that won, and the flat 1-unit return with its
+bootstrap 95% interval, and one sentence built from those numbers by `shared/upset_record.py`
+(never typed in the app), ending "The market is hard to beat." It is descriptive: it ships whatever
+it says. Until the result is on file every number is null with a `reason`.

@@ -7,7 +7,8 @@ z), its standard error, the smallest effect it could see 80% of the time
 (MDE), and whether its interval cleared no change. Read from the committed
 result files beside each plan (*_plan.sha256): the UFC tests' event-bootstrap
 "delta" blocks, the NFL tests' game-clustered differences, the wind test's
-win rate against break-even and the ticket test's hit-rate difference.
+win rate against break-even, the ticket test's hit-rate difference and the
+upsets record's flat returns at the close.
 
 Per kind (three or more effects, over the arms that decided a test - not
 the slices reported beside one): the yardstick - the 75th percentile of the
@@ -29,13 +30,19 @@ import power_check as pc  # noqa: E402
 OUT = ROOT / "scripts" / "registered" / "registry.json"
 UFC = ROOT / "engine" / "experiments"
 NFL = ROOT / "nfl" / "engine" / "experiments"
+SOCCER = ROOT / "soccer" / "engine" / "experiments"
 YARDSTICK_Q = 0.75
 SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_year")
 MIN_KIND = 3
 # (result file stem, arms) of the props tests on experiments/props_design.py.
 PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
                ("returning_test", ["T", "R", "C"]),
-               ("last_game_test", ["T", "R", "C"])]
+               ("last_game_test", ["T", "R", "C"]),
+               ("air_yards_test", ["C", "P"]),
+               ("draft_prior_test", ["D"]),
+               ("opp_defense_test", ["T", "R", "C"]),
+               ("qb_change_test", ["T", "R", "C"]),
+               ("script_volume_test", ["R", "C", "P"])]
 
 
 def _z(alpha):
@@ -54,7 +61,7 @@ def _ufc_rows(test, data):
                 blend = any("blend" in p or p in ("S", "P", "SP", "stack", "stack+thin", "stack+FL") for p in path)
                 se = pc.observed_se(d, o["alpha"])
                 out.append({"sport": "UFC", "test": test, "arm": ".".join(path),
-                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend") else "model alone"),
+                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend", "market_offset_test") else "model alone"),
                             "n": o.get("n"), "effect": d["mean"], "lo": d["event_low"], "hi": d["event_high"],
                             "alpha": o["alpha"], "se": se, "mde": pc.mde(se, o["alpha"]), "better": "lower"})
                 return
@@ -79,6 +86,17 @@ def _ufc_listed(test, data):
                  "kind": "UFC KO vs submission log loss", "n": data["fights"], "effect": data["mean_d"],
                  "lo": data["lo"], "hi": data["hi"], "alpha": 0.05, "se": se, "mde": pc.mde(se, 0.05),
                  "better": "lower"}]
+    if test == "stat_robbed_test" and "market" in data:
+        # D1-15: the signed residual of robbed / lucky fighters' next fights,
+        # two arms at alpha 0.05 / 2; positive means the next price was wrong.
+        out = []
+        for arm in ("market", "blend"):
+            a = data[arm]
+            se = pc.observed_se({"event_low": a["event"][0], "event_high": a["event"][1]}, 0.025)
+            out.append({"sport": "UFC", "test": test, "arm": arm, "kind": "UFC next-fight signed residual",
+                        "n": a["n"], "effect": a["mean"], "lo": a["low"], "hi": a["high"], "alpha": 0.025,
+                        "se": se, "mde": pc.mde(se, 0.025), "better": "higher"})
+        return out
     return []
 
 
@@ -95,6 +113,32 @@ def _nfl_clustered(test, data, parts, kind_of):
     return rows
 
 
+def _upset_rows():
+    """The upsets filter's past record (engine/experiments/upset_record_test.py,
+    prereg_v1's layout): each sport's flat return at the close with its
+    cluster-bootstrap 95% interval; soccer at the pre-match best price is its
+    secondary. Descriptive - no gate - so its verdict is not a rule on the
+    return."""
+    f = UFC / "upset_record_test.json"
+    if not f.exists():
+        return []
+    data = json.loads(f.read_text())
+    body = data["body"]
+    arms = [(s, r, f"{s} underdogs at the close") for s, r in body["by_sport"].items()]
+    arms += [("soccer", r, f"{k}, secondary") for k, r in (body.get("secondary") or {}).items()]
+    out = []
+    for sport, r, arm in arms:
+        if r.get("roi_lo") is None:
+            continue
+        se = (r["roi_hi"] - r["roi_lo"]) / (2 * _z(0.05))
+        out.append({"sport": sport, "test": "upset_record_test", "arm": arm,
+                    "kind": "underdog flat return at the close", "n": r["picks"], "effect": r["roi"],
+                    "lo": r["roi_lo"], "hi": r["roi_hi"], "alpha": 0.05, "se": se, "mde": pc.mde(se, 0.05),
+                    "better": "higher", "verdict": data.get("verdict"),
+                    "note": "descriptive, no gate: the record ships whatever it says (percentile bootstrap)"})
+    return out
+
+
 def rows():
     out = []
     for plan in sorted(UFC.glob("*_plan.sha256")):
@@ -102,7 +146,7 @@ def rows():
         f = UFC / f"{name}.json"
         if f.exists():
             data = json.loads(f.read_text())
-            got = _ufc_rows(name, data) + _ufc_listed(name, data)
+            got = _ufc_rows(name, data) or _ufc_listed(name, data)
             for r in got:
                 r["verdict"] = data.get("verdict")
             out += got
@@ -129,7 +173,7 @@ def rows():
     # The props tests on the shared vacated design (props_design.py): each
     # arm's game-clustered difference, kind by its model.
     kind = {"T": "NFL touchdown log loss", "R": "NFL rushing yards MAE", "C": "NFL receiving yards MAE",
-            "P": "NFL passing yards MAE"}
+            "P": "NFL passing yards MAE", "D": "NFL touchdown log loss"}
     for name, arms in PROPS_TESTS:
         f = NFL / f"{name}.json"
         if not f.exists():
@@ -140,6 +184,19 @@ def rows():
         for r in got:
             r["verdict"] = data.get("verdict")
         out += got
+    mm = NFL / "median_map_test.json"
+    if mm.exists():
+        m = json.loads(mm.read_text())
+        for stat in ("rec", "rush", "pass"):
+            x = m.get(stat) or {}
+            if not x.get("scored"):
+                continue
+            p = x["pooled"]
+            out.append({"sport": "NFL", "test": "median_map_test", "arm": stat, "kind": "NFL yards median map MAE",
+                        "n": p["rows"], "effect": p["diff"], "lo": p["diff"] - z * p["se_game"],
+                        "hi": p["diff"] + z * p["se_game"], "alpha": 0.05, "se": p["se_game"],
+                        "mde": pc.mde(p["se_game"], 0.05), "better": "lower", "verdict": m.get("verdict"),
+                        "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share"})
     wp = NFL / "wind_pass_yards_test.json"
     if wp.exists():
         w = json.loads(wp.read_text())
@@ -155,6 +212,27 @@ def rows():
                 "n": None, "effect": d["point"], "lo": d["lo"], "hi": d["hi"], "alpha": 0.05, "se": se,
                 "mde": pc.mde(se, 0.05), "better": "higher", "verdict": pair["verdict"],
                 "note": "report-only bootstrap interval (the pair was chosen by the test's own rule)"})
+    # The first-touchdown test: its two arms against the constant home
+    # share, as its result lists them (a game bootstrap, alpha 0.025 each).
+    ftd = NFL / "first_td_test.json"
+    if ftd.exists():
+        f = json.loads(ftd.read_text())
+        for a in f["registry"]:
+            out.append(dict(sport="NFL", test="first_td_test", mde=pc.mde(a["se"], a["alpha"]), verdict=f["verdict"],
+                            note="game bootstrap percentiles; family of two", **a))
+    # The soccer tests that list their own deciding arms under "registry"
+    # ({arm, kind, n, effect, lo, hi, alpha, se, better}): the first goal and
+    # the likeliest scorers (soccer_goals).
+    for plan in sorted(SOCCER.glob("*_plan.sha256")):
+        name = plan.name[: -len("_plan.sha256")]
+        f = SOCCER / f"{name}.json"
+        if not f.exists():
+            continue
+        data = json.loads(f.read_text())
+        for a in data.get("registry") or []:
+            out.append(dict(sport="Soccer", test=name, mde=(pc.mde(a["se"], a["alpha"]) if a.get("se") else None),
+                            verdict=data.get("verdict"), **a))
+    out += _upset_rows()
     for r in out:
         # A slice reported beside a test's decision (a year, debutants,
         # five-rounders, a post-hoc or reference look) did not decide it.

@@ -1,0 +1,82 @@
+{
+ "generated": "2026-12-23T11:21:05Z",
+ "flagged_decisions": 845,
+ "marked": 862,
+ "robbed": 381,
+ "lucky": 481,
+ "market": {
+  "n": 861,
+  "kept": 0.9988399071925754,
+  "mean": -0.006231622389114275,
+  "raw_mean": -0.007627933422165358,
+  "low": -0.04226785806425882,
+  "high": 0.029003486069627316,
+  "event": [
+   -0.041079678656518286,
+   0.026163338379986238
+  ],
+  "fighter": [
+   -0.04226785806425882,
+   0.029003486069627316
+  ]
+ },
+ "blend": {
+  "n": 862,
+  "kept": 1.0,
+  "mean": -0.008295264671196118,
+  "raw_mean": -0.008367316421322234,
+  "low": -0.043912601100213555,
+  "high": 0.026546950557374466,
+  "event": [
+   -0.04244207783510877,
+   0.024461002956521153
+  ],
+  "fighter": [
+   -0.043912601100213555,
+   0.026546950557374466
+  ]
+ },
+ "robbed_only": {
+  "n": 380,
+  "kept": 0.9973753280839895,
+  "mean": -0.01962537222887603,
+  "raw_mean": -0.02083696634652139,
+  "low": -0.07615432918931267,
+  "high": 0.03295892288941716,
+  "event": [
+   -0.07048101921239286,
+   0.030691201237783166
+  ],
+  "fighter": [
+   -0.07615432918931267,
+   0.03295892288941716
+  ]
+ },
+ "lucky_only": {
+  "n": 481,
+  "kept": 1.0,
+  "mean": 0.003480663021871766,
+  "raw_mean": 0.0028349388110563683,
+  "low": -0.04353679983631955,
+  "high": 0.05119334902676447,
+  "event": [
+   -0.04030594061660051,
+   0.0486026383239783
+  ],
+  "fighter": [
+   -0.04353679983631955,
+   0.05119334902676447
+  ]
+ },
+ "verdict": "FAIL",
+ "seconds": 348.6,
+ "plan_sha256": "5919926295e21f29e4095498627e752f4423dc456a6418db8481b0203378c213",
+ "plan_registered_at": "2026-12-23T11:15:10Z",
+ "inputs": {
+  "archive": "e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66",
+  "rounds": "d027b904bb9e8686c56f09c0ab7c73e2a810828fb59b1a66910e31729b57da0d",
+  "odds": "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+  "residual_harness": "883a17ef8a16b95310786a768f32c222ae70835700e27bba67c93e784420dfdb"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file read the result\nof any fight it judges.\n\n  The question. Records, ratings and casual bettors read a decision's\n  result, not the fight. A fighter who lost a decision while winning most\n  rounds on the statistics - \"robbed\" - may go into the next fight priced\n  too long, and one who won while losing most rounds - \"lucky\" - too short.\n\n  The round rule, fixed here (data/ufc_rounds.csv.gz, one row per round,\n  joined to the archive by fight_id): a round goes to the corner with more\n  knockdowns; if equal, more significant strikes landed; if equal, more\n  control time (r_ctrl, b_ctrl as m:ss); if equal on all three, or any of\n  them is missing, nobody. A fight's score is the rounds the red corner won\n  minus the rounds the blue corner won.\n\n  The flags. An archive bout (data/UFC_with_mmr_rebuilt_dedup.csv) that\n  went to a decision (its method names a decision: unanimous, split,\n  majority, U-DEC, S-DEC, M-DEC) with a winner in its corners, and a round\n  score: the loser is ROBBED if the score favours the loser, the winner\n  LUCKY if it favours the loser. Each such fighter's NEXT archive bout (by\n  the archive's own name, the first dated after) carries their flag: +1\n  robbed, -1 lucky. Everything a flag reads happened before that bout.\n\n  The population. residual_harness's frame (its walk-forward predictions,\n  2015 on, every fight with p_model, p_market and p_blend; priced fights\n  only) in its two-sided form (sides(): one row per fighter per fight).\n  A side is marked when its fighter's flag is +1 or -1 for that fight\n  (matched by the two normalised names and the date).\n\n  STEP 1, before any judged result is read: count the marked sides. Fewer\n  than 800: the test STOPS there, and the result says so.\n\n  STEP 2, only if step 1 passes: the residual of each side, won minus\n  the arm's chance, adjusted as residual_harness.measure adjusts it (minus\n  the mean residual of unmarked sides in the same chance decile and the\n  same age-gap band; a marked side with no such cell is left out and the\n  share kept is reported), then MULTIPLIED BY THE FLAG - one pooled, signed\n  population: a positive mean means robbed fighters beat the price and\n  lucky ones fall short of it. Two arms, a family of 2: the market alone\n  (p_market) and the blend (p_blend). Each arm's interval: the wider of the\n  event and the fighter bootstrap (residual_harness._interval, 5,000\n  draws, seed 0), alpha 0.05 / 2.\n\n  The rule. PASS if the market-alone arm's interval lies wholly above 0\n  (the next price is too long on robbed fighters and too short on lucky\n  ones). A pass earns only a feature test of its own; nothing shown\n  changes. Wholly below 0 is reported as the opposite effect and is not a\n  pass. Otherwise: FAIL, recorded.\n\n  Secondary, reported and never a reason to pass: robbed and lucky apart;\n  the blend arm's reading; the raw (unadjusted) signed residuals.\n\n  Smallest detectable effect (G1-03: --dry-run counts and computes the\n  spread the intervals will have from the arms' chances alone - each side's\n  outcome drawn from its market chance, 500 draws, events as clusters -\n  without reading a result), run 2026-12-23: 863 marked sides (382\n  robbed, 481 lucky) - step 1 would pass; predicted SE 0.0159 of a win,\n  so the smallest effect this test can see at 80% power is 0.049 (about\n  five points of win chance). No registered UFC test has measured a\n  residual of this kind before, so there is no typical effect to set it\n  against; a fail is not evidence that a smaller effect is absent. (The\n  dry run's count read 16 settled fights the card engine had flushed into\n  data/odds.csv on import; the run itself turns that flush off - below -\n  and reads data/odds.csv as hashed.)\n\n  Importing the card engine (residual_harness does) must not write: for\n  the run its pick log and app files go to a scratch folder, and its\n  odds-cache flush and save are turned off, so data/odds.csv and\n  data/odds_cache.json are read as hashed and left as they are.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into stat_robbed_test_plan.sha256 at\n  registration, and main() refuses to run if any has moved.\n\n"
+}

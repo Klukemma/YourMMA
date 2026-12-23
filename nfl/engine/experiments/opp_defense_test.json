@@ -1,0 +1,372 @@
+{
+ "generated": "2026-12-23T11:28:59Z",
+ "cut": "2026-12-23 00:00:00+00:00",
+ "z": 2.394,
+ "features": [
+  "opp_out_db",
+  "opp_out_f7",
+  "opp_db_x_tgt",
+  "opp_f7_x_car"
+ ],
+ "checks": {
+  "td_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  },
+  "rush_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  },
+  "rec_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  }
+ },
+ "coverage": {
+  "rows": 84728,
+  "db_any": 0.3549830044377301,
+  "f7_any": 0.4218204135586819,
+  "db_1_plus": 3641,
+  "f7_1_plus": 3195
+ },
+ "T": {
+  "pooled": {
+   "rows": 84728,
+   "games": 3519,
+   "diff": 7.274385580105156e-05,
+   "se": 3.1714283284992654e-05,
+   "se_game": 3.069459288089815e-05
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 38036,
+    "games": 1602,
+    "diff": 0.0001349443548309432,
+    "se": 6.714769679757453e-05,
+    "se_game": 6.485570668932239e-05
+   },
+   "2020-2025": {
+    "rows": 41225,
+    "games": 1693,
+    "diff": 2.066689749254268e-05,
+    "se": 1.826958090497392e-05,
+    "se_game": 1.8038763255550104e-05
+   },
+   "2026": {
+    "rows": 5467,
+    "games": 224,
+    "diff": 3.268796137400202e-05,
+    "se": 6.594445787727832e-05,
+    "se_game": 6.379814346962087e-05
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.00014622671115792173,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": -0.00011129568792707952,
+   "2015": 0.0005064293094322426,
+   "2016": 0.0002786556533389333,
+   "2017": 5.7362524198969975e-05,
+   "2018": 8.844495993908068e-05,
+   "2019": -7.414674843315122e-06,
+   "2020": 0.00010065271221563799,
+   "2021": 4.2782050054090374e-05,
+   "2022": 4.502184880903017e-05,
+   "2023": 2.7859798063669825e-05,
+   "2024": -2.621423671455255e-05,
+   "2025": -6.184700960202454e-05,
+   "2026": 3.268796137400202e-05
+  },
+  "by_position": {
+   "QB": {
+    "rows": 8575,
+    "games": 3519,
+    "diff": 2.3421866639371464e-05,
+    "se": 7.216594748272881e-05,
+    "se_game": 7.278719569390138e-05
+   },
+   "RB": {
+    "rows": 18806,
+    "games": 3519,
+    "diff": 4.0656686129713645e-05,
+    "se": 9.37924919767289e-05,
+    "se_game": 9.599612527089428e-05
+   },
+   "FB": {
+    "rows": 3316,
+    "games": 2440,
+    "diff": -0.0001471421006764873,
+    "se": 0.00010250922640355314,
+    "se_game": 0.0001037995200023473
+   },
+   "WR": {
+    "rows": 33547,
+    "games": 3519,
+    "diff": 0.0001527265562930597,
+    "se": 4.654921074417475e-05,
+    "se_game": 4.464240824309686e-05
+   },
+   "TE": {
+    "rows": 20484,
+    "games": 3519,
+    "diff": 2.7456292247776353e-05,
+    "se": 5.2851069636573e-05,
+    "se_game": 5.037583168249222e-05
+   }
+  },
+  "opp_out_db_1_plus": {
+   "rows": 3641,
+   "games": 289,
+   "diff": 0.00020742747109005503,
+   "se": 0.0003339488885748305,
+   "se_game": 0.0003143532369338912
+  },
+  "opp_out_f7_1_plus": {
+   "rows": 3195,
+   "games": 255,
+   "diff": 0.0009196288805019863,
+   "se": 0.00035577867843912693,
+   "se_game": 0.0003719272108303512
+  },
+  "log_loss": {
+   "base": 0.39642555789331996,
+   "candidate": 0.39649830174912093
+  },
+  "top3": {
+   "base": {
+    "team_games": 7038,
+    "hit_rate": 0.3449843705598181,
+    "mean_prob": 0.33366329201657596,
+    "any_hit_rate": 0.7320261437908496
+   },
+   "candidate": {
+    "team_games": 7038,
+    "hit_rate": 0.34555271383915886,
+    "mean_prob": 0.3337184481223756,
+    "any_hit_rate": 0.7315998863313441
+   }
+  },
+  "scored": true
+ },
+ "R": {
+  "pooled": {
+   "rows": 25390,
+   "games": 3519,
+   "diff": 0.003098350815524505,
+   "se": 0.003827849998293971,
+   "se_game": 0.003834602784402632
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 11333,
+    "games": 1602,
+    "diff": 0.0022666048798466636,
+    "se": 0.007389511729978806,
+    "se_game": 0.007421303911928809
+   },
+   "2020-2025": {
+    "rows": 12502,
+    "games": 1693,
+    "diff": 0.003964100971042905,
+    "se": 0.0037078522097169575,
+    "se_game": 0.00368688337022146
+   },
+   "2026": {
+    "rows": 1555,
+    "games": 224,
+    "diff": 0.002199680876454371,
+    "se": 0.010841045278075397,
+    "se_game": 0.01085566110634785
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.012278389881384407,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": 0.003877954520037024,
+   "2015": -0.0017297811336503732,
+   "2016": -0.0028325319802377986,
+   "2017": -0.030448916681828468,
+   "2018": 0.025994288718925458,
+   "2019": 0.017501649795537266,
+   "2020": -0.009435587835267746,
+   "2021": 0.017642683500626182,
+   "2022": 0.03890440772121306,
+   "2023": -0.004784459740126716,
+   "2024": -0.0029912949070353646,
+   "2025": -0.01674091301476279,
+   "2026": 0.002199680876454371
+  },
+  "by_position": {
+   "QB": {
+    "rows": 7687,
+    "games": 3507,
+    "diff": 0.000938103100195649,
+    "se": 0.0017815632442964317,
+    "se_game": 0.001777464753978465
+   },
+   "RB": {
+    "rows": 16784,
+    "games": 3519,
+    "diff": 0.004170275974276935,
+    "se": 0.005732033964225254,
+    "se_game": 0.005747713702747902
+   },
+   "WR": {
+    "rows": 919,
+    "games": 843,
+    "diff": 0.0015908778266584733,
+    "se": 0.00176822671302138,
+    "se_game": 0.0017545433381929323
+   }
+  },
+  "opp_out_db_1_plus": {
+   "rows": 1084,
+   "games": 289,
+   "diff": -0.003122906094356106,
+   "se": 0.023877332366472614,
+   "se_game": 0.023865995011515016
+  },
+  "opp_out_f7_1_plus": {
+   "rows": 964,
+   "games": 255,
+   "diff": -0.06959209687388518,
+   "se": 0.0601265486959553,
+   "se_game": 0.060414957633647036
+  },
+  "mae": {
+   "base": 17.399344498561973,
+   "candidate": 17.402442849377497
+  },
+  "over": {
+   "base": 0.5039779440724694,
+   "candidate": 0.5037022449783379
+  },
+  "scored": true
+ },
+ "C": {
+  "pooled": {
+   "rows": 53463,
+   "games": 3519,
+   "diff": 0.004155400063674642,
+   "se": 0.0019153773996231022,
+   "se_game": 0.0020578585647821486
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 24305,
+    "games": 1602,
+    "diff": 0.007442636054274634,
+    "se": 0.004060529383056049,
+    "se_game": 0.004376518624394207
+   },
+   "2020-2025": {
+    "rows": 25837,
+    "games": 1693,
+    "diff": 0.0015350138227314255,
+    "se": 0.0010358324569682317,
+    "se_game": 0.0010623110915318026
+   },
+   "2026": {
+    "rows": 3321,
+    "games": 224,
+    "diff": 0.000483809746215158,
+    "se": 0.0016408805249644286,
+    "se_game": 0.0016817059267854675
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.009081913467763107,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": -0.010568176294547009,
+   "2015": 0.03385965429565393,
+   "2016": 0.016103196678527505,
+   "2017": 0.003408575367715652,
+   "2018": -0.0015966168202262805,
+   "2019": 0.0029909043534796045,
+   "2020": 0.004855274457404003,
+   "2021": -0.00020438614040267669,
+   "2022": -0.0011331574903004442,
+   "2023": 0.0048095638907210995,
+   "2024": -0.0012325860107856455,
+   "2025": 0.0022903830639175423,
+   "2026": 0.000483809746215158
+  },
+  "by_position": {
+   "RB": {
+    "rows": 13345,
+    "games": 3516,
+    "diff": 0.0047250509605044,
+    "se": 0.0035528449577853067,
+    "se_game": 0.003598114760735864
+   },
+   "WR": {
+    "rows": 27372,
+    "games": 3519,
+    "diff": 0.004565572505347976,
+    "se": 0.002949394153975402,
+    "se_game": 0.003015003078684042
+   },
+   "TE": {
+    "rows": 12746,
+    "games": 3517,
+    "diff": 0.0026781341534537406,
+    "se": 0.003254752435332577,
+    "se_game": 0.0033823284220837685
+   }
+  },
+  "opp_out_db_1_plus": {
+   "rows": 2273,
+   "games": 289,
+   "diff": 0.04515895546532716,
+   "se": 0.014676700964199957,
+   "se_game": 0.015180857913943562
+  },
+  "opp_out_f7_1_plus": {
+   "rows": 2001,
+   "games": 255,
+   "diff": 0.054779023614809685,
+   "se": 0.028527907531749275,
+   "se_game": 0.034620972175308275
+  },
+  "mae": {
+   "base": 18.826864624033057,
+   "candidate": 18.83102002409673
+  },
+  "over": {
+   "base": 0.4967547649776481,
+   "candidate": 0.4968482876007706
+  },
+  "scored": true
+ },
+ "verdict": {
+  "ship": [],
+  "not_scored": []
+ },
+ "seconds": 51.3,
+ "plan_sha256": "eee6e564fdcb421e0c196add1173de88047bbea6616f6c5aa0a3c58a90d87b39",
+ "plan_registered_at": "2026-12-23T11:28:27Z",
+ "inputs": {
+  "games": "f2d1ba836e6da1db3a0ddef3b6b961a318d81413881102e699030e30fd2bf1e5",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "415f0981330c9e16b6d09a20c46502b5c2a6d7a61ba5197c5bebe6ed758f8466",
+  "injuries": "902e78fc0148460c6615e109c50eddae9ed58ef29059e58b6e22056e1e874582",
+  "def_snaps": "5c1b1a02658954781036342bc851dfd0298bdd140bb569407159f0683087a853",
+  "approach": "41cef71d215b861dc5c8e5c2230ecc049b40e341a3d816f723d62229252297d8",
+  "approach_players": "256a6f0894a1797fe30255de8383e4ef445ac1231c1d0e4ecb87d9c27bcdc136",
+  "props_design": "aa9588c250e414f7a44c931b7d6dc5c0823ddd49fd7a57668ef3014d5eb38544"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file computed any\nerror or log loss of a model that reads these features.\n\n  The question. The props models see the opponent only as the two teams'\n  implied points. Those price how much a team scores, not which position\n  gains when a cornerback or a linebacker is out. The same \"who is out\"\n  idea passed for a player's own teammates (vacated_usage_test.py). Does\n  the opponent's missing defensive playing time help?\n\n  What was seen before. Nothing measured here. Nothing below was tuned:\n  the weights are nfl_vacated's (0.25 per game, 0.5 kept into a new\n  season, 0.75 per game missed).\n\n  The out list. A defender of the opponent listed Out or Doubtful on this\n  game's final injury report (nfl_data.load_injuries; team codes OAK, SD,\n  STL read as LV, LAC, LA), matched to the defensive snap counts\n  (nfl_data.load_def_snaps, 2013 on) through nfl_data's player-id map (pfr\n  id to gsis id). The approved idea also counts \"a reserve list the week\n  before\": not done - the weekly roster history holds offensive positions\n  only, and its reserve status failed its timing audit for 2013-2015\n  (reserve_audit.py).\n\n  The weight of an out defender. His defensive snap share, weighted over\n  his games for any team at 0.25 per game (weights x 0.5 at a new season),\n  times 0.75^k with k his team's games since his last game for it; he\n  counts only if that last game was for this opponent in season S or\n  S - 1. Groups: DB (CB, S, FS, SS, DB) and front seven (DE, DT, NT, DL,\n  LB, OLB, ILB, MLB), by his latest snap-count position.\n\n  The features, for a player of the team the defence faces:\n    opp_out_db, opp_out_f7   the summed weights of the two groups\n    opp_db_x_tgt   opp_out_db x his weighted target share (ew_target_share)\n    opp_f7_x_car   opp_out_f7 x his weighted carry share (ew_carry_share)\n  with the shares as his own model carries them (nfl_td's for touchdowns,\n  nfl_props' for yards).\n\n  The candidates, a family of three (props_design.py, the vacated design),\n  each against the shipped model refitted (it must equal nfl_td's or\n  nfl_props' walk-forward on every row to 1e-6, or nothing is scored):\n    T  touchdowns  nfl_td.FEATURES + the four\n    R  rushing     nfl_props.ridge_columns(\"rush\") + the four\n    C  receiving   nfl_props.ridge_columns(\"rec\") + the four\n  (on top of what is shipped at registration: B1-06, B1-08, B1-09, B1-16.)\n  The approver's \"choose on 2014-19, confirm on 2020-25\" has no choice to\n  make here (one form, written above); \"ship only if it improves in both\n  periods\" is the rule's part (b), which also asks it of 2026 alone.\n\n  The rows. Seasons 2014-2026, labelled, kickoff before 2026-12-23T00:00Z:\n  every nfl_td row for T, the rows nfl_props measures rushing and receiving\n  on for R and C. The input files and props_design.py are hashed into\n  opp_defense_test_plan.sha256 at registration and main() refuses to run if\n  any has moved.\n\n  The rule: a candidate passes only if BOTH\n    (a) pooled 2014-2026: mean + z x SE(game) < 0, z = 2.3940, the\n        two-sided 1 - 0.05/3 normal quantile (the family of three);\n    (b) the mean is <= 0 in each of 2014-2019, 2020-2025 and 2026 alone.\n  Each candidate that passes ships into its own model in a separate change.\n  This test changes nothing live.\n\n  Secondary, reported and never a reason to ship: each season, by\n  position; the rows facing a defence with opp_out_db of 1 or more (a full\n  starter's share of DB time missing) and with opp_out_f7 of 1 or more.\n\n  Smallest detectable effect (G1-03: from --dry-run, props_design's\n  predictors, which read no judged outcome; 80% power at z = 2.3940):\n    T  0.00010 log loss (predicted SE 0.00003, 84728 rows in 3519\n       games); the typical past effect of this kind is 0.00035: this test\n       can see it.\n    R  0.0125 yards (predicted SE 0.0039, 25390 rows in 3519 games); the\n       typical past effect of this kind is 0.04786: this test can see it.\n    C  0.0062 yards (predicted SE 0.0019, 53463 rows in 3519 games); the\n       typical past effect of this kind is 0.01887: this test can see it.\n    The yards figures assume the null (outcomes centred on the baseline,\n    2013's residuals drawn by fifth of the projection). The dry run's\n    coverage (no outcome): 35% of the 84,728 touchdown rows face a\n    defence with some DB time out, 42% some front-seven time; 3,641 and\n    3,195 rows face a full starter's share or more.\n\n  One run. The result file is never overwritten.\n\n"
+}

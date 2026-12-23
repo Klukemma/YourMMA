@@ -2184,12 +2184,32 @@
   ],
   "correct": 309,
   "graded": 518,
+  "high_confidence": {
+   "at_least": 0.65,
+   "bouts": 40,
+   "right": 25,
+   "scope": "since 2026-10-01 (model blended with the market's price, the engine shown now)",
+   "small_sample": true
+  },
   "method_live": null,
   "near_close": null,
   "pending": 30,
   "predictions": 591,
   "unique_bouts": 223,
   "upcoming": 0,
+  "upset_record": {
+   "market_chance": 0.3334,
+   "mean_chance": 0.3617,
+   "min_chance": 0.3,
+   "min_decimal": 2.5,
+   "picks": 2105,
+   "roi": -0.0029,
+   "roi_hi": 0.0569,
+   "roi_lo": -0.0625,
+   "scope": "UFC fights 2011-2024, at the closing moneyline on file (one price per fighter); the filter sees pre-match prices",
+   "sentence": "In 2011-2024, 2,105 UFC underdogs at +150 or longer that our chances gave 30% or more won 720 (34.2%); we gave them 36.2% on average and the market 33.3%. One unit on each at the closing price returned -0.3% (95% interval -6.2% to +5.7%): no profit or loss shown beyond chance. The market is hard to beat.",
+   "won": 720
+  },
   "void": 43,
   "void_reasons": {
    "logged after the card": 6,

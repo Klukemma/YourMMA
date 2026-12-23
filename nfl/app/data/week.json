@@ -18,6 +18,68 @@
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
  "data_through": "2026-12-21",
+ "first_td": {
+  "basis": "the market's spread and total",
+  "games": 5431,
+  "interval": [
+   -0.025253,
+   -0.011545
+  ],
+  "judged": [
+   2006,
+   2025
+  ],
+  "likelier": {
+   "games": 5431,
+   "mean_chance": 0.603795,
+   "observed": 0.594734
+  },
+  "likelier_bins": [
+   {
+    "from": 0.0,
+    "games": 1421,
+    "mean_chance": 0.525413,
+    "observed": 0.550317,
+    "to": 0.55
+   },
+   {
+    "from": 0.55,
+    "games": 1683,
+    "mean_chance": 0.5778,
+    "observed": 0.576352,
+    "to": 0.6
+   },
+   {
+    "from": 0.6,
+    "games": 1050,
+    "mean_chance": 0.625263,
+    "observed": 0.586667,
+    "to": 0.65
+   },
+   {
+    "from": 0.65,
+    "games": 1277,
+    "mean_chance": 0.707624,
+    "observed": 0.67502,
+    "to": 1.0
+   }
+  ],
+  "log_loss": 0.699516,
+  "log_loss_constant": 0.717952,
+  "none": {
+   "mean_chance": 0.005188,
+   "observed": 0.005708
+  },
+  "registered": "2026-12-23T18:48:58Z",
+  "season_2026": {
+   "games": 224,
+   "mean_chance": 0.589313,
+   "observed": 0.589286,
+   "through": "2026-12-23 00:00:00+00:00"
+  },
+  "shipped": "M",
+  "test": "nfl/engine/experiments/first_td_test.py"
+ },
  "game_type": "REG",
  "games": [
   {
@@ -2313,6 +2375,17 @@
    "elo": {
     "away": 1506.532,
     "home": 1365.69263
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.61435,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.373574,
+    "likelier": "HOU",
+    "none": 0.012077,
+    "spread": -7.0,
+    "total": 36.5
    },
    "game_id": "2026_16_HOU_PHI",
    "game_type": "REG",
@@ -7343,6 +7416,17 @@
     "away": 1548.440804,
     "home": 1667.774443
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.418946,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.578227,
+    "likelier": "CHI",
+    "none": 0.002827,
+    "spread": 3.5,
+    "total": 48.5
+   },
    "game_id": "2026_16_GB_CHI",
    "game_type": "REG",
    "home": "CHI",
@@ -12182,6 +12266,17 @@
     "away": 1725.665976,
     "home": 1630.599176
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.518112,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.480146,
+    "likelier": "BUF",
+    "none": 0.001742,
+    "spread": -3.0,
+    "total": 52.5
+   },
    "game_id": "2026_16_BUF_DEN",
    "game_type": "REG",
    "home": "DEN",
@@ -16885,6 +16980,17 @@
    "elo": {
     "away": 1603.949091,
     "home": 1671.828971
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.406376,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.586182,
+    "likelier": "SEA",
+    "none": 0.007443,
+    "spread": 3.5,
+    "total": 40.5
    },
    "game_id": "2026_16_LA_SEA",
    "game_type": "REG",
@@ -21697,6 +21803,17 @@
    "elo": {
     "away": 1552.969237,
     "home": 1390.373724
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.574757,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.423699,
+    "likelier": "CIN",
+    "none": 0.001544,
+    "spread": -7.0,
+    "total": 53.5
    },
    "game_id": "2026_16_CIN_IND",
    "game_type": "REG",
@@ -26603,6 +26720,17 @@
    "elo": {
     "away": 1456.770097,
     "home": 1610.22684
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.349741,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.644416,
+    "likelier": "MIN",
+    "none": 0.005843,
+    "spread": 7.0,
+    "total": 42.5
    },
    "game_id": "2026_16_WAS_MIN",
    "game_type": "REG",
@@ -31591,6 +31719,17 @@
     "away": 1317.35981,
     "home": 1393.683176
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.363632,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.631781,
+    "likelier": "NO",
+    "none": 0.004587,
+    "spread": 6.5,
+    "total": 44.5
+   },
    "game_id": "2026_16_ARI_NO",
    "game_type": "REG",
    "home": "NO",
@@ -36343,6 +36482,17 @@
    "elo": {
     "away": 1530.023185,
     "home": 1555.363782
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.525833,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.468667,
+    "likelier": "CAR",
+    "none": 0.0055,
+    "spread": -3.0,
+    "total": 43.0
    },
    "game_id": "2026_16_CAR_PIT",
    "game_type": "REG",
@@ -41320,6 +41470,17 @@
     "away": 1477.612029,
     "home": 1435.505758
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.425576,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.567418,
+    "likelier": "BAL",
+    "none": 0.007006,
+    "spread": 2.5,
+    "total": 41.0
+   },
    "game_id": "2026_16_CLE_BAL",
    "game_type": "REG",
    "home": "BAL",
@@ -45948,6 +46109,17 @@
    "elo": {
     "away": 1379.102159,
     "home": 1302.862019
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.546275,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.446719,
+    "likelier": "LAC",
+    "none": 0.007006,
+    "spread": -4.0,
+    "total": 41.0
    },
    "game_id": "2026_16_LAC_MIA",
    "game_type": "REG",
@@ -50724,6 +50896,17 @@
    "elo": {
     "away": 1583.635816,
     "home": 1405.684512
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.434104,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.558453,
+    "likelier": "NYJ",
+    "none": 0.007443,
+    "spread": 2.0,
+    "total": 40.5
    },
    "game_id": "2026_16_NE_NYJ",
    "game_type": "REG",
@@ -55855,6 +56038,17 @@
     "away": 1425.781226,
     "home": 1391.917259
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.52628,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.467877,
+    "likelier": "TB",
+    "none": 0.005843,
+    "spread": -3.0,
+    "total": 42.5
+   },
    "game_id": "2026_16_TB_ATL",
    "game_type": "REG",
    "home": "ATL",
@@ -60472,6 +60666,17 @@
    "elo": {
     "away": 1333.389831,
     "home": 1363.473848
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.437135,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.560899,
+    "likelier": "LV",
+    "none": 0.001967,
+    "spread": 2.5,
+    "total": 51.5
    },
    "game_id": "2026_16_TEN_LV",
    "game_type": "REG",
@@ -65561,6 +65766,17 @@
     "away": 1725.063844,
     "home": 1577.911558
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.522391,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.47422,
+    "likelier": "SF",
+    "none": 0.00339,
+    "spread": -3.0,
+    "total": 47.0
+   },
    "game_id": "2026_16_SF_KC",
    "game_type": "REG",
    "home": "KC",
@@ -70392,6 +70608,17 @@
     "away": 1647.219219,
     "home": 1436.997713
    },
+   "first_td": {
+    "arm": "M",
+    "away": 0.530337,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.468376,
+    "likelier": "JAX",
+    "none": 0.001288,
+    "spread": -4.0,
+    "total": 55.0
+   },
    "game_id": "2026_16_JAX_DAL",
    "game_type": "REG",
    "home": "DAL",
@@ -75113,6 +75340,17 @@
    "elo": {
     "away": 1497.556451,
     "home": 1649.033816
+   },
+   "first_td": {
+    "arm": "M",
+    "away": 0.390914,
+    "basis": "the market's spread and total",
+    "fitted_on": "2003-2025",
+    "home": 0.606728,
+    "likelier": "DET",
+    "none": 0.002358,
+    "spread": 5.5,
+    "total": 50.0
    },
    "game_id": "2026_16_NYG_DET",
    "game_type": "REG",
@@ -83115,6 +83353,19 @@
  },
  "total_enabled_at": null,
  "trained_on": 6484,
+ "upset_record": {
+  "market_chance": 0.3482,
+  "mean_chance": 0.3528,
+  "min_chance": 0.3,
+  "min_decimal": 2.5,
+  "picks": 772,
+  "roi": 0.0342,
+  "roi_hi": 0.125,
+  "roi_lo": -0.0575,
+  "scope": "NFL seasons 2016-2025, at nflverse's closing moneyline (one price per side); the filter sees pre-match prices",
+  "sentence": "In 2016-2025, 772 NFL underdogs at +150 or longer that our chances gave 30% or more won 287 (37.2%); we gave them 35.3% on average and the market 34.8%. One unit on each at the closing price returned +3.4% (95% interval -5.7% to +12.5%): no profit or loss shown beyond chance. The market is hard to beat.",
+  "won": 287
+ },
  "value_enabled_at": null,
  "week": 16
 }

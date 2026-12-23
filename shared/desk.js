@@ -578,9 +578,94 @@ const DESK = (() => {
       ${partial}${own}</div>`;
   };
 
+  // G1-20: this season's count right beside the range the logged chances
+  // expected, from an engine's expected_range block (shared/expected_range.py).
+  // The scope, the word's sentence and the caveat are the block's own; with
+  // nothing settled, its reason. Several on one screen (the ticket meters)
+  // pass caveat=false and show expectedRangeCaveat once beneath them; a
+  // ticket "won" where a pick is "right".
+  const expectedRange = (er, caveat = true, verb = "right") => {
+    if (!er || !er.scope) return "";
+    if (!er.settled) return `<div class="er"><p class="mini">Expected range ${esc(er.scope)}: ${esc(er.reason)}.</p></div>`;
+    const n = (x) => Number(x).toLocaleString();
+    return `<div class="er"><p><b>${n(er.right)} of ${n(er.settled)} ${esc(verb)}</b> ${esc(er.scope)}; our chances expected ${n(er.lo)}–${n(er.hi)} (${Math.round(er.level * 100)}% range). ${esc(er.sentence)}</p>
+      ${caveat ? `<p class="mini">${esc(er.caveat)}</p>` : ""}</div>`;
+  };
+  const expectedRangeCaveat = (ers) => {
+    const er = (ers || []).find((x) => x && x.settled && x.caveat);
+    return er ? `<div class="er"><p class="mini">${esc(er.caveat)}</p></div>` : "";
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
+  // The quick view (the owner's): one day, and/or only the high-confidence
+  // picks, across every league or card at once - the high-confidence ones
+  // with the best payout on top. Days are the phone's own calendar days.
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayOf = (iso, now = Date.now()) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const diff = Math.round((dayStart(t) - dayStart(now)) / 86400000);
+    return diff < 0 ? "past" : diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff <= 6 ? "week" : "later";
+  };
+  const QUICK_DAYS = [["all", "All"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "7 days"]];
+  const inDay = (day, iso, now = Date.now()) => {
+    if (day === "all") return true;
+    const k = dayOf(iso, now);
+    return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
+  };
+  const quickGet = (key) => {
+    try {
+      const q = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high, dog: !q.high && !!q.dog };
+    } catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false, dog: false };
+  };
+  const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
+  // counts: {all, today, tomorrow, week, high, dog} - high and dog count within the chosen day.
+  const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
+      <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
+        counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
+      <div class="chips">
+        <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+        <button type="button" class="chip qhigh" data-qdog aria-pressed="${!!q.dog}">Upsets${counts.dog != null ? ` <span class="num">${esc(counts.dog)}</span>` : ""}</button>
+      </div>
+    </div>`;
+  // The owner's upset filter: an underdog the market pays well on (decimal
+  // UPSET.dec or more at the best price on file) that our chance gives at
+  // least UPSET.chance - the draw never. The record each app carries
+  // (upset_record, a registered test) says how such underdogs have done.
+  const UPSET = { dec: 2.5, chance: 0.3 };
+  const upsetRule = (rec) => ({ dec: (rec && rec.min_decimal) || UPSET.dec, chance: (rec && rec.min_chance) || UPSET.chance });
+  const isUpset = (dec, chance, rule = UPSET) => dec != null && chance != null && dec >= rule.dec && chance >= rule.chance;
+  const pctS = (x) => `${Math.round(x * 100)}%`;
+  const americanS = (dec) => dec >= 2 ? `+${Math.round((dec - 1) * 100)}` : `−${Math.round(100 / (dec - 1))}`;
+  const upsetNote = (rec) => {
+    const r = upsetRule(rec);
+    const what = `Upsets: underdogs paying ${americanS(r.dec)} or more (${r.dec.toFixed(1)} decimal) that our chance gives ${pctS(r.chance)} or more, the biggest payout first.`;
+    const how = rec && rec.sentence ? rec.sentence
+      : "How such underdogs have done is not measured yet: a test is being run, and its record will show here; until then read the chances alone.";
+    return `${what} ${how} Most of them still lose: a decent chance is not a likely win, and the market is hard to beat.`;
+  };
+  // A click on the bar: the new choice (kept for this visit), or null.
+  const quickClick = (e, key) => {
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qdog],[data-qclear]");
+    if (!t) return null;
+    const q = quickGet(key);
+    if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
+    else if (t.hasAttribute("data-qhigh")) { q.high = !q.high; if (q.high) q.dog = false; }
+    else if (t.hasAttribute("data-qdog")) { q.dog = !q.dog; if (q.dog) q.high = false; }
+    else { q.day = "all"; q.high = false; q.dog = false; }
+    quickSet(key, q);
+    return q;
+  };
+  const quickOn = (q) => q.day !== "all" || !!q.high || !!q.dog;
+  // Best payout first; an item with no price goes last, in its first order.
+  const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
+    .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
+
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote };
 })();

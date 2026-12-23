@@ -111,6 +111,13 @@ Every game card also carries:
   practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
   It also hands back the share a returning teammate's stand-ins took while he was out
   (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
+  Rushing and receiving also read the player's last game on its own - his snap share, whether
+  he left early or lost his role, and how far his shares moved (`nfl_last_game.py`, shipped by
+  a pre-registered test, B1-09); the touchdown chance reads the same, and for a player new to
+  the league where he was drafted (`nfl_draft_prior.py`, B1-16).
+  The receiving number is then moved to the middle outcome of projections like it, so a
+  team's top receivers go over about half the time (`nfl_median_map.py`, shipped by a
+  pre-registered test, B1-11; the performance report measures it as `median_map`).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 
@@ -158,7 +165,61 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   loss, 2014-2019 worse) and receiving yards (2026 worse), and Questionable teammates counted at
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
-  scored) but not the family's, so nothing changed there.
+  scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
+  game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
+  no test; the chance is unchanged.
+- **The game script's run/pass mix (B1-13)** (`nfl/engine/experiments/script_volume_test.py`,
+  registered and run once on 2026-12-23; family of three). The team's expected designed runs and
+  dropbacks from the spread, total, home field and its own pass habit, times the player's share.
+  None passed: rushing +0.002 yards, receiving -0.0007, passing -0.03 with a wide interval.
+  Implied points and the player's own volume already carry it; nothing shipped.
+- **A change of starting quarterback (B1-15)** (`nfl/engine/experiments/qb_change_test.py`,
+  registered and run once on 2026-12-23; family of three). Who gets the ball when the starter
+  changes: the change by position, the new starter's rating against the passers the player had,
+  and how much the new starter runs. None passed: touchdowns worse (+0.00016), rushing mixed,
+  receiving -0.009 yards with its interval just reaching 0. Nothing shipped.
+- **The opponent's defenders out (A1-13)** (`nfl/engine/experiments/opp_defense_test.py`,
+  registered and run once on 2026-12-23; family of three). How much of the opposing defence's
+  usual playing time is listed Out or Doubtful, backs and front seven apart. All three arms were
+  worse: touchdown log loss +0.00007, rushing +0.003 yards, receiving +0.004 yards. The implied
+  points already carry it; nothing shipped.
+- **Defences that funnel targets to tight ends or backs (B1-14), dropped at its gate**
+  (`nfl/engine/experiments/funnel_gate.py`, `funnel_gate.json`). Reading targets only, a
+  defence's share of targets to tight ends in the first half of a season correlated 0.13 with the
+  second half (backs 0.21) over 2014-2019, under the 0.3 gate. Not sticky enough to model; nothing
+  built.
+- **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
+  (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
+  weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
+  players who took a snap that week, over the 1% gate, so it stopped. The bad rows are 2013-2015's
+  (reserve status with an active code); from 2017 on none snapped. Re-opening it on the reserve
+  codes, or from 2016 on, is the owner's call.
+- **A 50% range beside each yards number (B1-12)** (`nfl/engine/experiments/band_test.py`,
+  registered and run once on 2026-12-23). The range half of past games like his fell in, to be
+  shown only where it was measured to hold half the games in every group of 300 or more. None of
+  receiving, rushing or passing passed (overall 48-52%, but quarterbacks' small rushing numbers
+  held 39-41% and receivers projected 5-10 yards 57%), so no range is shown. The plan warned the
+  rule fails a perfect range by chance 74-97% of the time; some of these misses are larger than
+  that noise.
+- **Where a player was drafted (B1-16)** (`nfl/engine/experiments/draft_prior_test.py`, registered
+  and run once on 2026-12-23; one test). The draft pick and years since the draft, in full at a
+  player's first game and fading as he plays. It passed and shipped into the touchdown chance:
+  log loss -0.0010 over every row, better in 2014-2019, 2020-2025 and 2026, and -0.032 on
+  players' first games. Players with no NFL game still show no chance: their group now measures
+  within the shipping rule, but the bet stands whenever he is active, so his chance of getting an
+  offensive snap has to be measured first.
+- **Air yards and target depth (B1-20)** (`nfl/engine/experiments/air_yards_test.py`, registered
+  and run once on 2026-12-23; family of two). A receiver's share of his team's air yards, how far
+  downfield he is thrown to and what he gains after the catch; the team's and the passer's depth
+  for passing. Neither passed: receiving +0.001 yards (the test could see 0.007), passing +0.03.
+  Nothing shipped.
+- **True medians for the yards numbers (B1-11)** (`nfl/engine/experiments/median_map_test.py`,
+  registered and run once on 2026-12-23). A map fitted on earlier seasons moves each projection to
+  the middle outcome of projections like it, keeping the order of players. Receiving passed and
+  shipped: each team's top three receivers went over 50.3% of the time (51.8-51.9% before) and the
+  average miss fell 0.06 yards. Rushing failed (its 80+ group moved half a point further from
+  50%), and passing failed (no closer to 50%). A check on the games through 2027 can still take
+  the receiving map back.
 - **Last-game snap signals (B1-09)** (`nfl/engine/experiments/last_game_test.py`, registered and
   run once on 2026-12-23; family of three). The player's last game read on its own: his snap share,
   whether it was under half his usual share (an injury exit or a benching), and how far his
@@ -230,6 +291,41 @@ run once) asked whether a team's record in 2016-2020 predicted its record in 202
 totals, winners and the spread, it did not. The card's sentence is built from that result
 file, so the records are shown as history, not as a reason to bet a team. (The test could
 only have seen true team differences of about 5 points of hit rate or more.)
+
+## First touchdown
+
+The owner asked for the likeliest side to score the game's first touchdown. Each game card has
+one row for it: **First TD: KC 58% · LV 41% · no TD 0.6%**, the likelier side first, and under it
+how often the likelier side scored first in past games given a chance like this one.
+
+- **The data.** `nfl/engine/nfl_first_td.py` reads nflverse's play-by-play (the file the coaching
+  rows read) into `nfl/data/first_td.csv.gz`: one row a game with the side that scored the first
+  touchdown (offence, defence or special teams, as the bet is settled), its team and its quarter,
+  or blank when nobody scored one. A game is kept only if it is over and its first touchdown is the
+  first play on which a side's running score rose by six or more; all 7,497 games of 1999 to 2026
+  week 15 checked out. The `sync` mode refreshes it (every season with `full`), and each predict run
+  refreshes this season after the coaching rows (one more ~19 MB download of the same file).
+- **The chance.** From the market's spread and total: each side's expected points, a chance of no
+  touchdown that falls as the total rises (`exp(-k * total)`), and the home side's share of the
+  first touchdown as a logistic curve in log(home points / away points). Fitted on the first
+  touchdowns of 2003 to last season, as the test fitted each season. A game to come uses the run's
+  lines (the books' consensus, else the schedule's posted line); a game under way or over keeps the
+  chance logged before kickoff (`first_td` in the pick log; a pick logged before this row existed
+  gets it from the lines logged with it), and a final one is marked ✓ or ✗ once its play-by-play
+  is on file.
+- **The test** (`experiments/first_td_test.py`, registered and run once on 2026-12-23; result in
+  `first_td_test.json`). Two arms against a constant home share, walk-forward on 5,431 games of
+  2006-2025: the market's lines, and our own model's margin and total (no price). Both passed, in
+  2006-2015 and 2016-2025 alike: log loss 0.71795 for the constant, 0.69952 for the market's lines
+  (interval -0.0253 to -0.0115), 0.70176 for our model's. The market's lines had the lower log loss,
+  so they are what the card shows. Calibration: the likelier side was given 60.4% on average and
+  scored first 59.5% of the time; in the top bins it ran a little high (given 60-65%, it scored
+  first 58.7%; given 65% or more, 67.5% against 70.8% given), which is why the card prints its own
+  bin's record beside the chance rather than the chance alone. 2026 to date (224 games): given
+  58.9%, scored first 58.9%.
+- Every number on the row is read from `week.json` (the game's `first_td` and the week's
+  `first_td` record, built from the result file). This is a chance, not a price: no first-touchdown
+  odds are bought, and nothing here is called a bet.
 
 ## Same-game tickets
 
@@ -340,6 +436,36 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
   version's rule, beside the game's v2 tickets. week.json's `sgp` block is v2's - its history,
   the chosen pair and the whole grid, its live meters and its rule's sentences - with v1's
   history and live meters under `sgp.v1`, labelled retired.
+- **The stake box's fair odds know that same-game legs move together (C1-01).** A ticket's
+  chance on the card is still its legs' chances multiplied together. The stake box's fair odds
+  use a small map per ticket kind that adjusts that product by the pairs the ticket holds
+  (a scorer with the OVER or the UNDER, with his own team's result or the other team's, two
+  scorers): `nfl_sgp_links.py`, fitted on v1's 2014-2019 replay by a pre-registered test
+  (`experiments/sgp_links_test.py`, run once; result in `sgp_links_test.json`) that it passed
+  on 2020-2025 and was not worse on the 2026 live tickets. The map's numbers are read from that
+  file. A ticket whose touchdown leg has no team keeps the product line, with why.
+- **v3's MEDIUM, judged on Stake's own quotes (C1-02).** `nfl_sgp3.py` changes MEDIUM only:
+  its scorer from the pick's team and the OVER unless the UNDER is clearly likelier. It is a
+  shadow: where it differs from v2's MEDIUM, its slip is shown under v2's with a second odds
+  box, logged and graded with the pick, and never counted in v2's meters. A pre-registered
+  test (`experiments/sgp3_medium_test.py`) set its bar once from the 2014-2025 replay
+  (`sgp3_medium_replay.json`); v3 replaces MEDIUM only if, over at least 15 games with both
+  quotes typed before kickoff, the median of Stake's v3 quote over its v2 quote clears that
+  bar. A linked slip lands more often, but Stake's builder may shorten it by more than that.
+- **My quotes (C1-14).** Each quote typed in a stake box stays on the phone with the ticket's
+  kind, est. payout, slip shape, game and when it was typed. The Parlays tab's "My quotes"
+  shows, per kind and per shape, how many and the median of Stake's price over the est.
+  payout (from five quotes); Copy puts them on the clipboard as a backup and as the file the
+  v3 test reads. Nothing is sent anywhere.
+- **When to place the bet (C1-11).** Each logged pick keeps the first prices it was made with
+  (`first.first_prices`), so a pre-registered check (`experiments/price_drift_test.py`) can ask
+  whether the pick's price shortens from the first price seen a day or more before kickoff to
+  the close. It runs once 250 games have both; until then the Parlays tab's "Before staking"
+  says how many are ready, counted from the data.
+- **TD chances blended with the books' price, once tested (C1-05 with B1-01).** If B1-01's
+  test (`experiments/td_price_blend.py`) passes, the tickets rank their touchdown legs on the
+  same blend (`nfl_td_blend.py`), the model's own chance kept beside it; until then nothing
+  changes.
 - Nothing here is called a bet or an edge: the market is hard to beat, and a parlay
   multiplies the margin of every leg.
 
@@ -396,6 +522,9 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
                                   player per team-game for red-zone and goal-to-go carries, targets
                                   and touchdowns; the measurement plan is in its docstring (sync +
                                   loaders)
+    nfl/engine/nfl_first_td.py    which side scored each game's first touchdown, from nflverse
+                                  play-by-play -> nfl/data/first_td.csv.gz, and the chance of each
+                                  side scoring it (shipped by experiments/first_td_test.py)
     nfl/engine/probe_lines.py     A1-02's one-off probe of past opening and closing prices (stopped;
                                   see "What was tried and not shipped")
     nfl/engine/probe_qb.py        F1-14's probe, Weeks 16-17 of 2026: on the dispatcher's runs before
@@ -403,7 +532,7 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
                                   start (names only) -> nfl/data/qb_probe/; its report decides whether
                                   a "QB differs from the projection" flag is wired (90% or more)
     nfl/data/                     snapshots (games, team games, QB games, injuries, approach and
-                                  approach players), odds cache, pick log
+                                  approach players, first touchdowns), odds cache, pick log
     nfl/data/ncaa/                college snapshot: schedule and lines per season, teams, the live week
     nfl/app/                      the phone app (PWA)
     .github/workflows/nfl.yml     runner: predict / sync / backtest / ncaa-sync, on a schedule in season
@@ -432,7 +561,33 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
 
 - **Refitted on every predict run** (`nfl_predict.py`): Elo, rebuilt from the results on file; the winner,
   margin and total models and the blend, walked forward season by season (`nfl_model.walk_forward`: the
-  blend learns from out-of-sample predictions); the touchdown and yards models (`fit_live`).
+  blend learns from out-of-sample predictions); the touchdown and yards models (`fit_live`); the
+  first-touchdown chance (`nfl_first_td.live`, on 2003 to last season, its form fixed by its test).
 - **Never refitted automatically:** the same-game ticket rules and their constants (v2's pair), the
   confidence bands' cut points, the TD-price and credit rules (`nfl_odds.py`), and every feature list.
   Each changes only through a registered test and a pull request.
+
+## Quick view (the owner's)
+
+Above the week: **All · Today · Tomorrow · 7 days** and **High confidence** (`DESK.quickBar`, shared
+by the three apps). High confidence keeps the Strong and Solid tiers, each with its measured record
+(`week.json` tiers), and sorts the games still to play by the picked side's best moneyline on file,
+the biggest payout first, with its book; a game with no price goes last. A bigger payout means the
+market rates the pick less likely, and the note says so.
+
+**Upsets** (the owner's: "high paying underdogs with a decent chance to pull an upset"): beside High
+confidence, the underdogs the market pays +150 or more on (decimal 2.5, the best price on file) that
+our shown chance gives 30% or more - never the draw - the biggest payout first, with ours, the
+market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetRule` hold the bar;
+the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
+sentence shows under the list; until it is on file the list says it is not measured yet. The note
+says most still lose and the market is hard to beat.
+
+The past record (`week.json` `upset_record`, from `nfl_export.upset_record`): the pre-registered
+`engine/experiments/upset_record_test.py` replayed the filter over the 2016-2025 seasons, before the
+app logged anything, with the blend's walk-forward chance and nflverse's **closing** moneyline (one
+price per side; the live filter sees the best pre-match price). It carries the picks, how many won,
+our mean chance and the market's beside the share that won, and the flat 1-unit return with its
+bootstrap 95% interval, and one sentence built from those numbers by `shared/upset_record.py` (never
+typed in the app), ending "The market is hard to beat." It is descriptive: it ships whatever it says.
+Until the result is on file every number is null with a `reason`.

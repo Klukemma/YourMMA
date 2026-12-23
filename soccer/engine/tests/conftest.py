@@ -43,3 +43,19 @@ def _espn_prices_in_tmp(tmp_path, monkeypatch):
     monkeypatch.setattr(soccer_feed, "PRICES", tmp_path / "odds_history")
     # E1-04: and football-data.co.uk's fixture prices the same way.
     monkeypatch.setattr(soccer_data, "PRICES", tmp_path / "odds_history")
+
+
+@pytest.fixture(autouse=True)
+def _espn_goals_in_tmp(tmp_path, monkeypatch):
+    """A test's run never asks ESPN for a match summary, never writes
+    soccer/data/espn_goals, and reads no goal test's result file unless it
+    names one (soccer_goals.attach's results=)."""
+    import espn_goals
+    import soccer_goals
+
+    def no_network(url):
+        raise ConnectionError("no network in the tests")
+    monkeypatch.setattr(espn_goals, "OUT", tmp_path / "espn_goals")
+    monkeypatch.setattr(espn_goals, "get", no_network)
+    monkeypatch.setattr(soccer_goals, "FIRST_GOAL_TEST", tmp_path / "no_first_goal_test.json")
+    monkeypatch.setattr(soccer_goals, "SCORERS_TEST", tmp_path / "no_scorers_test.json")

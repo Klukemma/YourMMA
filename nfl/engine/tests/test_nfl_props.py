@@ -11,6 +11,7 @@ import pytest
 
 import nfl_data as nd
 import nfl_injury_tag as nit
+import nfl_median_map as nmm
 import nfl_returning as nret
 import nfl_features as nf
 import nfl_props as npp
@@ -259,6 +260,15 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
     sub = full[(full["season"] < SEASON) | (full["kickoff"] == kickoff)]
     backtest = pd.concat([npp.walk_forward(sub, start=SEASON, end=SEASON, kinds=(npp.MODEL[s],), stats=(s,))[[s]]
                           for s in npp.YARDS], axis=1)
+    # The median map (B1-11): the backtest's, fitted on its own earlier
+    # walk-forward, is the one the live projection reads.
+    past = full[full["season"] < SEASON]
+    for s in nmm.MAPPED:
+        col = f"{s}_{npp.MODEL[s]}"
+        bmap = nmm.fit_for(past, npp.walk_forward(past, start=nmm.FROM, kinds=(npp.MODEL[s],), stats=(s,))[col],
+                           s, SEASON)
+        assert bmap.points() == live.maps[s].points()
+        backtest[s] = bmap.predict(backtest[s].to_numpy(float))
     # Who else is out, read live as nfl_predict reads it: nfl_td's state with
     # the same games still to play, and the week's injury report.
     injuries = nd.load_injuries()

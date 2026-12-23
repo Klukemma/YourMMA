@@ -1,0 +1,341 @@
+{
+ "generated": "2026-12-23T11:30:02Z",
+ "z": 1.959964,
+ "fit_tickets": 5475,
+ "coefficients": {
+  "small": {
+   "a": -5.72953545947847,
+   "b": 0.8439003190579469,
+   "n_over": 0.0,
+   "n_under": 0.0,
+   "n_own": 5.77194537517521,
+   "n_other": 5.129785860217338,
+   "n_tdtd": 0.0
+  },
+  "medium": {
+   "a": -7.163188688751867,
+   "b": 1.1688469421454606,
+   "n_over": 1.974167162113762,
+   "n_under": 1.6293601549386434,
+   "n_own": 5.596899973588068,
+   "n_other": 5.44946758575207,
+   "n_tdtd": -3.5923439791461074
+  },
+  "large": {
+   "a": -10.951135493439294,
+   "b": 0.8956239200338862,
+   "n_over": 0.1406784240413874,
+   "n_under": -0.1410951211133862,
+   "n_own": 5.53993709130169,
+   "n_other": 5.109164475901027,
+   "n_tdtd": -0.00020834859759420211
+  },
+  "rookie": {
+   "a": -6.004218766512153,
+   "b": 0.9709428939410222,
+   "n_over": 0.0,
+   "n_under": 0.0,
+   "n_own": 6.1815908090569325,
+   "n_other": 0.0,
+   "n_tdtd": 0.0
+  }
+ },
+ "bins": {
+  "small": {
+   "rates": [
+    null,
+    null,
+    null,
+    0.2,
+    0.15294117647058825,
+    0.2222222222222222,
+    0.2953929539295393,
+    0.3646833013435701,
+    0.42857142857142855,
+    0.5375,
+    0.4444444444444444,
+    0.6363636363636364
+   ],
+   "kind_rate": 0.32397003745318353
+  },
+  "medium": {
+   "rates": [
+    null,
+    null,
+    0.06206896551724138,
+    0.11298701298701298,
+    0.1845102505694761,
+    0.23783783783783785,
+    0.3023255813953488,
+    0.15,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kind_rate": 0.14794007490636704
+  },
+  "large": {
+   "rates": [
+    0.029940119760479042,
+    0.036574487065120426,
+    0.07534246575342465,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kind_rate": 0.03872579637726421
+  },
+  "rookie": {
+   "rates": [
+    0.0,
+    0.0,
+    0.10185185185185185,
+    0.16463414634146342,
+    0.20348837209302326,
+    0.2692307692307692,
+    0.2542372881355932,
+    0.36,
+    0.6666666666666666,
+    null,
+    1.0,
+    null
+   ],
+   "kind_rate": 0.20149253731343283
+  }
+ },
+ "test": {
+  "tickets": 7354,
+  "games": 1693,
+  "hit_rate": 0.19744356812618982,
+  "log_loss": {
+   "PROD": 0.43200524741985663,
+   "BIN": 0.43395177666803436,
+   "LINKS": 0.42772964469447994
+  },
+  "mean_chance": {
+   "PROD": 0.18291709918058582,
+   "BIN": 0.1890797749992664,
+   "LINKS": 0.19204483744274795
+  },
+  "links_minus_prod": {
+   "diff": -0.004275602725376633,
+   "se": 0.0012126818571394833,
+   "lo": -0.0066524155088231625,
+   "hi": -0.0018987899419301026
+  },
+  "links_minus_bin": {
+   "diff": -0.00622213197355439,
+   "se": 0.0017342835483587487,
+   "lo": -0.009621265294129797,
+   "hi": -0.002822998652978984
+  },
+  "by_kind": {
+   "small": {
+    "tickets": 2192,
+    "PROD": 0.6369754556785191,
+    "BIN": 0.6399552263073702,
+    "LINKS": 0.632353289997982
+   },
+   "medium": {
+    "tickets": 2192,
+    "PROD": 0.45550117857005634,
+    "BIN": 0.45972741882397106,
+    "LINKS": 0.4521038083042486
+   },
+   "large": {
+    "tickets": 2141,
+    "PROD": 0.17626694907973542,
+    "BIN": 0.17441251657593768,
+    "LINKS": 0.1712169955037218
+   },
+   "rookie": {
+    "tickets": 829,
+    "PROD": 0.48838391950908877,
+    "BIN": 0.4913869837150082,
+    "LINKS": 0.48470236457327787
+   }
+  }
+ },
+ "test_by_replay": {
+  "v1": {
+   "tickets": 5793,
+   "games": 1693,
+   "hit_rate": 0.18470567926808218,
+   "log_loss": {
+    "PROD": 0.42199587683782236,
+    "BIN": 0.4231403182976285,
+    "LINKS": 0.4173499460836121
+   },
+   "mean_chance": {
+    "PROD": 0.1719194857110441,
+    "BIN": 0.1789252536535886,
+    "LINKS": 0.17880230760697766
+   },
+   "links_minus_prod": {
+    "diff": -0.004645930754210362,
+    "se": 0.0012437652689911711,
+    "lo": -0.007083665905883374,
+    "hi": -0.0022081956025373503
+   },
+   "links_minus_bin": {
+    "diff": -0.005790372214016477,
+    "se": 0.0016627416502692411,
+    "lo": -0.00904928598984478,
+    "hi": -0.0025314584381881736
+   },
+   "by_kind": {
+    "small": {
+     "tickets": 1693,
+     "PROD": 0.6229191802886267,
+     "BIN": 0.6249092114922832,
+     "LINKS": 0.6181978406896109
+    },
+    "medium": {
+     "tickets": 1693,
+     "PROD": 0.43787051658770665,
+     "BIN": 0.4413639122530447,
+     "LINKS": 0.4347985880121295
+    },
+    "large": {
+     "tickets": 1693,
+     "PROD": 0.18470959524486008,
+     "BIN": 0.1818775294342219,
+     "LINKS": 0.1779610034014215
+    },
+    "rookie": {
+     "tickets": 714,
+     "PROD": 0.4705767688519951,
+     "BIN": 0.4735753614358322,
+     "LINKS": 0.4673631724253659
+    }
+   }
+  },
+  "v2": {
+   "tickets": 1561,
+   "games": 499,
+   "hit_rate": 0.2447149263292761,
+   "log_loss": {
+    "PROD": 0.4691508488175018,
+    "BIN": 0.47407399213232715,
+    "LINKS": 0.4662495640107886
+   },
+   "mean_chance": {
+    "PROD": 0.22373015160150522,
+    "BIN": 0.22676404287595509,
+    "LINKS": 0.2411889600171344
+   },
+   "links_minus_prod": {
+    "diff": -0.00290128480671309,
+    "se": 0.0021969980252934604,
+    "lo": -0.007207321844359362,
+    "hi": 0.0014047522309331819
+   },
+   "links_minus_bin": {
+    "diff": -0.007824428121538466,
+    "se": 0.003200445201117158,
+    "lo": -0.014097185499700855,
+    "hi": -0.0015516707433760766
+   },
+   "by_kind": {
+    "small": {
+     "tickets": 499,
+     "PROD": 0.684665384005348,
+     "BIN": 0.6910031282751908,
+     "LINKS": 0.6803796941644598
+    },
+    "medium": {
+     "tickets": 499,
+     "PROD": 0.5153182341534591,
+     "BIN": 0.5220308589533865,
+     "LINKS": 0.5108167100167893
+    },
+    "large": {
+     "tickets": 448,
+     "PROD": 0.14436203846019063,
+     "BIN": 0.14620209968068051,
+     "LINKS": 0.14573126922960206
+    },
+    "rookie": {
+     "tickets": 115,
+     "PROD": 0.598943098371392,
+     "BIN": 0.6019739255178926,
+     "LINKS": 0.592356131474227
+    }
+   }
+  }
+ },
+ "live": {
+  "tickets": 107,
+  "games": 35,
+  "hit_rate": 0.2803738317757009,
+  "log_loss": {
+   "PROD": 0.49364476173078087,
+   "BIN": 0.5008028652068341,
+   "LINKS": 0.49236927024630256
+  },
+  "mean_chance": {
+   "PROD": 0.23836748598130839,
+   "BIN": 0.24897557818062618,
+   "LINKS": 0.25161552893217093
+  },
+  "links_minus_prod": {
+   "diff": -0.001275491484478302,
+   "se": 0.008700249615567649,
+   "lo": -0.018327667522004733,
+   "hi": 0.01577668455304813
+  },
+  "links_minus_bin": {
+   "diff": -0.008433594960531615,
+   "se": 0.012102076079952699,
+   "lo": -0.032153228402500025,
+   "hi": 0.015286038481436795
+  },
+  "by_kind": {
+   "small": {
+    "tickets": 38,
+    "PROD": 0.6649160375188132,
+    "BIN": 0.6914590252419066,
+    "LINKS": 0.6667718979901575
+   },
+   "medium": {
+    "tickets": 38,
+    "PROD": 0.5400337924003403,
+    "BIN": 0.5256483069701346,
+    "LINKS": 0.5237682539710962
+   },
+   "large": {
+    "tickets": 20,
+    "PROD": 0.17625644592915177,
+    "BIN": 0.17597479348107337,
+    "LINKS": 0.1825206494568607
+   },
+   "rookie": {
+    "tickets": 11,
+    "PROD": 0.3187970045166074,
+    "BIN": 0.34693928031383736,
+    "LINKS": 0.34477937751722904
+   }
+  }
+ },
+ "verdict": {
+  "ships": true,
+  "test_clears_both": true,
+  "live_not_worse": true
+ },
+ "plan_sha256": "e67599555a84568cc821bac963960d0a6239b6f2d3138455b9300b41a7069d95",
+ "plan_registered_at": "2026-12-23T11:29:41Z",
+ "inputs": {
+  "v1_replay": "36688d7f198e6c4b4565c15a4f946275cb3f095e10ef5f8c4d3ec8140e23b883",
+  "v2_replay": "e582856e10edeb34d1541ceea16610873e77931fd250d95b2118fef8e5f79688",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "prediction_history": "ac09d310b85471aa907d1c6a72a7baaf204fc8f3056054447c11d16fea9839bb"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file fitted anything\nor scored any arm.\n\n  The question. A ticket's chance on the phone is the product of its legs'\n  chances, as if they were unrelated, and the stake box turns it into \"Fair\n  odds at the product chance\" - the number Stake's quote is set against.\n  Legs in one game are linked: a scorer and the OVER land together more\n  often than the product says, a scorer and the UNDER less. A small map\n  per ticket kind that adjusts the product by which leg pairs the ticket\n  holds, leaving every leg's own chance as it is, would make that line\n  honest.\n\n  What was seen before. The approved spec's recount on the v2 replay\n  (MEDIUM with a pick's-team TD and the OVER hit 24.0% against a product of\n  18.4%, n 513; with the UNDER 18.8% against 18.7%, n 356; with the other\n  team's TD about 9%) and the per-kind chance bins the app shows (the v1 and\n  v2 replays' kindRecord lines). Those cover 2014-2025, so the 2020-2025\n  scoring below is not free of prior exposure; 2026's live tickets are.\n\n  The tickets. Built and decided (won or lost) tickets of the four kinds\n  (small, medium, large, rookie):\n    FIT    nfl/data/sgp_backtest_tickets.csv.gz (v1's replay), seasons\n           2014-2019;\n    TEST   v1's replay AND nfl/data/sgp2_backtest_tickets.csv.gz (v2's\n           replay), seasons 2020-2025, pooled;\n    LIVE   every ticket logged before kickoff and graded in nfl/data/\n           prediction_history.json (sgp-v1 and sgp-v2), season 2026.\n  A ticket's legs come from its keys (TD:<player>, WIN:<team>,\n  SPREAD:<team>, TOTAL:OVER|UNDER); a TD leg's team is the player's team\n  in that game's box score (nfl/data/player_games.csv.gz; live, the leg's\n  own team); a TD leg with no box-score row has no team and counts in no\n  team pair.\n\n  The pair counts. n_OVER = (TD legs) if the ticket holds the OVER, else 0;\n  n_UNDER likewise; n_OWN = TD legs on the team of the ticket's result leg\n  (WIN or SPREAD); n_OTHER = TD legs on the other team (both 0 with no\n  result leg); n_TDTD = (TD legs choose 2).\n\n  The arms. Every chance is clipped to [0.001, 0.999] before scoring.\n    PROD   the ticket's product chance (`chance`), as shown today.\n    BIN    the hit rate of FIT's tickets of the same kind in the same\n           product bin (v2's app edges: 0, .025, .05, .10, .15, .20, .25,\n           .30, .40, .45, .50, .60, 1), or the kind's FIT hit rate for a bin\n           FIT does not reach: the bin line, made out of sample.\n    LINKS  per kind, logit p = a + b logit(PROD) + c_OVER n_OVER + c_UNDER\n           n_UNDER + c_OWN n_OWN + c_OTHER n_OTHER + c_TDTD n_TDTD, fitted\n           once on FIT by logistic regression with an L2 penalty of 1e-4 on\n           every coefficient but a (there only so a count that never varies\n           in a kind is identified; it moves no prediction measurably).\n  The measure: mean log loss per ticket; differences paired ticket by\n  ticket, standard errors clustered by game.\n\n  The rule. LINKS SHIPS - the stake box's \"Fair odds at the product chance\"\n  becomes \"est. chance with same-game links\" and its fair odds - only if\n    (a) on TEST, LINKS minus PROD and LINKS minus BIN each have a 95%\n        interval (mean +/- 1.959964 SE) wholly below zero, and\n    (b) on LIVE, LINKS's mean log loss is not above PROD's nor above BIN's\n        (point estimates: about a hundred tickets).\n  Otherwise the line stays as it is and the result is written down. The\n  ticket's own product chance stays on the card either way.\n\n  Reported, never gating: each arm's log loss by kind on TEST and LIVE;\n  the fitted coefficients; the mean chance against the hit rate per arm\n  and kind; TEST split into v1's and v2's replays.\n\n  Smallest detectable effect (G1-03, from --dry-run, which fits nothing and\n  uses no outcome beyond keeping the decided tickets: power_check.predicted_se of a proxy arm built from the\n  spec's own lifts - the product times 1.21 per TD x OVER pair and 0.80 per\n  TD x UNDER pair - against PROD on TEST's tickets, the product as the\n  outcome chance, clustered by game; 80% power at 1.959964):\n    LINKS vs PROD   0.00209 log loss a ticket (predicted SE 0.00075,\n                    7,354 tickets, 1,693 games)\n  BIN moves chances by about as much, so its line is of the same size. The\n  kind \"NFL ticket chance log loss\" has no past effects in\n  scripts/registered/registry.json: no yardstick. A fail smaller than that\n  is not evidence that the links do not matter.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into sgp_links_test_plan.sha256 at registration,\n  and main() refuses to run if either has moved.\n\n"
+}

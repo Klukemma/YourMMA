@@ -161,6 +161,29 @@ def test_sync_mode_refreshes_the_coaching_approach_with_the_full_flag():
     assert "nap.sync(log=log)" in predict.split("def run(")[1].split("games = nd.load_games()")[0]
 
 
+
+def test_sync_mode_and_each_predict_run_refresh_the_first_touchdowns():
+    """Which side scored each game's first touchdown (nfl_first_td.py) rides
+    the sync mode after the approach rows, every season with full=true, and
+    a failure warns; the predict mode refreshes this season inside
+    nfl_predict.run, logs each game's chance before kickoff and puts the
+    test's record in week.json."""
+    text = (WF / "nfl.yml").read_text()
+    run = text.split("- name: Run")[1].split("- name:")[0]
+    step = run.split('if [ "$MODE" = "sync" ]; then')[1].split("elif")[0]
+    approach = step.index("python nfl/engine/nfl_approach.py")
+    first = step.index("python nfl/engine/nfl_first_td.py ${{ inputs.full && '--full' || '' }}")
+    assert approach < first
+    assert '|| echo "::warning::' in step[first:] and "tee -a nfl.log" in step[first:]
+    for mode in ("sync-injuries", "sync-props-data"):
+        assert "nfl_first_td" not in run.split(f'"$MODE" = "{mode}"')[1].split("elif")[0]
+    predict = (Path(__file__).resolve().parents[1] / "nfl_predict.py").read_text()
+    body = predict.split("def run(")[1]
+    assert "nftd.sync(log=log)" in body.split("games = nd.load_games()")[0]
+    assert '"first_td": nftd.record()' in body
+    fields = predict.split("def log_pick(")[1].split("out = {k: game.get(k) for k in fields}")[0]
+    assert '"first_td"' in fields
+
 def test_the_ticket_history_is_replayed_when_stale_before_each_predict_run():
     """The same-game tickets' backtest (~30 s) runs in the predict mode only
     when a final game's box score is not in it yet, before nfl_predict.py

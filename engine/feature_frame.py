@@ -1715,7 +1715,15 @@ def _build(ufc, pending, centres):
 
     # The winner model gets neither the cage-control columns nor the finish rates.
     # The method, finish and round models get everything.
-    feature_cols_winner = SPEC_FEATURES + bespoke_features
+    #
+    # D1-16: nor the two columns read off the hand-typed 5 x 5 style table.
+    # Removing them did no harm to the winner model, alone or in the blend
+    # (experiments/hand_typed_test.json); the method models keep them, where
+    # they were not measured. prime_wc_diff stays: its removal could not be
+    # shown harmless.
+    WINNER_REMOVED = ('archetype_matchup', 'archetype_clash')
+    feature_cols_winner = [c for c in SPEC_FEATURES + bespoke_features
+                           if c not in WINNER_REMOVED]
     print(f"    Total features: {len(feature_cols)} "
           f"({len(SPEC_FEATURES)} declared + {len(bespoke_features)} bespoke "
           f"+ {len(CAGE_CONTROL_FEATURES)} cage control "

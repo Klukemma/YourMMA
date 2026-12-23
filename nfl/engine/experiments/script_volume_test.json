@@ -1,0 +1,303 @@
+{
+ "generated": "2026-12-23T11:35:54Z",
+ "cut": "2026-12-23 00:00:00+00:00",
+ "z": 2.394,
+ "checks": {
+  "rush_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  },
+  "rec_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  },
+  "pass_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  }
+ },
+ "coverage": {
+  "rows": 84728,
+  "missing_volume": 0
+ },
+ "R": {
+  "pooled": {
+   "rows": 25390,
+   "games": 3519,
+   "diff": 0.0023204372543274986,
+   "se": 0.0020491152398197593,
+   "se_game": 0.0019886089012800994
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 11333,
+    "games": 1602,
+    "diff": 0.0036232014390649753,
+    "se": 0.0036513732919856504,
+    "se_game": 0.0035089397209063203
+   },
+   "2020-2025": {
+    "rows": 12502,
+    "games": 1693,
+    "diff": 0.0008329197587822528,
+    "se": 0.0023969102424277575,
+    "se_game": 0.002373935460383941
+   },
+   "2026": {
+    "rows": 1555,
+    "games": 224,
+    "diff": 0.004785207173090741,
+    "se": 0.006319773835187631,
+    "se_game": 0.006035471820876486
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.007081166963992056,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": 0.0031857449794165183,
+   "2015": 0.0088756876750216,
+   "2016": 0.00881639198716183,
+   "2017": -0.003302314094275301,
+   "2018": 0.007998514579085902,
+   "2019": -0.004085825519428033,
+   "2020": 0.002268742165560577,
+   "2021": -0.0026443529680978094,
+   "2022": 0.010821785495590748,
+   "2023": -0.006603939688773229,
+   "2024": 0.0018500013341964086,
+   "2025": -0.0007018028428422046,
+   "2026": 0.004785207173090741
+  },
+  "by_position": {
+   "QB": {
+    "rows": 7687,
+    "games": 3507,
+    "diff": -0.007814656402926515,
+    "se": 0.001687939830960657,
+    "se_game": 0.0016616158286352851
+   },
+   "RB": {
+    "rows": 16784,
+    "games": 3519,
+    "diff": 0.006662875179995046,
+    "se": 0.0029954608272873074,
+    "se_game": 0.002892377368294265
+   },
+   "WR": {
+    "rows": 919,
+    "games": 843,
+    "diff": 0.007788322780886256,
+    "se": 0.003396356381656611,
+    "se_game": 0.003408640072535876
+   }
+  },
+  "spread_7_plus": {
+   "rows": 7354,
+   "games": 1004,
+   "diff": 0.004544634298184639,
+   "se": 0.003634979347813896,
+   "se_game": 0.0036417725381496725
+  },
+  "mae": {
+   "base": 17.399344498561973,
+   "candidate": 17.401664935816303
+  },
+  "over": {
+   "base": 0.5039779440724694,
+   "candidate": 0.5040961008270973
+  },
+  "scored": true
+ },
+ "C": {
+  "pooled": {
+   "rows": 53463,
+   "games": 3519,
+   "diff": -0.0006512959490735553,
+   "se": 0.0011427098220326724,
+   "se_game": 0.001170545693299826
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 24305,
+    "games": 1602,
+    "diff": 0.0005436905255761672,
+    "se": 0.0007008859965631262,
+    "se_game": 0.0006830591153670082
+   },
+   "2020-2025": {
+    "rows": 25837,
+    "games": 1693,
+    "diff": -0.0027720536813507545,
+    "se": 0.00212040732781182,
+    "se_game": 0.0021684502278052488
+   },
+   "2026": {
+    "rows": 3321,
+    "games": 224,
+    "diff": 0.007102353934240051,
+    "se": 0.0063203353285928516,
+    "se_game": 0.006747778697011703
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.002150990440686228,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": 0.0013027537845883132,
+   "2015": -0.00032620853151243306,
+   "2016": 0.0004251966371979366,
+   "2017": 0.00025530592843148056,
+   "2018": -7.828758236605294e-05,
+   "2019": 0.001712813147789126,
+   "2020": -0.0018701583763068264,
+   "2021": -0.00602898721926391,
+   "2022": -0.0034251978702339396,
+   "2023": -0.0010318133988065654,
+   "2024": 0.0015903957348145708,
+   "2025": -0.00585022389444997,
+   "2026": 0.007102353934240051
+  },
+  "by_position": {
+   "RB": {
+    "rows": 13345,
+    "games": 3516,
+    "diff": 0.0011017491030103474,
+    "se": 0.001106331755499136,
+    "se_game": 0.0010902031280922637
+   },
+   "WR": {
+    "rows": 27372,
+    "games": 3519,
+    "diff": -0.0034847107385716845,
+    "se": 0.001827532449052267,
+    "se_game": 0.0018443488418466733
+   },
+   "TE": {
+    "rows": 12746,
+    "games": 3517,
+    "diff": 0.003598024888685986,
+    "se": 0.0024954009417748977,
+    "se_game": 0.002610780317496683
+   }
+  },
+  "spread_7_plus": {
+   "rows": 15222,
+   "games": 1004,
+   "diff": -0.0012365183110648011,
+   "se": 0.002202200197700666,
+   "se_game": 0.0023273284592769217
+  },
+  "mae": {
+   "base": 18.826864624033057,
+   "candidate": 18.826213328083984
+  },
+  "over": {
+   "base": 0.4967547649776481,
+   "candidate": 0.4975964685857509
+  },
+  "scored": true
+ },
+ "P": {
+  "pooled": {
+   "rows": 7038,
+   "games": 3519,
+   "diff": -0.02582596133558564,
+   "se": 0.06071499755724671,
+   "se_game": 0.060576044457057596
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 3204,
+    "games": 1602,
+    "diff": 0.09113537110997022,
+    "se": 0.10694948572474317,
+    "se_game": 0.10712253580756881
+   },
+   "2020-2025": {
+    "rows": 3386,
+    "games": 1693,
+    "diff": -0.1369953915123574,
+    "se": 0.07009245999126129,
+    "se_game": 0.06977031015871027
+   },
+   "2026": {
+    "rows": 448,
+    "games": 224,
+    "diff": -0.02208582423070141,
+    "se": 0.20951153629832664,
+    "se_game": 0.20051505872227904
+   }
+  },
+  "rule": {
+   "pooled_upper": 0.11919308909461025,
+   "a": false,
+   "b": false,
+   "pass": false
+  },
+  "by_season": {
+   "2014": 0.5395593581562184,
+   "2015": -0.008427617397009037,
+   "2016": 0.43496366542709086,
+   "2017": -0.10124088447004193,
+   "2018": -0.1714298184905682,
+   "2019": -0.14661247656586857,
+   "2020": -0.3062541123237176,
+   "2021": 0.18247239833789058,
+   "2022": -0.3047200705703189,
+   "2023": -0.1717816129123741,
+   "2024": -0.1763917205010076,
+   "2025": -0.05538798272580885,
+   "2026": -0.02208582423070141
+  },
+  "by_position": {
+   "QB": {
+    "rows": 7038,
+    "games": 3519,
+    "diff": -0.02582596133558564,
+    "se": 0.06071499755724671,
+    "se_game": 0.060576044457057596
+   }
+  },
+  "spread_7_plus": {
+   "rows": 2008,
+   "games": 1004,
+   "diff": 0.013369313476402342,
+   "se": 0.11333037862005199,
+   "se_game": 0.11648533496938981
+  },
+  "mae": {
+   "base": 56.35550156388009,
+   "candidate": 56.329675602544505
+  },
+  "over": {
+   "base": 0.49445865302642794,
+   "candidate": 0.4934640522875817
+  },
+  "scored": true
+ },
+ "verdict": {
+  "ship": [],
+  "not_scored": []
+ },
+ "seconds": 23.8,
+ "plan_sha256": "663b0ca4968b387460f53309fe07e7ea8d613ecd86f2912278d18ba9f119c4a0",
+ "plan_registered_at": "2026-12-23T11:35:35Z",
+ "inputs": {
+  "games": "f2d1ba836e6da1db3a0ddef3b6b961a318d81413881102e699030e30fd2bf1e5",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "415f0981330c9e16b6d09a20c46502b5c2a6d7a61ba5197c5bebe6ed758f8466",
+  "injuries": "902e78fc0148460c6615e109c50eddae9ed58ef29059e58b6e22056e1e874582",
+  "approach": "41cef71d215b861dc5c8e5c2230ecc049b40e341a3d816f723d62229252297d8",
+  "approach_players": "256a6f0894a1797fe30255de8383e4ef445ac1231c1d0e4ecb87d9c27bcdc136",
+  "props_design": "aa9588c250e414f7a44c931b7d6dc5c0823ddd49fd7a57668ef3014d5eb38544"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file computed any\nerror of a model that reads these features.\n\n  The question. The yards models multiply a player's shares only by his\n  team's implied points, which mixes \"a high-scoring game\" with \"a game\n  his team will lead\". Favourites run more and underdogs throw more. Does\n  the team's expected run/pass mix, from the lines and its own habit,\n  times the player's share, help?\n\n  What was seen before. Nothing measured here. Nothing below was tuned:\n  the weights are nfl_td's (0.25 per game, 0.5 kept into a new season).\n  The opponent's tendencies and pace, which failed before, are left out.\n  Before registering, stage 1 alone was checked on volumes (no yards):\n  over 2014-2026 its expected runs correlate 0.25 with the game's designed\n  runs, its expected dropbacks 0.23 with the dropbacks.\n\n  Stage 1, the team's expected volume, walk-forward by season S: two\n  least-squares lines fitted on every team-game of 2006 to S - 1\n  (nfl_approach's approach.csv.gz; regular season and playoffs):\n    designed runs (rush_plays) and dropbacks (pass_plays), each on\n      margin = implied - opp_implied, total = implied + opp_implied, home,\n      and proe, the team's shrunk weighted neutral-situation pass rate over\n      expected (neutral_proe) before the game,\n  with implied and opp_implied nfl_td.implied_points of the closing total\n  and spread (its default where a line is missing), exactly as nfl_props'\n  rows carry them. proe = sum(0.75^k x neutral_proe) / (sum(0.75^k) + 2)\n  over the team's earlier games with a neutral_proe, k games back, every\n  weight x 0.5 at a new season (2 pseudo-games at 0: the shrinkage).\n  The season S lines give E[runs] and E[dropbacks] for every team-game of\n  season S, read from the row's own margin, total, home and proe.\n\n  Stage 2, the features (square roots, as nfl_props gives the ridge\n  x_rush and x_rec, because its target is on that scale):\n    rt_x_rush_vol = sqrt(ew_carry_share x E[runs])       rushing rows\n    rt_x_rec_vol  = sqrt(ew_target_share x E[dropbacks]) receiving rows\n    rt_pass_vol   = sqrt(E[dropbacks])                   passing rows (QB)\n\n  The candidates, a family of three (props_design.py, the vacated design),\n  each against the shipped model refitted (it must equal nfl_props'\n  walk-forward on every row to 1e-6, or nothing is scored):\n    R  rushing    nfl_props.ridge_columns(\"rush\") + rt_x_rush_vol\n    C  receiving  nfl_props.ridge_columns(\"rec\")  + rt_x_rec_vol\n    P  passing    nfl_props.ridge_columns(\"pass\") + rt_pass_vol\n  (on top of what is shipped at registration.)\n\n  The rows. Seasons 2014-2026, labelled, kickoff before 2026-12-23T00:00Z,\n  the rows nfl_props measures each stat on. The input files and\n  props_design.py are hashed into script_volume_test_plan.sha256 at\n  registration and main() refuses to run if any has moved.\n\n  The rule: a candidate passes only if BOTH\n    (a) pooled 2014-2026: mean + z x SE(game) < 0, z = 2.3940, the\n        two-sided 1 - 0.05/3 normal quantile (the family of three);\n    (b) the mean is <= 0 in each of 2014-2019, 2020-2025 and 2026 alone.\n  Each candidate that passes ships into its own model in a separate change.\n  This test changes nothing live.\n\n  Secondary, reported and never a reason to ship: each season, by\n  position; the rows whose game had a spread of 7 or more either way\n  (|margin| >= 7).\n\n  Smallest detectable effect (G1-03: from --dry-run, props_design's\n  predictors, which read no judged outcome; 80% power at z = 2.3940):\n    R  0.0066 yards (predicted SE 0.0021, 25390 rows in 3519 games); the\n       typical past effect of this kind is 0.02469: this test can see it.\n    C  0.0037 yards (predicted SE 0.0011, 53463 rows in 3519 games); the\n       typical past effect of this kind is 0.01002: this test can see it.\n    P  0.1945 yards (predicted SE 0.0601, 7038 rows in 3519 games); no\n       yardstick for 'NFL passing yards MAE' (fewer than 3 past effects).\n    The yards figures assume the null (outcomes centred on the baseline,\n    2013's residuals drawn by fifth of the projection). Passing has no\n    yardstick yet (fewer than three past effects of its kind); its arm\n    is reported as measured.\n\n  One run. The result file is never overwritten.\n\n"
+}

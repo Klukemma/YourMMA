@@ -592,11 +592,96 @@ const DESK = (() => {
       ${partial}${own}</div>`;
   };
 
+  // G1-20: this season's count right beside the range the logged chances
+  // expected, from an engine's expected_range block (shared/expected_range.py).
+  // The scope, the word's sentence and the caveat are the block's own; with
+  // nothing settled, its reason. Several on one screen (the ticket meters)
+  // pass caveat=false and show expectedRangeCaveat once beneath them; a
+  // ticket "won" where a pick is "right".
+  const expectedRange = (er, caveat = true, verb = "right") => {
+    if (!er || !er.scope) return "";
+    if (!er.settled) return `<div class="er"><p class="mini">Expected range ${esc(er.scope)}: ${esc(er.reason)}.</p></div>`;
+    const n = (x) => Number(x).toLocaleString();
+    return `<div class="er"><p><b>${n(er.right)} of ${n(er.settled)} ${esc(verb)}</b> ${esc(er.scope)}; our chances expected ${n(er.lo)}–${n(er.hi)} (${Math.round(er.level * 100)}% range). ${esc(er.sentence)}</p>
+      ${caveat ? `<p class="mini">${esc(er.caveat)}</p>` : ""}</div>`;
+  };
+  const expectedRangeCaveat = (ers) => {
+    const er = (ers || []).find((x) => x && x.settled && x.caveat);
+    return er ? `<div class="er"><p class="mini">${esc(er.caveat)}</p></div>` : "";
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
+  // The quick view (the owner's): one day, and/or only the high-confidence
+  // picks, across every league or card at once - the high-confidence ones
+  // with the best payout on top. Days are the phone's own calendar days.
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayOf = (iso, now = Date.now()) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const diff = Math.round((dayStart(t) - dayStart(now)) / 86400000);
+    return diff < 0 ? "past" : diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff <= 6 ? "week" : "later";
+  };
+  const QUICK_DAYS = [["all", "All"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "7 days"]];
+  const inDay = (day, iso, now = Date.now()) => {
+    if (day === "all") return true;
+    const k = dayOf(iso, now);
+    return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
+  };
+  const quickGet = (key) => {
+    try {
+      const q = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high, dog: !q.high && !!q.dog };
+    } catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false, dog: false };
+  };
+  const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
+  // counts: {all, today, tomorrow, week, high, dog} - high and dog count within the chosen day.
+  const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
+      <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
+        counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
+      <div class="chips">
+        <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+        <button type="button" class="chip qhigh" data-qdog aria-pressed="${!!q.dog}">Upsets${counts.dog != null ? ` <span class="num">${esc(counts.dog)}</span>` : ""}</button>
+      </div>
+    </div>`;
+  // The owner's upset filter: an underdog the market pays well on (decimal
+  // UPSET.dec or more at the best price on file) that our chance gives at
+  // least UPSET.chance - the draw never. The record each app carries
+  // (upset_record, a registered test) says how such underdogs have done.
+  const UPSET = { dec: 2.5, chance: 0.3 };
+  const upsetRule = (rec) => ({ dec: (rec && rec.min_decimal) || UPSET.dec, chance: (rec && rec.min_chance) || UPSET.chance });
+  const isUpset = (dec, chance, rule = UPSET) => dec != null && chance != null && dec >= rule.dec && chance >= rule.chance;
+  const pctS = (x) => `${Math.round(x * 100)}%`;
+  const americanS = (dec) => dec >= 2 ? `+${Math.round((dec - 1) * 100)}` : `−${Math.round(100 / (dec - 1))}`;
+  const upsetNote = (rec) => {
+    const r = upsetRule(rec);
+    const what = `Upsets: underdogs paying ${americanS(r.dec)} or more (${r.dec.toFixed(1)} decimal) that our chance gives ${pctS(r.chance)} or more, the biggest payout first.`;
+    const how = rec && rec.sentence ? rec.sentence
+      : "How such underdogs have done is not measured yet: a test is being run, and its record will show here; until then read the chances alone.";
+    return `${what} ${how} Most of them still lose: a decent chance is not a likely win, and the market is hard to beat.`;
+  };
+  // A click on the bar: the new choice (kept for this visit), or null.
+  const quickClick = (e, key) => {
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qdog],[data-qclear]");
+    if (!t) return null;
+    const q = quickGet(key);
+    if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
+    else if (t.hasAttribute("data-qhigh")) { q.high = !q.high; if (q.high) q.dog = false; }
+    else if (t.hasAttribute("data-qdog")) { q.dog = !q.dog; if (q.dog) q.high = false; }
+    else { q.day = "all"; q.high = false; q.dog = false; }
+    quickSet(key, q);
+    return q;
+  };
+  const quickOn = (q) => q.day !== "all" || !!q.high || !!q.dog;
+  // Best payout first; an item with no price goes last, in its first order.
+  const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
+    .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
+
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote };
 })();
 // desk.js:end
 
@@ -730,12 +815,20 @@ const ordinal = (n) => {
 // five, one group, and everything below falls back to how it read them.
 const LEAGUES_KEY = "yoursoccer.leagues";
 const DEFAULT_CHOICE = "g:top";
-const GROUP_ORDER = ["top", "europe", "extra"];
+const GROUP_ORDER = ["top", "cups", "europe", "extra", "sacups", "more"];
 // "extra": the leagues football-data.co.uk files apart (soccer_leagues
 // GROUP_NAMES: "extra leagues") - nine of its fifteen are European, so it is
 // not called the rest of the world.
-const GROUP_LABEL = { top: "Top five", europe: "Other European", extra: "More leagues" };
-const GROUP_PROSE = { top: "the top five", europe: "the other European divisions", extra: "the extra leagues" };
+// "cups", "sacups" and "more": the competitions football-data.co.uk does not
+// carry (soccer_comps) - the European cups, the Copa Libertadores, and
+// leagues rated from ESPN's results.
+const GROUP_LABEL = { top: "Top five", europe: "Other European", extra: "More leagues", cups: "European cups",
+  sacups: "South American cups", more: "More leagues (ESPN)" };
+const GROUP_PROSE = { top: "the top five", europe: "the other European divisions", extra: "the extra leagues",
+  cups: "the European cups", sacups: "the South American cups", more: "the leagues rated from ESPN's results" };
+// A competition rated by the cross-league Elo (soccer_comps_live): no bands,
+// no goals numbers, no table of its own were measured for it.
+const eloRated = (league) => !!league && league.rated_by === "elo";
 
 // Every league the files name, in the engine's order (league_order:
 // soccer_data's), with what matches.json says about each, merged over what
@@ -1110,6 +1203,65 @@ function goalsPanel(m, d, w) {
   return `<div class="panel"><div class="eyebrow">Goals and scores</div><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
 }
 
+// First goal and likeliest scorers: begin
+// The first goal (soccer_goals.first_goal, from the card's own score
+// matrix) and each club's likeliest scorers "if he plays" - on a card only
+// where their pre-registered tests passed; every measured number beside them
+// is read from goals_measured (the tests' result files), never typed here.
+const FG_ARM = { market: "K", model: "M" };
+const FG_FROM = { market: "the market's score chances", model: "the model's own score chances" };
+const FG_WORD = { home: "home side first", away: "away side first", none: "no goal" };
+function firstGoalLine(m) {
+  const f = m.first_goal;
+  if (!f) return "";
+  return `<div class="factline num">First goal: ${esc(m.home.code)} ${pct(f.home)} · ${esc(m.away.code)} ${pct(f.away)} · no goal ${pct(f.none)}</div>`;
+}
+function firstGoalRecord(f, g) {
+  const a = g && g.arms && g.arms[FG_ARM[f.source]];
+  if (!a || a.n == null) return null;
+  const big = a.in_the_large || {};
+  const said = ["home", "away", "none"].filter((o) => big[o]).map((o) =>
+    `<p style="margin:0 0 4px">${esc(FG_WORD[o])}: said ${pct(big[o].mean_p, 1)}, happened ${pct(big[o].observed, 1)}</p>`).join("");
+  return { text: `${esc(g.seasons || "")}, ${esc((g.leagues || []).length)} leagues, ${a.n.toLocaleString()} matches: log loss <span class="num">${
+    num(a.log_loss, 3)}</span>; each league's earlier rates <span class="num">${num(a.log_loss_constant, 3)}</span>`,
+    said: said ? fold("First goal: said and happened, per outcome", said) : "" };
+}
+function scorerList(club, list) {
+  if (!list || !list.length) return `<div class="mini">${esc(club.name)}: not enough of its matches on file</div>`;
+  return `<div><b>${esc(club.code)}</b>${list.map((x) => `<div>${esc(x.name || "unnamed")} <span class="num">${pct(x.p)}</span> <span class="mini">${
+    esc(x.goals)} in ${esc(x.apps)}</span></div>`).join("")}</div>`;
+}
+function scorersRecord(s) {
+  if (!s || s.rows == null) return "";
+  const ll = s.log_loss || {}, t = s.listed_top3 || {};
+  return `${esc(s.seasons || "")}, ${s.rows.toLocaleString()} player-matches: log loss <span class="num">${num(ll.share, 3)}</span>; his raw scoring rate <span class="num">${
+    num(ll.raw, 3)}</span>; an equal share by position <span class="num">${num(ll.position, 3)}</span>${t.share_played != null
+    ? `. Listed players took the field ${pct(t.share_played)} of the time; of those, ${pct(t.observed)} scored (said ${pct(t.mean_p)})` : ""}`;
+}
+function goalsWhoPanel(m, d) {
+  const g = (d && d.goals_measured) || {};
+  const rows = [];
+  let rec = null;
+  if (m.first_goal) {
+    const f = m.first_goal;
+    rows.push(["First goal", `<span class="nowrap">${esc(m.home.code)} <span class="num">${pct(f.home, 1)}</span></span> · <span class="nowrap">${
+      esc(m.away.code)} <span class="num">${pct(f.away, 1)}</span></span> · <span class="nowrap">no goal <span class="num">${pct(f.none, 1)}</span></span>
+      <span class="mini"><br>from ${esc(FG_FROM[f.source] || "the score chances")}, read as two steady scoring rates</span>`]);
+    rec = firstGoalRecord(f, g.first_goal);
+    if (rec) rows.push(["Measured", `<span class="mini">${rec.text}</span>`]);
+  }
+  if (m.scorers) {
+    rows.push(["Scorers", `${scorerList(m.home, m.scorers.home)}${scorerList(m.away, m.scorers.away)}
+      <span class="mini">if he plays: whether he will is not measured, so an injured or dropped player can be listed; goals in his club's recent league matches on file</span>`]);
+    const sr = scorersRecord(g.scorers);
+    if (sr) rows.push(["Measured", `<span class="mini">${sr}</span>`]);
+  }
+  if (!rows.length) return "";
+  return `<div class="panel"><div class="eyebrow">First goal and likeliest scorers</div><dl class="kv">${
+    rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>${(rec && rec.said) || ""}</div>`;
+}
+// First goal and likeliest scorers: end
+
 // What the pick is, for this match: its league's own (soccer_leagues: the
 // market recalibrated, or the raw price where recalibrating scored worse on
 // its development seasons) - from the match's basis where the file has it,
@@ -1165,10 +1317,10 @@ function matchRow(m, d, ctx = {}) {
   const lead = [
     ["Pick", m.pick ? `<b>${esc(pickName(m, m.pick))}${m.pick === "D" ? "" : " to win"}</b> <span class="num">${pct(m.pick_prob, 1)}</span>
       <span class="mini">${!m.market ? (notYet ? "No price yet - the model alone" : "model alone - no market price")
-        : esc(pickHow(m, league, d))}</span>` : waits ? `— <span class="mini">${esc(waitWhy)}</span>` : "—"],
-    ["Band", bandText(m, d, w)],
-    ["Price", price == null ? "—" : `<span class="num">${odds(price)}</span> <span class="mini">average${
-      priceOf(m, m.pick, "best") != null ? ` · best ${odds(priceOf(m, m.pick, "best"))}` : ""}</span>`],
+        : esc(m.pick_note || pickHow(m, league, d))}</span>` : waits ? `— <span class="mini">${esc(waitWhy)}</span>` : "—"],
+    ["Band", eloRated(league) && !m.band ? `— <span class="mini">no bands were measured for this competition</span>` : bandText(m, d, w)],
+    ["Price", price == null ? "—" : `<span class="num">${odds(price)}</span> <span class="mini">${m.price_source ? esc(m.price_source) : `average${
+      priceOf(m, m.pick, "best") != null ? ` · best ${odds(priceOf(m, m.pick, "best"))}` : ""}`}</span>`],
   ];
   const built = [
     ["Model alone", three(m.model)],
@@ -1177,6 +1329,7 @@ function matchRow(m, d, ctx = {}) {
   ];
   if (m.prices_at) built.push(["Prices fetched", esc(localStamp(m.prices_at))]);
   if (m.logged_at) built.push(["Logged", `${esc(localStamp(m.logged_at))} <span class="mini">before kickoff</span>`]);
+  if (m.void) lead.push(["Void", `<span class="mini">${esc(m.void)}</span>`]);
   // When the match is, and where that comes from: said wherever it is not
   // simply football-data.co.uk's confirmed kickoff.
   if (m.time_confirmed === false && m.kickoff && ph === "upcoming") lead.push(["Kickoff",
@@ -1223,6 +1376,7 @@ function matchRow(m, d, ctx = {}) {
       ${bar}
       <div class="pickline">${pickLine}</div>
       ${facts.length ? `<div class="factline num">${facts.join(" · ")}</div>` : ""}
+      ${firstGoalLine(m)}
     </summary>
     <div class="detail">
       <div class="panel"><div class="eyebrow">The pick</div>
@@ -1230,7 +1384,8 @@ function matchRow(m, d, ctx = {}) {
         <details class="fold"><summary><span class="clip">How the number is built: model alone, market, prices, when priced</span><span class="more">Show</span></summary>
           <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(built)}</dl></div></details>
       </div>
-      ${m.pick || m.p_o25 != null || m.scores ? goalsPanel(m, d, w) : ""}
+      ${eloRated(league) ? "" : m.pick || m.p_o25 != null || m.scores ? goalsPanel(m, d, w) : ""}
+      ${goalsWhoPanel(m, d)}
       ${DESK.sub("Last 5 matches", forms && `<div class="two">${forms}</div>`)}
       ${about}
       ${DESK.closer(`${m.home.name} v ${m.away.name}`)}
@@ -1306,6 +1461,88 @@ function stamp() {
   s.textContent = made ? `Updated ${made}` : "Pick Desk";
 }
 
+// The quick view (the owner's): one day, and/or only the high-confidence
+// picks, across every league whatever the picker holds. High confidence is
+// the model's two surest bands (Strong and Solid), each with its measured
+// record on the card; with it on, the picks still to play sort by the best
+// price on file for the picked side, the biggest payout first.
+const QKEY = "yoursoccer-quick";
+const HIGH_BANDS = new Set(["STRONG", "SOLID"]);
+const isHigh = (m) => !!m.pick && HIGH_BANDS.has(m.band);
+const payOf = (m) => priceOf(m, m.pick, "best") ?? priceOf(m, m.pick, "avg") ?? null;
+function quickView(every, d, w, q) {
+  // Never an earlier day: the quick view is for what is still to come today and on.
+  const live = every.filter((m) => DESK.dayOf(m.kickoff) !== "past");
+  const counts = { all: null, high: 0 };
+  for (const k of ["today", "tomorrow", "week"]) counts[k] = live.filter((m) => DESK.inDay(k, m.kickoff)).length;
+  const inWindow = live.filter((m) => DESK.inDay(q.day, m.kickoff));
+  counts.high = inWindow.filter(isHigh).length;
+  const rec = d.upset_record || null;
+  const dogs = inWindow.filter((m) => phase(m) === "upcoming").map((m) => dogOf(m, rec)).filter(Boolean);
+  counts.dog = dogs.length;
+  const bar = DESK.quickBar(q, counts);
+  if (!DESK.quickOn(q)) return { bar, html: "", shown: null };
+  const ctx = { w, named: true };
+  const dayWord = { all: "From today on", today: "Today", tomorrow: "Tomorrow", week: "The next 7 days" }[q.day];
+  let html;
+  let shown;
+  if (q.dog) {
+    const list = DESK.byPayout(dogs, (x) => x.dec);
+    shown = list.length;
+    const rank = (x, i) => `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(pickName(x.m, x.side))} ${x.side === "H" ? "at home" : "away"} · ours ${pct(x.chance)}${
+        x.market != null ? ` · market ${pct(x.market)}` : ""}</span>
+        <span>· pays <b>${esc(odds(x.dec))}</b> <span class="mini">(${esc(x.dec.toFixed(2))}, best price)</span></span></div>`;
+    html = list.length ? `<div class="eyebrow">${esc(dayWord)} · underdogs, biggest payout first</div>
+        <div class="quicklist">${list.map((x, i) => `<div>${rank(x, i)}<div class="matches">${matchRow(x.m, d, ctx)}</div></div>`).join("")}</div>`
+      : `<div class="empty">No priced underdog that clears the bar ${q.day === "all" ? "to come" : esc(dayWord.toLowerCase())}, in any league. Prices for the weekend come on Tuesday and Friday afternoons (UK time).</div>`;
+  } else if (q.high) {
+    const list = inWindow.filter(isHigh);
+    const open = DESK.byPayout(list.filter((m) => phase(m) === "upcoming"), payOf);
+    const rest = list.filter((m) => phase(m) !== "upcoming");
+    shown = list.length;
+    const rank = (m, i) => {
+      const pay = payOf(m);
+      return `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(pickName(m, m.pick))} · ${esc(BAND_WORD[m.band] || m.band)} ${pct(m.pick_prob)}</span>
+        <span>· ${pay ? `pays <b>${esc(odds(pay))}</b> <span class="mini">(${esc(pay.toFixed(2))}, best price)</span>` : `<span class="mini">no price yet</span>`}</span></div>`;
+    };
+    html = `${open.length ? `<div class="eyebrow">${esc(dayWord)} · still to play, biggest payout first</div>
+        <div class="quicklist">${open.map((m, i) => `<div>${rank(m, i)}<div class="matches">${matchRow(m, d, ctx)}</div></div>`).join("")}</div>` : ""}
+      ${rest.length ? `<div class="eyebrow" style="margin-top:14px">${esc(dayWord)} · kicked off or finished</div>
+        <div class="matches">${rest.map((m) => matchRow(m, d, ctx)).join("")}</div>` : ""}
+      ${list.length ? "" : `<div class="empty">No Strong or Solid pick ${q.day === "all" ? "to come" : esc(dayWord.toLowerCase())}, in any league.</div>`}`;
+  } else {
+    const byDay = new Map();
+    for (const m of inWindow) {
+      const k = m.kickoff ? dayKey(m.kickoff) : NO_DATE;
+      if (!byDay.has(k)) byDay.set(k, []);
+      byDay.get(k).push(m);
+    }
+    shown = inWindow.length;
+    html = inWindow.length ? `<div class="days">${[...byDay.entries()].map(([day, list]) =>
+      `<div class="day" data-day><div class="eyebrow sticky-head">${esc(day)}</div>
+        <div class="matches">${list.map((m) => matchRow(m, d, ctx)).join("")}</div></div>`).join("")}</div>`
+      : `<div class="empty">No matches ${esc(dayWord.toLowerCase())}, in any league.</div>`;
+  }
+  const note = `<p class="mini quicknote">Every league, whatever the picker holds. ${q.dog ? esc(DESK.upsetNote(rec)) : ""} ${q.high
+    ? "High confidence: the model's two surest bands, Strong and Solid; each card shows its band's record. A bigger payout means the market rates the pick less likely: it is not a better bet by itself, and the market is hard to beat."
+    : ""} <button type="button" class="qclear" data-qclear>Back to the leagues</button></p>`;
+  return { bar, html: note + html, shown };
+}
+// An upset: the home or away side (never the draw) the market pays well on
+// and our chance gives a decent shot; of two, the bigger payout.
+function dogOf(m, rec) {
+  const rule = DESK.upsetRule(rec);
+  const sides = [["H", m.p_h, (m.market || {}).p_h], ["A", m.p_a, (m.market || {}).p_a]]
+    .map(([side, chance, market]) => ({ m, side, chance, market: market ?? null, dec: priceOf(m, side, "best") ?? priceOf(m, side, "avg") ?? null }))
+    .filter((x) => DESK.isUpset(x.dec, x.chance, rule));
+  return sides.sort((a, b) => b.dec - a.dec)[0] || null;
+}
+document.addEventListener("click", (e) => {
+  if (DESK.quickClick(e, QKEY) && VIEWS.matches) VIEWS.matches();
+});
+
 // The Matches tab for the picker's choice. Only the chosen leagues' cards
 // are drawn (not drawn and hidden): every league at once is hundreds of
 // cards, which a phone should build only when the reader asks for them.
@@ -1321,6 +1558,8 @@ function renderMatches(el, d) {
   const counts = {};
   for (const m of every) counts[m.league] = (counts[m.league] || 0) + 1;
   const matches = every.filter((m) => inChoice(m.league));
+  const q = DESK.quickGet(QKEY);
+  const qv = quickView(every, d, w, q);
   const shownLeagues = [...new Set(matches.map((m) => m.league))];
   const ctx = { w, named: kind !== "league" };
   const picks = matches.filter((m) => m.pick).length;
@@ -1393,11 +1632,12 @@ function renderMatches(el, d) {
     </div>
     ${fold(d.caveats && d.caveats.model)}
     ${linked(d, ctx)}
-    ${pick}
+    ${qv.bar}
+    ${qv.shown != null ? qv.html : `${pick}
     ${matches.length ? `<div class="days">${days}</div>` : ""}
     ${matches.length ? "" : `<div class="empty">${empty} in the next ten days. The fixtures come from the free feeds as soon as they list them, and their prices on Tuesday and Friday afternoons (UK time).</div>`}
     ${leagueNotes(kind === "league" ? codes : shownLeagues, w)}
-    ${resultsCard}
+    ${resultsCard}`}
     <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the matches.</b>
       ${esc(FORM_LEGEND)}</span><span class="more">More</span></summary>
       <div class="fold-body">${legendFor(d)}${notes}</div></details>`;
@@ -1542,15 +1782,15 @@ function ring(share, colour = "var(--gain)") {
 // The live tiles for one tally (soccer_log.record's counts): pooled, a
 // group's or a league's own - never one read off another. t null: the file
 // keeps no such tally, so every number is missing.
-function liveTiles(t, what) {
+function liveTiles(t, what, noGoals) {
   if (!t) return `<div class="tile wide"><div class="k">Live so far</div><div class="v">—</div>
       <div class="s">not counted per ${esc(what)} in this file</div></div>`;
   return `<div class="tile wide"><div class="k">Live so far</div><div class="v">${t.settled ? `${esc(t.correct)}-${esc(t.settled - t.correct)}` : "—"}</div>
         <div class="s">${t.settled ? `${pct(t.correct / t.settled, 1)}${t.provisional ? ` · <span title="${esc(PROV_TIP)}">${esc(t.provisional)} provisional</span>` : ""} · ${esc(t.pending ?? 0)} still to play · logged before kickoff` : `no settled picks yet · ${esc(t.pending ?? 0)} logged`}</div></div>
-      <div class="tile"><div class="k">Over / under 2.5</div><div class="v">${t.ou_settled ? `${esc(t.ou_correct)}-${esc(t.ou_settled - t.ou_correct)}` : "—"}</div>
+      ${noGoals ? "" : `<div class="tile"><div class="k">Over / under 2.5</div><div class="v">${t.ou_settled ? `${esc(t.ou_correct)}-${esc(t.ou_settled - t.ou_correct)}` : "—"}</div>
         <div class="s">live, the side the chance favoured</div></div>
       <div class="tile"><div class="k">Both score</div><div class="v">${t.btts_settled ? `${esc(t.btts_correct)}-${esc(t.btts_settled - t.btts_correct)}` : "—"}</div>
-        <div class="s">${t.btts_settled ? "live, the side the chance favoured" : "logged with each pick; none settled yet"}</div></div>`;
+        <div class="s">${t.btts_settled ? "live, the side the chance favoured" : "logged with each pick; none settled yet"}</div></div>`}`;
 }
 
 // How often picks in each band won, for the groups given: matches.json's
@@ -1674,21 +1914,28 @@ function renderRecord(d, md) {
     const pl = src && src.periods ? { dev: span(src.periods.dev), conf: span(src.periods.confirm) }
       : kind === "all" ? { dev: "Earlier", conf: "Later" } : { dev, conf };
     const x = w.meta[choice] || {};
-    const pickLabel = kind === "league" ? (x.pick === "raw" ? "Pick (market, cut removed)" : x.pick === "recalibrated" ? "Pick (market, recalibrated)" : "Pick")
+    const pickLabel = kind === "league" ? (x.pick === "raw" ? "Pick (market, cut removed)" : x.pick === "recalibrated" ? "Pick (market, recalibrated)"
+      : x.pick === "model" ? "Pick (the model alone)" : x.pick === "none" ? "Pick (none until priced)" : "Pick")
       : "Pick (each league's market)";
     hero = `<div class="tile hero-tile">${ring(C.accuracy)}
-        <div><div class="k">Picks right, ${esc(kind === "all" ? "every league" : pl.conf)}</div><div class="v">${pct(C.accuracy, 1)}</div>
-        <div class="s">${src ? `of ${C.matches == null ? "—" : C.matches.toLocaleString()} matches${kind === "all" ? ", each league on its own later seasons" : ""}, each picked only from the ones before · betting favourite ${pct(C.market_accuracy, 1)}`
+        <div><div class="k">Picks right${src ? `, ${esc(kind === "all" ? "every league" : pl.conf)}` : ""}</div><div class="v">${pct(C.accuracy, 1)}</div>
+        <div class="s">${src && eloRated(x) && C.accuracy == null ? esc(src.not_measured ? `not measured: ${src.not_measured}` : x.lead || "")
+          : src ? `of ${C.matches == null ? "—" : C.matches.toLocaleString()} matches${kind === "all" ? ", each league on its own later seasons" : ""}, each picked only from the ones before · betting favourite ${pct(C.market_accuracy, 1)}`
           : `not measured for ${esc(choiceName(choice, w, true))} in this file`}</div></div></div>`;
     const r3 = (label, acc, ll) => `<tr><td>${esc(label)}</td><td class="n">${pct(D[acc], 1)}</td><td class="n">${pct(C[acc], 1)}</td><td class="n">${num(C[ll], 4)}</td></tr>`;
     winners = `<div class="card"><h2>Picking results</h2>
     <div class="scroll"><table><thead><tr><th></th><th class="n">${esc(pl.dev)}</th><th class="n">${esc(pl.conf)}</th><th class="n">Log loss</th></tr></thead>
     <tbody>${r3("Model alone", "model_accuracy", "model_log_loss")}${r3(pickLabel, "accuracy", "log_loss")}${r3("Betting favourite", "market_accuracy", "market_log_loss")}
-    <tr><td>${esc(kind === "league" ? "The league's own rates" : "The leagues' own rates")}</td><td class="n">—</td><td class="n">—</td><td class="n">${num(C.base_log_loss, 4)}</td></tr></tbody></table></div>
+    <tr><td>${esc(kind === "league" ? "The league's own rates" : "The leagues' own rates")}</td><td class="n">—</td><td class="n">—</td><td class="n">${num(C.base_log_loss, 4)}</td></tr>${
+      C.home_log_loss != null ? `<tr><td>The home edge alone</td><td class="n">—</td><td class="n">—</td><td class="n">${num(C.home_log_loss, 4)}</td></tr>` : ""}</tbody></table></div>
+    ${eloRated(x) ? `<div class="mini">${esc(src && src.not_measured ? `Not measured: ${src.not_measured}.`
+      : "No betting favourite: no price of this competition is on file. Its picks are the model alone's only where it beat both its own rates and the home edge alone in both periods; else none until a price is posted.")}</div>` : ""}
     ${fold(`Every match predicted only from matches on earlier days, ${kind === "all" ? "each league on its own seasons: the earlier ones are where choices were made, the later ones were left untouched to judge them"
       : `${pl.dev} is where choices were made; ${pl.conf} was left untouched to judge them`}. Each league is measured against the price its history has (closing prices where it has no pre-match ones, as its caveats say). "Own rates": the league's home, draw and away frequencies from earlier seasons. Three results, so log loss for three even chances is 1.099; lower is better.`)}</div>`;
   }
-  const tiles = `<div class="tiles">${hero}${liveTiles(t, kind === "league" ? "league" : "group")}</div>`;
+  // A competition the Elo rates (or a group of them) has no goals numbers: no tiles for them.
+  const noGoals = kind === "league" ? eloRated(w.meta[choice]) : kind === "group" && (w.groups[g] || { codes: [] }).codes.every((c) => eloRated(w.meta[c]));
+  const tiles = `<div class="tiles">${hero}${liveTiles(t, kind === "league" ? "league" : "group", noGoals)}</div>`;
   // G1-16: this choice's live picks beside the market's own on the same
   // matches - a league's against its own, never read off the pooled one.
   const vsHtml = t ? DESK.vsMarket(t.vs_market, "matches", "weeks") : "";
@@ -1773,7 +2020,7 @@ function renderRecord(d, md) {
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against full-time results; the backtest replays every season since ${esc(first)}.</p></div>
     ${picker(w, choice, "record")}${quick(w, choice, new Set(w.order))}
-    ${tiles}${liveNote}${vsCard}${lossGrid}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
+    ${tiles}${t ? DESK.expectedRange(t.expected_range) : ""}${liveNote}${vsCard}${lossGrid}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
     ${kind === "league" ? leagueNotes([choice], w) : ""}`;
 }
 

@@ -586,11 +586,96 @@ const DESK = (() => {
       ${partial}${own}</div>`;
   };
 
+  // G1-20: this season's count right beside the range the logged chances
+  // expected, from an engine's expected_range block (shared/expected_range.py).
+  // The scope, the word's sentence and the caveat are the block's own; with
+  // nothing settled, its reason. Several on one screen (the ticket meters)
+  // pass caveat=false and show expectedRangeCaveat once beneath them; a
+  // ticket "won" where a pick is "right".
+  const expectedRange = (er, caveat = true, verb = "right") => {
+    if (!er || !er.scope) return "";
+    if (!er.settled) return `<div class="er"><p class="mini">Expected range ${esc(er.scope)}: ${esc(er.reason)}.</p></div>`;
+    const n = (x) => Number(x).toLocaleString();
+    return `<div class="er"><p><b>${n(er.right)} of ${n(er.settled)} ${esc(verb)}</b> ${esc(er.scope)}; our chances expected ${n(er.lo)}–${n(er.hi)} (${Math.round(er.level * 100)}% range). ${esc(er.sentence)}</p>
+      ${caveat ? `<p class="mini">${esc(er.caveat)}</p>` : ""}</div>`;
+  };
+  const expectedRangeCaveat = (ers) => {
+    const er = (ers || []).find((x) => x && x.settled && x.caveat);
+    return er ? `<div class="er"><p class="mini">${esc(er.caveat)}</p></div>` : "";
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
+  // The quick view (the owner's): one day, and/or only the high-confidence
+  // picks, across every league or card at once - the high-confidence ones
+  // with the best payout on top. Days are the phone's own calendar days.
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayOf = (iso, now = Date.now()) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const diff = Math.round((dayStart(t) - dayStart(now)) / 86400000);
+    return diff < 0 ? "past" : diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff <= 6 ? "week" : "later";
+  };
+  const QUICK_DAYS = [["all", "All"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "7 days"]];
+  const inDay = (day, iso, now = Date.now()) => {
+    if (day === "all") return true;
+    const k = dayOf(iso, now);
+    return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
+  };
+  const quickGet = (key) => {
+    try {
+      const q = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high, dog: !q.high && !!q.dog };
+    } catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false, dog: false };
+  };
+  const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
+  // counts: {all, today, tomorrow, week, high, dog} - high and dog count within the chosen day.
+  const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
+      <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
+        counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
+      <div class="chips">
+        <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+        <button type="button" class="chip qhigh" data-qdog aria-pressed="${!!q.dog}">Upsets${counts.dog != null ? ` <span class="num">${esc(counts.dog)}</span>` : ""}</button>
+      </div>
+    </div>`;
+  // The owner's upset filter: an underdog the market pays well on (decimal
+  // UPSET.dec or more at the best price on file) that our chance gives at
+  // least UPSET.chance - the draw never. The record each app carries
+  // (upset_record, a registered test) says how such underdogs have done.
+  const UPSET = { dec: 2.5, chance: 0.3 };
+  const upsetRule = (rec) => ({ dec: (rec && rec.min_decimal) || UPSET.dec, chance: (rec && rec.min_chance) || UPSET.chance });
+  const isUpset = (dec, chance, rule = UPSET) => dec != null && chance != null && dec >= rule.dec && chance >= rule.chance;
+  const pctS = (x) => `${Math.round(x * 100)}%`;
+  const americanS = (dec) => dec >= 2 ? `+${Math.round((dec - 1) * 100)}` : `−${Math.round(100 / (dec - 1))}`;
+  const upsetNote = (rec) => {
+    const r = upsetRule(rec);
+    const what = `Upsets: underdogs paying ${americanS(r.dec)} or more (${r.dec.toFixed(1)} decimal) that our chance gives ${pctS(r.chance)} or more, the biggest payout first.`;
+    const how = rec && rec.sentence ? rec.sentence
+      : "How such underdogs have done is not measured yet: a test is being run, and its record will show here; until then read the chances alone.";
+    return `${what} ${how} Most of them still lose: a decent chance is not a likely win, and the market is hard to beat.`;
+  };
+  // A click on the bar: the new choice (kept for this visit), or null.
+  const quickClick = (e, key) => {
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qdog],[data-qclear]");
+    if (!t) return null;
+    const q = quickGet(key);
+    if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
+    else if (t.hasAttribute("data-qhigh")) { q.high = !q.high; if (q.high) q.dog = false; }
+    else if (t.hasAttribute("data-qdog")) { q.dog = !q.dog; if (q.dog) q.high = false; }
+    else { q.day = "all"; q.high = false; q.dog = false; }
+    quickSet(key, q);
+    return q;
+  };
+  const quickOn = (q) => q.day !== "all" || !!q.high || !!q.dog;
+  // Best payout first; an item with no price goes last, in its first order.
+  const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
+    .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
+
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote };
 })();
 // desk.js:end
 
@@ -884,7 +969,7 @@ function quickFacts(g, d) {
   const m = g.market || {};
   const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
     m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini nowrap">best ${esc(g.away)} ${esc(odds(m.best_away_ml))} · ${esc(g.home)} ${esc(odds(m.best_home_ml))}</span>` : ""}</span></div>`;
-  return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}</div>` : "";
+  return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}${firstTdRow(g, d)}</div>` : "";
 }
 // A finished game: our pick, the market's favourite and the model alone,
 // each graded on the final (the market's from its no-vig chance logged
@@ -912,6 +997,31 @@ function scoreRow(g) {
   const offT = Math.abs(g.model_total - (g.score.home + g.score.away)), offM = Math.abs(g.model_spread - (g.score.home - g.score.away));
   return `<div class="qf"><span class="k">Score</span><span class="v"><span class="nowrap">ours ${esc(g.away)} ${esc(ms.text.away)}–${esc(ms.text.home)} ${esc(g.home)}</span> · <span class="nowrap"><b>final ${esc(g.score.away)}–${esc(g.score.home)}</b></span>
     <div class="mini">off by ${num(offT, 1)} on the total, ${num(offM, 1)} on the margin</div></span></div>`;
+}
+
+// Which side scores the first touchdown (experiments/first_td_test.py): each
+// side's chance and no touchdown, the likelier side first, and beside it how
+// often the likelier side scored first in past games given a chance like
+// this one. Every number is read from week.json (the game's first_td and the
+// week's first_td record); a game without one says why.
+function firstTdRow(g, d) {
+  const f = g.first_td, r = d && d.first_td;
+  if (!f || !r || !r.shipped) return "";
+  const row = (v) => `<div class="qf"><span class="k">First TD</span><span class="v">${v}</span></div>`;
+  if (f.home == null) return row(`<span class="mini">${esc(f.reason || "no chance for this game")}</span>`);
+  const other = f.likelier === g.home ? g.away : g.home;
+  const pOf = (t) => (t === g.home ? f.home : f.away);
+  const bins = Array.isArray(r.likelier_bins) ? r.likelier_bins : [];
+  const p = pOf(f.likelier);
+  const b = bins.find((x, i) => x.games && p >= x.from && (p < x.to || i === bins.length - 1));
+  const yrs = Array.isArray(r.judged) ? ` (${esc(r.judged[0])}–${esc(r.judged[1])})` : "";
+  const span = b && (b.from > 0 && b.to < 1 ? `${pct(b.from)}–${pct(b.to)}` : b.to < 1 ? `under ${pct(b.to)}` : `${pct(b.from)} or more`);
+  const rec = b ? `given ${span}, the likelier side scored first in ${pct(b.observed, 1)} of ${tally(b.games)} games${yrs}`
+    : r.likelier ? `the likelier side scored first in ${pct(r.likelier.observed, 1)} of ${tally(r.likelier.games)} games${yrs}` : "";
+  const graded = f.scored_first === undefined ? "" : f.scored_first == null ? ` · <span class="mini">${esc(f.scored_reason || "")}</span>`
+    : ` · first: ${esc(f.scored_first === "none" ? "no TD" : f.scored_first)} ${markOf(f.likelier_scored)}`;
+  return row(`<b class="nowrap">${esc(f.likelier)} ${pct(p)}</b> · <span class="nowrap">${esc(other)} ${pct(pOf(other))}</span> · <span class="nowrap">no TD ${pct(f.none, 1)}</span>${graded}
+    <div class="mini">from ${esc(f.basis || r.basis || "")}${rec ? ` · ${rec}` : ""}</div>`);
 }
 
 let HISTORY = null;     // history.json (N2-01): past cards, per-team records
@@ -1393,6 +1503,20 @@ function newsList(items) {
 }
 
 // ---------------------------------------------------------------- same-game tickets
+// C1-14: the keys this phone holds under `prefix` - what DESK.store does not
+// list. Nothing when storage is off.
+function storedKeys(prefix) {
+  const out = [];
+  try {
+    const ls = window.localStorage;
+    for (let i = 0; i < (Number(ls.length) || 0); i += 1) {
+      const k = ls.key(i);
+      if (k && k.startsWith(prefix)) out.push(k);
+    }
+  } catch (e) { /* private mode or storage off */ }
+  return out;
+}
+
 // sgp:begin - the four same-game tickets of a game, in its detail and on the
 // Parlays tab: v2's (nfl_sgp2) - only a confident game's, from the pick's side
 // and the players the model rates very likely - with v1's (nfl_sgp, retired)
@@ -1472,6 +1596,101 @@ function sgpSaved(id) {
 }
 const sgpSave = (id, v) => DESK.store.set(`yournfl.sgp.${id}`, JSON.stringify(v));
 
+// C1-14: the quote journal. Each quote typed in a stake box is kept on this
+// phone with what it was a quote for - the ticket's kind, its est. payout,
+// the slip's shape, the game, its kickoff and when the odds were typed (the
+// time the odds last changed, not the amount) - and is never sent
+// anywhere. "My quotes" reads them back: per kind and per shape, how many,
+// and the median of Stake's decimal price over the est. payout (the books'
+// consensus prices multiplied together). Copy puts them on the clipboard,
+// as the backup, and as the file C1-02's test reads.
+const QUOTE_PREFIX = "yournfl.sgp.";
+const QUOTE_MIN = 5;       // a kind or shape with fewer quotes shows its count, no median
+const SHAPE_ORDER = ["TD(own)", "TD(other)", "TD", "WIN", "SPREAD", "OVER", "UNDER"];
+// The slip's shape, as nfl_sgp3.shape: a TD on the result leg's team or the other.
+function quoteShape(t) {
+  const legs = (t && t.legs) || [];
+  const res = legs.find((l) => l.kind === "WIN" || l.kind === "SPREAD");
+  const team = res ? res.key.split(":")[1] : null;
+  const rank = (p) => (SHAPE_ORDER.indexOf(p) < 0 ? 9 : SHAPE_ORDER.indexOf(p));
+  return legs.map((l) => (l.kind === "TD" ? (team == null || !l.team ? "TD" : l.team === team ? "TD(own)" : "TD(other)")
+    : l.kind === "TOTAL" ? l.key.split(":")[1] : l.kind)).sort((a, b) => rank(a) - rank(b)).join("+");
+}
+function quoteRecord(box, oddsText, stakeText, prev, now) {
+  const at = (k) => box.getAttribute(k) || null;
+  const est = at("data-est");
+  return { odds: oddsText, stake: stakeText, kind: at("data-kind"), est_payout: est == null ? null : Number(est),
+    shape: at("data-shape"), game_id: at("data-game"), version: at("data-version"), kickoff: at("data-kickoff"),
+    pair: at("data-pair"), typed: prev.odds === oddsText && prev.typed ? prev.typed : now };
+}
+// Every saved quote that parses to a price, oldest first.
+function quoteEntries() {
+  const out = [];
+  for (const k of storedKeys(QUOTE_PREFIX)) {
+    let v = null;
+    try { v = JSON.parse(DESK.store.get(k)); } catch (e) { continue; }
+    const o = v && v.odds ? parseOdds(v.odds) : null;
+    if (!o || o.error) continue;
+    const id = k.slice(QUOTE_PREFIX.length);
+    const [game, kind, version] = id.split("|");
+    out.push({ id, game_id: v.game_id || game, kind: v.kind || kind, version: v.version || version || null,
+      odds: v.odds, decimal: o.decimal, est_payout: v.est_payout > 1 ? v.est_payout : null, shape: v.shape || null,
+      typed: v.typed || null, kickoff: v.kickoff || null, pair: v.pair || null });
+  }
+  return out.sort((a, b) => String(a.typed).localeCompare(String(b.typed)));
+}
+const medianOf = (xs) => {
+  const a = [...xs].sort((x, y) => x - y), n = a.length;
+  return !n ? null : n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+};
+// Per kind and per shape: the count, how many carry an est. payout, and -
+// from QUOTE_MIN of those - the median of Stake's price over it.
+function quoteSummary(entries) {
+  const group = (key) => {
+    const by = new Map();
+    entries.forEach((e) => { const k = key(e) || "shape not saved"; by.set(k, [...(by.get(k) || []), e]); });
+    return [...by].map(([k, es]) => {
+      const r = es.filter((e) => e.est_payout != null).map((e) => e.decimal / e.est_payout);
+      return { key: k, quotes: es.length, with_est: r.length, median: r.length >= QUOTE_MIN ? medianOf(r) : null };
+    });
+  };
+  return { quotes: entries.length, kinds: group((e) => e.kind), shapes: group((e) => e.shape) };
+}
+// C1-02's pairs: a v3 slip's quote beside v2's MEDIUM quote of the same
+// game, both typed before kickoff - one a game (as sgp3_medium_test.pairs).
+function quotePairs(entries, version) {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const before = (e) => !!(e.typed && e.kickoff) && Date.parse(e.typed) < Date.parse(e.kickoff);
+  const games = new Set();
+  entries.forEach((e) => {
+    const e2 = byId.get(e.pair);
+    if (e.version === version && e.kind === "medium" && e2 && e2.kind === "medium" && e2.game_id === e.game_id
+        && before(e) && before(e2)) games.add(e.game_id);
+  });
+  return games.size;
+}
+function quotesBody(s) {
+  const es = quoteEntries();
+  const w = s && s.v3;
+  const pairs = w && w.show ? `<p class="mini">v3 MEDIUM: <b class="num">${tally(quotePairs(es, w.version))}</b> of ${tally(w.min_pairs)} games with both quotes typed before kickoff.</p>` : "";
+  if (!es.length) return `<p class="mini">No quotes yet. Type Stake's odds in a ticket's box: each quote is kept on this phone with the ticket's kind, the slip's shape, its est. payout and the date. Nothing is sent anywhere.</p>${pairs}`;
+  const sm = quoteSummary(es);
+  const rows = (gs, name) => gs.map((g) => `<li><span class="who"><b>${esc(name(g.key))}</b><span class="mini"> · <span class="num">${tally(g.quotes)}</span> ${g.quotes === 1 ? "quote" : "quotes"}${
+    g.median == null ? ` · median from ${QUOTE_MIN} with an est. payout` : ""}</span></span>${
+    g.median != null ? `<span class="end nowrap"><span class="mini">median</span> <b class="num">${num(g.median)}</b></span>` : ""}</li>`).join("");
+  return `<p class="mini">Stake's quote over the est. payout (the books' prices multiplied): under 1 means Stake's builder pays less than the legs' prices together.</p>
+    <h3>By kind</h3><ul class="list">${rows(sm.kinds, kindName)}</ul>
+    <h3>By shape</h3><ul class="list">${rows(sm.shapes, (k) => k)}</ul>${pairs}
+    <p><button type="button" class="btn small ghost" data-quotes-copy>Copy all ${tally(sm.quotes)} quotes</button> <span class="mini">Kept on this phone only; Copy is the backup.</span></p>`;
+}
+const quotesPanel = (s) => DESK.sub("My quotes: how Stake prices the slips", `<div data-quotes>${quotesBody(s)}</div>`);
+document.addEventListener("click", (e) => {
+  const b = e.target && e.target.closest && e.target.closest("[data-quotes-copy]");
+  if (!b) return;
+  const done = () => DESK.toast("Quotes copied");
+  try { navigator.clipboard.writeText(JSON.stringify(quoteEntries(), null, 1)).then(done, () => DESK.toast("Could not copy")); } catch (err) { DESK.toast("Could not copy"); }
+});
+
 // C1-13: the replay's chance band for a ticket of `kind` at `chance` (the
 // band kindRecord prints), and the top of its 95% Wilson interval.
 function chanceBin(kind, chance, s) {
@@ -1505,20 +1724,78 @@ function stakeResult(oddsText, stakeText, bin = null) {
     <span class="mini">${money(st)} at ${num(o.decimal)} decimal (${esc(odds(o.american))}) · Stake's price implies ${pct(1 / o.decimal, 1)}</span>${tooShort(o, bin)}`;
 }
 
+// C1-01: the ticket's chance with same-game links - the pre-registered map
+// per kind from week.json's sgp.links (nfl_sgp_links.py computes the same),
+// applied to the product chance and the ticket's leg pairs. null when the
+// map does not ship or has no numbers for the kind.
+function linkedChance(t, s) {
+  const L = s && s.links;
+  const c = L && L.ships && L.clip && t && t.built && t.chance != null ? (L.coefficients || {})[t.kind] : null;
+  if (!c) return null;
+  const [lo, hi] = L.clip;
+  const clip = (p) => Math.min(Math.max(p, lo), hi);
+  const legs = t.legs || [];
+  const tds = legs.filter((l) => String(l.key).startsWith("TD:"));
+  if (tds.some((l) => !l.team)) return null;      // as nfl_sgp_links: no team, no linked chance
+  const res = legs.find((l) => /^(WIN|SPREAD):/.test(l.key));
+  const tot = legs.find((l) => /^TOTAL:/.test(l.key));
+  const team = res ? res.key.split(":")[1] : null;
+  const n = tds.length;
+  const x = { n_over: tot && tot.key === "TOTAL:OVER" ? n : 0, n_under: tot && tot.key === "TOTAL:UNDER" ? n : 0,
+    n_own: team ? tds.filter((l) => l.team === team).length : 0,
+    n_other: team ? tds.filter((l) => l.team && l.team !== team).length : 0, n_tdtd: n * (n - 1) / 2 };
+  const p = clip(t.chance);
+  const z = c.a + c.b * Math.log(p / (1 - p)) + (L.pairs || Object.keys(x)).reduce((a, k) => a + c[k] * x[k], 0);
+  return clip(1 / (1 + Math.exp(-z)));
+}
+function fairLine(t, s, fair) {
+  const lc = linkedChance(t, s);
+  if (lc == null) {
+    const why = s && s.links && s.links.reason ? ` (${esc(s.links.reason)})` : "";
+    return `<div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not${why}. What you type stays on this phone.</div>`;
+  }
+  return `<div class="mini">Est. chance with same-game links: <b class="num">${pct(lc, 1)}</b>${EST} · fair odds <b class="num">${num(1 / lc)}</b> (${esc(odds(americanOf(1 / lc)))}). ${esc(s.links.words)} What you type stays on this phone.</div>`;
+}
+
+// C1-14: what a stake box's quote is for, kept with it in the journal.
+const quoteAttrs = (g, t, pair) => `data-est="${t.est_payout ?? ""}" data-shape="${esc(quoteShape(t))}" data-game="${esc(g.game_id)}" data-version="${esc(t.version || "")}" data-kickoff="${esc(g.kickoff || "")}"${pair ? ` data-pair="${esc(pair)}"` : ""}`;
+
+// C1-02: v3's MEDIUM where it differs from v2's - its slip and its own odds
+// box, so Stake's two quotes for one game can be compared. Not a ticket:
+// the payload's sgp.v3 says what decides it, and hides it once decided.
+function shadowBox(g, t, s) {
+  const v = t.shadow_v3, w = s && s.v3;
+  if (t.kind !== "medium" || !v || !v.built || !w || !w.show) return "";
+  const id = sgpId(g, v), saved = sgpSaved(id) || {};
+  const amount = saved.stake != null ? saved.stake : (s.stake != null ? String(s.stake) : "");
+  const lc = linkedChance(v, s);
+  return `<div class="stakebox shadow3" data-sgp-id="${esc(id)}" data-kind="medium" data-chance="${v.chance ?? ""}" ${quoteAttrs(g, v, sgpId(g, t))}>
+    <div class="mini"><b>The v3 slip for this game</b> (${esc(quoteShape(v))}): ${v.legs.map((l) => esc(l.label)).join(" · ")}</div>
+    <div class="mini">Chance <b class="num">${pct(v.chance, 1)}</b> the product${lc != null ? ` · <b class="num">${pct(lc, 1)}</b>${EST} with same-game links` : ""} · ${
+      v.est_payout != null ? `<b class="num">${num(v.est_payout)}</b> decimal${EST}` : `no est. payout: ${esc(v.est_payout_reason || "a leg has no price")}`}</div>
+    <div class="sx">
+      <label class="field"><span class="lab">Odds on Stake (v3 slip)</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-sgp-odds value="${esc(saved.odds || "")}"></label>
+      <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
+    </div>
+    <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, chanceBin("medium", v.chance, s))}</div>
+    <div class="mini">${esc(w.text)}</div>
+  </div>`;
+}
+
 function stakeBox(g, t, s) {
   const id = sgpId(g, t);
   const saved = sgpSaved(id) || {};
   const amount = saved.stake != null ? saved.stake : (s && s.stake != null ? String(s.stake) : "");
   const fair = t.chance ? 1 / t.chance : null;
   const bin = chanceBin(t.kind, t.chance, s);
-  return `<div class="stakebox" data-sgp-id="${esc(id)}" data-kind="${esc(t.kind)}" data-chance="${t.chance ?? ""}">
+  return `<div class="stakebox" data-sgp-id="${esc(id)}" data-kind="${esc(t.kind)}" data-chance="${t.chance ?? ""}" ${quoteAttrs(g, t)}>
     <div class="sx">
       <label class="field"><span class="lab">Odds on Stake</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-sgp-odds value="${esc(saved.odds || "")}"></label>
       <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
     </div>
     <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, bin)}</div>
-    <div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not. What you type stays on this phone.</div>
-  </div>`;
+    ${fairLine(t, s, fair)}
+  </div>${shadowBox(g, t, s)}`;
 }
 
 // One box per ticket, maybe drawn twice (the game's detail and the Parlays
@@ -1529,7 +1806,8 @@ document.addEventListener("input", (e) => {
   const id = box.getAttribute("data-sgp-id");
   const oddsText = box.querySelector("[data-sgp-odds]").value;
   const stakeText = box.querySelector("[data-sgp-stake]").value;
-  sgpSave(id, { odds: oddsText, stake: stakeText });
+  sgpSave(id, quoteRecord(box, oddsText, stakeText, sgpSaved(id) || {}, new Date().toISOString()));
+  document.querySelectorAll("[data-quotes]").forEach((el) => { el.innerHTML = quotesBody(WEEK && WEEK.sgp); });
   document.querySelectorAll(".stakebox").forEach((b) => {
     if (b.getAttribute("data-sgp-id") !== id) return;
     if (b !== box) {
@@ -1665,9 +1943,15 @@ document.addEventListener("change", fairInput);
 const SGP_RESULT = { won: ["good", "Won"], lost: ["bad", "Lost"], void: ["flat", "Void"] };
 const resultChip = (r) => (SGP_RESULT[r] ? ` <span class="tag ${SGP_RESULT[r][0]}">${SGP_RESULT[r][1]}</span>` : "");
 
-function legItem(leg, result) {
+// C1-08: a touchdown leg's player as the game's injury report lists him
+// (week.json's injury_status, every listed player by gsis id), a fact
+// shown on the leg, never a change to its chance.
+const legStatus = (g, leg) => (leg.kind === "TD" && leg.gsis_id && g && g.injury_status ? g.injury_status[leg.gsis_id] || null : null);
+
+function legItem(leg, result, status) {
   const who = leg.kind === "TD"
-    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}`
+    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}${
+      status ? ` <span class="st ${esc(String(status).toLowerCase())}" data-leg-status>${esc(status)}</span>` : ""}`
     : leg.kind === "WIN" ? `<b>${esc(leg.label)}</b>`
     : `<b>${leg.kind === "SPREAD" ? esc(line(leg.team, leg.line)) : esc(leg.label)}</b> <span class="mini">${esc(String(leg.kind).toLowerCase())}</span>`;
   const notes = [];
@@ -1739,6 +2023,13 @@ function runChance(p, n, run) {
   return hit;
 }
 
+// C1-11: when to place the bet - the payload's sentence (the pre-registered
+// drift check's verdict with its numbers, or how many games it waits for).
+function priceTiming(s) {
+  const p = s && s.price_timing;
+  return p && p.text ? `<p class="mini">${esc(p.text)}</p>` : "";
+}
+
 function stakingPanel(s) {
   const h = s && s.history;
   if (!h) return "";
@@ -1760,7 +2051,7 @@ function stakingPanel(s) {
       STREAK_RUNS.map((r) => `${r}+ losses in a row: <b class="num">${pct(runChance(mt.hit_rate, STREAK_NEXT, r), 0)}</b>`).join(" · ")}</li>`;
   }).join("") : "";
   const streaks = runs ? `<p>The chance of a losing run somewhere in the next ${STREAK_NEXT} tickets of one kind, if each hits at its replay rate:</p><ul class="plain">${runs}</ul>` : "";
-  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}</div>`);
+  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}${priceTiming(s)}</div>`);
 }
 
 function ticketCard(g, t, s) {
@@ -1782,7 +2073,7 @@ function ticketCard(g, t, s) {
   const bars = t.confident != null && s && s.confident != null && (t.confident !== s.confident || t.td_floor !== s.td_floor)
     ? `<div class="mini">Built with the bars ${barPct(t.confident)} and ${barPct(t.td_floor)}; the rule now holds ${barPct(s.confident)} and ${barPct(s.td_floor)}.</div>` : "";
   return `<div class="tkt" data-kind="${esc(t.kind)}">${head}
-    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key])).join("")}</ul>
+    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key], legStatus(g, leg))).join("")}</ul>
     <div class="tkt-row"><span class="k">Chance</span><span><b class="num">${pct(t.chance, 1)}</b> <span class="mini">the product of the legs' chances</span>${kindRecord(t.kind, t.chance, s)}</span></div>
     <div class="tkt-row"><span class="k">Payout</span><span>${est}${paid}</span></div>
     ${t.version && s && s.version && t.version !== s.version ? `<div class="mini">Built by rule ${esc(t.version)}; this week's rule is ${esc(s.version)}.</div>` : ""}
@@ -1969,10 +2260,12 @@ function meterPanels(s) {
       ${h.available ? sgpMeter(hm, false, cov) : `<div class="mini">${esc(h.reason)}</div>`}
       <div class="sgpm-l">Live${live.first_kickoff ? ` since ${esc(dateOnly(live.first_kickoff))}` : ""}</div>
       ${sgpMeter(lm, true)}
+      ${DESK.expectedRange(lm && lm.expected_range, false, "won")}
       ${h.available ? DESK.sub("Every period", sgpPeriods(h, kind, s)) : ""}
     </div>`;
   }).join("");
-  return `${histHead}${liveHead}<div class="two">${panels}</div>`;
+  const ranges = DESK.expectedRangeCaveat(sgpOrder(s.kinds).map((kind) => ((live.kinds || {})[kind] || {}).expected_range));
+  return `${histHead}${liveHead}<div class="two">${panels}</div>${ranges}`;
 }
 
 // What the meters are, and what the history read: folded to its first line.
@@ -2674,15 +2967,115 @@ function stamp() {
   s.textContent = made ? `Updated ${made}` : "Pick Desk";
 }
 
+// The quick view (the owner's): one day, and/or only the high-confidence
+// picks - the Strong and Solid tiers, each with its measured record - with
+// the games still to play sorted by the best moneyline on file for the
+// picked side, the biggest payout first.
+const QKEY = "yournfl-quick";
+const HIGH_TIERS = new Set(["STRONG", "SOLID"]);
+const TIER_WORD = { STRONG: "Strong", SOLID: "Solid", LEAN: "Lean", "TOSS-UP": "Toss-up" };
+const isHigh = (g) => !!g.pick && HIGH_TIERS.has(g.tier);
+// The pick's best moneyline on file and its book, as American odds and decimal.
+function payOf(g) {
+  const m = g.market || {};
+  const home = g.pick === g.home;
+  const ml = home ? (m.best_home_ml ?? m.home_ml) : (m.best_away_ml ?? m.away_ml);
+  if (ml == null) return null;
+  const dec = ml > 0 ? 1 + ml / 100 : 1 + 100 / Math.abs(ml);
+  return { ml, dec, book: home ? (m.best_home_ml != null ? m.best_home_book : null) : (m.best_away_ml != null ? m.best_away_book : null) };
+}
+function quickWeek(games, d, q) {
+  const live = games.filter((g) => DESK.dayOf(g.kickoff) !== "past");
+  const counts = { all: null, high: 0 };
+  for (const k of ["today", "tomorrow", "week"]) counts[k] = live.filter((g) => DESK.inDay(k, g.kickoff)).length;
+  const inWindow = live.filter((g) => DESK.inDay(q.day, g.kickoff));
+  counts.high = inWindow.filter(isHigh).length;
+  const rec = d.upset_record || null;
+  const dogs = inWindow.filter((g) => phase(g) === "upcoming").map((g) => dogOf(g, rec)).filter(Boolean);
+  counts.dog = dogs.length;
+  const bar = DESK.quickBar(q, counts);
+  if (!DESK.quickOn(q)) return { bar, html: null };
+  const dayWord = { all: "From today on", today: "Today", tomorrow: "Tomorrow", week: "The next 7 days" }[q.day];
+  const tierRec = (t) => (d.tiers || {})[t];
+  let html;
+  if (q.dog) {
+    const list = DESK.byPayout(dogs, (x) => x.dec);
+    const rank = (x, i) => `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(x.team)} · ours ${pct(x.chance)}${x.market != null ? ` · market ${pct(x.market)}` : ""}${
+        x.model != null ? ` · model alone ${pct(x.model)}` : ""}</span>
+        <span>· pays <b>${esc(odds(x.ml))}</b> <span class="mini">(${esc(x.dec.toFixed(2))}${x.book ? `, best: ${esc(x.book)}` : ""})</span></span></div>`;
+    html = list.length ? `<div class="eyebrow">${esc(dayWord)} · underdogs, biggest payout first</div>
+        <div class="quicklist">${list.map((x, i) => `<div>${rank(x, i)}<div class="matches">${gameRow(x.g, d)}</div></div>`).join("")}</div>`
+      : `<div class="empty">No priced underdog that clears the bar ${q.day === "all" ? "to come this week" : esc(dayWord.toLowerCase())}.</div>`;
+  } else if (q.high) {
+    const list = inWindow.filter(isHigh);
+    const open = DESK.byPayout(list.filter((g) => phase(g) === "upcoming"), (g) => (payOf(g) || {}).dec ?? null);
+    const rest = list.filter((g) => phase(g) !== "upcoming");
+    const rank = (g, i) => {
+      const pay = payOf(g);
+      const rec = tierRec(g.tier);
+      return `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(g.pick)} · ${esc(TIER_WORD[g.tier] || g.tier)} ${pct(g.pick_prob)}</span>
+        <span>· ${pay ? `pays <b>${esc(odds(pay.ml))}</b> <span class="mini">(${esc(pay.dec.toFixed(2))}${pay.book ? `, best: ${esc(pay.book)}` : ""})</span>` : `<span class="mini">no price on file</span>`}</span>${
+        rec && rec.picks ? `<span class="mini">· the tier was right ${pct(rec.hit_rate)} of ${esc(rec.picks.toLocaleString())} past picks</span>` : ""}</div>`;
+    };
+    html = `${open.length ? `<div class="eyebrow">${esc(dayWord)} · still to play, biggest payout first</div>
+        <div class="quicklist">${open.map((g, i) => `<div>${rank(g, i)}<div class="matches">${gameRow(g, d)}</div></div>`).join("")}</div>` : ""}
+      ${rest.length ? `<div class="eyebrow" style="margin-top:14px">${esc(dayWord)} · kicked off or final</div>
+        <div class="matches">${rest.map((g) => gameRow(g, d)).join("")}</div>` : ""}
+      ${list.length ? "" : `<div class="empty">No Strong or Solid pick ${q.day === "all" ? "to come this week" : esc(dayWord.toLowerCase())}.</div>`}`;
+  } else {
+    const inDays = new Map();
+    for (const g of inWindow) {
+      const k = dayKey(g.kickoff);
+      if (!inDays.has(k)) inDays.set(k, []);
+      inDays.get(k).push(g);
+    }
+    html = inWindow.length ? `<div class="days">${[...inDays.entries()].map(([day, list]) =>
+      `<div class="day" data-day><div class="eyebrow sticky-head"><span class="hd">${esc(day)}</span></div>
+        <div class="matches">${list.map((g) => gameRow(g, d)).join("")}</div></div>`).join("")}</div>`
+      : `<div class="empty">No games ${esc(dayWord.toLowerCase())}.</div>`;
+  }
+  const note = `<p class="mini quicknote">${q.dog ? esc(DESK.upsetNote(rec)) : ""}${q.high
+    ? "High confidence: the Strong and Solid tiers, the model's surest. A bigger payout means the market rates the pick less likely: it is not a better bet by itself, and the market is hard to beat."
+    : ""} <button type="button" class="qclear" data-qclear>Show the whole week</button></p>`;
+  return { bar, html: note + html };
+}
+// An upset: the side the market pays well on, at its best moneyline on
+// file, that our chance (the one the card shows) gives a decent shot.
+function dogOf(g, rec) {
+  const rule = DESK.upsetRule(rec);
+  const m = g.market || {};
+  const decOf = (ml) => (ml == null ? null : ml > 0 ? 1 + ml / 100 : 1 + 100 / Math.abs(ml));
+  const sides = [
+    { team: g.home, ml: m.best_home_ml ?? m.home_ml, book: m.best_home_ml != null ? m.best_home_book : null,
+      chance: g.home_prob, market: g.market_prob, model: g.model_prob },
+    { team: g.away, ml: m.best_away_ml ?? m.away_ml, book: m.best_away_ml != null ? m.best_away_book : null,
+      chance: g.home_prob == null ? null : 1 - g.home_prob, market: g.market_prob == null ? null : 1 - g.market_prob,
+      model: g.model_prob == null ? null : 1 - g.model_prob },
+  ].map((x) => ({ ...x, g, dec: decOf(x.ml) })).filter((x) => DESK.isUpset(x.dec, x.chance, rule));
+  return sides[0] || null;
+}
+let WEEK_REUSE = false;
+document.addEventListener("click", (e) => {
+  if (DESK.quickClick(e, QKEY) && WEEK) { WEEK_REUSE = true; BOOT.week(); }
+});
+
 const BOOT = {
   async week() {
     const el = $("view-week");
-    el.innerHTML = DESK.skeleton(4);
     let d;
-    try { d = await load("week"); } catch (e) { return fail(el, e, "the week", () => BOOT.week()); }
-    WEEK = d;
-    // history.json (N2-01) is optional: an older saved copy has none.
-    try { HISTORY = await load("history"); } catch (e) { HISTORY = null; }
+    // The quick view's buttons redraw from the file already loaded.
+    const reuse = WEEK_REUSE;
+    WEEK_REUSE = false;
+    if (reuse && WEEK) d = WEEK;
+    else {
+      el.innerHTML = DESK.skeleton(4);
+      try { d = await load("week"); } catch (e) { return fail(el, e, "the week", () => BOOT.week()); }
+      WEEK = d;
+      // history.json (N2-01) is optional: an older saved copy has none.
+      try { HISTORY = await load("history"); } catch (e) { HISTORY = null; }
+    }
     stamp();
     DETAILS.clear();
     const games = d.games || [];
@@ -2712,6 +3105,7 @@ const BOOT = {
     const seg = states.length > 2
       ? `<div class="seg" role="group" aria-label="Show games">${states.map(([k, label, n]) =>
           `<button type="button" data-filter="${k}" aria-pressed="${k === "all"}">${label} <span class="num" data-count="${k}">${n}</span></button>`).join("")}</div>` : "";
+    const qv = quickWeek(games, d, DESK.quickGet(QKEY));
     const notes = ["tiers", "value_off", "lines", "players", "news", "injuries"]
       .filter((k) => d.caveats && d.caveats[k])
       .map((k) => `<p style="margin:0">${esc(d.caveats[k])}</p>`).join("");
@@ -2729,8 +3123,9 @@ const BOOT = {
       ${sinceLine(d)}
       ${fold(d.caveats && d.caveats.model)}
       ${restNote(d)}
-      ${seg}
-      ${games.length ? `<div class="days" id="week-days">${days}</div>` : `<div class="empty">No games this week.</div>`}
+      ${qv.bar}
+      ${qv.html != null ? qv.html : `${seg}
+      ${games.length ? `<div class="days" id="week-days">${days}</div>` : `<div class="empty">No games this week.</div>`}`}
       ${pastWeeks(d)}
       ${upsetCard(games, d)}
       <details class="fold"><summary><span class="ic">${icon("info")}</span><span class="clip"><b>Reading the week.</b>
@@ -2853,6 +3248,7 @@ const BOOT = {
       ${c.bias ? `<div class="note warnbox">${esc(c.bias)}</div>` : ""}
       ${restNote(d)}
       ${stakingPanel(s)}
+      ${quotesPanel(s)}
       ${filter}
       ${cards}${others}
       ${cards || others ? "" : `<div class="empty">${s ? "No tickets this week yet." : "No tickets in this week's file."}</div>`}
@@ -3224,7 +3620,7 @@ function renderRecord(d) {
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against final scores; the backtest replays every season since ${esc(per.dev[0])}.</p></div>
-    ${tiles}${liveNote}${vsCard}${qbCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
+    ${tiles}${DESK.expectedRange(t.expected_range)}${liveNote}${vsCard}${qbCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
 }
 
 // Which players carry a chance: each usage group, what the model said and
