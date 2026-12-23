@@ -65,3 +65,15 @@ def test_the_plan_is_registered_and_states_its_power():
     assert "Smallest detectable effect" in text and "GAIN >= 0.01" in text and "COVERAGE >= 0.70" in text
     stored = json.loads(vt.PLAN_FILE.read_text())
     assert stored["sha256"] == vt.plan_sha256()
+
+
+def test_the_run_is_the_registered_plans_and_the_readme_follows_its_verdict():
+    import sameday_v3_test as vt
+    r = json.loads(vt.OUT.read_text())
+    assert r["plan_sha256"] == json.loads(vt.PLAN_FILE.read_text())["sha256"]
+    ok = all(r["periods"][p]["gain"] >= vt.GAIN_MIN and r["periods"][p]["coverage"] >= vt.COVERAGE_MIN
+             for p in vt.PERIODS) and r["guard"]["lower_90"] > vt.GUARD
+    assert r["verdict"]["pass"] == ok
+    readme = (ENGINE.parent / "README.md").read_text()
+    if not ok:
+        assert "so it failed and nothing live builds it" in readme
