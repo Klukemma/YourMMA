@@ -159,6 +159,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **Last-game snap signals (B1-09)** (`nfl/engine/experiments/last_game_test.py`, registered and
+  run once on 2026-12-23; family of three). The player's last game read on its own: his snap share,
+  whether it was under half his usual share (an injury exit or a benching), and how far his
+  carry and target shares moved. All three passed and shipped: touchdown log loss -0.00027,
+  rushing -0.071 yards, receiving -0.045 yards, better in 2014-2019, 2020-2025 and 2026 each.
 - **Returning teammates (B1-06)** (`nfl/engine/experiments/returning_test.py`, registered and run
   once on 2026-12-23; family of three). When a starter comes back, the share his teammates took
   while he was out is handed back. It passed for rushing yards (-0.025 yards, every period
