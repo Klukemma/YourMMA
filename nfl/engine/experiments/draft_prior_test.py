@@ -77,6 +77,29 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in draft_prior_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered e02eff3, 2026-12-23 (sha256 d3c6dc3e8573...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (draft_prior_test.json). The baseline
+    equalled the shipped model on every row (gap 0.0).
+  * PASS: log loss -0.000994 (0.39742 -> 0.39643; SE 0.000164, bound
+    -0.000673); 2014-19 -0.00093, 2020-25 -0.00100, 2026 -0.00141; every
+    season better. On players' first games (1,577 rows) -0.032.
+    VERDICT: ships into nfl_td in a separate change.
+  * A correction to the plan's words, found after the run: nfl_td's `games`
+    column is not the count of games but log(1 + games). The registered code
+    used that column as the plan says ("nfl_td's `games`"), so the fade is
+    1 / (1 + log(1 + log(1 + n))) for n games: 1 at a debut, 0.59 after one
+    game, 0.48 after ten, 0.40 after a hundred - not "a quarter by 20
+    games". Every row carries some of the draft, which is why the pooled
+    gain is spread over all seasons. The secondary slices read the same
+    column: "g in 1-8" is n of 2 or more (81,652 rows, -0.00044), and "g in
+    9-32" is empty. The shipped columns are the tested ones, unchanged.
+  * The "no history" group with the draft columns: said 6.9% where 7.6%
+    scored (2014-19, 761 rows) and 7.1% where 8.0% scored (2020-25, 716),
+    log loss under the base rate in both - it meets shipped_groups()'s rule
+    (without them: 3.4% and 3.0%). As the plan says, it stays blank (nfl_td
+    HELD) until a snap chance gives the chance on the bet's basis.
+
     python nfl/engine/experiments/draft_prior_test.py [--dry-run | --register]
 """
 

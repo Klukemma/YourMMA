@@ -4039,6 +4039,28 @@
   },
   {
    "sport": "NFL",
+   "test": "draft_prior_test",
+   "arm": "D",
+   "kind": "NFL touchdown log loss",
+   "n": 84728,
+   "effect": -0.0009942891823119815,
+   "lo": -0.001316065867455917,
+   "hi": -0.000672512497168046,
+   "alpha": 0.049995790296440745,
+   "se": 0.00016417177813466094,
+   "mde": 0.00045994713957548777,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "D"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
    "test": "median_map_test",
    "arm": "rec",
    "kind": "NFL yards median map MAE",
@@ -4181,8 +4203,8 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL touchdown log loss": {
-   "arms": 7,
-   "yardstick": 0.00030766333469840377,
+   "arms": 8,
+   "yardstick": 0.00035238104338380135,
    "not_cleared": 3,
    "could_not_see_the_yardstick": 0,
    "those": []
