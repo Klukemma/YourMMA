@@ -4455,6 +4455,16 @@ if _may_log_parlays and _grade.picks_may_be_logged(EVENT_DATE, first_start=_firs
         json.dump(_shown_history, _f, indent=2)
     print(f"[Tracking] What the app shows kept on {_shown} picks")
 
+# Past cards keep their full predictions: the card card.json holds now is
+# archived before another event replaces it (card_archive.py).
+try:
+    import card_archive as _card_archive
+    _rolled = _card_archive.roll(Path(APP_DATA_DIR) / 'card.json', _app_card, Path(APP_DATA_DIR) / 'cards')
+    if _rolled:
+        print(f"\nArchived the last card: {_rolled}")
+except Exception as _err:                                      # noqa: BLE001
+    print(f"::warning::the last card was not archived: {type(_err).__name__}: {_err}")
+
 for _path in _app_export.write_all(APP_DATA_DIR, {'card': _app_card}):
     print(f"\nApp data: {_path}")
 
