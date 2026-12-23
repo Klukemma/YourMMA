@@ -87,11 +87,13 @@ import numpy as np
 import pandas as pd
 
 import soccer_backtest as bt
+import soccer_close as sclose
 import soccer_data as sd
 import soccer_export as sx
 import soccer_feed as sfeed
 import soccer_leagues as slg
 import soccer_log as sl
+import soccer_miss_audit as smiss
 import soccer_model as smod
 import soccer_schedule as ssch
 import soccer_scores as ssc
@@ -465,6 +467,8 @@ def live_record(log):
     rec["by_basis"] = sl.record(log, by=lambda p: p.get("basis") or BEFORE_LEAGUES)
     picks = list(log["picks"].values())
     rec["vs_market"] = vs_market(picks)
+    # G1-05: the closing price beside each graded pick - coverage only.
+    rec["close_record"] = sclose.record(log)
     for key, of in (("by_league", lambda p: p.get("league") or ""),
                     ("by_group", lambda p: p.get("group") or (
                         slg.group_of(p["league"]) if p.get("league") in sd.ALL_LEAGUES else ""))):
@@ -1024,7 +1028,10 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
     stats = {}
     graded = sl.grade(history, matches, now, provisional=sched.provisional, disputed=sched.disputed, stats=stats,
                       feed_status=sched.status)
+    sclose.attach(history, matches)     # G1-05: the closing price beside each graded pick
     sl.save(history, log_path)
+    # G1-09: the data-quality audit of every graded pick, beside the log (a flag never voids a pick).
+    smiss.audit(history, path=Path(log_path).with_name("miss_audit.json"))
     pending = ByKey(p for p in history["picks"].values() if not p.get("void") and not p.get("final"))
     for e in entries:
         p = history["picks"].get(e["match_id"])
