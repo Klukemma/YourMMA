@@ -43,7 +43,8 @@ def test_the_smallest_detectable_effect_is_the_two_sided_z_plus_the_power_z():
     assert math.isclose(pc.mde(0.001, 0.05), (1.959964 + 0.841621) * 0.001, rel_tol=1e-5)
 
 
-PLAN_DIRS = ("engine/experiments", "nfl/engine/experiments", "soccer/engine/experiments", "scripts/registered")
+PLAN_DIRS = ("engine/experiments", "nfl/engine/experiments", "soccer/engine/experiments", "parlays/engine/experiments",
+             "scripts/registered")
 
 
 def _plan_text(sha):
