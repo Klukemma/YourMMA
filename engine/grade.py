@@ -1287,6 +1287,10 @@ def main():
         # The parlay tickets are settled inside write_back, on the history it
         # writes, so one write carries the picks and the tickets together.
         write_back(graded, ungraded, HISTORY, index)
+        # G1-09: the data-quality audit of every graded bout, beside the log
+        # it reads (a flag never voids a pick).
+        import ufc_miss_audit
+        ufc_miss_audit.audit(json.loads(HISTORY.read_text()), path=HISTORY.with_name("miss_audit.json"))
     else:
         import copy
         shown = copy.deepcopy(history)

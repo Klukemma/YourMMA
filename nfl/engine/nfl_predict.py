@@ -64,11 +64,13 @@ import pandas as pd
 
 import nfl_approach as nap
 import nfl_backtest as bt
+import nfl_close as nclose
 import nfl_data as nd
 import nfl_export as nx
 import nfl_archive as narchive
 import nfl_features as nf
 import nfl_form as nform
+import nfl_miss_audit as nmiss
 import nfl_model as nm
 import nfl_news as nnews
 import nfl_odds as no
@@ -776,12 +778,15 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         out_games.append(game)
 
     graded = grade(history, games)
+    nclose.attach(history, games)       # G1-05: the closing price beside each graded pick
     grade_touchdowns(history, players.offense, players.snaps)
     player_ids = nd.load_player_ids()
     grade_touchdown_lists(history, players.offense, players.snaps, player_ids)
     grade_yards(history, players.offense, players.snaps)
     tickets_graded = grade_tickets(history, players.offense, players.snaps, player_ids)
     save_log(history, log_path)
+    # G1-09: the data-quality audit of every graded pick, beside the log (a flag never voids a pick).
+    nmiss.audit(history, games, path=Path(log_path).with_name("miss_audit.json"))
     td_meters = nx.td_meters(history, td_record_lines(history, players.offense, players.snaps, player_ids))
     # Each listed player's last five games before kickoff - shown, never logged.
     td_ids = {p.get("gsis_id") for g in out_games for k in TD_LISTS for p in g.get(k) or []}

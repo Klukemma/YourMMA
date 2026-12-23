@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import nfl_close
 import nfl_data as nd
 import nfl_odds as no
 import nfl_sgp as sgp
@@ -359,6 +360,8 @@ def track_record(log, games=None):
         "vs_market": vs_market(graded),
         "close_gap": close_gap(graded, games),
         "qb_check": qb_check(picks, games),
+        # G1-05: the closing price beside each graded pick - coverage only.
+        "close_record": nfl_close.record(log),
     }
 
 
