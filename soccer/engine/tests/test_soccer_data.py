@@ -203,7 +203,9 @@ def test_the_finished_seasons_are_the_single_files_to_the_byte():
     # held them on 2026-10-29 (82,482 matches).
     import hashlib
     m = sd.load_matches()
-    done = m[m["season"] <= 2025].reset_index(drop=True)
+    # The columns of then: the ones added on 2026-12-23 (expected goals,
+    # the exchange's prices) are missing in these seasons' files.
+    done = m.loc[m["season"] <= 2025, [c for c in sd.COLUMNS_BEFORE_XG if c in m]].reset_index(drop=True)
     assert len(done) == 82482
     assert hashlib.sha256(done.to_csv(index=False).encode()).hexdigest() == \
         "311bff21af9c0a2e3f11d4a63a4c5d83e078046d801c0b2f31bc1343358ab9a4"
@@ -259,3 +261,24 @@ def test_a_garbled_count_blanks_its_cell_and_too_many_keep_the_season_on_file(tm
     (p,) = sp.data_problems(logs + [f"   KEPT ON FILE after a failed or unreadable download: E0 2026"],
                             "2026-12-22T14:00:00Z", ["E0"], tmp_path)
     assert p["why"] == "too many unreadable 'hs' cells"
+
+
+def test_expected_goals_and_the_exchange_prices_are_stored_from_the_files_as_written():
+    """E1-19 / E1-11: football-data.co.uk's 2026-27 League One file carries
+    HxG / AxG and the Betfair Exchange's BFE* / BFEC*; read into hxg, axg,
+    bfe_* and bfec_* (the league probe's own download), counted per league.
+    An extra league's history file carries BFEC* only."""
+    from pathlib import Path
+    feeds = Path(__file__).resolve().parent / "fixtures" / "feeds" / "leagues"
+    rows = sd.parse(gzip.decompress((feeds / "fd_E2_2627.csv.gz").read_bytes()), 2026, leagues=["E2"])
+    df = sd.frame(rows)
+    assert df["hxg"].notna().mean() > 0.95 and df["hxg"].between(0, 8).all()
+    assert df["bfe_h"].notna().any() and df["bfec_h"].notna().any()
+    cov = sd.xg_coverage(df)
+    assert cov["E2"]["season"] == 2026 and cov["E2"]["with_xg"] == int((df["hxg"].notna() & df["axg"].notna()
+                                                                        & df["result"].notna()).sum())
+    ec = sd.frame(sd.parse(gzip.decompress((feeds / "fd_EC_2627.csv.gz").read_bytes()), 2026, leagues=["EC"]))
+    assert ec["hxg"].isna().all()                                              # EC has none
+    arg = sd.frame(sd.parse_extra(gzip.decompress((feeds / "fd_new_ARG.csv.gz").read_bytes()), league="ARG"))
+    assert arg["bfec_h"].notna().any() and arg["bfe_h"].isna().all() and arg["hxg"].isna().all()
+    assert list(sd.COLUMNS[:len(sd.COLUMNS_BEFORE_XG)]) == list(sd.COLUMNS_BEFORE_XG)   # earlier columns in place
