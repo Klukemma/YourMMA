@@ -92,7 +92,8 @@ def test_the_competitions_join_the_app_files_beside_the_leagues(tmp_path):
     out.mkdir()
     (out / "matches.json").write_text(json.dumps({"leagues": {"E0": {"name": "Premier League"}}, "league_order": ["E0"],
                                                   "groups": {"top": {"codes": ["E0"]}}, "matches": [{"league": "E0"}],
-                                                  "results": [], "not_in_app": {}}))
+                                                  "results": [], "not_in_app": {},
+                                                  "caveats": {"model": "Every league's pick is its own market's price."}}))
     (out / "performance.json").write_text(json.dumps({"backtest": {"by_league": [{"code": "E0"}]},
                                                       "track_record": {"by_league": {"E0": {"settled": 3}}}}))
     fd = pd.DataFrame({"league": ["E0"], "date": ["2026-11-01"], "home": ["Arsenal"], "away": ["Chelsea"], "hg": [1],
@@ -116,6 +117,10 @@ def test_the_competitions_join_the_app_files_beside_the_leagues(tmp_path):
           result_path=tmp_path / "none.json", root=root)
     m2 = json.loads((out / "matches.json").read_text())
     assert m2["league_order"] == m["league_order"] and len(m2["matches"]) == len(m["matches"])
+    # the model caveat on top says these are not priced by the market, once
+    cav = m2["caveats"]["model"]
+    assert cav.startswith("Every league's pick is its own market's price.") and cav.count(L.COMPS_NOTE) == 1
+    assert "Champions League has no pick until a price is posted" in cav and cav == m["caveats"]["model"]
 
 
 def test_a_failure_never_fails_the_predict_run(monkeypatch):

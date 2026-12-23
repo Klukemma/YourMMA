@@ -1,5 +1,6 @@
 """F1-01: the kickoff-timed dispatcher - its targets, its dedupe, its one
 retry, its parlays follow-up, the soccer posting watch and the credit gate."""
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -158,6 +159,9 @@ def test_the_soccer_competitions_prices_are_switched_off_and_asked_once_a_day_wh
     assert dp.soccer_inputs(None, False, on=True) == {"mode": "predict"}
     wf = (ROOT / ".github" / "workflows" / "soccer.yml").read_text()
     assert "comp_odds:" in wf and "COMP_ODDS: ${{ inputs.comp_odds }}" in wf
+    # the cost is one credit per competition with a key (h2h, one region)
+    keys = re.findall(r'"(soccer_[a-z0-9_]+)"\)', (ROOT / "soccer" / "engine" / "soccer_comps.py").read_text())
+    assert dp.SOCCER_COMP_ODDS_COST == len(set(keys)) > 0
 
 
 def test_the_dispatcher_workflow_replaces_itself_and_may_dispatch():

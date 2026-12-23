@@ -59,11 +59,11 @@ FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
 NFL_LINE_COST, UFC_COST, TD_COST = 3, 1, 1
 # The soccer competitions football-data.co.uk does not price
 # (soccer/engine/soccer_comps.py: the ones with an Odds API key - UCL, UEL,
-# UECL, the Saudi Pro League, the A-League, K League 1). SWITCHED OFF: it
-# spends credits (at most 1 per key per run, 2 runs a week: about 12 a week,
-# 52 a month) and needs the owner's go-ahead.
+# UECL, the Copa Libertadores, the Saudi Pro League, the A-League, K League
+# 1). SWITCHED OFF: it spends credits (at most 1 per key per run, 2 runs a
+# week: about 14 a week, 61 a month) and needs the owner's go-ahead.
 SOCCER_COMP_ODDS = False
-SOCCER_COMP_ODDS_COST = 6
+SOCCER_COMP_ODDS_COST = 7
 FINAL_TD_HOURS = 2                  # nfl_odds.FINAL_TD_HOURS: the games a final run prices
 CHECK_HOUR = 15                     # UTC: the UFC fight-week card check (US morning)
 PFL_HOUR = 13                       # UTC: the daily PFL card run (P1-02, 0 credits)
