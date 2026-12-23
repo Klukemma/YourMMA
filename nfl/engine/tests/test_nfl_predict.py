@@ -113,7 +113,8 @@ def test_a_re_log_leaves_the_first_numbers_as_they_were_logged():
     block existed gets a reason, not today's numbers."""
     log = {"schema": 1, "picks": {}}
     early, later = pd.Timestamp("2026-10-20 12:00"), pd.Timestamp("2026-10-25 12:00")
-    first_game = _game(market={"as_of": "2026-10-20T11:30:00Z"})
+    first_game = _game(market={"as_of": "2026-10-20T11:30:00Z", "home_ml": -400.0, "away_ml": 320.0, "spread": 9.5,
+                               "spread_price_home": -110.0, "spread_price_away": -110.0, "books": 7})
     assert npd.log_pick(log, first_game, early)
     frozen = dict(log["picks"]["2026_07_LV_KC"]["first"])
     assert npd.log_pick(log, _game(pick_prob=0.83, model_prob=0.70, market_prob=0.85, market_spread=10.5,
@@ -121,7 +122,10 @@ def test_a_re_log_leaves_the_first_numbers_as_they_were_logged():
     entry = log["picks"]["2026_07_LV_KC"]
     assert entry["first"] == frozen and entry["pick_prob"] == 0.83
     assert frozen == {**{k: first_game[k] for k in npd.FIRST_FIELDS},
+                      "first_prices": {k: first_game["market"][k] for k in npd.FIRST_PRICES},
                       "price_as_of": "2026-10-20T11:30:00Z", "logged": "2026-10-20T12:00:00Z"}
+    # C1-11: the first moneyline and spread prices are frozen with them
+    assert frozen["first_prices"]["home_ml"] == -400.0
     old = {"schema": 1, "picks": {"2026_07_LV_KC": {"first_logged": "2026-10-19T12:00:00Z", "pick_prob": 0.8}}}
     assert npd.log_pick(old, _game(), later)
     assert old["picks"]["2026_07_LV_KC"]["first"] == {"reason": npd.FIRST_MISSING}
@@ -213,6 +217,10 @@ def test_the_run_writes_the_three_files_the_app_reads(run_output):
     for g in week["games"]:
         assert g["status"] in ("final", "in progress", "upcoming")
         assert {"home_form", "away_form", "home_injuries", "away_injuries"} <= set(g)
+        # C1-08: every listed player's status by gsis id, the cut lists included
+        listed = {i["gsis_id"]: i["status"] for s in ("home", "away") for i in g[f"{s}_injuries"] if i.get("gsis_id")}
+        assert listed.items() <= g["injury_status"].items()
+        assert len(g["injury_status"]) <= g["home_injuries_total"] + g["away_injuries_total"]
         if g["status"] == "upcoming":
             assert 0.5 <= g["pick_prob"] < 1 and g["pick"] in (g["home"], g["away"])
             assert g["tier"] in ("STRONG", "SOLID", "LEAN", "TOSS-UP")

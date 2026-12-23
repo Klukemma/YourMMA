@@ -1,0 +1,155 @@
+{
+ "generated": "2026-12-23T11:25:42Z",
+ "periods_dates": {
+  "first": [
+   "2016-08-01",
+   "2023-08-08"
+  ],
+  "last3": [
+   "2023-08-09",
+   "2026-08-08"
+  ]
+ },
+ "skip_at": -0.1608260174851167,
+ "skip_share": 0.2,
+ "periods": {
+  "first": {
+   "days_v2": 1901,
+   "days_v3": 1901,
+   "kept": 1521,
+   "skipped": 380,
+   "implied_v2": -0.14854226343929827,
+   "implied_v3_kept": -0.11607123202773317,
+   "gain": 0.0324710314115651,
+   "coverage": 0.8001052077853761,
+   "implied_skipped": -0.18197897024824503,
+   "same_ticket_share": 0.2577590741714887,
+   "legs_v2": 2.9521304576538663,
+   "legs_v3": 2.5009861932938855,
+   "record_v2": {
+    "tickets": 1901,
+    "wins": 601,
+    "hit_rate": 0.3161,
+    "expected_hit_rate": 0.3094,
+    "market_hit_rate": 0.2756,
+    "mean_multiplier": 3.1,
+    "mean_legs": 2.95,
+    "profit": -46.33,
+    "roi": -0.0244,
+    "roi_low": -0.0876,
+    "roi_high": 0.038,
+    "biggest_win": 3.45,
+    "implied_roi": -0.1485,
+    "boot": [
+     -0.0876,
+     0.038
+    ]
+   },
+   "record_v3_kept": {
+    "tickets": 1521,
+    "wins": 456,
+    "hit_rate": 0.2998,
+    "expected_hit_rate": 0.2921,
+    "market_hit_rate": 0.2731,
+    "mean_multiplier": 3.26,
+    "mean_legs": 2.5,
+    "profit": -47.62,
+    "roi": -0.0313,
+    "roi_low": -0.1058,
+    "roi_high": 0.0413,
+    "biggest_win": 3.5,
+    "implied_roi": -0.1161,
+    "boot": [
+     -0.1058,
+     0.0413
+    ]
+   },
+   "gain_ok": true,
+   "coverage_ok": true
+  },
+  "last3": {
+   "days_v2": 789,
+   "days_v3": 789,
+   "kept": 539,
+   "skipped": 250,
+   "implied_v2": -0.16429997995727852,
+   "implied_v3_kept": -0.12116281205962769,
+   "gain": 0.04313716789765083,
+   "coverage": 0.6831432192648923,
+   "implied_skipped": -0.19936023342529877,
+   "same_ticket_share": 0.26869455006337134,
+   "legs_v2": 2.955640050697085,
+   "legs_v3": 2.345083487940631,
+   "record_v2": {
+    "tickets": 789,
+    "wins": 232,
+    "hit_rate": 0.294,
+    "expected_hit_rate": 0.3031,
+    "market_hit_rate": 0.2702,
+    "mean_multiplier": 3.1,
+    "mean_legs": 2.96,
+    "profit": -72.48,
+    "roi": -0.0919,
+    "roi_low": -0.1902,
+    "roi_high": 0.0091,
+    "biggest_win": 3.8,
+    "implied_roi": -0.1643,
+    "boot": [
+     -0.1902,
+     0.0091
+    ]
+   },
+   "record_v3_kept": {
+    "tickets": 539,
+    "wins": 155,
+    "hit_rate": 0.2876,
+    "expected_hit_rate": 0.2901,
+    "market_hit_rate": 0.2716,
+    "mean_multiplier": 3.25,
+    "mean_legs": 2.35,
+    "profit": -36.7,
+    "roi": -0.0681,
+    "roi_low": -0.1969,
+    "roi_high": 0.0591,
+    "biggest_win": 3.37,
+    "implied_roi": -0.1212,
+    "boot": [
+     -0.1969,
+     0.0591
+    ]
+   },
+   "gain_ok": true,
+   "coverage_ok": false
+  }
+ },
+ "guard": {
+  "pairs": 2060,
+  "mean": 0.008837467216339679,
+  "se": 0.033407733297575584,
+  "lower_90": -0.04611337652911071,
+  "bound": -0.08,
+  "ok": true
+ },
+ "verdict": {
+  "pass": false,
+  "failed": [
+   "coverage in last3"
+  ]
+ },
+ "seconds": 19.9,
+ "plan_sha256": "abc3e5481a71f4f566136030de8660bf00a934c6775601c3051c515f0955c40d",
+ "plan_registered_at": "2026-12-23T11:25:11Z",
+ "inputs": {
+  "legs_ufc.csv.gz": "fcb4a3f892851e7f90b5552e3286bfc26b7903a9a36910b7039be3fecbd4ed30",
+  "legs_nfl.csv.gz": "e53eb5c9f19310b834fcdd64120dfef3556dc89afc192683373522f80e74c0f7",
+  "legs_v2_soccer.csv.gz": "f8b99868a0100dfbf5d07c3dbeaa9964619148b9822a0e6df7a18120c04f5e75",
+  "legs_dogs_ufc.csv.gz": "fcf7deeb285b9b7334821ed4084c7db02c501e64798973c523bc0b8ceab024e5",
+  "legs_dogs_nfl.csv.gz": "9c028c9e7eea0c6acdef14014a90125e40f18fd009bbbae5b254fc1cd926f55c",
+  "legs_dogs_v2_soccer.csv.gz": "ad9d12d3bb4796162ca7b07189b889076f8632d3e1a2331a0c3f6ac669af970b",
+  "legs_v2_ou25.csv.gz": "a0dc25633d20d796dd422e1982e126626d02789e203292b7b387b42195b79d75",
+  "legs_v2_nfl_lines.csv.gz": "b15e405113112b9360f251b801980793b997efd4928ea78b541824ff19c87327",
+  "legs_v2_ufc_method.csv.gz": "62a145baee2ad0d112ff2f62e8237045732a97329f827ff9f75f9d3e01b74f7c",
+  "sameday.py": "824371c8e929a27d95f0c5231decdc053f287fd010679adf9d6c8d54d917211f"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file built any v3\nticket or computed any v3 return.\n\n  The question. With no proven edge the bookmaker's margin is the one cost\n  that is certain. LIKELIEST v2 picks the in-band combination with the\n  highest product of chances; LIKELIEST v3 (sameday.py's \"LIKELIEST v3\",\n  build_likeliest_v3) picks, from the same pool and band, the one with the\n  highest price-implied return (its legs' no-vig chances times its\n  multiplier), and skips the days whose best ticket is among the costliest.\n  Does that lower the margin paid per ticket kept, without giving up most\n  days or losing much in realised return?\n\n  What was seen before. LIKELIEST v2's record (sameday_backtest.json \"v2\":\n  -4.4% a ticket realised, -15.3% by the prices, 2,690 tickets) and the\n  spec's figures (price-implied returns of about -11% to -24% a ticket by\n  league and legs). C1-18 (devig_test.json) kept the proportional no-vig,\n  so v3 ranks by it. No v3 ticket has been built.\n\n  The days. Every ET day 2016-08-01..2026-08-08 whose v2 legs exist\n  (sameday_backtest.load_v2 / v2_days, the shipped league set: every\n  league in the app), in FIRST (2016-08-01..2023-08-08) and LAST3\n  (2023-08-09..2026-08-08). Each day: v2 = sameday.build_likeliest_v2 on\n  the day's winner legs; v3 = sameday.build_likeliest_v3 on the same legs\n  with skip_at=None (the unskipped best ticket).\n\n  The skip line. SKIP_AT = numpy.quantile (default linear) at SKIP_SHARE =\n  0.20 of the v3 tickets' price-implied returns over the FIRST days with a\n  v3 ticket. A day whose v3 ticket's price-implied return is under SKIP_AT\n  is skipped (v3 has no ticket that day). Chosen on FIRST only.\n\n  The measure, per period. I_v2: the mean price-implied return of the v2\n  tickets; I_v3: the mean price-implied return of the v3 tickets kept (not\n  skipped); GAIN = I_v3 - I_v2; COVERAGE = days with a kept v3 ticket over\n  days with a v2 ticket.\n\n  The rule. v3 PASSES only if all three hold:\n    (a) GAIN >= 0.01 (one point) in FIRST and in LAST3;\n    (b) COVERAGE >= 0.70 in FIRST and in LAST3;\n    (c) the guard, over FIRST and LAST3 together: on the days with a kept\n        v3 ticket and a v2 ticket, the realised profit of v3 less v2 (1\n        unit each, settled at the prices on file, void legs paying 1.0),\n        mean - 1.644854 x its standard error (days independent) above -0.08.\n  (a) and (b) read no outcome; (c) is a guard against a large realised\n  loss, not a claimed gain. If v3 passes, SKIP_AT is written into\n  sameday.py and LIKELIEST v3 replaces LIKELIEST v2 for days built after\n  it ships; every v2 ticket already logged and v2's measured record stay.\n  If it fails, sameday.py keeps SKIP_AT = None, nothing live builds v3,\n  and the result is written down.\n\n  Reported, never gating: the realised record of each (tickets, hit rate,\n  return with the backtest's day bootstrap) in each period; the share of\n  days where v3 and v2 are the same ticket; legs per ticket; the sports\n  mixed; the skipped days' mean price-implied return. Stake's margins are\n  not the average book's (est.): a lower margin on file is a lower margin\n  at Stake only as far as Stake prices like the market.\n\n  Smallest detectable effect (G1-03). (a) and (b) are not sampling\n  tests: they are read off the prices on every day. The guard (c): from\n  --dry-run, which builds the tickets but reads no result and prints no\n  return - the variance of each day's paired profit difference predicted\n  from the legs' no-vig chances (the two tickets' win chances and their\n  joint chance from the legs they share). 2,690 days have a v2 ticket and\n  v3 has one on the same 2,690 days: predicted SE 0.0279 over all of them,\n  about 0.0312 once the skip removes a fifth (0.0279 / sqrt(0.8)). A true\n  difference of 0 clears the -0.08 bound with 80% power when the SE is\n  under 0.08 / (1.644854 + 0.841621) = 0.0322: the guard is just powered\n  for no difference (about 82% at 0.0312), about 61% for a true loss of\n  2 points, and a true loss of 4 points or more fails more often than it\n  passes. A guard fail at a small true loss is not evidence of one. The kind\n  \"same-day ticket realised return\" has no past effects in\n  scripts/registered/registry.json: no yardstick.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into sameday_v3_test_plan.sha256 at registration,\n  and main() refuses to run if either has moved.\n\n"
+}

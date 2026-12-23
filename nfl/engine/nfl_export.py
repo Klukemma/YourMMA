@@ -22,13 +22,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import nfl_close
 import nfl_data as nd
 import nfl_odds as no
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
+import nfl_sgp_links as sgp_links
+import nfl_sgp3 as sgp3
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as soccer's)
+import expected_range  # noqa: E402  (shared/expected_range.py: G1-20, the same range in every app)
 
 APP = nd.NFL / "app"
 APP_DATA = APP / "data"
@@ -209,6 +213,19 @@ def team_entry(code, state, record, rank, qb_names):
     }
 
 
+def season_range(graded):
+    """G1-20: the latest season's graded picks - the chance the pick was
+    logged with, and whether it was right - against the range those chances
+    expected (shared/expected_range.py), with the replay's NFL line."""
+    seasons = [int(p["season"]) for p in graded if p.get("season") is not None]
+    if not seasons:
+        return expected_range.block([], "this season")
+    season = max(seasons)
+    return expected_range.block([(p.get("pick_prob"), bool(p["correct"])) for p in graded
+                                 if p.get("season") is not None and int(p["season"]) == season],
+                                f"in the {season} season", replay=expected_range.replay("NFL"))
+
+
 def vs_market(graded):
     """G1-16: the graded picks beside the market's own on the same games
     (shared/market_record.score): each game's outcome is the home side's
@@ -364,6 +381,10 @@ def track_record(log, games=None):
         "vs_market": vs_market(graded),
         "close_gap": close_gap(graded, games),
         "qb_check": qb_check(picks, games),
+        # G1-05: the closing price beside each graded pick - coverage only.
+        "close_record": nfl_close.record(log),
+        # G1-20: this season's count right against the range its chances expected.
+        "expected_range": season_range(graded),
     }
 
 
@@ -874,9 +895,19 @@ def _live(log, rule):
     logged = [p for p in (log.get("picks") or {}).values()
               if any(t.get("version") == rule.VERSION for t in p.get("tickets") or [])]
     tickets = [t for p in logged for t in p["tickets"] if t.get("version") == rule.VERSION]
+    kinds = rule.summarise(tickets)
+    # G1-20: each kind's season-to-date count of tickets that landed against
+    # the range the product chances (of the legs that stood) expected.
+    season = max((int(p["season"]) for p in logged if p.get("season") is not None), default=None)
+    for kind, m in kinds.items():
+        decided = [t for p in logged if p.get("season") is not None and int(p["season"]) == season
+                   for t in p["tickets"] if t.get("version") == rule.VERSION and t.get("kind") == kind
+                   and t.get("built") and t.get("result") in (sgp.WON, sgp.LOST) and t.get("chance_graded") is not None]
+        m["expected_range"] = expected_range.block([(t["chance_graded"], t["result"] == sgp.WON) for t in decided],
+                                                   f"in the {season} season" if season else "this season")
     return logged, {"games": len(logged), "graded_games": sum(bool(p.get("tickets_graded")) for p in logged),
                     "first_kickoff": min((p["kickoff"] for p in logged), default=None),
-                    "kinds": rule.summarise(tickets)}
+                    "kinds": kinds}
 
 
 def _v1_caveats():
@@ -918,6 +949,59 @@ def sgp_v1_block(log, history=None):
     }
 
 
+PRICE_DRIFT = nd.NFL / "engine" / "experiments" / "price_drift_test.py"
+SGP3_TEST = nd.NFL / "engine" / "experiments" / "sgp3_medium_test.py"
+
+
+def price_timing():
+    """C1-11: when to place the bet - the pre-registered drift check's
+    verdict and its sentence once it has run (experiments/price_drift_test.
+    json), else how many games are ready of the 250 it needs. Never a drift
+    computed outside that test; a failure to read it says why."""
+    import importlib.util
+    try:
+        spec = importlib.util.spec_from_file_location("price_drift_test", PRICE_DRIFT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.status()
+    except Exception as e:      # the panel says why, never a number dressed as one
+        return {"state": "missing", "rows": None, "needed": None,
+                "text": f"When to place the bet: the check could not be read ({type(e).__name__})."}
+
+
+def sgp3_block(replay=None, result=None):
+    """C1-02: v3's MEDIUM shown beside v2's until its pre-registered quote
+    test decides - the replay's bar, the pairs the decision needs and the
+    words, all from experiments/sgp3_medium_replay.json and the test's own
+    constants; `show` False once the decision is on file."""
+    import importlib.util
+    try:
+        spec = importlib.util.spec_from_file_location("sgp3_medium_test", SGP3_TEST)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        replay, result = Path(replay or mod.REPLAY_OUT), Path(result or mod.OUT)
+        if not replay.exists():
+            return {"show": False, "reason": "the v3 replay has not run (experiments/sgp3_medium_test.py)"}
+        r = json.loads(replay.read_text())
+        bar, h = r["ratio"]["bar"], r["ratio"]
+        decided = json.loads(result.read_text())["verdict"] if result.exists() else None
+    except Exception as e:      # never a number dressed as one
+        return {"show": False, "reason": f"the v3 test could not be read ({type(e).__name__})"}
+    if decided is not None:
+        words = ("The paired-quote test passed: v3's MEDIUM is to replace v2's." if decided["v3_replaces_medium"]
+                 else "The paired-quote test did not pass: v2's MEDIUM stays and the v3 slip is no longer shown.")
+    else:
+        words = (f"Where v3's MEDIUM (the pick's-team scorer and, unless the UNDER is clearly likelier, the OVER) "
+                 f"differs from v2's, its slip is shown under v2's with its own odds box - not a ticket yet. Type "
+                 f"Stake's quote for both before kickoff: once {mod.MIN_PAIRS} games have both, a test written down "
+                 f"before any quote was typed decides once. v3 replaces MEDIUM only if, at the median, its quote is "
+                 f"more than {bar:.3f} of v2's: in the {mod.SEASONS[0]}-{mod.SEASONS[1]} replay v3's slip hit "
+                 f"{h['hit_v3']:.1%} against v2's {h['hit_v2']:.1%} on the {h['games']:,} games where they differ, "
+                 "and the bar allows for that replay's uncertainty.")
+    return {"show": decided is None, "version": sgp3.VERSION, "min_pairs": mod.MIN_PAIRS, "bar": bar,
+            "decided": decided, "text": words, "reason": None}
+
+
 def sgp_block(log, history=None, v1_history=None):
     """week.json's "sgp": v2's (sgp-v2, nfl_sgp2) ticket meters, history and
     live, the pair it was chosen with and the grid, and its rule's words -
@@ -954,6 +1038,13 @@ def sgp_block(log, history=None, v1_history=None):
                numbers, not SMALL's pick's-team clause, whose motivating
                seasons overlap CONFIRM
       v1       sgp_v1_block: v1's history and live meters, retired
+      price_timing  price_timing(): C1-11's when-to-bet sentence, or how many
+               games its pre-registered check still waits for
+      links    nfl_sgp_links.block(): C1-01's map from a ticket's product
+               chance and leg pairs to its chance with same-game links
+               (the stake box's fair odds), or why it does not ship
+      v3       sgp3_block(): C1-02's shadow MEDIUM - whether the stake box
+               shows it, the paired quotes its test needs and the bar
     """
     logged, live = _live(log, sgp2)
     live["confident_games"] = sum(
@@ -973,4 +1064,7 @@ def sgp_block(log, history=None, v1_history=None):
         "live": live,
         "caveats": caveats,
         "v1": sgp_v1_block(log, v1_history),
+        "price_timing": price_timing(),
+        "links": sgp_links.block(),
+        "v3": sgp3_block(),
     }

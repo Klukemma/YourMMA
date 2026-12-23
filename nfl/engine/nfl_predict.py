@@ -64,14 +64,18 @@ import pandas as pd
 
 import nfl_approach as nap
 import nfl_backtest as bt
+import nfl_close as nclose
 import nfl_data as nd
 import nfl_export as nx
 import nfl_archive as narchive
 import nfl_features as nf
 import nfl_form as nform
+import nfl_miss_audit as nmiss
 import nfl_model as nm
 import nfl_news as nnews
 import nfl_odds as no
+import nfl_td_blend as td_blend
+import nfl_sgp3 as sgp3
 import nfl_players as nplayers
 import nfl_injury_tag as ninj
 import nfl_props as nprops
@@ -155,6 +159,9 @@ def save_log(log, path=LOG):
 FIRST_FIELDS = ("pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
                 "model_spread", "market_spread", "model_total", "market_total")
 FIRST_MISSING = "first logged before the first numbers were kept"
+# C1-11: the first price bought for the moneyline and the spread, beside
+# the chances - so the week's price drift is read from the price itself.
+FIRST_PRICES = ("home_ml", "away_ml", "spread", "spread_price_home", "spread_price_away", "books")
 
 
 def code_stamp(directory=None):
@@ -182,8 +189,10 @@ def first_numbers(entry, game, now):
         return entry["first"]
     if entry:
         return {"reason": FIRST_MISSING}
+    market = game.get("market") or {}
     return dict({k: game.get(k) for k in FIRST_FIELDS},
-                price_as_of=(game.get("market") or {}).get("as_of"), logged=stamp(now))
+                first_prices={k: market.get(k) for k in FIRST_PRICES} if market else None,
+                price_as_of=market.get("as_of"), logged=stamp(now))
 
 
 def log_pick(log, game, now, marks=None):
@@ -402,7 +411,9 @@ def grade_tickets(log, player_games, snaps=None, player_ids=None):
             continue
         box = by_game.get_group(gid)
         tds = dict(zip(box["player_id"], box["rushing_tds"].fillna(0) + box["receiving_tds"].fillna(0)))
-        legs = {leg["gsis_id"]: leg for t in tickets for leg in t.get("legs") or [] if leg["kind"] == "TD"}
+        # C1-02: a v3 shadow's TD legs too, so it is graded with the game.
+        legs = {leg["gsis_id"]: leg for t in tickets for x in (t, t.get("shadow_v3") or {})
+                for leg in x.get("legs") or [] if leg["kind"] == "TD"}
         played = {g: True if g in tds else _played(snap_index, gid, leg) for g, leg in legs.items()}
         if any(v is None for v in played.values()):
             continue                  # no box line and no snap counts yet: wait
@@ -413,6 +424,8 @@ def grade_tickets(log, player_games, snaps=None, player_ids=None):
             rule = TICKET_RULES.get(t.get("version"))
             if rule is not None:
                 t.update(rule.grade_ticket(t, result))
+            if t.get("shadow_v3"):         # C1-02: report-only, never in v2's meters
+                t["shadow_v3"] = sgp3.grade_ticket(t["shadow_v3"], result)
         p["tickets_graded"] = True
         graded += 1
     return graded
@@ -717,6 +730,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
             "away_injuries": full_injuries["away"][:INJURIES_PER_TEAM],
             "home_injuries_total": len(full_injuries["home"]),
             "away_injuries_total": len(full_injuries["away"]),
+            # C1-08: every listed player's status by gsis id, both sides,
+            # uncut - what a ticket's touchdown leg badges.
+            "injury_status": {i["gsis_id"]: i["status"] for s in ("home", "away")
+                              for i in full_injuries[s] if i.get("gsis_id")},
             "market": market,
         }
         key = nplayers.for_game(players, row, season, week, kickoff)
@@ -782,12 +799,15 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         out_games.append(game)
 
     graded = grade(history, games)
+    nclose.attach(history, games)       # G1-05: the closing price beside each graded pick
     grade_touchdowns(history, players.offense, players.snaps)
     player_ids = nd.load_player_ids()
     grade_touchdown_lists(history, players.offense, players.snaps, player_ids)
     grade_yards(history, players.offense, players.snaps)
     tickets_graded = grade_tickets(history, players.offense, players.snaps, player_ids)
     save_log(history, log_path)
+    # G1-09: the data-quality audit of every graded pick, beside the log (a flag never voids a pick).
+    nmiss.audit(history, games, path=Path(log_path).with_name("miss_audit.json"))
     td_meters = nx.td_meters(history, td_record_lines(history, players.offense, players.snaps, player_ids))
     # Each listed player's last five games before kickoff - shown, never logged.
     td_ids = {p.get("gsis_id") for g in out_games for k in TD_LISTS for p in g.get(k) or []}
@@ -891,13 +911,22 @@ def game_legs(game, market, td_prices, first):
                        "team": game[side], "prob": p["prob"],
                        "rookie": sgp.is_rookie(first, p["gsis_id"], game["season"]),
                        "decimal": dec((td_prices.get(p["gsis_id"]) or {}).get("price"))})
-    return sgp.game_legs(game["home"], game["away"], p_home=game.get("home_prob"),
+    # C1-05 with B1-01: once B1-01's test passes, a priced TD chance is the
+    # books blend before the legs are ranked (nfl_td_blend); until then, as is.
+    td = td_blend.blend_candidates(td, {g: no.td_price(v) for g, v in (td_prices or {}).items()},
+                                   game.get("kickoff"))
+    legs = sgp.game_legs(game["home"], game["away"], p_home=game.get("home_prob"),
                          spread_line=m.get("spread"),
                          home_spread_price=dec(m.get("spread_price_home")),
                          away_spread_price=dec(m.get("spread_price_away")),
                          total_line=m.get("total"), over_price=dec(m.get("total_price_over")),
                          under_price=dec(m.get("total_price_under")),
                          home_ml=dec(m.get("home_ml")), away_ml=dec(m.get("away_ml")), td=td)
+    blended = {f"TD:{c['gsis_id']}": c["p_model"] for c in td if c.get("blended")}
+    for leg in legs:
+        if leg["key"] in blended:
+            leg["p_model"] = blended[leg["key"]]      # the model's own chance, kept beside the blend
+    return legs
 
 
 def game_tickets(game, market, td_prices, first, version=LIVE_VERSION):
@@ -933,7 +962,27 @@ def game_tickets(game, market, td_prices, first, version=LIVE_VERSION):
         t.update(version=version, est=True, **extra)
         for leg in t["legs"]:
             leg.update(_leg_price(leg, game, m, td_prices))
+    if version == sgp2.VERSION:
+        _shadow_v3(tickets, legs, game, m, td_prices, extra)
     return tickets
+
+
+def _shadow_v3(tickets, legs, game, m, td_prices, extra):
+    """C1-02: v3's MEDIUM (nfl_sgp3) beside v2's, as `shadow_v3` on v2's
+    MEDIUM, only where it differs - priced, flagged `shadow`, with its
+    `shape` - so the stake box can take Stake's quote for both slips. It is
+    logged and graded with the pick, never counted in v2's meters, and no
+    live ticket is v3's until experiments/sgp3_medium_test.py decides."""
+    v3 = sgp3.build_tickets(legs, extra.get("pick"), extra.get("pick_prob"))
+    shadow = sgp3.medium_shadow(tickets, v3)
+    medium = next((t for t in tickets if t["kind"] == "medium"), None)
+    if shadow is None or medium is None or not medium["built"]:
+        return
+    shadow = dict(shadow, version=sgp3.VERSION, est=True, shadow=True, change=sgp3.change(medium, shadow),
+                  shape=sgp3.shape(shadow) if shadow["built"] else None, **extra)
+    for leg in shadow["legs"]:
+        leg.update(_leg_price(leg, game, m, td_prices))
+    medium["shadow_v3"] = shadow
 
 
 def attach_td_prices(game, td_prices):

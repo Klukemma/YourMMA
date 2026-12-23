@@ -87,11 +87,13 @@ import numpy as np
 import pandas as pd
 
 import soccer_backtest as bt
+import soccer_close as sclose
 import soccer_data as sd
 import soccer_export as sx
 import soccer_feed as sfeed
 import soccer_leagues as slg
 import soccer_log as sl
+import soccer_miss_audit as smiss
 import soccer_model as smod
 import soccer_schedule as ssch
 import soccer_scores as ssc
@@ -99,6 +101,7 @@ import soccer_teams as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as the NFL's)
+import expected_range  # noqa: E402  (shared/expected_range.py: G1-20, the same range in every app)
 
 AHEAD = timedelta(days=10)      # how far ahead the app shows fixtures (the feeds ask ESPN 10 days ahead)
 BEHIND = timedelta(days=4)      # how far back it shows full-time results
@@ -453,6 +456,23 @@ def live_log_loss(log):
     return {"min": LIVE_MIN, "cells": out, "no_basis": before}
 
 
+def season_range(picks, one_league=False):
+    """G1-20: the settled picks of each league's current season (the latest
+    season it has a pick logged in) - the chance of the pick, and whether
+    it was right - against the range those chances expected
+    (shared/expected_range.py), priced or not; with the replay's soccer line."""
+    latest = {}
+    for p in picks:
+        if p.get("league") and p.get("season") is not None:
+            latest[p["league"]] = max(latest.get(p["league"], 0), int(p["season"]))
+    rows = [(p.get("pick_prob"), bool(p["correct"])) for p in picks
+            if not p.get("void") and p.get("final") and p.get("correct") is not None
+            and p.get("season") is not None and latest.get(p.get("league")) == int(p["season"])]
+    scope = (f"in its {sx.season_label_of(next(iter(latest)), max(latest.values()))}"
+             if one_league and len(latest) == 1 else "in each league's current season")
+    return expected_range.block(rows, scope, replay=expected_range.replay("soccer"))
+
+
 def live_record(log):
     """The live record (soccer_log.record), pooled as the app has always read
     it, and per league, per group and per basis of the pick - a league's
@@ -465,11 +485,15 @@ def live_record(log):
     rec["by_basis"] = sl.record(log, by=lambda p: p.get("basis") or BEFORE_LEAGUES)
     picks = list(log["picks"].values())
     rec["vs_market"] = vs_market(picks)
+    # G1-05: the closing price beside each graded pick - coverage only.
+    rec["close_record"] = sclose.record(log)
     for key, of in (("by_league", lambda p: p.get("league") or ""),
                     ("by_group", lambda p: p.get("group") or (
                         slg.group_of(p["league"]) if p.get("league") in sd.ALL_LEAGUES else ""))):
         for k, r in rec[key].items():
             r["vs_market"] = vs_market([p for p in picks if of(p) == k])
+            r["expected_range"] = season_range([p for p in picks if of(p) == k], key == "by_league")
+    rec["expected_range"] = season_range(picks)
     weeks = {}
     for p in log["picks"].values():
         if not p.get("final") or p.get("correct") is None:
@@ -1024,7 +1048,10 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
     stats = {}
     graded = sl.grade(history, matches, now, provisional=sched.provisional, disputed=sched.disputed, stats=stats,
                       feed_status=sched.status)
+    sclose.attach(history, matches)     # G1-05: the closing price beside each graded pick
     sl.save(history, log_path)
+    # G1-09: the data-quality audit of every graded pick, beside the log (a flag never voids a pick).
+    smiss.audit(history, path=Path(log_path).with_name("miss_audit.json"))
     pending = ByKey(p for p in history["picks"].values() if not p.get("void") and not p.get("final"))
     for e in entries:
         p = history["picks"].get(e["match_id"])

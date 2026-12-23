@@ -165,7 +165,42 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   loss, 2014-2019 worse) and receiving yards (2026 worse), and Questionable teammates counted at
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
-  scored) but not the family's, so nothing changed there.
+  scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
+  game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
+  no test; the chance is unchanged.
+- **The game script's run/pass mix (B1-13)** (`nfl/engine/experiments/script_volume_test.py`,
+  registered and run once on 2026-12-23; family of three). The team's expected designed runs and
+  dropbacks from the spread, total, home field and its own pass habit, times the player's share.
+  None passed: rushing +0.002 yards, receiving -0.0007, passing -0.03 with a wide interval.
+  Implied points and the player's own volume already carry it; nothing shipped.
+- **A change of starting quarterback (B1-15)** (`nfl/engine/experiments/qb_change_test.py`,
+  registered and run once on 2026-12-23; family of three). Who gets the ball when the starter
+  changes: the change by position, the new starter's rating against the passers the player had,
+  and how much the new starter runs. None passed: touchdowns worse (+0.00016), rushing mixed,
+  receiving -0.009 yards with its interval just reaching 0. Nothing shipped.
+- **The opponent's defenders out (A1-13)** (`nfl/engine/experiments/opp_defense_test.py`,
+  registered and run once on 2026-12-23; family of three). How much of the opposing defence's
+  usual playing time is listed Out or Doubtful, backs and front seven apart. All three arms were
+  worse: touchdown log loss +0.00007, rushing +0.003 yards, receiving +0.004 yards. The implied
+  points already carry it; nothing shipped.
+- **Defences that funnel targets to tight ends or backs (B1-14), dropped at its gate**
+  (`nfl/engine/experiments/funnel_gate.py`, `funnel_gate.json`). Reading targets only, a
+  defence's share of targets to tight ends in the first half of a season correlated 0.13 with the
+  second half (backs 0.21) over 2014-2019, under the 0.3 gate. Not sticky enough to model; nothing
+  built.
+- **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
+  (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
+  weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
+  players who took a snap that week, over the 1% gate, so it stopped. The bad rows are 2013-2015's
+  (reserve status with an active code); from 2017 on none snapped. Re-opening it on the reserve
+  codes, or from 2016 on, is the owner's call.
+- **A 50% range beside each yards number (B1-12)** (`nfl/engine/experiments/band_test.py`,
+  registered and run once on 2026-12-23). The range half of past games like his fell in, to be
+  shown only where it was measured to hold half the games in every group of 300 or more. None of
+  receiving, rushing or passing passed (overall 48-52%, but quarterbacks' small rushing numbers
+  held 39-41% and receivers projected 5-10 yards 57%), so no range is shown. The plan warned the
+  rule fails a perfect range by chance 74-97% of the time; some of these misses are larger than
+  that noise.
 - **Where a player was drafted (B1-16)** (`nfl/engine/experiments/draft_prior_test.py`, registered
   and run once on 2026-12-23; one test). The draft pick and years since the draft, in full at a
   player's first game and fading as he plays. It passed and shipped into the touchdown chance:
@@ -366,6 +401,36 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
   version's rule, beside the game's v2 tickets. week.json's `sgp` block is v2's - its history,
   the chosen pair and the whole grid, its live meters and its rule's sentences - with v1's
   history and live meters under `sgp.v1`, labelled retired.
+- **The stake box's fair odds know that same-game legs move together (C1-01).** A ticket's
+  chance on the card is still its legs' chances multiplied together. The stake box's fair odds
+  use a small map per ticket kind that adjusts that product by the pairs the ticket holds
+  (a scorer with the OVER or the UNDER, with his own team's result or the other team's, two
+  scorers): `nfl_sgp_links.py`, fitted on v1's 2014-2019 replay by a pre-registered test
+  (`experiments/sgp_links_test.py`, run once; result in `sgp_links_test.json`) that it passed
+  on 2020-2025 and was not worse on the 2026 live tickets. The map's numbers are read from that
+  file. A ticket whose touchdown leg has no team keeps the product line, with why.
+- **v3's MEDIUM, judged on Stake's own quotes (C1-02).** `nfl_sgp3.py` changes MEDIUM only:
+  its scorer from the pick's team and the OVER unless the UNDER is clearly likelier. It is a
+  shadow: where it differs from v2's MEDIUM, its slip is shown under v2's with a second odds
+  box, logged and graded with the pick, and never counted in v2's meters. A pre-registered
+  test (`experiments/sgp3_medium_test.py`) set its bar once from the 2014-2025 replay
+  (`sgp3_medium_replay.json`); v3 replaces MEDIUM only if, over at least 15 games with both
+  quotes typed before kickoff, the median of Stake's v3 quote over its v2 quote clears that
+  bar. A linked slip lands more often, but Stake's builder may shorten it by more than that.
+- **My quotes (C1-14).** Each quote typed in a stake box stays on the phone with the ticket's
+  kind, est. payout, slip shape, game and when it was typed. The Parlays tab's "My quotes"
+  shows, per kind and per shape, how many and the median of Stake's price over the est.
+  payout (from five quotes); Copy puts them on the clipboard as a backup and as the file the
+  v3 test reads. Nothing is sent anywhere.
+- **When to place the bet (C1-11).** Each logged pick keeps the first prices it was made with
+  (`first.first_prices`), so a pre-registered check (`experiments/price_drift_test.py`) can ask
+  whether the pick's price shortens from the first price seen a day or more before kickoff to
+  the close. It runs once 250 games have both; until then the Parlays tab's "Before staking"
+  says how many are ready, counted from the data.
+- **TD chances blended with the books' price, once tested (C1-05 with B1-01).** If B1-01's
+  test (`experiments/td_price_blend.py`) passes, the tickets rank their touchdown legs on the
+  same blend (`nfl_td_blend.py`), the model's own chance kept beside it; until then nothing
+  changes.
 - Nothing here is called a bet or an edge: the market is hard to beat, and a parlay
   multiplies the margin of every leg.
 

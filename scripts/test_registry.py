@@ -37,7 +37,10 @@ PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
                ("returning_test", ["T", "R", "C"]),
                ("last_game_test", ["T", "R", "C"]),
                ("air_yards_test", ["C", "P"]),
-               ("draft_prior_test", ["D"])]
+               ("draft_prior_test", ["D"]),
+               ("opp_defense_test", ["T", "R", "C"]),
+               ("qb_change_test", ["T", "R", "C"]),
+               ("script_volume_test", ["R", "C", "P"])]
 
 
 def _z(alpha):
@@ -81,6 +84,17 @@ def _ufc_listed(test, data):
                  "kind": "UFC KO vs submission log loss", "n": data["fights"], "effect": data["mean_d"],
                  "lo": data["lo"], "hi": data["hi"], "alpha": 0.05, "se": se, "mde": pc.mde(se, 0.05),
                  "better": "lower"}]
+    if test == "stat_robbed_test" and "market" in data:
+        # D1-15: the signed residual of robbed / lucky fighters' next fights,
+        # two arms at alpha 0.05 / 2; positive means the next price was wrong.
+        out = []
+        for arm in ("market", "blend"):
+            a = data[arm]
+            se = pc.observed_se({"event_low": a["event"][0], "event_high": a["event"][1]}, 0.025)
+            out.append({"sport": "UFC", "test": test, "arm": arm, "kind": "UFC next-fight signed residual",
+                        "n": a["n"], "effect": a["mean"], "lo": a["low"], "hi": a["high"], "alpha": 0.025,
+                        "se": se, "mde": pc.mde(se, 0.025), "better": "higher"})
+        return out
     return []
 
 

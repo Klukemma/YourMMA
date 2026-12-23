@@ -58,6 +58,7 @@ READS = {
     "nfl/data/*.csv.gz": _INPUT,
     "nfl/data/news.json": "the news feed on file, read as input",
     "nfl/data/prediction_history.json": "the pick log: a guard on what the run writes",
+    "nfl/data/odds_history/*": "the price ledger, read as input: C1-11 counts the games with an early price",
     # The ticket histories the replay rewrites, read by the run as the
     # meters' input and checked for shape; the one test that checks their
     # numbers still reproduce is marked snapshot (test_nfl_sgp2_backtest).

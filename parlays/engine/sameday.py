@@ -218,6 +218,31 @@ stay as they are (kept on the page as v1); v2 is measured on its own.
            had been seen. The extra leagues and the new markets were chosen
            on the scouts' outcome-free counts, not on any result.
 
+LIKELIEST v3 (C1-17) - fixed here on 2026-12-23, before its test
+(experiments/sameday_v3_test.py, pre-registered) computed any v3 ticket.
+It ships only if that test passes; until then nothing live builds it, and
+v1's and v2's rules and records stay as they are.
+
+  WHY      with no proven edge the bookmaker's margin is the one cost that
+           is certain, and it varies a lot from ticket to ticket (league,
+           legs). Among tickets of the same band the one that pays the
+           least margin returns the most at fair prices.
+  RULE     the LIKELIEST v2 pool (the POOL 12 likeliest winner legs, each
+           at least MIN_P), the same BAND and MAX_LEGS - but among the
+           in-band combinations the one with the highest PRICE-IMPLIED
+           RETURN, the product over its legs of p_market x decimal (each
+           leg's no-vig chance times its price; with the proportional
+           no-vig this is 1 / (1 + the event's overround), so it ranks by
+           the margin paid). Ties: the search's own order (fewer legs).
+           The no-vig chance is the proportional one: C1-18's test kept it
+           (experiments/devig_test.json).
+  SKIP     a day whose v3 ticket's price-implied return is under SKIP_AT
+           gets no ticket, and the page says "Skip today: the best ticket
+           pays X% in margin" (X from the ticket's own prices). SKIP_AT is
+           the SKIP_SHARE (0.20) quantile of the v3 tickets' price-implied
+           returns over FIRST (2016-08-01..2023-08-08), computed once by
+           the test and written into SKIP_AT here only if it passes.
+
 Legs are dicts parlay_profiles' search and settlement read (engine/
 parlay_profiles.py): key (sport-prefixed, so one leg per event holds across
 sports), decimal, p, p_market, side "pick", market "moneyline" and result
@@ -267,6 +292,12 @@ PROPS_LIVE_BAND = (3.6, 4.2)
 PROPS_HISTORY_END = "2024-12-07"
 MIXED_POOL_OTHER = 6
 LEG_MARKETS = ("1X2", "OU25", "SPREAD", "TOTAL", "METHOD")
+
+# LIKELIEST v3 (C1-17): see the module docstring. SKIP_AT stays None until
+# the pre-registered test passes and fixes it from FIRST.
+V3_VERSION = 3
+SKIP_SHARE = 0.20
+SKIP_AT = None
 METHOD_TYPES = ("KO/TKO", "Submission", "Decision")
 
 
@@ -636,3 +667,47 @@ def build_props(legs, method_legs, salt=PROPS_SALT, band=BAND, price_key="decima
                   "estimated": any(l.get("estimated") for l in paid_legs)})
         return t
     return None
+
+
+# ---------------------------------------------------------------- LIKELIEST v3 (C1-17)
+
+def implied_value(l):
+    """A leg's price-implied return factor: its no-vig chance times its
+    price (1 / (1 + its event's overround) for a proportional no-vig), or
+    None when it has no market chance."""
+    if l.get("p_market") is None:
+        return None
+    return float(l["p_market"]) * float(l["decimal"])
+
+
+def implied_return(t):
+    """A ticket's price-implied return: the product of its legs' no-vig
+    chances times its multiplier, less 1 (the backtest's `implied`)."""
+    if t is None or t.get("p_market") is None:
+        return None
+    return float(t["p_market"]) * float(t["multiplier"]) - 1.0
+
+
+def build_likeliest_v3(legs, skip_at="rule"):
+    """LIKELIEST v3: the LIKELIEST v2 pool and band, the combination with
+    the highest price-implied return. Returns the ticket, with `skip` True
+    (and the reason) when its price-implied return is under the skip line
+    - SKIP_AT by default ("rule"), a number, or None for no skipping. None
+    when nothing fits."""
+    usable = [dict(l, value=implied_value(l)) for l in legs
+              if l and is_winner(l) and l.get("p") is not None and l["p"] >= MIN_P and implied_value(l) is not None]
+    pool = sorted(usable, key=lambda l: -l["p"])[:POOL]
+    picked = pp._search([(pool, 1, MAX_LEGS)], BAND, objective="value", max_legs=MAX_LEGS)
+    if not picked:
+        return None
+    t = pp.ticket(picked, "same_day_v3", BAND)
+    t = _finish(t)
+    t["version"] = V3_VERSION
+    t["implied_return"] = implied_return(t)
+    line = SKIP_AT if skip_at == "rule" else skip_at
+    t["skip_at"] = line
+    t["skip"] = line is not None and t["implied_return"] < line
+    t["skip_reason"] = (f"Skip today: the best ticket pays {-t['implied_return']:.1%} in margin"
+                        if t["skip"] else None)
+    return t
+

@@ -147,7 +147,8 @@ const ctx = { console, URLSearchParams, setTimeout, clearTimeout, setInterval: (
     querySelector: () => null, addEventListener() {}, documentElement: mk("html"), readyState: "complete",
     body: { children: [], appendChild() {} }, createElement: () => mk("x") } };
 if (process.env.NO_STORAGE) Object.defineProperty(ctx, "localStorage", { get() { throw new Error("blocked"); } });
-else ctx.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) };
+else ctx.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)),
+  get length() { return store.size; }, key: (i) => [...store.keys()][i] ?? null };
 Object.assign(ctx, { window: ctx, matchMedia: () => ({ matches: false }), addEventListener() {}, scrollTo() {},
   __YOURNFL_DATA__: { week: JSON.parse(fs.readFileSync(dataPath, "utf8")) }, __YOURNFL_EAGER__: true,
   requestAnimationFrame: (f) => 0 });
@@ -302,7 +303,11 @@ def test_each_ticket_shows_its_legs_chance_and_est_payout_from_the_payload(tmp_p
         assert t["built"], t["kind"]
         assert f'<b class="num">{_pct(t["chance"])}</b> <span class="mini">the product of the legs\' chances</span>' in card
         assert f'returns <b class="num">${stake * t["est_payout"]:.2f}</b> <span class="est">est.</span>' in card
-        assert f'Fair odds at the product chance: <b class="num">{1 / t["chance"]:.2f}</b>' in card
+        import nfl_sgp_links as links                     # C1-01: the linked chance when its test passed
+        lc = links.linked_chance(t, s["links"])
+        assert (f'Fair odds at the product chance: <b class="num">{1 / t["chance"]:.2f}</b>' if lc is None else
+                f'Est. chance with same-game links: <b class="num">{_pct(lc)}</b> <span class="est">est.</span> · '
+                f'fair odds <b class="num">{1 / lc:.2f}</b>') in card
         for leg in t["legs"]:
             assert f'<span class="num lead">{_pct(leg["chance"], 0)}</span>' in card
             assert f'<span class="mini num"> {leg["decimal"]:.2f}</span> <span class="est">est.</span>' in card
@@ -385,7 +390,9 @@ def test_stakes_quote_gives_the_exact_payout_and_stays_on_the_phone(tmp_path):
     other = _ticket_html(page, "2026_07_LV_KC", "medium")
     assert f'value="{week["sgp"]["stake"]:g}"' in other
     blocked = _render(tmp_path, week, no_storage=True)["parlays"]
-    assert "Parlays" in blocked and 'value="+450"' not in blocked and "Fair odds at the product chance" in blocked
+    assert "Parlays" in blocked and 'value="+450"' not in blocked
+    # C1-01: the fair-odds line is the linked chance's when its test passed, else the product's
+    assert ("Est. chance with same-game links" if week["sgp"]["links"]["ships"] else "Fair odds at the product chance") in blocked
 
 
 @needs_node
@@ -1323,6 +1330,121 @@ def test_a_quote_too_short_for_even_the_bands_most_generous_hit_rate_is_said_and
 
 
 @needs_node
+def test_the_stake_box_fair_odds_use_the_same_game_links_when_their_test_passed(tmp_path):
+    """C1-01: with sgp.links shipping, each built ticket's stake box shows the
+    linked chance and its fair odds, computed in the page exactly as
+    nfl_sgp_links.linked_chance computes it; without it, the product line
+    stays and says why."""
+    import nfl_sgp_links as links
+    week, games = _sgp_week()
+    built = [t for t in games["priced"]["tickets"] if t["built"]]
+    fake = {"ships": True, "pairs": list(links.PAIRS), "clip": [0.001, 0.999], "words": "WORDS", "reason": None,
+            "coefficients": {k: {"a": -0.1, "b": 1.05, "n_over": 0.2, "n_under": -0.15, "n_own": 0.05,
+                                 "n_other": -0.3, "n_tdtd": 0.1} for k in ("small", "medium", "large", "rookie")}}
+    on = json.loads(json.dumps(week))
+    on["sgp"]["links"] = fake
+    expr = "WEEK.games.find((g) => g.game_id === '2026_07_LV_KC').tickets.filter((t) => t.built).map((t) => [linkedChance(t, WEEK.sgp), fairLine(t, WEEK.sgp, 1 / t.chance)])"
+    got = _render(tmp_path, on, evaluate=expr)["evaled"]
+    assert len(got) == len(built) > 0
+    for (lc, line), t in zip(got, built):
+        assert abs(lc - links.linked_chance(t, fake)) < 1e-12
+        assert "Est. chance with same-game links" in line and "WORDS" in line and "product chance" not in line
+    off = json.loads(json.dumps(week))
+    off["sgp"]["links"] = {"ships": False, "reason": "the same-game links test did not pass"}
+    line = _render(tmp_path, off, evaluate="fairLine(WEEK.games.find((g) => g.game_id === '2026_07_LV_KC').tickets.find((t) => t.built), WEEK.sgp, 2.5)")["evaled"]
+    assert "Fair odds at the product chance" in line and "did not pass" in line
+
+
+@needs_node
+def test_a_differing_v3_medium_rides_beside_v2s_with_its_own_quote_box(tmp_path):
+    """C1-02: v2's MEDIUM carries v3's where it differs (priced, its shape,
+    flagged shadow); the stake box shows its slip and a second odds box
+    whose journal entry names v2's box as its pair - and nothing once the
+    payload says the test has decided."""
+    import nfl_sgp3 as sgp3
+    week, games = _sgp_week()
+    m = next(t for t in games["priced"]["tickets"] if t["kind"] == "medium")
+    v = m["shadow_v3"]
+    assert v["shadow"] and v["version"] == sgp3.VERSION and v["shape"] == sgp3.shape(v) and v["built"]
+    assert all("american" in leg for leg in v["legs"]) and sgp3.keys(v) != sgp3.keys(m)
+    assert not any(t.get("shadow_v3") for t in games["priced"]["tickets"] if t["kind"] != "medium")
+    v2id = "|".join(["2026_07_LV_KC", "medium", m["version"], "+".join(leg["key"] for leg in m["legs"])])
+    v3id = "|".join(["2026_07_LV_KC", "medium", v["version"], "+".join(leg["key"] for leg in v["legs"])])
+    page = _render(tmp_path, week)["parlays"]
+    card = _ticket_html(page, "2026_07_LV_KC", "medium")
+    assert f'data-sgp-id="{v3id}"' in card and f'data-pair="{v2id}"' in card and "Odds on Stake (v3 slip)" in card
+    assert week["sgp"]["v3"]["text"] in card.replace("&#39;", "'")
+    off = json.loads(json.dumps(week))
+    off["sgp"]["v3"]["show"] = False
+    assert "v3 slip" not in _ticket_html(_render(tmp_path, off)["parlays"], "2026_07_LV_KC", "medium")
+
+
+@needs_node
+def test_the_quote_journal_keeps_what_each_quote_was_for_and_my_quotes_reads_only_it(tmp_path):
+    """C1-14: an entry keeps the kind, est. payout, shape, game, kickoff and
+    when the odds were typed; My quotes says "No quotes yet" when empty, and
+    every figure is from the stored entries: per kind and shape the count,
+    and the median of quote / est. payout only from QUOTE_MIN entries with an
+    est. payout. Nothing in the journal's code reaches the network."""
+    import statistics
+    import nfl_sgp3 as sgp3
+    week, games = _sgp_week()
+    empty = _render(tmp_path, week)["parlays"]
+    assert "My quotes" in empty and "No quotes yet" in empty
+    # The shape the page saves is nfl_sgp3's.
+    tickets = [t for g in games.values() for t in g.get("tickets") or [] if t["built"]]
+    got = _render(tmp_path, week, evaluate="WEEK.games.flatMap((g) => (g.tickets || []).filter((t) => t.built).map(quoteShape))")["evaled"]
+    assert got == [sgp3.shape(t) for g in week["games"] for t in g.get("tickets") or [] if t["built"]] and tickets
+    small = [("+450", 5.0), ("+400", 5.2), ("4.2", 5.0), ("+300", 4.4), ("+500", 6.1), ("+380", 5.0)]
+    store = {f"yournfl.sgp.g{i}|small|sgp-v2|TD:a+WIN:KC": json.dumps(
+        {"odds": o, "stake": "10", "kind": "small", "est_payout": e, "shape": "TD(own)+WIN", "game_id": f"g{i}",
+         "version": "sgp-v2", "kickoff": "2026-10-25T20:25:00Z", "typed": f"2026-10-24T10:0{i}:00Z"})
+        for i, (o, e) in enumerate(small)}
+    store.update({f"yournfl.sgp.h{i}|medium|sgp-v2|TD:a+WIN:KC+TOTAL:OVER": json.dumps(
+        {"odds": "+900", "kind": "medium", "est_payout": 11.0, "shape": "TD(own)+WIN+OVER", "game_id": f"h{i}"})
+        for i in range(4)})
+    store["yournfl.sgp.x|large|sgp-v2|k"] = json.dumps({"odds": "abc", "kind": "large"})       # no price: not a quote
+    out = _render(tmp_path, week, store=store, evaluate="({s: quoteSummary(quoteEntries()), body: quotesBody(WEEK.sgp)})")
+    s, body = out["evaled"]["s"], out["evaled"]["body"]
+    import nfl_sgp as sgp
+    dec = lambda o: sgp.decimal_from_american(float(o)) if o[0] in "+-" else float(o)  # noqa: E731
+    want = statistics.median(dec(o) / e for o, e in small)
+    kinds = {g["key"]: g for g in s["kinds"]}
+    assert s["quotes"] == 10 and kinds["small"]["quotes"] == 6 and abs(kinds["small"]["median"] - want) < 1e-12
+    assert kinds["medium"]["quotes"] == 4 and kinds["medium"]["median"] is None
+    shapes = {g["key"]: g for g in s["shapes"]}
+    assert shapes["TD(own)+WIN+OVER"]["median"] is None and shapes["TD(own)+WIN+OVER"]["quotes"] == 4
+    assert f"{want:.2f}" in body and "No quotes yet" not in body and "Copy all 10 quotes" in body
+    # typed is when the odds changed, not the amount.
+    rec = ("(() => { const box = {getAttribute: (k) => ({'data-kind': 'small', 'data-est': '5', 'data-shape': 'TD(own)+WIN',"
+           " 'data-game': 'g', 'data-version': 'sgp-v2', 'data-kickoff': 'K'})[k] ?? null};"
+           " return [quoteRecord(box, '+450', '20', {odds: '+450', typed: 'T0'}, 'T1'),"
+           " quoteRecord(box, '+500', '20', {odds: '+450', typed: 'T0'}, 'T1')]; })()")
+    same, moved = _render(tmp_path, week, evaluate=rec)["evaled"]
+    assert same["typed"] == "T0" and moved["typed"] == "T1" and same["est_payout"] == 5 and same["pair"] is None
+    src = (APP / "app.js").read_text()
+    journal = src[src.index("// C1-14: the quote journal"):src.index("// C1-13: the replay's chance band")]
+    assert not re.search(r"fetch\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.share", journal)
+
+
+@needs_node
+def test_the_pages_pair_count_is_the_tests(tmp_path):
+    """C1-02's pairs on the phone are sgp3_medium_test.pairs' games."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    import sgp3_medium_test as smt
+    week, _ = _sgp_week()
+    k = "2026-10-25T20:25:00Z"
+    rows = [("a2", "g1", "sgp-v2", "+500", "2026-10-24T10:00:00Z", None), ("a3", "g1", "sgp-v3", "+400", "2026-10-24T10:01:00Z", "a2"),
+            ("b2", "g2", "sgp-v2", "+500", "2026-10-24T10:00:00Z", None), ("b3", "g2", "sgp-v3", "+400", "2026-10-25T21:00:00Z", "b2"),
+            ("c3", "g3", "sgp-v3", "+400", "2026-10-24T10:00:00Z", "zz")]
+    store = {f"yournfl.sgp.{i}": json.dumps({"odds": o, "kind": "medium", "version": v, "game_id": g, "typed": ty,
+                                             "kickoff": k, "pair": pr}) for i, g, v, o, ty, pr in rows}
+    got = _render(tmp_path, week, store=store, evaluate="[quotePairs(quoteEntries(), 'sgp-v3'), quoteEntries()]")["evaled"]
+    assert got[0] == len(smt.pairs(got[1])) == 1
+
+
+@needs_node
 def test_before_staking_says_no_edge_the_shared_legs_and_losing_runs_from_the_file(tmp_path):
     """C1-20: the Kelly line carries the payload's no-edge words; the
     overlap is the replay block's (or says why it is missing); each kind's
@@ -1454,3 +1576,30 @@ def test_a_final_card_grades_ours_the_market_and_the_model_and_shows_our_score_b
     up = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-10-25T20:25:00Z")
     html2 = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [up]})["week"]
     assert '<span class="k">Picks</span>' not in html2 and '<span class="k">Score</span>' not in html2
+
+
+@needs_node
+def test_a_ticket_td_leg_shows_the_players_injury_status_exactly_when_he_is_listed(tmp_path):
+    """C1-08: the badge is the game's injury report, by gsis id: on every TD
+    leg of a listed player, on no other leg."""
+    week, games = _sgp_week()
+    game = next(g for g in week["games"] if g["game_id"] == "2026_07_LV_KC")
+    tds = [leg for t in game["tickets"] for leg in t["legs"] if leg["kind"] == "TD" and leg.get("gsis_id")]
+    assert len({leg["gsis_id"] for leg in tds}) >= 2
+    listed = tds[0]["gsis_id"]
+    game["injury_status"] = {listed: "Questionable", "00-NOT-ON-A-LEG": "Out"}
+    page = _render(tmp_path, week)["parlays"]
+    for t in game["tickets"]:
+        card = _ticket_html(page, "2026_07_LV_KC", t["kind"])
+        for leg in t["legs"]:
+            item = card.split(f"<b>{leg.get('name') or leg.get('label')}</b>", 1)[1].split("</li>", 1)[0] \
+                if leg["kind"] == "TD" else ""
+            if leg["kind"] == "TD" and leg.get("gsis_id") == listed:
+                assert '<span class="st questionable" data-leg-status>Questionable</span>' in item
+            elif leg["kind"] == "TD":
+                assert "data-leg-status" not in item
+    assert page.count("data-leg-status") == sum(
+        1 for t in game["tickets"] for leg in t["legs"] if leg["kind"] == "TD" and leg.get("gsis_id") == listed)
+    # A game without the field (an older week.json) shows no badge.
+    del game["injury_status"]
+    assert "data-leg-status" not in _render(tmp_path, week)["parlays"]

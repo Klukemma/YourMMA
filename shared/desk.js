@@ -578,9 +578,27 @@ const DESK = (() => {
       ${partial}${own}</div>`;
   };
 
+  // G1-20: this season's count right beside the range the logged chances
+  // expected, from an engine's expected_range block (shared/expected_range.py).
+  // The scope, the word's sentence and the caveat are the block's own; with
+  // nothing settled, its reason. Several on one screen (the ticket meters)
+  // pass caveat=false and show expectedRangeCaveat once beneath them; a
+  // ticket "won" where a pick is "right".
+  const expectedRange = (er, caveat = true, verb = "right") => {
+    if (!er || !er.scope) return "";
+    if (!er.settled) return `<div class="er"><p class="mini">Expected range ${esc(er.scope)}: ${esc(er.reason)}.</p></div>`;
+    const n = (x) => Number(x).toLocaleString();
+    return `<div class="er"><p><b>${n(er.right)} of ${n(er.settled)} ${esc(verb)}</b> ${esc(er.scope)}; our chances expected ${n(er.lo)}–${n(er.hi)} (${Math.round(er.level * 100)}% range). ${esc(er.sentence)}</p>
+      ${caveat ? `<p class="mini">${esc(er.caveat)}</p>` : ""}</div>`;
+  };
+  const expectedRangeCaveat = (ers) => {
+    const er = (ers || []).find((x) => x && x.settled && x.caveat);
+    return er ? `<div class="er"><p class="mini">${esc(er.caveat)}</p></div>` : "";
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar };
 })();

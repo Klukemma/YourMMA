@@ -586,11 +586,29 @@ const DESK = (() => {
       ${partial}${own}</div>`;
   };
 
+  // G1-20: this season's count right beside the range the logged chances
+  // expected, from an engine's expected_range block (shared/expected_range.py).
+  // The scope, the word's sentence and the caveat are the block's own; with
+  // nothing settled, its reason. Several on one screen (the ticket meters)
+  // pass caveat=false and show expectedRangeCaveat once beneath them; a
+  // ticket "won" where a pick is "right".
+  const expectedRange = (er, caveat = true, verb = "right") => {
+    if (!er || !er.scope) return "";
+    if (!er.settled) return `<div class="er"><p class="mini">Expected range ${esc(er.scope)}: ${esc(er.reason)}.</p></div>`;
+    const n = (x) => Number(x).toLocaleString();
+    return `<div class="er"><p><b>${n(er.right)} of ${n(er.settled)} ${esc(verb)}</b> ${esc(er.scope)}; our chances expected ${n(er.lo)}–${n(er.hi)} (${Math.round(er.level * 100)}% range). ${esc(er.sentence)}</p>
+      ${caveat ? `<p class="mini">${esc(er.caveat)}</p>` : ""}</div>`;
+  };
+  const expectedRangeCaveat = (ers) => {
+    const er = (ers || []).find((x) => x && x.settled && x.caveat);
+    return er ? `<div class="er"><p class="mini">${esc(er.caveat)}</p></div>` : "";
+  };
+
   const skeleton = (n = 4) =>
     `<div class="skeleton" aria-label="Loading"><i class="short"></i>${"<i></i>".repeat(n)}</div>`;
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
-    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, staleLine, staleBar };
+    share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar };
 })();
 // desk.js:end
 
@@ -1393,6 +1411,20 @@ function newsList(items) {
 }
 
 // ---------------------------------------------------------------- same-game tickets
+// C1-14: the keys this phone holds under `prefix` - what DESK.store does not
+// list. Nothing when storage is off.
+function storedKeys(prefix) {
+  const out = [];
+  try {
+    const ls = window.localStorage;
+    for (let i = 0; i < (Number(ls.length) || 0); i += 1) {
+      const k = ls.key(i);
+      if (k && k.startsWith(prefix)) out.push(k);
+    }
+  } catch (e) { /* private mode or storage off */ }
+  return out;
+}
+
 // sgp:begin - the four same-game tickets of a game, in its detail and on the
 // Parlays tab: v2's (nfl_sgp2) - only a confident game's, from the pick's side
 // and the players the model rates very likely - with v1's (nfl_sgp, retired)
@@ -1472,6 +1504,101 @@ function sgpSaved(id) {
 }
 const sgpSave = (id, v) => DESK.store.set(`yournfl.sgp.${id}`, JSON.stringify(v));
 
+// C1-14: the quote journal. Each quote typed in a stake box is kept on this
+// phone with what it was a quote for - the ticket's kind, its est. payout,
+// the slip's shape, the game, its kickoff and when the odds were typed (the
+// time the odds last changed, not the amount) - and is never sent
+// anywhere. "My quotes" reads them back: per kind and per shape, how many,
+// and the median of Stake's decimal price over the est. payout (the books'
+// consensus prices multiplied together). Copy puts them on the clipboard,
+// as the backup, and as the file C1-02's test reads.
+const QUOTE_PREFIX = "yournfl.sgp.";
+const QUOTE_MIN = 5;       // a kind or shape with fewer quotes shows its count, no median
+const SHAPE_ORDER = ["TD(own)", "TD(other)", "TD", "WIN", "SPREAD", "OVER", "UNDER"];
+// The slip's shape, as nfl_sgp3.shape: a TD on the result leg's team or the other.
+function quoteShape(t) {
+  const legs = (t && t.legs) || [];
+  const res = legs.find((l) => l.kind === "WIN" || l.kind === "SPREAD");
+  const team = res ? res.key.split(":")[1] : null;
+  const rank = (p) => (SHAPE_ORDER.indexOf(p) < 0 ? 9 : SHAPE_ORDER.indexOf(p));
+  return legs.map((l) => (l.kind === "TD" ? (team == null || !l.team ? "TD" : l.team === team ? "TD(own)" : "TD(other)")
+    : l.kind === "TOTAL" ? l.key.split(":")[1] : l.kind)).sort((a, b) => rank(a) - rank(b)).join("+");
+}
+function quoteRecord(box, oddsText, stakeText, prev, now) {
+  const at = (k) => box.getAttribute(k) || null;
+  const est = at("data-est");
+  return { odds: oddsText, stake: stakeText, kind: at("data-kind"), est_payout: est == null ? null : Number(est),
+    shape: at("data-shape"), game_id: at("data-game"), version: at("data-version"), kickoff: at("data-kickoff"),
+    pair: at("data-pair"), typed: prev.odds === oddsText && prev.typed ? prev.typed : now };
+}
+// Every saved quote that parses to a price, oldest first.
+function quoteEntries() {
+  const out = [];
+  for (const k of storedKeys(QUOTE_PREFIX)) {
+    let v = null;
+    try { v = JSON.parse(DESK.store.get(k)); } catch (e) { continue; }
+    const o = v && v.odds ? parseOdds(v.odds) : null;
+    if (!o || o.error) continue;
+    const id = k.slice(QUOTE_PREFIX.length);
+    const [game, kind, version] = id.split("|");
+    out.push({ id, game_id: v.game_id || game, kind: v.kind || kind, version: v.version || version || null,
+      odds: v.odds, decimal: o.decimal, est_payout: v.est_payout > 1 ? v.est_payout : null, shape: v.shape || null,
+      typed: v.typed || null, kickoff: v.kickoff || null, pair: v.pair || null });
+  }
+  return out.sort((a, b) => String(a.typed).localeCompare(String(b.typed)));
+}
+const medianOf = (xs) => {
+  const a = [...xs].sort((x, y) => x - y), n = a.length;
+  return !n ? null : n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+};
+// Per kind and per shape: the count, how many carry an est. payout, and -
+// from QUOTE_MIN of those - the median of Stake's price over it.
+function quoteSummary(entries) {
+  const group = (key) => {
+    const by = new Map();
+    entries.forEach((e) => { const k = key(e) || "shape not saved"; by.set(k, [...(by.get(k) || []), e]); });
+    return [...by].map(([k, es]) => {
+      const r = es.filter((e) => e.est_payout != null).map((e) => e.decimal / e.est_payout);
+      return { key: k, quotes: es.length, with_est: r.length, median: r.length >= QUOTE_MIN ? medianOf(r) : null };
+    });
+  };
+  return { quotes: entries.length, kinds: group((e) => e.kind), shapes: group((e) => e.shape) };
+}
+// C1-02's pairs: a v3 slip's quote beside v2's MEDIUM quote of the same
+// game, both typed before kickoff - one a game (as sgp3_medium_test.pairs).
+function quotePairs(entries, version) {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const before = (e) => !!(e.typed && e.kickoff) && Date.parse(e.typed) < Date.parse(e.kickoff);
+  const games = new Set();
+  entries.forEach((e) => {
+    const e2 = byId.get(e.pair);
+    if (e.version === version && e.kind === "medium" && e2 && e2.kind === "medium" && e2.game_id === e.game_id
+        && before(e) && before(e2)) games.add(e.game_id);
+  });
+  return games.size;
+}
+function quotesBody(s) {
+  const es = quoteEntries();
+  const w = s && s.v3;
+  const pairs = w && w.show ? `<p class="mini">v3 MEDIUM: <b class="num">${tally(quotePairs(es, w.version))}</b> of ${tally(w.min_pairs)} games with both quotes typed before kickoff.</p>` : "";
+  if (!es.length) return `<p class="mini">No quotes yet. Type Stake's odds in a ticket's box: each quote is kept on this phone with the ticket's kind, the slip's shape, its est. payout and the date. Nothing is sent anywhere.</p>${pairs}`;
+  const sm = quoteSummary(es);
+  const rows = (gs, name) => gs.map((g) => `<li><span class="who"><b>${esc(name(g.key))}</b><span class="mini"> · <span class="num">${tally(g.quotes)}</span> ${g.quotes === 1 ? "quote" : "quotes"}${
+    g.median == null ? ` · median from ${QUOTE_MIN} with an est. payout` : ""}</span></span>${
+    g.median != null ? `<span class="end nowrap"><span class="mini">median</span> <b class="num">${num(g.median)}</b></span>` : ""}</li>`).join("");
+  return `<p class="mini">Stake's quote over the est. payout (the books' prices multiplied): under 1 means Stake's builder pays less than the legs' prices together.</p>
+    <h3>By kind</h3><ul class="list">${rows(sm.kinds, kindName)}</ul>
+    <h3>By shape</h3><ul class="list">${rows(sm.shapes, (k) => k)}</ul>${pairs}
+    <p><button type="button" class="btn small ghost" data-quotes-copy>Copy all ${tally(sm.quotes)} quotes</button> <span class="mini">Kept on this phone only; Copy is the backup.</span></p>`;
+}
+const quotesPanel = (s) => DESK.sub("My quotes: how Stake prices the slips", `<div data-quotes>${quotesBody(s)}</div>`);
+document.addEventListener("click", (e) => {
+  const b = e.target && e.target.closest && e.target.closest("[data-quotes-copy]");
+  if (!b) return;
+  const done = () => DESK.toast("Quotes copied");
+  try { navigator.clipboard.writeText(JSON.stringify(quoteEntries(), null, 1)).then(done, () => DESK.toast("Could not copy")); } catch (err) { DESK.toast("Could not copy"); }
+});
+
 // C1-13: the replay's chance band for a ticket of `kind` at `chance` (the
 // band kindRecord prints), and the top of its 95% Wilson interval.
 function chanceBin(kind, chance, s) {
@@ -1505,20 +1632,78 @@ function stakeResult(oddsText, stakeText, bin = null) {
     <span class="mini">${money(st)} at ${num(o.decimal)} decimal (${esc(odds(o.american))}) · Stake's price implies ${pct(1 / o.decimal, 1)}</span>${tooShort(o, bin)}`;
 }
 
+// C1-01: the ticket's chance with same-game links - the pre-registered map
+// per kind from week.json's sgp.links (nfl_sgp_links.py computes the same),
+// applied to the product chance and the ticket's leg pairs. null when the
+// map does not ship or has no numbers for the kind.
+function linkedChance(t, s) {
+  const L = s && s.links;
+  const c = L && L.ships && L.clip && t && t.built && t.chance != null ? (L.coefficients || {})[t.kind] : null;
+  if (!c) return null;
+  const [lo, hi] = L.clip;
+  const clip = (p) => Math.min(Math.max(p, lo), hi);
+  const legs = t.legs || [];
+  const tds = legs.filter((l) => String(l.key).startsWith("TD:"));
+  if (tds.some((l) => !l.team)) return null;      // as nfl_sgp_links: no team, no linked chance
+  const res = legs.find((l) => /^(WIN|SPREAD):/.test(l.key));
+  const tot = legs.find((l) => /^TOTAL:/.test(l.key));
+  const team = res ? res.key.split(":")[1] : null;
+  const n = tds.length;
+  const x = { n_over: tot && tot.key === "TOTAL:OVER" ? n : 0, n_under: tot && tot.key === "TOTAL:UNDER" ? n : 0,
+    n_own: team ? tds.filter((l) => l.team === team).length : 0,
+    n_other: team ? tds.filter((l) => l.team && l.team !== team).length : 0, n_tdtd: n * (n - 1) / 2 };
+  const p = clip(t.chance);
+  const z = c.a + c.b * Math.log(p / (1 - p)) + (L.pairs || Object.keys(x)).reduce((a, k) => a + c[k] * x[k], 0);
+  return clip(1 / (1 + Math.exp(-z)));
+}
+function fairLine(t, s, fair) {
+  const lc = linkedChance(t, s);
+  if (lc == null) {
+    const why = s && s.links && s.links.reason ? ` (${esc(s.links.reason)})` : "";
+    return `<div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not${why}. What you type stays on this phone.</div>`;
+  }
+  return `<div class="mini">Est. chance with same-game links: <b class="num">${pct(lc, 1)}</b>${EST} · fair odds <b class="num">${num(1 / lc)}</b> (${esc(odds(americanOf(1 / lc)))}). ${esc(s.links.words)} What you type stays on this phone.</div>`;
+}
+
+// C1-14: what a stake box's quote is for, kept with it in the journal.
+const quoteAttrs = (g, t, pair) => `data-est="${t.est_payout ?? ""}" data-shape="${esc(quoteShape(t))}" data-game="${esc(g.game_id)}" data-version="${esc(t.version || "")}" data-kickoff="${esc(g.kickoff || "")}"${pair ? ` data-pair="${esc(pair)}"` : ""}`;
+
+// C1-02: v3's MEDIUM where it differs from v2's - its slip and its own odds
+// box, so Stake's two quotes for one game can be compared. Not a ticket:
+// the payload's sgp.v3 says what decides it, and hides it once decided.
+function shadowBox(g, t, s) {
+  const v = t.shadow_v3, w = s && s.v3;
+  if (t.kind !== "medium" || !v || !v.built || !w || !w.show) return "";
+  const id = sgpId(g, v), saved = sgpSaved(id) || {};
+  const amount = saved.stake != null ? saved.stake : (s.stake != null ? String(s.stake) : "");
+  const lc = linkedChance(v, s);
+  return `<div class="stakebox shadow3" data-sgp-id="${esc(id)}" data-kind="medium" data-chance="${v.chance ?? ""}" ${quoteAttrs(g, v, sgpId(g, t))}>
+    <div class="mini"><b>The v3 slip for this game</b> (${esc(quoteShape(v))}): ${v.legs.map((l) => esc(l.label)).join(" · ")}</div>
+    <div class="mini">Chance <b class="num">${pct(v.chance, 1)}</b> the product${lc != null ? ` · <b class="num">${pct(lc, 1)}</b>${EST} with same-game links` : ""} · ${
+      v.est_payout != null ? `<b class="num">${num(v.est_payout)}</b> decimal${EST}` : `no est. payout: ${esc(v.est_payout_reason || "a leg has no price")}`}</div>
+    <div class="sx">
+      <label class="field"><span class="lab">Odds on Stake (v3 slip)</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-sgp-odds value="${esc(saved.odds || "")}"></label>
+      <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
+    </div>
+    <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, chanceBin("medium", v.chance, s))}</div>
+    <div class="mini">${esc(w.text)}</div>
+  </div>`;
+}
+
 function stakeBox(g, t, s) {
   const id = sgpId(g, t);
   const saved = sgpSaved(id) || {};
   const amount = saved.stake != null ? saved.stake : (s && s.stake != null ? String(s.stake) : "");
   const fair = t.chance ? 1 / t.chance : null;
   const bin = chanceBin(t.kind, t.chance, s);
-  return `<div class="stakebox" data-sgp-id="${esc(id)}" data-kind="${esc(t.kind)}" data-chance="${t.chance ?? ""}">
+  return `<div class="stakebox" data-sgp-id="${esc(id)}" data-kind="${esc(t.kind)}" data-chance="${t.chance ?? ""}" ${quoteAttrs(g, t)}>
     <div class="sx">
       <label class="field"><span class="lab">Odds on Stake</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-sgp-odds value="${esc(saved.odds || "")}"></label>
       <label class="field"><span class="lab">Amount ($)</span><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-sgp-stake value="${esc(amount)}"></label>
     </div>
     <div class="sx-out" data-sgp-out aria-live="polite">${stakeResult(saved.odds, amount, bin)}</div>
-    <div class="mini">Fair odds at the product chance: <b class="num">${num(fair)}</b> (${esc(odds(americanOf(fair)))}). The chance assumes the legs are independent; legs in one game are not. What you type stays on this phone.</div>
-  </div>`;
+    ${fairLine(t, s, fair)}
+  </div>${shadowBox(g, t, s)}`;
 }
 
 // One box per ticket, maybe drawn twice (the game's detail and the Parlays
@@ -1529,7 +1714,8 @@ document.addEventListener("input", (e) => {
   const id = box.getAttribute("data-sgp-id");
   const oddsText = box.querySelector("[data-sgp-odds]").value;
   const stakeText = box.querySelector("[data-sgp-stake]").value;
-  sgpSave(id, { odds: oddsText, stake: stakeText });
+  sgpSave(id, quoteRecord(box, oddsText, stakeText, sgpSaved(id) || {}, new Date().toISOString()));
+  document.querySelectorAll("[data-quotes]").forEach((el) => { el.innerHTML = quotesBody(WEEK && WEEK.sgp); });
   document.querySelectorAll(".stakebox").forEach((b) => {
     if (b.getAttribute("data-sgp-id") !== id) return;
     if (b !== box) {
@@ -1665,9 +1851,15 @@ document.addEventListener("change", fairInput);
 const SGP_RESULT = { won: ["good", "Won"], lost: ["bad", "Lost"], void: ["flat", "Void"] };
 const resultChip = (r) => (SGP_RESULT[r] ? ` <span class="tag ${SGP_RESULT[r][0]}">${SGP_RESULT[r][1]}</span>` : "");
 
-function legItem(leg, result) {
+// C1-08: a touchdown leg's player as the game's injury report lists him
+// (week.json's injury_status, every listed player by gsis id), a fact
+// shown on the leg, never a change to its chance.
+const legStatus = (g, leg) => (leg.kind === "TD" && leg.gsis_id && g && g.injury_status ? g.injury_status[leg.gsis_id] || null : null);
+
+function legItem(leg, result, status) {
   const who = leg.kind === "TD"
-    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}`
+    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}${
+      status ? ` <span class="st ${esc(String(status).toLowerCase())}" data-leg-status>${esc(status)}</span>` : ""}`
     : leg.kind === "WIN" ? `<b>${esc(leg.label)}</b>`
     : `<b>${leg.kind === "SPREAD" ? esc(line(leg.team, leg.line)) : esc(leg.label)}</b> <span class="mini">${esc(String(leg.kind).toLowerCase())}</span>`;
   const notes = [];
@@ -1739,6 +1931,13 @@ function runChance(p, n, run) {
   return hit;
 }
 
+// C1-11: when to place the bet - the payload's sentence (the pre-registered
+// drift check's verdict with its numbers, or how many games it waits for).
+function priceTiming(s) {
+  const p = s && s.price_timing;
+  return p && p.text ? `<p class="mini">${esc(p.text)}</p>` : "";
+}
+
 function stakingPanel(s) {
   const h = s && s.history;
   if (!h) return "";
@@ -1760,7 +1959,7 @@ function stakingPanel(s) {
       STREAK_RUNS.map((r) => `${r}+ losses in a row: <b class="num">${pct(runChance(mt.hit_rate, STREAK_NEXT, r), 0)}</b>`).join(" · ")}</li>`;
   }).join("") : "";
   const streaks = runs ? `<p>The chance of a losing run somewhere in the next ${STREAK_NEXT} tickets of one kind, if each hits at its replay rate:</p><ul class="plain">${runs}</ul>` : "";
-  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}</div>`);
+  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}${priceTiming(s)}</div>`);
 }
 
 function ticketCard(g, t, s) {
@@ -1782,7 +1981,7 @@ function ticketCard(g, t, s) {
   const bars = t.confident != null && s && s.confident != null && (t.confident !== s.confident || t.td_floor !== s.td_floor)
     ? `<div class="mini">Built with the bars ${barPct(t.confident)} and ${barPct(t.td_floor)}; the rule now holds ${barPct(s.confident)} and ${barPct(s.td_floor)}.</div>` : "";
   return `<div class="tkt" data-kind="${esc(t.kind)}">${head}
-    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key])).join("")}</ul>
+    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key], legStatus(g, leg))).join("")}</ul>
     <div class="tkt-row"><span class="k">Chance</span><span><b class="num">${pct(t.chance, 1)}</b> <span class="mini">the product of the legs' chances</span>${kindRecord(t.kind, t.chance, s)}</span></div>
     <div class="tkt-row"><span class="k">Payout</span><span>${est}${paid}</span></div>
     ${t.version && s && s.version && t.version !== s.version ? `<div class="mini">Built by rule ${esc(t.version)}; this week's rule is ${esc(s.version)}.</div>` : ""}
@@ -1969,10 +2168,12 @@ function meterPanels(s) {
       ${h.available ? sgpMeter(hm, false, cov) : `<div class="mini">${esc(h.reason)}</div>`}
       <div class="sgpm-l">Live${live.first_kickoff ? ` since ${esc(dateOnly(live.first_kickoff))}` : ""}</div>
       ${sgpMeter(lm, true)}
+      ${DESK.expectedRange(lm && lm.expected_range, false, "won")}
       ${h.available ? DESK.sub("Every period", sgpPeriods(h, kind, s)) : ""}
     </div>`;
   }).join("");
-  return `${histHead}${liveHead}<div class="two">${panels}</div>`;
+  const ranges = DESK.expectedRangeCaveat(sgpOrder(s.kinds).map((kind) => ((live.kinds || {})[kind] || {}).expected_range));
+  return `${histHead}${liveHead}<div class="two">${panels}</div>${ranges}`;
 }
 
 // What the meters are, and what the history read: folded to its first line.
@@ -2853,6 +3054,7 @@ const BOOT = {
       ${c.bias ? `<div class="note warnbox">${esc(c.bias)}</div>` : ""}
       ${restNote(d)}
       ${stakingPanel(s)}
+      ${quotesPanel(s)}
       ${filter}
       ${cards}${others}
       ${cards || others ? "" : `<div class="empty">${s ? "No tickets this week yet." : "No tickets in this week's file."}</div>`}
@@ -3224,7 +3426,7 @@ function renderRecord(d) {
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against final scores; the backtest replays every season since ${esc(per.dev[0])}.</p></div>
-    ${tiles}${liveNote}${vsCard}${qbCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
+    ${tiles}${DESK.expectedRange(t.expected_range)}${liveNote}${vsCard}${qbCard}${winners}${tierCard}${weekCard}${tdLive}${tdBooks}${valueCard}${linesCard}${tdCard}${propCard}${calCard}`;
 }
 
 // Which players carry a chance: each usage group, what the model said and

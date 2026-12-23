@@ -1412,6 +1412,27 @@ def by_engine(summary):
     return _clean_tree(record)
 
 
+def expected_range(history, today=None):
+    """G1-20: this year's graded bouts logged by the engine shown now (one
+    per bout, as the record counts them) against the range their chances
+    expected (shared/expected_range.py). The year and the engine's start
+    say what the count covers; the replay's UFC line rides with it."""
+    import sys
+    shared = str(Path(__file__).resolve().parents[1] / "shared")
+    if shared not in sys.path:
+        sys.path.insert(0, shared)
+    import expected_range as er
+    from grade import ENGINE_VERSIONS, engine_version
+    from ufc_miss_audit import bouts
+    year = (today or datetime.now(timezone.utc).strftime("%Y-%m-%d"))[:4]
+    current = ENGINE_VERSIONS[-1]
+    since = max(f"{year}-01-01", current["from"] or "")
+    picks = [p for _, _, p in bouts(history)
+             if str(p.get("event_date"))[:4] == year and engine_version(p) == current["key"]]
+    return er.block([(p.get("win_probability"), p["status"] == "correct") for p in picks],
+                    f"since {since} ({current['label'].lower()}, the engine shown now)", replay=er.replay("UFC"))
+
+
 def performance_payload(history, auc_by_year=None, backtest=None,
                         strategies=None):
     """The track record and what the strategies actually returned.
@@ -1453,6 +1474,8 @@ def performance_payload(history, auc_by_year=None, backtest=None,
             "method_live": summary.get("method_live"),
             # F1-10: when the graded prices were seen, against the first bout.
             "near_close": summary.get("near_close"),
+            # G1-20: this year's count right against the range its chances expected.
+            "expected_range": expected_range(history),
             "upcoming": upcoming(history),
         },
         "auc_by_year": auc_by_year or [],

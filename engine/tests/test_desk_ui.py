@@ -315,3 +315,15 @@ def test_no_text_is_set_under_eleven_pixels():
     assert small == []
     # The phone's "more contrast" setting darkens the faint text.
     assert "@media (prefers-contrast:more)" in (ROOT / "shared" / "desk.css").read_text()
+
+
+def test_g1_20_the_expected_range_line_prints_the_blocks_own_numbers_and_words():
+    """Every number, the word's sentence and the caveat come from the
+    export's block; with nothing settled, its reason; no block, nothing."""
+    b = ('{right: 95, settled: 130, lo: 88, hi: 101, level: 0.9, word: "inside", scope: "in the 2026 season",'
+         ' sentence: "That is inside the range.", caveat: "Outside the range means X."}')
+    out = _desk(f'[DESK.expectedRange({b}), DESK.expectedRange({{settled: 0, reason: "nothing settled yet",'
+                f' scope: "in the 2027 season"}}), DESK.expectedRange(null)]')
+    assert "<b>95 of 130 right</b> in the 2026 season; our chances expected 88–101 (90% range). That is inside the range." in out[0]
+    assert "Outside the range means X." in out[0]
+    assert "Expected range in the 2027 season: nothing settled yet." in out[1] and out[2] == ""
