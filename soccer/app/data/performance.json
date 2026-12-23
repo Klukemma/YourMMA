@@ -1686,7 +1686,7 @@
      ]
     },
     "group": "extra",
-    "in_app": true,
+    "in_app": false,
     "label": "Premier Division",
     "log_loss": 0.98355,
     "market_accuracy": 0.5156,
@@ -2286,8 +2286,8 @@
    "blend": {
     "2006-2015": {
      "accuracy": 0.5259324168903007,
-     "brier": 0.5849145214414093,
-     "log_loss": 0.9808168979709372,
+     "brier": 0.5849145214407315,
+     "log_loss": 0.9808168979698635,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
@@ -2304,16 +2304,16 @@
    "model": {
     "2006-2015": {
      "accuracy": 0.5205652007229311,
-     "brier": 0.5897579969695463,
-     "log_loss": 0.9878265555926603,
+     "brier": 0.5897579969695496,
+     "log_loss": 0.9878265555926677,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
     },
     "2016-2025": {
      "accuracy": 0.5334522747546833,
-     "brier": 0.5800638617302322,
-     "log_loss": 0.9753568321809251,
+     "brier": 0.5800638617302333,
+     "log_loss": 0.9753568321809263,
      "market_accuracy": 0.5408675289919714,
      "market_log_loss": 0.9651619270661266,
      "matches": 17936
@@ -2644,12 +2644,12 @@
   "run_at": "2026-12-22T15:42:55Z",
   "test": "soccer/engine/experiments/pick_drift_test.py"
  },
- "generated": "2026-12-22T22:25:15Z",
+ "generated": "2026-12-23T18:12:02Z",
  "model_through": "2026-12-21",
  "schema": 1,
  "track_record": {
   "btts_correct": 630,
-  "btts_settled": 1109,
+  "btts_settled": 1110,
   "by_basis": {
    "before every league": {
     "btts_correct": 54,
@@ -2669,7 +2669,7 @@
     "corrected": 0,
     "ou_correct": 209,
     "ou_settled": 386,
-    "pending": 196,
+    "pending": 246,
     "provisional": 1,
     "settled": 393
    },
@@ -2686,55 +2686,55 @@
    },
    "recalibrated": {
     "btts_correct": 280,
-    "btts_settled": 492,
-    "correct": 413,
+    "btts_settled": 493,
+    "correct": 414,
     "corrected": 0,
-    "ou_correct": 418,
-    "ou_settled": 713,
-    "pending": 6,
-    "provisional": 1,
-    "settled": 779
+    "ou_correct": 419,
+    "ou_settled": 714,
+    "pending": 5,
+    "provisional": 2,
+    "settled": 780
    }
   },
   "by_group": {
    "europe": {
     "btts_correct": 310,
-    "btts_settled": 554,
-    "correct": 430,
+    "btts_settled": 555,
+    "correct": 431,
     "corrected": 0,
-    "ou_correct": 464,
-    "ou_settled": 798,
-    "pending": 180,
-    "provisional": 2,
-    "settled": 824,
+    "ou_correct": 465,
+    "ou_settled": 799,
+    "pending": 214,
+    "provisional": 3,
+    "settled": 825,
     "vs_market": {
      "all": {
-      "games": 671,
-      "rate": 0.5126676602086438,
-      "right": 344
+      "games": 672,
+      "rate": 0.5133928571428571,
+      "right": 345
      },
      "diff": {
       "groups": 7,
-      "hi": -0.0026232963834562466,
+      "hi": -0.002719032030592204,
       "level": 0.95,
-      "lo": -0.012891380957155061,
-      "mean": -0.007757338670305654
+      "lo": -0.012994526044067962,
+      "mean": -0.007856779037330083
      },
      "level": 0.95,
      "market": {
-      "games": 356,
-      "log_loss": 0.9318424897881111,
-      "rate": 0.5646067415730337,
-      "right": 201
+      "games": 357,
+      "log_loss": 0.9298694934272367,
+      "rate": 0.5658263305322129,
+      "right": 202
      },
      "market_own": 153,
      "ours": {
-      "games": 356,
-      "log_loss": 0.9240851511178053,
-      "rate": 0.5674157303370787,
-      "right": 202
+      "games": 357,
+      "log_loss": 0.9220127143899064,
+      "rate": 0.5686274509803921,
+      "right": 203
      },
-     "priced": 356,
+     "priced": 357,
      "small": true
     }
    },
@@ -2786,7 +2786,7 @@
     "corrected": 0,
     "ou_correct": 218,
     "ou_settled": 351,
-    "pending": 21,
+    "pending": 36,
     "provisional": 0,
     "settled": 351,
     "vs_market": {
@@ -2797,15 +2797,15 @@
      },
      "diff": {
       "groups": 8,
-      "hi": 0.007008951774194266,
+      "hi": 0.007008951774194265,
       "level": 0.95,
-      "lo": -0.005537190374159953,
-      "mean": 0.0007358807000171568
+      "lo": -0.005537190374159954,
+      "mean": 0.0007358807000171561
      },
      "level": 0.95,
      "market": {
       "games": 289,
-      "log_loss": 0.9649093936858325,
+      "log_loss": 0.9649093936858327,
       "rate": 0.5397923875432526,
       "right": 156
      },
@@ -3100,7 +3100,7 @@
     "corrected": 0,
     "ou_correct": 41,
     "ou_settled": 80,
-    "pending": 21,
+    "pending": 28,
     "provisional": 0,
     "settled": 80,
     "vs_market": {
@@ -3166,7 +3166,7 @@
     "corrected": 0,
     "ou_correct": 45,
     "ou_settled": 74,
-    "pending": 33,
+    "pending": 36,
     "provisional": 1,
     "settled": 74,
     "vs_market": {
@@ -3207,7 +3207,7 @@
     "corrected": 0,
     "ou_correct": 40,
     "ou_settled": 74,
-    "pending": 34,
+    "pending": 36,
     "provisional": 0,
     "settled": 74,
     "vs_market": {
@@ -3232,7 +3232,7 @@
     "corrected": 0,
     "ou_correct": 50,
     "ou_settled": 78,
-    "pending": 25,
+    "pending": 37,
     "provisional": 0,
     "settled": 78,
     "vs_market": {
@@ -3273,7 +3273,7 @@
     "corrected": 0,
     "ou_correct": 28,
     "ou_settled": 55,
-    "pending": 0,
+    "pending": 1,
     "provisional": 0,
     "settled": 55,
     "vs_market": {
@@ -3314,7 +3314,7 @@
     "corrected": 0,
     "ou_correct": 11,
     "ou_settled": 27,
-    "pending": 0,
+    "pending": 6,
     "provisional": 0,
     "settled": 27,
     "vs_market": {
@@ -3396,7 +3396,7 @@
     "corrected": 0,
     "ou_correct": 54,
     "ou_settled": 80,
-    "pending": 0,
+    "pending": 4,
     "provisional": 0,
     "settled": 80,
     "vs_market": {
@@ -3637,42 +3637,42 @@
    },
    "P1": {
     "btts_correct": 17,
-    "btts_settled": 35,
-    "correct": 16,
+    "btts_settled": 36,
+    "correct": 17,
     "corrected": 0,
-    "ou_correct": 21,
-    "ou_settled": 35,
-    "pending": 8,
-    "provisional": 1,
-    "settled": 35,
+    "ou_correct": 22,
+    "ou_settled": 36,
+    "pending": 7,
+    "provisional": 2,
+    "settled": 36,
     "vs_market": {
      "all": {
-      "games": 35,
-      "rate": 0.45714285714285713,
-      "right": 16
+      "games": 36,
+      "rate": 0.4722222222222222,
+      "right": 17
      },
      "diff": {
       "groups": 5,
-      "hi": -0.0002516837518203585,
+      "hi": 0.0005327286224920472,
       "level": 0.95,
-      "lo": -0.018670036597069006,
-      "mean": -0.009460860174444682
+      "lo": -0.02150273318493189,
+      "mean": -0.01048500228121992
      },
      "level": 0.95,
      "market": {
-      "games": 32,
-      "log_loss": 0.9154334100372953,
-      "rate": 0.46875,
-      "right": 15
+      "games": 33,
+      "log_loss": 0.8945864215196785,
+      "rate": 0.48484848484848486,
+      "right": 16
      },
      "market_own": 0,
      "ours": {
-      "games": 32,
-      "log_loss": 0.9059725498628505,
-      "rate": 0.46875,
-      "right": 15
+      "games": 33,
+      "log_loss": 0.8841014192384585,
+      "rate": 0.48484848484848486,
+      "right": 16
      },
-     "priced": 32,
+     "priced": 33,
      "small": true
     }
    },
@@ -3749,7 +3749,7 @@
     "corrected": 0,
     "ou_correct": 28,
     "ou_settled": 36,
-    "pending": 12,
+    "pending": 16,
     "provisional": 0,
     "settled": 36,
     "vs_market": {
@@ -3774,7 +3774,7 @@
     "corrected": 0,
     "ou_correct": 15,
     "ou_settled": 25,
-    "pending": 5,
+    "pending": 10,
     "provisional": 0,
     "settled": 25,
     "vs_market": {
@@ -3865,7 +3865,7 @@
     "corrected": 0,
     "ou_correct": 51,
     "ou_settled": 73,
-    "pending": 0,
+    "pending": 3,
     "provisional": 0,
     "settled": 73,
     "vs_market": {
@@ -3906,7 +3906,7 @@
     "corrected": 0,
     "ou_correct": 33,
     "ou_settled": 68,
-    "pending": 0,
+    "pending": 3,
     "provisional": 0,
     "settled": 68,
     "vs_market": {
@@ -4155,47 +4155,296 @@
     "settled": 217
    },
    {
-    "correct": 6,
+    "correct": 7,
     "label": "Week of Dec 21",
-    "provisional": 2,
-    "settled": 9
+    "provisional": 3,
+    "settled": 10
    }
   ],
-  "correct": 801,
+  "correct": 802,
   "corrected": 0,
-  "ou_correct": 824,
-  "ou_settled": 1418,
-  "pending": 207,
-  "provisional": 2,
-  "settled": 1522,
+  "log_loss_grid": {
+   "cells": [
+    {
+     "backtest": 0.9957842857142857,
+     "backtest_matches": 42069,
+     "backtest_periods": [
+      "2016-2025"
+     ],
+     "backtest_picks": 357,
+     "basis": "recalibrated",
+     "closing_picks": 0,
+     "group": "europe",
+     "hi": 0.9698235217014244,
+     "leagues": {
+      "B1": 20,
+      "D2": 23,
+      "E2": 19,
+      "EC": 36,
+      "F2": 11,
+      "G1": 26,
+      "I2": 35,
+      "N1": 40,
+      "P1": 33,
+      "SC2": 26,
+      "SP2": 51,
+      "T1": 37
+     },
+     "lo": 0.8742019070783889,
+     "log_loss": 0.9220127143899066,
+     "n": 357,
+     "provisional": 2,
+     "se": 0.0239054036557589
+    },
+    {
+     "backtest": 1.009045625,
+     "backtest_matches": 22173,
+     "backtest_periods": [
+      "2019-2025"
+     ],
+     "backtest_picks": 240,
+     "basis": "recalibrated",
+     "closing_picks": 240,
+     "group": "extra",
+     "hi": 1.0541434800323342,
+     "leagues": {
+      "ARG": 12,
+      "BRA": 38,
+      "DNK": 16,
+      "JPN": 30,
+      "MEX": 24,
+      "NOR": 28,
+      "ROU": 30,
+      "SWE": 16,
+      "SWZ": 29,
+      "USA": 17
+     },
+     "lo": 0.9351500278587652,
+     "log_loss": 0.9946467539455497,
+     "n": 240,
+     "provisional": 0,
+     "se": 0.02974836304339226
+    },
+    {
+     "backtest": 0.9598277049180326,
+     "backtest_matches": 14876,
+     "backtest_periods": [
+      "2016-2025"
+     ],
+     "backtest_picks": 183,
+     "basis": "recalibrated",
+     "closing_picks": 0,
+     "group": "top",
+     "hi": 1.0967299593626825,
+     "leagues": {
+      "E0": 57,
+      "F1": 33,
+      "I1": 45,
+      "SP1": 48
+     },
+     "lo": 0.9300966597615504,
+     "log_loss": 1.0134133095621165,
+     "n": 183,
+     "provisional": 0,
+     "se": 0.04165832490028303
+    },
+    {
+     "backtest": 1.013933594771242,
+     "backtest_matches": 16553,
+     "backtest_periods": [
+      "2016-2025"
+     ],
+     "backtest_picks": 153,
+     "basis": "raw",
+     "closing_picks": 0,
+     "group": "europe",
+     "hi": 1.0247099984240307,
+     "leagues": {
+      "E1": 59,
+      "E3": 26,
+      "SC0": 34,
+      "SC1": 11,
+      "SC3": 23
+     },
+     "lo": 0.9046330859763994,
+     "log_loss": 0.964671542200215,
+     "n": 153,
+     "provisional": 0,
+     "se": 0.030019228111907843
+    },
+    {
+     "backtest": 1.0230770833333331,
+     "backtest_matches": 3427,
+     "backtest_periods": [
+      "2019-2025"
+     ],
+     "backtest_picks": 48,
+     "basis": "raw",
+     "closing_picks": 48,
+     "group": "extra",
+     "hi": 1.146655774021765,
+     "leagues": {
+      "AUT": 17,
+      "POL": 31
+     },
+     "lo": 0.9251810353214169,
+     "log_loss": 1.035918404671591,
+     "n": 48,
+     "provisional": 0,
+     "se": 0.055368684675087015
+    },
+    {
+     "backtest": 0.9787500000000001,
+     "backtest_matches": 3060,
+     "backtest_periods": [
+      "2016-2025"
+     ],
+     "backtest_picks": 41,
+     "basis": "raw",
+     "closing_picks": 0,
+     "group": "top",
+     "hi": 1.1499465700062368,
+     "leagues": {
+      "D1": 41
+     },
+     "lo": 0.8399610745515935,
+     "log_loss": 0.9949538222789152,
+     "n": 41,
+     "provisional": 0,
+     "se": 0.0774963738636608
+    },
+    {
+     "backtest": 1.0392433333333335,
+     "backtest_matches": 55246,
+     "backtest_periods": [
+      "2016-2025"
+     ],
+     "backtest_picks": 315,
+     "basis": "model",
+     "closing_picks": 0,
+     "group": "europe",
+     "hi": 1.091470284515312,
+     "leagues": {
+      "B1": 16,
+      "D2": 22,
+      "E1": 25,
+      "E2": 55,
+      "E3": 48,
+      "EC": 42,
+      "F2": 16,
+      "G1": 9,
+      "I2": 35,
+      "N1": 3,
+      "P1": 3,
+      "SC0": 2,
+      "SC1": 14,
+      "SP2": 17,
+      "T1": 8
+     },
+     "lo": 1.018387541421795,
+     "log_loss": 1.0549289129685535,
+     "n": 315,
+     "provisional": 1,
+     "se": 0.0182706857733792
+    },
+    {
+     "backtest": 1.0383589830508475,
+     "backtest_matches": 15934,
+     "backtest_periods": [
+      "2019-2025"
+     ],
+     "backtest_picks": 59,
+     "basis": "model",
+     "closing_picks": 59,
+     "group": "extra",
+     "hi": 1.090282105875743,
+     "leagues": {
+      "ARG": 3,
+      "AUT": 7,
+      "BRA": 3,
+      "DNK": 2,
+      "JPN": 29,
+      "NOR": 4,
+      "USA": 11
+     },
+     "lo": 0.8689822092445438,
+     "log_loss": 0.9796321575601434,
+     "n": 59,
+     "provisional": 0,
+     "se": 0.05532497415779983
+    },
+    {
+     "backtest": 0.9752389473684211,
+     "backtest_matches": 17936,
+     "backtest_periods": [
+      "2016-2025"
+     ],
+     "backtest_picks": 19,
+     "basis": "model",
+     "closing_picks": 0,
+     "group": "top",
+     "hi": 1.1816572494778586,
+     "leagues": {
+      "D1": 4,
+      "E0": 3,
+      "F1": 3,
+      "I1": 5,
+      "SP1": 4
+     },
+     "lo": 0.7654266818760075,
+     "log_loss": 0.9735419656769331,
+     "n": 19,
+     "provisional": 0,
+     "se": 0.10405764190046278
+    }
+   ],
+   "min": 100,
+   "no_basis": 108
+  },
+  "ou_correct": 825,
+  "ou_settled": 1419,
+  "pending": 256,
+  "provisional": 3,
+  "same_day_close": {
+   "by_week": [],
+   "judged": 0,
+   "limit": 0.01,
+   "on": true,
+   "picks": 0,
+   "priced": 0,
+   "settled": 0,
+   "void": 0,
+   "void_rate": null
+  },
+  "settled": 1523,
   "vs_market": {
    "all": {
-    "games": 1280,
-    "rate": 0.51953125,
-    "right": 665
+    "games": 1281,
+    "rate": 0.5199063231850117,
+    "right": 666
    },
    "diff": {
     "groups": 9,
-    "hi": 0.0003401486466294893,
+    "hi": 0.0003067459292801743,
     "level": 0.95,
-    "lo": -0.006831057127196363,
-    "mean": -0.0032454542402834364
+    "lo": -0.006887975167088004,
+    "mean": -0.003290614618903915
    },
    "level": 0.95,
    "market": {
-    "games": 885,
-    "log_loss": 0.9600375661525776,
-    "rate": 0.5401129943502825,
-    "right": 478
+    "games": 886,
+    "log_loss": 0.9592107548916334,
+    "rate": 0.5406320541760722,
+    "right": 479
    },
    "market_own": 242,
    "ours": {
-    "games": 885,
-    "log_loss": 0.956792111912296,
-    "rate": 0.5401129943502825,
-    "right": 478
+    "games": 886,
+    "log_loss": 0.9559201402727315,
+    "rate": 0.5406320541760722,
+    "right": 479
    },
-   "priced": 885,
+   "priced": 886,
    "small": true
   }
  }
