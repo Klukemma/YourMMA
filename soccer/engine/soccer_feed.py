@@ -1838,6 +1838,9 @@ def _reconcile_one(key, espn_rows, fd_rows):
         "result_seen_at": e["seen_at"] if result else None,
         "score_espn": list(es) if es else None, "score_fd": list(fs) if fs else None,
         "espn_id": (e or {}).get("source_id"), "fd_id": (f or {}).get("source_id"), "round": (f or {}).get("round"),
+        # E1-02: when ESPN's row, as it now reads, was first seen, and its
+        # request (reconciled() adds when that request last answered).
+        "espn_seen_at": (e or {}).get("seen_at"), "espn_request": (e or {}).get("request"),
         "sources": [s for s, r in (("espn", e), ("fixturedownload", f)) if r is not None],
         "warnings": notes,
     }
@@ -1847,8 +1850,14 @@ def reconciled(snap=None, path=FEED, log=print):
     """The snapshot on file (or the one given), reconciled."""
     snap = snap if snap is not None else load(path)
     rows = snap.get("rows", [])
-    return reconcile([r for r in rows if r["source"] == "espn"],
-                     [r for r in rows if r["source"] == "fixturedownload"], log=log)
+    out = reconcile([r for r in rows if r["source"] == "espn"],
+                    [r for r in rows if r["source"] == "fixturedownload"], log=log)
+    requests = snap.get("requests") or {}
+    for m in out:
+        # E1-02: the last time ESPN's request for the match's day answered
+        # (soccer_schedule.same_day_close reads it with espn_seen_at).
+        m["espn_read_at"] = requests.get(m.get("espn_request")) if m.get("espn_request") else None
+    return out
 
 
 def summary(matches, log=print):

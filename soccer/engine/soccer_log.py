@@ -124,6 +124,9 @@ FIELDS = ("match_id", "league", "season", "kickoff", "home", "away",
           "p_o25", "model_o25", "market_o25", "tier", "group", "basis", "price_kind",
           "price_source", "prices_at",
           "freeze_at", "time_confirmed", "fixture_source", "kickoff_sources",
+          # E1-02: "espn_same_day" where an ESPN-only match's pick closed at
+          # ESPN's same-day kickoff less 60 minutes (soccer_schedule)
+          "close_rule",
           # the numbers beside the pick (soccer_scores): both teams to score,
           # over 1.5 / 3.5, the three likeliest scores with the matrix's own
           # 1X2 and why it is the model's where it is, its source, the band
