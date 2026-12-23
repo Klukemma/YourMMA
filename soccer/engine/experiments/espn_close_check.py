@@ -71,6 +71,22 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in espn_close_check_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-23 (plan sha256 ac79c6399727, registered 01:40:32Z and
+  pushed before the run). The first attempt stopped while reading the match
+  archive, before any read was compared with a kickoff and with no result
+  written: fd_kickoffs unpacked the archive's columns in the file's order,
+  not the order asked for. Fixed (the columns named), then run to the end.
+  Result in espn_close_check.json (128 feed versions, 920 qualifying reads).
+
+  VERDICT: PASS. 526 matches judged in 18 leagues; none early (no real
+  kickoff before a read's time minus 60 minutes); 1 changed (0.19%: MLS,
+  FC Dallas v St. Louis City on 2026-12-06, read at 20:30 UTC on the day,
+  kicked off at 20:45 - later, not earlier); 3 with no real kickoff. With 0
+  early in 526 the one-sided 95% upper bound on the early rate is 0.57%.
+  So the rule ships (soccer_schedule.ESPN_SAME_DAY), with its guard: the
+  picks it keeps open are counted each run, and it switches itself off if
+  their void rate passes 1%.
+
     python soccer/engine/experiments/espn_close_check.py [--dry-run | --register]
 """
 import argparse
@@ -198,7 +214,7 @@ def fd_kickoffs(leagues, commit=PINNED):
         t = pd.read_csv(io.BytesIO(gzip.decompress(git("show", f"{commit}:{name}"))),
                         usecols=["league", "date", "home", "away", "kickoff"], dtype=str)
         t = t[t["kickoff"].notna()]
-        for lg, d, h, a, k in t.itertuples(index=False):
+        for lg, d, h, a, k in t[["league", "date", "home", "away", "kickoff"]].itertuples(index=False):
             out[(lg, h, a, d)] = pd.Timestamp(k).tz_localize("UTC")
     return out
 

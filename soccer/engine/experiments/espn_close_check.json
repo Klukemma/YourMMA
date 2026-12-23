@@ -1,0 +1,151 @@
+{
+ "verdict": "PASS",
+ "judged": 526,
+ "early": 0,
+ "changed": 1,
+ "changed_share": 0.0019011406844106464,
+ "no_real_kickoff": 3,
+ "reads": 920,
+ "by_league": {
+  "ARG": {
+   "judged": 10,
+   "early": 0,
+   "changed": 0
+  },
+  "AUT": {
+   "judged": 21,
+   "early": 0,
+   "changed": 0
+  },
+  "B1": {
+   "judged": 32,
+   "early": 0,
+   "changed": 0
+  },
+  "BRA": {
+   "judged": 20,
+   "early": 0,
+   "changed": 0
+  },
+  "D2": {
+   "judged": 35,
+   "early": 0,
+   "changed": 0
+  },
+  "DNK": {
+   "judged": 16,
+   "early": 0,
+   "changed": 0
+  },
+  "E2": {
+   "judged": 50,
+   "early": 0,
+   "changed": 0
+  },
+  "E3": {
+   "judged": 49,
+   "early": 0,
+   "changed": 0
+  },
+  "EC": {
+   "judged": 41,
+   "early": 0,
+   "changed": 0
+  },
+  "G1": {
+   "judged": 33,
+   "early": 0,
+   "changed": 0
+  },
+  "I2": {
+   "judged": 50,
+   "early": 0,
+   "changed": 0
+  },
+  "JPN": {
+   "judged": 36,
+   "early": 0,
+   "changed": 0
+  },
+  "MEX": {
+   "judged": 6,
+   "early": 0,
+   "changed": 0
+  },
+  "NOR": {
+   "judged": 28,
+   "early": 0,
+   "changed": 0
+  },
+  "SC1": {
+   "judged": 16,
+   "early": 0,
+   "changed": 0
+  },
+  "SP2": {
+   "judged": 57,
+   "early": 0,
+   "changed": 0
+  },
+  "SWE": {
+   "judged": 13,
+   "early": 0,
+   "changed": 0
+  },
+  "USA": {
+   "judged": 13,
+   "early": 0,
+   "changed": 1
+  }
+ },
+ "early_matches": [],
+ "changed_matches": [
+  {
+   "match": [
+    "USA",
+    "FC Dallas",
+    "St. Louis City",
+    "2026-12-06"
+   ],
+   "reads": [
+    {
+     "read_at": "2026-12-06 03:20:08+00:00",
+     "kickoff_read": "2026-12-06 20:30:00+00:00",
+     "real": "2026-12-06 20:45:00+00:00"
+    },
+    {
+     "read_at": "2026-12-06 16:29:25+00:00",
+     "kickoff_read": "2026-12-06 20:30:00+00:00",
+     "real": "2026-12-06 20:45:00+00:00"
+    }
+   ]
+  }
+ ],
+ "no_real_kickoff_matches": [
+  [
+   "EC",
+   "Barrow",
+   "Forest Green",
+   "2026-12-15"
+  ],
+  [
+   "EC",
+   "Harrogate",
+   "Yeovil",
+   "2026-11-28"
+  ],
+  [
+   "SC1",
+   "Morton",
+   "Ayr",
+   "2026-12-01"
+  ]
+ ],
+ "versions": 128,
+ "pinned_commit": "520e6d649b3ed0a814971320b41783a61768d9c3",
+ "generated": "2026-12-23T01:41:08Z",
+ "seconds": 4.6,
+ "plan_sha256": "ac79c63997272fe8c951eb35017984bfbc39f9f7d8b11c153dfa48374050e750",
+ "plan_registered_at": "2026-12-23T01:40:32Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file compared any read\nwith a real kickoff.\n\n  The question. A match only ESPN lists (no fixturedownload.com row: League\n  One and Two, the National League, Serie B, the 2. Bundesliga, Segunda,\n  the J1 League, ...) has no confirmed time, so its pick closes at 00:00 UK\n  on match day - before football-data.co.uk posts that day's prices on\n  Tuesday and Friday afternoons, so it stays the model's alone. The\n  proposed rule closes it instead at ESPN's kickoff minus 60 minutes, but\n  only on a qualifying read. Is ESPN's time on such a read ever later than\n  the real kickoff by more than the 60 minutes?\n\n  A qualifying read. In one committed version of soccer/data/feed.json: an\n  ESPN row (source \"espn\") with status \"scheduled\", time_confirmed true\n  (ESPN's timeValid) and a kickoff_utc K, whose pairing (league, season,\n  home, away) has no fixturedownload.com row in that version; read on the\n  match's own UK day (its request's answered time A in the version's\n  \"requests\", on the Europe/London date of the row's uk_date); unchanged\n  since the previous read (the row's seen_at, the first fetch that read it\n  as it now reads, is before A); and while the pick would still be open\n  (A before K - 60 minutes).\n\n  The history. Every version of soccer/data/feed.json in the git history of\n  commit 520e6d649b3e (the branch head when this plan was written; its last\n  feed commit is 5b501e39 of 2026-12-22 22:27 UTC), oldest first. Every\n  qualifying read of every match is kept (a match is its league, home,\n  away and uk_date).\n\n  The real kickoff. football-data.co.uk's own: the match archive\n  (soccer/data/matches) as committed at 520e6d649b3e, the row of the same\n  league, home, away and date, its kickoff (the UK clock, in UTC) - else\n  ESPN's final: the kickoff_utc of the match's row with status \"final\" in\n  the latest version of the history that has one. A match with neither (not\n  played by then, postponed, abandoned) has no real kickoff: counted and\n  reported, not judged.\n\n  The rule. Over the matches with a real kickoff R:\n    early    - a match with any qualifying read whose K - 60 minutes is\n               after R (the pick would have stayed open past the kickoff);\n    changed  - a match with any qualifying read whose K differs from R.\n  PASS only if the matches judged are at least 300, early is 0, and\n  changed is under 0.5% of them. Otherwise FAIL, and the 00:00 UK close\n  stays.\n\n  Reported beside, never part of the rule: per league, the matches judged,\n  early and changed, and each early or changed match's reads; the matches\n  with no real kickoff; how many qualifying reads there were.\n\n  After a pass (a later change, not this file): the rule ships in\n  soccer_schedule, and each week the picks priced that would have frozen on\n  the model alone are counted, with the void rate on these picks; it is\n  reverted if that void rate passes 1%.\n\n  Smallest detectable effect (G1-03). This is a count, not an estimate: the\n  dry run (--dry-run, which reads no real kickoff) finds 529 matches with a\n  qualifying read in the history (SP2 57, I2 50, E2 50, E3 49, EC 43, JPN\n  36, D2 35, G1 33, B1 32, NOR 28, AUT 21, BRA 20, SC1 17, DNK 16, USA 13,\n  SWE 13, ARG 10, MEX 6). With 0 early among n matches judged, the one-sided\n  95% upper bound on the early rate is 3/n (the rule of three): 0.57% at\n  529, 1.0% at the minimum 300. A true early rate under about 0.6% could\n  pass unseen; the after-switch void count is the guard for that.\n\n  One run; the result file is never overwritten. The plan's text and the\n  pinned commit are hashed into espn_close_check_plan.sha256 at\n  registration, and main() refuses to run if either moves.\n\n"
+}

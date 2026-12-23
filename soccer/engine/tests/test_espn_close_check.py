@@ -40,10 +40,10 @@ def test_the_rule_needs_300_none_early_and_under_half_a_percent_changed():
     real = {key: k for key in reads}
     assert ecc.judge(reads, real)["verdict"] == "PASS"
     assert ecc.judge(dict(list(reads.items())[:299]), real)["verdict"] == "FAIL"              # too few
-    early = dict(real, **{("E2", "H0", "B", "2027-01-09"): k - pd.Timedelta(hours=2)})
+    early = {**real, ("E2", "H0", "B", "2027-01-09"): k - pd.Timedelta(hours=2)}
     out = ecc.judge(reads, early)
     assert out["verdict"] == "FAIL" and out["early"] == 1 and out["changed"] == 1
-    later = dict(real, **{("E2", f"H{i}", "B", "2027-01-09"): k + pd.Timedelta(hours=1) for i in range(2)})
+    later = {**real, **{("E2", f"H{i}", "B", "2027-01-09"): k + pd.Timedelta(hours=1) for i in range(2)}}
     out = ecc.judge(reads, later)
     assert out["early"] == 0 and out["changed"] == 2 and out["verdict"] == "FAIL"             # 0.5%: not under
     gone = {key: v for key, v in real.items() if key[1] != "H5"}
