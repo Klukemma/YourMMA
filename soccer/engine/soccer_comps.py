@@ -147,7 +147,20 @@ def home_countries(rows):
         c, n = v.most_common(1)[0]
         if n >= 2 and n >= 0.6 * sum(v.values()):
             out[k] = c
+    out.update(CLUB_COUNTRY)
     return out
+
+
+# Clubs whose ESPN venues name the wrong country (checked by hand: the club's
+# league is the one named here) - a fact about the club, never a result. A
+# Welsh-league club is "Wales" (ESPN's "Wales" otherwise reads as England:
+# Cardiff and Swansea play in England's leagues).
+CLUB_COUNTRY = {
+    "433": "Czechia",                                   # Sparta Prague (filed under Austria)
+    "576": "Wales", "2560": "Wales", "3007": "Wales", "4193": "Wales",  # The New Saints, Bangor, Llanelli, Airbus
+    "2952": "Bulgaria", "6175": "Bulgaria",             # Lokomotiv Plovdiv, Lokomotiv Sofia (filed under Russia)
+    "496": "Slovakia",                                  # FK Senica (filed under USA)
+}
 
 
 # ------------------------------------------------------------------ clubs
@@ -204,6 +217,10 @@ CUP_CLUBS = {
     "6754": ("Greece", "Larisa"), "7589": ("Ireland", "UC Dublin"), "3885": ("Finland", "Lahti"),
     "4495": ("Finland", "Honka"), "5967": ("Romania", "Vaslui"), "3634": ("Sweden", "Gefle"),
     "11450": ("Romania", "Gaz Metan Medias"), "5113": ("Finland", "JJK Jyvaskyla"),
+    # no venue country on ESPN: matched by name in the club's country, checked
+    "7703": ("Switzerland", "Lausanne"), "2782": ("Greece", "Aris"), "7425": ("Russia", "Kuban"),
+    "8169": ("Finland", "KuPS"), "4509": ("Finland", "Mariehamn"), "4401": ("Finland", "VPS"),
+    "8131": ("Poland", "Jagiellonia"),
 }
 # Checked and NOT matched - ESPN's id stays ESPN's own (reported as unmatched).
 CUP_CLUBS_NOT = {
