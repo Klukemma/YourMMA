@@ -1,15 +1,15 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1523,
+   "checked": 1526,
    "flagged": 2,
    "hits": {
-    "checked": 802,
+    "checked": 804,
     "flagged": 2,
-    "share": 0.0024937655860349127
+    "share": 0.0024875621890547263
    },
    "misses": {
-    "checked": 721,
+    "checked": 722,
     "flagged": 0,
     "share": 0.0
    },
@@ -17,15 +17,15 @@
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1523,
+   "checked": 1526,
    "flagged": 0,
    "hits": {
-    "checked": 802,
+    "checked": 804,
     "flagged": 0,
     "share": 0.0
    },
    "misses": {
-    "checked": 721,
+    "checked": 722,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,17 +33,17 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1523,
-   "flagged": 3,
+   "checked": 1526,
+   "flagged": 6,
    "hits": {
-    "checked": 802,
-    "flagged": 2,
-    "share": 0.0024937655860349127
+    "checked": 804,
+    "flagged": 4,
+    "share": 0.004975124378109453
    },
    "misses": {
-    "checked": 721,
-    "flagged": 1,
-    "share": 0.0013869625520110957
+    "checked": 722,
+    "flagged": 2,
+    "share": 0.002770083102493075
    },
    "not_checked": 0,
    "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
@@ -99,6 +99,18 @@
     {
      "check": "result_provisional",
      "graded_on": "ESPN",
+     "seen_at": "2026-12-23T22:09:33Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[G1-20261223-olympiakos-aek].final"
+    }
+   ],
+   "id": "G1-20261223-olympiakos-aek",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
      "seen_at": "2026-12-22T21:45:59Z",
      "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261222-spbraga-academicoviseu].final"
     }
@@ -117,15 +129,39 @@
    ],
    "id": "P1-20261222-splisbon-estoril",
    "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-23T22:09:27Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[SC1-20261223-arbroath-invernessc].final"
+    }
+   ],
+   "id": "SC1-20261223-arbroath-invernessc",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-23T22:09:27Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[SC1-20261223-ayr-morton].final"
+    }
+   ],
+   "id": "SC1-20261223-ayr-morton",
+   "missed": false
   }
  ],
- "graded": 1523,
+ "graded": 1526,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
- "misses": 721,
+ "misses": 722,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-22T20:45:00Z",
+ "through": "2026-12-23T19:45:00Z",
  "worst": [
   {
    "flags": [],
