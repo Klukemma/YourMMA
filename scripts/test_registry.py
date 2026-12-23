@@ -39,7 +39,8 @@ PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
                ("air_yards_test", ["C", "P"]),
                ("draft_prior_test", ["D"]),
                ("opp_defense_test", ["T", "R", "C"]),
-               ("qb_change_test", ["T", "R", "C"])]
+               ("qb_change_test", ["T", "R", "C"]),
+               ("script_volume_test", ["R", "C", "P"])]
 
 
 def _z(alpha):

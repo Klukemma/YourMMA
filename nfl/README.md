@@ -168,6 +168,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
   game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
   no test; the chance is unchanged.
+- **The game script's run/pass mix (B1-13)** (`nfl/engine/experiments/script_volume_test.py`,
+  registered and run once on 2026-12-23; family of three). The team's expected designed runs and
+  dropbacks from the spread, total, home field and its own pass habit, times the player's share.
+  None passed: rushing +0.002 yards, receiving -0.0007, passing -0.03 with a wide interval.
+  Implied points and the player's own volume already carry it; nothing shipped.
 - **A change of starting quarterback (B1-15)** (`nfl/engine/experiments/qb_change_test.py`,
   registered and run once on 2026-12-23; family of three). Who gets the ball when the starter
   changes: the change by position, the new starter's rating against the passers the player had,

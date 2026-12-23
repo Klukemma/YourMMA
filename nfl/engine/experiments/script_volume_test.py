@@ -81,6 +81,22 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in script_volume_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  * Registered 8bbeb7c, 2026-12-23 (sha256 663b0ca4968b...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (script_volume_test.json). The three
+    baselines equalled the shipped models on every row (gap 0.0).
+  * NONE PASSES:
+      R  rushing    MAE +0.0023 yards (SE 0.0020, bound +0.0071). FAIL.
+      C  receiving  MAE -0.0007 yards (SE 0.0012, bound +0.0022); 2014-19
+                    +0.0005, 2026 +0.0071. FAIL.
+      P  passing    MAE -0.026 yards (SE 0.061, bound +0.119); 2014-19
+                    +0.091. FAIL.
+    VERDICT: nothing ships. Rushing and receiving could each see a
+    quarter or less of their yardstick and saw nothing; implied points
+    and the player's own volume already carry the game script. Games with
+    a spread of 7 or more were no different (rushing +0.0045, receiving
+    -0.0012 yards).
+
     python nfl/engine/experiments/script_volume_test.py [--dry-run | --register]
 """
 
