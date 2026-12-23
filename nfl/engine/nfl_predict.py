@@ -155,6 +155,9 @@ def save_log(log, path=LOG):
 FIRST_FIELDS = ("pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
                 "model_spread", "market_spread", "model_total", "market_total")
 FIRST_MISSING = "first logged before the first numbers were kept"
+# C1-11: the first price bought for the moneyline and the spread, beside
+# the chances - so the week's price drift is read from the price itself.
+FIRST_PRICES = ("home_ml", "away_ml", "spread", "spread_price_home", "spread_price_away", "books")
 
 
 def code_stamp(directory=None):
@@ -182,8 +185,10 @@ def first_numbers(entry, game, now):
         return entry["first"]
     if entry:
         return {"reason": FIRST_MISSING}
+    market = game.get("market") or {}
     return dict({k: game.get(k) for k in FIRST_FIELDS},
-                price_as_of=(game.get("market") or {}).get("as_of"), logged=stamp(now))
+                first_prices={k: market.get(k) for k in FIRST_PRICES} if market else None,
+                price_as_of=market.get("as_of"), logged=stamp(now))
 
 
 def log_pick(log, game, now, marks=None):

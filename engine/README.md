@@ -813,6 +813,16 @@ The rule that follows: **a new winner-feature idea first passes a check against 
 misses (`experiments/residual_harness.py`: does the feature explain what the close got wrong?)
 before it gets a `model_compare` arm.**
 
+### "Robbed" and "lucky" decisions and the next price (D1-15): no effect
+
+A decision is flagged when the round statistics (knockdowns, then significant strikes, then
+control time) favoured the loser; the loser's next fight is marked robbed, the winner's lucky.
+`experiments/stat_robbed_test.py`, registered first, asked whether the next price is too long on
+robbed fighters and too short on lucky ones: 862 marked next fights from 2015, the signed residual
+against the market alone -0.006 [-0.042, +0.029] - FAIL. Robbed fighters alone did, if anything,
+a little worse than their next price. The market reads the fight, not just the result; no feature
+test follows.
+
 ### Six candidate feature groups: none ships
 
 Six new feature groups were built and tested once against the shipped
