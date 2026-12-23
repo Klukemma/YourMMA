@@ -295,6 +295,15 @@ def board(slug, day, fetch=get):
         return "unreadable", None
 
 
+def _text(x):
+    return "" if x is None else str(x)
+
+
+def _same(a, b):
+    """Two rows that differ at most in when they were seen."""
+    return all(_text(a.get(k)) == _text(b.get(k)) for k in COLUMNS if k != "seen_at")
+
+
 def _merge_write(rows, slug, year, root):
     """What is on file stays: a re-fetch only adds or updates events, and a
     final score on file is never dropped. Returns (events, finals)."""
@@ -302,6 +311,8 @@ def _merge_write(rows, slug, year, root):
     for k, r in rows.items():
         if k in old and old[k].get("hg") not in (None, "") and r.get("hg") is None:
             continue
+        if k in old and _same(old[k], r):
+            continue                                  # seen again, unchanged: it keeps when it was first seen
         old[k] = r
     if old:
         write_season(list(old.values()), slug, year, root)

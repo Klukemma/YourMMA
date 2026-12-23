@@ -213,6 +213,11 @@ def test_the_history_mode_runs_only_its_own_free_script_and_its_files_are_commit
     assert "options: [predict, sync, probe, probe-leagues, sync-history]" in soccer
     branch = soccer.split('elif [ "$MODE" = "sync-history" ]; then')[1].split("else")[0]
     assert branch.strip() == 'python soccer/engine/espn_history.py --only "$COMPETITIONS" 2>&1 | tee soccer.log'
-    assert "COMPETITIONS: ${{ inputs.competitions }}" in soccer and "ODDS_API_KEY" not in soccer
+    assert "COMPETITIONS: ${{ inputs.competitions }}" in soccer
+    # the Odds API key reaches the run only when it was dispatched with the
+    # paid comp_odds (predict), and the history script never reads it
+    keys = [ln.strip() for ln in soccer.splitlines() if "ODDS_API_KEY" in ln and not ln.strip().startswith("#")]
+    assert keys == ["ODDS_API_KEY: ${{ inputs.comp_odds && secrets.ODDS_API_KEY || '' }}"]
+    assert "ODDS" not in (WF.parents[1] / "soccer" / "engine" / "espn_history.py").read_text()
     import espn_history as eh
     assert str(eh.OUT).endswith("soccer/data/espn_history")
