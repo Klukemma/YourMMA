@@ -1701,6 +1701,13 @@ function runChance(p, n, run) {
   return hit;
 }
 
+// C1-11: when to place the bet - the payload's sentence (the pre-registered
+// drift check's verdict with its numbers, or how many games it waits for).
+function priceTiming(s) {
+  const p = s && s.price_timing;
+  return p && p.text ? `<p class="mini">${esc(p.text)}</p>` : "";
+}
+
 function stakingPanel(s) {
   const h = s && s.history;
   if (!h) return "";
@@ -1722,7 +1729,7 @@ function stakingPanel(s) {
       STREAK_RUNS.map((r) => `${r}+ losses in a row: <b class="num">${pct(runChance(mt.hit_rate, STREAK_NEXT, r), 0)}</b>`).join(" · ")}</li>`;
   }).join("") : "";
   const streaks = runs ? `<p>The chance of a losing run somewhere in the next ${STREAK_NEXT} tickets of one kind, if each hits at its replay rate:</p><ul class="plain">${runs}</ul>` : "";
-  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}</div>`);
+  return DESK.sub("Before staking: no edge, shared legs, losing runs", `<div class="staking">${kelly}${overlap}${streaks}${priceTiming(s)}</div>`);
 }
 
 function ticketCard(g, t, s) {

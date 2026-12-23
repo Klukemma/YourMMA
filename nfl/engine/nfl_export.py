@@ -851,6 +851,25 @@ def sgp_v1_block(log, history=None):
     }
 
 
+PRICE_DRIFT = nd.NFL / "engine" / "experiments" / "price_drift_test.py"
+
+
+def price_timing():
+    """C1-11: when to place the bet - the pre-registered drift check's
+    verdict and its sentence once it has run (experiments/price_drift_test.
+    json), else how many games are ready of the 250 it needs. Never a drift
+    computed outside that test; a failure to read it says why."""
+    import importlib.util
+    try:
+        spec = importlib.util.spec_from_file_location("price_drift_test", PRICE_DRIFT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.status()
+    except Exception as e:      # the panel says why, never a number dressed as one
+        return {"state": "missing", "rows": None, "needed": None,
+                "text": f"When to place the bet: the check could not be read ({type(e).__name__})."}
+
+
 def sgp_block(log, history=None, v1_history=None):
     """week.json's "sgp": v2's (sgp-v2, nfl_sgp2) ticket meters, history and
     live, the pair it was chosen with and the grid, and its rule's words -
@@ -887,6 +906,8 @@ def sgp_block(log, history=None, v1_history=None):
                numbers, not SMALL's pick's-team clause, whose motivating
                seasons overlap CONFIRM
       v1       sgp_v1_block: v1's history and live meters, retired
+      price_timing  price_timing(): C1-11's when-to-bet sentence, or how many
+               games its pre-registered check still waits for
     """
     logged, live = _live(log, sgp2)
     live["confident_games"] = sum(
@@ -906,4 +927,5 @@ def sgp_block(log, history=None, v1_history=None):
         "live": live,
         "caveats": caveats,
         "v1": sgp_v1_block(log, v1_history),
+        "price_timing": price_timing(),
     }
