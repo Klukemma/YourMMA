@@ -574,3 +574,11 @@ by the three apps). High confidence keeps the Strong and Solid tiers, each with 
 (`week.json` tiers), and sorts the games still to play by the picked side's best moneyline on file,
 the biggest payout first, with its book; a game with no price goes last. A bigger payout means the
 market rates the pick less likely, and the note says so.
+
+**Upsets** (the owner's: "high paying underdogs with a decent chance to pull an upset"): beside High
+confidence, the underdogs the market pays +150 or more on (decimal 2.5, the best price on file) that
+our shown chance gives 30% or more - never the draw - the biggest payout first, with ours, the
+market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetRule` hold the bar;
+the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
+sentence shows under the list; until it is on file the list says it is not measured yet. The note
+says most still lose and the market is hard to beat.

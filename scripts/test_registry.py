@@ -29,6 +29,7 @@ import power_check as pc  # noqa: E402
 OUT = ROOT / "scripts" / "registered" / "registry.json"
 UFC = ROOT / "engine" / "experiments"
 NFL = ROOT / "nfl" / "engine" / "experiments"
+SOCCER = ROOT / "soccer" / "engine" / "experiments"
 YARDSTICK_Q = 0.75
 SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_year")
 MIN_KIND = 3
@@ -192,6 +193,18 @@ def rows():
         for a in f["registry"]:
             out.append(dict(sport="NFL", test="first_td_test", mde=pc.mde(a["se"], a["alpha"]), verdict=f["verdict"],
                             note="game bootstrap percentiles; family of two", **a))
+    # The soccer tests that list their own deciding arms under "registry"
+    # ({arm, kind, n, effect, lo, hi, alpha, se, better}): the first goal and
+    # the likeliest scorers (soccer_goals).
+    for plan in sorted(SOCCER.glob("*_plan.sha256")):
+        name = plan.name[: -len("_plan.sha256")]
+        f = SOCCER / f"{name}.json"
+        if not f.exists():
+            continue
+        data = json.loads(f.read_text())
+        for a in data.get("registry") or []:
+            out.append(dict(sport="Soccer", test=name, mde=(pc.mde(a["se"], a["alpha"]) if a.get("se") else None),
+                            verdict=data.get("verdict"), **a))
     for r in out:
         # A slice reported beside a test's decision (a year, debutants,
         # five-rounders, a post-hoc or reference look) did not decide it.

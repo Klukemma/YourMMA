@@ -630,36 +630,58 @@ const DESK = (() => {
     return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
   };
   const quickGet = (key) => {
-    try { const q = JSON.parse(sessionStorage.getItem(key) || "null"); if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high }; }
-    catch (e) { /* storage blocked: the default */ }
-    return { day: "all", high: false };
+    try {
+      const q = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high, dog: !q.high && !!q.dog };
+    } catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false, dog: false };
   };
   const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
-  // counts: {all, today, tomorrow, week, high} - high counts within the chosen day.
+  // counts: {all, today, tomorrow, week, high, dog} - high and dog count within the chosen day.
   const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
       <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
         counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
-      <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+      <div class="chips">
+        <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+        <button type="button" class="chip qhigh" data-qdog aria-pressed="${!!q.dog}">Upsets${counts.dog != null ? ` <span class="num">${esc(counts.dog)}</span>` : ""}</button>
+      </div>
     </div>`;
+  // The owner's upset filter: an underdog the market pays well on (decimal
+  // UPSET.dec or more at the best price on file) that our chance gives at
+  // least UPSET.chance - the draw never. The record each app carries
+  // (upset_record, a registered test) says how such underdogs have done.
+  const UPSET = { dec: 2.5, chance: 0.3 };
+  const upsetRule = (rec) => ({ dec: (rec && rec.min_decimal) || UPSET.dec, chance: (rec && rec.min_chance) || UPSET.chance });
+  const isUpset = (dec, chance, rule = UPSET) => dec != null && chance != null && dec >= rule.dec && chance >= rule.chance;
+  const pctS = (x) => `${Math.round(x * 100)}%`;
+  const americanS = (dec) => dec >= 2 ? `+${Math.round((dec - 1) * 100)}` : `−${Math.round(100 / (dec - 1))}`;
+  const upsetNote = (rec) => {
+    const r = upsetRule(rec);
+    const what = `Upsets: underdogs paying ${americanS(r.dec)} or more (${r.dec.toFixed(1)} decimal) that our chance gives ${pctS(r.chance)} or more, the biggest payout first.`;
+    const how = rec && rec.sentence ? rec.sentence
+      : "How such underdogs have done is not measured yet: a test is being run, and its record will show here; until then read the chances alone.";
+    return `${what} ${how} Most of them still lose: a decent chance is not a likely win, and the market is hard to beat.`;
+  };
   // A click on the bar: the new choice (kept for this visit), or null.
   const quickClick = (e, key) => {
-    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qclear]");
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qdog],[data-qclear]");
     if (!t) return null;
     const q = quickGet(key);
     if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
-    else if (t.hasAttribute("data-qhigh")) q.high = !q.high;
-    else { q.day = "all"; q.high = false; }
+    else if (t.hasAttribute("data-qhigh")) { q.high = !q.high; if (q.high) q.dog = false; }
+    else if (t.hasAttribute("data-qdog")) { q.dog = !q.dog; if (q.dog) q.high = false; }
+    else { q.day = "all"; q.high = false; q.dog = false; }
     quickSet(key, q);
     return q;
   };
-  const quickOn = (q) => q.day !== "all" || q.high;
+  const quickOn = (q) => q.day !== "all" || !!q.high || !!q.dog;
   // Best payout first; an item with no price goes last, in its first order.
   const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
     .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
     share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
-    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout };
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote };
 })();
 // desk.js:end
 
@@ -1181,6 +1203,58 @@ function goalsPanel(m, d, w) {
   return `<div class="panel"><div class="eyebrow">Goals and scores</div><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
 }
 
+// First goal and likeliest scorers: begin
+// The first goal (soccer_goals.first_goal, from the card's own score
+// matrix) and each club's likeliest scorers "if he plays" - on a card only
+// where their pre-registered tests passed; every measured number beside them
+// is read from goals_measured (the tests' result files), never typed here.
+const FG_ARM = { market: "K", model: "M" };
+const FG_FROM = { market: "the market's score chances", model: "the model's own score chances" };
+function firstGoalLine(m) {
+  const f = m.first_goal;
+  if (!f) return "";
+  return `<div class="factline num">First goal: ${esc(m.home.code)} ${pct(f.home)} · ${esc(m.away.code)} ${pct(f.away)} · no goal ${pct(f.none)}</div>`;
+}
+function firstGoalRecord(f, g) {
+  const a = g && g.arms && g.arms[FG_ARM[f.source]];
+  if (!a || a.n == null) return "";
+  const big = a.in_the_large || {};
+  const said = ["home", "away", "none"].filter((o) => big[o]).map((o) => `${o === "none" ? "no goal" : `${o} side first`} said ${
+    pct(big[o].mean_p)}, happened ${pct(big[o].observed)}`).join("; ");
+  return `measured on ${esc(g.seasons || "")}, ${esc((g.leagues || []).length)} leagues, ${a.n.toLocaleString()} matches: log loss ${
+    num(a.log_loss, 3)} against ${num(a.log_loss_constant, 3)} for each league's earlier rates${said ? ` (${said})` : ""}`;
+}
+function scorerList(club, list) {
+  if (!list || !list.length) return `<span class="mini">${esc(club.name)}: not enough of its matches on file</span>`;
+  return `<span class="nowrap"><b>${esc(club.code)}</b></span> ${list.map((x) => `<span class="nowrap">${esc(x.name || "unnamed")} <span class="num">${
+    pct(x.p)}</span> <span class="mini">${esc(x.goals)} in ${esc(x.apps)}</span></span>`).join(" · ")}`;
+}
+function scorersRecord(s) {
+  if (!s || s.rows == null) return "";
+  const ll = s.log_loss || {}, t = s.listed_top3 || {};
+  return `measured on ${esc(s.seasons || "")}, ${s.rows.toLocaleString()} player-matches: log loss ${num(ll.share, 3)} against ${
+    num(ll.raw, 3)} for his raw scoring rate and ${num(ll.position, 3)} for an equal share by position${
+    t.share_played != null ? `. Of the players listed, ${pct(t.share_played)} took the field; of those, ${pct(t.observed)} scored where it said ${pct(t.mean_p)} on average` : ""}`;
+}
+function goalsWhoPanel(m, d) {
+  const g = (d && d.goals_measured) || {};
+  const rows = [];
+  if (m.first_goal) {
+    const f = m.first_goal;
+    rows.push(["First goal", `<span class="nowrap">${esc(m.home.code)} <span class="num">${pct(f.home, 1)}</span></span> · <span class="nowrap">${
+      esc(m.away.code)} <span class="num">${pct(f.away, 1)}</span></span> · <span class="nowrap">no goal <span class="num">${pct(f.none, 1)}</span></span>
+      <span class="mini"><br>from ${esc(FG_FROM[f.source] || "the score chances")}, read as two steady scoring rates; ${firstGoalRecord(f, g.first_goal)}</span>`]);
+  }
+  if (m.scorers) {
+    rows.push(["Likeliest scorers", `${scorerList(m.home, m.scorers.home)}<br>${scorerList(m.away, m.scorers.away)}
+      <span class="mini"><br>each one's chance to score if he plays - whether he will play is not measured, so a player
+      injured or left out can be listed; goals in his club's recent league matches on file; ${scorersRecord(g.scorers)}</span>`]);
+  }
+  if (!rows.length) return "";
+  return `<div class="panel"><div class="eyebrow">First goal and scorers</div><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
+}
+// First goal and likeliest scorers: end
+
 // What the pick is, for this match: its league's own (soccer_leagues: the
 // market recalibrated, or the raw price where recalibrating scored worse on
 // its development seasons) - from the match's basis where the file has it,
@@ -1295,6 +1369,7 @@ function matchRow(m, d, ctx = {}) {
       ${bar}
       <div class="pickline">${pickLine}</div>
       ${facts.length ? `<div class="factline num">${facts.join(" · ")}</div>` : ""}
+      ${firstGoalLine(m)}
     </summary>
     <div class="detail">
       <div class="panel"><div class="eyebrow">The pick</div>
@@ -1303,6 +1378,7 @@ function matchRow(m, d, ctx = {}) {
           <div class="fold-body" style="padding-left:14px"><dl class="kv">${rows(built)}</dl></div></details>
       </div>
       ${eloRated(league) ? "" : m.pick || m.p_o25 != null || m.scores ? goalsPanel(m, d, w) : ""}
+      ${goalsWhoPanel(m, d)}
       ${DESK.sub("Last 5 matches", forms && `<div class="two">${forms}</div>`)}
       ${about}
       ${DESK.closer(`${m.home.name} v ${m.away.name}`)}
@@ -1394,13 +1470,26 @@ function quickView(every, d, w, q) {
   for (const k of ["today", "tomorrow", "week"]) counts[k] = live.filter((m) => DESK.inDay(k, m.kickoff)).length;
   const inWindow = live.filter((m) => DESK.inDay(q.day, m.kickoff));
   counts.high = inWindow.filter(isHigh).length;
+  const rec = d.upset_record || null;
+  const dogs = inWindow.filter((m) => phase(m) === "upcoming").map((m) => dogOf(m, rec)).filter(Boolean);
+  counts.dog = dogs.length;
   const bar = DESK.quickBar(q, counts);
   if (!DESK.quickOn(q)) return { bar, html: "", shown: null };
   const ctx = { w, named: true };
   const dayWord = { all: "From today on", today: "Today", tomorrow: "Tomorrow", week: "The next 7 days" }[q.day];
   let html;
   let shown;
-  if (q.high) {
+  if (q.dog) {
+    const list = DESK.byPayout(dogs, (x) => x.dec);
+    shown = list.length;
+    const rank = (x, i) => `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(pickName(x.m, x.side))} ${x.side === "H" ? "at home" : "away"} · ours ${pct(x.chance)}${
+        x.market != null ? ` · market ${pct(x.market)}` : ""}</span>
+        <span>· pays <b>${esc(odds(x.dec))}</b> <span class="mini">(${esc(x.dec.toFixed(2))}, best price)</span></span></div>`;
+    html = list.length ? `<div class="eyebrow">${esc(dayWord)} · underdogs, biggest payout first</div>
+        <div class="quicklist">${list.map((x, i) => `<div>${rank(x, i)}<div class="matches">${matchRow(x.m, d, ctx)}</div></div>`).join("")}</div>`
+      : `<div class="empty">No priced underdog that clears the bar ${q.day === "all" ? "to come" : esc(dayWord.toLowerCase())}, in any league. Prices for the weekend come on Tuesday and Friday afternoons (UK time).</div>`;
+  } else if (q.high) {
     const list = inWindow.filter(isHigh);
     const open = DESK.byPayout(list.filter((m) => phase(m) === "upcoming"), payOf);
     const rest = list.filter((m) => phase(m) !== "upcoming");
@@ -1429,10 +1518,19 @@ function quickView(every, d, w, q) {
         <div class="matches">${list.map((m) => matchRow(m, d, ctx)).join("")}</div></div>`).join("")}</div>`
       : `<div class="empty">No matches ${esc(dayWord.toLowerCase())}, in any league.</div>`;
   }
-  const note = `<p class="mini quicknote">Every league, whatever the picker holds. ${q.high
+  const note = `<p class="mini quicknote">Every league, whatever the picker holds. ${q.dog ? esc(DESK.upsetNote(rec)) : ""} ${q.high
     ? "High confidence: the model's two surest bands, Strong and Solid; each card shows its band's record. A bigger payout means the market rates the pick less likely: it is not a better bet by itself, and the market is hard to beat."
     : ""} <button type="button" class="qclear" data-qclear>Back to the leagues</button></p>`;
   return { bar, html: note + html, shown };
+}
+// An upset: the home or away side (never the draw) the market pays well on
+// and our chance gives a decent shot; of two, the bigger payout.
+function dogOf(m, rec) {
+  const rule = DESK.upsetRule(rec);
+  const sides = [["H", m.p_h, (m.market || {}).p_h], ["A", m.p_a, (m.market || {}).p_a]]
+    .map(([side, chance, market]) => ({ m, side, chance, market: market ?? null, dec: priceOf(m, side, "best") ?? priceOf(m, side, "avg") ?? null }))
+    .filter((x) => DESK.isUpset(x.dec, x.chance, rule));
+  return sides.sort((a, b) => b.dec - a.dec)[0] || null;
 }
 document.addEventListener("click", (e) => {
   if (DESK.quickClick(e, QKEY) && VIEWS.matches) VIEWS.matches();

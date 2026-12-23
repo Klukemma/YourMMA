@@ -1683,3 +1683,33 @@ def test_the_first_td_row_says_why_when_there_is_no_chance_and_grades_a_final(tm
         if rec:
             week["first_td"] = rec
         assert "First TD" not in _render(tmp_path, week)["week"]
+
+
+@needs_node
+def test_the_upsets_filter_lists_underdogs_paying_well_with_a_decent_chance_biggest_payout_first(tmp_path):
+    m = lambda home_ml, away_ml, **kw: dict(TICKETS_MARKET, home_ml=home_ml, away_ml=away_ml, **kw)
+    games = [
+        # LV +205 at 30% clears the bar; +240 below it on chance does not.
+        _ticket_game("2099_01_LV_KC", kickoff="2099-01-05T18:00:00Z", home_prob=0.7, market_prob=0.68, model_prob=0.66,
+                     market=m(-250.0, 205.0)),
+        _ticket_game("2099_01_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-01-05T21:00:00Z", home_prob=0.75,
+                     market=m(-300.0, 240.0)),
+        # The home side as the underdog, at its best price and book.
+        _ticket_game("2099_01_DAL_PHI", home="PHI", away="DAL", kickoff="2099-01-06T01:00:00Z", pick="DAL",
+                     home_prob=0.36, market_prob=0.37, market=m(160.0, -190.0, best_home_ml=175.0, best_home_book="BookB")),
+        _ticket_game("2099_01_CHI_GB", home="GB", away="CHI", kickoff="2099-01-06T18:00:00Z", home_prob=0.55,
+                     market=m(-130.0, 110.0)),
+    ]
+    week = {"season": 2098, "week": 18, "label": "Week 18", "games": games}
+    out = _render(tmp_path, week, evaluate='quickWeek(WEEK.games, WEEK, {day: "all", high: false, dog: true})')["evaled"]
+    html = out["html"]
+    assert html.index('data-game="2099_01_LV_KC"') < html.index('data-game="2099_01_DAL_PHI"')   # +205 before +175
+    assert 'data-game="2099_01_NYJ_BUF"' not in html and 'data-game="2099_01_CHI_GB"' not in html
+    assert "LV · ours 30% · market 32% · model alone 34%" in html and "pays <b>+205</b>" in html
+    assert "PHI · ours 36%" in html and "pays <b>+175</b>" in html and "best: BookB" in html
+    assert "not measured yet" in html
+    assert 'data-qdog aria-pressed="true">Upsets <span class="num">2</span>' in out["bar"]
+    # With the record on file, its sentence replaces the missing-number reason.
+    week["upset_record"] = {"min_decimal": 2.5, "min_chance": 0.3, "sentence": "Such underdogs won 1 of 3."}
+    html2 = _render(tmp_path, week, evaluate='quickWeek(WEEK.games, WEEK, {day: "all", high: false, dog: true}).html')["evaled"]
+    assert "Such underdogs won 1 of 3." in html2 and "not measured yet" not in html2
