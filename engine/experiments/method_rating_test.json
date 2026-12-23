@@ -1,0 +1,409 @@
+{
+ "generated": "2026-12-23T11:07:04Z",
+ "weights": {
+  "split": 2.49883277183334e-05,
+  "majority": 0.23056765350682457,
+  "unanimous": 0.5104716574127693,
+  "later": 0.510471818094686,
+  "r1": 0.5435435996398292
+ },
+ "fit": {
+  "loss": 0.6759518494034049,
+  "loss_every_weight_1": 0.6945950103950106,
+  "replays": 600,
+  "differs": {}
+ },
+ "alpha": 0.05,
+ "W_vs_U": {
+  "model": {
+   "n": 4510,
+   "alpha": 0.05,
+   "events": 379,
+   "baseline": {
+    "n": 4510,
+    "log_loss": 0.6468785271211964,
+    "brier": 0.22775408956167978,
+    "accuracy": 0.6226164079822616
+   },
+   "candidate": {
+    "n": 4510,
+    "log_loss": 0.6474717165122731,
+    "brier": 0.2280444724561874,
+    "accuracy": 0.6195121951219512
+   },
+   "delta": {
+    "log_loss": {
+     "mean": 0.0005931893910766635,
+     "event_low": -0.001661140090656075,
+     "event_high": 0.002789892845238404,
+     "fighter_low": -0.000986358650332059,
+     "fighter_high": 0.002247470049567738,
+     "low": -0.001661140090656075,
+     "high": 0.002789892845238404
+    },
+    "brier": {
+     "mean": 0.000290382894507582,
+     "event_low": -0.0007195810415038636,
+     "event_high": 0.0012981590904746852,
+     "fighter_low": -0.000436845270333141,
+     "fighter_high": 0.0010493643115600858,
+     "low": -0.0007195810415038636,
+     "high": 0.0012981590904746852
+    },
+    "accuracy": {
+     "mean": -0.0031042128603104213,
+     "event_low": -0.01101623411495572,
+     "event_high": 0.004638859287931273,
+     "fighter_low": -0.008124080350297894,
+     "fighter_high": 0.002191655052543894,
+     "low": -0.01101623411495572,
+     "high": 0.004638859287931273
+    }
+   }
+  },
+  "blend": {
+   "n": 3252,
+   "alpha": 0.05,
+   "events": 312,
+   "baseline": {
+    "n": 3252,
+    "log_loss": 0.6097738428643257,
+    "brier": 0.21087582309092198,
+    "accuracy": 0.6752767527675276
+   },
+   "candidate": {
+    "n": 3252,
+    "log_loss": 0.6101560037218434,
+    "brier": 0.2110498012023205,
+    "accuracy": 0.6728167281672817
+   },
+   "delta": {
+    "log_loss": {
+     "mean": 0.00038216085751780165,
+     "event_low": -0.00023868257784341143,
+     "event_high": 0.0010179240798325866,
+     "fighter_low": -0.00010319455913999493,
+     "fighter_high": 0.0008569795016183403,
+     "low": -0.00023868257784341143,
+     "high": 0.0010179240798325866
+    },
+    "brier": {
+     "mean": 0.00017397811139854437,
+     "event_low": -0.00011017776948814466,
+     "event_high": 0.00046513550941298666,
+     "fighter_low": -5.0377608876467334e-05,
+     "fighter_high": 0.0003957950230559107,
+     "low": -0.00011017776948814466,
+     "high": 0.00046513550941298666
+    },
+    "accuracy": {
+     "mean": -0.0024600246002460025,
+     "event_low": -0.006932043508737477,
+     "event_high": 0.0020901037797438167,
+     "fighter_low": -0.005534225730420256,
+     "fighter_high": 0.0006523943400899318,
+     "low": -0.006932043508737477,
+     "high": 0.0020901037797438167
+    }
+   }
+  },
+  "all_years_model": {
+   "mean": -0.0005379984341867992,
+   "event_low": -0.002264721146604998,
+   "event_high": 0.0011602169173527198,
+   "fighter_low": -0.001823515091169032,
+   "fighter_high": 0.0007128838440709366,
+   "low": -0.002264721146604998,
+   "high": 0.0011602169173527198
+  },
+  "by_year": {
+   "2018": -0.004763554574743256,
+   "2019": 0.00030538039674993706,
+   "2020": -0.0003845457212549999,
+   "2021": 0.0013469441932055656,
+   "2022": 0.0004608390775670368,
+   "2023": 0.007325516084128389,
+   "2024": 0.0025934476168730167,
+   "2025": -0.0007251165484048247,
+   "2026": -0.0011245926756359992
+  }
+ },
+ "W_vs_BASE": {
+  "model": {
+   "n": 4510,
+   "alpha": 0.05,
+   "events": 379,
+   "baseline": {
+    "n": 4510,
+    "log_loss": 0.6469590049757593,
+    "brier": 0.22773810357884744,
+    "accuracy": 0.6228381374722838
+   },
+   "candidate": {
+    "n": 4510,
+    "log_loss": 0.6474717165122731,
+    "brier": 0.2280444724561874,
+    "accuracy": 0.6195121951219512
+   },
+   "delta": {
+    "log_loss": {
+     "mean": 0.0005127115365138537,
+     "event_low": -0.0017443101478633212,
+     "event_high": 0.0028001672721473655,
+     "fighter_low": -0.0011072980732329037,
+     "fighter_high": 0.0021581289654897594,
+     "low": -0.0017443101478633212,
+     "high": 0.0028001672721473655
+    },
+    "brier": {
+     "mean": 0.00030636887733995075,
+     "event_low": -0.0007215609934816932,
+     "event_high": 0.0013462717900717483,
+     "fighter_low": -0.00044598531198753496,
+     "fighter_high": 0.0010550497871258224,
+     "low": -0.0007215609934816932,
+     "high": 0.0013462717900717483
+    },
+    "accuracy": {
+     "mean": -0.0033259423503325942,
+     "event_low": -0.010996261271167804,
+     "event_high": 0.004616934458083827,
+     "fighter_low": -0.00865278008964292,
+     "fighter_high": 0.0019295161613850675,
+     "low": -0.010996261271167804,
+     "high": 0.004616934458083827
+    }
+   }
+  },
+  "blend": {
+   "n": 3252,
+   "alpha": 0.05,
+   "events": 312,
+   "baseline": {
+    "n": 3252,
+    "log_loss": 0.6098191034916123,
+    "brier": 0.2108970581521172,
+    "accuracy": 0.6771217712177122
+   },
+   "candidate": {
+    "n": 3252,
+    "log_loss": 0.6101560037218434,
+    "brier": 0.2110498012023205,
+    "accuracy": 0.6728167281672817
+   },
+   "delta": {
+    "log_loss": {
+     "mean": 0.00033690023023119923,
+     "event_low": -0.0002937656854867117,
+     "event_high": 0.0009936494343890817,
+     "fighter_low": -0.00014202534245726683,
+     "fighter_high": 0.0008087125187660518,
+     "low": -0.0002937656854867117,
+     "high": 0.0009936494343890817
+    },
+    "brier": {
+     "mean": 0.0001527430502033022,
+     "event_low": -0.00013712510657568452,
+     "event_high": 0.0004515946492771833,
+     "fighter_low": -7.128172043485782e-05,
+     "fighter_high": 0.00036885502805276467,
+     "low": -0.00013712510657568452,
+     "high": 0.0004515946492771833
+    },
+    "accuracy": {
+     "mean": -0.004305043050430504,
+     "event_low": -0.008841463414634146,
+     "event_high": 0.0003053598624646118,
+     "fighter_low": -0.007334258850955475,
+     "fighter_high": -0.0011928492369530379,
+     "low": -0.008841463414634146,
+     "high": 0.0003053598624646118
+    }
+   }
+  },
+  "all_years_model": {
+   "mean": -0.00017103306376723104,
+   "event_low": -0.0019333551643834885,
+   "event_high": 0.001532886913527145,
+   "fighter_low": -0.0014181715643550694,
+   "fighter_high": 0.0011431983409413474,
+   "low": -0.0019333551643834885,
+   "high": 0.001532886913527145
+  },
+  "by_year": {
+   "2018": -0.004192229530105502,
+   "2019": 0.00012620815384033492,
+   "2020": 0.0009094428787138068,
+   "2021": 0.0006880763621866754,
+   "2022": 0.0002986376001110314,
+   "2023": 0.004073713133625115,
+   "2024": 0.0024381808524833954,
+   "2025": 0.0009590200172377527,
+   "2026": -0.0008569342793407639
+  }
+ },
+ "U_vs_BASE": {
+  "model": {
+   "n": 4510,
+   "alpha": 0.05,
+   "events": 379,
+   "baseline": {
+    "n": 4510,
+    "log_loss": 0.6469590049757593,
+    "brier": 0.22773810357884744,
+    "accuracy": 0.6228381374722838
+   },
+   "candidate": {
+    "n": 4510,
+    "log_loss": 0.6468785271211964,
+    "brier": 0.22775408956167978,
+    "accuracy": 0.6226164079822616
+   },
+   "delta": {
+    "log_loss": {
+     "mean": -8.04778545628095e-05,
+     "event_low": -0.0011252337093620576,
+     "event_high": 0.000913174285202018,
+     "fighter_low": -0.0008255727301414309,
+     "fighter_high": 0.0006866620535300359,
+     "low": -0.0011252337093620576,
+     "high": 0.000913174285202018
+    },
+    "brier": {
+     "mean": 1.5985982832368693e-05,
+     "event_low": -0.00045126788476632334,
+     "event_high": 0.0004697568950767798,
+     "fighter_low": -0.00032406330287002255,
+     "fighter_high": 0.00036382484010266,
+     "low": -0.00045126788476632334,
+     "high": 0.0004697568950767798
+    },
+    "accuracy": {
+     "mean": -0.00022172949002217295,
+     "event_low": -0.005304102243580727,
+     "event_high": 0.004879266038674576,
+     "fighter_low": -0.0038086567277417394,
+     "fighter_high": 0.003223175227508687,
+     "low": -0.005304102243580727,
+     "high": 0.004879266038674576
+    }
+   }
+  },
+  "blend": {
+   "n": 3252,
+   "alpha": 0.05,
+   "events": 312,
+   "baseline": {
+    "n": 3252,
+    "log_loss": 0.6098191034916123,
+    "brier": 0.2108970581521172,
+    "accuracy": 0.6771217712177122
+   },
+   "candidate": {
+    "n": 3252,
+    "log_loss": 0.6097738428643257,
+    "brier": 0.21087582309092198,
+    "accuracy": 0.6752767527675276
+   },
+   "delta": {
+    "log_loss": {
+     "mean": -4.526062728660243e-05,
+     "event_low": -0.00033061288439253017,
+     "event_high": 0.00023049053489489536,
+     "fighter_low": -0.0002586216712062576,
+     "fighter_high": 0.00015972499572168466,
+     "low": -0.00033061288439253017,
+     "high": 0.00023049053489489536
+    },
+    "brier": {
+     "mean": -2.123506119524219e-05,
+     "event_low": -0.00015275732776923347,
+     "event_high": 0.00010616643304505926,
+     "fighter_low": -0.00011883213178198289,
+     "fighter_high": 7.447938674892007e-05,
+     "low": -0.00015275732776923347,
+     "high": 0.00010616643304505926
+    },
+    "accuracy": {
+     "mean": -0.0018450184501845018,
+     "event_low": -0.004609817469996939,
+     "event_high": 0.0009188361408882082,
+     "fighter_low": -0.003986736949762827,
+     "fighter_high": 0.000157038260807416,
+     "low": -0.004609817469996939,
+     "high": 0.0009188361408882082
+    }
+   }
+  },
+  "all_years_model": {
+   "mean": 0.0003669653704195681,
+   "event_low": -0.00042913974279283585,
+   "event_high": 0.0012158645539505626,
+   "fighter_low": -0.00025837424194014643,
+   "fighter_high": 0.0009841383785633515,
+   "low": -0.00042913974279283585,
+   "high": 0.0012158645539505626
+  },
+  "by_year": {
+   "2018": 0.0005713250446377572,
+   "2019": -0.0001791722429096028,
+   "2020": 0.0012939885999688064,
+   "2021": -0.0006588678310188905,
+   "2022": -0.0001622014774560053,
+   "2023": -0.003251802950503275,
+   "2024": -0.00015526676438962114,
+   "2025": 0.001684136565642577,
+   "2026": 0.00026765839629523566
+  }
+ },
+ "rule": {
+  "a_model_upper_below_0": false,
+  "b_blend_mean_le_0_upper_le_0002": false,
+  "gate_blend_vs_shipped_upper_le_0002": true
+ },
+ "pass": false,
+ "rating_log_loss_2018_on": {
+  "BASE": 0.6941016474061542,
+  "U": 0.6967550023813558,
+  "W": 0.6804026926663884
+ },
+ "registry": [
+  {
+   "arm": "W_vs_U model",
+   "kind": "UFC win log loss, model alone",
+   "n": 4510,
+   "effect": 0.0005931893910766635,
+   "lo": -0.001661140090656075,
+   "hi": 0.002789892845238404,
+   "alpha": 0.05,
+   "se": 0.0011354884415975188,
+   "better": "lower"
+  },
+  {
+   "arm": "W_vs_U blend",
+   "kind": "UFC win log loss, blend",
+   "n": 3252,
+   "effect": 0.00038216085751780165,
+   "lo": -0.00023868257784341143,
+   "hi": 0.0010179240798325866,
+   "alpha": 0.05,
+   "se": 0.0003205688108750972,
+   "better": "lower"
+  }
+ ],
+ "verdict": "FAIL",
+ "decision_fights": 4510,
+ "priced_decision_fights": 3252,
+ "seconds": 322.4,
+ "plan_sha256": "2f6f31f28d4f2e326c324bb1c2b7191d44728e1e92657fdae649f4be46077c1b",
+ "plan_registered_at": "2026-12-23T11:01:38Z",
+ "inputs": {
+  "archive": "e1e9d836998935f1b520c6f3c96d5c09dfbc3fbe5a932f5699056a4e386fab66",
+  "odds": "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+  "method_rating": "753d6c6192565e970af11cff1543f4c0e7a3cf2261cb38443983c57896209376",
+  "ratings": "44e9a7324e9d86c16d3a766588a2f568bc3b629ff6af542c577749b82875c9d0",
+  "feature_frame": "331321d133f7328ee935f8ac441187a4b257ad2d88507d5a551cfbca60eaaa49",
+  "model_compare": "7ed437421326b619528d174d5d0e28a4123d20e4bda298854ba0e802734c3f00"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file scored any arm.\n\n  The question. The fighter rating (TrueSkill: r_mu_pre, r_sigma_pre,\n  r_mmr_pre and the blue corner's; the model's strongest inputs) moves as\n  far after a split decision as after a first-round knockout: rate_1v1\n  sees win or loss. engine/method_rating.py scales each update by a weight\n  for the kind of win, in a fixed order: round-1 finish >= later finish >=\n  unanimous decision >= majority >= split. A split decision is close to a\n  coin; counting it as a full win makes the rating chase judging noise.\n\n  The weights, fitted before this plan was written and frozen here:\n  method_rating.fit_steps on the archive's bouts dated before 2018, the\n  rating's own log loss (its TrueSkill win chance, beta 5.0) on the\n  decisive 2011-2017 bouts, Powell from (0.2, 0.1, 0.1, 0.1, 0.1):\n      split 0.000, majority 0.231, unanimous 0.510, later finish 0.510,\n      round-1 finish 0.544\n  (rating log loss 2011-2017: 0.6760, against 0.6946 with every weight 1;\n  Powell stopped at its 600-replay limit, and the loss is flat in the\n  majority weight: other starts gave 0.17-0.23 at the same loss to 1e-5).\n  A split decision moves nothing; the rest move about half as far as\n  rate_1v1. The run refits them and refuses to go on if they differ from\n  these by more than 0.005.\n\n  The arms. The archive (data/UFC_with_mmr_rebuilt_dedup.csv) with its six\n  rating columns replaced (method_rating.with_ratings):\n    U  method_rating.replay with every weight 1 - ratings.replay, the\n       same machinery unweighted (the shipped columns cannot be\n       reproduced bit for bit: ratings.py says why);\n    W  method_rating.replay with the weights above.\n  and BASE, the archive as it ships. Each through model_compare.predictions\n  (the shipped recipe, symmetric, walk-forward by year from 2011, seed 42).\n\n  The fights. model_compare.decision_set (models fitted on 4,000+ earlier\n  fights: 2018 on). Model alone: every such fight. Blend: those priced in\n  data/odds.csv, market_blend.blend (0.75 market).\n\n  The measure. model_compare.compare, log-loss delta, the wider of the\n  event and the fighter bootstrap (4,000 draws, seed 0), alpha 0.05.\n\n  The rule. candidate_features' two-part rule on W against U - the weighting\n  alone, everything else equal:\n    (a) the model-alone delta's upper end is below 0, and\n    (b) the blend delta's mean is at most 0 and its upper end at most\n        +0.002;\n  and a gate, W against BASE, because shipping replaces what ships: the\n  blend delta's upper end at most +0.002.\n    PASS (a, b and the gate) earns the weighted rating's way into the\n         archive's rating columns and the sync's rating step, in a change of\n         its own. Nothing shown changes by this test alone.\n    FAIL the result is recorded; the rating stays as it is.\n\n  Secondary, reported and never a reason to pass: U against BASE (what the\n  replay alone costs or gains); accuracy and Brier; every predicted year;\n  each year of the decision set; the rating's own log loss on 2018 on for\n  U and W.\n\n  Smallest detectable effect (G1-03: --dry-run fits the arms and runs\n  scripts/power_check.py's plan_line on W against U without the outcome):\n    model alone, alpha 0.05, on 4,510 rows: 0.00339 log loss (predicted SE\n    0.00121); the typical past effect of the kind is 0.00163: UNDERPOWERED\n    for the model-alone bar - a fail of rule (a) is not evidence of no\n    effect.\n    blend, on 3,252 priced rows: 0.00097 (predicted SE 0.00035); typical\n    past effect 0.00414: the test can see it.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into method_rating_test_plan.sha256 at\n  registration, and main() refuses to run if any has moved.\n\n"
+}

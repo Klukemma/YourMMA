@@ -74,6 +74,28 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in method_rating_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  Registered 2026-12-23 at 51ed7f8; run once the same day, 322 s. Result in
+  method_rating_test.json, rows in method_rating_test_rows.csv.gz.
+  FAIL. The weights refitted at the run matched the frozen ones (split
+  0.000, majority 0.231, unanimous 0.510, later 0.510, r1 0.544).
+  On the 4,510 decision fights (3,252 priced), W against U, positive =
+  the weighted rating is worse:
+    model alone  +0.00059  [-0.00166, +0.00279]   rule (a) not met
+    blend        +0.00038  [-0.00024, +0.00102]   rule (b) not met (mean > 0)
+  W against the shipped features (the gate): blend +0.00034 [-0.00029,
+  +0.00099], under the +0.002 bar, but the gate only matters after a pass.
+  U against shipped: -0.00008 / -0.00005, the replay itself changes
+  nothing, as it should.
+  What it means: the weighted rating is a better rating on its own - its
+  win-chance log loss 2018 on is 0.6804 against 0.6968 for the unweighted
+  replay and 0.6941 for the shipped ratings - but the model already reads
+  how fights were won through its other features (finish rates, decision
+  share, strike and control differentials), so adding it to the model
+  adds nothing measurable. The model-alone bar was underpowered (0.00339
+  against a typical 0.00163) and the blend bar was not: the blend reading
+  rules out a gain larger than 0.00024. Nothing ships; method_rating.py
+  stays as the test's replay.
+
     python engine/experiments/method_rating_test.py [--dry-run | --register]
 """
 import argparse

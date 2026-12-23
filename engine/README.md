@@ -895,6 +895,16 @@ scored worse than a constant on finish-or-distance log loss (0.718 against 0.695
 average but confident misses. The live grade of `p_finish` (D1-13) will say whether the live bar
 does the same. The simulation caveat now reads its finish share from that result.
 
+### A rating weighted by how each fight was won (D1-14) - failed, not shipped
+
+`method_rating.py` replays the TrueSkill ratings with each update scaled by the kind of win (a
+split decision moves the ratings least, a first-round finish most), its five weights fitted on
+2011-2017 only. `experiments/method_rating_test.py`, registered first, put it in the model in
+place of the plain replay on the 4,510 decision fights from 2018: model alone +0.00059
+[-0.00166, +0.00279], blend +0.00038 [-0.00024, +0.00102] - FAIL, no gain. The weighted rating
+is a better rating on its own (win log loss 0.680 against 0.697), but the model already reads
+how fights were won through its other features. Nothing changed.
+
 ## Known issues
 
 - **`TRUESKILL_BETA = 4.17` contradicts the data** (β ≈ 5.0, above). It feeds
