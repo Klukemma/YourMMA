@@ -9,6 +9,7 @@ import pytest
 import nfl_coach as nc
 import nfl_data as nd
 import nfl_features as nf
+import nfl_last_game as nlg
 import nfl_td as nt
 import nfl_vacated as nv
 
@@ -313,5 +314,5 @@ def test_who_else_is_out_moves_a_teammate_and_never_himself(td_built, live):
 
 
 def test_the_shipped_columns_are_the_tested_ones():
-    assert nt.FEATURES == nt.BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD
+    assert nt.FEATURES == nt.BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD + nlg.LAST
     assert len(set(nt.FEATURES)) == len(nt.FEATURES)

@@ -42,8 +42,9 @@ player's position is his roster listing for the game, known before kickoff.
 (Team and opponent TD habits and days of rest were tried and added nothing
 on DEV once the implied points were in.)
 
-Two more groups, each shipped by a pre-registered test run once
-(nfl/engine/experiments/redzone_td_test.py and vacated_usage_test.py):
+Three more groups, each shipped by a pre-registered test run once
+(nfl/engine/experiments/redzone_td_test.py, vacated_usage_test.py and
+last_game_test.py):
 
   the coach     nfl_coach.COACH_FEATURES: the team's expected TDs handed out
                 with the coach's own rushing share of TDs against this
@@ -55,7 +56,11 @@ Two more groups, each shipped by a pre-registered test run once
                 listed Out or Doubtful on the game's injury report (in all,
                 and at the player's position), weighted by how recently
                 they played, and his expected TDs with their share handed
-                to whoever is left.
+                to whoever is left;
+  the last game nfl_last_game.LAST: his snap share in his last game, whether
+                it was under half his usual share (an injury exit or a
+                benching), and how far his carry and target shares moved
+                from his averages in it.
 
 build_base() is the frame without them, as it was before they shipped (the
 experiments that measured them read it).
@@ -144,6 +149,7 @@ from sklearn.preprocessing import StandardScaler
 import nfl_backtest as bt
 import nfl_coach as nc
 import nfl_data as nd
+import nfl_last_game as nlg
 import nfl_vacated as nv
 
 DEV = (2014, 2019)
@@ -201,7 +207,7 @@ LOGGED = ["ew_carries", "ew_targets", "ew_receptions", "ew_rushing_yards", "ew_r
           "l4_carries", "l4_targets"]
 BASE_FEATURES = RAW_FEATURES + ["xtd", "log_xtd"] + [f"log_{c}" for c in LOGGED]
 # The shipped model's columns, in the order the tests that shipped them fitted.
-FEATURES = BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD
+FEATURES = BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD + nlg.LAST
 USAGE_FEATURES = ["ew_carries", "ew_targets", "ew_snap_pct"]
 META = ["game_id", "season", "week", "game_type", "kickoff", "team", "opponent", "gsis_id",
         "name", "position", "tds"]
@@ -405,12 +411,14 @@ def build_with_state(games, lines, params=TdParams(), context=None):
     frame, state = build_base_with_state(games, lines, params, outs=nv.out_lists(ctx.injuries))
     coach = nc.team_state(games, ctx.approach, ctx.approach_players, lines)
     frame = nv.add_vacated(nc.add_coach(frame, coach), state["listed"], "td")
+    last_rows, last = nlg.table(games, lines, frame)
+    frame = nlg.add_last(frame, last_rows)
     upcoming = games.loc[~games["played"]].sort_values(["kickoff", "game_id"], kind="mergesort")
     nxt = {}
     for gid, home, away in zip(upcoming["game_id"], upcoming["home"], upcoming["away"]):
         nxt.setdefault(home, gid)
         nxt.setdefault(away, gid)
-    state.update(coach=coach, next_game=nxt)
+    state.update(coach=coach, next_game=nxt, last=last, last_table=(last_rows, last))
     return frame, state
 
 
@@ -779,7 +787,8 @@ def _live_frame(live, team, entries, implied, home, playoff, game_id, listed):
         raise ValueError(f"no coach row for {team} in game {gid!r}: pass the game's id")
     frame = nc.add_coach(frame, teams)
     listed = listed if listed is not None else pd.DataFrame(columns=nv.LISTED_COLUMNS)
-    return nv.add_vacated(frame, listed.assign(game_id=gid), "td")
+    frame = nv.add_vacated(frame, listed.assign(game_id=gid), "td")
+    return nlg.add_live(frame, live.state.get("last") or {})
 
 
 def candidates(live, team, roster=None, min_usage=MIN_USAGE):

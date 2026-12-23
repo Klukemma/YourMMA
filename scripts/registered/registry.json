@@ -2884,6 +2884,108 @@
   },
   {
    "sport": "UFC",
+   "test": "hand_typed_test",
+   "arm": "arms.A.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 4510,
+   "effect": 0.0005570458883517545,
+   "lo": -0.0005837827840306721,
+   "hi": 0.0016924921752280732,
+   "alpha": 0.016666666666666666,
+   "se": 0.00047541649253500626,
+   "mde": 0.0015382580945375928,
+   "better": "lower",
+   "verdict": "REMOVE archetype_clash, archetype_matchup",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "hand_typed_test",
+   "arm": "arms.A.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 3252,
+   "effect": 8.978454872514932e-05,
+   "lo": -0.00023266634307177213,
+   "hi": 0.00042373668160669553,
+   "alpha": 0.016666666666666666,
+   "se": 0.00013709452033142263,
+   "mde": 0.00044358317165665276,
+   "better": "lower",
+   "verdict": "REMOVE archetype_clash, archetype_matchup",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "hand_typed_test",
+   "arm": "arms.B.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 4510,
+   "effect": 0.0011932191132789252,
+   "lo": -0.0005577599073836679,
+   "hi": 0.0029985339837200454,
+   "alpha": 0.016666666666666666,
+   "se": 0.0007427577065130873,
+   "mde": 0.00240326760275319,
+   "better": "lower",
+   "verdict": "REMOVE archetype_clash, archetype_matchup",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "hand_typed_test",
+   "arm": "arms.B.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 3252,
+   "effect": 0.0005234025238925648,
+   "lo": 1.9297224570551576e-05,
+   "hi": 0.001000870130212312,
+   "alpha": 0.016666666666666666,
+   "se": 0.00020500860235248732,
+   "mde": 0.0006633260456258396,
+   "better": "lower",
+   "verdict": "REMOVE archetype_clash, archetype_matchup",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "hand_typed_test",
+   "arm": "arms.AB.model",
+   "kind": "UFC win log loss, model alone",
+   "n": 4510,
+   "effect": 0.001246327514104974,
+   "lo": -0.0005295893045002195,
+   "hi": 0.003191250865242268,
+   "alpha": 0.016666666666666666,
+   "se": 0.0007771243871866772,
+   "mde": 0.0025144644702548903,
+   "better": "lower",
+   "verdict": "REMOVE archetype_clash, archetype_matchup",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "hand_typed_test",
+   "arm": "arms.AB.blend",
+   "kind": "UFC win log loss, blend",
+   "n": 3252,
+   "effect": 0.0006448819217160546,
+   "lo": 0.00013884626571141978,
+   "hi": 0.0011391243157148592,
+   "alpha": 0.016666666666666666,
+   "se": 0.0002089153070713611,
+   "mde": 0.0006759665834513828,
+   "better": "lower",
+   "verdict": "REMOVE archetype_clash, archetype_matchup",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
    "test": "stacked_blend",
    "arm": "all_years.arms.stack",
    "kind": "UFC win log loss, blend",
@@ -3727,6 +3829,75 @@
   },
   {
    "sport": "NFL",
+   "test": "median_map_test",
+   "arm": "rec",
+   "kind": "NFL yards median map MAE",
+   "n": 45376,
+   "effect": -0.05713699483323918,
+   "lo": -0.07557436296394876,
+   "hi": -0.038699626702529605,
+   "alpha": 0.05,
+   "se": 0.00940699333056178,
+   "mde": 0.02635449346178916,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "rec"
+    ],
+    "not_scored": []
+   },
+   "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "median_map_test",
+   "arm": "rush",
+   "kind": "NFL yards median map MAE",
+   "n": 21564,
+   "effect": -0.0583982649385271,
+   "lo": -0.0809580739598402,
+   "hi": -0.035838455917214004,
+   "alpha": 0.05,
+   "se": 0.01151031814832415,
+   "mde": 0.032247137180122364,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "rec"
+    ],
+    "not_scored": []
+   },
+   "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "median_map_test",
+   "arm": "pass",
+   "kind": "NFL yards median map MAE",
+   "n": 5970,
+   "effect": 0.06606755731136538,
+   "lo": -0.06941075759015364,
+   "hi": 0.2015458722128844,
+   "alpha": 0.05,
+   "se": 0.06912285938423089,
+   "mde": 0.19365358108456251,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "rec"
+    ],
+    "not_scored": []
+   },
+   "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "wind_pass_yards_test",
    "arm": "wind, 2016-2025",
    "kind": "NFL passing yards MAE",
@@ -3816,15 +3987,24 @@
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },
+  "NFL yards median map MAE": {
+   "arms": 3,
+   "yardstick": 0.06223291112494624,
+   "not_cleared": 1,
+   "could_not_see_the_yardstick": 1,
+   "those": [
+    "median_map_test pass"
+   ]
+  },
   "UFC KO vs submission log loss": {
    "arms": 1,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },
   "UFC win log loss, blend": {
-   "arms": 19,
-   "yardstick": 0.004212753460824908,
-   "not_cleared": 14,
+   "arms": 22,
+   "yardstick": 0.004139080037843936,
+   "not_cleared": 17,
    "could_not_see_the_yardstick": 8,
    "those": [
     "blend_recalibration gate_ii_opening.arms.S",
@@ -3838,13 +4018,20 @@
    ]
   },
   "UFC win log loss, model alone": {
-   "arms": 10,
-   "yardstick": 0.0039043144510624737,
-   "not_cleared": 8,
-   "could_not_see_the_yardstick": 3,
+   "arms": 13,
+   "yardstick": 0.0016281171809752531,
+   "not_cleared": 11,
+   "could_not_see_the_yardstick": 10,
    "those": [
     "candidate_debut_test result.model",
+    "candidate_features results.A1.model",
+    "candidate_features results.A2.model",
+    "candidate_features results.A3.model",
+    "candidate_features results.A4.model",
+    "candidate_features results.ALL.model",
     "candidate_home_test result.model",
+    "hand_typed_test arms.B.model",
+    "hand_typed_test arms.AB.model",
     "stats_backfill primary"
    ]
   }

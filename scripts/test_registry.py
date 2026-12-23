@@ -102,7 +102,7 @@ def rows():
         f = UFC / f"{name}.json"
         if f.exists():
             data = json.loads(f.read_text())
-            got = _ufc_rows(name, data) + _ufc_listed(name, data)
+            got = _ufc_rows(name, data) or _ufc_listed(name, data)
             for r in got:
                 r["verdict"] = data.get("verdict")
             out += got
@@ -140,6 +140,19 @@ def rows():
         for r in got:
             r["verdict"] = data.get("verdict")
         out += got
+    mm = NFL / "median_map_test.json"
+    if mm.exists():
+        m = json.loads(mm.read_text())
+        for stat in ("rec", "rush", "pass"):
+            x = m.get(stat) or {}
+            if not x.get("scored"):
+                continue
+            p = x["pooled"]
+            out.append({"sport": "NFL", "test": "median_map_test", "arm": stat, "kind": "NFL yards median map MAE",
+                        "n": p["rows"], "effect": p["diff"], "lo": p["diff"] - z * p["se_game"],
+                        "hi": p["diff"] + z * p["se_game"], "alpha": 0.05, "se": p["se_game"],
+                        "mde": pc.mde(p["se_game"], 0.05), "better": "lower", "verdict": m.get("verdict"),
+                        "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share"})
     wp = NFL / "wind_pass_yards_test.json"
     if wp.exists():
         w = json.loads(wp.read_text())

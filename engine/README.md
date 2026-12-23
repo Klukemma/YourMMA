@@ -865,6 +865,21 @@ moneyline. Log loss of P(KO | finished): the estimator 0.617, the model 0.650, a
 estimator's whenever the bout's method legs were estimated, and the model's own (labelled so,
 with the reason) when they were not.
 
+### Hand-typed guesses: the style table goes, the age windows stay (D1-16)
+
+Two kinds of winner feature rested on typed numbers, not fitted ones: `archetype_matchup` and
+`archetype_clash` (a 5 x 5 style table) and `prime_wc_diff` (peak-age windows per weight class).
+`experiments/hand_typed_test.py`, registered before it ran, removed each from the shipped recipe
+on the 4,510 decision-set fights (3,252 priced) and asked whether the log-loss interval stayed at
+or under +0.002, alone and in the blend. The style table: model +0.0006 [-0.0006, +0.0017], blend
++0.0001 [-0.0002, +0.0004] - no harm, so it left the winner model (the method models keep it,
+unmeasured there). The age windows: model +0.0012 [-0.0006, +0.0030], too wide to show no harm,
+and in the blend +0.0005 [+0.00002, +0.0010] - a small cost - so `prime_wc_diff` stays.
+
+The +-2% cage-size and altitude adjustments, which nothing could ever measure, were deleted
+outright. Five live cards from 2026-06-20 to 2026-11-07 had set `cage_size: 'small'` on every bout
+(the commit lists them); a context that still names either key is now warned about and ignored.
+
 ## Known issues
 
 - **`TRUESKILL_BETA = 4.17` contradicts the data** (β ≈ 5.0, above). It feeds
