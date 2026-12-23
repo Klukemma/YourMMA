@@ -65,6 +65,21 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in dog_price_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-23 (plan sha256 in dog_price_test_plan.sha256,
+  registered at the commit "Register C1-16"). Result in dog_price_test.json.
+  VERDICT: NO SPORT CAPPED - no underdog v3 is built.
+    UFC  FIRST slope -0.248 (SE 0.148; -0.537 to +0.042): does not clear.
+         LAST3 slope -0.487 (SE 0.196; -0.871 to -0.103): clears.
+    NFL  FIRST slope -0.334 (SE 0.184; -0.695 to +0.026): does not clear.
+         LAST3 slope +0.218 (SE 0.301; -0.372 to +0.808).
+  Reported, never gating: UFC dog singles returned -2.0% at 2.00-2.49 and
+  -14.9% at 3.50-4.00 in FIRST (-8.2% and -46.0% in LAST3, 266 and 109
+  rows); the price-implied slope is about zero in every cell (+0.003 UFC
+  FIRST), so the proportional no-vig sees no bias where the outcomes lean
+  to one. UFC's direction held in both periods, but FIRST's interval
+  reaches zero, as the power line warned a gradient of this size might:
+  this is not evidence that UFC longshots are fairly priced.
+
     python parlays/engine/experiments/dog_price_test.py --dry-run    the power line (prices only)
     python parlays/engine/experiments/dog_price_test.py --register   hash the plan and inputs (once)
     python parlays/engine/experiments/dog_price_test.py              the test, once

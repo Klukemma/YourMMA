@@ -140,3 +140,15 @@ def test_c1_16_the_price_slope_plan_is_registered_and_states_its_power():
     assert json.loads(dpt.PLAN_FILE.read_text())["sha256"] == dpt.plan_sha256()
     b, se = dpt.slope([1.0, 2.0, 3.0, 4.0], [0.0, 1.0, 2.0, 3.0], ["a", "b", "c", "d"])
     assert abs(b - 1.0) < 1e-12 and se < 1e-12
+
+
+
+def test_c1_16_the_run_is_the_registered_plans_and_the_readme_follows_it():
+    import json
+    import dog_price_test as dpt
+    r = json.loads(dpt.OUT.read_text())
+    assert r["plan_sha256"] == json.loads(dpt.PLAN_FILE.read_text())["sha256"]
+    capped = [s for s in dpt.SPORTS if all(r["sports"][s][p]["hi"] < 0 for p in dpt.PERIODS)]
+    assert r["capped"] == capped
+    if not capped:
+        assert "no underdog v3 is built" in (Path(__file__).resolve().parents[2] / "README.md").read_text()

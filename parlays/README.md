@@ -55,6 +55,10 @@ the least margin and skips the costliest fifth of days was fixed in `engine/same
 periods, but in the last three years it left fewer days with a ticket than the bar fixed before the run,
 so it failed and nothing live builds it; the test's notes give the numbers.
 
+**No price cap on the underdog (C1-16).** Whether longer underdogs lose more within UFC or the NFL was tested once
+(`engine/experiments/dog_price_test.py`, result in `dog_price_test.json`): neither sport's slope cleared zero in both
+periods, so the underdog ticket keeps its 2.00-4.00 band and no underdog v3 is built; the test's notes give the numbers.
+
 **Live** (`engine/build_sameday.py`, run by `.github/workflows/parlays.yml` after any sport's
 runner and on a schedule): reads `app/data/card.json`, `nfl/app/data/week.json` and
 `soccer/app/data/matches.json`; never uses a leg whose start has passed; rebuilds a day's
