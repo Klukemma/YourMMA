@@ -111,6 +111,37 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in own_injury_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  * Registered 11c7c6b, 2026-12-23T01:42:07Z (sha256 c336afc963ac...),
+    committed and pushed before the run.
+  * The run, once, 2026-12-23 (own_injury_test.json, 32 s). The three
+    baselines equalled the shipped models on every row (gap 0.0). 84,728
+    touchdown rows, 25,390 rushing and 53,463 receiving rows in 3,519 games;
+    4.0% of touchdown rows carry a Questionable tag; 7,357 Questionable
+    teammates were counted.
+  * ONE OF FOUR PASSES:
+      R_own  rushing     MAE -0.009 yards (17.504 -> 17.495; SE 0.0027,
+                         bound -0.0023); 2014-19 -0.007, 2020-25 -0.011,
+                         2026 -0.002. PASS: ships into the rushing model.
+      T_own  touchdowns  log loss -0.000034 (SE 0.000061, bound +0.000119);
+                         2014-19 +0.000117, 2020-25 -0.000165, 2026
+                         -0.000098. FAIL (a and b). C1-08's own parts held
+                         (2020-25 bound -0.00004; the Questionable rows'
+                         mean chance 21.4% -> 19.5% against 18.3% scored),
+                         but the plan needs all four.
+      C_own  receiving   MAE -0.010 yards (SE 0.0042, bound +0.0003);
+                         2026 +0.0014. FAIL.
+      T_q    touchdowns  log loss +0.000048 (SE 0.000033). FAIL: counting
+                         Questionable teammates at their chance of sitting
+                         made the touchdown chances slightly worse.
+    VERDICT: R_own ships, in a separate change (nfl_props live). Nothing
+    else changes.
+  * Secondary: the gain sits where it should. Rushing after no practice
+    -0.75 yards (94 rows), after limited -0.06 (656). Touchdowns after no
+    practice -0.0058 log loss (349 rows), after limited -0.0018 (2,277).
+    The top three per team-game scored 34.45% against 34.58% with T_own.
+    The smallest detectable effects were 0.00021 (T_own) and 0.00010 (T_q)
+    log loss: the touchdown fails are not proof the tag does nothing.
+
     python nfl/engine/experiments/own_injury_test.py [--dry-run | --register]
 """
 

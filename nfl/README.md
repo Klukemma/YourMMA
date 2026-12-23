@@ -147,6 +147,21 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   test could detect (0.25 yards), so this is not proof that wind does nothing. The gain was in
   winds of 15 mph and up, which is only a hypothesis for a new test.
 
+- **The player's own injury tag (B1-08 with C1-08)** (`nfl/engine/experiments/own_injury_test.py`,
+  registered and run once on 2026-12-23; family of four, the vacated design). The player's own
+  Questionable or Doubtful tag and his final practice status passed for rushing yards only
+  (-0.009 yards, every period better) and shipped there. They failed for touchdowns (-0.00003 log
+  loss, 2014-2019 worse) and receiving yards (2026 worse), and Questionable teammates counted at
+  their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
+  2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
+  scored) but not the family's, so nothing changed there.
+- **Goal-line expected TDs (B1-04), stopped at its first gate**
+  (`nfl/engine/experiments/goal_line_gate.py`, 2014-2019 only). The approver's kill switch: on
+  2014-2019 the player's own red-zone and goal-to-go shares, added on top of the coach set, made the
+  touchdown log loss worse (+0.00005, SE 0.00008), so the yard-bucket version was not built.
+- **Weather forecasts for passing yards (A1-16)** are the same work as F1-12 above and close with
+  it: no forecast store was started.
+
 ## The game card at a glance (N2-01)
 
 The closed card shows, beside each team's chance, **the model's score**: its home margin and

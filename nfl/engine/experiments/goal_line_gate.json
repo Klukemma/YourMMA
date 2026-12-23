@@ -1,0 +1,48 @@
+{
+ "both - coach": {
+  "rows": 38036,
+  "games": 1602,
+  "base_log_loss": 0.40285144395126143,
+  "new_log_loss": 0.40289857561741654,
+  "diff": 4.713166615508282e-05,
+  "se": 8.094373055993031e-05,
+  "se_game": 8.064539776109037e-05,
+  "z_game": 0.584430946632677
+ },
+ "coach - base": {
+  "rows": 38036,
+  "games": 1602,
+  "base_log_loss": 0.40320366120538886,
+  "new_log_loss": 0.40285144395126143,
+  "diff": -0.00035221725412744965,
+  "se": 0.00012325076484645788,
+  "se_game": 0.0001209739454596419,
+  "z_game": -2.9115133245360902
+ },
+ "player_rz - base": {
+  "rows": 38036,
+  "games": 1602,
+  "base_log_loss": 0.40320366120538886,
+  "new_log_loss": 0.40322611512518214,
+  "diff": 2.245391979331146e-05,
+  "se": 8.95689712231506e-05,
+  "se_game": 8.952113022708736e-05,
+  "z_game": 0.250822568217725
+ },
+ "period": [
+  2014,
+  2019
+ ],
+ "features_both_minus_coach": [
+  "ew_rz_car_share",
+  "ew_rz_tgt_share",
+  "ew_gtg_car_share",
+  "ew_gtg_tgt_share",
+  "xtd_rz",
+  "log_xtd_rz",
+  "xtd_rz_e",
+  "log_xtd_rz_e"
+ ],
+ "gate": "stop",
+ "seconds": 10.6
+}
