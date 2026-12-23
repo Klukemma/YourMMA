@@ -7,7 +7,7 @@ name: NFL predictions
 #             coaching approach rows), refit, predict the week, log the
 #             picks before kickoff, grade the finished games, rebuild
 #             nfl/app/data and the standalone page, commit
-#   sync      nflverse snapshot and the play-by-play approach rows only
+#   sync      nflverse snapshot and the play-by-play approach and first-touchdown rows only
 #             (all seasons with full=true)
 #   backtest  the walk-forward report, printed
 #   ncaa-sync college football snapshot (ncaa_data.py): this season's
@@ -136,6 +136,11 @@ jobs:
             # snapshot refreshed above.
             python nfl/engine/nfl_approach.py ${{ inputs.full && '--full' || '' }} 2>&1 | tee -a nfl.log \
               || echo "::warning::play-by-play approach sync failed; nfl/data/approach*.csv.gz kept as they were"
+            # Which side scored each game's first touchdown (nfl_first_td.py),
+            # from the same play-by-play: one row a game into
+            # nfl/data/first_td.csv.gz. A failure warns and keeps the file.
+            python nfl/engine/nfl_first_td.py ${{ inputs.full && '--full' || '' }} 2>&1 | tee -a nfl.log \
+              || echo "::warning::play-by-play first-touchdown sync failed; nfl/data/first_td.csv.gz kept as it was"
           elif [ "$MODE" = "sync-injuries" ]; then
             # The injury reports alone, every season since 2009 (nflverse),
             # into nfl/data/injuries.csv.gz - for the vacated-usage test.

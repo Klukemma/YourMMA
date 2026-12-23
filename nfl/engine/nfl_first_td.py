@@ -56,6 +56,7 @@ training share of home firsts, the same for every game.
 
 import gzip
 import io
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -352,6 +353,124 @@ def log_loss(p_home, p_away, p_none, side):
     side = np.asarray(side, object)
     p = np.where(side == "home", p_home, np.where(side == "away", p_away, p_none)).astype(float)
     return -np.log(np.clip(p, 1e-15, 1.0))
+
+
+
+# ---------------------------------------------------------------- live (shipped by the test)
+
+RESULT = Path(__file__).resolve().parent / "experiments" / "first_td_test.json"
+# arm: (kind, the game's total key, its home-margin key in week.json, the
+# test's training columns for the same two)
+ARM_INPUTS = {"M": ("points", "market_total", "market_spread", "total_line", "spread_line"),
+              "O": ("points", "model_total", "model_spread", "total_pred", "margin")}
+BASIS = {"M": "the market's spread and total", "O": "our model's margin and total"}
+TEST_INPUTS = ["spread_line", "total_line", "margin", "total_pred"]
+NO_LINES = {"M": "no market spread and total on file for this game",
+            "O": "no model margin and total for this game"}
+NOT_ON_FILE = "the game's play-by-play is not on file yet"
+NO_PICK = "no pick was logged before kickoff"
+
+
+def load_result(path=RESULT):
+    path = Path(path)
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+class Live:
+    """The shipped arm's model for one season: fitted as the test's
+    walk-forward fits season S, on the first touchdowns of seasons
+    TRAIN_FROM to S - 1 with every arm's inputs - the very object the
+    test's season S used."""
+
+    def __init__(self, arm, model, season):
+        self.arm, self.model, self.season = arm, model, int(season)
+
+
+def training_frame(frame, preds, path=PATH):
+    """The test's table from a run's own feature frame and nfl_model
+    walk-forward: closing lines, the model's total and margin, the side."""
+    out = frame[["game_id", "season", "spread_line", "total_line"]].copy()
+    out["margin"] = pd.to_numeric(preds["margin"], errors="coerce").astype(float)
+    out["total_pred"] = pd.to_numeric(preds["total_pred"], errors="coerce").astype(float)
+    side = load(path).set_index("game_id")["first_td_side"]
+    out["first_td_side"] = out["game_id"].map(side).astype(object)
+    return out
+
+
+def live(frame, preds, season, result=None, path=PATH):
+    """Live for `season`, or None when the test shipped no arm."""
+    result = load_result() if result is None else result
+    arm = (result.get("verdict") or {}).get("ship")
+    if arm not in ARM_INPUTS:
+        return None
+    kind, _, _, total, spread = ARM_INPUTS[arm]
+    t = training_frame(frame, preds, path)
+    use = t[TEST_INPUTS].notna().all(axis=1) & labelled(t) & t["season"].between(TRAIN_FROM, season - 1)
+    return Live(arm, fit(t[use], kind, total, spread), season)
+
+
+def for_game(lv, game):
+    """week.json's first_td for one game, from the game's own numbers (for
+    a game to come, the run's; once it has started, those logged before
+    kickoff). None when no arm shipped; the chances None, with the
+    reason, when the game lacks the arm's two numbers."""
+    if lv is None:
+        return None
+    _, total_key, spread_key, _, _ = ARM_INPUTS[lv.arm]
+    total, spread = game.get(total_key), game.get(spread_key)
+    base = {"arm": lv.arm, "basis": BASIS[lv.arm], "fitted_on": f"{TRAIN_FROM}-{lv.season - 1}"}
+    if total is None or spread is None or not (np.isfinite(float(total)) and np.isfinite(float(spread))):
+        return dict(base, home=None, away=None, none=None, likelier=None, reason=NO_LINES[lv.arm])
+    ph, pa, pn = (float(x[0]) for x in lv.model.predict([float(total)], [float(spread)]))
+    return dict(base, home=ph, away=pa, none=pn, likelier=game["home"] if ph >= pa else game["away"],
+                total=float(total), spread=float(spread))
+
+
+def sides(path=PATH):
+    """{game_id: "home" | "away" | ""} for every game on file."""
+    t = load(path)
+    return dict(zip(t["game_id"], t["first_td_side"]))
+
+
+def attach(game, lv, logged=None, on_file=None):
+    """Set game["first_td"]: the logged one for a game under way or over
+    (else computed from its logged lines), the run's for a game to come;
+    a final game's is graded against the play-by-play on file."""
+    started = game.get("status") != "upcoming"
+    entry = (logged or {}).get("first_td") if started else None
+    game["first_td"] = dict(entry) if entry else for_game(lv, game)
+    if started and not logged and game["first_td"] is not None:
+        game["first_td"].update(home=None, away=None, none=None, likelier=None, reason=NO_PICK)
+    ft = game["first_td"]
+    if ft is not None and game.get("status") == "final" and ft.get("home") is not None:
+        side = (on_file or {}).get(game["game_id"])
+        if side is None:
+            ft.update(scored_first=None, scored_reason=NOT_ON_FILE)
+        else:
+            scored = {"home": game["home"], "away": game["away"]}.get(side)
+            ft.update(scored_first=scored or "none", likelier_scored=scored == ft["likelier"])
+    return game
+
+
+def record(result=None):
+    """week.json's "first_td": the test's verdict and the shipped arm's
+    measured record, read from the result file - every number the app
+    prints beside a chance."""
+    r = load_result() if result is None else result
+    if not r:
+        return {"shipped": None, "reason": "the first-touchdown test has not run"}
+    test = {"test": "nfl/engine/experiments/first_td_test.py", "registered": r.get("plan_registered_at"),
+            "judged": r.get("judged"), "games": r.get("rows")}
+    arm = (r.get("verdict") or {}).get("ship")
+    if arm not in ARM_INPUTS:
+        return dict(test, shipped=None, reason="the pre-registered test failed, so no chance is shown")
+    res, cal = r["results"][arm], r["calibration"][arm]
+    late = (r.get("season_2026_calibration") or {}).get(arm) or {}
+    return dict(test, shipped=arm, basis=BASIS[arm],
+                log_loss=res["log_loss"], log_loss_constant=r["log_loss"]["A"],
+                interval=[res["pooled"]["lo"], res["pooled"]["hi"]],
+                likelier=cal["likelier_overall"], likelier_bins=cal["likelier"], none=cal["none"],
+                season_2026={"through": r.get("cut"), **(late.get("likelier_overall") or {})})
 
 
 if __name__ == "__main__":

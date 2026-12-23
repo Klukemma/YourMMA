@@ -947,7 +947,7 @@ function quickFacts(g, d) {
   const m = g.market || {};
   const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
     m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini nowrap">best ${esc(g.away)} ${esc(odds(m.best_away_ml))} · ${esc(g.home)} ${esc(odds(m.best_home_ml))}</span>` : ""}</span></div>`;
-  return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}</div>` : "";
+  return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}${firstTdRow(g, d)}</div>` : "";
 }
 // A finished game: our pick, the market's favourite and the model alone,
 // each graded on the final (the market's from its no-vig chance logged
@@ -975,6 +975,31 @@ function scoreRow(g) {
   const offT = Math.abs(g.model_total - (g.score.home + g.score.away)), offM = Math.abs(g.model_spread - (g.score.home - g.score.away));
   return `<div class="qf"><span class="k">Score</span><span class="v"><span class="nowrap">ours ${esc(g.away)} ${esc(ms.text.away)}–${esc(ms.text.home)} ${esc(g.home)}</span> · <span class="nowrap"><b>final ${esc(g.score.away)}–${esc(g.score.home)}</b></span>
     <div class="mini">off by ${num(offT, 1)} on the total, ${num(offM, 1)} on the margin</div></span></div>`;
+}
+
+// Which side scores the first touchdown (experiments/first_td_test.py): each
+// side's chance and no touchdown, the likelier side first, and beside it how
+// often the likelier side scored first in past games given a chance like
+// this one. Every number is read from week.json (the game's first_td and the
+// week's first_td record); a game without one says why.
+function firstTdRow(g, d) {
+  const f = g.first_td, r = d && d.first_td;
+  if (!f || !r || !r.shipped) return "";
+  const row = (v) => `<div class="qf"><span class="k">First TD</span><span class="v">${v}</span></div>`;
+  if (f.home == null) return row(`<span class="mini">${esc(f.reason || "no chance for this game")}</span>`);
+  const other = f.likelier === g.home ? g.away : g.home;
+  const pOf = (t) => (t === g.home ? f.home : f.away);
+  const bins = Array.isArray(r.likelier_bins) ? r.likelier_bins : [];
+  const p = pOf(f.likelier);
+  const b = bins.find((x, i) => x.games && p >= x.from && (p < x.to || i === bins.length - 1));
+  const yrs = Array.isArray(r.judged) ? ` (${esc(r.judged[0])}–${esc(r.judged[1])})` : "";
+  const span = b && (b.from > 0 && b.to < 1 ? `${pct(b.from)}–${pct(b.to)}` : b.to < 1 ? `under ${pct(b.to)}` : `${pct(b.from)} or more`);
+  const rec = b ? `given ${span}, the likelier side scored first in ${pct(b.observed, 1)} of ${tally(b.games)} games${yrs}`
+    : r.likelier ? `the likelier side scored first in ${pct(r.likelier.observed, 1)} of ${tally(r.likelier.games)} games${yrs}` : "";
+  const graded = f.scored_first === undefined ? "" : f.scored_first == null ? ` · <span class="mini">${esc(f.scored_reason || "")}</span>`
+    : ` · first: ${esc(f.scored_first === "none" ? "no TD" : f.scored_first)} ${markOf(f.likelier_scored)}`;
+  return row(`<b class="nowrap">${esc(f.likelier)} ${pct(p)}</b> · <span class="nowrap">${esc(other)} ${pct(pOf(other))}</span> · <span class="nowrap">no TD ${pct(f.none, 1)}</span>${graded}
+    <div class="mini">from ${esc(f.basis || r.basis || "")}${rec ? ` · ${rec}` : ""}</div>`);
 }
 
 let HISTORY = null;     // history.json (N2-01): past cards, per-team records

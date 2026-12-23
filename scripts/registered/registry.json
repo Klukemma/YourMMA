@@ -4384,9 +4384,64 @@
    "note": "report-only bootstrap interval (the pair was chosen by the test's own rule)",
    "role": "primary",
    "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "first_td_test",
+   "mde": 0.009535280148829995,
+   "verdict": {
+    "ship": "M",
+    "passed": [
+     "M",
+     "O"
+    ],
+    "failed": []
+   },
+   "note": "game bootstrap percentiles; family of two",
+   "arm": "M",
+   "kind": "NFL first touchdown log loss",
+   "n": 5431,
+   "effect": -0.018435023242822052,
+   "lo": -0.025253184053125412,
+   "hi": -0.011544992040936347,
+   "alpha": 0.025,
+   "se": 0.0030928336168970505,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "first_td_test",
+   "mde": 0.008132205861695213,
+   "verdict": {
+    "ship": "M",
+    "passed": [
+     "M",
+     "O"
+    ],
+    "failed": []
+   },
+   "note": "game bootstrap percentiles; family of two",
+   "arm": "O",
+   "kind": "NFL first touchdown log loss",
+   "n": 5431,
+   "effect": -0.016188746559172965,
+   "lo": -0.022136500816209534,
+   "hi": -0.010292409162179895,
+   "alpha": 0.025,
+   "se": 0.0026377368337378495,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
   }
  ],
  "kinds": {
+  "NFL first touchdown log loss": {
+   "arms": 2,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
   "NFL passing yards MAE": {
    "arms": 3,
    "yardstick": 0.10302452661433743,

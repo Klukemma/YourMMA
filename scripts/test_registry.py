@@ -184,6 +184,14 @@ def rows():
                 "n": None, "effect": d["point"], "lo": d["lo"], "hi": d["hi"], "alpha": 0.05, "se": se,
                 "mde": pc.mde(se, 0.05), "better": "higher", "verdict": pair["verdict"],
                 "note": "report-only bootstrap interval (the pair was chosen by the test's own rule)"})
+    # The first-touchdown test: its two arms against the constant home
+    # share, as its result lists them (a game bootstrap, alpha 0.025 each).
+    ftd = NFL / "first_td_test.json"
+    if ftd.exists():
+        f = json.loads(ftd.read_text())
+        for a in f["registry"]:
+            out.append(dict(sport="NFL", test="first_td_test", mde=pc.mde(a["se"], a["alpha"]), verdict=f["verdict"],
+                            note="game bootstrap percentiles; family of two", **a))
     for r in out:
         # A slice reported beside a test's decision (a year, debutants,
         # five-rounders, a post-hoc or reference look) did not decide it.

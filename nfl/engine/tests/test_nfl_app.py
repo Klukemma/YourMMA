@@ -1631,3 +1631,55 @@ def test_the_quick_view_lists_strong_and_solid_picks_biggest_payout_first(tmp_pa
     assert 'data-qhigh aria-pressed="true">High confidence <span class="num">3</span>' in out["bar"]
     # Off, the week is drawn as before.
     assert _render(tmp_path, week, evaluate='quickWeek(WEEK.games, WEEK, {day: "all", high: false}).html')["evaled"] is None
+
+
+# ---------------------------------------------------------------- the first touchdown
+
+FIRST_TD_RECORD = {"shipped": "M", "basis": "the market's spread and total", "judged": [2006, 2025],
+                   "likelier": {"games": 900, "mean_chance": 0.6038, "observed": 0.5947},
+                   "likelier_bins": [{"from": 0.0, "to": 0.55, "games": 400, "mean_chance": 0.525, "observed": 0.5503},
+                                     {"from": 0.55, "to": 0.6, "games": 300, "mean_chance": 0.578, "observed": 0.5764},
+                                     {"from": 0.6, "to": 0.65, "games": 120, "mean_chance": 0.625, "observed": 0.5867},
+                                     {"from": 0.65, "to": 1.0, "games": 80, "mean_chance": 0.708, "observed": 0.675}]}
+
+
+def _first_td(**kw):
+    f = {"arm": "M", "basis": "the market's spread and total", "home": 0.62, "away": 0.37, "none": 0.01,
+         "likelier": "KC", "total": 47.5, "spread": 6.5, "fitted_on": "2003-2025"}
+    f.update(kw)
+    return f
+
+
+@needs_node
+def test_the_first_td_row_shows_each_sides_chance_and_the_bins_record_from_the_file(tmp_path):
+    week = {"season": 2026, "week": 7, "label": "Week 7", "first_td": FIRST_TD_RECORD,
+            "games": [_lines_game(first_td=_first_td())]}
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    assert closed.count('<span class="k">First TD</span>') == 1
+    assert '<b class="nowrap">KC 62%</b> · <span class="nowrap">LV 37%</span> · <span class="nowrap">no TD 1.0%</span>' in closed
+    assert ("from the market&#39;s spread and total · given 60%–65%, the likelier side scored first in 58.7% "
+            "of 120 games (2006–2025)") in closed
+    # The open-ended bins read as words, from the bins' own edges.
+    week["games"] = [_lines_game(first_td=_first_td(home=0.3, away=0.69, likelier="LV"))]
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    assert '<b class="nowrap">LV 69%</b> · <span class="nowrap">KC 30%</span>' in closed and "given 65% or more, the likelier side scored first in 67.5% of 80" in closed
+
+
+@needs_node
+def test_the_first_td_row_says_why_when_there_is_no_chance_and_grades_a_final(tmp_path):
+    week = {"season": 2026, "week": 7, "label": "Week 7", "first_td": FIRST_TD_RECORD,
+            "games": [_lines_game(first_td=_first_td(home=None, away=None, none=None, likelier=None,
+                                                     reason="no market spread and total on file for this game"))]}
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    assert "no market spread and total on file for this game" in closed
+    final = _lines_game(status="final", kickoff="2020-10-25T20:25:00Z", score={"home": 24, "away": 17},
+                        first_td=_first_td(scored_first="LV", likelier_scored=False))
+    week["games"] = [final]
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    assert '· first: LV <span class="tag bad">✗</span>' in closed
+    # A test that shipped nothing, or a week written before it: no row at all.
+    for rec in ({"shipped": None, "reason": "the pre-registered test failed, so no chance is shown"}, None):
+        week = {"season": 2026, "week": 7, "label": "Week 7", "games": [_lines_game(first_td=_first_td())]}
+        if rec:
+            week["first_td"] = rec
+        assert "First TD" not in _render(tmp_path, week)["week"]
