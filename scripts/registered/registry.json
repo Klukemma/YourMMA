@@ -2867,6 +2867,23 @@
   },
   {
    "sport": "UFC",
+   "test": "finish_split_test",
+   "arm": "estimator minus model, 2021-2024",
+   "kind": "UFC KO vs submission log loss",
+   "n": 858,
+   "effect": -0.0338010449034749,
+   "lo": -0.04944321766891492,
+   "hi": -0.018158872138034885,
+   "alpha": 0.05,
+   "se": 0.007980846977515922,
+   "mde": 0.022359022920230166,
+   "better": "lower",
+   "verdict": "PASS",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "UFC",
    "test": "stacked_blend",
    "arm": "all_years.arms.stack",
    "kind": "UFC win log loss, blend",
@@ -3653,6 +3670,11 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL vacated usage R loss": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "UFC KO vs submission log loss": {
    "arms": 1,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
