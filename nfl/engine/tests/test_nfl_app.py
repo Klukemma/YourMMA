@@ -1346,8 +1346,11 @@ def test_before_staking_says_no_edge_the_shared_legs_and_losing_runs_from_the_fi
             cur = np.where(lost[:, i], cur + 1, 0)
             longest = np.maximum(longest, cur)
         assert abs(five - (longest >= 5).mean()) < 0.005 and abs(ten - (longest >= 10).mean()) < 0.005
-    # Before the replay keeps the block: the reason, never a number.
-    plain = _render(tmp_path, week, evaluate="stakingPanel(WEEK.sgp)")["evaled"]
+    # Before the replay keeps the block: the reason, never a number. The
+    # live file may hold the block by now, so the test takes it out itself.
+    without = json.loads(json.dumps(week))
+    without["sgp"]["history"].pop("overlap", None)
+    plain = _render(tmp_path, without, evaluate="stakingPanel(WEEK.sgp)")["evaled"]
     assert "not on file yet" in plain and "MEDIUM won" not in plain
 
 
