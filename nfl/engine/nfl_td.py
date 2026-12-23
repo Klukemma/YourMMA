@@ -42,9 +42,9 @@ player's position is his roster listing for the game, known before kickoff.
 (Team and opponent TD habits and days of rest were tried and added nothing
 on DEV once the implied points were in.)
 
-Three more groups, each shipped by a pre-registered test run once
-(nfl/engine/experiments/redzone_td_test.py, vacated_usage_test.py and
-last_game_test.py):
+Four more groups, each shipped by a pre-registered test run once
+(nfl/engine/experiments/redzone_td_test.py, vacated_usage_test.py,
+last_game_test.py and draft_prior_test.py):
 
   the coach     nfl_coach.COACH_FEATURES: the team's expected TDs handed out
                 with the coach's own rushing share of TDs against this
@@ -60,7 +60,9 @@ last_game_test.py):
   the last game nfl_last_game.LAST: his snap share in his last game, whether
                 it was under half his usual share (an injury exit or a
                 benching), and how far his carry and target shares moved
-                from his averages in it.
+                from his averages in it;
+  the draft     nfl_draft_prior.DRAFT: where he was drafted and how long
+                ago, in full at his first game and fading as he plays.
 
 build_base() is the frame without them, as it was before they shipped (the
 experiments that measured them read it).
@@ -125,7 +127,11 @@ the standard the candidates already meet: 1-3 is 6% and 15% high, 3+ 2% and
 4% low. Measured on the 2026 snapshot, no other group meets it - under 0.5
 said 4.2% and 3.7% where 3.1% and 2.7% scored, 0.5-1 said 6.2% where 4.9%
 scored in DEV, and players with no game said 3% where 8% scored - so they
-are listed with no chance (None), never a guessed one. The walk-forward
+are listed with no chance (None), never a guessed one. With the draft
+columns (B1-16) the no-game group measured within the rule (2026-12-23:
+said 6.9% and 7.1% where 7.6% and 8.0% scored), but HELD keeps it blank
+until his chance of an offensive snap if active is measured: the bet stands
+whenever he is active. The walk-forward
 ranks every player who took a snap, low usage and debuts included, and its
 top three were the candidates' top three in every team-game of 2014-2025:
 no player under 1, and none with no game, ranked in a top three.
@@ -149,6 +155,7 @@ from sklearn.preprocessing import StandardScaler
 import nfl_backtest as bt
 import nfl_coach as nc
 import nfl_data as nd
+import nfl_draft_prior as ndp
 import nfl_last_game as nlg
 import nfl_vacated as nv
 
@@ -165,6 +172,10 @@ USAGE_GROUPS = (("under 0.5", 0.0), ("0.5-1", 0.5), ("1-3", 1.0), ("3+", 3.0))
 GROUPS = (NO_HISTORY,) + tuple(name for name, _ in USAGE_GROUPS)
 SHIP_TOLERANCE = 0.20               # a group's mean chance within this share of what scored
 SHIP_MIN_ROWS = 200                 # in each period
+# Groups kept blank whatever by_usage() measures, and why (shown in the app).
+HELD = {NO_HISTORY: ("a player with no NFL game is shown a chance only on the basis the bet is "
+                     "settled on - his chance of an offensive snap if active, times this - and that "
+                     "snap chance is not measured yet")}
 
 MODEL = "logistic"                  # chosen on DEV log loss; see report()["dev_choice"]
 LEARNERS = ("logistic", "hgb")
@@ -207,7 +218,7 @@ LOGGED = ["ew_carries", "ew_targets", "ew_receptions", "ew_rushing_yards", "ew_r
           "l4_carries", "l4_targets"]
 BASE_FEATURES = RAW_FEATURES + ["xtd", "log_xtd"] + [f"log_{c}" for c in LOGGED]
 # The shipped model's columns, in the order the tests that shipped them fitted.
-FEATURES = BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD + nlg.LAST
+FEATURES = BASE_FEATURES + nc.COACH_FEATURES + nv.VAC_TD + nlg.LAST + ndp.DRAFT
 USAGE_FEATURES = ["ew_carries", "ew_targets", "ew_snap_pct"]
 META = ["game_id", "season", "week", "game_type", "kickoff", "team", "opponent", "gsis_id",
         "name", "position", "tds"]
@@ -384,10 +395,12 @@ def _derive(frame):
 class Context:
     """What the coach and who-is-out features read beside the box scores:
     nfl_approach's team rows and its player rows (with positions,
-    nfl_coach.player_positions), and the injury reports."""
+    nfl_coach.player_positions), the injury reports, and the draft record
+    (nfl_data.load_draft; read from the snapshot when None)."""
     approach: pd.DataFrame
     approach_players: pd.DataFrame
     injuries: pd.DataFrame
+    draft: pd.DataFrame = None
 
 
 def load_context(lines):
@@ -413,12 +426,14 @@ def build_with_state(games, lines, params=TdParams(), context=None):
     frame = nv.add_vacated(nc.add_coach(frame, coach), state["listed"], "td")
     last_rows, last = nlg.table(games, lines, frame)
     frame = nlg.add_last(frame, last_rows)
+    draft = nd.load_draft() if ctx.draft is None else ctx.draft
+    frame = ndp.add_draft(frame, draft)
     upcoming = games.loc[~games["played"]].sort_values(["kickoff", "game_id"], kind="mergesort")
     nxt = {}
     for gid, home, away in zip(upcoming["game_id"], upcoming["home"], upcoming["away"]):
         nxt.setdefault(home, gid)
         nxt.setdefault(away, gid)
-    state.update(coach=coach, next_game=nxt, last=last, last_table=(last_rows, last))
+    state.update(coach=coach, next_game=nxt, last=last, last_table=(last_rows, last), draft=draft)
     return frame, state
 
 
@@ -647,6 +662,7 @@ def by_usage(frame, preds):
         out[f"{lo}-{hi}"] = period
     out["ships"] = {name: _ships([out[k].get(name) for k in out]) for name in GROUPS}
     out["tolerance"] = SHIP_TOLERANCE
+    out["held"] = dict(HELD)
     out["rule"] = (f"mean chance within {SHIP_TOLERANCE:.0%} of the scoring rate and log loss under "
                    f"the position base rate, in {DEV[0]}-{DEV[1]} and in {CONFIRM[0]}-{CONFIRM[1]}, "
                    f"on at least {SHIP_MIN_ROWS} rows each")
@@ -661,8 +677,10 @@ def _ships(periods):
 
 def shipped_groups(rep):
     """The groups whose chance predict_roster() may show, from report():
-    the ones by_usage() measured as well calibrated in both periods."""
-    return {name for name, ok in ((rep or {}).get("by_usage") or {}).get("ships", {}).items() if ok}
+    the ones by_usage() measured as well calibrated in both periods, less
+    HELD."""
+    return {name for name, ok in ((rep or {}).get("by_usage") or {}).get("ships", {}).items()
+            if ok and name not in HELD}
 
 
 def report(frame, preds):
@@ -788,7 +806,9 @@ def _live_frame(live, team, entries, implied, home, playoff, game_id, listed):
     frame = nc.add_coach(frame, teams)
     listed = listed if listed is not None else pd.DataFrame(columns=nv.LISTED_COLUMNS)
     frame = nv.add_vacated(frame, listed.assign(game_id=gid), "td")
-    return nlg.add_live(frame, live.state.get("last") or {})
+    frame = nlg.add_live(frame, live.state.get("last") or {})
+    draft = live.state.get("draft")
+    return ndp.add_draft(frame, nd.load_draft() if draft is None else draft, season=live.season)
 
 
 def candidates(live, team, roster=None, min_usage=MIN_USAGE):
