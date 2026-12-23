@@ -166,6 +166,12 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
+  (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
+  weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
+  players who took a snap that week, over the 1% gate, so it stopped. The bad rows are 2013-2015's
+  (reserve status with an active code); from 2017 on none snapped. Re-opening it on the reserve
+  codes, or from 2016 on, is the owner's call.
 - **A 50% range beside each yards number (B1-12)** (`nfl/engine/experiments/band_test.py`,
   registered and run once on 2026-12-23). The range half of past games like his fell in, to be
   shown only where it was measured to hold half the games in every group of 300 or more. None of
