@@ -3031,15 +3031,18 @@ function dogOf(g, rec) {
   ].map((x) => ({ ...x, g, dec: decOf(x.ml) })).filter((x) => DESK.isUpset(x.dec, x.chance, rule));
   return sides[0] || null;
 }
+let WEEK_REUSE = false;
 document.addEventListener("click", (e) => {
-  if (DESK.quickClick(e, QKEY) && WEEK) BOOT.week(true);
+  if (DESK.quickClick(e, QKEY) && WEEK) { WEEK_REUSE = true; BOOT.week(); }
 });
 
 const BOOT = {
-  async week(reuse = false) {
+  async week() {
     const el = $("view-week");
     let d;
     // The quick view's buttons redraw from the file already loaded.
+    const reuse = WEEK_REUSE;
+    WEEK_REUSE = false;
     if (reuse && WEEK) d = WEEK;
     else {
       el.innerHTML = DESK.skeleton(4);
