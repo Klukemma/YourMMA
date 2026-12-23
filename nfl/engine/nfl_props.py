@@ -191,6 +191,13 @@ It failed for receiving yards and touchdowns. build() computes the
 returning rows from the snapshot; project_team() takes the game's
 (`returning`).
 
+TRUE MEDIANS. The live receiving projection goes through a monotone map
+fitted on earlier seasons' out-of-sample projections (nfl_median_map),
+moving each to the middle outcome of projections like it. Shipped by
+experiments/median_map_test.py (B1-11, pre-registered, run once on
+2026-12-23); rushing and passing failed and are not mapped. walk_forward()
+adds the mapped walk-forward ("rec_median") and report() measures it.
+
 THE LAST GAME. Rushing and receiving also read nfl_last_game.LAST: the
 player's snap share in his last game, whether it was under half his usual
 share, and how far his carry and target shares moved from his averages in
@@ -218,6 +225,7 @@ from threadpoolctl import threadpool_limits   # ships with scikit-learn, a requi
 import nfl_data as nd
 import nfl_injury_tag as nit
 import nfl_last_game as nlg
+import nfl_median_map as nmm
 import nfl_returning as nret
 import nfl_td as nt
 import nfl_vacated as nv
@@ -658,6 +666,10 @@ def walk_forward(frame, start=DEV[0], end=None, kinds=KINDS, stats=tuple(YARDS))
     for stat in stats:
         if f"{stat}_{MODEL[stat]}" in out:
             out[stat] = out[f"{stat}_{MODEL[stat]}"]
+            # The live projection's median map (nfl_median_map), walk-forward,
+            # when the projections reach back to the seasons it is fitted on.
+            if stat in nmm.MAPPED and start <= nmm.FROM:
+                out[f"{stat}_median"] = nmm.walk(frame, out[stat], stat)
     return out
 
 
@@ -722,6 +734,19 @@ def report(frame, preds):
                 "push": {k: float((y == p[k]).mean()) for k in kinds},
                 "over_by_bin": over_by_bin(p[chosen], y, BIN_EDGES[stat]),
             }
+            if f"{stat}_median" in preds:
+                # What the live projection shows: MODEL's through the median
+                # map, on the rows it covers (from nfl_median_map.FIRST).
+                ms = sel & preds[f"{stat}_median"].notna()
+                if ms.any():
+                    ym = frame.loc[ms, col].to_numpy(float)
+                    pm = preds.loc[ms, f"{stat}_median"].to_numpy(float)
+                    pr = preds.loc[ms, f"{stat}_{chosen}"].to_numpy(float)
+                    period[stat]["median_map"] = {
+                        "rows": int(ms.sum()), "from": nmm.FIRST,
+                        "mae": float(np.abs(pm - ym).mean()), "mae_unmapped": float(np.abs(pr - ym).mean()),
+                        "over": float((ym > pm).mean()), "over_unmapped": float((ym > pr).mean()),
+                        "over_by_bin": over_by_bin(pm, ym, BIN_EDGES[stat])}
         out[f"{lo}-{hi}"] = period
     out["dev_choice"] = {}
     for stat, r in out[f"{DEV[0]}-{DEV[1]}"].items():
@@ -755,16 +780,20 @@ def summary(rep):
 @dataclass
 class PropsLive:
     """What the weekly run projects from: MODEL fitted for each stat on
-    every season before `season`, and the state after every game played."""
+    every season before `season`, the state after every game played, and
+    the median maps of the stats nfl_median_map maps (None: unmapped)."""
     season: int
     models: dict
     state: dict
+    maps: dict = None
 
 
-def fit_live(season=None, games=None, lines=None, built=None):
+def fit_live(season=None, games=None, lines=None, built=None, preds=None):
     """The live models for `season` (default: the season of the next game
-    still to be played). `built` - build_with_state()'s result - saves a
-    rebuild when the caller has one."""
+    still to be played), and the median maps (nfl_median_map) of the stats
+    it maps. `built` - build_with_state()'s result - saves a rebuild when
+    the caller has one; `preds` - walk_forward() of its frame from
+    nfl_median_map.FROM - saves the walk-forward the maps are fitted on."""
     if games is None and (built is None or season is None):
         games = nd.load_games()
     if built is None:
@@ -774,7 +803,17 @@ def fit_live(season=None, games=None, lines=None, built=None):
         future = games.loc[~games["played"], "season"]
         season = int(future.min()) if len(future) else int(games["season"].max())
     train = frame[frame["season"].between(TRAIN_FROM, season - 1)]
-    return PropsLive(season, {s: fit(train, s) for s in YARDS}, state)
+    maps = {}
+    for stat in nmm.MAPPED:
+        col = f"{stat}_{MODEL[stat]}"
+        if preds is None or col not in preds:
+            past = frame[frame["season"] <= season - 1]
+            p = walk_forward(past, start=nmm.FROM, end=season - 1, kinds=(MODEL[stat],), stats=(stat,))[col] \
+                if len(past) else pd.Series(dtype=float)
+            maps[stat] = nmm.fit_for(past, p, stat, season) if len(p) else None
+        else:
+            maps[stat] = nmm.fit_for(frame, preds[col], stat, season)
+    return PropsLive(season, {s: fit(train, s) for s in YARDS}, state, maps)
 
 
 def candidates(live, team, roster=None, min_usage=MIN_USAGE):
@@ -837,6 +876,9 @@ def _project(live, pool, team, implied_for, implied_against, home, playoff, star
     rows = nret.add_returning(rows, ret.assign(game_id=LIVE_GAME, team=team), "yards")
     rows = nlg.add_live(rows, live.state.get("last") or {})
     proj = {s: live.models[s].predict(rows) for s in YARDS}
+    for s, m in (live.maps or {}).items():
+        if m is not None:
+            proj[s] = m.predict(proj[s])
     out = []
     for j, (gsis, pl) in enumerate(pool):
         c = {"gsis_id": gsis, "name": pl.name, "position": pl.position}
