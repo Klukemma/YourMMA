@@ -476,14 +476,22 @@ def score_miss(log):
             "market_margin": mean([abs(line - m) for m, line in ms]), "market_margin_games": len(ms)}
 
 
-def history_payload(log, split_path=TEAM_SPLIT):
-    """history.json: past cards, per-team records and the score miss."""
+def history_payload(log, split_path=TEAM_SPLIT, archive_dir=None):
+    """history.json: past cards, per-team records and the score miss. A
+    week whose full cards are archived (nfl_archive.py) names its file."""
     path = Path(split_path)
     split = json.loads(path.read_text()) if path.exists() else None
     # The seasons the per-team backtest covers: the test's two halves.
     years = ([split["halves"]["A"][0], split["halves"]["B"][1]]
              if split and split.get("halves") else None)
-    return {"weeks": past_cards(log), "teams": team_records(log, split), "backtest_years": years,
+    weeks = past_cards(log)
+    files = ({p.stem: f"weeks/{p.name}" for p in Path(archive_dir).glob("*-*-*.json")}
+             if archive_dir is not None and Path(archive_dir).exists() else {})
+    for w in weeks:
+        f = files.get(f"{w['season']}-{w['game_type']}-{int(w['week']):02d}")
+        if f:
+            w["archive"] = f
+    return {"weeks": weeks, "teams": team_records(log, split), "backtest_years": years,
             "split": ({"sentence": split_sentence(split), "registered_at": split.get("plan_registered_at"),
                        "halves": split.get("halves"),
                        "kinds": {k: {x: split["kinds"][k][x] for x in ("word", "r", "lo", "hi")}

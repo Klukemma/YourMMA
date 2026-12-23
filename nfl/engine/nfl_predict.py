@@ -66,6 +66,7 @@ import nfl_approach as nap
 import nfl_backtest as bt
 import nfl_data as nd
 import nfl_export as nx
+import nfl_archive as narchive
 import nfl_features as nf
 import nfl_form as nform
 import nfl_model as nm
@@ -792,6 +793,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     last_played = games[games["played"]]["kickoff"].max()
     trained_on = models[season].trained_on
     cav = nx.caveats(backtest, td_report, props_report, week, game_type)
+    # Past weeks keep their full cards: the week week.json holds now is
+    # archived before another week replaces it (nfl_archive.py).
+    narchive.roll(Path(out_dir) / "week.json", {"season": season, "week": week, "game_type": game_type},
+                  games, Path(out_dir) / "weeks")
     nx.write("week", {
         "season": season, "week": week, "game_type": game_type, "label": week_label(week, game_type),
         "sources": nx.sources(cache, news),
@@ -817,7 +822,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "props": props_report,
         "trained_on": trained_on, "caveats": cav, "data_through": nd.eastern_day(last_played),
     }, out_dir)
-    nx.write("history", nx.history_payload(history), out_dir)
+    narchive.refresh(games, Path(out_dir) / "weeks")
+    nx.write("history", nx.history_payload(history, archive_dir=Path(out_dir) / "weeks"), out_dir)
     return out_games
 
 
