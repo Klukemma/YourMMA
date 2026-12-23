@@ -251,7 +251,8 @@ Every model predicts a match only from matches on earlier days, checked by
 that date's predictions not to move) on dates in both periods, and re-checked by an independent
 judge with a stricter version (prices and match statistics scrambled too). The recalibration
 for a season is fitted on earlier seasons only. A pick is logged before kickoff and frozen when
-the match starts - or at 00:00 UK time on match day where the kickoff time is not confirmed, or
+the match starts - or at 00:00 UK time on match day where the kickoff time is not confirmed (an hour
+before ESPN's same-day time for a match only ESPN lists, E1-02), or
 earlier still where any source lists an earlier kickoff (see the rules below) - and the live record
 grades only those (`soccer_log.py`); a pick logged at or after a match's real kickoff is void, never
 graded. A real run reads the clock again after its sync, so a pick is never logged at a moment
@@ -281,6 +282,17 @@ was answered.
 - **Close (freeze).** At the shown kickoff where that time is confirmed (football-data.co.uk's own,
   or ESPN and fixturedownload agreeing); at **00:00 UK time on match day** where it is not - and
   **earlier**, at any source's time before that, so no pick stays open past any source's kickoff.
+  **Except (E1-02, since 2026-12-23):** a match only ESPN lists, at a time ESPN marks valid, closes
+  **60 minutes before ESPN's time** when a read on the match's own UK day finds that time unchanged
+  since the read before; without such a read, 00:00 UK as above. So a Tuesday or Friday match in a
+  league only ESPN covers can still get that afternoon's football-data.co.uk price instead of the
+  model alone. It shipped only after a pre-registered check of every committed feed snapshot
+  (`experiments/espn_close_check.py`, run once): 526 such matches, none whose real kickoff came
+  before the read's time less 60 minutes, one time changed (an MLS match 15 minutes later). Its
+  picks carry `close_rule: "espn_same_day"`; each run counts them (`performance.json`
+  `track_record.same_day_close`: picks, how many priced, void, by week) and switches the rule off by
+  itself once more than 1% of them are void. A pick logged at or after the real kickoff is still
+  void, and ESPN's "under way" still stops a pick.
   (A source's time that has passed while ESPN still lists the match as scheduled later is not the
   kickoff, and is left out.) After it closes and before the shown kickoff, the card is "Locked" with
   the pick as logged. A pick whose freeze time has passed keeps its pick, its chances and its freeze

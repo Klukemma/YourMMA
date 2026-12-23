@@ -353,6 +353,43 @@ def vs_market(picks):
     return dict(market_record.score(rows), market_own=own)
 
 
+# E1-02's guard: the same-day close switches itself off once more than this
+# share of the picks it kept open past 00:00 UK are void.
+SAME_DAY_MAX_VOID = 0.01
+
+
+def same_day_guard(log):
+    """E1-02: the picks the same-day close kept open - close_rule
+    "espn_same_day" and last logged on or after 00:00 UK of their match day
+    (before it they were open under either rule) - counted: how many, how
+    many priced by football-data.co.uk (the picks that would have frozen
+    on the model alone), settled, void, the void rate over settled and
+    void, and whether the rule stays on (void rate at most
+    SAME_DAY_MAX_VOID). By week of kickoff as well."""
+    used = []
+    for p in log["picks"].values():
+        if p.get("close_rule") != ssch.SAME_DAY_RULE or not p.get("last_logged") or not p.get("kickoff"):
+            continue
+        if sl.naive_utc(p["last_logged"]) >= ssch.midnight_uk(p["kickoff"]):
+            used.append(p)
+    settled = [p for p in used if not p.get("void") and p.get("final") and p.get("correct") is not None]
+    void = [p for p in used if p.get("void")]
+    judged = len(settled) + len(void)
+    rate = len(void) / judged if judged else None
+    weeks = {}
+    for p in used:
+        k = pd.Timestamp(p["kickoff"]).tz_localize(None) if pd.Timestamp(p["kickoff"]).tzinfo else pd.Timestamp(p["kickoff"])
+        monday = f"{(k - pd.Timedelta(days=k.weekday())):%Y-%m-%d}"
+        w = weeks.setdefault(monday, {"week": monday, "picks": 0, "priced": 0, "void": 0})
+        w["picks"] += 1
+        w["priced"] += int(bool(p.get("market")))
+        w["void"] += int(bool(p.get("void")))
+    return {"picks": len(used), "priced": sum(1 for p in used if p.get("market")), "settled": len(settled),
+            "void": len(void), "judged": judged, "void_rate": rate, "limit": SAME_DAY_MAX_VOID,
+            "on": bool(ssch.ESPN_SAME_DAY and (rate is None or rate <= SAME_DAY_MAX_VOID)),
+            "by_week": [weeks[k] for k in sorted(weeks)]}
+
+
 def live_record(log):
     """The live record (soccer_log.record), pooled as the app has always read
     it, and per league, per group and per basis of the pick - a league's
@@ -382,6 +419,7 @@ def live_record(log):
         w["correct"] += int(bool(p["correct"]))
         w["provisional"] += int(bool(p["final"].get("provisional")))
     rec["by_week"] = [weeks[k] for k in sorted(weeks)]
+    rec["same_day_close"] = same_day_guard(log)          # E1-02's weekly count and guard
     return rec
 
 
@@ -511,7 +549,8 @@ def log_fields(e, stamp=None):
                 tier=meta.tier if meta else None, group=slg.group_of(e["league"]) if meta else None,
                 basis=e.get("basis"), price_kind=e.get("price_kind"),
                 freeze_at=e["freeze_at"], time_confirmed=e["time_confirmed"], fixture_source=e["fixture_source"],
-                kickoff_sources=e.get("kickoff_sources"), **{k: e.get(k) for k in SCORE_KEYS},
+                kickoff_sources=e.get("kickoff_sources"), close_rule=e.get("close_rule"),
+                **{k: e.get(k) for k in SCORE_KEYS},
                 **(stamp or {}))
 
 
@@ -832,14 +871,20 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         f"{' '.join(out_of_app) or 'none'}; measured and recorded: {len(on_record)}")
     fetched_at = fixtures["fetched_at"].max() if len(fixtures) else None
     priced_at = dict(zip(fixtures["match_id"], fixtures["fetched_at"])) if len(fixtures) else {}
+    # E1-02: the same-day close for ESPN-only matches, unless its own picks'
+    # void rate has passed its limit (same_day_guard).
+    guard = same_day_guard(sl.load(log_path))
+    if not guard["on"]:
+        log(f"   E1-02 same-day close OFF: {guard['void']} of {guard['judged']} of its picks void "
+            f"({guard['void_rate']:.1%} > {SAME_DAY_MAX_VOID:.0%}); the 00:00 UK close is back")
     try:
         sched = ssch.schedule(matches, fixtures, feed, now, ahead=pd.Timedelta(AHEAD),
-                              behind=pd.Timedelta(BEHIND), log=log, leagues=leagues)
+                              behind=pd.Timedelta(BEHIND), log=log, leagues=leagues, same_day=guard["on"])
     except Exception as err:                       # noqa: BLE001 - a feed problem never fails the run
         log(f"   feeds: could not be joined ({err.__class__.__name__}: {err}); football-data.co.uk alone")
         feed = []
         sched = ssch.schedule(matches, fixtures, feed, now, ahead=pd.Timedelta(AHEAD),
-                              behind=pd.Timedelta(BEHIND), log=log, leagues=leagues)
+                              behind=pd.Timedelta(BEHIND), log=log, leagues=leagues, same_day=guard["on"])
     # The model's input: football-data.co.uk's results and the matches still
     # to play - never a provisional result.
     frame = sched.frame
@@ -892,6 +937,7 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         e["status"] = "upcoming"
         e["time_confirmed"] = bool(meta["time_confirmed"])
         e["freeze_at"] = stamp(meta["freeze_at"])
+        e["close_rule"] = meta.get("close_rule")          # E1-02: "espn_same_day" where that rule set it
         e["fixture_source"] = meta["source"]
         e["price_status"] = ("posted" if e["market"] else
                              "not_yet" if meta["source"] == ssch.FEED_SOURCE else "none")

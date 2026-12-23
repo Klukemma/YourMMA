@@ -49,7 +49,10 @@ name: Soccer predictions
 # ten days ahead with no confirmed time and picked by the model alone, and
 # that pick closes at midnight - so their priced pick needs a run between
 # football-data.co.uk's Tuesday/Friday posting and 00:00 UK on match day,
-# not merely one before kickoff.
+# not merely one before kickoff. Since E1-02 (2026-12-23), a match only ESPN
+# lists at a valid time that a match-day read finds unchanged closes 60
+# minutes before that time instead (soccer_schedule.same_day_close), so the
+# dispatcher's run on the posting afternoon can price it.
 #
 # GITHUB'S DELAYS, measured (gh run list, the 26 scheduled runs of Oct 26 -
 # Nov 11, each against its slot): every run started late, 3.0 to 10.6 hours
