@@ -107,6 +107,32 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in first_td_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered 9286a3e, 2026-12-23 (sha256 d609a1edea67...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (first_td_test.json): 5,431 games of
+    2006-2025 (home first 3,019, away 2,381, no touchdown 31).
+  * Both arms PASS. Log loss A 0.71795, M 0.69952, O 0.70176.
+      M  d -0.01844, interval -0.02525 to -0.01154; 2006-2015 -0.01767,
+         2016-2025 -0.01917
+      O  d -0.01619, interval -0.02214 to -0.01029; 2006-2015 -0.01619,
+         2016-2025 -0.01619
+    VERDICT: M ships (the lower pooled log loss). Every season but 2006
+    (+0.035, the first fold, fitted on 801 games) was better for M.
+  * Calibration of M (pooled): the likelier side was given 60.4% on
+    average and scored first in 59.5% of the games. Its top bins were a
+    little high: given 62.5%, scored 58.7% (1,050 games); given 70.8%,
+    scored 67.5% (1,277). The app prints these bins beside the chance, from
+    this file. P(no TD) said 0.52%, 0.57% happened.
+  * Secondary: 2026 to date (224 games, each arm fitted on 2003-2025):
+    M -0.0222, O -0.0229 against A; M's likelier side was given 58.9% and
+    scored first 58.9%. R, the unfitted share of expected points, -0.0164
+    (between A and M). M's 2026 coefficients (fitted on 6,232 games of
+    2003-2025): k 0.1210, a0 0.0999, a1 1.538 - steeper than the even
+    race (a1 = 1) and a home lean beyond the line.
+  * The plan's caution on the dry run held: the bootstrap SE was 0.00309
+    for M and 0.00264 for O, under the dry run's predicted 0.00419 and
+    0.00325.
+
     python nfl/engine/experiments/first_td_test.py [--dry-run | --register]
 """
 import argparse
