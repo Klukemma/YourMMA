@@ -86,6 +86,20 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in opp_defense_test_plan.sha256 and main() refuses
 to run if it moves.
 
+  * Registered 8f75b7a, 2026-12-23 (sha256 eee6e564fdcb...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (opp_defense_test.json). The three baselines
+    equalled the shipped models on every row (gap 0.0).
+  * NONE PASSES; every arm is worse pooled:
+      T  touchdowns  log loss +0.000073 (SE 0.000031, bound +0.000146).
+      R  rushing     MAE +0.003 yards (SE 0.0038, bound +0.012).
+      C  receiving   MAE +0.004 yards (SE 0.0021, bound +0.009).
+    VERDICT: nothing ships. Each arm could see an effect well under the
+    yardstick of its kind, so the opponent's missing defenders add nothing
+    the implied points do not already carry. Even the rows facing a full
+    starter's share of DB time out were worse for receiving (+0.045 yards,
+    2,273 rows).
+
     python nfl/engine/experiments/opp_defense_test.py [--dry-run | --register]
 """
 

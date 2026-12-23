@@ -168,6 +168,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
   game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
   no test; the chance is unchanged.
+- **The opponent's defenders out (A1-13)** (`nfl/engine/experiments/opp_defense_test.py`,
+  registered and run once on 2026-12-23; family of three). How much of the opposing defence's
+  usual playing time is listed Out or Doubtful, backs and front seven apart. All three arms were
+  worse: touchdown log loss +0.00007, rushing +0.003 yards, receiving +0.004 yards. The implied
+  points already carry it; nothing shipped.
 - **Defences that funnel targets to tight ends or backs (B1-14), dropped at its gate**
   (`nfl/engine/experiments/funnel_gate.py`, `funnel_gate.json`). Reading targets only, a
   defence's share of targets to tight ends in the first half of a season correlated 0.13 with the
