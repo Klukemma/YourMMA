@@ -322,6 +322,7 @@ def _render(expr, m, d):
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const pct = (x, d = 0) => (x == null ? "—" : `${(x * 100).toFixed(d)}%`);
 const num = (x, d = 2) => (x == null ? "—" : Number(x).toFixed(d));
+const fold = (t, extra = "") => `<details><summary>${t}</summary>${extra}</details>`;
 """ + body + """
 const m = %s, d = %s;
 process.stdout.write(%s);
@@ -346,8 +347,9 @@ def test_the_card_prints_the_first_goal_and_the_scorers_with_the_measured_number
     assert "First goal: ARS 51% · TOT 40% · no goal 9%" in line
     panel = _render("goalsWhoPanel(m, d)", m, d)
     for got in ("51.2%", "40.1%", "8.7%", "10,987 matches", "0.857", "0.913", "2020-21 to 2025-26", "5 leagues",
-                "said 47%, happened 46%", "Saka", "37%", "9 in 30", "123,456 player-matches", "0.401", "0.412",
-                "0.423", "83% took the field", "if he plays", "not enough of its matches on file"):
+                "said 47.0%, happened 46.0%", "Saka", "37%", "9 in 30", "123,456 player-matches", "0.401", "0.412",
+                "0.423", "took the field 83%", "31% scored (said 30%)", "if he plays",
+                "not enough of its matches on file"):
         assert got in panel, got
     assert _render("goalsWhoPanel(m, d)", {"home": m["home"], "away": m["away"]}, d) == ""
     assert _render("firstGoalLine(m)", {"home": m["home"], "away": m["away"]}, d) == ""
