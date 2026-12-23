@@ -1665,9 +1665,15 @@ document.addEventListener("change", fairInput);
 const SGP_RESULT = { won: ["good", "Won"], lost: ["bad", "Lost"], void: ["flat", "Void"] };
 const resultChip = (r) => (SGP_RESULT[r] ? ` <span class="tag ${SGP_RESULT[r][0]}">${SGP_RESULT[r][1]}</span>` : "");
 
-function legItem(leg, result) {
+// C1-08: a touchdown leg's player as the game's injury report lists him
+// (week.json's injury_status, every listed player by gsis id), a fact
+// shown on the leg, never a change to its chance.
+const legStatus = (g, leg) => (leg.kind === "TD" && leg.gsis_id && g && g.injury_status ? g.injury_status[leg.gsis_id] || null : null);
+
+function legItem(leg, result, status) {
   const who = leg.kind === "TD"
-    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}`
+    ? `<b>${esc(leg.name)}</b> <span class="mini">${esc([leg.position, leg.team].filter(Boolean).join(" · "))} · anytime TD</span>${leg.rookie ? ` <span class="tag accent">Rookie</span>` : ""}${
+      status ? ` <span class="st ${esc(String(status).toLowerCase())}" data-leg-status>${esc(status)}</span>` : ""}`
     : leg.kind === "WIN" ? `<b>${esc(leg.label)}</b>`
     : `<b>${leg.kind === "SPREAD" ? esc(line(leg.team, leg.line)) : esc(leg.label)}</b> <span class="mini">${esc(String(leg.kind).toLowerCase())}</span>`;
   const notes = [];
@@ -1782,7 +1788,7 @@ function ticketCard(g, t, s) {
   const bars = t.confident != null && s && s.confident != null && (t.confident !== s.confident || t.td_floor !== s.td_floor)
     ? `<div class="mini">Built with the bars ${barPct(t.confident)} and ${barPct(t.td_floor)}; the rule now holds ${barPct(s.confident)} and ${barPct(s.td_floor)}.</div>` : "";
   return `<div class="tkt" data-kind="${esc(t.kind)}">${head}
-    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key])).join("")}</ul>
+    <ul class="list legs">${t.legs.map((leg) => legItem(leg, results[leg.key], legStatus(g, leg))).join("")}</ul>
     <div class="tkt-row"><span class="k">Chance</span><span><b class="num">${pct(t.chance, 1)}</b> <span class="mini">the product of the legs' chances</span>${kindRecord(t.kind, t.chance, s)}</span></div>
     <div class="tkt-row"><span class="k">Payout</span><span>${est}${paid}</span></div>
     ${t.version && s && s.version && t.version !== s.version ? `<div class="mini">Built by rule ${esc(t.version)}; this week's rule is ${esc(s.version)}.</div>` : ""}

@@ -717,6 +717,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
             "away_injuries": full_injuries["away"][:INJURIES_PER_TEAM],
             "home_injuries_total": len(full_injuries["home"]),
             "away_injuries_total": len(full_injuries["away"]),
+            # C1-08: every listed player's status by gsis id, both sides,
+            # uncut - what a ticket's touchdown leg badges.
+            "injury_status": {i["gsis_id"]: i["status"] for s in ("home", "away")
+                              for i in full_injuries[s] if i.get("gsis_id")},
             "market": market,
         }
         key = nplayers.for_game(players, row, season, week, kickoff)
