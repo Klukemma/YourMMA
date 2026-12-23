@@ -31,7 +31,7 @@ Optional environment variables:
 #   - Early stopping for XGBoost to prevent overfitting
 #   - Layoff days, win/loss streaks, age prime features
 #   - Automated leakage audits and time-travel tests
-#   - Optional context inputs (home/away, cage size, altitude, short notice)
+#   - Optional context inputs (home/away, short notice, weight cut)
 # ============================================================================
 
 
@@ -168,10 +168,9 @@ FIGHT_CARD = [
 # Home advantage only counts when ONE fighter is home and the other is NOT.
 # If both fighters are "home" (e.g., both USA-based), no advantage.
 #
-# UFC 335: Oliveira vs. Lopes - T-Mobile Arena, Las Vegas (Paradise),
-# Nevada: an arena show on the standard Octagon, so no cage_size (that key
-# is for cages smaller or larger than standard, e.g. 'small' at the Apex).
-# No source found states the cage size either way.
+# Cage size and altitude are no longer read (D1-16): their +-2% was typed by
+# hand and could never be measured, so a 'cage_size' or 'altitude_high' key
+# here changes nothing and the run says so.
 #
 # Home flags are left off this card: nobody's base was checked fight by
 # fight, and a guessed flag is worse than none.
@@ -1331,12 +1330,19 @@ print(f"    Bayesian skill (mu/sigma) included in fighter stats")
 # Context adjustment coefficients (conservative estimates from MMA research)
 CONTEXT_ADJUSTMENTS = {
     'home_advantage': 0.03,      # ~3% boost for fighting in home country/city
-    'altitude_high': -0.02,      # ~2% penalty for sea-level fighter at altitude (>5000ft)
     'short_notice': -0.04,       # ~4% penalty for short notice replacement (<2 weeks)
-    'cage_size_small': 0.02,     # ~2% boost for pressure fighters in small cage
-    'cage_size_large': -0.02,    # ~2% boost for volume strikers in large cage (inverse for pressure)
     'weight_cut_hard': -0.03,    # ~3% penalty for fighters with known hard weight cuts
 }
+
+# D1-16 (part c): the +-2% cage-size and altitude adjustments were deleted.
+# They were typed by hand and can never be measured (no record says which bouts
+# were in a small cage or at altitude with an unacclimatised fighter). Five
+# live cards from 2026-06-20 to 2026-11-07 set cage_size 'small', which moved
+# a bout's chance by 2 points whenever exactly one corner's archetype was a
+# pressure fighter's. A context still carrying these keys is warned about and
+# otherwise ignored.
+REMOVED_CONTEXT_KEYS = ('altitude_high', 'red_altitude_acclimated', 'blue_altitude_acclimated',
+                        'cage_size', 'red_pressure_fighter', 'blue_pressure_fighter')
 
 
 def apply_context_adjustments(base_prob, context=None):
@@ -1348,14 +1354,8 @@ def apply_context_adjustments(base_prob, context=None):
         context: Dict with optional keys:
             - 'red_home': bool - Red corner fighting at home
             - 'blue_home': bool - Blue corner fighting at home
-            - 'red_altitude_acclimated': bool - Red used to high altitude
-            - 'blue_altitude_acclimated': bool - Blue used to high altitude
-            - 'altitude_high': bool - Event at high altitude (>5000ft)
             - 'red_short_notice': bool - Red is short notice replacement
             - 'blue_short_notice': bool - Blue is short notice replacement
-            - 'cage_size': 'small'/'large'/None - Cage size relative to standard
-            - 'red_pressure_fighter': bool - Red is a pressure/wrestling fighter
-            - 'blue_pressure_fighter': bool - Blue is a pressure/wrestling fighter
             - 'red_hard_cut': bool - Red has hard weight cut history
             - 'blue_hard_cut': bool - Blue has hard weight cut history
     
@@ -1364,7 +1364,10 @@ def apply_context_adjustments(base_prob, context=None):
     """
     if context is None:
         return base_prob, []
-    
+    removed = [k for k in REMOVED_CONTEXT_KEYS if context.get(k)]
+    if removed:
+        print(f"::warning::context keys no longer applied (D1-16, never measured): {', '.join(removed)}")
+
     adjustments_log = []
     adj = 0.0
     
@@ -1376,15 +1379,6 @@ def apply_context_adjustments(base_prob, context=None):
         adj -= CONTEXT_ADJUSTMENTS['home_advantage']
         adjustments_log.append(f"Blue home advantage: -{CONTEXT_ADJUSTMENTS['home_advantage']*100:.1f}%")
     
-    # Altitude
-    if context.get('altitude_high', False):
-        if not context.get('red_altitude_acclimated', False) and context.get('blue_altitude_acclimated', False):
-            adj += CONTEXT_ADJUSTMENTS['altitude_high']
-            adjustments_log.append(f"Red altitude disadvantage: {CONTEXT_ADJUSTMENTS['altitude_high']*100:.1f}%")
-        elif context.get('red_altitude_acclimated', False) and not context.get('blue_altitude_acclimated', False):
-            adj -= CONTEXT_ADJUSTMENTS['altitude_high']
-            adjustments_log.append(f"Blue altitude disadvantage: {-CONTEXT_ADJUSTMENTS['altitude_high']*100:.1f}%")
-    
     # Short notice
     if context.get('red_short_notice', False):
         adj += CONTEXT_ADJUSTMENTS['short_notice']
@@ -1392,23 +1386,6 @@ def apply_context_adjustments(base_prob, context=None):
     if context.get('blue_short_notice', False):
         adj -= CONTEXT_ADJUSTMENTS['short_notice']
         adjustments_log.append(f"Blue short notice: {-CONTEXT_ADJUSTMENTS['short_notice']*100:.1f}%")
-    
-    # Cage size
-    cage = context.get('cage_size', None)
-    if cage == 'small':
-        if context.get('red_pressure_fighter', False) and not context.get('blue_pressure_fighter', False):
-            adj += CONTEXT_ADJUSTMENTS['cage_size_small']
-            adjustments_log.append(f"Small cage favors red (pressure): +{CONTEXT_ADJUSTMENTS['cage_size_small']*100:.1f}%")
-        elif context.get('blue_pressure_fighter', False) and not context.get('red_pressure_fighter', False):
-            adj -= CONTEXT_ADJUSTMENTS['cage_size_small']
-            adjustments_log.append(f"Small cage favors blue (pressure): -{CONTEXT_ADJUSTMENTS['cage_size_small']*100:.1f}%")
-    elif cage == 'large':
-        if context.get('red_pressure_fighter', False) and not context.get('blue_pressure_fighter', False):
-            adj += CONTEXT_ADJUSTMENTS['cage_size_large']
-            adjustments_log.append(f"Large cage disadvantages red (pressure): {CONTEXT_ADJUSTMENTS['cage_size_large']*100:.1f}%")
-        elif context.get('blue_pressure_fighter', False) and not context.get('red_pressure_fighter', False):
-            adj -= CONTEXT_ADJUSTMENTS['cage_size_large']
-            adjustments_log.append(f"Large cage disadvantages blue (pressure): {-CONTEXT_ADJUSTMENTS['cage_size_large']*100:.1f}%")
     
     # Hard weight cut
     if context.get('red_hard_cut', False):
@@ -1633,14 +1610,6 @@ def predict_fight(red_name, blue_name, event_date=None, is_5rnd=False, is_title=
             p_win_base = (1 - ODDS_BLEND_WEIGHT) * p_win_base + ODDS_BLEND_WEIGHT * market_implied
             p_win_base = np.clip(p_win_base, 0.01, 0.99)
     
-    # Auto-detect pressure fighters from archetype for cage size adjustments
-    if context and context.get("cage_size") and "red_pressure_fighter" not in context and "blue_pressure_fighter" not in context:
-        r_arch = int(safe(r.get("archetype"), 0)) if r else 0
-        b_arch = int(safe(b.get("archetype"), 0)) if b else 0
-        # Archetypes 0 (pressure_boxer) and 2 (wrestler) are pressure fighters
-        context["red_pressure_fighter"] = r_arch in (0, 2)
-        context["blue_pressure_fighter"] = b_arch in (0, 2)
-
     p_win, context_log = apply_context_adjustments(p_win_base, context)
     
     # Method prediction
@@ -1748,8 +1717,6 @@ def _demo_context_prediction():
         'division': 'lightweight',   # the bout's weight class, as every card fight names it
         'red_home': True,  # Makhachev fighting in Abu Dhabi (close to home)
         'blue_short_notice': False,
-        'red_pressure_fighter': True,
-        'cage_size': 'small'
     }
     result2 = predict_fight("Islam Makhachev", "Charles Oliveira", is_title=True, is_5rnd=True, context=context)
     if result2.get('status') == 'NO_DATA':
@@ -1819,7 +1786,7 @@ ENHANCEMENTS ADDED:
   - Age prime indicator (peak performance 28-32)
   - Fixed power_diff to avoid per-fight KD leakage
   - Automated leakage audits (7 checks)
-  - Optional context adjustments (home, altitude, short notice, cage size, weight cut)
+  - Optional context adjustments (home, short notice, weight cut)
 
 USAGE:
   # Basic prediction
@@ -1835,9 +1802,7 @@ USAGE:
   result = predict_fight("Fighter A", "Fighter B",
                          context={{
                              'red_home': True,
-                             'blue_short_notice': True,
-                             'cage_size': 'small',
-                             'red_pressure_fighter': True
+                             'blue_short_notice': True
                          }})
   
   # Access Bayesian skill analysis
@@ -2557,14 +2522,6 @@ def predict_fight_prod(red_name, blue_name, event_date=None, is_5rnd=False, is_t
     p_ens = float(_symmetric_ensemble_prod(X_pred_winner_s, X_pred_winner_swap_s)[0])
     p_win_base = platt_prod.predict_proba([[p_ens]])[0, 1]
     
-    # Auto-detect pressure fighters from archetype for cage size adjustments
-    if context and context.get("cage_size") and "red_pressure_fighter" not in context and "blue_pressure_fighter" not in context:
-        r_arch = int(safe(r.get("archetype"), 0)) if r else 0
-        b_arch = int(safe(b.get("archetype"), 0)) if b else 0
-        # Archetypes 0 (pressure_boxer) and 2 (wrestler) are pressure fighters
-        context["red_pressure_fighter"] = r_arch in (0, 2)
-        context["blue_pressure_fighter"] = b_arch in (0, 2)
-
     p_win, context_log = apply_context_adjustments(p_win_base, context)
 
     # --- THE CLOSING LINE ---------------------------------------------------
