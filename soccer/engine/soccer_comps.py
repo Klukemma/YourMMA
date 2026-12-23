@@ -161,9 +161,12 @@ def _norm(name):
 
 # ESPN team id -> (country, football-data.co.uk name), reviewed by hand: the
 # European cups' clubs whose ESPN id is in no soccer_feed.ESPN_CLUBS table
-# (a club not in its league this season, or one ESPN names apart). Filled
-# from comps_clubs.py's proposals, each checked; a club mapped to None was
-# checked and has no football-data.co.uk league.
+# (a club not in its league this season, or one ESPN names apart). Proposed
+# by name within the club's country (the same name after accents, case and
+# punctuation; then with a prefix, suffix or city added or dropped), each
+# checked by hand against the seasons football-data.co.uk has the club in; a
+# club mapped to None was checked and has no football-data.co.uk league.
+# Every ESPN id in neither table is ESPN's own club (unmatched).
 CUP_CLUBS = {
     # same name in the club's country (comps_clubs: exact after accents,
     # case and punctuation), each checked

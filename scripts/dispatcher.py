@@ -16,7 +16,12 @@ normal run, watches it and dispatches it again once if it was cancelled.
             run each day at CHECK_HOUR (F1-11, 0 credits); and every day a PFL
             card run at PFL_HOUR (P1-02, 0 credits)
     Soccer  Tuesday and Friday afternoons: football-data.co.uk's price file
-            is read every POLL; when it changes, a predict run (free)
+            is read every POLL; when it changes, a predict run (free). With
+            SOCCER_COMP_ODDS on (it is OFF: the owner's go-ahead to spend
+            credits), the day's first such run also asks The Odds API for
+            the European cups' and ESPN's other leagues' prices (comp_odds:
+            1 credit per competition in play - h2h, one region), when the
+            month's surplus covers SOCCER_COMP_ODDS_COST
     Parlays the same-day ticket rebuilds after every sport run
             (workflow_run); if none has followed a run this dispatcher
             watched within FOLLOW, it is dispatched
@@ -52,6 +57,13 @@ FOLLOW = timedelta(minutes=15)      # a sport run with no parlays run after it t
 SOCCER_DAYS, SOCCER_HOURS = (1, 4), range(12, 19)   # Tue, Fri; 12:00-18:59 UTC
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
 NFL_LINE_COST, UFC_COST, TD_COST = 3, 1, 1
+# The soccer competitions football-data.co.uk does not price
+# (soccer/engine/soccer_comps.py: the ones with an Odds API key - UCL, UEL,
+# UECL, the Saudi Pro League, the A-League, K League 1). SWITCHED OFF: it
+# spends credits (at most 1 per key per run, 2 runs a week: about 12 a week,
+# 52 a month) and needs the owner's go-ahead.
+SOCCER_COMP_ODDS = False
+SOCCER_COMP_ODDS_COST = 6
 FINAL_TD_HOURS = 2                  # nfl_odds.FINAL_TD_HOURS: the games a final run prices
 CHECK_HOUR = 15                     # UTC: the UFC fight-week card check (US morning)
 PFL_HOUR = 13                       # UTC: the daily PFL card run (P1-02, 0 credits)
@@ -138,6 +150,16 @@ def pfl_targets(now):
     return out
 
 
+def soccer_inputs(plan, asked_today, on=None):
+    """The posting-afternoon soccer run's inputs: free, unless the
+    competitions' prices are switched on, not yet asked today, and the
+    month's surplus covers them."""
+    on = SOCCER_COMP_ODDS if on is None else on
+    if on and not asked_today and plan is not None and plan["surplus"] >= SOCCER_COMP_ODDS_COST:
+        return {"mode": "predict", "comp_odds": "true"}
+    return {"mode": "predict"}
+
+
 def inputs_for(target, plan):
     """The dispatch's inputs: a paid refresh only while the month's surplus
     covers it (F1-03); the run itself still predicts without one."""
@@ -188,6 +210,7 @@ class Dispatcher:
         self.fetch = fetch
         self.soccer_seen = None
         self.soccer_polled = None
+        self.soccer_odds_day = None     # the UTC day the competitions' prices were last asked for
 
     def step(self, now):
         """Do whatever is due at `now`. Returns nothing; logs each act."""
@@ -255,7 +278,10 @@ class Dispatcher:
             return
         if digest != self.soccer_seen:
             self.soccer_seen = digest
-            self._start("soccer.yml", {"mode": "predict"}, now, f"soccer prices posted (seen {stamp(now)})")
+            inputs = soccer_inputs(self.plan, self.soccer_odds_day == now.date())
+            if inputs.get("comp_odds") == "true":
+                self.soccer_odds_day = now.date()
+            self._start("soccer.yml", inputs, now, f"soccer prices posted (seen {stamp(now)})")
 
 
 def fetch_url(url):

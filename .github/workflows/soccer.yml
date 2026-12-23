@@ -15,6 +15,10 @@ name: Soccer predictions
 #   sync      football-data.co.uk snapshot only (every season with full=true)
 #   probe     save what the free fixture feeds return (probe_feeds.py) as
 #             test fixtures - the sandbox cannot reach them
+#   predict also brings the European cups' and ESPN's other leagues' results
+#             up to date (soccer_comps_live, three minutes of ESPN at most);
+#             with comp_odds (PAID, off unless dispatched with it) it asks The
+#             Odds API for their prices - 1 credit per competition in play.
 #   sync-history  past results from ESPN's free scoreboard for the
 #             competitions football-data.co.uk does not carry - the European
 #             cups, the Saudi Pro League, the A-League, ... (espn_history.py,
@@ -132,6 +136,10 @@ on:
         description: "sync-history only: ESPN slugs, comma-separated (empty: every one, in espn_history.py's order)"
         type: string
         default: ""
+      comp_odds:
+        description: "predict only: The Odds API's prices of the European cups and ESPN's other leagues (PAID: 1 credit per competition in play; the dispatcher's switch is off)"
+        type: boolean
+        default: false
   schedule:
     - cron: "47 13 * * FRI"   # the weekend's fixtures and prices
     - cron: "47 16 * * FRI"   # ...and prices posted later in the afternoon
@@ -189,6 +197,10 @@ jobs:
       - name: Run
         env:
           COMPETITIONS: ${{ inputs.competitions }}
+          # Paid, and only when asked (comp_odds): soccer_comps_live reads the
+          # key only then.
+          COMP_ODDS: ${{ inputs.comp_odds }}
+          ODDS_API_KEY: ${{ inputs.comp_odds && secrets.ODDS_API_KEY || '' }}
         run: |
           set -o pipefail
           MODE="${{ inputs.mode || 'predict' }}"

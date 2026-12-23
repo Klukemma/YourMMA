@@ -145,6 +145,21 @@ def test_a_change_in_the_soccer_price_file_starts_a_run_on_posting_afternoons():
     assert wed.dispatched == []
 
 
+def test_the_soccer_competitions_prices_are_switched_off_and_asked_once_a_day_when_on():
+    """The European cups' and ESPN's other leagues' Odds API prices cost
+    credits: OFF until the owner's go-ahead; on, once a posting day, within
+    the month's surplus."""
+    assert dp.SOCCER_COMP_ODDS is False
+    assert dp.soccer_inputs(PLAN, False) == {"mode": "predict"}
+    rich = dict(PLAN, surplus=dp.SOCCER_COMP_ODDS_COST)
+    assert dp.soccer_inputs(rich, False, on=True) == {"mode": "predict", "comp_odds": "true"}
+    assert dp.soccer_inputs(rich, True, on=True) == {"mode": "predict"}
+    assert dp.soccer_inputs(dict(PLAN, surplus=dp.SOCCER_COMP_ODDS_COST - 1), False, on=True) == {"mode": "predict"}
+    assert dp.soccer_inputs(None, False, on=True) == {"mode": "predict"}
+    wf = (ROOT / ".github" / "workflows" / "soccer.yml").read_text()
+    assert "comp_odds:" in wf and "COMP_ODDS: ${{ inputs.comp_odds }}" in wf
+
+
 def test_the_dispatcher_workflow_replaces_itself_and_may_dispatch():
     text = (ROOT / ".github" / "workflows" / "dispatcher.yml").read_text()
     assert "actions: write" in text and "cancel-in-progress: true" in text
