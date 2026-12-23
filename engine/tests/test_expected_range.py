@@ -56,3 +56,16 @@ def test_a_sport_whose_replay_missed_says_so(tmp_path):
     b = er.block([(0.6, True)] * 30, "this year", replay=rp)
     assert b["caveat"].endswith(er.REPLAY_MISSED) and b["replay"] == rp
     assert er.block([(0.6, True)] * 30, "x", replay=dict(rp, ok=True))["caveat"] == er.CAVEAT
+
+
+def test_a_forward_tests_status_is_its_verdict_once_run_else_when_it_is_judged(tmp_path):
+    import forward_status
+    s = tmp_path / "close_move_forward.py"
+    assert forward_status.status(s) is None
+    (tmp_path / "close_move_forward_plan.sha256").write_text(json.dumps(
+        {"registered_at": "2026-12-23T12:03:26Z", "not_before": "2028-01-15"}))
+    assert forward_status.status(s) == {"test": s.name, "status": "registered",
+                                        "registered_at": "2026-12-23T12:03:26Z", "judged_on_or_after": "2028-01-15"}
+    (tmp_path / "close_move_forward.json").write_text(json.dumps(
+        {"verdict": {"verdict": "FAIL", "primary": {"z": 0.4}, "reason": None}, "generated": "2028-01-15T09:00:00Z"}))
+    assert forward_status.status(s)["verdict"] == "FAIL" and forward_status.status(s)["primary"] == {"z": 0.4}
