@@ -150,3 +150,34 @@ def test_the_refresh_asks_the_days_ahead_and_keeps_the_prices(tmp_path, monkeypa
     assert sum("uefa.champions/" in u for u in asked) == L.AHEAD.days + 1
     assert [r["event_id"] for r in eh.read_season("uefa.champions", 2026, root)] == ["77"]
     assert list((tmp_path / "prices").rglob("*.csv.gz"))
+
+
+def test_the_paid_prices_match_only_by_kickoff_and_both_names_and_never_log_the_key(tmp_path, monkeypatch):
+    root = tmp_path / "hist"
+    r = row("5", "2026-12-12T20:00Z", hid="1", aid="2")
+    r.update(home="Bayern München", away="Paris Saint-Germain")
+    eh.write_season([{k: r[k] for k in eh.COLUMNS}], r["slug"], 2026, root)
+    ev = {"id": "x", "commence_time": "2026-12-12T20:00:00Z", "home_team": "Bayern Munchen",
+          "away_team": "Paris Saint Germain",
+          "bookmakers": [{"title": "A", "markets": [{"key": "h2h", "outcomes": [
+              {"name": "Bayern Munchen", "price": 2.0}, {"name": "Draw", "price": 3.6},
+              {"name": "Paris Saint Germain", "price": 3.4}]}]},
+              {"title": "B", "markets": [{"key": "h2h", "outcomes": [
+                  {"name": "Bayern Munchen", "price": 2.2}, {"name": "Draw", "price": 3.4},
+                  {"name": "Paris Saint Germain", "price": 3.2}]}]}]}
+    other = dict(ev, id="y", home_team="Bayern", away_team="PSG")
+    urls, lines = [], []
+
+    def fetch(url):
+        urls.append(url)
+        return 200, json.dumps([ev, other] if "champs" in url else [])
+    n = L.odds_api(pd.Timestamp("2026-12-11").date(), log=lines.append, fetch=fetch, root=root, api_key="SECRET",
+                   prices_root=tmp_path / "prices")
+    assert n == 1 and len(urls) == 1 and "soccer_uefa_champs_league" in urls[0]
+    got = eh.read_season("uefa.champions", 2026, root)[0]
+    assert got["book"] == "The Odds API (2 books' average)" and float(got["odds_h"]) == 2.1
+    assert "Bayern v PSG" in lines[-1] and not any("SECRET" in x for x in lines)
+    assert list((tmp_path / "prices").rglob("*odds-api-comps.csv.gz"))
+    monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    assert L.odds_api(pd.Timestamp("2026-12-11").date(), log=lines.append, fetch=fetch, root=root,
+                      prices_root=tmp_path / "prices") == 0 and len(urls) == 1

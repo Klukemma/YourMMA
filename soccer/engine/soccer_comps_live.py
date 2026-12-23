@@ -150,6 +150,108 @@ def refresh(today, log=print, fetch=None, root=sc.DATA, ahead=AHEAD, budget_s=RE
         import soccer_feed as sfeed
         kept = sfeed.keep_prices(prices, root=prices_root, log=log)
         log(f"   comps: {kept} ESPN prices kept")
+    import os
+    if os.environ.get("COMP_ODDS") == "true":
+        try:
+            n = odds_api(today, log=log, fetch=fetch, root=root, prices_root=prices_root)
+            log(f"   comps: The Odds API asked for {n} competitions ({n} credits)")
+        except Exception as err:                   # noqa: BLE001
+            log(f"   comps: The Odds API: {err.__class__.__name__}")
+
+
+# PAID - The Odds API: only when the run was dispatched with comp_odds (the
+# dispatcher's SOCCER_COMP_ODDS switch, OFF: the owner's go-ahead). One
+# region, the home/draw/away market: 1 credit per competition asked.
+ODDS_URL = ("https://api.the-odds-api.com/v4/sports/{key}/odds"
+            "?regions=uk&markets=h2h&oddsFormat=decimal&apiKey={api}")
+
+
+def odds_api(today, log=print, fetch=None, root=sc.DATA, api_key=None, prices_root=None, ahead=AHEAD):
+    """Ask The Odds API for each competition with an Odds API key and a
+    fixture on file within `ahead`; keep every answer (shared odds history,
+    kind "odds-api-comps") and put each event's average price on its ESPN
+    row - matched by kickoff (within three hours) and both clubs' names as
+    soccer_comps normalises them, never by a guess: the rest are listed in
+    the log. Returns the credits asked for. Never raises; never prints the
+    key."""
+    import os
+    import odds_history
+    api_key = api_key or os.environ.get("ODDS_API_KEY")
+    if not api_key:
+        log("   comps: comp_odds asked but no ODDS_API_KEY: no prices fetched")
+        return 0
+    fetch = fetch or eh.get
+    seen_at = eh.stamp(eh.now_utc())
+    lo, hi = pd.Timestamp(today), pd.Timestamp(today) + ahead + timedelta(days=1)
+    rows = sc.load_history(root=root)
+    asked = 0
+    for code, m in sc.COMPS.items():
+        if not m.odds_key:
+            continue
+        mine = [r for r in rows if r["comp"] == code and r.get("state") == "pre" and lo <= _ts(r["kickoff_utc"]) < hi]
+        if not mine:
+            continue
+        try:
+            status, body = fetch(ODDS_URL.format(key=m.odds_key, api=api_key))
+        except Exception as err:                   # noqa: BLE001
+            log(f"   comps: {code} prices: {err.__class__.__name__}")
+            continue
+        asked += 1
+        if status != 200:
+            log(f"   comps: {code} prices: HTTP {status}")
+            continue
+        try:
+            events = json.loads(body)
+        except ValueError:
+            log(f"   comps: {code} prices: unreadable")
+            continue
+        season = int(mine[0]["season"])
+        odds_history.append(prices_root or (sd.DATA / "odds_history"), season, "odds-api-comps",
+                            odds_history.LINE_FIELDS + ("league",),
+                            [dict(x, league=code) for x in odds_history.line_rows(events, seen_at)], seen_at)
+        by_season, unmatched = defaultdict(dict), []
+        for ev in events or []:
+            r = _match(ev, mine)
+            avg = _average(ev)
+            if r is None or avg is None:
+                unmatched.append(f"{ev.get('home_team')} v {ev.get('away_team')}")
+                continue
+            n, oh, od, oa = avg
+            by_season[int(r["season"])][r["event_id"]] = {k: r.get(k) for k in eh.COLUMNS} | {
+                "book": f"The Odds API ({n} books' average)", "odds_h": round(oh, 3), "odds_d": round(od, 3),
+                "odds_a": round(oa, 3), "seen_at": seen_at}
+        for year, got in by_season.items():
+            eh._merge_write(got, m.slug, year, root)
+        log(f"   comps: {code} prices: {sum(len(v) for v in by_season.values())} matched"
+            + (f"; not matched to ESPN (no price shown): {unmatched}" if unmatched else ""))
+    return asked
+
+
+def _match(ev, rows):
+    try:
+        t = _ts(ev.get("commence_time"))
+    except (TypeError, ValueError):
+        return None
+    h, a = sc._norm(ev.get("home_team")), sc._norm(ev.get("away_team"))
+    hits = [r for r in rows if abs((_ts(r["kickoff_utc"]) - t).total_seconds()) <= 3 * 3600
+            and sc._norm(r.get("home")) == h and sc._norm(r.get("away")) == a]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _average(ev):
+    """(books, home, draw, away): the books' mean decimal price, or None."""
+    home, away = ev.get("home_team"), ev.get("away_team")
+    got = []
+    for b in ev.get("bookmakers") or []:
+        for mk in b.get("markets") or []:
+            if mk.get("key") != "h2h":
+                continue
+            o = {x.get("name"): x.get("price") for x in mk.get("outcomes") or []}
+            if all(isinstance(o.get(k), (int, float)) and o.get(k) > 1 for k in (home, "Draw", away)):
+                got.append((o[home], o["Draw"], o[away]))
+    if not got:
+        return None
+    return (len(got),) + tuple(float(np.mean([g[i] for g in got])) for i in range(3))
 
 
 def _prices(e, r, code, seen_at):
