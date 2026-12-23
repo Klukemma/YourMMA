@@ -210,7 +210,7 @@ def test_the_history_mode_runs_only_its_own_free_script_and_its_files_are_commit
     no other script - into soccer/data/espn_history/, under the commit's
     soccer/data/."""
     soccer = (WF / "soccer.yml").read_text()
-    assert "options: [predict, sync, probe, probe-leagues, sync-history]" in soccer
+    assert "options: [predict, sync, probe, probe-leagues, sync-history, probe-goals, sync-goals]" in soccer
     branch = soccer.split('elif [ "$MODE" = "sync-history" ]; then')[1].split("else")[0]
     assert branch.strip() == 'python soccer/engine/espn_history.py --only "$COMPETITIONS" 2>&1 | tee soccer.log'
     assert "COMPETITIONS: ${{ inputs.competitions }}" in soccer
@@ -221,3 +221,22 @@ def test_the_history_mode_runs_only_its_own_free_script_and_its_files_are_commit
     assert "ODDS" not in (WF.parents[1] / "soccer" / "engine" / "espn_history.py").read_text()
     import espn_history as eh
     assert str(eh.OUT).endswith("soccer/data/espn_history")
+
+
+def test_the_goals_modes_run_only_their_own_free_script_and_their_files_are_committed():
+    """probe-goals / sync-goals: ESPN's match summaries (espn_goals.py) - no
+    Odds API key, no other script - into soccer/data/espn_goals/ and
+    tests/fixtures/feeds/goals/, both under the commit's PATHS."""
+    soccer = (WF / "soccer.yml").read_text()
+    probe = soccer.split('elif [ "$MODE" = "probe-goals" ]; then')[1].split("elif")[0]
+    assert [ln.strip() for ln in probe.strip().splitlines() if not ln.strip().startswith("#")] == [
+        "python soccer/engine/espn_goals.py --probe 2>&1 | tee soccer.log"]
+    sync = soccer.split('elif [ "$MODE" = "sync-goals" ]; then')[1].split("elif")[0]
+    assert sync.strip() == 'python soccer/engine/espn_goals.py --only "$COMPETITIONS" 2>&1 | tee soccer.log'
+    paths = soccer.split('PATHS="')[1].split('"')[0].split()
+    assert "soccer/data/" in paths and "soccer/engine/tests/fixtures/feeds/" in paths
+    src = (WF.parents[1] / "soccer" / "engine" / "espn_goals.py").read_text()
+    assert "ODDS" not in src and '"lines-probe/1.0"' in src
+    import espn_goals as eg
+    assert str(eg.OUT).endswith("soccer/data/espn_goals")
+    assert str(eg.PROBE_OUT).endswith("soccer/engine/tests/fixtures/feeds/goals")
