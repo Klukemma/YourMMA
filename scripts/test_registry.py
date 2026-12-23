@@ -32,6 +32,8 @@ NFL = ROOT / "nfl" / "engine" / "experiments"
 YARDSTICK_Q = 0.75
 SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_year")
 MIN_KIND = 3
+# (result file stem, arms) of the props tests on experiments/props_design.py.
+PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"])]
 
 
 def _z(alpha):
@@ -106,6 +108,20 @@ def rows():
                 "n": n, "effect": p - be, "lo": c["wilson_lower"] - be, "hi": None, "alpha": 0.05, "se": se,
                 "mde": None if se is None else pc.mde(se, 0.05), "better": "higher", "verdict": wind["verdict"],
                 "note": "one-sided: the Wilson lower bound against break-even"})
+    # The props tests on the shared vacated design (props_design.py): each
+    # arm's game-clustered difference, kind by its model.
+    kind = {"T": "NFL touchdown log loss", "R": "NFL rushing yards MAE", "C": "NFL receiving yards MAE",
+            "P": "NFL passing yards MAE"}
+    for name, arms in PROPS_TESTS:
+        f = NFL / f"{name}.json"
+        if not f.exists():
+            continue
+        data = json.loads(f.read_text())
+        scored = [a for a in arms if (data.get(a) or {}).get("scored")]
+        got = _nfl_clustered(name, data, scored, lambda k: kind[k[0]])
+        for r in got:
+            r["verdict"] = data.get("verdict")
+        out += got
     wp = NFL / "wind_pass_yards_test.json"
     if wp.exists():
         w = json.loads(wp.read_text())
