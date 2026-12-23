@@ -91,6 +91,7 @@ import soccer_close as sclose
 import soccer_data as sd
 import soccer_export as sx
 import soccer_feed as sfeed
+import soccer_goals as sgl
 import soccer_leagues as slg
 import soccer_log as sl
 import soccer_miss_audit as smiss
@@ -1069,6 +1070,9 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
             e.update({k: p.get(k) for k in PICK_KEYS}, price_status="posted", priced_kept=True)
         if p and not p.get("void"):
             e["logged_at"] = p.get("last_logged")
+    # The first goal and the likeliest scorers on the cards still open, where
+    # their pre-registered tests passed (soccer_goals; never fails the run).
+    goals_measured = sgl.attach(entries, frame, walked, refresh=sync, log=log, feed_path=feed_path)
     # Each league's own dates: football-data.co.uk's latest result in it (the
     # last its ratings include) and the latest shown, with the feeds'.
     done = matches["league"].isin(leagues) & matches["result"].notna()
@@ -1214,6 +1218,9 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         # by this run's own walk-forward, per group (the Method tab's table);
         # at the top level the top five's, as the app has always read it.
         "scores_measured": dict(measured.get("top") or {}, **measured),
+        # The first-goal and likeliest-scorer tests' verdicts and numbers
+        # (soccer_goals.measured), which the cards print beside theirs.
+        "goals_measured": goals_measured,
     }, out_dir)
     # The combined frame, so a league whose season has fixtures but no
     # results yet still has its clubs (and their ratings) listed; with the
