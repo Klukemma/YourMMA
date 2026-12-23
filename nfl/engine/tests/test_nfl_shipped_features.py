@@ -16,6 +16,7 @@ import nfl_coach as nc
 import nfl_data as nd
 import nfl_injury_tag as nit
 import nfl_last_game as nlg
+import nfl_median_map as nmm
 import nfl_props as npp
 import nfl_returning as nret
 import nfl_td as nt
@@ -25,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
 import coach_td as ct  # noqa: E402
 import last_game_test as lg  # noqa: E402
+import median_map_test as mm  # noqa: E402
 import own_injury_test as ot  # noqa: E402
 import returning_test as rt  # noqa: E402
 import vacated_usage_test as vt  # noqa: E402
@@ -127,3 +129,17 @@ def test_the_last_game_columns_are_the_tests(inputs):
     pf = npp.build(games, npp.load_lines(), listed=state["listed"], last=state["last_table"])
     _equal(pf, lg.add_last(pf.drop(columns=nlg.LAST), table), nlg.LAST)
     assert (frame["partial_last"] == 1).sum() > 5000
+
+
+def test_the_receiving_median_map_is_the_tests(inputs):
+    """B1-11: the receiving projections' walk-forward median map is
+    median_map_test's, row for row; rushing and passing are not mapped."""
+    assert nmm.MAPPED == ("rec",) and nmm.BINS == mm.BINS and nmm.FIRST == mm.FIRST and nmm.FROM == mm.SPAN[0]
+    games, lines, (_, state) = inputs
+    pf = npp.build(games, npp.load_lines(), listed=state["listed"], last=state["last_table"])
+    p = npp.walk_forward(pf, kinds=("ridge",), stats=("rec", "rush"))
+    want, _ = mm.mapped(pf, "rec", p["rec_ridge"])
+    got = p["rec_median"]
+    assert (got.notna() == want.notna()).all() and got.notna().sum() > 40000
+    assert np.nanmax(np.abs(got - want)) <= 1e-9
+    assert "rush_median" not in p

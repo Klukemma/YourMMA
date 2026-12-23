@@ -114,6 +114,9 @@ Every game card also carries:
   Rushing and receiving also read the player's last game on its own - his snap share, whether
   he left early or lost his role, and how far his shares moved (`nfl_last_game.py`, shipped by
   a pre-registered test, B1-09); the touchdown chance reads the same.
+  The receiving number is then moved to the middle outcome of projections like it, so a
+  team's top receivers go over about half the time (`nfl_median_map.py`, shipped by a
+  pre-registered test, B1-11; the performance report measures it as `median_map`).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 
