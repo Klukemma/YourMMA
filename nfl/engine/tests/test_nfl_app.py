@@ -1454,3 +1454,30 @@ def test_a_final_card_grades_ours_the_market_and_the_model_and_shows_our_score_b
     up = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-10-25T20:25:00Z")
     html2 = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [up]})["week"]
     assert '<span class="k">Picks</span>' not in html2 and '<span class="k">Score</span>' not in html2
+
+
+@needs_node
+def test_a_ticket_td_leg_shows_the_players_injury_status_exactly_when_he_is_listed(tmp_path):
+    """C1-08: the badge is the game's injury report, by gsis id: on every TD
+    leg of a listed player, on no other leg."""
+    week, games = _sgp_week()
+    game = next(g for g in week["games"] if g["game_id"] == "2026_07_LV_KC")
+    tds = [leg for t in game["tickets"] for leg in t["legs"] if leg["kind"] == "TD" and leg.get("gsis_id")]
+    assert len({leg["gsis_id"] for leg in tds}) >= 2
+    listed = tds[0]["gsis_id"]
+    game["injury_status"] = {listed: "Questionable", "00-NOT-ON-A-LEG": "Out"}
+    page = _render(tmp_path, week)["parlays"]
+    for t in game["tickets"]:
+        card = _ticket_html(page, "2026_07_LV_KC", t["kind"])
+        for leg in t["legs"]:
+            item = card.split(f"<b>{leg.get('name') or leg.get('label')}</b>", 1)[1].split("</li>", 1)[0] \
+                if leg["kind"] == "TD" else ""
+            if leg["kind"] == "TD" and leg.get("gsis_id") == listed:
+                assert '<span class="st questionable" data-leg-status>Questionable</span>' in item
+            elif leg["kind"] == "TD":
+                assert "data-leg-status" not in item
+    assert page.count("data-leg-status") == sum(
+        1 for t in game["tickets"] for leg in t["legs"] if leg["kind"] == "TD" and leg.get("gsis_id") == listed)
+    # A game without the field (an older week.json) shows no badge.
+    del game["injury_status"]
+    assert "data-leg-status" not in _render(tmp_path, week)["parlays"]

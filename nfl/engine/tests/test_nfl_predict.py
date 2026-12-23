@@ -217,6 +217,10 @@ def test_the_run_writes_the_three_files_the_app_reads(run_output):
     for g in week["games"]:
         assert g["status"] in ("final", "in progress", "upcoming")
         assert {"home_form", "away_form", "home_injuries", "away_injuries"} <= set(g)
+        # C1-08: every listed player's status by gsis id, the cut lists included
+        listed = {i["gsis_id"]: i["status"] for s in ("home", "away") for i in g[f"{s}_injuries"] if i.get("gsis_id")}
+        assert listed.items() <= g["injury_status"].items()
+        assert len(g["injury_status"]) <= g["home_injuries_total"] + g["away_injuries_total"]
         if g["status"] == "upcoming":
             assert 0.5 <= g["pick_prob"] < 1 and g["pick"] in (g["home"], g["away"])
             assert g["tier"] in ("STRONG", "SOLID", "LEAN", "TOSS-UP")

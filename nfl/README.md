@@ -165,7 +165,9 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   loss, 2014-2019 worse) and receiving yards (2026 worse), and Questionable teammates counted at
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
-  scored) but not the family's, so nothing changed there.
+  scored) but not the family's, so nothing changed there. The ticket's touchdown leg now shows the player's status on the
+  game's injury report (Out, Doubtful or Questionable) beside "chance if he plays": a fact, so
+  no test; the chance is unchanged.
 - **Injured reserve as "who else is out" (B1-07), stopped at its timing audit**
   (`nfl/engine/experiments/reserve_audit.py`, `reserve_audit.json`). Before any feature work, the
   weekly roster status was checked for dates after the game: 7.9% of reserve rows belong to
