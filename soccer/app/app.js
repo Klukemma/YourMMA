@@ -748,16 +748,17 @@ const ordinal = (n) => {
 // five, one group, and everything below falls back to how it read them.
 const LEAGUES_KEY = "yoursoccer.leagues";
 const DEFAULT_CHOICE = "g:top";
-const GROUP_ORDER = ["top", "cups", "europe", "extra", "more"];
+const GROUP_ORDER = ["top", "cups", "europe", "extra", "sacups", "more"];
 // "extra": the leagues football-data.co.uk files apart (soccer_leagues
 // GROUP_NAMES: "extra leagues") - nine of its fifteen are European, so it is
 // not called the rest of the world.
-// "cups" and "more": the competitions football-data.co.uk does not carry
-// (soccer_comps) - the European cups, and leagues rated from ESPN's results.
+// "cups", "sacups" and "more": the competitions football-data.co.uk does not
+// carry (soccer_comps) - the European cups, the Copa Libertadores, and
+// leagues rated from ESPN's results.
 const GROUP_LABEL = { top: "Top five", europe: "Other European", extra: "More leagues", cups: "European cups",
-  more: "More leagues (ESPN)" };
+  sacups: "South American cups", more: "More leagues (ESPN)" };
 const GROUP_PROSE = { top: "the top five", europe: "the other European divisions", extra: "the extra leagues",
-  cups: "the European cups", more: "the leagues rated from ESPN's results" };
+  cups: "the European cups", sacups: "the South American cups", more: "the leagues rated from ESPN's results" };
 // A competition rated by the cross-league Elo (soccer_comps_live): no bands,
 // no goals numbers, no table of its own were measured for it.
 const eloRated = (league) => !!league && league.rated_by === "elo";

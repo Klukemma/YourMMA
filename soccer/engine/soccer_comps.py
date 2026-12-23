@@ -52,6 +52,11 @@ COMPS = {
                 "soccer_uefa_europa_league"),
     "UECL": Comp("Conference League", "UECL", "Europe", "uefa.europa.conf", "cup", "cups", "aug-may",
                  "soccer_uefa_europa_conference_league"),
+    # South America's (item 3): Argentina's, Brazil's and Mexico's clubs are
+    # football-data.co.uk's (soccer_feed's ESPN tables), Colombia's, Chile's
+    # and Uruguay's are the ones in ESPN's league history (one ESPN id each)
+    "LIB": Comp("Copa Libertadores", "Libertadores", "South America", "conmebol.libertadores", "cup", "sacups",
+                "feb-nov", "soccer_conmebol_copa_libertadores"),
     # leagues football-data.co.uk does not carry (item 2), Saudi Arabia first
     "KSA": Comp("Saudi Pro League", "SPL", "Saudi Arabia", "ksa.1", "league", "more", "aug-may",
                 "soccer_saudi_arabia_pro_league"),
@@ -67,8 +72,20 @@ COMPS = {
     "URU": Comp("Primera División", "Uruguay", "Uruguay", "uru.1", "league", "more", "calendar-year", None),
     "EGY": Comp("Egyptian Premier League", "Egypt", "Egypt", "egy.1", "league", "more", "aug-may", None),
 }
-GROUP_NAMES = {"cups": "European cups", "more": "other leagues, rated from ESPN's results"}
+GROUP_NAMES = {"cups": "European cups", "sacups": "South American cups",
+               "more": "other leagues, rated from ESPN's results"}
+GROUPS = ("cups", "sacups", "more")
 CUPS = [c for c, m in COMPS.items() if m.kind == "cup"]
+# The cups whose rating gap is mapped to chances together (one continent's).
+REGION = {"UCL": "europe", "UEL": "europe", "UECL": "europe", "LIB": "south-america"}
+
+
+def pool_of(code):
+    """The competitions whose earlier matches fit `code`'s mapping: a cup's
+    continent's cups, a league alone."""
+    if code in REGION:
+        return [c for c in CUPS if REGION.get(c) == REGION[code]]
+    return [code]
 LEAGUES = [c for c, m in COMPS.items() if m.kind == "league"]
 BY_SLUG = {m.slug: c for c, m in COMPS.items()}
 
@@ -94,8 +111,19 @@ def load_history(codes=None, root=DATA):
             for r in csv.DictReader(io.StringIO(gzip.decompress(f.read_bytes()).decode())):
                 r["comp"] = c
                 rows.append(r)
-    rows.sort(key=lambda r: (r["kickoff_utc"], r["event_id"]))
-    return rows
+    # ESPN lists a few matches twice (two event ids for one match, or one
+    # match under two cups): the same clubs on the same day are one match,
+    # kept once - in the first competition of COMPS, at its lowest id.
+    order = {c: i for i, c in enumerate(COMPS)}
+    rows.sort(key=lambda r: (order[r["comp"]], _int(r["event_id"]) or 0))
+    seen, kept = set(), []
+    for r in rows:
+        k = (str(r["kickoff_utc"])[:10], r["home_id"], r["away_id"])
+        if k not in seen:
+            seen.add(k)
+            kept.append(r)
+    kept.sort(key=lambda r: (r["kickoff_utc"], r["event_id"]))
+    return kept
 
 
 def uk_day(kickoff):
@@ -158,6 +186,7 @@ def home_countries(rows):
 CLUB_COUNTRY = {
     "433": "Czechia",                                   # Sparta Prague (filed under Austria)
     "576": "Wales", "2560": "Wales", "3007": "Wales", "4193": "Wales",  # The New Saints, Bangor, Llanelli, Airbus
+    "7593": "Wales",                                    # Cefn Druids
     "2952": "Bulgaria", "6175": "Bulgaria",             # Lokomotiv Plovdiv, Lokomotiv Sofia (filed under Russia)
     "496": "Slovakia",                                  # FK Senica (filed under USA)
 }
@@ -221,11 +250,18 @@ CUP_CLUBS = {
     "7703": ("Switzerland", "Lausanne"), "2782": ("Greece", "Aris"), "7425": ("Russia", "Kuban"),
     "8169": ("Finland", "KuPS"), "4509": ("Finland", "Mariehamn"), "4401": ("Finland", "VPS"),
     "8131": ("Poland", "Jagiellonia"),
+    "17881": ("Romania", "Targu Mures"), "18330": ("Turkey", "Akhisar Belediyespor"), "19248": ("Finland", "Ilves"),
+    "17578": ("Switzerland", "Grasshoppers"), "20297": ("Ireland", "Shelbourne"),
+    # ESPN's second id for a club, or a name football-data.co.uk shortens, checked
+    "11551": ("Switzerland", "Lausanne"), "20032": ("Switzerland", "Servette"), "21005": ("Poland", "Rakow"),
+    "17368": ("Russia", "Ufa"),
+    "8180": ("Poland", "Gornik Z."),           # its one cup season, 2018: football-data.co.uk's name then
 }
 # Checked and NOT matched - ESPN's id stays ESPN's own (reported as unmatched).
 CUP_CLUBS_NOT = {
     "17497": "Lincoln FC is Gibraltar's Lincoln Red Imps, not England's Lincoln City",
-    "8089": "Universitatea Craiova: football-data.co.uk spells it two ways across seasons (U Craiova, Univ. Craiova)",
+    "8089": "Universitatea Craiova: its cup seasons (2017-18, 2025-26) fall under two football-data.co.uk names "
+            "(U Craiova, Univ. Craiova) and one ESPN id can map to one",
     "8085": "FC Timisoara (to 2012) and football-data.co.uk's Poli Timisoara (2013-2017) are not shown to be one club",
     "11045": "'Spartak': two Spartaks in football-data.co.uk's Russia",
     "8258": "'Inter': no country on ESPN's venues; Inter of Italy is ESPN's 110",
@@ -324,6 +360,7 @@ import re as _re
 
 _QUALIFYING = _re.compile(r"qualif|preliminary")
 _QUAL_PLAYOFF = _re.compile(r"^play-?offs?(-round)?$")
+_LIB_KO = {"round-of-16", "quarter-finals", "quarterfinals", "semi-finals", "semifinals", "final", "finals"}
 
 
 def is_main(r):
@@ -335,6 +372,10 @@ def is_main(r):
     if COMPS[r["comp"]].kind != "cup":
         return True
     phase = str(r.get("phase") or "")
+    if r["comp"] == "LIB":
+        # its group stage and the knock-out rounds after it; never the
+        # play-offs or first, second and third stages before it (in February)
+        return phase.startswith("group-stage") or phase in _LIB_KO
     if _QUALIFYING.search(phase):
         return False
     if _QUAL_PLAYOFF.match(phase) and str(r["kickoff_utc"])[:7] < f"{_int(r.get('season'))}-10":
@@ -354,7 +395,12 @@ def all_games(matches, rows, ids=None, countries=None):
         esp["main"] = [is_main({"comp": c, "phase": p, "kickoff_utc": k, "season": s})
                        for c, p, k, s in zip(esp["comp"], esp["phase"], esp["kickoff"], esp["season"])]
         # a cup final is on a neutral ground (ESPN does not flag it)
-        esp.loc[esp["phase"].astype(str) == "final", "neutral"] = True
+        # - a one-match final: the Libertadores' two-legged finals (to 2018)
+        # were home and away
+        one = esp[esp["phase"].astype(str).isin(["final", "finals"])].groupby(["comp", "season"]).size()
+        single = {k for k, n in one.items() if n == 1}
+        esp.loc[[p in ("final", "finals") and (c, s) in single
+                 for p, c, s in zip(esp["phase"].astype(str), esp["comp"], esp["season"])], "neutral"] = True
     dom = dom.assign(comp=None)
     out = pd.concat([dom, esp], ignore_index=True)
     return out
