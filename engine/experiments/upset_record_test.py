@@ -147,6 +147,35 @@ outcome of any pick it judges.
 POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in upset_record_test_plan.sha256.
 
+  2026-12-23, run once (upset_record_test.json): PASS - every sport has 30
+  picks or more, so each line carries a return; not a statement that the
+  underdogs paid. At the closing price:
+    NFL     772 picks (2016-2025; the dry run's 774 held two tied games),
+            287 won (37.2%) against a mean shown chance of 35.3% and the
+            market's 34.8%. Flat return +3.4% (95% interval -5.7% to
+            +12.5%): no profit or loss shown beyond chance.
+    UFC     2,105 picks (2011-2024), 720 won (34.2%) against 36.2% shown and
+            33.3% from the market. Return -0.3% (-6.2% to +5.7%): no profit
+            or loss shown beyond chance. Share won minus shown chance -2.0
+            points (-4.0 to +0.0): the shown chance ran about 2 points high
+            in this zone, as the blend's known underconfidence predicted,
+            the interval's top edge at zero.
+    soccer  30,893 picks (37 leagues, 2019-2025), 10,159 won (32.9%) against
+            34.2% shown and 33.4% from the market. Return at the closing
+            average -7.8% (-9.1% to -6.5%): a loss beyond chance, deeper
+            than the cut's -6.1%. The shown chance ran 1.3 points high (-1.8
+            to -0.9) and the market's 0.6 (-1.0 to -0.1): long prices won
+            less often than priced, the favourite-longshot pattern.
+  Secondary: soccer's 22 main divisions at the pre-match best price, the
+  closest to what the live filter sees: 36,112 picks, 12,390 won (34.3%)
+  against 34.8% shown and 34.9% from the market; return -2.9% (-4.0% to
+  -1.8%), also a loss beyond chance. By season the NFL's return ran from
+  -41.6% (2024) to +23.9% (2025) and the UFC's from -29.6% (2023) to +29.5%
+  (2015): one season says little. As the plan says, each app's line ships
+  these numbers whatever they say (shared/upset_record.py builds it): the
+  NFL's and the UFC's read no profit or loss beyond chance, soccer's a loss
+  beyond chance, and every line keeps "The market is hard to beat."
+
     python engine/experiments/upset_record_test.py [--dry-run | --register]
 """
 import contextlib

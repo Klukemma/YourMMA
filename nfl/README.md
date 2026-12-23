@@ -582,3 +582,12 @@ market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetR
 the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
 sentence shows under the list; until it is on file the list says it is not measured yet. The note
 says most still lose and the market is hard to beat.
+
+The past record (`week.json` `upset_record`, from `nfl_export.upset_record`): the pre-registered
+`engine/experiments/upset_record_test.py` replayed the filter over the 2016-2025 seasons, before the
+app logged anything, with the blend's walk-forward chance and nflverse's **closing** moneyline (one
+price per side; the live filter sees the best pre-match price). It carries the picks, how many won,
+our mean chance and the market's beside the share that won, and the flat 1-unit return with its
+bootstrap 95% interval, and one sentence built from those numbers by `shared/upset_record.py` (never
+typed in the app), ending "The market is hard to beat." It is descriptive: it ships whatever it says.
+Until the result is on file every number is null with a `reason`.
