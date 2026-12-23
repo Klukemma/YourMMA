@@ -630,36 +630,58 @@ const DESK = (() => {
     return day === "week" ? k === "today" || k === "tomorrow" || k === "week" : k === day;
   };
   const quickGet = (key) => {
-    try { const q = JSON.parse(sessionStorage.getItem(key) || "null"); if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high }; }
-    catch (e) { /* storage blocked: the default */ }
-    return { day: "all", high: false };
+    try {
+      const q = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (q && QUICK_DAYS.some(([k]) => k === q.day)) return { day: q.day, high: !!q.high, dog: !q.high && !!q.dog };
+    } catch (e) { /* storage blocked: the default */ }
+    return { day: "all", high: false, dog: false };
   };
   const quickSet = (key, q) => { try { sessionStorage.setItem(key, JSON.stringify(q)); } catch (e) { /* storage blocked */ } };
-  // counts: {all, today, tomorrow, week, high} - high counts within the chosen day.
+  // counts: {all, today, tomorrow, week, high, dog} - high and dog count within the chosen day.
   const quickBar = (q, counts, highLabel = "High confidence") => `<div class="quickbar" role="group" aria-label="Quick view">
       <div class="seg qdays">${QUICK_DAYS.map(([k, label]) => `<button type="button" data-qday="${k}" aria-pressed="${q.day === k}">${label}${
         counts[k] != null ? ` <span class="num">${esc(counts[k])}</span>` : ""}</button>`).join("")}</div>
-      <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+      <div class="chips">
+        <button type="button" class="chip qhigh" data-qhigh aria-pressed="${!!q.high}">${esc(highLabel)}${counts.high != null ? ` <span class="num">${esc(counts.high)}</span>` : ""}</button>
+        <button type="button" class="chip qhigh" data-qdog aria-pressed="${!!q.dog}">Upsets${counts.dog != null ? ` <span class="num">${esc(counts.dog)}</span>` : ""}</button>
+      </div>
     </div>`;
+  // The owner's upset filter: an underdog the market pays well on (decimal
+  // UPSET.dec or more at the best price on file) that our chance gives at
+  // least UPSET.chance - the draw never. The record each app carries
+  // (upset_record, a registered test) says how such underdogs have done.
+  const UPSET = { dec: 2.5, chance: 0.3 };
+  const upsetRule = (rec) => ({ dec: (rec && rec.min_decimal) || UPSET.dec, chance: (rec && rec.min_chance) || UPSET.chance });
+  const isUpset = (dec, chance, rule = UPSET) => dec != null && chance != null && dec >= rule.dec && chance >= rule.chance;
+  const pctS = (x) => `${Math.round(x * 100)}%`;
+  const americanS = (dec) => dec >= 2 ? `+${Math.round((dec - 1) * 100)}` : `−${Math.round(100 / (dec - 1))}`;
+  const upsetNote = (rec) => {
+    const r = upsetRule(rec);
+    const what = `Upsets: underdogs paying ${americanS(r.dec)} or more (${r.dec.toFixed(1)} decimal) that our chance gives ${pctS(r.chance)} or more, the biggest payout first.`;
+    const how = rec && rec.sentence ? rec.sentence
+      : "How such underdogs have done is not measured yet: a test is being run, and its record will show here; until then read the chances alone.";
+    return `${what} ${how} Most of them still lose: a decent chance is not a likely win, and the market is hard to beat.`;
+  };
   // A click on the bar: the new choice (kept for this visit), or null.
   const quickClick = (e, key) => {
-    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qclear]");
+    const t = e.target.closest && e.target.closest("[data-qday],[data-qhigh],[data-qdog],[data-qclear]");
     if (!t) return null;
     const q = quickGet(key);
     if (t.hasAttribute("data-qday")) q.day = t.getAttribute("data-qday");
-    else if (t.hasAttribute("data-qhigh")) q.high = !q.high;
-    else { q.day = "all"; q.high = false; }
+    else if (t.hasAttribute("data-qhigh")) { q.high = !q.high; if (q.high) q.dog = false; }
+    else if (t.hasAttribute("data-qdog")) { q.dog = !q.dog; if (q.dog) q.high = false; }
+    else { q.day = "all"; q.high = false; q.dog = false; }
     quickSet(key, q);
     return q;
   };
-  const quickOn = (q) => q.day !== "all" || q.high;
+  const quickOn = (q) => q.day !== "all" || !!q.high || !!q.dog;
   // Best payout first; an item with no price goes last, in its first order.
   const byPayout = (items, payout) => items.map((x, i) => [x, payout(x), i])
     .sort((a, b) => (a[1] == null) - (b[1] == null) || (b[1] ?? 0) - (a[1] ?? 0) || a[2] - b[2]).map(([x]) => x);
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
     share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
-    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout };
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote };
 })();
 // desk.js:end
 
@@ -1448,13 +1470,26 @@ function quickView(every, d, w, q) {
   for (const k of ["today", "tomorrow", "week"]) counts[k] = live.filter((m) => DESK.inDay(k, m.kickoff)).length;
   const inWindow = live.filter((m) => DESK.inDay(q.day, m.kickoff));
   counts.high = inWindow.filter(isHigh).length;
+  const rec = d.upset_record || null;
+  const dogs = inWindow.filter((m) => phase(m) === "upcoming").map((m) => dogOf(m, rec)).filter(Boolean);
+  counts.dog = dogs.length;
   const bar = DESK.quickBar(q, counts);
   if (!DESK.quickOn(q)) return { bar, html: "", shown: null };
   const ctx = { w, named: true };
   const dayWord = { all: "From today on", today: "Today", tomorrow: "Tomorrow", week: "The next 7 days" }[q.day];
   let html;
   let shown;
-  if (q.high) {
+  if (q.dog) {
+    const list = DESK.byPayout(dogs, (x) => x.dec);
+    shown = list.length;
+    const rank = (x, i) => `<div class="qrank"><span class="n">${i + 1}</span>
+        <span>${esc(pickName(x.m, x.side))} ${x.side === "H" ? "at home" : "away"} · ours ${pct(x.chance)}${
+        x.market != null ? ` · market ${pct(x.market)}` : ""}</span>
+        <span>· pays <b>${esc(odds(x.dec))}</b> <span class="mini">(${esc(x.dec.toFixed(2))}, best price)</span></span></div>`;
+    html = list.length ? `<div class="eyebrow">${esc(dayWord)} · underdogs, biggest payout first</div>
+        <div class="quicklist">${list.map((x, i) => `<div>${rank(x, i)}<div class="matches">${matchRow(x.m, d, ctx)}</div></div>`).join("")}</div>`
+      : `<div class="empty">No priced underdog that clears the bar ${q.day === "all" ? "to come" : esc(dayWord.toLowerCase())}, in any league. Prices for the weekend come on Tuesday and Friday afternoons (UK time).</div>`;
+  } else if (q.high) {
     const list = inWindow.filter(isHigh);
     const open = DESK.byPayout(list.filter((m) => phase(m) === "upcoming"), payOf);
     const rest = list.filter((m) => phase(m) !== "upcoming");
@@ -1483,10 +1518,19 @@ function quickView(every, d, w, q) {
         <div class="matches">${list.map((m) => matchRow(m, d, ctx)).join("")}</div></div>`).join("")}</div>`
       : `<div class="empty">No matches ${esc(dayWord.toLowerCase())}, in any league.</div>`;
   }
-  const note = `<p class="mini quicknote">Every league, whatever the picker holds. ${q.high
+  const note = `<p class="mini quicknote">Every league, whatever the picker holds. ${q.dog ? esc(DESK.upsetNote(rec)) : ""} ${q.high
     ? "High confidence: the model's two surest bands, Strong and Solid; each card shows its band's record. A bigger payout means the market rates the pick less likely: it is not a better bet by itself, and the market is hard to beat."
     : ""} <button type="button" class="qclear" data-qclear>Back to the leagues</button></p>`;
   return { bar, html: note + html, shown };
+}
+// An upset: the home or away side (never the draw) the market pays well on
+// and our chance gives a decent shot; of two, the bigger payout.
+function dogOf(m, rec) {
+  const rule = DESK.upsetRule(rec);
+  const sides = [["H", m.p_h, (m.market || {}).p_h], ["A", m.p_a, (m.market || {}).p_a]]
+    .map(([side, chance, market]) => ({ m, side, chance, market: market ?? null, dec: priceOf(m, side, "best") ?? priceOf(m, side, "avg") ?? null }))
+    .filter((x) => DESK.isUpset(x.dec, x.chance, rule));
+  return sides.sort((a, b) => b.dec - a.dec)[0] || null;
 }
 document.addEventListener("click", (e) => {
   if (DESK.quickClick(e, QKEY) && VIEWS.matches) VIEWS.matches();
