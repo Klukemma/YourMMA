@@ -4468,6 +4468,12 @@ if _method_estimator['missing']:
     print(f"   [method legs] {_method_estimator['missing']}")
 # END OF THE METHOD LEGS
 
+# D1-12: the split under the finish bar - KO or submission, if it ends early
+# - is the estimator's when the legs were estimated (its registered test beat
+# the model's split on 2021-2024 finishes), else the model's, labelled so.
+for _card_fight in _app_card['fights']:
+    _card_fight['finish_split'] = _app_export.finish_split_payload(_card_fight)
+
 # D1-13: what the app shows beside each logged pick (the method and finish
 # chances, the prop legs' estimates, the round chart), on the pick's row -
 # under the same before-the-bell gate as the picks.
