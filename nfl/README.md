@@ -166,6 +166,13 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **A 50% range beside each yards number (B1-12)** (`nfl/engine/experiments/band_test.py`,
+  registered and run once on 2026-12-23). The range half of past games like his fell in, to be
+  shown only where it was measured to hold half the games in every group of 300 or more. None of
+  receiving, rushing or passing passed (overall 48-52%, but quarterbacks' small rushing numbers
+  held 39-41% and receivers projected 5-10 yards 57%), so no range is shown. The plan warned the
+  rule fails a perfect range by chance 74-97% of the time; some of these misses are larger than
+  that noise.
 - **Where a player was drafted (B1-16)** (`nfl/engine/experiments/draft_prior_test.py`, registered
   and run once on 2026-12-23; one test). The draft pick and years since the draft, in full at a
   player's first game and fading as he plays. It passed and shipped into the touchdown chance:

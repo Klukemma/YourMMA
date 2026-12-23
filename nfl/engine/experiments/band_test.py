@@ -66,6 +66,25 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in band_test_plan.sha256 and main() refuses to run
 if it moves.
 
+  * Registered 0f1a38c, 2026-12-23 (sha256 dafef6ed80bc...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (band_test.json). NO STAT PASSES; no range
+    is shown.
+      receiving  inside 49.8% (2017-19) and 51.5% (2020-25) overall, but 5
+                 cells outside 47-53%, all 2020-25 and all too wide: WR 5-10
+                 yards 56.5% (1,332 rows), WR 0-5 54.7%, TE 30-45 53.8%,
+                 TE 5-10 53.3%, RB 0-5 53.1%.
+      rushing    48.3% and 48.7% overall; 7 cells out, the largest the
+                 quarterbacks projected 0-5 yards (40.9% and 38.7%, 778 and
+                 1,538 rows) and RB 60+ in 2017-19 (44.5%).
+      passing    48.1% and 49.4%; 1 cell out (225-250 in 2017-19, 45.6%,
+                 478 rows).
+  * Some failures are larger than the noise the plan warned of (QB rushing
+    0-5, WR receiving 5-10 on over 1,300 rows): the zero-yard games and the
+    small-projection cells are not well described by a root-scale residual.
+    The record ships; the app shows no range. A version with its own
+    handling of the 0-yard games would be a new test.
+
     python nfl/engine/experiments/band_test.py [--dry-run | --register]
 """
 
