@@ -185,6 +185,20 @@ python -m pytest engine/tests/ -q
 23 tests covering resolution, refusals, ranking, aliases and search. They run
 against the real fighter list from the CSV, not a fixture.
 
+### New pre-registered tests (G1-01)
+
+A test registered from 2026-12-23 on, in any sport, is written on
+`shared/prereg_v1.py`: its plan stays in its module docstring, and the
+helper pins the plan with the helper's own sha256, fingerprints each input
+(read from git at the registration commit when a workflow rewrites it),
+refuses a moved plan, a moved input, a changed helper, a second run and, for
+a forward test, a run before its end date, and writes the verdict in one
+layout. Tests finished before it keep their own guards and are never moved
+onto it; a change to the helper is a new file (`prereg_v2.py`). The helper's
+docstring also holds the rule for secondary gates (G1-04: no gate on a parlay
+profit figure; each gate states its null failure rate, 20% at most) and the
+placebo and canary arms for feature tests (G1-19).
+
 ## Data pipeline
 
 `sync_kaggle.py` pulls [the upstream dataset](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025)
