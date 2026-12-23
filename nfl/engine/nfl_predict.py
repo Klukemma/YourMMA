@@ -75,6 +75,7 @@ import nfl_odds as no
 import nfl_players as nplayers
 import nfl_injury_tag as ninj
 import nfl_props as nprops
+import nfl_returning as nret
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
 import nfl_td as ntd
@@ -684,9 +685,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     td_live = ntd.fit_live(season, games=games, built=td_built)
     td_ships = ntd.shipped_groups(td_report)
     props_built = nprops.build_with_state(games, nprops.load_lines(), listed=td_built[1]["listed"],
-                                          injuries=injuries)
-    props_report = nprops.report(props_built[0], nprops.walk_forward(props_built[0]))
-    props_live = nprops.fit_live(season, games=games, built=props_built)
+                                          injuries=injuries, last=td_built[1]["last_table"])
+    props_preds = nprops.walk_forward(props_built[0])
+    props_report = nprops.report(props_built[0], props_preds)
+    props_live = nprops.fit_live(season, games=games, built=props_built, preds=props_preds)
     news = nnews.load(news_path)
     if sync:   # the feeds are read where the internet is open - the runner
         nnews.refresh(news, log=log, now=clock)
@@ -753,7 +755,11 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                 proj, game[f"{side}_leaders"] = yardage(props_live, players, row, side, game, market,
                                                         full_injuries[side], out_now, season, week,
                                                         td_live=td_live,
-                                                        tags=ninj.tags_for(injuries, season, week, row[side]))
+                                                        tags=ninj.tags_for(injuries, season, week, row[side]),
+                                                        returning=nret.returned(ntd.listed_for(
+                                                            td_live, row["game_id"], row[side],
+                                                            nret.ids_for(injuries, games, row["game_id"],
+                                                                         row[side]))))
                 for p in game[f"{side}_players"]["offense"] + game[f"{side}_td"]:
                     if p.get("gsis_id") in proj:
                         p["proj"] = proj[p["gsis_id"]]
@@ -1079,14 +1085,16 @@ def _bettable(players, row, side, season, week):
     return list(zip(rows["gsis_id"], rows["full_name"], rows["position"]))
 
 
-def yardage(live, players, row, side, game, market, injuries, off, season, week, td_live=None, tags=None):
+def yardage(live, players, row, side, game, market, injuries, off, season, week, td_live=None, tags=None,
+            returning=None):
     """Every likely player's projected (median) yards for a game still to
     come, if he plays: {gsis: {pass_yds, rush_yds, rec_yds}}, and the
     team's projected leaders - passer, rusher, receiver. Who else is out is
     read through `td_live`'s state (nfl_td.listed_for()); None reads no
     one out. `tags`: each player's own injury tag on the game's report
     (nfl_injury_tag.tags_for(), read by the rushing model); None reads no
-    one listed."""
+    one listed. `returning`: the game's returning teammates
+    (nfl_returning.returned(), read by the rushing model); None, no one."""
     home = side == "home"
     implied_for, implied_against = _implied(game, market, home)
     status, exclude, roster = _who_plays(players, row, side, injuries, off, season, week)
@@ -1097,7 +1105,7 @@ def yardage(live, players, row, side, game, market, injuries, off, season, week,
                                starter_name=named,
                                listed=None if td_live is None else ntd.listed_for(
                                    td_live, row["game_id"], row[side], listed_out(injuries)),
-                               tags=tags)
+                               tags=tags, returning=returning)
     by_id = {p["gsis_id"]: {k: p[k] for k in ("pass_yds", "rush_yds", "rec_yds")} for p in proj}
     leaders = {}
     for key, word in (("pass_yds", "passing"), ("rush_yds", "rushing"), ("rec_yds", "receiving")):

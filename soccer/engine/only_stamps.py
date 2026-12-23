@@ -38,7 +38,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PAYLOADS = ("soccer/app/data/matches.json", "soccer/app/data/tables.json", "soccer/app/data/performance.json")
 PAGE = "soccer/app/yoursoccer.html"
-STAMPED = PAYLOADS + ("soccer/data/feed.json", "soccer/data/prediction_history.json")
+STAMPED = PAYLOADS + ("soccer/data/feed.json", "soccer/data/prediction_history.json",
+                      # soccer_comps_live's log of the European cups and ESPN's other leagues
+                      "soccer/data/comps_log.json")
 # The keys that only say when: the payloads' build time, the feeds' answer
 # times, a pick's last re-log, matches.json's feed and sync times and a
 # download problem's time. Never a kickoff, a price's first-seen time, a

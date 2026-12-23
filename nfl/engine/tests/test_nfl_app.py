@@ -1438,3 +1438,19 @@ def test_stars_work_with_phone_storage_blocked(tmp_path):
     # Only a pick, a scorer and a ticket can be starred: no spread or total star.
     js = (APP / "app.js").read_text()
     assert set(re.findall(r"starBtn\(`(\w+):", js)) == {"pick", "td", "tkt"}
+
+
+@needs_node
+def test_a_final_card_grades_ours_the_market_and_the_model_and_shows_our_score_beside_the_final(tmp_path):
+    g = _ticket_game("2026_07_LV_KC", kickoff="2020-10-25T17:00:00Z", status="final", score={"home": 17, "away": 24},
+                     model_prob=0.45, market_prob=0.78, model_spread=7.0, model_total=45.0)
+    html = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [g]})["week"]
+    closed = html.split("</summary>", 1)[0]
+    assert '<span class="k">Picks</span>' in closed and "ours <b>KC</b>" in closed and "market <b>KC</b>" in closed
+    assert "model alone <b>LV</b>" in closed
+    assert '<span class="k">Score</span>' in closed and "final 24–17" in closed and "ours LV 19–26 KC" in closed
+    assert "off by 4.0 on the total, 14.0 on the margin" in closed
+    # A game still to play has neither row.
+    up = _ticket_game("2026_07_NYJ_BUF", home="BUF", away="NYJ", kickoff="2099-10-25T20:25:00Z")
+    html2 = _render(tmp_path, {"season": 2026, "week": 7, "label": "Week 7", "games": [up]})["week"]
+    assert '<span class="k">Picks</span>' not in html2 and '<span class="k">Score</span>' not in html2

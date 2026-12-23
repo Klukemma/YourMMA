@@ -911,6 +911,22 @@ function finishSplit(f) {
     ? { share: mp["KO/TKO"] / (mp["KO/TKO"] + mp.Submission), label: "the model's own split" } : null;
 }
 
+// D1-11: the round chart built from the finish bar, so the two agree - the
+// rounds sum to the bar's finish chance and the last bar is the distance.
+// Empty when the engine wrote none (an older card, or no finish student);
+// the simulation panel then keeps its own chart.
+function roundChartHtml(f) {
+  const c = f && f.round_chart;
+  if (!c || !Array.isArray(c.by_round) || !c.by_round.length || c.distance == null) return "";
+  const bars = [...c.by_round.map((v, i) => [v, `R${i + 1}`]), [c.distance, "Dist"]];
+  const peak = Math.max(...bars.map(([v]) => v || 0), 0.0001);
+  const words = bars.map(([v, k]) => `${k === "Dist" ? "distance" : k} ${pct(v)}`).join(" · ");
+  return `<div class="eyebrow" style="margin-top:4px">Finish by round${c.source ? ` · ${esc(c.source)}` : ""}</div>
+    <div class="rounds" role="img" aria-label="${esc(words)}">${bars.map(([v, k]) =>
+      `<div><b style="height:${Math.max(3, ((v || 0) / peak) * 36)}px"></b><span>${k}</span></div>`).join("")}</div>
+    <div class="mini">${esc(words)}</div>`;
+}
+
 function boutRow(f, i) {
   const p = f.win_prob;
   const news = Array.isArray(f.intel) ? f.intel : [];
@@ -1002,6 +1018,7 @@ function boutRow(f, i) {
         ? `<div class="mini">Calibrated from ${pct(f.p_finish_raw)}: the model
              ranks fights well and prices them high, and this is the
              correction measured on fights it had not seen.</div>` : ""}
+      ${roundChartHtml(f)}
     </div>`;
 
   // Where the pick comes from: the model alone, the market, and the blend
@@ -1054,7 +1071,7 @@ function boutRow(f, i) {
           <div class="mini">KO ${pct(ko)} · Submission ${pct(sb)} · Decision ${pct(dc)} · Draw ${pct(sim.draw, 1)} · lasts ${clock(sim.mean_seconds)} on average</div>
           <div class="mini">Simulated winner: ${esc(surname(f.red))} ${pct(sim.red_win, 1)} · ${esc(surname(f.blue))} ${pct(sim.blue_win, 1)}${disagrees ? " - <b>not the pick</b>" : ""}</div>
           ${disagrees && CARD ? fold(CARD.caveats.simulation) : ""}
-          ${rounds ? `<div class="eyebrow" style="margin-top:4px">Finish by round</div>
+          ${rounds && !f.round_chart ? `<div class="eyebrow" style="margin-top:4px">Finish by round</div>
             <div class="rounds">${rounds}</div>` : ""}
           ${assumed}
         </div>

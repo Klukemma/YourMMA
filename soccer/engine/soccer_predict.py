@@ -390,6 +390,69 @@ def same_day_guard(log):
             "by_week": [weeks[k] for k in sorted(weeks)]}
 
 
+# E1-16: the live log loss, by how the pick was made and by league group.
+LIVE_BASES = {"recalibrated": "pick_recalibrated", "raw": "market", "model": "model"}   # basis -> backtest key
+LIVE_MIN = 100                       # fewer settled picks in a cell: "too few yet (n)"
+
+
+def live_log_loss(log):
+    """E1-16: the log loss of the chances each settled pick was logged with
+    (home, draw, away; its basis says whose: the recalibrated market, the
+    raw market or the model alone), for each basis x league group. Beside
+    each, the backtest's figure for the same cell: each league's confirmation
+    period in soccer_leagues.SHIPPED (pick_recalibrated, market or model),
+    weighted as the cell's live picks are spread over the leagues, with those
+    leagues' backtest matches. +-2 standard errors from the cell's own picks.
+    A provisional grade counts, as in the record; void picks do not; picks
+    of the procedure before (no basis) are counted apart."""
+    cells, before = {}, 0
+    for p in log["picks"].values():
+        res = (p.get("final") or {}).get("result")
+        if p.get("void") or res not in ("H", "D", "A") or p.get("correct") is None:
+            continue
+        b = p.get("basis")
+        if b not in LIVE_BASES:
+            before += 1
+            continue
+        lg = p.get("league")
+        g = p.get("group") or (slg.group_of(lg) if lg in sd.ALL_LEAGUES else None)
+        q = p.get(f"p_{res.lower()}")
+        if g is None or q is None:
+            continue
+        c = cells.setdefault((b, g), {"losses": [], "leagues": {}, "provisional": 0})
+        c["losses"].append(-np.log(max(float(q), 1e-15)))
+        c["leagues"][lg] = c["leagues"].get(lg, 0) + 1
+        c["provisional"] += int(bool(p["final"].get("provisional")))
+    out = []
+    for (b, g), c in sorted(cells.items(), key=lambda kv: (list(LIVE_BASES).index(kv[0][0]), kv[0][1])):
+        x = np.asarray(c["losses"])
+        n = len(x)
+        se = float(x.std(ddof=1) / np.sqrt(n)) if n > 1 else None
+        w = bt_n = closing = 0
+        acc = 0.0
+        periods = set()
+        for lg, k in c["leagues"].items():
+            m = ((slg.SHIPPED.get(lg) or {}).get("measured") or {})
+            conf = m.get("confirm") or {}
+            v = conf.get(LIVE_BASES[b])
+            if v is None:
+                continue
+            acc += k * v
+            w += k
+            bt_n += conf.get("matches") or 0
+            closing += k if m.get("price") == "closing" else 0
+            if conf.get("seasons"):
+                periods.add(f"{conf['seasons'][0]}-{conf['seasons'][1]}")
+        mean = float(x.mean())
+        out.append({"basis": b, "group": g, "n": n, "provisional": c["provisional"],
+                    "log_loss": mean, "se": se,
+                    "lo": None if se is None else mean - 2 * se, "hi": None if se is None else mean + 2 * se,
+                    "backtest": acc / w if w else None, "backtest_matches": bt_n, "backtest_picks": w,
+                    "backtest_periods": sorted(periods), "closing_picks": closing,
+                    "leagues": dict(sorted(c["leagues"].items()))})
+    return {"min": LIVE_MIN, "cells": out, "no_basis": before}
+
+
 def live_record(log):
     """The live record (soccer_log.record), pooled as the app has always read
     it, and per league, per group and per basis of the pick - a league's
@@ -420,6 +483,7 @@ def live_record(log):
         w["provisional"] += int(bool(p["final"].get("provisional")))
     rec["by_week"] = [weeks[k] for k in sorted(weeks)]
     rec["same_day_close"] = same_day_guard(log)          # E1-02's weekly count and guard
+    rec["log_loss_grid"] = live_log_loss(log)            # E1-16
     return rec
 
 
@@ -1140,11 +1204,25 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
             "data_problems": problems, "pick": blended, "preds": preds}
 
 
+def comps(sync=True, out_dir=sx.APP_DATA, log=print):
+    """The European cups and ESPN's other leagues (soccer_comps_live), added
+    to the files run() wrote: their results brought up to date from ESPN
+    (sync), rated, logged and graded. A failure leaves run()'s files as they
+    are, said in the log - never fails the run."""
+    try:
+        import soccer_comps_live
+        log("5. the European cups and ESPN's other leagues")
+        soccer_comps_live.add(out_dir, now_utc(), refresh_first=sync, log=log)
+    except Exception as err:                       # noqa: BLE001 - run()'s files stand
+        log(f"   comps: not added ({err.__class__.__name__}: {str(err)[:200]}); the app shows run()'s leagues")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-sync", action="store_true")
     a = ap.parse_args(argv)
     run(sync=not a.no_sync)
+    comps(sync=not a.no_sync)
     import soccer_standalone
     soccer_standalone.build()
 

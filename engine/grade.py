@@ -236,6 +236,7 @@ def attach_shown(history, event_date, fights):
                                           'missing_reason')} for leg in f.get('method_legs') or []]
         row['shown'] = {'method_probs': _method_probs(f.get('method_probs')), 'p_finish': f.get('p_finish'),
                         'method_legs': legs or None, 'finish_split': f.get('finish_split'),
+                        'round_chart': f.get('round_chart'),
                         'finish_by_round': (f.get('simulation') or {}).get('finish_by_round')}
         n += 1
     return n

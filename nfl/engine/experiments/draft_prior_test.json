@@ -1,0 +1,198 @@
+{
+ "generated": "2026-12-23T11:11:01Z",
+ "cut": "2026-12-23 00:00:00+00:00",
+ "z": 1.96,
+ "features": [
+  "dp_pick",
+  "dp_years",
+  "dp_fade"
+ ],
+ "checks": {
+  "td_baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  }
+ },
+ "D": {
+  "pooled": {
+   "rows": 84728,
+   "games": 3519,
+   "diff": -0.0009942891823119815,
+   "se": 0.00016202321277864644,
+   "se_game": 0.00016417177813466094
+  },
+  "parts": {
+   "2014-2019": {
+    "rows": 38036,
+    "games": 1602,
+    "diff": -0.0009308673445893741,
+    "se": 0.00021880354646927836,
+    "se_game": 0.00021601095130043633
+   },
+   "2020-2025": {
+    "rows": 41225,
+    "games": 1693,
+    "diff": -0.0009976850769359419,
+    "se": 0.00024766176604433337,
+    "se_game": 0.0002552129591159717
+   },
+   "2026": {
+    "rows": 5467,
+    "games": 224,
+    "diff": -0.0014099316304086245,
+    "se": 0.0007073748002632672,
+    "se_game": 0.0007175395895830299
+   }
+  },
+  "rule": {
+   "pooled_upper": -0.000672512497168046,
+   "a": true,
+   "b": true,
+   "pass": true
+  },
+  "by_season": {
+   "2014": -0.0008353777966756596,
+   "2015": -0.0005188026107014439,
+   "2016": -0.0012642849291893401,
+   "2017": -0.0014128890274322436,
+   "2018": -0.00030302060348421554,
+   "2019": -0.0012504004377250173,
+   "2020": -0.002113799261042176,
+   "2021": -0.0006910524578903404,
+   "2022": -0.0020091713519416097,
+   "2023": -0.0001072452135079721,
+   "2024": -0.001030900063794874,
+   "2025": -0.00010776795111220387,
+   "2026": -0.0014099316304086245
+  },
+  "by_position": {
+   "QB": {
+    "rows": 8575,
+    "games": 3519,
+    "diff": -0.0015522168795890176,
+    "se": 0.0007293652435479428,
+    "se_game": 0.0007239595677398208
+   },
+   "RB": {
+    "rows": 18806,
+    "games": 3519,
+    "diff": -0.0017728595537040053,
+    "se": 0.0003909662844520197,
+    "se_game": 0.0003829971479096981
+   },
+   "FB": {
+    "rows": 3316,
+    "games": 2440,
+    "diff": -4.046779171430692e-05,
+    "se": 0.00041440375193268824,
+    "se_game": 0.00041617388935356935
+   },
+   "WR": {
+    "rows": 33547,
+    "games": 3519,
+    "diff": -0.0010099669168960592,
+    "se": 0.00024691014428972186,
+    "se_game": 0.00025339767738085853
+   },
+   "TE": {
+    "rows": 20484,
+    "games": 3519,
+    "diff": -0.00017466930145769818,
+    "se": 0.0002429171442252454,
+    "se_game": 0.0002432940404316771
+   }
+  },
+  "debut": {
+   "rows": 1577,
+   "games": 955,
+   "diff": -0.03194651623350939,
+   "se": 0.006394599791123526,
+   "se_game": 0.006491504005354684
+  },
+  "games_1_8": {
+   "rows": 81652,
+   "games": 3519,
+   "diff": -0.00043618329169922563,
+   "se": 0.00010944443063733409,
+   "se_game": 0.00010764197217267524
+  },
+  "games_9_32": {
+   "rows": 0,
+   "diff": null
+  },
+  "log_loss": {
+   "base": 0.3974198470756319,
+   "candidate": 0.39642555789331996
+  },
+  "top3": {
+   "base": {
+    "team_games": 7038,
+    "hit_rate": 0.3455053518992138,
+    "mean_prob": 0.3313192351679136,
+    "any_hit_rate": 0.7310315430520035
+   },
+   "candidate": {
+    "team_games": 7038,
+    "hit_rate": 0.3449843705598181,
+    "mean_prob": 0.33366329201657596,
+    "any_hit_rate": 0.7320261437908496
+   }
+  },
+  "scored": true,
+  "no_history": {
+   "2014-2019": {
+    "rows": 761,
+    "observed": 0.07621550591327202,
+    "shipped": {
+     "predicted": 0.03417520379459709,
+     "ratio": 0.448402242891179,
+     "log_loss": 0.2928345610110451
+    },
+    "draft": {
+     "predicted": 0.06943700793838685,
+     "ratio": 0.911061431743317,
+     "log_loss": 0.2680387673097644
+    },
+    "base_log_loss": 0.3026854778075231
+   },
+   "2020-2025": {
+    "rows": 716,
+    "observed": 0.07960893854748603,
+    "shipped": {
+     "predicted": 0.02995505387998125,
+     "ratio": 0.3762775189134487,
+     "log_loss": 0.31040166135605074
+    },
+    "draft": {
+     "predicted": 0.07069125454918711,
+     "ratio": 0.8879813729336485,
+     "log_loss": 0.2720821371827046
+    },
+    "base_log_loss": 0.3148229514525004
+   },
+   "shipped_would_show": false,
+   "draft_would_show": true
+  }
+ },
+ "verdict": {
+  "ship": [
+   "D"
+  ],
+  "not_scored": []
+ },
+ "seconds": 19.5,
+ "plan_sha256": "d3c6dc3e8573f09c3aff91d01983ffeb1be19f64efcda45cdd4ea5c3765ba8c8",
+ "plan_registered_at": "2026-12-23T11:10:50Z",
+ "inputs": {
+  "games": "f2d1ba836e6da1db3a0ddef3b6b961a318d81413881102e699030e30fd2bf1e5",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "415f0981330c9e16b6d09a20c46502b5c2a6d7a61ba5197c5bebe6ed758f8466",
+  "injuries": "902e78fc0148460c6615e109c50eddae9ed58ef29059e58b6e22056e1e874582",
+  "draft": "c91bb819221744c4ef37723e1a0c55dc3800de3fba4c29783331a614674c64dc",
+  "approach": "41cef71d215b861dc5c8e5c2230ecc049b40e341a3d816f723d62229252297d8",
+  "approach_players": "256a6f0894a1797fe30255de8383e4ef445ac1231c1d0e4ecb87d9c27bcdc136",
+  "props_design": "aa9588c250e414f7a44c931b7d6dc5c0823ddd49fd7a57668ef3014d5eb38544"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file computed any\nlog loss of a model that reads these features.\n\n  The question. A player with no NFL games reads all-zero usage\n  (nfl_td._debut), so the model knows nothing of a first-round receiver\n  against an undrafted one. The \"no history\" group is the worst-calibrated\n  group in the report. Where a player was drafted is known before his\n  first game. Does it help, fading as he builds a record?\n\n  What was seen before. Nothing measured here; the report's \"no history\"\n  calibration (said about 3%, scored about 8%) is the motivation. Nothing\n  below was tuned.\n\n  The draft record. nfl_data.load_draft() (nflverse players.csv, kept by\n  sync-props-data): draft_year and draft_pick (the overall pick) by gsis\n  id; rookie_season where there is no draft year. Draft facts are fixed on\n  draft day, before any game they are read for. years_of_experience is\n  read as of the download and is NOT used.\n\n  The features, for a row of season S, with g his NFL games before the\n  game (nfl_td's `games`) and fade = 1 / (1 + log(1 + g)):\n    dp_pick   log(overall pick) x fade; undrafted, or no record: log(260)\n    dp_years  min(S - entry, 10) x fade, with entry his draft year, else\n              his rookie season, else S (no record)\n    dp_fade   fade\n  So a debut (g = 0) reads the draft in full, and by 20 games it counts a\n  quarter as much.\n\n  The candidate, a family of one (props_design.py, the vacated design),\n  against the shipped model refitted (it must equal nfl_td's walk-forward\n  on every row to 1e-6, or nothing is scored):\n    D  touchdowns  nfl_td.FEATURES + dp_pick, dp_years, dp_fade\n  (on top of what is shipped: nfl_td.FEATURES includes B1-09's last-game\n  columns.)\n\n  The rows. Every nfl_td row, seasons 2014-2026, labelled, kickoff before\n  2026-12-23T00:00Z. The input files and props_design.py are hashed into\n  draft_prior_test_plan.sha256 at registration and main() refuses to run if\n  any has moved.\n\n  The rule: the candidate passes only if BOTH\n    (a) pooled 2014-2026: mean + z x SE(game) < 0, z = 1.9600 (one test);\n    (b) the mean is <= 0 in each of 2014-2019, 2020-2025 and 2026 alone.\n  If it passes it ships into nfl_td in a separate change that reproduces\n  these features on the same rows. This test changes nothing live.\n\n  The no-history chance in the app. It stays blank unless, after the model\n  ships, nfl_td.by_usage's own rule (shipped_groups(): the group's mean\n  chance within 20% of its scoring rate and its log loss under the position\n  base rate, in 2014-2019 and in 2020-2025, on at least 200 rows each)\n  passes for \"no history\"; and even then it is shown only on the basis the\n  bet is settled on (the chance he takes an offensive snap if active, times\n  the model's chance given a snap), which needs its own measured snap\n  chance first. This test reports the group's calibration with and without\n  the draft columns; it does not show anything.\n\n  Secondary, reported and never a reason to ship: each season, by\n  position; the rows with g = 0, g in 1-8 and g in 9-32; the \"no history\"\n  group's calibration in 2014-2019 and 2020-2025; each team-game's top\n  three.\n\n  Smallest detectable effect (G1-03: from --dry-run, props_design's\n  predictors, which read no judged outcome; 80% power at z = 1.9600):\n    D  0.00037 log loss (predicted SE 0.00013, 84728 rows in 3519\n       games); the typical past effect of this kind is 0.00031:\n       underpowered, a fail is not evidence of no effect.\n    Only 1,577 rows of 2014-2026 are debuts (g = 0): the pooled test is\n    over every row, as the approver asked, and is underpowered for an\n    effect confined to new players.\n\n  One run. The result file is never overwritten.\n\n"
+}

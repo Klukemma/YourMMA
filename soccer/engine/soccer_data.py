@@ -770,6 +770,12 @@ def frame(rows, columns=COLUMNS, blanked=None):
     for c in INTEGER:
         df[c] = whole(df[c], c, blanked)
     df["kickoff"] = pd.to_datetime(df["kickoff"])
+    # A price or number column a file does not have at all (E1-19's hxg in a
+    # season before 2026-27) is all None: read as missing numbers, as the
+    # loader reads it back from the snapshot (NaN, not None).
+    for c in df.columns:
+        if c in SOURCES and c not in INTEGER and c not in TEXT and df[c].dtype == object and df[c].isna().all():
+            df[c] = df[c].astype(float)
     return df
 
 

@@ -52,6 +52,22 @@ def redact(text, key):
         urllib.parse.quote(key), "<redacted>")
 
 
+def keep_market(body, root=None):
+    """Append one event's market answer to the odds ledger; never raises."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shared"))
+    try:
+        import odds_history as oh
+        import odds_cache
+        stamp = oh._stamp(None)
+        return oh.append(root or odds_cache.HISTORY, stamp[:4], "markets", oh.LINE_FIELDS,
+                         oh.line_rows([body], stamp), stamp)
+    except Exception as err:                       # noqa: BLE001
+        print(f"  [odds] market answer not kept: {str(err)[:160]}")
+        return 0
+
+
 def call(path, params, key):
     url = f"{BASE}{path}?" + urllib.parse.urlencode({**params, "apiKey": key})
     try:
@@ -95,6 +111,9 @@ def main():
             {"regions": "us", "markets": market, "oddsFormat": "american"},
             key)
         if status == 200 and isinstance(body, dict):
+            # Every paid answer is kept (F1-04): this market's prices, one
+            # row per book and side, in the day's "markets" file.
+            keep_market(body)
             books = body.get("bookmakers") or []
             names = sorted({m["key"] for b in books for m in b.get("markets", [])})
             if names:
