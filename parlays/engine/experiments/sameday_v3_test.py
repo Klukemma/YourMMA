@@ -81,6 +81,26 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in sameday_v3_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  Run once, 2026-12-23 (plan sha256 abc3e5481a71, registered at the
+  commit "Register C1-17"). Result in sameday_v3_test.json. VERDICT: FAIL -
+  coverage in LAST3. v3 does not ship: sameday.py keeps SKIP_AT = None and
+  nothing live builds it.
+    SKIP_AT from FIRST: -0.1608 (the 20% costliest of 1,901 v3 days).
+    FIRST  gain +3.2 points (v2 -14.9% by the prices, v3 kept -11.6%),
+           coverage 80.0% (1,521 of 1,901 days): both met.
+    LAST3  gain +4.3 points (v2 -16.4%, v3 kept -12.1%), coverage 68.3%
+           (539 of 789 days): under 70% - the last three years' tickets
+           were costlier, so the FIRST line skipped a third of them.
+    Guard  +0.9 points realised (v3 less v2, 2,060 paired days, SE 3.3;
+           90% lower bound -4.6, above -8): met.
+  Reported, never gating: v3 kept 2.5 legs a ticket against v2's 3.0 and
+  was v2's ticket on about a quarter of the days; realised, v2 -2.4% and
+  v3 -3.1% in FIRST, v2 -9.2% and v3 -6.8% in LAST3, every interval
+  spanning zero. The margin gain is real on the prices on file; the rule
+  failed only its coverage bar, which was fixed before the run and is not
+  moved after it. A new version with another skip share would be a new
+  plan, judged on days it has not seen.
+
     python parlays/engine/experiments/sameday_v3_test.py --dry-run    counts and the guard's power (no return)
     python parlays/engine/experiments/sameday_v3_test.py --register   hash the plan and inputs (once)
     python parlays/engine/experiments/sameday_v3_test.py              the test, once
