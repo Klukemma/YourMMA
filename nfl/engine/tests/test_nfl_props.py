@@ -11,6 +11,7 @@ import pytest
 
 import nfl_data as nd
 import nfl_injury_tag as nit
+import nfl_returning as nret
 import nfl_features as nf
 import nfl_props as npp
 import nfl_td as nt
@@ -278,7 +279,9 @@ def test_live_reads_what_the_backtest_read(props_built, hidden):
             got = npp.project_team(live, team, npp.implied_points(game.total_line, game.spread_line, home),
                                    npp.implied_points(game.total_line, game.spread_line, not home), home,
                                    roster=rows["gsis_id"], playoff=game.game_type != "REG", min_usage=0.0,
-                                   listed=listed, tags=nit.tags_for(injuries, SEASON, WEEK, team))
+                                   listed=listed, tags=nit.tags_for(injuries, SEASON, WEEK, team),
+                                   returning=nret.returned(nt.listed_for(
+                                       td_live, game.game_id, team, nret.ids_for(injuries, g, game.game_id, team))))
             tagged += sum(1 for c in got if any(tags_all.get(c["gsis_id"], [0])))
             for c in got:
                 if c["position"] != position[c["gsis_id"]]:   # a player relisted this week reads his new position

@@ -109,6 +109,8 @@ Every game card also carries:
   logged before kickoff and graded. Rushing also reads the player's own line on the injury
   report - Questionable, Doubtful or Out, and whether he missed or was limited in his last
   practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
+  It also hands back the share a returning teammate's stand-ins took while he was out
+  (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 
@@ -157,6 +159,11 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **Last-game snap signals (B1-09)** (`nfl/engine/experiments/last_game_test.py`, registered and
+  run once on 2026-12-23; family of three). The player's last game read on its own: his snap share,
+  whether it was under half his usual share (an injury exit or a benching), and how far his
+  carry and target shares moved. All three passed and shipped: touchdown log loss -0.00027,
+  rushing -0.071 yards, receiving -0.045 yards, better in 2014-2019, 2020-2025 and 2026 each.
 - **Returning teammates (B1-06)** (`nfl/engine/experiments/returning_test.py`, registered and run
   once on 2026-12-23; family of three). When a starter comes back, the share his teammates took
   while he was out is handed back. It passed for rushing yards (-0.025 yards, every period
@@ -192,6 +199,15 @@ kickoff, with the finals and how each call went. `engine/nfl_archive.py` keeps t
 backfilled from git history with `python engine/nfl_archive.py --backfill`), and each run
 fills in late finals. A past card leaves out the team records and the history sheet, which
 run to today. A week with no archive shows the pick-log summary and says why.
+
+Ours beside the market. A finished game's card grades three picks on the final - ours, the
+market's favourite (its no-vig chance logged before kickoff) and the model alone - and shows
+our predicted score beside the final with how far off it was. Each past week's header adds
+the market favourites' record, how often our pick was the market's side, who was right where
+the model alone and the market differed, and the average score miss; each team's record in
+the closed card adds the market favourite's beside our winner picks (`history.json`, from
+the pick log). Every paid odds answer is kept in `data/odds_history/` (F1-04,
+`shared/odds_history.py`), one file a day and kind.
 
 Cards are complete. The owner asked for every piece of information on the card, so two
 earlier slimming changes were reversed: the closed card shows each team's last-five dots

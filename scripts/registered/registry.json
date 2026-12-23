@@ -3757,6 +3757,78 @@
   },
   {
    "sport": "NFL",
+   "test": "last_game_test",
+   "arm": "T",
+   "kind": "NFL touchdown log loss",
+   "n": 84728,
+   "effect": -0.00026590147752351913,
+   "lo": -0.0004820109095345379,
+   "hi": -4.979204551250037e-05,
+   "alpha": 0.01666574879122673,
+   "se": 9.027127485840382e-05,
+   "mde": 0.0002920836537135482,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "T",
+     "R",
+     "C"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "last_game_test",
+   "arm": "R",
+   "kind": "NFL rushing yards MAE",
+   "n": 25390,
+   "effect": -0.07102395348441072,
+   "lo": -0.09915850594060617,
+   "hi": -0.04288940102821527,
+   "alpha": 0.01666574879122673,
+   "se": 0.011752110466247054,
+   "mde": 0.038025378163883454,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "T",
+     "R",
+     "C"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "last_game_test",
+   "arm": "C",
+   "kind": "NFL receiving yards MAE",
+   "n": 53463,
+   "effect": -0.04474650621524804,
+   "lo": -0.05919405023744931,
+   "hi": -0.030298962193046772,
+   "alpha": 0.01666574879122673,
+   "se": 0.006034897252381481,
+   "mde": 0.01952664169223636,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "T",
+     "R",
+     "C"
+    ],
+    "not_scored": []
+   },
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
    "test": "wind_pass_yards_test",
    "arm": "wind, 2016-2025",
    "kind": "NFL passing yards MAE",
@@ -3806,14 +3878,18 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL receiving yards MAE": {
-   "arms": 2,
-   "yardstick": null,
-   "reason": "fewer than 3 past effects of this kind"
+   "arms": 3,
+   "yardstick": 0.027494749744021565,
+   "not_cleared": 2,
+   "could_not_see_the_yardstick": 0,
+   "those": []
   },
   "NFL rushing yards MAE": {
-   "arms": 2,
-   "yardstick": null,
-   "reason": "fewer than 3 past effects of this kind"
+   "arms": 3,
+   "yardstick": 0.047859357566826605,
+   "not_cleared": 0,
+   "could_not_see_the_yardstick": 0,
+   "those": []
   },
   "NFL ticket hit rate": {
    "arms": 1,
@@ -3826,8 +3902,8 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL touchdown log loss": {
-   "arms": 6,
-   "yardstick": 0.0002971950118069193,
+   "arms": 7,
+   "yardstick": 0.00030766333469840377,
    "not_cleared": 3,
    "could_not_see_the_yardstick": 0,
    "those": []

@@ -157,6 +157,16 @@ was not shipped.) So:
 - **The model's own view** - the shots-based ratings, the best of the three - is shown beside
   every pick, labelled "Model alone", and drives the club ratings on the Tables tab. It is never
   blended into the pick. Where no price was posted it is all there is, and the app says so.
+- **Live log loss by how the pick was made (E1-16, since 2026-12-23).** The Record tab shows,
+  for each basis (recalibrated market, raw market, model alone) and league group, the log loss of
+  the chances each settled pick was logged with, +-2 standard errors from that cell's own picks,
+  beside the backtest's for the same leagues (each league's confirmation period in
+  `soccer_leagues.SHIPPED`, weighted as the cell's live picks are spread over its leagues; the
+  extra leagues' on closing prices). A cell with fewer than 100 settled picks shows "too few yet
+  (n)". Written by each run into `performance.json` (`track_record.log_loss_grid`,
+  `soccer_predict.live_log_loss`). No per-league alarm: about ten picks a week per league cannot
+  show a fault within a season. On 2026-12-23 it reproduced the independent count it was checked
+  against (model alone 393 settled picks at 1.040, against 392 at 1.039 a few days earlier).
 - **Goals:** the over/under 2.5 market with the cut removed. The model's own chance is shown
   beside it (log loss 0.6752 against the market's 0.6707 on 2016-2025).
 - **No match is labelled a bet.** Betting the model wherever it disagreed with the price, at the
@@ -257,6 +267,19 @@ the model's where it is), `score_source`, `band` and `band_basis`; both teams to
 over/under 2.5 (the side its chance favoured) and counted on the Record tab. That call, measured: right in
 55.6% of 2016-2025 matches against 53.7% for always "yes" (2006-2015: 53.7% against 51.0%). Picks logged
 before it carry none of these and say so.
+
+## A closing-price yardstick, checked on DEV (E1-11 stage 1)
+
+Every 1X2 candidate for the pick has died at 0.5 to 1.7 standard errors on results.
+`experiments/close_yardstick.py` (registered and run once on 2026-12-23, DEV only: the 22 European
+divisions, 2012-2015, 29,637 matches) asked whether Pinnacle's closing price, recalibrated as the
+pick is, is a less noisy yardstick. It **passed its rule**: 8 to 23 times less noisy than results on
+the two built candidates and four deliberate distortions of the pick, and right-signed on every
+distortion with far fewer matches. **But on the lo_d candidate it disagreed with results** (results:
+better; the yardstick: worse, well outside results' interval) - a candidate that moves away from the
+close is scored down by it. So it may only ever be a second criterion beside results, never the only
+one, and no pick changed. Pinnacle's close went stale in July 2025: a later use needs the average or
+the Betfair Exchange close (stored since 2026-12-23), checked again first.
 
 ## Point in time
 

@@ -1582,6 +1582,41 @@ function bandsCard(md, groups, w, league) {
       "Model's own": the model's own picks at the same edges - the rate a pick made by the model alone (no price yet) is shown with.</div>`);
 }
 
+// E1-16: the live log loss of each settled pick's chances, by how the pick
+// was made and by league group, beside the backtest's for the same leagues
+// (performance.json track_record.log_loss_grid). Every number is the file's;
+// a cell with fewer settled picks than the file's minimum shows no value.
+const LL_BASIS = { recalibrated: "Market, recalibrated", raw: "Market, cut removed", model: "Model alone (no price yet)" };
+function logLossCard(G, groups, w, league) {
+  if (!G || !Array.isArray(G.cells)) return "";
+  const cell = (c) => {
+    const live = c.n < G.min || c.se == null
+      ? `<td class="n" style="white-space:normal"><span class="mini">too few yet (${esc(c.n)})</span></td>`
+      : `<td class="n" style="white-space:normal">${num(c.log_loss, 3)}<span class="mini">±${num(2 * c.se, 3)}</span><span class="mini">${
+        esc(c.n.toLocaleString())} picks</span>${c.provisional ? `<span class="mini">${esc(c.provisional)} provisional</span>` : ""}</td>`;
+    const bt = c.backtest == null ? `<td class="n">—<span class="mini">not measured</span></td>`
+      : `<td class="n" style="white-space:normal">${num(c.backtest, 3)}<span class="mini">${esc((c.backtest_matches || 0).toLocaleString())} matches</span><span class="mini nowrap">${
+        esc((c.backtest_periods || []).join(", "))}</span>${c.closing_picks ? `<span class="mini">closing prices</span>` : ""}</td>`;
+    return `<tr><td>${esc(LL_BASIS[c.basis] || c.basis)}</td>${live}${bt}</tr>`;
+  };
+  const body = groups.map((g) => {
+    const cs = G.cells.filter((c) => c.group === g);
+    return cs.length ? `${groups.length > 1 || league ? `<tr class="grp"><td colspan="3">${esc((w.groups[g] || {}).name || g)}</td></tr>` : ""}${
+      cs.map(cell).join("")}` : "";
+  }).join("");
+  if (!body) return "";
+  return DESK.cardFold("Live log loss, by how the pick was made",
+    `The log loss of each settled pick's chances, beside the backtest's for the same leagues${
+      league ? ` - counted over its group, ${esc(GROUP_PROSE[w.group[league]] || w.group[league])}, not over the league alone` : ""}. Lower is better.`,
+    `<div class="scroll"><table><thead><tr><th>How picked</th><th class="n">Live</th><th class="n">Backtest</th></tr></thead>
+    <tbody>${body}</tbody></table></div>
+    <div class="mini">Live: the chances each pick was logged with before kickoff, graded on the result, ± two standard errors from
+      the cell's own picks; a cell with fewer than ${esc(G.min)} settled picks shows "too few yet" and its count. Backtest: each
+      league's later seasons, weighted as the cell's live picks are spread over its leagues; "closing prices" where a league's history
+      has no pre-match price, while its live picks use the pre-match one.${G.no_basis ? ` ${esc(plural(G.no_basis, "settled pick", "settled picks"))}
+      from before every league have no basis logged and are not in the table.` : ""}</div>`);
+}
+
 // The Record tab for the picker's choice: every league pooled, a group or one
 // league, each read off its own measurement - soccer_backtest.record's rows
 // are soccer_leagues.SHIPPED to the digit, each league on its own periods.
@@ -1732,11 +1767,13 @@ function renderRecord(d, md) {
   const first = topScope || !firsts.length ? per.dev[0] : Math.min(...firsts);
 
   const drift = driftCard(d.drift, kind === "all" ? Object.keys(w.groups) : g ? [g] : [], w);
+  const lossGrid = logLossCard(T.log_loss_grid, kind === "all" ? Object.keys(w.groups) : g ? [g] : [], w,
+    kind === "league" ? choice : null);
 
   return `<div class="hero"><div class="eyebrow">Measured, not claimed</div><h1>Track record</h1>
       <p class="lede">Live picks are graded against full-time results; the backtest replays every season since ${esc(first)}.</p></div>
     ${picker(w, choice, "record")}${quick(w, choice, new Set(w.order))}
-    ${tiles}${liveNote}${vsCard}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
+    ${tiles}${liveNote}${vsCard}${lossGrid}${winners}${weekCard}${weekNote}${leagueCard}${bands}${ouCard}${valueCard}${calCard}${drift}${topOnly}
     ${kind === "league" ? leagueNotes([choice], w) : ""}`;
 }
 
