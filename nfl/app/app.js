@@ -2982,15 +2982,18 @@ function quickWeek(games, d, q) {
     : ""} <button type="button" class="qclear" data-qclear>Show the whole week</button></p>`;
   return { bar, html: note + html };
 }
+let WEEK_REUSE = false;
 document.addEventListener("click", (e) => {
-  if (DESK.quickClick(e, QKEY) && WEEK) BOOT.week(true);
+  if (DESK.quickClick(e, QKEY) && WEEK) { WEEK_REUSE = true; BOOT.week(); }
 });
 
 const BOOT = {
-  async week(reuse = false) {
+  async week() {
     const el = $("view-week");
     let d;
     // The quick view's buttons redraw from the file already loaded.
+    const reuse = WEEK_REUSE;
+    WEEK_REUSE = false;
     if (reuse && WEEK) d = WEEK;
     else {
       el.innerHTML = DESK.skeleton(4);
