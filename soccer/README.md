@@ -157,6 +157,16 @@ was not shipped.) So:
 - **The model's own view** - the shots-based ratings, the best of the three - is shown beside
   every pick, labelled "Model alone", and drives the club ratings on the Tables tab. It is never
   blended into the pick. Where no price was posted it is all there is, and the app says so.
+- **Live log loss by how the pick was made (E1-16, since 2026-12-23).** The Record tab shows,
+  for each basis (recalibrated market, raw market, model alone) and league group, the log loss of
+  the chances each settled pick was logged with, +-2 standard errors from that cell's own picks,
+  beside the backtest's for the same leagues (each league's confirmation period in
+  `soccer_leagues.SHIPPED`, weighted as the cell's live picks are spread over its leagues; the
+  extra leagues' on closing prices). A cell with fewer than 100 settled picks shows "too few yet
+  (n)". Written by each run into `performance.json` (`track_record.log_loss_grid`,
+  `soccer_predict.live_log_loss`). No per-league alarm: about ten picks a week per league cannot
+  show a fault within a season. On 2026-12-23 it reproduced the independent count it was checked
+  against (model alone 393 settled picks at 1.040, against 392 at 1.039 a few days earlier).
 - **Goals:** the over/under 2.5 market with the cut removed. The model's own chance is shown
   beside it (log loss 0.6752 against the market's 0.6707 on 2016-2025).
 - **No match is labelled a bet.** Betting the model wherever it disagreed with the price, at the
