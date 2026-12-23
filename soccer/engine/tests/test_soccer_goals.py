@@ -363,3 +363,24 @@ def test_a_substitution_filed_with_its_own_clock_is_read_too():
     _, rows, _ = eg.parse_summary(s, {"home_id": "1", "away_id": "2", "hg": 2, "ag": 0})
     by = {r["athlete_id"]: r for r in rows}
     assert (by["9"]["on"], by["9"]["off"]) == (0, 64) and (by["14"]["on"], by["14"]["off"]) == (64, None)
+
+
+def test_espns_recorded_summaries_give_line_ups_and_scoring_plays_that_add_up():
+    """The probe's answers (tests/fixtures/feeds/goals/, 2019 and 2026):
+    every summary's plays add up to its score, 22 starters, every
+    substitute's minute on and every substituted starter's minute off."""
+    paths = sorted((FEEDS / "goals").glob("*_summary_*.json.gz"))
+    assert len(paths) >= 7
+    for path in paths:
+        s = json.loads(gzip.decompress(path.read_bytes()))
+        sides = {c["homeAway"]: c for c in s["header"]["competitions"][0]["competitors"]}
+        m = {"home_id": sides["home"]["team"]["id"], "away_id": sides["away"]["team"]["id"],
+             "hg": sides["home"]["score"], "ag": sides["away"]["score"]}
+        upd, rows, names = eg.parse_summary(s, m)
+        assert upd["goals_ok"] is True, path.name
+        assert sum(r["start"] for r in rows) == 22, path.name
+        assert all(r["on"] is not None and (r["start"] or r["on"] > 0) for r in rows), path.name
+        assert sum(r["goals"] + r["og"] for r in rows) == int(m["hg"]) + int(m["ag"]), path.name
+        assert all(names[r["athlete_id"]] for r in rows)
+        known = [sg.position_group(r["pos"]) for r in rows if r["start"]]
+        assert known.count("G") == 2 and "U" not in known, (path.name, [r["pos"] for r in rows if r["start"]])

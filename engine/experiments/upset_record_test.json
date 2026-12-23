@@ -1,0 +1,4581 @@
+{
+ "verdict": {
+  "verdict": "PASS",
+  "pass": true,
+  "rule": "Descriptive, no gate: the record ships whatever it says. PASS when each sport has at least 30 picks, so each app's line carries a return; never a statement that the underdogs paid",
+  "primary": {
+   "NFL": {
+    "picks": 772,
+    "won": 287,
+    "mean_chance": 0.3527575556443073,
+    "market_chance": 0.3482408277638632,
+    "roi": 0.034222797927461135,
+    "roi_lo": -0.05748237421447017,
+    "roi_hi": 0.12500900897868505
+   },
+   "UFC": {
+    "picks": 2105,
+    "won": 720,
+    "mean_chance": 0.3617042428027232,
+    "market_chance": 0.3334205714012556,
+    "roi": -0.0028741092636579593,
+    "roi_lo": -0.06248732163225667,
+    "roi_hi": 0.05688252241064544
+   },
+   "soccer": {
+    "picks": 30893,
+    "won": 10159,
+    "mean_chance": 0.34198412126769245,
+    "market_chance": 0.33448140000778315,
+    "roi": -0.0781542744311009,
+    "roi_lo": -0.09097028527103011,
+    "roi_hi": -0.06540344062309751
+   }
+  },
+  "reason": null
+ },
+ "body": {
+  "definition": {
+   "min_decimal": 2.5,
+   "min_chance": 0.3,
+   "draw": "never (soccer: home or away only)",
+   "price": "closing",
+   "min_picks": 30
+  },
+  "by_sport": {
+   "NFL": {
+    "picks": 772,
+    "clusters": 201,
+    "mean_decimal": 2.8033678756476683,
+    "mean_chance": 0.3527575556443073,
+    "market_chance": 0.3482408277638632,
+    "implied_roi_shown": -0.017001137429578157,
+    "implied_roi_market": -0.02967328168712668,
+    "roi_se": 0.04799857475822122,
+    "roi_half_width": 0.0940754785774223,
+    "roi_mde": 0.1344720870640112,
+    "calibration_se": 0.017162986971223367,
+    "calibration_mde": 0.04808356685377482,
+    "won": 287,
+    "share_won": 0.37176165803108807,
+    "roi": 0.034222797927461135,
+    "gap_chance": 0.019004102386780797,
+    "gap_market": 0.023520830267224846,
+    "roi_lo": -0.05748237421447017,
+    "roi_hi": 0.12500900897868505,
+    "gap_chance_lo": -0.01320138162002399,
+    "gap_chance_hi": 0.05125994456691507,
+    "gap_market_lo": -0.0088284898458039,
+    "gap_market_hi": 0.05592626942663029,
+    "bootstrap": {
+     "draws": 10000,
+     "seed": 20261223,
+     "level": 0.95,
+     "clusters": 201
+    },
+    "scope": "NFL seasons 2016-2025, at nflverse's closing moneyline (one price per side); the filter sees pre-match prices",
+    "seasons": "2016-2025"
+   },
+   "UFC": {
+    "picks": 2105,
+    "clusters": 538,
+    "mean_decimal": 2.9535581947743466,
+    "mean_chance": 0.3617042428027232,
+    "market_chance": 0.3334205714012556,
+    "implied_roi_shown": 0.060046509640497306,
+    "implied_roi_market": -0.03118307180950319,
+    "roi_se": 0.03022460502650046,
+    "roi_half_width": 0.059239137766159945,
+    "roi_mde": 0.0846768000731683,
+    "calibration_se": 0.010435249426698144,
+    "calibration_mde": 0.029235238265096122,
+    "won": 720,
+    "share_won": 0.342042755344418,
+    "roi": -0.0028741092636579593,
+    "gap_chance": -0.01966148745830515,
+    "gap_market": 0.008622183943162443,
+    "roi_lo": -0.06248732163225667,
+    "roi_hi": 0.05688252241064544,
+    "gap_chance_lo": -0.03954948857739983,
+    "gap_chance_hi": 0.00024241308113896206,
+    "gap_market_lo": -0.011481786097497683,
+    "gap_market_hi": 0.02860741350461448,
+    "bootstrap": {
+     "draws": 10000,
+     "seed": 20261224,
+     "level": 0.95,
+     "clusters": 538
+    },
+    "scope": "UFC fights 2011-2024, at the closing moneyline on file (one price per fighter); the filter sees pre-match prices",
+    "seasons": "2011-2024"
+   },
+   "soccer": {
+    "picks": 30893,
+    "clusters": 2155,
+    "mean_decimal": 2.8254242061308386,
+    "mean_chance": 0.34198412126769245,
+    "market_chance": 0.33448140000778315,
+    "implied_roi_shown": -0.037825089140215186,
+    "implied_roi_market": -0.06120683026029562,
+    "roi_se": 0.007572285492524169,
+    "roi_half_width": 0.014841406963069641,
+    "roi_mde": 0.021214401451573325,
+    "calibration_se": 0.0026939500357946993,
+    "calibration_mde": 0.007547330011031893,
+    "won": 10159,
+    "share_won": 0.3288447221053313,
+    "roi": -0.0781542744311009,
+    "gap_chance": -0.013139399162361176,
+    "gap_market": -0.00563667790245187,
+    "roi_lo": -0.09097028527103011,
+    "roi_hi": -0.06540344062309751,
+    "gap_chance_lo": -0.01759223212026921,
+    "gap_chance_hi": -0.008700308401904387,
+    "gap_market_lo": -0.01007310618815542,
+    "gap_market_hi": -0.0011924191918387152,
+    "bootstrap": {
+     "draws": 10000,
+     "seed": 20261225,
+     "level": 0.95,
+     "clusters": 2155
+    },
+    "scope": "37 leagues, seasons 2019-2025, at the closing market average (the best closing price is not on file); the filter sees the best pre-match price",
+    "seasons": "2019-2025"
+   }
+  },
+  "secondary": {
+   "soccer_pre_best": {
+    "picks": 36112,
+    "clusters": 2298,
+    "mean_decimal": 2.8473380039875944,
+    "mean_chance": 0.34804699478002327,
+    "market_chance": 0.3485926968336345,
+    "implied_roi_shown": -0.015303905190813724,
+    "implied_roi_market": -0.01330510987067795,
+    "roi_se": 0.007132256395154292,
+    "roi_half_width": 0.013978965773272187,
+    "roi_mde": 0.01998162253281834,
+    "calibration_se": 0.0025021394175989715,
+    "calibration_mde": 0.007009956260254015,
+    "won": 12390,
+    "share_won": 0.3430992467877714,
+    "roi": -0.0289064576871954,
+    "gap_chance": -0.004947747992251894,
+    "gap_market": -0.005493450045863102,
+    "roi_lo": -0.040131071750322704,
+    "roi_hi": -0.017672657043880026,
+    "gap_chance_lo": -0.008823755797395104,
+    "gap_chance_hi": -0.0010451677962631607,
+    "gap_market_lo": -0.009373940919626627,
+    "gap_market_hi": -0.0015960393601667602,
+    "bootstrap": {
+     "draws": 10000,
+     "seed": 20261226,
+     "level": 0.95,
+     "clusters": 2298
+    },
+    "scope": "22 European divisions, seasons 2016-2025, at the best pre-match price",
+    "seasons": "2016-2025"
+   }
+  },
+  "by_season": {
+   "NFL": [
+    {
+     "season": 2016,
+     "picks": 94,
+     "won": 36,
+     "roi": 0.0695744680851064
+    },
+    {
+     "season": 2017,
+     "picks": 76,
+     "won": 23,
+     "roi": -0.135
+    },
+    {
+     "season": 2018,
+     "picks": 81,
+     "won": 29,
+     "roi": -0.015925925925925906
+    },
+    {
+     "season": 2019,
+     "picks": 85,
+     "won": 36,
+     "roi": 0.17105882352941176
+    },
+    {
+     "season": 2020,
+     "picks": 67,
+     "won": 29,
+     "roi": 0.17805970149253733
+    },
+    {
+     "season": 2021,
+     "picks": 73,
+     "won": 31,
+     "roi": 0.16219178082191782
+    },
+    {
+     "season": 2022,
+     "picks": 81,
+     "won": 32,
+     "roi": 0.09839506172839504
+    },
+    {
+     "season": 2023,
+     "picks": 68,
+     "won": 23,
+     "roi": -0.04176470588235297
+    },
+    {
+     "season": 2024,
+     "picks": 72,
+     "won": 15,
+     "roi": -0.4161111111111111
+    },
+    {
+     "season": 2025,
+     "picks": 75,
+     "won": 33,
+     "roi": 0.2393333333333333
+    }
+   ],
+   "UFC": [
+    {
+     "season": 2011,
+     "picks": 125,
+     "won": 41,
+     "roi": 0.006
+    },
+    {
+     "season": 2012,
+     "picks": 147,
+     "won": 54,
+     "roi": 0.10931972789115646
+    },
+    {
+     "season": 2013,
+     "picks": 141,
+     "won": 49,
+     "roi": 0.04482269503546099
+    },
+    {
+     "season": 2014,
+     "picks": 163,
+     "won": 62,
+     "roi": 0.13680981595092026
+    },
+    {
+     "season": 2015,
+     "picks": 153,
+     "won": 67,
+     "roi": 0.2947058823529412
+    },
+    {
+     "season": 2016,
+     "picks": 131,
+     "won": 46,
+     "roi": 0.0007633587786259583
+    },
+    {
+     "season": 2017,
+     "picks": 151,
+     "won": 53,
+     "roi": 0.022251655629139076
+    },
+    {
+     "season": 2018,
+     "picks": 139,
+     "won": 46,
+     "roi": -0.09043165467625901
+    },
+    {
+     "season": 2019,
+     "picks": 156,
+     "won": 57,
+     "roi": 0.01634615384615385
+    },
+    {
+     "season": 2020,
+     "picks": 157,
+     "won": 49,
+     "roi": -0.09643312101910827
+    },
+    {
+     "season": 2021,
+     "picks": 156,
+     "won": 53,
+     "roi": -0.03942307692307693
+    },
+    {
+     "season": 2022,
+     "picks": 211,
+     "won": 68,
+     "roi": -0.06374407582938388
+    },
+    {
+     "season": 2023,
+     "picks": 145,
+     "won": 35,
+     "roi": -0.2957241379310345
+    },
+    {
+     "season": 2024,
+     "picks": 130,
+     "won": 40,
+     "roi": -0.09538461538461541
+    }
+   ],
+   "soccer": [
+    {
+     "season": 2019,
+     "picks": 4204,
+     "won": 1382,
+     "roi": -0.08283301617507137
+    },
+    {
+     "season": 2020,
+     "picks": 4414,
+     "won": 1414,
+     "roi": -0.09879247847757137
+    },
+    {
+     "season": 2021,
+     "picks": 4673,
+     "won": 1531,
+     "roi": -0.07784720736143805
+    },
+    {
+     "season": 2022,
+     "picks": 4613,
+     "won": 1521,
+     "roi": -0.07154996748319965
+    },
+    {
+     "season": 2023,
+     "picks": 4415,
+     "won": 1447,
+     "roi": -0.08129105322763308
+    },
+    {
+     "season": 2024,
+     "picks": 4355,
+     "won": 1485,
+     "roi": -0.04440183696900115
+    },
+    {
+     "season": 2025,
+     "picks": 4219,
+     "won": 1379,
+     "roi": -0.09101919886228964
+    }
+   ],
+   "soccer_pre_best": [
+    {
+     "season": 2016,
+     "picks": 3784,
+     "won": 1355,
+     "roi": 0.018097251585623673
+    },
+    {
+     "season": 2017,
+     "picks": 3762,
+     "won": 1276,
+     "roi": -0.03730462519936204
+    },
+    {
+     "season": 2018,
+     "picks": 3653,
+     "won": 1282,
+     "roi": -0.001470024637284425
+    },
+    {
+     "season": 2019,
+     "picks": 3456,
+     "won": 1166,
+     "roi": -0.04696759259259259
+    },
+    {
+     "season": 2020,
+     "picks": 3936,
+     "won": 1367,
+     "roi": -0.014817073170731708
+    },
+    {
+     "season": 2021,
+     "picks": 3824,
+     "won": 1297,
+     "roi": -0.038192991631799164
+    },
+    {
+     "season": 2022,
+     "picks": 3675,
+     "won": 1250,
+     "roi": -0.03698775510204082
+    },
+    {
+     "season": 2023,
+     "picks": 3408,
+     "won": 1137,
+     "roi": -0.05535798122065728
+    },
+    {
+     "season": 2024,
+     "picks": 3285,
+     "won": 1142,
+     "roi": -0.021479452054794523
+    },
+    {
+     "season": 2025,
+     "picks": 3329,
+     "won": 1118,
+     "roi": -0.06151997596875939
+    }
+   ]
+  },
+  "seconds": 124.0
+ },
+ "plan_sha256": "4344ca213971ab8d899b3ca9da91b000740564b61837379577aa23699d7f81a1",
+ "helper_sha256": "98446460be7472fcde6b6e8d16d41d1693b426ccd14810d3c8989ff5d76fc9a2",
+ "registered_at": "2026-12-23T19:07:19Z",
+ "inputs": {
+  "nfl_games": {
+   "path": "nfl/data/games.csv.gz",
+   "sha256": "f2d1ba836e6da1db3a0ddef3b6b961a318d81413881102e699030e30fd2bf1e5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "nfl_team_games": {
+   "path": "nfl/data/team_games.csv.gz",
+   "sha256": "6b5758103dec7a0cc20774282821f7b5393f5bc46cc1ba6f3951796906185e26",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "nfl_qb_games": {
+   "path": "nfl/data/qb_games.csv.gz",
+   "sha256": "601fa4062efdb0291d04317c05fb407c4f0077d2c23a5ea5049f6e172618b80d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "ufc_odds": {
+   "path": "engine/data/odds.csv",
+   "sha256": "91072c0053b85aa73fae20c8773feb0122bbb9109011d61f44ab174200705572",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "ufc_cache": {
+   "path": "engine/experiments/model_compare_baseline_symmetric.csv",
+   "sha256": "c0f09849dae741c55e065df9baecf98b70e6cc9b1836e6c8fc0d9dbf188caa64",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2012.csv.gz": {
+   "path": "soccer/data/matches/ARG/2012.csv.gz",
+   "sha256": "c234e9b7f97999d7a07a481734dd0e40a341cde6b72b860eefddabed0c309961",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2013.csv.gz": {
+   "path": "soccer/data/matches/ARG/2013.csv.gz",
+   "sha256": "253a335861ecb50b238afff5df6d6b414066e69169b484966cf7442f4bb8abef",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2014.csv.gz": {
+   "path": "soccer/data/matches/ARG/2014.csv.gz",
+   "sha256": "c02db503d64e258c0eef758bc3d539ef0e2a2926807798c0bcba3c5f7c999e69",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2015.csv.gz": {
+   "path": "soccer/data/matches/ARG/2015.csv.gz",
+   "sha256": "ee60a340ac0613869984d08d44f69b0acf717dc967e3ea582309f70b3122d542",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2016.csv.gz": {
+   "path": "soccer/data/matches/ARG/2016.csv.gz",
+   "sha256": "0975d837b8f6e6e9fde9fe3671ba0572609e30045b67609ba2ca7cd624aa4c53",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2017.csv.gz": {
+   "path": "soccer/data/matches/ARG/2017.csv.gz",
+   "sha256": "3e7c8392e105d2f377a046b7f169a39cf1438ef61eb8f0c75585a0e28b8a2d96",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2018.csv.gz": {
+   "path": "soccer/data/matches/ARG/2018.csv.gz",
+   "sha256": "c7fe7e983ff6a6ef2c625d625fb0bf60c0989ba1f05d0259e926c86dfeab0897",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2019.csv.gz": {
+   "path": "soccer/data/matches/ARG/2019.csv.gz",
+   "sha256": "909b3eed4af684a4c3eb19bfa0349ea0e468f4448fd59e83595cbf29bf28f4db",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2020.csv.gz": {
+   "path": "soccer/data/matches/ARG/2020.csv.gz",
+   "sha256": "9d63398c69595f902e6ca6c94ac91052b48703abef7f8672375e816b4c03d60f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2021.csv.gz": {
+   "path": "soccer/data/matches/ARG/2021.csv.gz",
+   "sha256": "0acc19c7afaeac39a62f0e9d5c38c8348ee6f320a84686aa07fa8513b9c48773",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2022.csv.gz": {
+   "path": "soccer/data/matches/ARG/2022.csv.gz",
+   "sha256": "90ee7cf862b3e7a41e99b86ed0e14bc88152d710bef80eb00bee94e88fc97ecf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2023.csv.gz": {
+   "path": "soccer/data/matches/ARG/2023.csv.gz",
+   "sha256": "661bddd6f3324e5d4408a8a42394c07bc20b3e9cf5f9b6fff0b1e10eb106caa3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2024.csv.gz": {
+   "path": "soccer/data/matches/ARG/2024.csv.gz",
+   "sha256": "d70d3f43838bc2028b2aafe850bb14d2f1109ae1a9302b56a47f4c432590e9f7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ARG/2025.csv.gz": {
+   "path": "soccer/data/matches/ARG/2025.csv.gz",
+   "sha256": "b8eee5024d88bf7abb2799a32ba0590838992bc336ef83b32de2af8567557771",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2012.csv.gz": {
+   "path": "soccer/data/matches/AUT/2012.csv.gz",
+   "sha256": "7a9d24cec16d30919d15f6cc296d297ac3adacaf7ffe023df35998098d97d000",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2013.csv.gz": {
+   "path": "soccer/data/matches/AUT/2013.csv.gz",
+   "sha256": "37b448d7a40ae16e1b87d7515ac48426fe742f296e65339e1aec0e5d71736810",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2014.csv.gz": {
+   "path": "soccer/data/matches/AUT/2014.csv.gz",
+   "sha256": "368742aa2efe7ee1ba38b7c1ec1fd9ec618984763189cd5f9ee2e79f56a37504",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2015.csv.gz": {
+   "path": "soccer/data/matches/AUT/2015.csv.gz",
+   "sha256": "7566d680c17d84a9646da51b79c440c47e19918a6aa93ae3479d22aa177829c7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2016.csv.gz": {
+   "path": "soccer/data/matches/AUT/2016.csv.gz",
+   "sha256": "c82b37419db583db44a981a1a99efac473ca5c2ff8df914fbbb15bbbd5bc6d53",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2017.csv.gz": {
+   "path": "soccer/data/matches/AUT/2017.csv.gz",
+   "sha256": "9a98ea1052e00479b5652811f86d90a70d9679a991a8281cbc15a74fed5a5581",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2018.csv.gz": {
+   "path": "soccer/data/matches/AUT/2018.csv.gz",
+   "sha256": "727558e6faae588e94aad23637222663683338d90d9202d313b4d59f7a34e1d5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2019.csv.gz": {
+   "path": "soccer/data/matches/AUT/2019.csv.gz",
+   "sha256": "a288a3a3dd8d1b0fd7dbfbef56e2e8c2ccb89bcee071733fda1d40e7b7cf8bf8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2020.csv.gz": {
+   "path": "soccer/data/matches/AUT/2020.csv.gz",
+   "sha256": "6da4fd23054cbba4a1d4bc63850e865fe32a6a738db275253b0ad28e40c51fbe",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2021.csv.gz": {
+   "path": "soccer/data/matches/AUT/2021.csv.gz",
+   "sha256": "fa9bc387c9574fe7c4fb36208b25771c4e0f33c1b9b3df03d838b18c9be8c5b9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2022.csv.gz": {
+   "path": "soccer/data/matches/AUT/2022.csv.gz",
+   "sha256": "65f1897d68f7220d5689230c246fe28ea3c2ec3c18087a230e62b6633ec9e001",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2023.csv.gz": {
+   "path": "soccer/data/matches/AUT/2023.csv.gz",
+   "sha256": "9cf23c115e00443fffc1fca5b3999a6058b67e4e7eefae364f152ed13f0d87a1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2024.csv.gz": {
+   "path": "soccer/data/matches/AUT/2024.csv.gz",
+   "sha256": "fee2abff3431f2cf21e5a170063cc0e57f66c11e4d639d5cacde8117ee432980",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:AUT/2025.csv.gz": {
+   "path": "soccer/data/matches/AUT/2025.csv.gz",
+   "sha256": "1618282334e9c26fe632efad4efe1b6b035c44b6310d36149571446dc33d9053",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2005.csv.gz": {
+   "path": "soccer/data/matches/B1/2005.csv.gz",
+   "sha256": "084514ea9ea50c2392bcced6b1637986b3526788fd100b6990f27dc6dfbb6b79",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2006.csv.gz": {
+   "path": "soccer/data/matches/B1/2006.csv.gz",
+   "sha256": "75c966dda20d73bc6ef2d72fe0c80a1c607c12951fd3b340d67af2cdd9b63aab",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2007.csv.gz": {
+   "path": "soccer/data/matches/B1/2007.csv.gz",
+   "sha256": "9b38e147aa3a3824bb959a547ff78c7ceaab55983401702c870ac1c7bc64ef1d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2008.csv.gz": {
+   "path": "soccer/data/matches/B1/2008.csv.gz",
+   "sha256": "cbb09b51afe1b78a9152e8fd769d7839facbd9c733cc1217b86a2db52cd94302",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2009.csv.gz": {
+   "path": "soccer/data/matches/B1/2009.csv.gz",
+   "sha256": "12e133f98e250429cb2e0447fd2ab8fc5b2e36cb93c4bf7f312595f3f74b0845",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2010.csv.gz": {
+   "path": "soccer/data/matches/B1/2010.csv.gz",
+   "sha256": "7bc1b45ff9c8e269a6a8a8148ea9db714567375c265c58d3678929816ac01d89",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2011.csv.gz": {
+   "path": "soccer/data/matches/B1/2011.csv.gz",
+   "sha256": "e813cea41487351454be77924102ace47874b474bdc89203ba3274ca319a54dc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2012.csv.gz": {
+   "path": "soccer/data/matches/B1/2012.csv.gz",
+   "sha256": "62a2b58654d94afc9640886b7d5a84e12eca30779c84b43571c1fe16e98b1a32",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2013.csv.gz": {
+   "path": "soccer/data/matches/B1/2013.csv.gz",
+   "sha256": "5f5fc03e3c95622915b9b888c612238865567028c72352bf533a22ba598f73c8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2014.csv.gz": {
+   "path": "soccer/data/matches/B1/2014.csv.gz",
+   "sha256": "f10d55d2687b8d4b96859d41fa9b8df444781740ffa94ac352ac417a6e6e91d0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2015.csv.gz": {
+   "path": "soccer/data/matches/B1/2015.csv.gz",
+   "sha256": "767ec828c661b0aaf9e1dee9fbebf31dcab453e9b609e89aa8fe8140c5193853",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2016.csv.gz": {
+   "path": "soccer/data/matches/B1/2016.csv.gz",
+   "sha256": "f5d0724a70969f296a5923786b36f93738f2487929afd3bc141a7e08c5004be8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2017.csv.gz": {
+   "path": "soccer/data/matches/B1/2017.csv.gz",
+   "sha256": "5ab3ff7780fee76e7cb929c5020d84939983f07e14e7823fc0ffea9df2091744",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2018.csv.gz": {
+   "path": "soccer/data/matches/B1/2018.csv.gz",
+   "sha256": "55ef7c183830bc9c93e349917ffba84c45516f8153960420d1d962ff4b7601c7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2019.csv.gz": {
+   "path": "soccer/data/matches/B1/2019.csv.gz",
+   "sha256": "a95131555b7c45111e2a3eed0dbaaeff9e4dd2f73a8b42021f0e06de5f756358",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2020.csv.gz": {
+   "path": "soccer/data/matches/B1/2020.csv.gz",
+   "sha256": "3aae18727761c8c00a091b32c1df1976f543ffb2aa2af9dbad4561d41af11bcb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2021.csv.gz": {
+   "path": "soccer/data/matches/B1/2021.csv.gz",
+   "sha256": "e4f3eba820fc1c82c075f40ef53ce595c51936595ff90efb7b0d686e3abdffa4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2022.csv.gz": {
+   "path": "soccer/data/matches/B1/2022.csv.gz",
+   "sha256": "0a44864d4d9b57228c69a4242288ce88e61f41bd8afaf523ff9d51a0eccfcf6c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2023.csv.gz": {
+   "path": "soccer/data/matches/B1/2023.csv.gz",
+   "sha256": "1854a9cbc4eb7ce30ef3af7e025081c75e958788a6f3c4f4f282cfeccd3b6417",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2024.csv.gz": {
+   "path": "soccer/data/matches/B1/2024.csv.gz",
+   "sha256": "954817eafa9bade8e12e1976866cd067ac235a36ae105e5c71692ed79ba67f91",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:B1/2025.csv.gz": {
+   "path": "soccer/data/matches/B1/2025.csv.gz",
+   "sha256": "a7258a722e685682cadc42b949336edfd0f9c03190d4f7b3dfa624a836d6ad61",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2012.csv.gz": {
+   "path": "soccer/data/matches/BRA/2012.csv.gz",
+   "sha256": "85392bf6707bb91ba6b8f02c60d44cb8ac5400db640a92f0a6bdc7eae0b115c8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2013.csv.gz": {
+   "path": "soccer/data/matches/BRA/2013.csv.gz",
+   "sha256": "c08550eabf19a76b2a279ad2b856691b94cec91eddd8f12c48266ced20523531",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2014.csv.gz": {
+   "path": "soccer/data/matches/BRA/2014.csv.gz",
+   "sha256": "1256d57d9a2bb92d732ed9b0739e389210dc80f9f40e80b58fee4c00f837adb7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2015.csv.gz": {
+   "path": "soccer/data/matches/BRA/2015.csv.gz",
+   "sha256": "e18967b218ef791e354d9fc854671e9667888180366542cf61420a5e8df8c9e2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2016.csv.gz": {
+   "path": "soccer/data/matches/BRA/2016.csv.gz",
+   "sha256": "dace40cb920d7d99b601b0f68a54e0f3e271dcbf682bc24ff8bf472a626a86ac",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2017.csv.gz": {
+   "path": "soccer/data/matches/BRA/2017.csv.gz",
+   "sha256": "5a0ddeae89f4377618588a1b88b9274ae5c13efcd0a2510953258e3e08549459",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2018.csv.gz": {
+   "path": "soccer/data/matches/BRA/2018.csv.gz",
+   "sha256": "33bfca071392bdc5005a8482cb21578164b1ecad3e2bb07b0ebc271308b291ff",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2019.csv.gz": {
+   "path": "soccer/data/matches/BRA/2019.csv.gz",
+   "sha256": "7f24a9958b6ca1778946f7936fadb18e7998d0fdbb98954d4375d3aa6cba629b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2020.csv.gz": {
+   "path": "soccer/data/matches/BRA/2020.csv.gz",
+   "sha256": "1918c8c569989b62fc8ffb42fffb61f7a32815797c264633de6f8b459ff926f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2021.csv.gz": {
+   "path": "soccer/data/matches/BRA/2021.csv.gz",
+   "sha256": "e865e67e29e28381ff89c04cb40bbb174c74c93542779dc4d63c8f161aaa7dce",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2022.csv.gz": {
+   "path": "soccer/data/matches/BRA/2022.csv.gz",
+   "sha256": "680d2f0e2d4568258e6230d426a20fc319309ee48919df56097214ebc6371b61",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2023.csv.gz": {
+   "path": "soccer/data/matches/BRA/2023.csv.gz",
+   "sha256": "b840c4489281ab162872b16a5fac4e7f245649b5dd7fe5bf20164e394e2b7378",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2024.csv.gz": {
+   "path": "soccer/data/matches/BRA/2024.csv.gz",
+   "sha256": "57bccb1a73f5154e74d78ac85da31c018fbf0ea0fc9a0499923d23551633a307",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:BRA/2025.csv.gz": {
+   "path": "soccer/data/matches/BRA/2025.csv.gz",
+   "sha256": "36928c6f38b4bb15acdb6e501426d67daaaf04f7288443632f56095ce0af439d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2014.csv.gz": {
+   "path": "soccer/data/matches/CHN/2014.csv.gz",
+   "sha256": "9d77cc2c0d2381acf564593962eef615a923186ecb41ead2e9087a6bfeb6d27a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2015.csv.gz": {
+   "path": "soccer/data/matches/CHN/2015.csv.gz",
+   "sha256": "d206aa8ee2376037500f53681e69477112f70d414a549a78b9f08d137c493986",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2016.csv.gz": {
+   "path": "soccer/data/matches/CHN/2016.csv.gz",
+   "sha256": "fb77d95d3d7f4e76f8f661cdb448b15ab9312f385193c594c92a7db9540ec2a2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2017.csv.gz": {
+   "path": "soccer/data/matches/CHN/2017.csv.gz",
+   "sha256": "b55deb8c1fd87eef610b494312b105b3fef350e5560d681afcc31c32e8f6bda1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2018.csv.gz": {
+   "path": "soccer/data/matches/CHN/2018.csv.gz",
+   "sha256": "13f4bdc461c6e2238b61d56211b18d555013dd00fa5be44174fee2fb036cb7d0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2019.csv.gz": {
+   "path": "soccer/data/matches/CHN/2019.csv.gz",
+   "sha256": "88e8b56efe32379d882675bde0187e3b5ee644663cf541deb485a148983cb445",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2020.csv.gz": {
+   "path": "soccer/data/matches/CHN/2020.csv.gz",
+   "sha256": "60dd03bcbd9ae72a96211f21b8844cfad657a5cb60bbec0110878e947a33ceaa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2021.csv.gz": {
+   "path": "soccer/data/matches/CHN/2021.csv.gz",
+   "sha256": "7d1bc30875b744755d6bc3eac5e8e2860ea4c8562623cad9de188801bcc87e30",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2022.csv.gz": {
+   "path": "soccer/data/matches/CHN/2022.csv.gz",
+   "sha256": "0990bb9f0960aef0463fccb4bda00b30e62e19c1e3b3acf724a9b8a0d6f27d88",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2023.csv.gz": {
+   "path": "soccer/data/matches/CHN/2023.csv.gz",
+   "sha256": "dc0c79ae3e4f36ddea9635b267b5f381a21f7d446e0bb61f240ab232ae1459ec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2024.csv.gz": {
+   "path": "soccer/data/matches/CHN/2024.csv.gz",
+   "sha256": "54c754f00efbe1da95a4669cf6b276e7a94edd481d072937eb0a82cd83d7308e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:CHN/2025.csv.gz": {
+   "path": "soccer/data/matches/CHN/2025.csv.gz",
+   "sha256": "99193460e083acccc494a1e7f8358303d2b3d74e560044721548337b0e92a5ff",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2005.csv.gz": {
+   "path": "soccer/data/matches/D1/2005.csv.gz",
+   "sha256": "47a818e8b76d07ba2c9f4088e0fa8c0b1ec3edfad9f766284edf5d61c1bdb5bd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2006.csv.gz": {
+   "path": "soccer/data/matches/D1/2006.csv.gz",
+   "sha256": "bca9ca404f1de25c287347112717c4891a737b3a38bc42c8e9c7971547230a99",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2007.csv.gz": {
+   "path": "soccer/data/matches/D1/2007.csv.gz",
+   "sha256": "22cf674f5208b51c22bd274feb4440ed3696ed29f660c725300370a4a75be3b9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2008.csv.gz": {
+   "path": "soccer/data/matches/D1/2008.csv.gz",
+   "sha256": "7a4dd0a90741c517ec8159c4896fa25a953913b2bafe8f364676233150eff014",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2009.csv.gz": {
+   "path": "soccer/data/matches/D1/2009.csv.gz",
+   "sha256": "70d9c6cb5a5afd3ec5ac5dd9696644681fe128c9571e524f2de3f0d0565b69ba",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2010.csv.gz": {
+   "path": "soccer/data/matches/D1/2010.csv.gz",
+   "sha256": "d1b7917cb1bb6c5ce7b45c34dcdffff5e55e1b54572ab287b87ce535272eb97f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2011.csv.gz": {
+   "path": "soccer/data/matches/D1/2011.csv.gz",
+   "sha256": "034373e34679f3c30b28d8ed8afe8951d53a415963f62922aa37b45c50236d39",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2012.csv.gz": {
+   "path": "soccer/data/matches/D1/2012.csv.gz",
+   "sha256": "2845ddb33f6a7f0daf87289e6e10ebd6dcb29523f6342cf9c23318c928c6caf2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2013.csv.gz": {
+   "path": "soccer/data/matches/D1/2013.csv.gz",
+   "sha256": "691de709740ea099056e4472d8be4577adedb9fb2eadbebde0cfae76cb1976cc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2014.csv.gz": {
+   "path": "soccer/data/matches/D1/2014.csv.gz",
+   "sha256": "1f4e4fe7bde2c128919c961dbb7b8afcb76cc157b852c16155907613aea405c3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2015.csv.gz": {
+   "path": "soccer/data/matches/D1/2015.csv.gz",
+   "sha256": "2bb1bfa1cde488abcbf20f91466068bd952ecf5bb4ef6812e69b09e5f6521d2e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2016.csv.gz": {
+   "path": "soccer/data/matches/D1/2016.csv.gz",
+   "sha256": "faf04a8172c9fdf8180a9479a824f2390a9ebe21948ebd4f2674fbbb5fc06667",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2017.csv.gz": {
+   "path": "soccer/data/matches/D1/2017.csv.gz",
+   "sha256": "2e6b6aed54da70e5fe7ccb7a43953d3ec39407b1b168e4a31542d0ea146658aa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2018.csv.gz": {
+   "path": "soccer/data/matches/D1/2018.csv.gz",
+   "sha256": "6e50849627a0f3d9fede5702e0e1c55e5996c075276d16ee8a88fdca2d4e0d0c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2019.csv.gz": {
+   "path": "soccer/data/matches/D1/2019.csv.gz",
+   "sha256": "6c2687b50f6d69352146f169f0ec02fc96b9e2befb1c8336c57ae3e4ce083b72",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2020.csv.gz": {
+   "path": "soccer/data/matches/D1/2020.csv.gz",
+   "sha256": "2974d992e0d8bff28e5b3e726e3f58e65afb08eaa5bea8513780649f5ecf03b0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2021.csv.gz": {
+   "path": "soccer/data/matches/D1/2021.csv.gz",
+   "sha256": "19e721811162d27820c0a053cf1de1d96f84f3b782a02f7d9185168ec3b03623",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2022.csv.gz": {
+   "path": "soccer/data/matches/D1/2022.csv.gz",
+   "sha256": "6123a4fe13c304215847eee0e957c706f353e40f206cb84254fe4e6e9e95a4fc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2023.csv.gz": {
+   "path": "soccer/data/matches/D1/2023.csv.gz",
+   "sha256": "862fb84207ce78371c177758942e8293c2908d75f5f8fda709db7693b00946d5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2024.csv.gz": {
+   "path": "soccer/data/matches/D1/2024.csv.gz",
+   "sha256": "0dffc2f6ce76b6bb0d4d14e1f0e792711228263c1336814677d612966a69c6ce",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D1/2025.csv.gz": {
+   "path": "soccer/data/matches/D1/2025.csv.gz",
+   "sha256": "5aa76743544e515c0313d89360063825a7f85601895bd1dbc0ddd18fe1ab2a2c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2005.csv.gz": {
+   "path": "soccer/data/matches/D2/2005.csv.gz",
+   "sha256": "56e6b8c9327660917b5b439af039c1995aa9e0308bd62e0d48e8d73f5df26b6c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2006.csv.gz": {
+   "path": "soccer/data/matches/D2/2006.csv.gz",
+   "sha256": "68bc67d478e4b8cda80853a9aab6ae62933ef0bba50d6dcf1c2ce5872902f4fc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2007.csv.gz": {
+   "path": "soccer/data/matches/D2/2007.csv.gz",
+   "sha256": "f3927267d7d0e1cc796b607d052bbf4bd48bc052925253f7b9134ed612e46e6f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2008.csv.gz": {
+   "path": "soccer/data/matches/D2/2008.csv.gz",
+   "sha256": "b597176f1dd6c7f3bad99e899243796b2da468984f089a6745510c30874740af",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2009.csv.gz": {
+   "path": "soccer/data/matches/D2/2009.csv.gz",
+   "sha256": "26528840cf0e031b7648412f262e6f6f80bdc39003b29e941d95ec808f4c3f29",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2010.csv.gz": {
+   "path": "soccer/data/matches/D2/2010.csv.gz",
+   "sha256": "d6a8fabdd478f0cac5a3eb5e10e8245e51abf52811bcffd09fc99b213735843b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2011.csv.gz": {
+   "path": "soccer/data/matches/D2/2011.csv.gz",
+   "sha256": "f920ce01d55d020f2cc728dbc810026787f65363ef13bcaf8957a9490501cd4f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2012.csv.gz": {
+   "path": "soccer/data/matches/D2/2012.csv.gz",
+   "sha256": "7e9757ee59e7dc54197e4a65aef9fc0e4b26ed58725156475f31801d828c0c1d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2013.csv.gz": {
+   "path": "soccer/data/matches/D2/2013.csv.gz",
+   "sha256": "22793eeb19dcc2f9e1746eb6ea5533c66dc7393051354ab5b194c02776e444a8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2014.csv.gz": {
+   "path": "soccer/data/matches/D2/2014.csv.gz",
+   "sha256": "0277bf0f008d256a7b8554a81c0873e8e9f6c448ce1b4a9a972eb08fc0aefe35",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2015.csv.gz": {
+   "path": "soccer/data/matches/D2/2015.csv.gz",
+   "sha256": "c82a9bb16f3acb4b456eae748290538a85ca66913b49e936bf2a0f4795e9f6a3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2016.csv.gz": {
+   "path": "soccer/data/matches/D2/2016.csv.gz",
+   "sha256": "39f0d476495f63b011880eeadc44988bda619125c0ed9530115a4ddd190c8138",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2017.csv.gz": {
+   "path": "soccer/data/matches/D2/2017.csv.gz",
+   "sha256": "4a5d345c2ee42ccc664885c2972804d11603c93f59b05fee82745636fdb14e39",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2018.csv.gz": {
+   "path": "soccer/data/matches/D2/2018.csv.gz",
+   "sha256": "64b7cceba22bccbb4634702bf7bd47f49442a842474085f48acd8b26231ab5e5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2019.csv.gz": {
+   "path": "soccer/data/matches/D2/2019.csv.gz",
+   "sha256": "f42c83919c62fa8f22a59c2e49f72e4a611f8f72a1b9dec3ea201bef0de85059",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2020.csv.gz": {
+   "path": "soccer/data/matches/D2/2020.csv.gz",
+   "sha256": "7a7c1145c3aa3d3a9d7ea35246ae5e2b1e22ae7a715882a2f75808078f622fec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2021.csv.gz": {
+   "path": "soccer/data/matches/D2/2021.csv.gz",
+   "sha256": "a62ac17f41d872186616694eb9d1dbe37c01a4e7c8d0971323d56f3a2045b08b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2022.csv.gz": {
+   "path": "soccer/data/matches/D2/2022.csv.gz",
+   "sha256": "c51a6da41992a5b7239c0e55596558a16047415711278d0a6971a9b97d570841",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2023.csv.gz": {
+   "path": "soccer/data/matches/D2/2023.csv.gz",
+   "sha256": "e17a6ff44546cc9b924c3cb4cc2ad38d5313f387eedefec576d9589f5e4e0480",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2024.csv.gz": {
+   "path": "soccer/data/matches/D2/2024.csv.gz",
+   "sha256": "d47a46ed9df60d046cbfbc5981d2ea3ed165274b2928c1859f1bdab9d2cdf646",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:D2/2025.csv.gz": {
+   "path": "soccer/data/matches/D2/2025.csv.gz",
+   "sha256": "f162c6a4045431c8208f69d0355fa9955d45b601fd41601440315579964245a0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2012.csv.gz": {
+   "path": "soccer/data/matches/DNK/2012.csv.gz",
+   "sha256": "40e21b4e6003adb89e7c014c33f476dcdb36ae17f1d51215a49bbdc27b9ea5d3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2013.csv.gz": {
+   "path": "soccer/data/matches/DNK/2013.csv.gz",
+   "sha256": "7c220576645f1374303c5b4eb20a7d61580463a5cc4372306e28d6f8f80e81c2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2014.csv.gz": {
+   "path": "soccer/data/matches/DNK/2014.csv.gz",
+   "sha256": "6dcc82bb272c24fea181df5efd0e94cf9c8ec2297829d698493be355e5c98bbd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2015.csv.gz": {
+   "path": "soccer/data/matches/DNK/2015.csv.gz",
+   "sha256": "629719c6d090d3558633f792716e59ffd0fe32b808268668b196725b7fc5bec2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2016.csv.gz": {
+   "path": "soccer/data/matches/DNK/2016.csv.gz",
+   "sha256": "a20a3c18b25b00de66b3d9431937c9a9a89dad819a0e092b9bb03ef123da2be0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2017.csv.gz": {
+   "path": "soccer/data/matches/DNK/2017.csv.gz",
+   "sha256": "d7396c858b55d9d3af44a236c28027bc89e77187c9570ffff9883407a4fc5d62",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2018.csv.gz": {
+   "path": "soccer/data/matches/DNK/2018.csv.gz",
+   "sha256": "69cc72ff212e0adc70950ede095f65673bf2cf1fa44c88e791428cd6f122ec2c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2019.csv.gz": {
+   "path": "soccer/data/matches/DNK/2019.csv.gz",
+   "sha256": "fa0a7d697bb01f6aa5a059813b57720d075c6c54ba3daf9ddffa1770d45aae59",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2020.csv.gz": {
+   "path": "soccer/data/matches/DNK/2020.csv.gz",
+   "sha256": "7d7b7b993aa25f0bdae2fef665950ce7c84d486b7163981f2fde440e34fc0e87",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2021.csv.gz": {
+   "path": "soccer/data/matches/DNK/2021.csv.gz",
+   "sha256": "8d8f9a9d2c75dbf13152e2aec621a72358560567139126c477af58b8627d28e1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2022.csv.gz": {
+   "path": "soccer/data/matches/DNK/2022.csv.gz",
+   "sha256": "ae4bd310cefc74408c1e4761dc2593bf6119da477c06e64e1e16048e711b754c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2023.csv.gz": {
+   "path": "soccer/data/matches/DNK/2023.csv.gz",
+   "sha256": "d01bb086d844e1e51f1ccb4b8caeb2ae652ea5576274b3b80e49c3cd1323e24b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2024.csv.gz": {
+   "path": "soccer/data/matches/DNK/2024.csv.gz",
+   "sha256": "c90d59b0933a1ca66999af5da7b95d33941a741b9b47e854bf1d36b3c908de2c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:DNK/2025.csv.gz": {
+   "path": "soccer/data/matches/DNK/2025.csv.gz",
+   "sha256": "71b5cad9d5e9880e819394c97c92fdce2a3969e0975c00e3b27845f0a9b4e7e9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2005.csv.gz": {
+   "path": "soccer/data/matches/E0/2005.csv.gz",
+   "sha256": "3479ab12b9ac8fa3ff1e33718032fdf224238e9d48f5ea8367ae2c1c84f5f850",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2006.csv.gz": {
+   "path": "soccer/data/matches/E0/2006.csv.gz",
+   "sha256": "fdb607eb954a82238afe3893dc6992db3d2406ee8a4c149e954c69eddd200bf8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2007.csv.gz": {
+   "path": "soccer/data/matches/E0/2007.csv.gz",
+   "sha256": "25480a0ba7cc69443ff0127a888c7f48a0af15f4d81788872249320c80dad0da",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2008.csv.gz": {
+   "path": "soccer/data/matches/E0/2008.csv.gz",
+   "sha256": "36655e4dc2f0e31bb47f86ab9a21b3d887f7fcef8d9528ca0d3b8beebd12bff9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2009.csv.gz": {
+   "path": "soccer/data/matches/E0/2009.csv.gz",
+   "sha256": "b65d5e7117c623317c68499ad9a31280d03d9f300d6ad5c59b16fea82256c723",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2010.csv.gz": {
+   "path": "soccer/data/matches/E0/2010.csv.gz",
+   "sha256": "4ecae4cad801f6a165663392ce8c753d44218812e8bdad91145de4bda02e46c1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2011.csv.gz": {
+   "path": "soccer/data/matches/E0/2011.csv.gz",
+   "sha256": "591655cd792178dfeb150a0625ec62ff29f2efb9a13dc61ca2224149d0c4b11a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2012.csv.gz": {
+   "path": "soccer/data/matches/E0/2012.csv.gz",
+   "sha256": "7622f0a063e77d78ee7232546729ec4698b690229482d05e846d136472174519",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2013.csv.gz": {
+   "path": "soccer/data/matches/E0/2013.csv.gz",
+   "sha256": "2990ac026eb0b9beabf416ebcf3b87a2f7e995c578fdc7eb28369e1650a1396e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2014.csv.gz": {
+   "path": "soccer/data/matches/E0/2014.csv.gz",
+   "sha256": "16385631f1d2376fb595e217b457da7de75d95a67ea0c77edf52d409437d1aa9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2015.csv.gz": {
+   "path": "soccer/data/matches/E0/2015.csv.gz",
+   "sha256": "b56291ad2be844e742ace6927c72e83938ab422f84a2b186ec2fb8b9bd92b993",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2016.csv.gz": {
+   "path": "soccer/data/matches/E0/2016.csv.gz",
+   "sha256": "7144494aeb14d9133f46bc874f6975caa0a8664e9a522e5d211b6b4dfaa60672",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2017.csv.gz": {
+   "path": "soccer/data/matches/E0/2017.csv.gz",
+   "sha256": "b7ec391114ba0c595ca13d8dc25bfcd2ef00db000feb0231667fa6b08cd4712f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2018.csv.gz": {
+   "path": "soccer/data/matches/E0/2018.csv.gz",
+   "sha256": "c29655f265ca573d9f1474258bcfaa29a4a4c3b38a718eb1af2ab40c46bef1d7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2019.csv.gz": {
+   "path": "soccer/data/matches/E0/2019.csv.gz",
+   "sha256": "08ed01bb53c6fd5681c794abb4830cd5dd91aa88da6436e3dcbb7fcf027655d4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2020.csv.gz": {
+   "path": "soccer/data/matches/E0/2020.csv.gz",
+   "sha256": "872547bb3314999bf87b812a016bdc73754ecfc3e67b0d834842a87598a27308",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2021.csv.gz": {
+   "path": "soccer/data/matches/E0/2021.csv.gz",
+   "sha256": "769a413b10ae6177db17e8a754891ccf12966f6be573c2a57d4ee0da14350445",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2022.csv.gz": {
+   "path": "soccer/data/matches/E0/2022.csv.gz",
+   "sha256": "7d49ce9211f628212c8b938df6d17c0f5208b8a32b0b3f7a32e413aa29b1b1bc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2023.csv.gz": {
+   "path": "soccer/data/matches/E0/2023.csv.gz",
+   "sha256": "c6406aeb17d85fd2d13baa570377ab79221a71cfdbd31f23a684ae59929ffe9e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2024.csv.gz": {
+   "path": "soccer/data/matches/E0/2024.csv.gz",
+   "sha256": "c6ca27fd0eab6da1e730c4738fb909f7da195d8eea538dd706fdfc86715d1e78",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E0/2025.csv.gz": {
+   "path": "soccer/data/matches/E0/2025.csv.gz",
+   "sha256": "1fd692870d2a4066f71c32f38f9572163ca9b8136a3f492ce2c911d754189b61",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2005.csv.gz": {
+   "path": "soccer/data/matches/E1/2005.csv.gz",
+   "sha256": "faed8cc5b3e76eff8da6975b35717b17c38c9bc39b3fe3c22b3565fcda7ea44a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2006.csv.gz": {
+   "path": "soccer/data/matches/E1/2006.csv.gz",
+   "sha256": "19ac822d1786267ed78924e3413cc5ea691ebe74a7b246fb5ce3355cf67e40e9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2007.csv.gz": {
+   "path": "soccer/data/matches/E1/2007.csv.gz",
+   "sha256": "d1b3e9930a7a9e9e0e451fd5abafa915afc25f0c594994dca5c8888c60d455ba",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2008.csv.gz": {
+   "path": "soccer/data/matches/E1/2008.csv.gz",
+   "sha256": "47da318a34f7f44d48c3832b5d4c0cb06f4db509383235755ced42eb9d924d5e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2009.csv.gz": {
+   "path": "soccer/data/matches/E1/2009.csv.gz",
+   "sha256": "3ea44d6c5ac103acd3536f5ff8a0136e5bfae1bfcd004bf9676c362379c7acf1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2010.csv.gz": {
+   "path": "soccer/data/matches/E1/2010.csv.gz",
+   "sha256": "0f622c5fd56500944e26e35492a84af48dfbfbdbffce0d94de43387589941b6f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2011.csv.gz": {
+   "path": "soccer/data/matches/E1/2011.csv.gz",
+   "sha256": "4a6dc11e07ada702aa21cafaca84a66f998710a2917502d059b09accb1c5873c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2012.csv.gz": {
+   "path": "soccer/data/matches/E1/2012.csv.gz",
+   "sha256": "b32cc270002e2367336d6f12bc4a7e1bf2d88b061178d8104ed8bdef7d8d8c70",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2013.csv.gz": {
+   "path": "soccer/data/matches/E1/2013.csv.gz",
+   "sha256": "5a57c30aad86f4c501e6a9e7f263feb4ba4b00e7d50eed9d694cc75e9d8e68e7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2014.csv.gz": {
+   "path": "soccer/data/matches/E1/2014.csv.gz",
+   "sha256": "664e2f60835a91bb89d54461979905c050c79b81237ef3bea667a8ddeb596a8f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2015.csv.gz": {
+   "path": "soccer/data/matches/E1/2015.csv.gz",
+   "sha256": "24d310f640081666bd49f3b8d8b780ea27fa493d15bd61b863c2d4ade62e09a4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2016.csv.gz": {
+   "path": "soccer/data/matches/E1/2016.csv.gz",
+   "sha256": "3a80e544da3e0d35b66a7dbf110dd137acb03d1194666aef40480f3750d470a4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2017.csv.gz": {
+   "path": "soccer/data/matches/E1/2017.csv.gz",
+   "sha256": "e1233ec1996508421f6d6ae7f63cb3a082b4261c4c77ea6e4657d57b0d6e29bf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2018.csv.gz": {
+   "path": "soccer/data/matches/E1/2018.csv.gz",
+   "sha256": "e2f1073195cf9f3c348d4ba3c1ead49f9b515bcddb9fffc8da942ee679650cf9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2019.csv.gz": {
+   "path": "soccer/data/matches/E1/2019.csv.gz",
+   "sha256": "a51337c1ab63b1f32a3035b5c544b4c154e94d666d49150e71524075467205a8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2020.csv.gz": {
+   "path": "soccer/data/matches/E1/2020.csv.gz",
+   "sha256": "920c220752339ad6710cb34ebf21e4a1e3336e883628c5e3594b06f808067a64",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2021.csv.gz": {
+   "path": "soccer/data/matches/E1/2021.csv.gz",
+   "sha256": "494156d53f582357398e50678de23b8ec8cae1d89b57137aee67864901c93c3d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2022.csv.gz": {
+   "path": "soccer/data/matches/E1/2022.csv.gz",
+   "sha256": "b499e55568a803fcb0a50a53a03926cbd757deaf8e8a13fe58359d965348e1f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2023.csv.gz": {
+   "path": "soccer/data/matches/E1/2023.csv.gz",
+   "sha256": "bbc1ab987496b09ca13a330f76da3d4b4d49f51f2d7103d6be6d3a9899a81261",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2024.csv.gz": {
+   "path": "soccer/data/matches/E1/2024.csv.gz",
+   "sha256": "1a8d4d96d1e3aee0386c2095f4b985f0b11e9dc56761b0bb94ae435e29f19af2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E1/2025.csv.gz": {
+   "path": "soccer/data/matches/E1/2025.csv.gz",
+   "sha256": "b75ed6c9d293ae1c44bd4e6e17213fff75abdfbb8457dc3f672a01d5ce86acef",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2005.csv.gz": {
+   "path": "soccer/data/matches/E2/2005.csv.gz",
+   "sha256": "115c7439224b363a522bd3cc17034cc8c97547cc9825607a573ae5a7a682328d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2006.csv.gz": {
+   "path": "soccer/data/matches/E2/2006.csv.gz",
+   "sha256": "b558dea1c8ff9c850e8be1ab1b2c0eb45c79d46407816392e2430634946a4312",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2007.csv.gz": {
+   "path": "soccer/data/matches/E2/2007.csv.gz",
+   "sha256": "7e1561a4d91db0bc29b8a004d054bca142c5731eba3516fd87a8348376198cfb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2008.csv.gz": {
+   "path": "soccer/data/matches/E2/2008.csv.gz",
+   "sha256": "48f1dbb792dd3e4339ec4333610ffb3ad58bb85c33d08adde3810abd8a48220e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2009.csv.gz": {
+   "path": "soccer/data/matches/E2/2009.csv.gz",
+   "sha256": "56033a1a5c18c48ae4b99d18bed416ad2b0e6460ca5900085294b1f59fa57c80",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2010.csv.gz": {
+   "path": "soccer/data/matches/E2/2010.csv.gz",
+   "sha256": "a5ddfb746d73edc11564e77f9b8036b8c276d35d71bcf7b84263f4140c286280",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2011.csv.gz": {
+   "path": "soccer/data/matches/E2/2011.csv.gz",
+   "sha256": "739d2e6317f8e5bafed2646e8fafdc80b109778734d0f3a1c324267b214da01e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2012.csv.gz": {
+   "path": "soccer/data/matches/E2/2012.csv.gz",
+   "sha256": "ae0e8db3306e71534f1bbf3c391df6e5da5b7516098fdbf377c3b455ee4c87c7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2013.csv.gz": {
+   "path": "soccer/data/matches/E2/2013.csv.gz",
+   "sha256": "bfaecb514d9ce5060c614c845a2d117b1b85021eddd6f58b41faaffd238cf4dd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2014.csv.gz": {
+   "path": "soccer/data/matches/E2/2014.csv.gz",
+   "sha256": "d84053f66688151b7b28ad1bf2171870805e9ec32fa7ca0ee081c366a4c8c7c7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2015.csv.gz": {
+   "path": "soccer/data/matches/E2/2015.csv.gz",
+   "sha256": "4dabc0ea7226fc815d604dfc6dff0a452067f978f3a079e8df1dcaa2f50d4650",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2016.csv.gz": {
+   "path": "soccer/data/matches/E2/2016.csv.gz",
+   "sha256": "43d04f3ca6e0f83afae648ef041971686e162b49d96d081807ac9194b34cd3f3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2017.csv.gz": {
+   "path": "soccer/data/matches/E2/2017.csv.gz",
+   "sha256": "60995b9f5d0e62d763a95a5a77a1df38800d58f0baf4696ab1b7769762a233d1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2018.csv.gz": {
+   "path": "soccer/data/matches/E2/2018.csv.gz",
+   "sha256": "4d8cb17a84c317f61ac220a331370fa95e84e2353faf6b535bd910400789f853",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2019.csv.gz": {
+   "path": "soccer/data/matches/E2/2019.csv.gz",
+   "sha256": "d0a451e18719570dd6fe3ae6548fc20bb730cfe59b61b877e952e8e50e0ad230",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2020.csv.gz": {
+   "path": "soccer/data/matches/E2/2020.csv.gz",
+   "sha256": "34054f01d1db84e00160cdec7c4dedb9c7c923a26a9c42377f7804220940476f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2021.csv.gz": {
+   "path": "soccer/data/matches/E2/2021.csv.gz",
+   "sha256": "0764c8a6b16ac11af05cd70a85cd207b257ea816654f4ae91e399bcfdad43e6d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2022.csv.gz": {
+   "path": "soccer/data/matches/E2/2022.csv.gz",
+   "sha256": "76a12a0bfd3fdc9904983f55b1b11f35bce59c4ab82d110b1b5edde5974d0f73",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2023.csv.gz": {
+   "path": "soccer/data/matches/E2/2023.csv.gz",
+   "sha256": "acb8ddca17ea0209db277e59ad2a84839e6e65e6520cf443cfa1fe980caf4e22",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2024.csv.gz": {
+   "path": "soccer/data/matches/E2/2024.csv.gz",
+   "sha256": "2d04a4fed16ead8e683582f19fef0f39ff9d23f1672db63992c2d743e59ab6ec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E2/2025.csv.gz": {
+   "path": "soccer/data/matches/E2/2025.csv.gz",
+   "sha256": "a63f8f38cc4c5fb3cfab25d09187f696651429adb0bf60fe78dbf59184832196",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2005.csv.gz": {
+   "path": "soccer/data/matches/E3/2005.csv.gz",
+   "sha256": "ea282978f7e00e105846d223fc97a17535f9c00954cf17f7195c43aa06df2d61",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2006.csv.gz": {
+   "path": "soccer/data/matches/E3/2006.csv.gz",
+   "sha256": "ca262b2ab844d9c2a039acd1692606e2e75aca28f2442376f929e5ed2cac4631",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2007.csv.gz": {
+   "path": "soccer/data/matches/E3/2007.csv.gz",
+   "sha256": "f20d44ab13e438ea55c2160b94b343d21e33ecb2864f2864d98d7232ea1d7211",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2008.csv.gz": {
+   "path": "soccer/data/matches/E3/2008.csv.gz",
+   "sha256": "cb308cacfaae4246a517d5a52d12fed1f3748438953733a5917a004de3612063",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2009.csv.gz": {
+   "path": "soccer/data/matches/E3/2009.csv.gz",
+   "sha256": "8aec80008af1e077ff1bb09fd430a18c9c56d9908f2e132f5bb710593f4977bc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2010.csv.gz": {
+   "path": "soccer/data/matches/E3/2010.csv.gz",
+   "sha256": "86372fa01b96eddddc9da838efaeaca9c007c04c84ee710051455c6c39b82ac9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2011.csv.gz": {
+   "path": "soccer/data/matches/E3/2011.csv.gz",
+   "sha256": "4cdf9454c5cd0e1624eab01a770e24a76bc9850a55b1902db3cbf0ae167c5d2d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2012.csv.gz": {
+   "path": "soccer/data/matches/E3/2012.csv.gz",
+   "sha256": "f34d173d8119549206c8d12ce9836a30740c1622293264d676586ba4a7bf75d9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2013.csv.gz": {
+   "path": "soccer/data/matches/E3/2013.csv.gz",
+   "sha256": "e1872a8ed755cd677e64d380b1fa8b2e43ac3c75c68bbae0a20de982db42f6f7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2014.csv.gz": {
+   "path": "soccer/data/matches/E3/2014.csv.gz",
+   "sha256": "4f96c5966f0222253904b615e41c066d7eb4245fd530dd1dd54903cdbfccdd54",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2015.csv.gz": {
+   "path": "soccer/data/matches/E3/2015.csv.gz",
+   "sha256": "fcbdf8e9182a4041093507b27e523fc92b2939d2fe2be76a49398b7eb801b24a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2016.csv.gz": {
+   "path": "soccer/data/matches/E3/2016.csv.gz",
+   "sha256": "22b961e705c1e57377bb647d99f0102fbbf2ec38e8241fc770530e16956832b5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2017.csv.gz": {
+   "path": "soccer/data/matches/E3/2017.csv.gz",
+   "sha256": "7bede1f3ffc8bd87776f9fa2c2accc05eaa96ba9b5510a168a46d0dc09a79943",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2018.csv.gz": {
+   "path": "soccer/data/matches/E3/2018.csv.gz",
+   "sha256": "8b98514769c3a3e7e0d11788d6fec0130836f6210389f0c80f404f0c4b39759a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2019.csv.gz": {
+   "path": "soccer/data/matches/E3/2019.csv.gz",
+   "sha256": "2485e0acfbb35ca209e18107531ccfd6dc4ef28c3b005b37634d069d25aa9b1d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2020.csv.gz": {
+   "path": "soccer/data/matches/E3/2020.csv.gz",
+   "sha256": "2e252f785d854de3a9410edf85c8bf0de0470a76963ef249f2dd55453d0cc04d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2021.csv.gz": {
+   "path": "soccer/data/matches/E3/2021.csv.gz",
+   "sha256": "53abaa111d204900d4bcb45ee06ce29974cb0b58134daf56b1e15c6f8de6158f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2022.csv.gz": {
+   "path": "soccer/data/matches/E3/2022.csv.gz",
+   "sha256": "76a1537bb4c0c6363d64e43ef6ad7aec04d333863ce103a57fa6dffcac7b82ea",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2023.csv.gz": {
+   "path": "soccer/data/matches/E3/2023.csv.gz",
+   "sha256": "04cb2e6b694336c23adb35135f501d65845041c0b7b3045fcc5c35542dcb5ab3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2024.csv.gz": {
+   "path": "soccer/data/matches/E3/2024.csv.gz",
+   "sha256": "3e7dc9db697e626488fbce8b1b2c9982f59eaf08a641c026b1bf0a6f8895e0a5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:E3/2025.csv.gz": {
+   "path": "soccer/data/matches/E3/2025.csv.gz",
+   "sha256": "8a6f154dec5094249f98f789b00aa03939259894c2153e5421f10b1e68f32352",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2005.csv.gz": {
+   "path": "soccer/data/matches/EC/2005.csv.gz",
+   "sha256": "14b7f690f2745e29097af19a0390a42da8ab485cb1264a61468ea681e470a9fa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2006.csv.gz": {
+   "path": "soccer/data/matches/EC/2006.csv.gz",
+   "sha256": "20e578be3b61f46a6b05185a9347ebd2a5e8c94b93e31f226678bffbf2fbb3d9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2007.csv.gz": {
+   "path": "soccer/data/matches/EC/2007.csv.gz",
+   "sha256": "dff3e113f79763ca76b375785dfc1ed12e1aa004dc58dd56d308ae57b84a08a1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2008.csv.gz": {
+   "path": "soccer/data/matches/EC/2008.csv.gz",
+   "sha256": "5a3ae7f163c5988d0d5d9ffd76e33b281eb3ad1f276e18e69124d87689d9695c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2009.csv.gz": {
+   "path": "soccer/data/matches/EC/2009.csv.gz",
+   "sha256": "c97372c01ec884fd87329112256138b1cefd46033b6dfe9b10f998835358ca24",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2010.csv.gz": {
+   "path": "soccer/data/matches/EC/2010.csv.gz",
+   "sha256": "377db291515a3b635ba405249ba98569ff71c0e96951bf5002c50bcf78a03c75",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2011.csv.gz": {
+   "path": "soccer/data/matches/EC/2011.csv.gz",
+   "sha256": "07cca9efc8863f4c6036abd4e840a8d1fd81aaef74bb559ecb0f5949750e4caa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2012.csv.gz": {
+   "path": "soccer/data/matches/EC/2012.csv.gz",
+   "sha256": "4056c3269e2440992857f70341162f49a804c94adc58d3a8e2f485c398cd312d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2013.csv.gz": {
+   "path": "soccer/data/matches/EC/2013.csv.gz",
+   "sha256": "4f9c1217d772d81757b8df8c4a2e9c996ceb0f990d266639c086513fa0438489",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2014.csv.gz": {
+   "path": "soccer/data/matches/EC/2014.csv.gz",
+   "sha256": "c5ac820c1a954e75db083afaa0d07e258332597ccfe9055bd172b957b2a7db76",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2015.csv.gz": {
+   "path": "soccer/data/matches/EC/2015.csv.gz",
+   "sha256": "31cb8914e7bea0b572f4d25ee5fe4c8cb8870c9c0f271320f30e6fb2b903d7c7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2016.csv.gz": {
+   "path": "soccer/data/matches/EC/2016.csv.gz",
+   "sha256": "66cd2adf6491ad31d450443f82fbb30530c8325c74e90752294b84f7676d6ea3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2017.csv.gz": {
+   "path": "soccer/data/matches/EC/2017.csv.gz",
+   "sha256": "13db583d8dbc038ef78bd4f87ed4fa9d75e21c464d1db7e4e5b2889216d5539a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2018.csv.gz": {
+   "path": "soccer/data/matches/EC/2018.csv.gz",
+   "sha256": "e706a5996d2ab1e18808baa9ffa5a49116f0b8a1f5d85e04780f573ef4bafce4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2019.csv.gz": {
+   "path": "soccer/data/matches/EC/2019.csv.gz",
+   "sha256": "d78e1687a5dde12443d6b371a0deddf575516b9a8da737a54f4f7774cbe6518a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2020.csv.gz": {
+   "path": "soccer/data/matches/EC/2020.csv.gz",
+   "sha256": "3e5e72958cedff927e05897d845c49c3006d921195d5a48d599b732ac53cc264",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2021.csv.gz": {
+   "path": "soccer/data/matches/EC/2021.csv.gz",
+   "sha256": "3387980460cab4b3ff5c4f2cc909c6b4f3a4c0cf0540f18028d9fd6e7b64cc39",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2022.csv.gz": {
+   "path": "soccer/data/matches/EC/2022.csv.gz",
+   "sha256": "9bb7b626b3f46e7c3cdc8c6c8807e7dc900a2299a56391c0b4fed58fee65cc7e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2023.csv.gz": {
+   "path": "soccer/data/matches/EC/2023.csv.gz",
+   "sha256": "5499d2971955e9d1ad0bfa5f85bc37e0e836ed8505bef12c457104e8e45f5087",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2024.csv.gz": {
+   "path": "soccer/data/matches/EC/2024.csv.gz",
+   "sha256": "16eeae126a9613ea77c77901b8b55104b77180b9d0c5a0e4465eba521123b869",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:EC/2025.csv.gz": {
+   "path": "soccer/data/matches/EC/2025.csv.gz",
+   "sha256": "db0adf7ce2e1eff3ee60845a475fea8e109c86da960958f119bfc3c7b804b760",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2005.csv.gz": {
+   "path": "soccer/data/matches/F1/2005.csv.gz",
+   "sha256": "0afeb4f048e48f9691981c7726e7e561f6d0aec3aa99c93fd303ed192e8c997b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2006.csv.gz": {
+   "path": "soccer/data/matches/F1/2006.csv.gz",
+   "sha256": "bfa47185536fb98790f62db72be005b407f527d4fa5e39fe8246587437121f05",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2007.csv.gz": {
+   "path": "soccer/data/matches/F1/2007.csv.gz",
+   "sha256": "86e171f08a826dd1a166276330a51959a8d36e84afd81f1275fb6b7f873e5c25",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2008.csv.gz": {
+   "path": "soccer/data/matches/F1/2008.csv.gz",
+   "sha256": "972988452e52ce953f21e5b26a863d57ce77739ed2dc5a4d29f85d871fe94dbf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2009.csv.gz": {
+   "path": "soccer/data/matches/F1/2009.csv.gz",
+   "sha256": "c20ea093559f85a44992a6e8f457b06d12eb1d89acc7254461ea057aed15a233",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2010.csv.gz": {
+   "path": "soccer/data/matches/F1/2010.csv.gz",
+   "sha256": "d78f82c872c6da753b9f236c25940ae4cfd8eb2bbc33c32d0984fed04c3c2d26",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2011.csv.gz": {
+   "path": "soccer/data/matches/F1/2011.csv.gz",
+   "sha256": "9a36252f1dee48ec666cafcb8356bfd4c84e0802109d26b098882eebf7768987",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2012.csv.gz": {
+   "path": "soccer/data/matches/F1/2012.csv.gz",
+   "sha256": "c9f03c863bdec09aa9bc1f3881c41ca0518756d8cf3a7477a497e2e2efb542ee",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2013.csv.gz": {
+   "path": "soccer/data/matches/F1/2013.csv.gz",
+   "sha256": "99aea9c4d268ee763baeb659a30f7fa19184e0725496fca0106db3ee48eb6113",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2014.csv.gz": {
+   "path": "soccer/data/matches/F1/2014.csv.gz",
+   "sha256": "226a9c9b1d59e6c1af6fbcbb336116bd24bc520d3a9abc227b80f3e80b6f3d78",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2015.csv.gz": {
+   "path": "soccer/data/matches/F1/2015.csv.gz",
+   "sha256": "d17ec938afa5b9c059ec8b8d759b1daf3815913f3281fe1d9106edb3f006e6de",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2016.csv.gz": {
+   "path": "soccer/data/matches/F1/2016.csv.gz",
+   "sha256": "d6f4ba5ba4ba66ef6bf8355e3dab011b8ce4b634e89b8c7a235d6dc38fb518c4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2017.csv.gz": {
+   "path": "soccer/data/matches/F1/2017.csv.gz",
+   "sha256": "bf1833329eb99d1d9c5e9827f4030fe51b3323d759bf8d88d3bb13f931abf340",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2018.csv.gz": {
+   "path": "soccer/data/matches/F1/2018.csv.gz",
+   "sha256": "372d6ca841c0f6ea582d49cc1294cee6dab73064a4a344c10f9d8989ebfa032a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2019.csv.gz": {
+   "path": "soccer/data/matches/F1/2019.csv.gz",
+   "sha256": "c2a5e18e9379265e7cfd7ac54eac22908014b218d26c8055c7bb270cf25e5545",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2020.csv.gz": {
+   "path": "soccer/data/matches/F1/2020.csv.gz",
+   "sha256": "95795c45d3d3b0cee46d44d41bf24b0380fdb2b8f54d6a885882dfbb4ba241ef",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2021.csv.gz": {
+   "path": "soccer/data/matches/F1/2021.csv.gz",
+   "sha256": "ef892d5bc2338e04417fbdcab3082cc17f0ad374a0ec4ac512b71c90d179e6e2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2022.csv.gz": {
+   "path": "soccer/data/matches/F1/2022.csv.gz",
+   "sha256": "4593e87adf0745c4dff545f63c6d9c60771cb37f3351ff8dde31c318640b10f2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2023.csv.gz": {
+   "path": "soccer/data/matches/F1/2023.csv.gz",
+   "sha256": "cdf5759938f3748178f0f93c43a408e083d940e72b8396f0c230384f314d4a72",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2024.csv.gz": {
+   "path": "soccer/data/matches/F1/2024.csv.gz",
+   "sha256": "f61645087fb5c25ae1b1a0a295021f01c23c46de663d7376480771cf2515b355",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F1/2025.csv.gz": {
+   "path": "soccer/data/matches/F1/2025.csv.gz",
+   "sha256": "fbb717a2f4f9014d411a1603b24ae0f6cfaea26a59e125dea730a98d73468ba1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2005.csv.gz": {
+   "path": "soccer/data/matches/F2/2005.csv.gz",
+   "sha256": "1296769f36b88ce29c2e5d5a0e0c932743eaf171d731d9e4d70b84312701b76a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2006.csv.gz": {
+   "path": "soccer/data/matches/F2/2006.csv.gz",
+   "sha256": "a2a690ec7ba8bdb32e5e518c7c914b61b938ff0e72895a945e379f7204a8a54c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2007.csv.gz": {
+   "path": "soccer/data/matches/F2/2007.csv.gz",
+   "sha256": "4c33eb633115863f7cb48d9f1cfcce74e1026de3b627abdcd3a119be6f7697be",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2008.csv.gz": {
+   "path": "soccer/data/matches/F2/2008.csv.gz",
+   "sha256": "18e4538bb234735e85c44cebd01240c529e76e4980472baddf8eeddd610d85ec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2009.csv.gz": {
+   "path": "soccer/data/matches/F2/2009.csv.gz",
+   "sha256": "f195d8c6ec948dda2ba764f53a7df22e0367a37d5a1a59b205b9a83687c04bca",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2010.csv.gz": {
+   "path": "soccer/data/matches/F2/2010.csv.gz",
+   "sha256": "fd1b486b2cc0a430750435fcd9a34ef6cd0b228509ddaaa85e86aed3f8eafb01",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2011.csv.gz": {
+   "path": "soccer/data/matches/F2/2011.csv.gz",
+   "sha256": "29ddf7e838f720d876a4010ed7debb2664330c9f84b075c4afb364dc878b7676",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2012.csv.gz": {
+   "path": "soccer/data/matches/F2/2012.csv.gz",
+   "sha256": "89411a3f22318826d8f01a91a32311a97edf84abacf89bc8b0de75f21650343c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2013.csv.gz": {
+   "path": "soccer/data/matches/F2/2013.csv.gz",
+   "sha256": "1f6642f55e737404529f6b70aadfe3ca541d6ecfc70980bc29bcd2490b205a88",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2014.csv.gz": {
+   "path": "soccer/data/matches/F2/2014.csv.gz",
+   "sha256": "c66b2ba2ecc0b2fc77310c6a82707496cd7dcb187a38584376449c40664fbcd8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2015.csv.gz": {
+   "path": "soccer/data/matches/F2/2015.csv.gz",
+   "sha256": "9efde2cf7e0f960b2c00ba09301b565fda125e0435ddd69261a8c2d41a3247b3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2016.csv.gz": {
+   "path": "soccer/data/matches/F2/2016.csv.gz",
+   "sha256": "2e77f8e54ce732f11699957449c49596b88429c2d413d9f8fd912dd8884321e3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2017.csv.gz": {
+   "path": "soccer/data/matches/F2/2017.csv.gz",
+   "sha256": "4f93ee31d73a5c693b5d7d2f4ba17af26d098fcd17ff7b5246764bf1acc08f5e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2018.csv.gz": {
+   "path": "soccer/data/matches/F2/2018.csv.gz",
+   "sha256": "709bf7dd40067598ad6a6d772c71d32b8f70306327864905280f67b9109b55fb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2019.csv.gz": {
+   "path": "soccer/data/matches/F2/2019.csv.gz",
+   "sha256": "47445b69a90927b552b34b2a1bea930520d10e0bfe73bf2410f4825dd69634f9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2020.csv.gz": {
+   "path": "soccer/data/matches/F2/2020.csv.gz",
+   "sha256": "252324d557a4dedec6aaf94659d7c4eb73ea86cda90cf0d25556daea4a75c14a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2021.csv.gz": {
+   "path": "soccer/data/matches/F2/2021.csv.gz",
+   "sha256": "c3a29f311b067bf897f10c66d00917919ac265fc2febb486be93957b07a9e262",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2022.csv.gz": {
+   "path": "soccer/data/matches/F2/2022.csv.gz",
+   "sha256": "3d2db30f0a34103159a88d50bf423870fd2cb854b299912b0be9a8f4cd310fec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2023.csv.gz": {
+   "path": "soccer/data/matches/F2/2023.csv.gz",
+   "sha256": "db41ba26f01b409fdce9a77039e5dec5753eb89b5fbd11564264d8d0dbcce472",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2024.csv.gz": {
+   "path": "soccer/data/matches/F2/2024.csv.gz",
+   "sha256": "acb324a461ef6bc2f31db905a94fcd5b2e36729718fe0e08d189f1cc82ba0f43",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:F2/2025.csv.gz": {
+   "path": "soccer/data/matches/F2/2025.csv.gz",
+   "sha256": "3c43c97650d415563d2b6788884bff65b50c05aacf15c26f064121a6a9e86775",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2012.csv.gz": {
+   "path": "soccer/data/matches/FIN/2012.csv.gz",
+   "sha256": "fe085147b1d9ca5d801fd312e7646c636ce21dbf5d400c26d53c90e52111bdb8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2013.csv.gz": {
+   "path": "soccer/data/matches/FIN/2013.csv.gz",
+   "sha256": "f54a68cda4b297ecfeca38aadf766d2dcbad13d39094b7b949b06937c3d6d75f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2014.csv.gz": {
+   "path": "soccer/data/matches/FIN/2014.csv.gz",
+   "sha256": "2653c0cb57032db8a7f06fa7839fbfc199cd4ded78b6b5adcf80fdd019b1c501",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2015.csv.gz": {
+   "path": "soccer/data/matches/FIN/2015.csv.gz",
+   "sha256": "bf930705c67f03d64a7be539012e7c54e89099e0b5a8b332af957905aaf44b97",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2016.csv.gz": {
+   "path": "soccer/data/matches/FIN/2016.csv.gz",
+   "sha256": "7d382e35d3355532008ae83f2f60630fdad71cf6e5ec8e06c39ef400aa0d3f04",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2017.csv.gz": {
+   "path": "soccer/data/matches/FIN/2017.csv.gz",
+   "sha256": "e307fb99b8ac20484dc673c6158529499e332f1fca266a1069f1e5d930d0745f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2018.csv.gz": {
+   "path": "soccer/data/matches/FIN/2018.csv.gz",
+   "sha256": "d8d0239fcc2d79bdf9c6fae59ef8945a317092169ff55870d3508d98e13088a7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2019.csv.gz": {
+   "path": "soccer/data/matches/FIN/2019.csv.gz",
+   "sha256": "aa8d80beb3cb7a8009cbe6d358fa1db9d0e5526f6d8afe00e7d953ab3fb2b06c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2020.csv.gz": {
+   "path": "soccer/data/matches/FIN/2020.csv.gz",
+   "sha256": "0e1c4798e1313d579fda1b60b7ac9194c64f69377b79472556097be25bfda650",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2021.csv.gz": {
+   "path": "soccer/data/matches/FIN/2021.csv.gz",
+   "sha256": "358f6e89d3ba1ec5a3b00721c8b0de2a29bf88b58f6f89e87897a741d11daafb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2022.csv.gz": {
+   "path": "soccer/data/matches/FIN/2022.csv.gz",
+   "sha256": "389c999aeafe14b5ae652fec38f31cc6a0c0f6914df4b1d5ce68dba7ae3a7581",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2023.csv.gz": {
+   "path": "soccer/data/matches/FIN/2023.csv.gz",
+   "sha256": "9d6307f19323231872bed4fe3baa32581f8c8b97484c2a8a77fe1c958f1b6045",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2024.csv.gz": {
+   "path": "soccer/data/matches/FIN/2024.csv.gz",
+   "sha256": "728b1d420cc2b126b141078bd7e91439df85cd8786d909e0e65bebddf86b4751",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:FIN/2025.csv.gz": {
+   "path": "soccer/data/matches/FIN/2025.csv.gz",
+   "sha256": "4ed6a6d25ebd00aae55fa43aeff4d88479f60d3dd8e8af04b3960dc0fd3321fc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2005.csv.gz": {
+   "path": "soccer/data/matches/G1/2005.csv.gz",
+   "sha256": "6fef8dd25b0dbc802d52d057d9f2ca3b9afdfe791d94b9347b6b72344661f03b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2006.csv.gz": {
+   "path": "soccer/data/matches/G1/2006.csv.gz",
+   "sha256": "04065dbb76d932a6559e2a0f7df3ce5357b68a083af4a842d784a3d5adf07771",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2007.csv.gz": {
+   "path": "soccer/data/matches/G1/2007.csv.gz",
+   "sha256": "60e07659a68ac950256676574129cbbae6a1a3cdb29b88c3da54e24c3d2684d4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2008.csv.gz": {
+   "path": "soccer/data/matches/G1/2008.csv.gz",
+   "sha256": "f72751c33239b3b864b283c8b14e36dad1a1b0e0fb932cc54773a7c0162ce31b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2009.csv.gz": {
+   "path": "soccer/data/matches/G1/2009.csv.gz",
+   "sha256": "daa2d97c19845a90bd90e0cec201b50aecc3340f7059a1353b1c82a2de9065e7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2010.csv.gz": {
+   "path": "soccer/data/matches/G1/2010.csv.gz",
+   "sha256": "afbda33ac849360510d8051c681651a830bd458abb6e96421a7885cdf4cbeaf9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2011.csv.gz": {
+   "path": "soccer/data/matches/G1/2011.csv.gz",
+   "sha256": "9de9f95cc8175fd700d391366aeca4cea1c1edb2433e42a8eda5fd97fce70b49",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2012.csv.gz": {
+   "path": "soccer/data/matches/G1/2012.csv.gz",
+   "sha256": "98af9784bb4770037e1616c49891262b8b1f36222f41e408244066eeb520ae57",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2013.csv.gz": {
+   "path": "soccer/data/matches/G1/2013.csv.gz",
+   "sha256": "d0635ec7c1977e5f6fcbf302f396ebb1ce50af675d86f6515a7b4e842850e639",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2014.csv.gz": {
+   "path": "soccer/data/matches/G1/2014.csv.gz",
+   "sha256": "cd7f6ab91de5ce74cf0f2235a58a5ad917c5332746de6fec91c993370d8232df",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2015.csv.gz": {
+   "path": "soccer/data/matches/G1/2015.csv.gz",
+   "sha256": "858096aca33fb5be89809819e48f398e3f07ef59222cb7479e53171d8b58d1ac",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2016.csv.gz": {
+   "path": "soccer/data/matches/G1/2016.csv.gz",
+   "sha256": "e0dbfdd22f5140da1f71fc2032ad3c5cdfd8b7a7c4fbb452ba02213f3bbe7a05",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2017.csv.gz": {
+   "path": "soccer/data/matches/G1/2017.csv.gz",
+   "sha256": "97ae6e372aa9f7a19876377cbf819e6af420e268b43bc51a9b5b04e5651d980e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2018.csv.gz": {
+   "path": "soccer/data/matches/G1/2018.csv.gz",
+   "sha256": "0af255c376ed7659d16929904c6f1c8ec94119478cb411588af57d5c465f4957",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2019.csv.gz": {
+   "path": "soccer/data/matches/G1/2019.csv.gz",
+   "sha256": "c7c455a8aab79cd3674a45f1722500f8789327f7f3354bcbdbe1e7703a7fd1ee",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2020.csv.gz": {
+   "path": "soccer/data/matches/G1/2020.csv.gz",
+   "sha256": "29adbf74b7f824199cc0e79ede0051375587eccb74c502f8ec2382ccbe648f35",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2021.csv.gz": {
+   "path": "soccer/data/matches/G1/2021.csv.gz",
+   "sha256": "6dd548007595f0c80c0bfea3a81d8a04bc0a4cc70bc67d8e9893ad41f3573428",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2022.csv.gz": {
+   "path": "soccer/data/matches/G1/2022.csv.gz",
+   "sha256": "7fc7c155415dd83b9169ea413275d849d6036268565bd52a48a1037686a2824d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2023.csv.gz": {
+   "path": "soccer/data/matches/G1/2023.csv.gz",
+   "sha256": "1555274e5f6f3bd351e683a5edc8026ce0aef15591132609bfec424fab80b4d8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2024.csv.gz": {
+   "path": "soccer/data/matches/G1/2024.csv.gz",
+   "sha256": "f69a0bef199693a77b9e8628d5b9175eb2bbf9fab87b3ed7227392759537cce6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:G1/2025.csv.gz": {
+   "path": "soccer/data/matches/G1/2025.csv.gz",
+   "sha256": "115c0c367992477bf257ddf01ad708c344f9479c0172f8cd0fced8629db228de",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2005.csv.gz": {
+   "path": "soccer/data/matches/I1/2005.csv.gz",
+   "sha256": "85636b4cfa42809d9f92b1f87db20693e574f226a4b383ed287edaabdaebd449",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2006.csv.gz": {
+   "path": "soccer/data/matches/I1/2006.csv.gz",
+   "sha256": "9cc54473c247b2bf3181ebb7cec47e4b873bb41ca3a539120fb8190cd63a827c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2007.csv.gz": {
+   "path": "soccer/data/matches/I1/2007.csv.gz",
+   "sha256": "2a98b7ba340105f1d988d7bd48690f785fda371eda7a66c8dcd0086667b424cf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2008.csv.gz": {
+   "path": "soccer/data/matches/I1/2008.csv.gz",
+   "sha256": "7b256e2f6929cbf7ab769d9d9c68c44158f6e7a7ab137303c97708b3d18fe3cb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2009.csv.gz": {
+   "path": "soccer/data/matches/I1/2009.csv.gz",
+   "sha256": "00818ad4062cbe81918864c877aaf2e4e0b7f945b3327fb59c3c80dd97bb3b77",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2010.csv.gz": {
+   "path": "soccer/data/matches/I1/2010.csv.gz",
+   "sha256": "1d4583e251cf7b6c8342d8d92ed6394620921660e5cea82f6083e0dd9164cceb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2011.csv.gz": {
+   "path": "soccer/data/matches/I1/2011.csv.gz",
+   "sha256": "a8a97911591e48a6cb9b88ce14703efa2ac8dc4770c25930ad60b6943253e7ee",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2012.csv.gz": {
+   "path": "soccer/data/matches/I1/2012.csv.gz",
+   "sha256": "805de8876005dd03eda2a14efb8001f66222c3b687cc0944e5c39e9bb4954ed7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2013.csv.gz": {
+   "path": "soccer/data/matches/I1/2013.csv.gz",
+   "sha256": "a643d4dfea589ec761fed5d9d1a3c78941bfd39ebd4094ab8f97a9146cafeae6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2014.csv.gz": {
+   "path": "soccer/data/matches/I1/2014.csv.gz",
+   "sha256": "cacb506bb4912f24c71238e3e7ec876564216ea1939e48dddaaab05c2d1d7302",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2015.csv.gz": {
+   "path": "soccer/data/matches/I1/2015.csv.gz",
+   "sha256": "01b65df323a2b575dd8bd5b4524cdc790fcf8cde7a69822e86e70cfeba680fb5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2016.csv.gz": {
+   "path": "soccer/data/matches/I1/2016.csv.gz",
+   "sha256": "7f0359d4e98ef78c4d0c6c80742834f988ce4a766e34042049fb9929f939645a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2017.csv.gz": {
+   "path": "soccer/data/matches/I1/2017.csv.gz",
+   "sha256": "9b62f972e0d45f04a8b4e2ca6e75e68a4b869215671592ce0283cdad04d004c0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2018.csv.gz": {
+   "path": "soccer/data/matches/I1/2018.csv.gz",
+   "sha256": "1c0e75f6e56aedde712533fd1b2ae976b598cb36f6db4918bb070623509a5a76",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2019.csv.gz": {
+   "path": "soccer/data/matches/I1/2019.csv.gz",
+   "sha256": "1dd90dda1b0cdda9e572d511f361bdd04a6bd1be729b44fa55746da6cf605620",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2020.csv.gz": {
+   "path": "soccer/data/matches/I1/2020.csv.gz",
+   "sha256": "0d89ddaeaef8760172ac860053c3958cab7b7bed86722c6bac78c4c57e4562e5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2021.csv.gz": {
+   "path": "soccer/data/matches/I1/2021.csv.gz",
+   "sha256": "a49337fd5a9b908d5a9b8bbab5de2716bebc6ea6053bc80c8d6f78f6efdd39e6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2022.csv.gz": {
+   "path": "soccer/data/matches/I1/2022.csv.gz",
+   "sha256": "f856c6943a8100476a9de3ed862dd4485bcd4b8eddad500f7f5ebc33f2ff146a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2023.csv.gz": {
+   "path": "soccer/data/matches/I1/2023.csv.gz",
+   "sha256": "1ee4d36bb7bf24f0d1b9f3fd8210d3b1c0b2cb3901fb31c4bafa573d52634d1d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2024.csv.gz": {
+   "path": "soccer/data/matches/I1/2024.csv.gz",
+   "sha256": "068693e813f0526dac63effcb0250575c7047264ef9f1f522358344d7f70d5b9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I1/2025.csv.gz": {
+   "path": "soccer/data/matches/I1/2025.csv.gz",
+   "sha256": "683eebf9db3d72510cc51d4331aa82c6065b3016e7218d57c6f9050527ea9ed8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2005.csv.gz": {
+   "path": "soccer/data/matches/I2/2005.csv.gz",
+   "sha256": "9d10a785e65a8a02a7bb3dd52776712d745ac697d51dec44a52780fc21c22a83",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2006.csv.gz": {
+   "path": "soccer/data/matches/I2/2006.csv.gz",
+   "sha256": "f815a4f97b3ee2492a9ade5db1af811218aefa3f1677d2bf853ea5184c6ff1d2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2007.csv.gz": {
+   "path": "soccer/data/matches/I2/2007.csv.gz",
+   "sha256": "c6523f376128e63f15cd8bebef9f5c3622f6eb2d3989b081499489d10d5a87ec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2008.csv.gz": {
+   "path": "soccer/data/matches/I2/2008.csv.gz",
+   "sha256": "0783cbbe4b2a5fbdd5db8d4c772408750abdde3de9af13f6f58cb0706fdf29b7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2009.csv.gz": {
+   "path": "soccer/data/matches/I2/2009.csv.gz",
+   "sha256": "c1786952b7650a2bf7fc6950ee6a792d379c9199093dff9a340e5760daf76a85",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2010.csv.gz": {
+   "path": "soccer/data/matches/I2/2010.csv.gz",
+   "sha256": "9d1b337d24127dab11f7e93c456025896d7e8a8c360e0e62f2ed63c8f0daf941",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2011.csv.gz": {
+   "path": "soccer/data/matches/I2/2011.csv.gz",
+   "sha256": "f7f59f682aff143345ecb1967e1d9c346f9cbe062969332ea11b615c63881131",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2012.csv.gz": {
+   "path": "soccer/data/matches/I2/2012.csv.gz",
+   "sha256": "d38572ebb8a06dcbf396ae0f4d72472b55c5aca6130c574f12214cb27a78a83e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2013.csv.gz": {
+   "path": "soccer/data/matches/I2/2013.csv.gz",
+   "sha256": "1ff0495cb845452866e80c5f800fc9440d974d87c0b3d89800bbeac3ccf00715",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2014.csv.gz": {
+   "path": "soccer/data/matches/I2/2014.csv.gz",
+   "sha256": "9ffdc0704717310b6af59dcdf9cd0f349d15a72a410f0219da1b774fd90615c9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2015.csv.gz": {
+   "path": "soccer/data/matches/I2/2015.csv.gz",
+   "sha256": "0ac213d35e9d504018e2991385f7f40540d280fb42f007a7c01c228da42c4b2d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2016.csv.gz": {
+   "path": "soccer/data/matches/I2/2016.csv.gz",
+   "sha256": "2ba7399030309dabc44f37198ef00d45de1b460bbf0ed2a18088bacb40b596ff",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2017.csv.gz": {
+   "path": "soccer/data/matches/I2/2017.csv.gz",
+   "sha256": "e0edbb5e07cfc41d56b59efd75e77726a4c02aa0d90a140157d6f1c2a2d1633a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2018.csv.gz": {
+   "path": "soccer/data/matches/I2/2018.csv.gz",
+   "sha256": "c7d36d15356e6fa62e2f8334879ca04385574cdd5b6a6fbf9cd77f283fe642bc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2019.csv.gz": {
+   "path": "soccer/data/matches/I2/2019.csv.gz",
+   "sha256": "dc4ffd4d0f2bb6e9f9068c62068c53aa328fe5a80ae33d50f548a919a88068ca",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2020.csv.gz": {
+   "path": "soccer/data/matches/I2/2020.csv.gz",
+   "sha256": "6318ee4ac548e3d4aa44972a7866de4c270e5e04980d363329b6a6f3236440cc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2021.csv.gz": {
+   "path": "soccer/data/matches/I2/2021.csv.gz",
+   "sha256": "7082a10b4081a2a941624153f0db6ef8fc243e5f7c7988ba41b75700743a0873",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2022.csv.gz": {
+   "path": "soccer/data/matches/I2/2022.csv.gz",
+   "sha256": "b604313debc4f15a5b05c4e24f90f097e1e9a4bbcbd1cb78562ff988bb047224",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2023.csv.gz": {
+   "path": "soccer/data/matches/I2/2023.csv.gz",
+   "sha256": "6992c6b013461df68e53f815c3b38db13e278ca5b0ee7c11824b7a5116651284",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2024.csv.gz": {
+   "path": "soccer/data/matches/I2/2024.csv.gz",
+   "sha256": "31e27635d3af85560722c5f8f9bc5000293f0f3578a62f507ed08b2c84ee6d14",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:I2/2025.csv.gz": {
+   "path": "soccer/data/matches/I2/2025.csv.gz",
+   "sha256": "db63f92e448f5df7b0dc7c0535f9fdde6154d7aaba89abec35fbb2994265f3c6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2012.csv.gz": {
+   "path": "soccer/data/matches/IRL/2012.csv.gz",
+   "sha256": "f4f5bd4e7d3bce54f67a4f0483dc826e5083c6575630989d44d21dbf17ff2dc3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2013.csv.gz": {
+   "path": "soccer/data/matches/IRL/2013.csv.gz",
+   "sha256": "c9134dc0936e03b7b06a7a2bd1553b2b4dd066d93e680aee871eb03631149753",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2014.csv.gz": {
+   "path": "soccer/data/matches/IRL/2014.csv.gz",
+   "sha256": "501420e9df0bca1f84595c223d53ac77f2e7d6fa60dc5f2d4472c8330078dd86",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2015.csv.gz": {
+   "path": "soccer/data/matches/IRL/2015.csv.gz",
+   "sha256": "0b1d6ca7513661109053fda250bf6e47caee41f1f64651e896feb7be1ecfd38f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2016.csv.gz": {
+   "path": "soccer/data/matches/IRL/2016.csv.gz",
+   "sha256": "894cedea8804a30dc616fe0262c404eb8eea835e9242e4c8cedfd21d86c54ebc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2017.csv.gz": {
+   "path": "soccer/data/matches/IRL/2017.csv.gz",
+   "sha256": "fabfbb245a2e529a747f003fce5c5ab94c4fcddade5533493e88b9f32e709a04",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2018.csv.gz": {
+   "path": "soccer/data/matches/IRL/2018.csv.gz",
+   "sha256": "9d50f227d9896f926b6dec167f73e3c75dd95221fff74b02a704c7edd273f0a4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2019.csv.gz": {
+   "path": "soccer/data/matches/IRL/2019.csv.gz",
+   "sha256": "70aea3eff14ec726dafc5c5a041865f61f4fe9b1f5e38fc335a30b8f9e4f50d0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2020.csv.gz": {
+   "path": "soccer/data/matches/IRL/2020.csv.gz",
+   "sha256": "38b0827fcfc4f392380be533920f515c0cc9df97e7136817fd5901640f265f95",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2021.csv.gz": {
+   "path": "soccer/data/matches/IRL/2021.csv.gz",
+   "sha256": "2fb2821fd39918c7c40d96da44773c35e7670cdac9a802ba0a50082c199f2595",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2022.csv.gz": {
+   "path": "soccer/data/matches/IRL/2022.csv.gz",
+   "sha256": "dc2521c02dfa4920fabba2e0fc3b04adca1e5dbc83bf2eac454a8ac4db5393dd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2023.csv.gz": {
+   "path": "soccer/data/matches/IRL/2023.csv.gz",
+   "sha256": "622c57f97421bee77ca1b7a4c09bb4ddbd7ea8fd097e22cd7a2672c16d6a0e8b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2024.csv.gz": {
+   "path": "soccer/data/matches/IRL/2024.csv.gz",
+   "sha256": "3b800085ee873b17d4cd19abacd236cd05fc1028b4296348db21df2865ade2fe",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:IRL/2025.csv.gz": {
+   "path": "soccer/data/matches/IRL/2025.csv.gz",
+   "sha256": "11218def4c3cf1a77bc64573a6638978b6ff35a10d5429788fb890138d94af32",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2012.csv.gz": {
+   "path": "soccer/data/matches/JPN/2012.csv.gz",
+   "sha256": "fffd4bbf7d36673b80f351574559596488fc09bcd2d171c09a8a018d758ce4cb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2013.csv.gz": {
+   "path": "soccer/data/matches/JPN/2013.csv.gz",
+   "sha256": "75db2732141cd70925aa3715d8a202efb308c4761033a65e6f84deb58b94fc21",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2014.csv.gz": {
+   "path": "soccer/data/matches/JPN/2014.csv.gz",
+   "sha256": "e473365356ea5313690abc2076a0b9c9aa9469e0465724f852c85b9400b76d75",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2015.csv.gz": {
+   "path": "soccer/data/matches/JPN/2015.csv.gz",
+   "sha256": "3b14db250099ced54aa51b00df26e86db9e2fd5b96e1740dcf9ba321ad302dbb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2016.csv.gz": {
+   "path": "soccer/data/matches/JPN/2016.csv.gz",
+   "sha256": "562f06876266ad2cc0cdbc2307f7d7f32845086bed40225e25461b543f817587",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2017.csv.gz": {
+   "path": "soccer/data/matches/JPN/2017.csv.gz",
+   "sha256": "151dfc748b454d812473fedff6234647b7499508d771d45f42e6b575ba7bce5a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2018.csv.gz": {
+   "path": "soccer/data/matches/JPN/2018.csv.gz",
+   "sha256": "6ad30c58150067ae2ac3fa49862eb65f80e0e64e444fb078a11870fdf96f11c5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2019.csv.gz": {
+   "path": "soccer/data/matches/JPN/2019.csv.gz",
+   "sha256": "441f5d3f44076387999d8272e08825260b4037b350e18f0032e10fc12b8b53f8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2020.csv.gz": {
+   "path": "soccer/data/matches/JPN/2020.csv.gz",
+   "sha256": "e60e63fd063321b05f19f970379b9926e6cb135715ea430c432e78394cdc355d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2021.csv.gz": {
+   "path": "soccer/data/matches/JPN/2021.csv.gz",
+   "sha256": "1841d72189be65c23d90e356e9f40119e2abb62304e12a325b22c055d0549e2d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2022.csv.gz": {
+   "path": "soccer/data/matches/JPN/2022.csv.gz",
+   "sha256": "c86710bca1e18288e43a2ba03db36e0d3ad02660e0ff0c302ebdc8c01cd1e57b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2023.csv.gz": {
+   "path": "soccer/data/matches/JPN/2023.csv.gz",
+   "sha256": "b7feaaa84df2e852c148a66e30f5ad8cd476517c5e7ddad44738b50eaa0f2d32",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2024.csv.gz": {
+   "path": "soccer/data/matches/JPN/2024.csv.gz",
+   "sha256": "f4be7f643102fa8cc70f78e4cbb0cb6c70b03e20f529201647586482ded99d39",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:JPN/2025.csv.gz": {
+   "path": "soccer/data/matches/JPN/2025.csv.gz",
+   "sha256": "ff09bdd095b85d7dc0b1e130dbaaf54fabf3ce26d7d10cf81ea055cfc8349c9e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2012.csv.gz": {
+   "path": "soccer/data/matches/MEX/2012.csv.gz",
+   "sha256": "b59a405f1b45697c8912bc7c04d12fe6bdd395c7f618e7367b7de4cf566371f7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2013.csv.gz": {
+   "path": "soccer/data/matches/MEX/2013.csv.gz",
+   "sha256": "e0502c5ad2c7e18c7c2cc377646c4bcbf5713c988d0668c76b928785543ad4ac",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2014.csv.gz": {
+   "path": "soccer/data/matches/MEX/2014.csv.gz",
+   "sha256": "5a797e4a0256a5254ab78596d993bc6856341b716bf453fdab7cc5cf1aa19d2e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2015.csv.gz": {
+   "path": "soccer/data/matches/MEX/2015.csv.gz",
+   "sha256": "15df2bd757fdda074f0181f88f4a30674f6b005f9864910fc782ef74cbc4cd16",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2016.csv.gz": {
+   "path": "soccer/data/matches/MEX/2016.csv.gz",
+   "sha256": "88da9a94878437b97f45e207a74c8365626a8bb07518cfc150a6c52f658eebcc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2017.csv.gz": {
+   "path": "soccer/data/matches/MEX/2017.csv.gz",
+   "sha256": "54f49926be58ea91fbd10cca4eedaefc6490c48f8473150f5d0757067c4f5146",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2018.csv.gz": {
+   "path": "soccer/data/matches/MEX/2018.csv.gz",
+   "sha256": "694b8335b5cdf0c266907c7af32a213a9ef6d61a283e51d771f3780a1122019d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2019.csv.gz": {
+   "path": "soccer/data/matches/MEX/2019.csv.gz",
+   "sha256": "35c041c07e4b4ec239140f7f0e2515d4790cd3baea7ff7670d65403ff3535c2a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2020.csv.gz": {
+   "path": "soccer/data/matches/MEX/2020.csv.gz",
+   "sha256": "2c858c144e6054e1ee7111bc27003c9757108cb888dbd5c1416c572315643014",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2021.csv.gz": {
+   "path": "soccer/data/matches/MEX/2021.csv.gz",
+   "sha256": "751303ccbc0a90f8aabc5010afa1670c1072346fa7d061ed0e05bcff6bee7136",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2022.csv.gz": {
+   "path": "soccer/data/matches/MEX/2022.csv.gz",
+   "sha256": "8cd2f83efddb43aa7f742d9bacb92719f98adb370f38427614ffb6e9a592404c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2023.csv.gz": {
+   "path": "soccer/data/matches/MEX/2023.csv.gz",
+   "sha256": "070403d09856b9662f588e75e4605796b7aba8d378b9a5586cf19b4140c26692",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2024.csv.gz": {
+   "path": "soccer/data/matches/MEX/2024.csv.gz",
+   "sha256": "720174f84c15786e24877dde72ad04a979dc1ebc897b4aa11c27e5e12e4e2aea",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:MEX/2025.csv.gz": {
+   "path": "soccer/data/matches/MEX/2025.csv.gz",
+   "sha256": "2c0a371832f4412fffe4907da03097abb2e00b96a33320c37bf3f8fec4f87ae8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2005.csv.gz": {
+   "path": "soccer/data/matches/N1/2005.csv.gz",
+   "sha256": "c6f3f2174f2d392c999da292738e06853fbffc660746be713f95e13719540594",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2006.csv.gz": {
+   "path": "soccer/data/matches/N1/2006.csv.gz",
+   "sha256": "905caf4740cc6a171b22aae857ee4d69ee595b767a8290d030bf978a1200c4f4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2007.csv.gz": {
+   "path": "soccer/data/matches/N1/2007.csv.gz",
+   "sha256": "9a3baaee0a81c1cc623f189448cb4a4efee89bc46f07d1574173466b68f1fc51",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2008.csv.gz": {
+   "path": "soccer/data/matches/N1/2008.csv.gz",
+   "sha256": "f1e1a61c15fcab9b8b42c4586a3f9869e3311b0b624ccf0e8df81bb9c51ed2cb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2009.csv.gz": {
+   "path": "soccer/data/matches/N1/2009.csv.gz",
+   "sha256": "f13bb0c566e673a94e8bc6ccf2adf9c3d82966aa2486425a72fec16bc4ba6c87",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2010.csv.gz": {
+   "path": "soccer/data/matches/N1/2010.csv.gz",
+   "sha256": "4728abf03c747eb6644c014553c517607cd89501c6a1d49880d8564445f1fa60",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2011.csv.gz": {
+   "path": "soccer/data/matches/N1/2011.csv.gz",
+   "sha256": "1dc267a939715707bd5828d0f05e173c769e8f44e7902607f93fc083ddc859a9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2012.csv.gz": {
+   "path": "soccer/data/matches/N1/2012.csv.gz",
+   "sha256": "e3e983445c8e8f20366d03075b18620b5becb2bc0fdc7b715ebe66764753a78d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2013.csv.gz": {
+   "path": "soccer/data/matches/N1/2013.csv.gz",
+   "sha256": "de9ccde5cb2e0ab26442fe1d4ed90e8685e67bc72be5bd385884b077981708d0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2014.csv.gz": {
+   "path": "soccer/data/matches/N1/2014.csv.gz",
+   "sha256": "c5be50e6bd00d432d8bedbb87450ac505fd53cdebcf224b99f80484c75190709",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2015.csv.gz": {
+   "path": "soccer/data/matches/N1/2015.csv.gz",
+   "sha256": "13ec8d0eed5e2ba7757393f014635e3b5e3b598ac33acfc37b8d3f9fb90f8c6a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2016.csv.gz": {
+   "path": "soccer/data/matches/N1/2016.csv.gz",
+   "sha256": "740fbc413e62454d00ea26ed1fa03740fd816db4bb2e0f61362750b7bbcf1e51",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2017.csv.gz": {
+   "path": "soccer/data/matches/N1/2017.csv.gz",
+   "sha256": "9abd125e60b6ad61a523cf9374b9a9ea64a9a62974a2438af2fa9a77898c1cf8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2018.csv.gz": {
+   "path": "soccer/data/matches/N1/2018.csv.gz",
+   "sha256": "2eda28ecb77e568c67af64a9b63c3c554782d6e99831dd7bed2b5f7d927dbfbd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2019.csv.gz": {
+   "path": "soccer/data/matches/N1/2019.csv.gz",
+   "sha256": "c672def4b88c0d5cfb5e20823e417187465fa1977dcadedb33a89d88f01c1fd4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2020.csv.gz": {
+   "path": "soccer/data/matches/N1/2020.csv.gz",
+   "sha256": "8be2941c386f0558832b043c611866aee9a226865b154de663841f6823c494e3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2021.csv.gz": {
+   "path": "soccer/data/matches/N1/2021.csv.gz",
+   "sha256": "982a4c82543c8da47a9963301b1fbc67d9eb0f7eb1ed149278103f97f0c3d111",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2022.csv.gz": {
+   "path": "soccer/data/matches/N1/2022.csv.gz",
+   "sha256": "e9c1cd64754e95519417c5ec7ae3a6c16adf760981ec565256f2419bcc6e794e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2023.csv.gz": {
+   "path": "soccer/data/matches/N1/2023.csv.gz",
+   "sha256": "5b0b0a6488e0c2a9e3024f2d3c24939327ee36d0904bacdc9eb7deb03c79e250",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2024.csv.gz": {
+   "path": "soccer/data/matches/N1/2024.csv.gz",
+   "sha256": "3b0d76ea664fa024f6779b69e83d0caa7176d902a67f4986fff3ac62c4b0baee",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:N1/2025.csv.gz": {
+   "path": "soccer/data/matches/N1/2025.csv.gz",
+   "sha256": "2528fcf6725e9c8fd661514e8f198fdd93a075e37d366e7b88a1c078859c2ed5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2012.csv.gz": {
+   "path": "soccer/data/matches/NOR/2012.csv.gz",
+   "sha256": "4a6de44e54dc06f741fcfc4c9a57ffa54d1318bc7880f64009e32b609bc6592e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2013.csv.gz": {
+   "path": "soccer/data/matches/NOR/2013.csv.gz",
+   "sha256": "70708e393b111042ff956cd714b5e9bf9ad2c1b8e041c499ab692683d27f57e1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2014.csv.gz": {
+   "path": "soccer/data/matches/NOR/2014.csv.gz",
+   "sha256": "8c5addebef665bfa8bd3a28b1c07faf9daf13527a463b71166c845e783db64f6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2015.csv.gz": {
+   "path": "soccer/data/matches/NOR/2015.csv.gz",
+   "sha256": "197f8dc1dd2f7244ee5dc90aa6370969878ff421e051d596a480842d8effcbd1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2016.csv.gz": {
+   "path": "soccer/data/matches/NOR/2016.csv.gz",
+   "sha256": "abd2bdc37326c9380567b81a9f7eff154acecc8e1c9e37f492a595968177c57a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2017.csv.gz": {
+   "path": "soccer/data/matches/NOR/2017.csv.gz",
+   "sha256": "437a4223230d73077ea67c5ebb490902a7ac1a073f306ff20ade91fc1b7a5aa2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2018.csv.gz": {
+   "path": "soccer/data/matches/NOR/2018.csv.gz",
+   "sha256": "661b4a551d9e51bdc52e791d0e1ba1c0f7ce20e6f30fcdc9fa647e1524a05e9b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2019.csv.gz": {
+   "path": "soccer/data/matches/NOR/2019.csv.gz",
+   "sha256": "be802cc190d5e24bf8b9559998ac8919346f1236ebc4b1a80e41446922ad8d77",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2020.csv.gz": {
+   "path": "soccer/data/matches/NOR/2020.csv.gz",
+   "sha256": "b206a61d4eefbd6687b636c6e9e449be5de959478110123d8cf2bd8cc81f72f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2021.csv.gz": {
+   "path": "soccer/data/matches/NOR/2021.csv.gz",
+   "sha256": "cee1e60c85768121368637910d22a395f9e17a376a18665784a28aada9c72dad",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2022.csv.gz": {
+   "path": "soccer/data/matches/NOR/2022.csv.gz",
+   "sha256": "c9f98cca316296f4f36acdcfcccf3789d5bba0a23ee03c993fe77f16eeb4a08e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2023.csv.gz": {
+   "path": "soccer/data/matches/NOR/2023.csv.gz",
+   "sha256": "9036cde0203b4e2f09dc4c78d5f212fb44053470125fc581c1391c62948a3a82",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2024.csv.gz": {
+   "path": "soccer/data/matches/NOR/2024.csv.gz",
+   "sha256": "98cc5ce38ab91d1753b39b936250db1365bb7b6d6b9de16a4f23c5c7bd6c148f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:NOR/2025.csv.gz": {
+   "path": "soccer/data/matches/NOR/2025.csv.gz",
+   "sha256": "9088d373f2e090dfad1165919db48c4313de5829019a4c6325413abf02c080c8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2005.csv.gz": {
+   "path": "soccer/data/matches/P1/2005.csv.gz",
+   "sha256": "84b9717ec84861b2a54caae1dd516c581da250b5d42f3eeeed6c9e928b4e11ec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2006.csv.gz": {
+   "path": "soccer/data/matches/P1/2006.csv.gz",
+   "sha256": "b1d2c0a538996959c2d0196bc983f2880c07d8ece310af5a19644e87dcecf07c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2007.csv.gz": {
+   "path": "soccer/data/matches/P1/2007.csv.gz",
+   "sha256": "927e2e95001985bb817d4c914091c4cced650a66dcc48b49c69c7d602a2f5f18",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2008.csv.gz": {
+   "path": "soccer/data/matches/P1/2008.csv.gz",
+   "sha256": "5a89e70e817d5514287e6183dc68544b64f6f57b93c81411f8106c518e187a29",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2009.csv.gz": {
+   "path": "soccer/data/matches/P1/2009.csv.gz",
+   "sha256": "8d854133ecd4e30950d46d987035c73c49770544f1e0f7d4da042ea3cd87fd04",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2010.csv.gz": {
+   "path": "soccer/data/matches/P1/2010.csv.gz",
+   "sha256": "21d56c1acd81fa9f699d4f70d170def09867548b540f3aea90381b36a4e3a7c3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2011.csv.gz": {
+   "path": "soccer/data/matches/P1/2011.csv.gz",
+   "sha256": "e8c8ff04d772494818fa83f11a0a484856286936a741bc281e90588aca749400",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2012.csv.gz": {
+   "path": "soccer/data/matches/P1/2012.csv.gz",
+   "sha256": "141d48b041b6b77f0d8dfe896083499a963664a257a80b153eb380f357b8c3da",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2013.csv.gz": {
+   "path": "soccer/data/matches/P1/2013.csv.gz",
+   "sha256": "262f47d7dbb0cd672752975350047f7c7f1d14479b7492edfa1df7b113d0f5ee",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2014.csv.gz": {
+   "path": "soccer/data/matches/P1/2014.csv.gz",
+   "sha256": "6edaff12298d2e687df99c6311db5e830a550bace087d71cdaa2202a45e3b6c2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2015.csv.gz": {
+   "path": "soccer/data/matches/P1/2015.csv.gz",
+   "sha256": "ba0be07ae1b23bd78d2a0088ee4a32fd82dbcbdd76414c632c7004c5e5be1b45",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2016.csv.gz": {
+   "path": "soccer/data/matches/P1/2016.csv.gz",
+   "sha256": "0027170529bda289e7aa66a1fcf3bb91f5b2e404dcfb6c6eff77cead74771d73",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2017.csv.gz": {
+   "path": "soccer/data/matches/P1/2017.csv.gz",
+   "sha256": "cc1800049d62e183ce203e15a1683b2bdc81e06a147add19bc6e35d9d2842454",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2018.csv.gz": {
+   "path": "soccer/data/matches/P1/2018.csv.gz",
+   "sha256": "bbd3f46ad21297965b687c1eb51dcc48db1cdbd369c1b36ee993e161302b6cdc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2019.csv.gz": {
+   "path": "soccer/data/matches/P1/2019.csv.gz",
+   "sha256": "9e5bc5e789addffdc7a42db0866e1af148da4720454763ecd0fb4d093b3b7175",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2020.csv.gz": {
+   "path": "soccer/data/matches/P1/2020.csv.gz",
+   "sha256": "704e9010ed462dda13c9dec591714fc2808bee3f5665e9f291942ded4c60719d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2021.csv.gz": {
+   "path": "soccer/data/matches/P1/2021.csv.gz",
+   "sha256": "f47258b2a7f871b7c3e7d28712c6bac056d2e5d7622632f41867e1dded008bae",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2022.csv.gz": {
+   "path": "soccer/data/matches/P1/2022.csv.gz",
+   "sha256": "9452651f70bef1e30ba969acbd7a5a99663ff441103fe4abef7978ae5ce7c0b9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2023.csv.gz": {
+   "path": "soccer/data/matches/P1/2023.csv.gz",
+   "sha256": "169e708955404005fdb38f09a467a733c19239d014a148a3991ed1acf8c82b2d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2024.csv.gz": {
+   "path": "soccer/data/matches/P1/2024.csv.gz",
+   "sha256": "e4e21ddf01cb598983d1a86904440a07f40013725dd8c1ee183d0ba2f05924f4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:P1/2025.csv.gz": {
+   "path": "soccer/data/matches/P1/2025.csv.gz",
+   "sha256": "0770bab4f087dd4843d97c7905111462b5a731c8d715200b2def3ee1722e74dc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2012.csv.gz": {
+   "path": "soccer/data/matches/POL/2012.csv.gz",
+   "sha256": "c3c1c73a71f7316ee143ebf3761bd42aee8587685f029949bb0a357e56063dd4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2013.csv.gz": {
+   "path": "soccer/data/matches/POL/2013.csv.gz",
+   "sha256": "fc788fe88732f64539c73f43699f1f3ed207ef5c4447d246979da84d54ccae5c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2014.csv.gz": {
+   "path": "soccer/data/matches/POL/2014.csv.gz",
+   "sha256": "b27243db32df838500ed02cdc19ad9174f5f8d136b216f8212cefd3ed73480f8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2015.csv.gz": {
+   "path": "soccer/data/matches/POL/2015.csv.gz",
+   "sha256": "62aec36225d68fa3a2a7dfffe0a4781f0867a4853f6460b5152905ec8c05b08c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2016.csv.gz": {
+   "path": "soccer/data/matches/POL/2016.csv.gz",
+   "sha256": "2d35cf29e7ea6e707934251fb4942d7fcf1e52c6830321badf3759d9b702d271",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2017.csv.gz": {
+   "path": "soccer/data/matches/POL/2017.csv.gz",
+   "sha256": "82b5a3ea9bd46e4e3f455e934577b0800dc4a2bdbc5246b2cdfe995b94a51eab",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2018.csv.gz": {
+   "path": "soccer/data/matches/POL/2018.csv.gz",
+   "sha256": "fd9d614aa055cd0e2bf342fbd1d7aead57d110313933c1557663602e1f2403f9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2019.csv.gz": {
+   "path": "soccer/data/matches/POL/2019.csv.gz",
+   "sha256": "d5b70bb5225a00d800acaaaa90a51c36d8939b468c179ba4c814fc95943b4cfe",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2020.csv.gz": {
+   "path": "soccer/data/matches/POL/2020.csv.gz",
+   "sha256": "e8c5de04a4871acdeb23618cc8d130ed86ddc201966796a7bc677f692f40992a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2021.csv.gz": {
+   "path": "soccer/data/matches/POL/2021.csv.gz",
+   "sha256": "35cc085c907cee5f071266cf550ed51a4107c61f007cf606e2d1aa8674f078f9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2022.csv.gz": {
+   "path": "soccer/data/matches/POL/2022.csv.gz",
+   "sha256": "c9179614e17b34283658b5ced9e563175010a4a79778ea4b1d2c4d74c3afb390",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2023.csv.gz": {
+   "path": "soccer/data/matches/POL/2023.csv.gz",
+   "sha256": "b0340fb7cdbe6ef351e96b1fe90031a7e8ab81f9767361583d01fd75e1e83ca8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2024.csv.gz": {
+   "path": "soccer/data/matches/POL/2024.csv.gz",
+   "sha256": "bf87d117d60d8dfe0b159583aac68e289f5a3244f044298b15ce0befe4a7ffe4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:POL/2025.csv.gz": {
+   "path": "soccer/data/matches/POL/2025.csv.gz",
+   "sha256": "29cfad79e69344373cb356473aa14c00dc04de85b91775f3d90b1222fe932efa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2012.csv.gz": {
+   "path": "soccer/data/matches/ROU/2012.csv.gz",
+   "sha256": "6a7a0a49482b3b409b79c0f4ba76e7289d0690781c6b905b2218fbeb6375e3bc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2013.csv.gz": {
+   "path": "soccer/data/matches/ROU/2013.csv.gz",
+   "sha256": "7041d7f5f843fd9070a31f40ddb425cf78e7075bce11e29a3d5598f4116b9153",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2014.csv.gz": {
+   "path": "soccer/data/matches/ROU/2014.csv.gz",
+   "sha256": "3941e5209f23a2805b1bf19e9947f99a8c6c1f92dcb801ad45804cfbef8a925c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2015.csv.gz": {
+   "path": "soccer/data/matches/ROU/2015.csv.gz",
+   "sha256": "711990f2636118325163d17f2d868a827f66fbf07a72bf58fdb0efdd7e4816c7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2016.csv.gz": {
+   "path": "soccer/data/matches/ROU/2016.csv.gz",
+   "sha256": "dbb89cf3caeeb9ff4ba0ea44c4a322e17e0b4afeba303dfb504b2c04edabda30",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2017.csv.gz": {
+   "path": "soccer/data/matches/ROU/2017.csv.gz",
+   "sha256": "11699ce18ed09a5cf07e03ac85e654a4428320b710c58f6f267f9e54d7eda584",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2018.csv.gz": {
+   "path": "soccer/data/matches/ROU/2018.csv.gz",
+   "sha256": "b2deebc55c6afd70605770624f79dd82e476787a4b2c1f7f56b411e991d9b146",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2019.csv.gz": {
+   "path": "soccer/data/matches/ROU/2019.csv.gz",
+   "sha256": "07e54cec84c745fbc72d6851df12f02791b1943836487e9fdb0c7f7e843b7b72",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2020.csv.gz": {
+   "path": "soccer/data/matches/ROU/2020.csv.gz",
+   "sha256": "d8c4d79de90db31f2723703c15dcdc38e5c03c5e332bb89f2483a685a3b5b886",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2021.csv.gz": {
+   "path": "soccer/data/matches/ROU/2021.csv.gz",
+   "sha256": "5e2859b774d59d6d5d107f21f75e86ff832e38438c7e281830281844a5033ea0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2022.csv.gz": {
+   "path": "soccer/data/matches/ROU/2022.csv.gz",
+   "sha256": "00993130feb9b262c70dfdc3dcd954a5aee8e6d4920ac6d9beed2ee535f3528e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2023.csv.gz": {
+   "path": "soccer/data/matches/ROU/2023.csv.gz",
+   "sha256": "2365e57cb72faff8e79d151c3834d891197b0542eaf609a496914fdc31c83c45",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2024.csv.gz": {
+   "path": "soccer/data/matches/ROU/2024.csv.gz",
+   "sha256": "9b2208d511ea472fba585b740b837886156323b90ddfdcf6f68663d75e940f19",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:ROU/2025.csv.gz": {
+   "path": "soccer/data/matches/ROU/2025.csv.gz",
+   "sha256": "2c9ea3dc581012917d9bbb7e3510c20d32c0cc9bcab97d644984010f9ab08f55",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2012.csv.gz": {
+   "path": "soccer/data/matches/RUS/2012.csv.gz",
+   "sha256": "f00387c8df7f67b693e45930e58be6a09b301a199d67cc5153b07101fbac3d8d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2013.csv.gz": {
+   "path": "soccer/data/matches/RUS/2013.csv.gz",
+   "sha256": "17859f08160788adba24653909aa1def20dca3c7cba58218e16a040a79833692",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2014.csv.gz": {
+   "path": "soccer/data/matches/RUS/2014.csv.gz",
+   "sha256": "991c2d4262744e0e8f6f58be466d317e87d602d9b313520d90135c838ec7bd9b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2015.csv.gz": {
+   "path": "soccer/data/matches/RUS/2015.csv.gz",
+   "sha256": "7a6c57a957903bfb75ab2293fc0093e223b7e3fcc69b88b24a76f6293fa85b97",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2016.csv.gz": {
+   "path": "soccer/data/matches/RUS/2016.csv.gz",
+   "sha256": "66a684037791e9935bd667c479c266414cd6ec4e2dc6bf40c8189f2cf6a70e4b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2017.csv.gz": {
+   "path": "soccer/data/matches/RUS/2017.csv.gz",
+   "sha256": "c960eeb86b373663a5ad0e765e031bdc3543a944ff44b325ed27d0a8a833a3ce",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2018.csv.gz": {
+   "path": "soccer/data/matches/RUS/2018.csv.gz",
+   "sha256": "248131a4f9b0977a5e75b084d8286e20210aecf23a55e93b1b1f47a0b861736a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2019.csv.gz": {
+   "path": "soccer/data/matches/RUS/2019.csv.gz",
+   "sha256": "325424000350af748308712ae41e3aed390f04a600c5d157a464c0be90c87950",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2020.csv.gz": {
+   "path": "soccer/data/matches/RUS/2020.csv.gz",
+   "sha256": "41d96b2867e7d45fb633a7cbe3d16ab056a20ebfcbe6100cbedd0e17d69fa6cd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2021.csv.gz": {
+   "path": "soccer/data/matches/RUS/2021.csv.gz",
+   "sha256": "1be5cb7c9ece00061a9b4618e527980c3bb9abff378a44c75602def069e90306",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2022.csv.gz": {
+   "path": "soccer/data/matches/RUS/2022.csv.gz",
+   "sha256": "bc0a2547ec27846f154bfd0cadd454ddfabbcc5690f3888eef06c4e3b3d8f202",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2023.csv.gz": {
+   "path": "soccer/data/matches/RUS/2023.csv.gz",
+   "sha256": "bca0a8ee74ce2939cd6d94767018e740eab9d7f25e33aa921ccdcc1371532d8c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2024.csv.gz": {
+   "path": "soccer/data/matches/RUS/2024.csv.gz",
+   "sha256": "395784b70aa59b5bb1bbd3fda4a3e2ee5367841bf18a5cccaeae017dfddb565e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:RUS/2025.csv.gz": {
+   "path": "soccer/data/matches/RUS/2025.csv.gz",
+   "sha256": "98a06649f00cdc3ac11dd3950253eb06bdddbccec2dd89b53d471209fced64b5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2005.csv.gz": {
+   "path": "soccer/data/matches/SC0/2005.csv.gz",
+   "sha256": "d5ccf6ed8db1fda362102acdd08b8c02190d264173c0365a92017cde3e20af53",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2006.csv.gz": {
+   "path": "soccer/data/matches/SC0/2006.csv.gz",
+   "sha256": "465b8e175f668f5f4e6bd374232e91b36fcb3620a8650032cd99c8981dbfc4cf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2007.csv.gz": {
+   "path": "soccer/data/matches/SC0/2007.csv.gz",
+   "sha256": "4d1d69102183f28049a2ec9f23ed250761374bc0a1dff9725fdaae338b8cbf7d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2008.csv.gz": {
+   "path": "soccer/data/matches/SC0/2008.csv.gz",
+   "sha256": "203e5a4fc8ef7da683bcd3104531fa4cc8e66964f5c5a94d60fc974a13c64930",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2009.csv.gz": {
+   "path": "soccer/data/matches/SC0/2009.csv.gz",
+   "sha256": "57e308877f3175ee1c69e67cff436ba32d68d014661eb50a4d7febc841af8ef1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2010.csv.gz": {
+   "path": "soccer/data/matches/SC0/2010.csv.gz",
+   "sha256": "976bd9dcedbe58f4c10aae0091a36b7c60b644a28232c95a5e8d66cc6ecdabad",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2011.csv.gz": {
+   "path": "soccer/data/matches/SC0/2011.csv.gz",
+   "sha256": "97500dfa6665ec396cb929678cbf193e8ae63ce1a811e41b2c46e96add69dc43",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2012.csv.gz": {
+   "path": "soccer/data/matches/SC0/2012.csv.gz",
+   "sha256": "e27bedf995c81367d855b610e891dc275c49e2434fb65d34508512fefed57bf3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2013.csv.gz": {
+   "path": "soccer/data/matches/SC0/2013.csv.gz",
+   "sha256": "9f419cdbba2f759b6ddb0067195b74a0a3c12b6364b1097745d18a06a480104e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2014.csv.gz": {
+   "path": "soccer/data/matches/SC0/2014.csv.gz",
+   "sha256": "e1dc435ad396cc62d1524af3e04476b4efe082ec324b2f3b61f08389496bdc28",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2015.csv.gz": {
+   "path": "soccer/data/matches/SC0/2015.csv.gz",
+   "sha256": "f0c41abb24c6e9c95855a289cd9e90de9fdf6824378c089bc5f81c2f01fbff7c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2016.csv.gz": {
+   "path": "soccer/data/matches/SC0/2016.csv.gz",
+   "sha256": "9ecae48fbd355960c1efc0fff10535669ea60897364134b64b4603dd9579f231",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2017.csv.gz": {
+   "path": "soccer/data/matches/SC0/2017.csv.gz",
+   "sha256": "d9b4643889d6d7d2e9ad17bffae99a7a8ff6a80dae98f7a7e58fd1137233c6f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2018.csv.gz": {
+   "path": "soccer/data/matches/SC0/2018.csv.gz",
+   "sha256": "77077b8b644472738f0dcc3dced9168fa43328b58643db36ae01e6735391f7da",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2019.csv.gz": {
+   "path": "soccer/data/matches/SC0/2019.csv.gz",
+   "sha256": "ecbb190ebc851fed3a3d5f9f828bff8e291a5766356904352cd3372311779540",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2020.csv.gz": {
+   "path": "soccer/data/matches/SC0/2020.csv.gz",
+   "sha256": "8e8299e88e3126340e64ff01536c47beb356a03cef1fa960cfdd1f7f420fcf84",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2021.csv.gz": {
+   "path": "soccer/data/matches/SC0/2021.csv.gz",
+   "sha256": "4301f2126dc533d919cb73e21e01943b5f98b3d84792b59d6f309393575fc2e5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2022.csv.gz": {
+   "path": "soccer/data/matches/SC0/2022.csv.gz",
+   "sha256": "443d27d324050a85f75139ac8befe631f811d39f3c52288ff19accce1c67a7e3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2023.csv.gz": {
+   "path": "soccer/data/matches/SC0/2023.csv.gz",
+   "sha256": "81790e803034c135a225e008c240f32cfe441fddc77fa4c296eed49eb646164d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2024.csv.gz": {
+   "path": "soccer/data/matches/SC0/2024.csv.gz",
+   "sha256": "0ccfe43bce69e40c1b33d3b0259fa3fee62aa6721c3b0429d98e51db77ecc529",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC0/2025.csv.gz": {
+   "path": "soccer/data/matches/SC0/2025.csv.gz",
+   "sha256": "0b458413f73fe3d7cd446bcd4b17007161bd6eceaa42219731cc39a9d834ebfc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2005.csv.gz": {
+   "path": "soccer/data/matches/SC1/2005.csv.gz",
+   "sha256": "e5065531551abfb500e62b7d3d7c924875e0334932b30ff504b02911ed9b0e4e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2006.csv.gz": {
+   "path": "soccer/data/matches/SC1/2006.csv.gz",
+   "sha256": "ddc8c9730d11ec086fdad8f70f5ff6a59a09cb93927353368c720436e34ad410",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2007.csv.gz": {
+   "path": "soccer/data/matches/SC1/2007.csv.gz",
+   "sha256": "43a9e55804500da5dd2590bb249c0d7729550d72c0fdaf195b49b106806a41f7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2008.csv.gz": {
+   "path": "soccer/data/matches/SC1/2008.csv.gz",
+   "sha256": "281b4a31f185bd93950f45b715e804f41faa6bb5f0326a2e390e8b9c2c813894",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2009.csv.gz": {
+   "path": "soccer/data/matches/SC1/2009.csv.gz",
+   "sha256": "87d4e24327ec6119540c9cb64903cc7da4b7dec4c885842052ae8e99fd78ca85",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2010.csv.gz": {
+   "path": "soccer/data/matches/SC1/2010.csv.gz",
+   "sha256": "c8b89b07af10ed1271e6d46b0afb76ff1a21390678c6064bdce5fb4cc0ff26ec",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2011.csv.gz": {
+   "path": "soccer/data/matches/SC1/2011.csv.gz",
+   "sha256": "1491e9fe44cad9301006dc63e6b2c35c5861ce36230c431a973f06d85ff96ba6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2012.csv.gz": {
+   "path": "soccer/data/matches/SC1/2012.csv.gz",
+   "sha256": "f8755c2466d0144dd65e3ab0545a7b4f3e2be20af3beb4cf7ad57c0217984c84",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2013.csv.gz": {
+   "path": "soccer/data/matches/SC1/2013.csv.gz",
+   "sha256": "c756b49881d5b95d411ce6dd49ad3fe6024994e7813c137f8e6170194c55d143",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2014.csv.gz": {
+   "path": "soccer/data/matches/SC1/2014.csv.gz",
+   "sha256": "ab2d28e9eef7be5e4f9b10a3f9bcdfd883fa26af72ac873589326f4ab747c282",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2015.csv.gz": {
+   "path": "soccer/data/matches/SC1/2015.csv.gz",
+   "sha256": "51c412ce24d7537f3e6ac8f2cebb681252db29b16b97c5ad1cde08f4335596eb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2016.csv.gz": {
+   "path": "soccer/data/matches/SC1/2016.csv.gz",
+   "sha256": "b6080a2d7607e867a2d95b34fe159ca3b02fb621141442a43d7b2a3e65ca0c94",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2017.csv.gz": {
+   "path": "soccer/data/matches/SC1/2017.csv.gz",
+   "sha256": "6f6e376ea68e201eb2a12d7ab54c9fb57e6d57b1aec55148770356795476e29f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2018.csv.gz": {
+   "path": "soccer/data/matches/SC1/2018.csv.gz",
+   "sha256": "bb60e73cf8412787149fb5ce0924faec64de88bebad068c0e39405afcea2e0f4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2019.csv.gz": {
+   "path": "soccer/data/matches/SC1/2019.csv.gz",
+   "sha256": "a6c3b80c2428d5c52fef5014b9ca6259ec5ec839e08cfb6b2c4891e58d35b543",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2020.csv.gz": {
+   "path": "soccer/data/matches/SC1/2020.csv.gz",
+   "sha256": "1160242ef145c0175476fb8666b9c5aad451edc749286b2fd81121dad7cd9ce5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2021.csv.gz": {
+   "path": "soccer/data/matches/SC1/2021.csv.gz",
+   "sha256": "ca1f867fbdcceeafe9445ea01b735ae7a40ccdcaa5d737b8a296a9feb1a72d95",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2022.csv.gz": {
+   "path": "soccer/data/matches/SC1/2022.csv.gz",
+   "sha256": "cb6bd58f96205ce4a3528cc8dcb761974f15b3165b457793c487470e58e165fe",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2023.csv.gz": {
+   "path": "soccer/data/matches/SC1/2023.csv.gz",
+   "sha256": "6a1d021eb243230215e7c53d77ccc9277d1e321cdd4bae1b19702539e43b95a8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2024.csv.gz": {
+   "path": "soccer/data/matches/SC1/2024.csv.gz",
+   "sha256": "728d2cc2155260dc8b828ba6a41fe2073df8f05dee91c31c6176b1c4b6768ba6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC1/2025.csv.gz": {
+   "path": "soccer/data/matches/SC1/2025.csv.gz",
+   "sha256": "02aa0b8215cf24be6ac156ae6a88dc345878e4dd539e15dc587e9512fa98bb2a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2005.csv.gz": {
+   "path": "soccer/data/matches/SC2/2005.csv.gz",
+   "sha256": "6d46ef56c9ec308981cbba3843ab8a82cb1a4e2a16ed9f3e0ccf0853142175be",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2006.csv.gz": {
+   "path": "soccer/data/matches/SC2/2006.csv.gz",
+   "sha256": "de2b4558d8f69c0204cdb40164eea4776f644d88028c4e6f592ebe023552c90c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2007.csv.gz": {
+   "path": "soccer/data/matches/SC2/2007.csv.gz",
+   "sha256": "c6acc0721222674b32271a5c66ac1c781b85e904d27ad7beff6c9f0905b685a7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2008.csv.gz": {
+   "path": "soccer/data/matches/SC2/2008.csv.gz",
+   "sha256": "24c4fc4f5aeed6d1c99dfbc2d5a234483ceb1ceb222548f297255ca9315dc71a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2009.csv.gz": {
+   "path": "soccer/data/matches/SC2/2009.csv.gz",
+   "sha256": "22bc0bf6b3c04d6d1db8f885d351e0c5edc5825d30049bdf9cfd5239ed085c7d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2010.csv.gz": {
+   "path": "soccer/data/matches/SC2/2010.csv.gz",
+   "sha256": "ad537ee6853c8910dc61b6268fc449f567c3f7502cc39ec6e50ca499a78bfdb1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2011.csv.gz": {
+   "path": "soccer/data/matches/SC2/2011.csv.gz",
+   "sha256": "617fd171a4dbcfacda73889bd5788c91c0fa41ef189b154d0bdac87c2256ef4d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2012.csv.gz": {
+   "path": "soccer/data/matches/SC2/2012.csv.gz",
+   "sha256": "b41495be16c728a7f8fb89d7443da271da9770fec1b70180fd8bc1debc35db6e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2013.csv.gz": {
+   "path": "soccer/data/matches/SC2/2013.csv.gz",
+   "sha256": "112f1a17330085025d0653e394fe646600c157a3365819c9792bc9b0cd220133",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2014.csv.gz": {
+   "path": "soccer/data/matches/SC2/2014.csv.gz",
+   "sha256": "cbeb88276916389f8f8765c5488579c71782d40764939549923d1284edf333f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2015.csv.gz": {
+   "path": "soccer/data/matches/SC2/2015.csv.gz",
+   "sha256": "f38316e3c7a86aadeaac273fd5aab647adcfd17d7df2662bc04fd9a3dea20460",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2016.csv.gz": {
+   "path": "soccer/data/matches/SC2/2016.csv.gz",
+   "sha256": "5cc914ea47dc606691c1ffdb35e3034485d7412e33ed0161c3b3ed9ccfeb6cab",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2017.csv.gz": {
+   "path": "soccer/data/matches/SC2/2017.csv.gz",
+   "sha256": "046a7db2f9dd89485b1a9e4b645ea5ad6363defc8dfa6f4d1603ba8d5f103290",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2018.csv.gz": {
+   "path": "soccer/data/matches/SC2/2018.csv.gz",
+   "sha256": "6c2546600204cef03a4752d2a0341bb7a0420048a613b421c2ba6837ab1144f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2019.csv.gz": {
+   "path": "soccer/data/matches/SC2/2019.csv.gz",
+   "sha256": "c23b7399dd976317a26945beaa3d29a91b50a09fc2f3a5fb7ba42f11fda53f29",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2020.csv.gz": {
+   "path": "soccer/data/matches/SC2/2020.csv.gz",
+   "sha256": "27cf0fad4303e19ef34a9267c1610b16ccdabfbb03ed51a16160437295b427a9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2021.csv.gz": {
+   "path": "soccer/data/matches/SC2/2021.csv.gz",
+   "sha256": "19de89c8897a9cc65d8c34c9bd6482815ecb3ad1e11dbfd0f8bb8bfe18da9cf2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2022.csv.gz": {
+   "path": "soccer/data/matches/SC2/2022.csv.gz",
+   "sha256": "95e93237944bc8ff060d8dde5d3bea9900eb805b4d0e43ac763edfcaf366e11c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2023.csv.gz": {
+   "path": "soccer/data/matches/SC2/2023.csv.gz",
+   "sha256": "14d0791a3a1ab0bce668ac1244ad13207a9ca72c2a79ecfb0f7c478cc99aefb9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2024.csv.gz": {
+   "path": "soccer/data/matches/SC2/2024.csv.gz",
+   "sha256": "59648c8ee31c78a1761f3bea5091b96b32cc11e03e9da7490adfa105736efb11",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC2/2025.csv.gz": {
+   "path": "soccer/data/matches/SC2/2025.csv.gz",
+   "sha256": "0a2516b3c05303fc9bbe34d53ebd51e17e0c28d3b919d6e2dc71bf0cfbeb1677",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2005.csv.gz": {
+   "path": "soccer/data/matches/SC3/2005.csv.gz",
+   "sha256": "3e82331e965f48dd82de68443fda667b22903100a1db3973d7376b1bdef9fb29",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2006.csv.gz": {
+   "path": "soccer/data/matches/SC3/2006.csv.gz",
+   "sha256": "a3bee7272631fe4e6a84191cc56d6f6eab0d9cc6fc7db78819f8d2cd8aa20063",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2007.csv.gz": {
+   "path": "soccer/data/matches/SC3/2007.csv.gz",
+   "sha256": "97faf138508cdcfad37a2fabfd72c127937274291d79a1a17c2b9835bf2c39cd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2008.csv.gz": {
+   "path": "soccer/data/matches/SC3/2008.csv.gz",
+   "sha256": "43f426bb283fae4fde8d8208e316a97110e832c0f4a3454baf20df2fb357d083",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2009.csv.gz": {
+   "path": "soccer/data/matches/SC3/2009.csv.gz",
+   "sha256": "77724b0a424caa5f1f69d0dd74d7acb64db2506133010194fc757a1d688edcde",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2010.csv.gz": {
+   "path": "soccer/data/matches/SC3/2010.csv.gz",
+   "sha256": "4e0ba7f2cfc2aefd4d4119f9b622b1440d4bfb09985c3917175752a1f9f4811d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2011.csv.gz": {
+   "path": "soccer/data/matches/SC3/2011.csv.gz",
+   "sha256": "d13845de8c9ae067a30f4d99ea86a79640a5f3353e95a9d088ab5173fc1fa55b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2012.csv.gz": {
+   "path": "soccer/data/matches/SC3/2012.csv.gz",
+   "sha256": "9439dd339e26697433bbf3abdfc15152c6747f5f76dd06cc84b0a11eaf1d60b1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2013.csv.gz": {
+   "path": "soccer/data/matches/SC3/2013.csv.gz",
+   "sha256": "42422e8ff96ac39332735e2caa86c0a9a1186507a202cf23de7a6429f281a677",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2014.csv.gz": {
+   "path": "soccer/data/matches/SC3/2014.csv.gz",
+   "sha256": "391b197dc35abdbb19668deda35654722126118893e2c8097cebb17a4a67d2e8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2015.csv.gz": {
+   "path": "soccer/data/matches/SC3/2015.csv.gz",
+   "sha256": "20a2858d883b99fa1c03b14879d9c73ff2bb5167d2ea45d7b6e0eed01ee9c8eb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2016.csv.gz": {
+   "path": "soccer/data/matches/SC3/2016.csv.gz",
+   "sha256": "391eb51e0e6c40a80e272a8b4cb5000559ffab18a2599fb77a3e434ee58a0ac1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2017.csv.gz": {
+   "path": "soccer/data/matches/SC3/2017.csv.gz",
+   "sha256": "e833e836563fd32c27d60baef0f79cd8dce55be575f69fc606b50f5910a91451",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2018.csv.gz": {
+   "path": "soccer/data/matches/SC3/2018.csv.gz",
+   "sha256": "e56e1586fe03d097a31bf33c9a40d0cfc243b43f79b12821a30a15a6671ad409",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2019.csv.gz": {
+   "path": "soccer/data/matches/SC3/2019.csv.gz",
+   "sha256": "0a452bd5acf1b23a5c49f9a9f65df24a0e9cf93d1ff56ee69dbdc30ad8ab5418",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2020.csv.gz": {
+   "path": "soccer/data/matches/SC3/2020.csv.gz",
+   "sha256": "0f503e88e872a3a6b0237dc17769e30b57a47c97f0213293a2258bb94c6b2843",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2021.csv.gz": {
+   "path": "soccer/data/matches/SC3/2021.csv.gz",
+   "sha256": "282f865d5456c6a484d2e5ceeb4dca2519d1d0b216cfd86c049f5f4e7a1e3441",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2022.csv.gz": {
+   "path": "soccer/data/matches/SC3/2022.csv.gz",
+   "sha256": "2ab4de9896bd58bcacb1f3fb007a846c7d1849ec3717948fb8e4baed90829d24",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2023.csv.gz": {
+   "path": "soccer/data/matches/SC3/2023.csv.gz",
+   "sha256": "e4784859a6ab24a582018791aba960608bbd2a91c111d9d087a7ed924790153a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2024.csv.gz": {
+   "path": "soccer/data/matches/SC3/2024.csv.gz",
+   "sha256": "3bed8a494136540ef7ee9432b614b9116151a656a0dbfdf6a3333b5cd47c7a90",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SC3/2025.csv.gz": {
+   "path": "soccer/data/matches/SC3/2025.csv.gz",
+   "sha256": "40b1b03fe1cc45ca82d1c8178b2d7b9a8a2520f8178d92f229a7930d59302afe",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2005.csv.gz": {
+   "path": "soccer/data/matches/SP1/2005.csv.gz",
+   "sha256": "ae5a23a1a87c0e0b2ecf1663c98a626ec39b3348ca24a34a19d1d96d2534c49f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2006.csv.gz": {
+   "path": "soccer/data/matches/SP1/2006.csv.gz",
+   "sha256": "f50e0d9f9130bdd8f2d4910cbe515d0c8211ed34b59fcac92f4769876f134e3c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2007.csv.gz": {
+   "path": "soccer/data/matches/SP1/2007.csv.gz",
+   "sha256": "f553bced3142f689ee41b0d7ff0ab4f1157e0a31163cff4aa7c24a82986e5f0b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2008.csv.gz": {
+   "path": "soccer/data/matches/SP1/2008.csv.gz",
+   "sha256": "7e60245f17df6c0a22bc0a731e1c99fca866bc98e2e2272a679dd0d5ed3e86c6",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2009.csv.gz": {
+   "path": "soccer/data/matches/SP1/2009.csv.gz",
+   "sha256": "fd1aaed40a4b8e1017952509069d924268c3f4eee0d79105bde041ab600631cf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2010.csv.gz": {
+   "path": "soccer/data/matches/SP1/2010.csv.gz",
+   "sha256": "f0f4caeb5236b7f660b6514ff1a4c1bc4694f5d21646fda1eab9528740bea365",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2011.csv.gz": {
+   "path": "soccer/data/matches/SP1/2011.csv.gz",
+   "sha256": "1a6e59d1ba1086503c5d110ffde275bfd66c1949e9a41bea032d91db2b390c29",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2012.csv.gz": {
+   "path": "soccer/data/matches/SP1/2012.csv.gz",
+   "sha256": "281d6ad3aa5682b22df655b6a39599a89280c06bc12f289ee53dffd847ae9986",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2013.csv.gz": {
+   "path": "soccer/data/matches/SP1/2013.csv.gz",
+   "sha256": "9732a91d2887abd83b95d9a83d6f40435e443793f63e142800835b43a5d64459",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2014.csv.gz": {
+   "path": "soccer/data/matches/SP1/2014.csv.gz",
+   "sha256": "1b0f89c4a0e57c74d95fb8648f0006bd5bd9203a4c1f3b9ba6e7fcaff19a0702",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2015.csv.gz": {
+   "path": "soccer/data/matches/SP1/2015.csv.gz",
+   "sha256": "07d1fef9c598e20b1333a5039290e498c5b8a191022114ddd1a61a23a2344d59",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2016.csv.gz": {
+   "path": "soccer/data/matches/SP1/2016.csv.gz",
+   "sha256": "015610a88bfec7136841edbb6b67e47730b778d32867b3f1998e0c561cb7b9a3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2017.csv.gz": {
+   "path": "soccer/data/matches/SP1/2017.csv.gz",
+   "sha256": "119713a6833707d8daf2c256c54454cf7deefea920b3cd2d4b90155b03c736d4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2018.csv.gz": {
+   "path": "soccer/data/matches/SP1/2018.csv.gz",
+   "sha256": "b803b1212cf01792640420b07305beefbc5ebe12f5f7f90b6c80865041fc9def",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2019.csv.gz": {
+   "path": "soccer/data/matches/SP1/2019.csv.gz",
+   "sha256": "d7ad07edfc153514c899bc05062010d7a5b022234a4d0e4bd3c272f4b94db4c0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2020.csv.gz": {
+   "path": "soccer/data/matches/SP1/2020.csv.gz",
+   "sha256": "9d68248c7b130254a3a5c35449ca7d265428abea5c89f4dd4dff01e93e8ba25f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2021.csv.gz": {
+   "path": "soccer/data/matches/SP1/2021.csv.gz",
+   "sha256": "2241143ee71dfffa957d79b69f50cc0314fc4dc6e65abfd5e23828e586c121e8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2022.csv.gz": {
+   "path": "soccer/data/matches/SP1/2022.csv.gz",
+   "sha256": "2aacf2afeba85efc3a53b997cd185ae8b30c5f5d93392d826c23a121520dee4e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2023.csv.gz": {
+   "path": "soccer/data/matches/SP1/2023.csv.gz",
+   "sha256": "557c38cdc32c7f79322530d4fd3fa8f2ca7e4c687337f9c6442c23877ebe524f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2024.csv.gz": {
+   "path": "soccer/data/matches/SP1/2024.csv.gz",
+   "sha256": "d5e31ba6560cf6492fc6b7e19f0f58113759d675f3e40887db04bf9cd6d2239b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP1/2025.csv.gz": {
+   "path": "soccer/data/matches/SP1/2025.csv.gz",
+   "sha256": "3793ef4e169d0b12d8a241687c31e6f284060b98a22345d129baba5b4402b149",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2005.csv.gz": {
+   "path": "soccer/data/matches/SP2/2005.csv.gz",
+   "sha256": "812fa9fcc90abf830a7b8403b921ef8c55725a1cdaccadd815f3628dd6d2904c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2006.csv.gz": {
+   "path": "soccer/data/matches/SP2/2006.csv.gz",
+   "sha256": "4679ac42c69b5b78478e9c2c1b6d79f226f9bdbf16f43b8e86744ed9b1a054b8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2007.csv.gz": {
+   "path": "soccer/data/matches/SP2/2007.csv.gz",
+   "sha256": "6dac2f2d1832b0c39b4cf1527bba0727fa067c13f14e980bd95286a463a34e9b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2008.csv.gz": {
+   "path": "soccer/data/matches/SP2/2008.csv.gz",
+   "sha256": "5a82477a0595b435d28debaac273192d874685d7ee4dec46ef86683ef5ea3630",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2009.csv.gz": {
+   "path": "soccer/data/matches/SP2/2009.csv.gz",
+   "sha256": "376fd623515a722838a653fb5983a740e84436c5e6ce2bc83266cf7c090f9497",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2010.csv.gz": {
+   "path": "soccer/data/matches/SP2/2010.csv.gz",
+   "sha256": "7b2536e33a0895a8e34a6644b1f8ce1f69a2cdc8ef91e7fdec66428cb81d601f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2011.csv.gz": {
+   "path": "soccer/data/matches/SP2/2011.csv.gz",
+   "sha256": "81c3f8f3c46ce757cbab1dd764b5e49a881b71279561b547de779ea16addb5a9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2012.csv.gz": {
+   "path": "soccer/data/matches/SP2/2012.csv.gz",
+   "sha256": "14844aad2b93ade388ad5b7047ac709df93b0d9c327a0df540fb17ddd562a237",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2013.csv.gz": {
+   "path": "soccer/data/matches/SP2/2013.csv.gz",
+   "sha256": "5e9be73775f81e1ffcaab381fffa1a219bddd2b894fb5d08ab398565bae4ccdb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2014.csv.gz": {
+   "path": "soccer/data/matches/SP2/2014.csv.gz",
+   "sha256": "59fc00615d81626bbbf3f7dea078eaca26453287e8fe402aa2c6125b26cbc3b1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2015.csv.gz": {
+   "path": "soccer/data/matches/SP2/2015.csv.gz",
+   "sha256": "f4f6697253d3e2025039d0222597728ccae14febf08a05ed988499eeb4dfeef5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2016.csv.gz": {
+   "path": "soccer/data/matches/SP2/2016.csv.gz",
+   "sha256": "01f1911f922b4feaa56e252e786f0ca370c5ffadd83dc76fcbc003ab1b9ceea8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2017.csv.gz": {
+   "path": "soccer/data/matches/SP2/2017.csv.gz",
+   "sha256": "1fb76f8dd09437514cc18f98bad346c49d0e68162b9ce3f48fc03de2061955f0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2018.csv.gz": {
+   "path": "soccer/data/matches/SP2/2018.csv.gz",
+   "sha256": "abd6a18de674ac197c5910087a57f8328329b46bc20f01743b6e455904e45444",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2019.csv.gz": {
+   "path": "soccer/data/matches/SP2/2019.csv.gz",
+   "sha256": "7ce88452392c1aad3a200684764535504439122a05157dd4cd3d66e1c0f0678d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2020.csv.gz": {
+   "path": "soccer/data/matches/SP2/2020.csv.gz",
+   "sha256": "ebdaba8100ed39daba8abc41eb6e67622cbaf7893ee2798d594422e0041ff2d7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2021.csv.gz": {
+   "path": "soccer/data/matches/SP2/2021.csv.gz",
+   "sha256": "562503c96ec0a7b57a0b50bd99945ca0839b301605bc93fbe212befbfbe23d16",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2022.csv.gz": {
+   "path": "soccer/data/matches/SP2/2022.csv.gz",
+   "sha256": "eeaf032eabeee08b74ded64a889a9a6ff6997f23c3e521b2d77dccf39818dbdc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2023.csv.gz": {
+   "path": "soccer/data/matches/SP2/2023.csv.gz",
+   "sha256": "7a2f8cdf482c934650b732f68b13fb97647693fbd3512b5ab5c9140308da9ae0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2024.csv.gz": {
+   "path": "soccer/data/matches/SP2/2024.csv.gz",
+   "sha256": "6a605892c8333d5ec355c6d5de4095e3de8993b9a80933b9ca43c05b72c17f8b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SP2/2025.csv.gz": {
+   "path": "soccer/data/matches/SP2/2025.csv.gz",
+   "sha256": "9c5558508ba47fc5e710bd46d65c34f855743e89d8d9c037bc06d24a36fbbfe3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2012.csv.gz": {
+   "path": "soccer/data/matches/SWE/2012.csv.gz",
+   "sha256": "95b110fcf269f79f05afd40c7ddb95d83549ff3d76394bfbe44d3a954745ac72",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2013.csv.gz": {
+   "path": "soccer/data/matches/SWE/2013.csv.gz",
+   "sha256": "28420de2dd4ac570b77c2edffca763549e03486d3a3a8abd376c2cc9d595f7bf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2014.csv.gz": {
+   "path": "soccer/data/matches/SWE/2014.csv.gz",
+   "sha256": "fc17eebe36697d42017ee5312ea0d1563405771d4d6f8a67ded99db84f637493",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2015.csv.gz": {
+   "path": "soccer/data/matches/SWE/2015.csv.gz",
+   "sha256": "8c19ae02f8dda3c77b98c87397f80c12d7523e83dff035244c3cc751ed52713f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2016.csv.gz": {
+   "path": "soccer/data/matches/SWE/2016.csv.gz",
+   "sha256": "2faca20335c780e44d93af628ed2fdfe6bafd50db5aced5e45e0dc08622b62a7",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2017.csv.gz": {
+   "path": "soccer/data/matches/SWE/2017.csv.gz",
+   "sha256": "a1845aa638a97484f28c39dfcad11ee1b38915ed3506f2b1deb331ee397bd31f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2018.csv.gz": {
+   "path": "soccer/data/matches/SWE/2018.csv.gz",
+   "sha256": "7865d8655752ec4001cc9d305a32e4c65432d6947622ab3dac0438a7513de540",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2019.csv.gz": {
+   "path": "soccer/data/matches/SWE/2019.csv.gz",
+   "sha256": "b904b52068df804ef738653506f006dff1416300e51931a2f345596658256929",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2020.csv.gz": {
+   "path": "soccer/data/matches/SWE/2020.csv.gz",
+   "sha256": "28cc4fedcdb5ec5e4ecfcfdd4bd32ed30484ab39da5682581f43f6cde1eae42f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2021.csv.gz": {
+   "path": "soccer/data/matches/SWE/2021.csv.gz",
+   "sha256": "8723249899403e7ed2c7ce6d06c50636d2a9437983b84df7509b990001fc9fbe",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2022.csv.gz": {
+   "path": "soccer/data/matches/SWE/2022.csv.gz",
+   "sha256": "077cb377d15bd02fc8b58a3e4a1bb8d6f9af62a6d9bf83a4afb05bf29ecaf2c5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2023.csv.gz": {
+   "path": "soccer/data/matches/SWE/2023.csv.gz",
+   "sha256": "48bbf226c6c1ba698fcf967e735d7a44ef380be72a7c8dbdc47074858d6513fc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2024.csv.gz": {
+   "path": "soccer/data/matches/SWE/2024.csv.gz",
+   "sha256": "ac3818ebec0b92472f552de5e20056caff3bdadb1fafbe0d2adba0d769e931d4",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWE/2025.csv.gz": {
+   "path": "soccer/data/matches/SWE/2025.csv.gz",
+   "sha256": "779eaea8f3f77e939b35d123d08a43ce085386518b61ba512b2dde0d688e33d1",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2012.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2012.csv.gz",
+   "sha256": "eabba219eb556e86f561053b8a86540456e7d7b70b67b0691f6a0e555ab90f5e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2013.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2013.csv.gz",
+   "sha256": "686253a361fc351d12ee52a6ac218c2897ac7162ac1b098f4b11b57195100ecb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2014.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2014.csv.gz",
+   "sha256": "9108fd320391ac90584caa4b0ea9b568b632ee388952a6d4f411956b8d73ed24",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2015.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2015.csv.gz",
+   "sha256": "ce25661faf4947882ddde609f94cd4837ee6e897812886fb4e28340c11b25a35",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2016.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2016.csv.gz",
+   "sha256": "ef495ddf961425f6470ca061d9a8cf7b8c0d702e5eda681a05b81a9f8ba08026",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2017.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2017.csv.gz",
+   "sha256": "63c438d20d026babc3c629909b780b89f2b3c061dd252072f92a9685d0879436",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2018.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2018.csv.gz",
+   "sha256": "186fc5cedd5589f355eaba345690f1191495e3f88dd243b2e3a58d6a59904b83",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2019.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2019.csv.gz",
+   "sha256": "96439f8b2ff53da14ffaf03d349e77e215dea06bdac8ef04786a1b1ce2899e88",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2020.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2020.csv.gz",
+   "sha256": "92d3ed150ab316a1cdb500723d1c0c465588db4b95e468cb53269b62956661e9",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2021.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2021.csv.gz",
+   "sha256": "c4cc71766d3ac34d8ea731cfc39e45671c00fb06a2d4482d48c3bd7e5a6cebfa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2022.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2022.csv.gz",
+   "sha256": "512fdb6d9fc5625ed39e8ad3ed47926200b995487f6db8870dee864e49991d23",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2023.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2023.csv.gz",
+   "sha256": "bf8f2fe5a5c74fb6292f5cd9287f1e90fb955b67cc2eea197fcb37d6793b85b5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2024.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2024.csv.gz",
+   "sha256": "0bc980d5020bf12f79be871baa9758bc8c9fce1411208de20affcff24ed9fcc8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:SWZ/2025.csv.gz": {
+   "path": "soccer/data/matches/SWZ/2025.csv.gz",
+   "sha256": "500f66db2795a04505c0aa58abb36678195db160ab222d2f8ee558ad854107c3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2005.csv.gz": {
+   "path": "soccer/data/matches/T1/2005.csv.gz",
+   "sha256": "71eb631e6cc3b983d75d3472c6a4f0057281edf401404fdf7a61da278d2efe6b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2006.csv.gz": {
+   "path": "soccer/data/matches/T1/2006.csv.gz",
+   "sha256": "a3270777a7748e40dd624463e5c189c8f84af6f603e59c1f79c2404becc24917",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2007.csv.gz": {
+   "path": "soccer/data/matches/T1/2007.csv.gz",
+   "sha256": "7f94ad8045ef261ff61508b2d7a5fb8094ed50bea50f6a89a45f1e2d29456edc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2008.csv.gz": {
+   "path": "soccer/data/matches/T1/2008.csv.gz",
+   "sha256": "568478f853557a3fb950ee3914bbcf87f2e6ac1d23d925ac7d21bb4e9c35cacd",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2009.csv.gz": {
+   "path": "soccer/data/matches/T1/2009.csv.gz",
+   "sha256": "69be046d007a7ce7b091a2a598ec53cc5a4eafc1c11fef6013659ac19ef2b7af",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2010.csv.gz": {
+   "path": "soccer/data/matches/T1/2010.csv.gz",
+   "sha256": "c981a60f6477f258d3d361dc522d4c2c20b3fe44d01859eb0b2189c3c8262aa2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2011.csv.gz": {
+   "path": "soccer/data/matches/T1/2011.csv.gz",
+   "sha256": "98b6a4bd94dd3279a818ad887b0701ac7fe84dacd6b8a6803acded1d72aef268",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2012.csv.gz": {
+   "path": "soccer/data/matches/T1/2012.csv.gz",
+   "sha256": "cad42fa34d1cd737e9744646332cbe912ef8ad8ac331d2a292e5881ef58e9227",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2013.csv.gz": {
+   "path": "soccer/data/matches/T1/2013.csv.gz",
+   "sha256": "99ec3b3c0a53168c06945f0a163c31d5732ffe0d7a7d0ed5258930f2700d3298",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2014.csv.gz": {
+   "path": "soccer/data/matches/T1/2014.csv.gz",
+   "sha256": "31f74d2cc3932d0765d3a981243b3e0ae78c38210538337f52a9112f2a7e342a",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2015.csv.gz": {
+   "path": "soccer/data/matches/T1/2015.csv.gz",
+   "sha256": "c7bcc65b6ff2862d64c6f2d561513dfda8b610c67030a310c4574593486b491d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2016.csv.gz": {
+   "path": "soccer/data/matches/T1/2016.csv.gz",
+   "sha256": "23ee980a5dcf4f207b8e6a3c2c8560c1cd7386d5825f0f798aa27d6213ac18c8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2017.csv.gz": {
+   "path": "soccer/data/matches/T1/2017.csv.gz",
+   "sha256": "8a9d0c52d596a339aa5adacdc3111556f1230207c29b0194cb013383becb118b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2018.csv.gz": {
+   "path": "soccer/data/matches/T1/2018.csv.gz",
+   "sha256": "2458ef27ec82f2935baf66cee800f3c9a60f432d4afc164448c3866408d80adb",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2019.csv.gz": {
+   "path": "soccer/data/matches/T1/2019.csv.gz",
+   "sha256": "4b4f1f31605be7f3b6dbd1b2133369475378c7ae63409f6f6468f169b27ee16d",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2020.csv.gz": {
+   "path": "soccer/data/matches/T1/2020.csv.gz",
+   "sha256": "7a5a766f0981db17e95480e8aefbc4b913894d681c44694560c9750e13b60ce8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2021.csv.gz": {
+   "path": "soccer/data/matches/T1/2021.csv.gz",
+   "sha256": "1892b4807a954602924eccd7425b3b1296d807fdc0bee81b8ddba916866b2064",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2022.csv.gz": {
+   "path": "soccer/data/matches/T1/2022.csv.gz",
+   "sha256": "2fb5bc4abfaf4349da56d409ba4df379b778da52bc85d2c45d339f13d18f2bdf",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2023.csv.gz": {
+   "path": "soccer/data/matches/T1/2023.csv.gz",
+   "sha256": "6c280b09f14aca195c530db1c6c588951f995873365d492f402f4bda6e20c73b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2024.csv.gz": {
+   "path": "soccer/data/matches/T1/2024.csv.gz",
+   "sha256": "29d5918d70e18ac0cb321a1b02cb6fd3397d117a107d94f8bfd0d92eab603bfa",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:T1/2025.csv.gz": {
+   "path": "soccer/data/matches/T1/2025.csv.gz",
+   "sha256": "cba7064a408d148d8897a31f3b1600fb10e0a619a72571a1303d587bd2b815f5",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2012.csv.gz": {
+   "path": "soccer/data/matches/USA/2012.csv.gz",
+   "sha256": "810fecd14127b909aab91de904fa20003061da4f4b4561a50b2a63f605d21185",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2013.csv.gz": {
+   "path": "soccer/data/matches/USA/2013.csv.gz",
+   "sha256": "7def7e8ef39b0fe4c40c3c61590a7c0ade633bc0c8fba16e5eabd00491f628b8",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2014.csv.gz": {
+   "path": "soccer/data/matches/USA/2014.csv.gz",
+   "sha256": "70d22dde09f6b184c027ef45ba070e6951b350bf4ea4326315d796ff0ccb0c3e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2015.csv.gz": {
+   "path": "soccer/data/matches/USA/2015.csv.gz",
+   "sha256": "35a0a0fa7178d1216548ba3708c420ebd170a6e0a53fb58aed5ddecea6a8486b",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2016.csv.gz": {
+   "path": "soccer/data/matches/USA/2016.csv.gz",
+   "sha256": "8420a2aab6814fa4005ac15da639f1234cec7a9a8a7daf6e4cbca1e7a89a55ae",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2017.csv.gz": {
+   "path": "soccer/data/matches/USA/2017.csv.gz",
+   "sha256": "947983c14ddfa680fa68dfbac1a88b747d836ce06e8dba231815b9b8b18c2771",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2018.csv.gz": {
+   "path": "soccer/data/matches/USA/2018.csv.gz",
+   "sha256": "337cd709aabacdb2f042c506ffc9137ce6f35ec01bf13615e15b0b0a229efd9e",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2019.csv.gz": {
+   "path": "soccer/data/matches/USA/2019.csv.gz",
+   "sha256": "c90831bb14564e4468de40600d789e90c189ed223f6783d8a38f40c68fe155b2",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2020.csv.gz": {
+   "path": "soccer/data/matches/USA/2020.csv.gz",
+   "sha256": "9fb25bbe424837c0549ab5bbcb9f8462a79375979f34ed869182fb71e57c1d1f",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2021.csv.gz": {
+   "path": "soccer/data/matches/USA/2021.csv.gz",
+   "sha256": "9b29dc08bc6950d42bba3dbfc4fd11a4002d2127050c0629bce41d0b0fc73782",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2022.csv.gz": {
+   "path": "soccer/data/matches/USA/2022.csv.gz",
+   "sha256": "41445bbf91642066d631887108c03d6189a6445ebda90ef4bad2e1198a28334c",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2023.csv.gz": {
+   "path": "soccer/data/matches/USA/2023.csv.gz",
+   "sha256": "cb8e78e1732939c316bfcee09332465a11738c1d20f5138bb3ef896dfefd29bc",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2024.csv.gz": {
+   "path": "soccer/data/matches/USA/2024.csv.gz",
+   "sha256": "1308d38c9adef2a51bad314d6219c1169054300123af5d3deae4fcb7587545c3",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  },
+  "soccer:USA/2025.csv.gz": {
+   "path": "soccer/data/matches/USA/2025.csv.gz",
+   "sha256": "3fba2b94edc51cf34a8d024e774ef5c2899f46286b96204174d8914a0e1e9aa0",
+   "commit": "5e5b90d5bfc0b645ba47bffaa14de21d88aa1688",
+   "from_git": true
+  }
+ },
+ "not_before": null,
+ "generated": "2026-12-23T19:09:41Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before this file computed any\noutcome of any pick it judges.\n\n  The filter. The owner asked for \"a filter of high paying underdogs with a\n  decent chance to pull an upset\". The three apps' quick bar (shared/\n  desk.js, \"Upsets\") shows a side when\n    (a) the market prices it at decimal 2.5 or more (+150 or more), at the\n        best price on file, and\n    (b) the chance our app shows for it is 0.3 or more;\n    in soccer the home or the away side only, never the draw.\n  The chance shown: NFL the blend (week.json home_prob, 1 - it for the away\n  side); soccer the shipped pick's p_h / p_a; MMA win_prob for the pick,\n  1 - win_prob for the other corner. This test replays the filter over past\n  seasons, from the chances each app shows, so each app can show beside it\n  how such underdogs actually did.\n\n  The price: THE CLOSING PRICE, in every sport. The live filter sees\n  pre-match prices, earlier and usually softer than the close; the record\n  is the filter's at the market's last word, and each app's line says it is\n  the closing price.\n\n  The units, per sport (each side that passes (a) and (b) is one pick):\n    NFL     every played game of the seasons 2016-2025 (nfl_backtest.CONFIRM;\n            regular season and playoffs) with both closing moneylines in\n            nflverse's schedule (nfl/data/games.csv.gz: one closing price per\n            side, not a best of books), less the games that ended tied (a\n            moneyline bet on one is refunded). Chance: nfl_model.walk_forward's\n            blend_prob (models fitted on earlier seasons) for the home side,\n            1 - it for the away side. The NFL app logged its first pick on\n            2026-10-18, in the 2026 season.\n    UFC     the shipped blend, market_blend.blend(p_model, market_blend.devig\n            (closing pair)), on the fights of experiments/\n            model_compare_baseline_symmetric.csv (the shipped recipe's\n            walk-forward) dated before 2025-12-14, the first event the MMA app\n            logged: in effect 2011-2024 (no 2025 closing line is on file; the\n            cache's 2026 fights are left out because the app logged them).\n            Closing pairs from engine/data/odds.csv (one closing price per\n            fighter), matched as blend_recalibration.raw_pairs matches them.\n            Chance: the blend for the red corner, 1 - it for blue.\n    soccer  soccer_model.shipped_pick's p_h and p_a (each league on its own\n            measured rule) on the 37 leagues the app carries: E0 SP1 I1 D1 F1\n            E1 SP2 I2 D2 F2 E2 E3 EC SC0 SC1 SC2 SC3 N1 B1 P1 T1 G1 ARG AUT BRA\n            CHN DNK FIN IRL JPN MEX NOR POL ROU SWE SWZ USA, each league's\n            confirmation seasons (soccer_backtest.periods_for) from 2019 on -\n            2019-2025 in every league - on matches with a result and all three\n            closing averages. Price: football-data.co.uk's CLOSING MARKET\n            AVERAGE (AvgC*, soccer_data's avgc_*: on file in the main divisions\n            from 2019-20, in the extra leagues every season). The app's filter\n            reads the best pre-match price; football-data's best closing price\n            (MaxC*) is not kept on file, so the average is used, and it pays\n            less than the best price would have. A match can give two picks\n            (home and away). The soccer app logged its first pick on\n            2026-12-03.\n  The model frames are built from the pinned inputs below only, as G1-20's\n  replay (experiments/expected_range_replay.py) builds them; soccer's from\n  the season files of 2025 and before.\n\n  The measures, per sport, 1 unit staked on each pick at the price used:\n    picks; won;\n    the mean shown chance against the share that won - the shown chance's\n      calibration in this zone - and their gap (share won minus mean shown\n      chance) with its interval;\n    the market's no-vig chance (the cut removed proportionally from the\n      price set's own pair or triple: NFL the two closing moneylines, UFC\n      market_blend.devig of the closing pair, soccer the three closing\n      averages), its mean against the share that won, and that gap with its\n      interval;\n    the flat return: (the sum of the decimal price over the picks that won,\n      less the picks) / picks, with its bootstrap 95% interval.\n  The intervals: 10,000 draws of a cluster bootstrap, percentile, numpy\n  default_rng seeded 20261223 (NFL), 20261224 (UFC), 20261225 (soccer);\n  clusters are NFL weeks (season and week), UFC events (event and date) and\n  soccer calendar days (every league's matches on one date together, so a\n  match's two picks share theirs).\n\n  What ships - descriptive, no gate. Each app's data carries its sport's\n  line (shared/upset_record.py: picks, won, mean shown chance, market chance,\n  the return with its interval, the scope and one sentence built from those\n  numbers) whatever the numbers say. The return is always shown with its\n  interval, and the line always keeps \"The market is hard to beat.\" The\n  sentence words the return by its interval alone: wholly below zero \"a\n  loss beyond chance\", spanning zero \"no profit or loss shown beyond\n  chance\", wholly above zero \"a profit beyond chance over those seasons,\n  which is not a promise for the next\".\n  The verdict field (shared/prereg_v1.py requires one) reads PASS when each\n  sport has at least 30 picks, so each line carries a return; FAIL when a\n  sport has fewer - that sport's line then ships its count with the reason\n  \"too few past picks to measure a return\" instead. It never says whether\n  the underdogs paid.\n\n  Secondary, reported in the result and never the line: each sport's picks,\n  won and return by season; the return the shown chances implied (the mean\n  of chance x price - 1) and the one the market's no-vig chances implied\n  (the cut's cost); and, closest to what the live filter sees, soccer's 22\n  main divisions over their confirmation seasons 2016-2025 at the PRE-MATCH\n  BEST price (football-data's Max*, soccer_data's max_*: the \"best\" price\n  the soccer app shows), the condition (a) read at that price and the market\n  chance from the pre-match averages, with the same measures and interval\n  (seed 20261226, calendar days).\n\n  What was seen before. No return of this zone - these thresholds, these\n  sides - was computed before registration. The apps publish other flat\n  returns (the NFL backtest's edge bets at the closing moneyline, soccer's\n  edge bets at the best pre-match price, the UFC strategies' returns) and\n  G1-20's replay of the count right per season; none selects by price and\n  chance like this. Known: the shipped UFC blend is underconfident\n  (blend_recalibration, slope 1.33), which predicts UFC underdogs shown at\n  30% or more winning less often than shown; and the favourite-longshot\n  bias, documented in many betting markets, predicts a return below the\n  cut's cost at long prices.\n\n  Smallest detectable effect (from --dry-run, which reads the prices and the\n  shown chances and no outcome; its counts include the few tied NFL games\n  the run leaves out). For each sport, the interval's half-width and the\n  smallest true return the 95% interval tells from zero 80% of the time are\n  1.96 and 2.80 standard errors of the return, the standard error from the\n  market's no-vig chances (sqrt(sum m(1-m)d^2) / picks; clusters ignored),\n  in points of return:\n    NFL     774 picks (201 weeks), mean price 2.80: standard error 4.8,\n            half-width 9.4, smallest detectable 13.4\n    UFC     2,105 picks (538 events), mean price 2.95: 3.0, 5.9, 8.5\n    soccer  30,893 picks (2,155 days), mean price 2.83: 0.76, 1.5, 2.1\n    soccer at the pre-match best (secondary): 36,112 picks (2,298 days),\n            mean price 2.85: 0.71, 1.4, 2.0\n  and for the calibration gap (share won minus mean shown chance), 2.80 x\n  sqrt(sum c(1-c)) / picks: NFL 4.8, UFC 2.9, soccer 0.75 points (0.70 at\n  the pre-match best). The returns the market's no-vig chances imply - the\n  cut's cost at these prices - are NFL -3.0%, UFC -3.1%, soccer -6.1% at the\n  closing average (-1.3% at the pre-match best); the shown chances imply\n  -1.7%, +6.0%, -3.8% (-1.5%). So the NFL's interval is wide - about 9\n  points either side - and a return inside it is not evidence of none; the\n  UFC's is about 6 points either side; soccer's pins the return to about\n  1.5. The kind \"underdog flat return at the close\" has no past effects\n  (scripts/registered/registry.json): no yardstick to compare with.\n\n  Inputs, pinned by shared/prereg_v1.py and each read from git at the\n  registration commit once its working copy moves (workflows rewrite them):\n  nfl/data/games.csv.gz, team_games.csv.gz and qb_games.csv.gz;\n  engine/data/odds.csv; the UFC cache; every soccer/data/matches season\n  file of 2025 or before (38 leagues: RUS too, which the model trains on).\n  The run writes those registered bytes to a scratch folder and reads only\n  them. One run; the result is never overwritten.\n\n"
+}

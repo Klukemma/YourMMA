@@ -535,3 +535,14 @@ market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetR
 the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
 sentence shows under the list; until it is on file the list says it is not measured yet. The note
 says most still lose and the market is hard to beat.
+
+The past record (`matches.json` `upset_record`, from `soccer_export.upset_record`): the
+pre-registered `engine/experiments/upset_record_test.py` replayed the filter (home or away, never the
+draw) over the 37 leagues' 2019-2025 seasons, before the app logged anything, with the shipped pick's
+chance and football-data.co.uk's **closing average** price - its best closing price is not on file,
+and the live filter sees the best pre-match price. It carries the picks, how many won, our mean
+chance and the market's beside the share that won, and the flat 1-unit return with its bootstrap 95%
+interval, and one sentence built from those numbers by `shared/upset_record.py` (never typed in the
+app), ending "The market is hard to beat." Its secondary, the 22 European divisions at the best
+pre-match price, is in the result file. It is descriptive: it ships whatever it says. Until the
+result is on file every number is null with a `reason`.

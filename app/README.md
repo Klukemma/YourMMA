@@ -177,3 +177,12 @@ market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetR
 the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
 sentence shows under the list; until it is on file the list says it is not measured yet. The note
 says most still lose and the market is hard to beat.
+
+The past record (`performance.json` `track_record.upset_record`, from `app_export.upset_record`):
+the pre-registered `engine/experiments/upset_record_test.py` replayed the filter over UFC fights of
+2011-2024, before the app logged anything, with the shipped blend's chance and the **closing**
+moneyline on file (the live filter sees pre-match prices). It carries the picks, how many won, our
+mean chance and the market's beside the share that won, and the flat 1-unit return with its
+bootstrap 95% interval, and one sentence built from those numbers by `shared/upset_record.py`
+(never typed in the app), ending "The market is hard to beat." It is descriptive: it ships whatever
+it says. Until the result is on file every number is null with a `reason`.

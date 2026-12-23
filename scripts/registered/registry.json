@@ -4434,6 +4434,214 @@
    "better": "lower",
    "role": "primary",
    "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "upset_record_test",
+   "arm": "NFL underdogs at the close",
+   "kind": "underdog flat return at the close",
+   "n": 772,
+   "effect": 0.034222797927461135,
+   "lo": -0.05748237421447017,
+   "hi": 0.12500900897868505,
+   "alpha": 0.05,
+   "se": 0.04655477973897072,
+   "mde": 0.13042718274920548,
+   "better": "higher",
+   "verdict": {
+    "verdict": "PASS",
+    "pass": true,
+    "rule": "Descriptive, no gate: the record ships whatever it says. PASS when each sport has at least 30 picks, so each app's line carries a return; never a statement that the underdogs paid",
+    "primary": {
+     "NFL": {
+      "picks": 772,
+      "won": 287,
+      "mean_chance": 0.3527575556443073,
+      "market_chance": 0.3482408277638632,
+      "roi": 0.034222797927461135,
+      "roi_lo": -0.05748237421447017,
+      "roi_hi": 0.12500900897868505
+     },
+     "UFC": {
+      "picks": 2105,
+      "won": 720,
+      "mean_chance": 0.3617042428027232,
+      "market_chance": 0.3334205714012556,
+      "roi": -0.0028741092636579593,
+      "roi_lo": -0.06248732163225667,
+      "roi_hi": 0.05688252241064544
+     },
+     "soccer": {
+      "picks": 30893,
+      "won": 10159,
+      "mean_chance": 0.34198412126769245,
+      "market_chance": 0.33448140000778315,
+      "roi": -0.0781542744311009,
+      "roi_lo": -0.09097028527103011,
+      "roi_hi": -0.06540344062309751
+     }
+    },
+    "reason": null
+   },
+   "note": "descriptive, no gate: the record ships whatever it says (percentile bootstrap)",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "UFC",
+   "test": "upset_record_test",
+   "arm": "UFC underdogs at the close",
+   "kind": "underdog flat return at the close",
+   "n": 2105,
+   "effect": -0.0028741092636579593,
+   "lo": -0.06248732163225667,
+   "hi": 0.05688252241064544,
+   "alpha": 0.05,
+   "se": 0.030452050390842953,
+   "mde": 0.08531401423621685,
+   "better": "higher",
+   "verdict": {
+    "verdict": "PASS",
+    "pass": true,
+    "rule": "Descriptive, no gate: the record ships whatever it says. PASS when each sport has at least 30 picks, so each app's line carries a return; never a statement that the underdogs paid",
+    "primary": {
+     "NFL": {
+      "picks": 772,
+      "won": 287,
+      "mean_chance": 0.3527575556443073,
+      "market_chance": 0.3482408277638632,
+      "roi": 0.034222797927461135,
+      "roi_lo": -0.05748237421447017,
+      "roi_hi": 0.12500900897868505
+     },
+     "UFC": {
+      "picks": 2105,
+      "won": 720,
+      "mean_chance": 0.3617042428027232,
+      "market_chance": 0.3334205714012556,
+      "roi": -0.0028741092636579593,
+      "roi_lo": -0.06248732163225667,
+      "roi_hi": 0.05688252241064544
+     },
+     "soccer": {
+      "picks": 30893,
+      "won": 10159,
+      "mean_chance": 0.34198412126769245,
+      "market_chance": 0.33448140000778315,
+      "roi": -0.0781542744311009,
+      "roi_lo": -0.09097028527103011,
+      "roi_hi": -0.06540344062309751
+     }
+    },
+    "reason": null
+   },
+   "note": "descriptive, no gate: the record ships whatever it says (percentile bootstrap)",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "soccer",
+   "test": "upset_record_test",
+   "arm": "soccer underdogs at the close",
+   "kind": "underdog flat return at the close",
+   "n": 30893,
+   "effect": -0.0781542744311009,
+   "lo": -0.09097028527103011,
+   "hi": -0.06540344062309751,
+   "alpha": 0.05,
+   "se": 0.006522274095238641,
+   "mde": 0.01827270669370171,
+   "better": "higher",
+   "verdict": {
+    "verdict": "PASS",
+    "pass": true,
+    "rule": "Descriptive, no gate: the record ships whatever it says. PASS when each sport has at least 30 picks, so each app's line carries a return; never a statement that the underdogs paid",
+    "primary": {
+     "NFL": {
+      "picks": 772,
+      "won": 287,
+      "mean_chance": 0.3527575556443073,
+      "market_chance": 0.3482408277638632,
+      "roi": 0.034222797927461135,
+      "roi_lo": -0.05748237421447017,
+      "roi_hi": 0.12500900897868505
+     },
+     "UFC": {
+      "picks": 2105,
+      "won": 720,
+      "mean_chance": 0.3617042428027232,
+      "market_chance": 0.3334205714012556,
+      "roi": -0.0028741092636579593,
+      "roi_lo": -0.06248732163225667,
+      "roi_hi": 0.05688252241064544
+     },
+     "soccer": {
+      "picks": 30893,
+      "won": 10159,
+      "mean_chance": 0.34198412126769245,
+      "market_chance": 0.33448140000778315,
+      "roi": -0.0781542744311009,
+      "roi_lo": -0.09097028527103011,
+      "roi_hi": -0.06540344062309751
+     }
+    },
+    "reason": null
+   },
+   "note": "descriptive, no gate: the record ships whatever it says (percentile bootstrap)",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "soccer",
+   "test": "upset_record_test",
+   "arm": "soccer_pre_best, secondary",
+   "kind": "underdog flat return at the close",
+   "n": 36112,
+   "effect": -0.0289064576871954,
+   "lo": -0.040131071750322704,
+   "hi": -0.017672657043880026,
+   "alpha": 0.05,
+   "se": 0.005729292702210805,
+   "mde": 0.016051101744756293,
+   "better": "higher",
+   "verdict": {
+    "verdict": "PASS",
+    "pass": true,
+    "rule": "Descriptive, no gate: the record ships whatever it says. PASS when each sport has at least 30 picks, so each app's line carries a return; never a statement that the underdogs paid",
+    "primary": {
+     "NFL": {
+      "picks": 772,
+      "won": 287,
+      "mean_chance": 0.3527575556443073,
+      "market_chance": 0.3482408277638632,
+      "roi": 0.034222797927461135,
+      "roi_lo": -0.05748237421447017,
+      "roi_hi": 0.12500900897868505
+     },
+     "UFC": {
+      "picks": 2105,
+      "won": 720,
+      "mean_chance": 0.3617042428027232,
+      "market_chance": 0.3334205714012556,
+      "roi": -0.0028741092636579593,
+      "roi_lo": -0.06248732163225667,
+      "roi_hi": 0.05688252241064544
+     },
+     "soccer": {
+      "picks": 30893,
+      "won": 10159,
+      "mean_chance": 0.34198412126769245,
+      "market_chance": 0.33448140000778315,
+      "roi": -0.0781542744311009,
+      "roi_lo": -0.09097028527103011,
+      "roi_hi": -0.06540344062309751
+     }
+    },
+    "reason": null
+   },
+   "note": "descriptive, no gate: the record ships whatever it says (percentile bootstrap)",
+   "role": "secondary",
+   "cleared": false
   }
  ],
  "kinds": {
@@ -4556,6 +4764,16 @@
     "method_rating_test W_vs_U.model",
     "method_rating_test W_vs_BASE.model",
     "stats_backfill primary"
+   ]
+  },
+  "underdog flat return at the close": {
+   "arms": 3,
+   "yardstick": 0.05618853617928102,
+   "not_cleared": 3,
+   "could_not_see_the_yardstick": 2,
+   "those": [
+    "upset_record_test NFL underdogs at the close",
+    "upset_record_test UFC underdogs at the close"
    ]
   }
  }
