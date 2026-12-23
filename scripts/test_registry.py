@@ -35,7 +35,8 @@ MIN_KIND = 3
 # (result file stem, arms) of the props tests on experiments/props_design.py.
 PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
                ("returning_test", ["T", "R", "C"]),
-               ("last_game_test", ["T", "R", "C"])]
+               ("last_game_test", ["T", "R", "C"]),
+               ("air_yards_test", ["C", "P"])]
 
 
 def _z(alpha):
@@ -54,7 +55,7 @@ def _ufc_rows(test, data):
                 blend = any("blend" in p or p in ("S", "P", "SP", "stack", "stack+thin", "stack+FL") for p in path)
                 se = pc.observed_se(d, o["alpha"])
                 out.append({"sport": "UFC", "test": test, "arm": ".".join(path),
-                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend") else "model alone"),
+                            "kind": "UFC win log loss, " + ("blend" if blend or test in ("blend_recalibration", "stacked_blend", "market_offset_test") else "model alone"),
                             "n": o.get("n"), "effect": d["mean"], "lo": d["event_low"], "hi": d["event_high"],
                             "alpha": o["alpha"], "se": se, "mde": pc.mde(se, o["alpha"]), "better": "lower"})
                 return

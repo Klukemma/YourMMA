@@ -2113,6 +2113,21 @@ else:
     print(f"      Fitted on {_cal_source}: it said {_before:.1%} finishes, "
           f"now says {_after:.1%}; {_cal_real_finish.mean():.1%} really were.")
 
+# --- D1-11: the round chart, from the finish bar ----------------------------
+# P(distance) is 1 - the finish bar; the finish is split across rounds by a
+# small model per scheduled length on the student's raw P(finish), which was
+# taught on prices and never saw a result (round_chart.py). Its registered
+# test (experiments/round_chart_test.py) beat pooled round shares walk-forward
+# from 2016. No student, no chart: the card then keeps the simulation's.
+import round_chart as _round_chart
+ROUND_SPLITS = None
+if FINISH_STUDENT is not None:
+    ROUND_SPLITS = _round_chart.fit_splits(
+        _distil.predict(FINISH_STUDENT, scaler_prod.transform(X_method)),
+        ufc_method['finish_round'].to_numpy(), ufc_method['total_rounds'].to_numpy(),
+        ufc_method['target_method'].to_numpy())
+    print("    Round chart split fitted for 3- and 5-round bouts.")
+
 
 def calibrate_method_probs(method_probs):
     """Calibrated three-way, with the KO/submission split left alone.
@@ -2650,6 +2665,11 @@ def predict_fight_prod(red_name, blue_name, event_date=None, is_5rnd=False, is_t
         # bucket and a finish is two.
         'p_finish': 1.0 - method_probs.get('Decision', 0.0),
         'p_finish_raw': float(1.0 - p_method[_DECISION_INDEX]),
+        # D1-11: the round chart, which agrees with p_finish by construction.
+        'round_chart': _round_chart.chart(
+            1.0 - method_probs.get('Decision', 0.0),
+            float(_student[0]) if _student is not None else None,
+            5 if is_5rnd else 3, ROUND_SPLITS),
         'round_probs': round_probs,
         'round': max(round_probs, key=round_probs.get),
         'round_prob': max(round_probs.values()),
@@ -4177,6 +4197,7 @@ for _ba in bet_analysis:
         'method_probs': _pred.get('method_probs'),
         'p_finish': _pred.get('p_finish'),
         'p_finish_raw': _pred.get('p_finish_raw'),
+        'round_chart': _pred.get('round_chart'),
         'round': _pred.get('round'),
         'recommendation': _ba.get('recommendation'),
         'parlay_tier': _ba.get('parlay_tier'),

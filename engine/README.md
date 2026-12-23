@@ -799,6 +799,20 @@ does not contain: camp changes, injuries, weight-cut trouble, late
 replacements. No amount of rearranging the columns we have will recover
 what was never recorded.
 
+### Our features against the closing line (D1-08): nothing measurable
+
+`experiments/market_offset_test.py`, registered first, asked the bigger question once: a
+model that starts FROM the de-vigged close (XGBoost with the close as its starting point) and
+learns only a correction from all our winner features, walked forward by year from 2018 on the
+3,252 priced decision-set fights. Against the market alone: -0.00155 [-0.00446, +0.00140] -
+FAIL, nothing measurable (the point estimate leans to a small gain, and the test was at the edge
+of its power, so a gain under about 0.004 is not ruled out). Against the shipped blend it is
+better, -0.00379 [-0.00696, -0.00055]: starting from the close beats blending with it.
+
+The rule that follows: **a new winner-feature idea first passes a check against the market's
+misses (`experiments/residual_harness.py`: does the feature explain what the close got wrong?)
+before it gets a `model_compare` arm.**
+
 ### Six candidate feature groups: none ships
 
 Six new feature groups were built and tested once against the shipped
@@ -879,6 +893,31 @@ and in the blend +0.0005 [+0.00002, +0.0010] - a small cost - so `prime_wc_diff`
 The +-2% cage-size and altitude adjustments, which nothing could ever measure, were deleted
 outright. Five live cards from 2026-06-20 to 2026-11-07 had set `cage_size: 'small'` on every bout
 (the commit lists them); a context that still names either key is now warned about and ignored.
+
+### The round chart is built from the finish bar (D1-11)
+
+The round-by-round chart came from the simulator, which finishes more fights than happen, so it
+and the finish bar disagreed about the same thing. Now P(distance) is 1 - the finish bar, and the
+finish chance is split across rounds by a small model per scheduled length (`round_chart.py`).
+`experiments/round_chart_test.py`, registered first, replayed it walk-forward on 5,427 bouts from
+2016 against pooled round shares (the simulator cannot be replayed point in time): ranked
+probability score 0.2190 against 0.2291, interval -0.0131 to -0.0071, better every year - PASS.
+Two secondary readings matter: on the 4,294 bouts the simulator could run, its chart (flattered
+by whole-archive constants) scored about the same (difference +0.0014, interval -0.0008 to
++0.0037), so the gain is agreement, not accuracy over the simulator; and the replayed finish bar
+scored worse than a constant on finish-or-distance log loss (0.718 against 0.695), with the right
+average but confident misses. The live grade of `p_finish` (D1-13) will say whether the live bar
+does the same. The simulation caveat now reads its finish share from that result.
+
+### A rating weighted by how each fight was won (D1-14) - failed, not shipped
+
+`method_rating.py` replays the TrueSkill ratings with each update scaled by the kind of win (a
+split decision moves the ratings least, a first-round finish most), its five weights fitted on
+2011-2017 only. `experiments/method_rating_test.py`, registered first, put it in the model in
+place of the plain replay on the 4,510 decision fights from 2018: model alone +0.00059
+[-0.00166, +0.00279], blend +0.00038 [-0.00024, +0.00102] - FAIL, no gain. The weighted rating
+is a better rating on its own (win log loss 0.680 against 0.697), but the model already reads
+how fights were won through its other features. Nothing changed.
 
 ## Known issues
 
