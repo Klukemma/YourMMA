@@ -33,7 +33,8 @@ YARDSTICK_Q = 0.75
 SECONDARY = ("secondary", "post_hoc", "reference_pit_weight", "blocks.", "by_year")
 MIN_KIND = 3
 # (result file stem, arms) of the props tests on experiments/props_design.py.
-PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"])]
+PROPS_TESTS = [("own_injury_test", ["T_own", "R_own", "C_own", "T_q"]),
+               ("returning_test", ["T", "R", "C"])]
 
 
 def _z(alpha):
