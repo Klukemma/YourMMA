@@ -109,6 +109,8 @@ Every game card also carries:
   logged before kickoff and graded. Rushing also reads the player's own line on the injury
   report - Questionable, Doubtful or Out, and whether he missed or was limited in his last
   practice (`nfl_injury_tag.py`, shipped by a pre-registered test, B1-08).
+  It also hands back the share a returning teammate's stand-ins took while he was out
+  (`nfl_returning.py`, shipped by a pre-registered test, B1-06).
 - **Player news.** Headlines from public NFL news feeds (`nfl_news.py`, fetched by the runner)
   that name either team or one of their rostered players, published before kickoff.
 

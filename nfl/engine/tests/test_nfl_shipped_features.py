@@ -1,8 +1,9 @@
 """The touchdown model's coach and who-is-out columns, the yards models'
 who-is-out columns and the rushing model's own-injury-tag columns are the
 ones their pre-registered tests measured (experiments/redzone_td_test.py,
-vacated_usage_test.py, own_injury_test.py): computed by the experiments'
-own code on the snapshot, they must equal the engine's on every row."""
+vacated_usage_test.py, own_injury_test.py, returning_test.py): computed by
+the experiments' own code on the snapshot, they must equal the engine's on
+every row."""
 
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ import nfl_coach as nc
 import nfl_data as nd
 import nfl_injury_tag as nit
 import nfl_props as npp
+import nfl_returning as nret
 import nfl_td as nt
 import nfl_vacated as nv
 
@@ -21,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
 import coach_td as ct  # noqa: E402
 import own_injury_test as ot  # noqa: E402
+import returning_test as rt  # noqa: E402
 import vacated_usage_test as vt  # noqa: E402
 
 KEY = ["game_id", "gsis_id"]
@@ -60,7 +63,8 @@ def test_the_parameters_and_columns_are_the_tested_ones():
     assert nv.OUT_STATUSES == vt.OUT_STATUSES and nv.TEAM_CODES == vt.TEAM_CODES
     assert nv.MIN_DENOM == vt.MIN_DENOM
     assert nt.FEATURES == ct.FEATURE_SETS["coach"] + vt.VAC_TD
-    assert npp.ridge_columns("rush") == npp.RIDGE_FEATURES + vt.VAC_YARDS + ot.OWN
+    assert npp.ridge_columns("rush") == npp.RIDGE_FEATURES + vt.VAC_YARDS + ot.OWN + rt.RET_YARDS
+    assert nret.RET_YARDS == rt.RET_YARDS and nret.KEEP == rt.KEEP and nret.OUT_STATUSES == rt.OUT_STATUSES
     assert npp.ridge_columns("rec") == npp.RIDGE_FEATURES + vt.VAC_YARDS
     assert nit.OWN == ot.OWN and nit.SEVERITY == ot.SEVERITY and nit.DNP == ot.DNP and nit.LP == ot.LP
     assert npp.ridge_columns("pass") == npp.RIDGE_FEATURES
@@ -97,3 +101,14 @@ def test_the_rushing_models_own_tag_is_the_tests(inputs):
     want = ot.add_own(pf.drop(columns=nit.OWN), ot.report_lines(nd.load_injuries()))
     _equal(pf, want, nit.OWN)
     assert pf["inj_q"].sum() > 1000
+
+
+def test_the_rushing_models_returning_teammates_are_the_tests(inputs):
+    """B1-06: the returning-teammate columns the rushing ridge reads are
+    returning_test's, row for row."""
+    games, lines, (_, state) = inputs
+    pf = npp.build(games, npp.load_lines(), listed=state["listed"])
+    ret = rt.returning(games, lines, nd.load_injuries())
+    want = rt.add_returning(pf.drop(columns=nret.RET_YARDS), ret, "yards")
+    _equal(pf, want, nret.RET_YARDS)
+    assert (pf["ret_car"] > 0).sum() > 1000
