@@ -292,6 +292,41 @@ totals, winners and the spread, it did not. The card's sentence is built from th
 file, so the records are shown as history, not as a reason to bet a team. (The test could
 only have seen true team differences of about 5 points of hit rate or more.)
 
+## First touchdown
+
+The owner asked for the likeliest side to score the game's first touchdown. Each game card has
+one row for it: **First TD: KC 58% · LV 41% · no TD 0.6%**, the likelier side first, and under it
+how often the likelier side scored first in past games given a chance like this one.
+
+- **The data.** `nfl/engine/nfl_first_td.py` reads nflverse's play-by-play (the file the coaching
+  rows read) into `nfl/data/first_td.csv.gz`: one row a game with the side that scored the first
+  touchdown (offence, defence or special teams, as the bet is settled), its team and its quarter,
+  or blank when nobody scored one. A game is kept only if it is over and its first touchdown is the
+  first play on which a side's running score rose by six or more; all 7,497 games of 1999 to 2026
+  week 15 checked out. The `sync` mode refreshes it (every season with `full`), and each predict run
+  refreshes this season after the coaching rows (one more ~19 MB download of the same file).
+- **The chance.** From the market's spread and total: each side's expected points, a chance of no
+  touchdown that falls as the total rises (`exp(-k * total)`), and the home side's share of the
+  first touchdown as a logistic curve in log(home points / away points). Fitted on the first
+  touchdowns of 2003 to last season, as the test fitted each season. A game to come uses the run's
+  lines (the books' consensus, else the schedule's posted line); a game under way or over keeps the
+  chance logged before kickoff (`first_td` in the pick log; a pick logged before this row existed
+  gets it from the lines logged with it), and a final one is marked ✓ or ✗ once its play-by-play
+  is on file.
+- **The test** (`experiments/first_td_test.py`, registered and run once on 2026-12-23; result in
+  `first_td_test.json`). Two arms against a constant home share, walk-forward on 5,431 games of
+  2006-2025: the market's lines, and our own model's margin and total (no price). Both passed, in
+  2006-2015 and 2016-2025 alike: log loss 0.71795 for the constant, 0.69952 for the market's lines
+  (interval -0.0253 to -0.0115), 0.70176 for our model's. The market's lines had the lower log loss,
+  so they are what the card shows. Calibration: the likelier side was given 60.4% on average and
+  scored first 59.5% of the time; in the top bins it ran a little high (given 60-65%, it scored
+  first 58.7%; given 65% or more, 67.5% against 70.8% given), which is why the card prints its own
+  bin's record beside the chance rather than the chance alone. 2026 to date (224 games): given
+  58.9%, scored first 58.9%.
+- Every number on the row is read from `week.json` (the game's `first_td` and the week's
+  `first_td` record, built from the result file). This is a chance, not a price: no first-touchdown
+  odds are bought, and nothing here is called a bet.
+
 ## Same-game tickets
 
 Each game still to come gets four same-game parlays - small, rookie, medium and large - built
@@ -487,6 +522,9 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
                                   player per team-game for red-zone and goal-to-go carries, targets
                                   and touchdowns; the measurement plan is in its docstring (sync +
                                   loaders)
+    nfl/engine/nfl_first_td.py    which side scored each game's first touchdown, from nflverse
+                                  play-by-play -> nfl/data/first_td.csv.gz, and the chance of each
+                                  side scoring it (shipped by experiments/first_td_test.py)
     nfl/engine/probe_lines.py     A1-02's one-off probe of past opening and closing prices (stopped;
                                   see "What was tried and not shipped")
     nfl/engine/probe_qb.py        F1-14's probe, Weeks 16-17 of 2026: on the dispatcher's runs before
@@ -494,7 +532,7 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
                                   start (names only) -> nfl/data/qb_probe/; its report decides whether
                                   a "QB differs from the projection" flag is wired (90% or more)
     nfl/data/                     snapshots (games, team games, QB games, injuries, approach and
-                                  approach players), odds cache, pick log
+                                  approach players, first touchdowns), odds cache, pick log
     nfl/data/ncaa/                college snapshot: schedule and lines per season, teams, the live week
     nfl/app/                      the phone app (PWA)
     .github/workflows/nfl.yml     runner: predict / sync / backtest / ncaa-sync, on a schedule in season
@@ -523,7 +561,8 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
 
 - **Refitted on every predict run** (`nfl_predict.py`): Elo, rebuilt from the results on file; the winner,
   margin and total models and the blend, walked forward season by season (`nfl_model.walk_forward`: the
-  blend learns from out-of-sample predictions); the touchdown and yards models (`fit_live`).
+  blend learns from out-of-sample predictions); the touchdown and yards models (`fit_live`); the
+  first-touchdown chance (`nfl_first_td.live`, on 2003 to last season, its form fixed by its test).
 - **Never refitted automatically:** the same-game ticket rules and their constants (v2's pair), the
   confidence bands' cut points, the TD-price and credit rules (`nfl_odds.py`), and every feature list.
   Each changes only through a registered test and a pull request.
@@ -535,3 +574,11 @@ by the three apps). High confidence keeps the Strong and Solid tiers, each with 
 (`week.json` tiers), and sorts the games still to play by the picked side's best moneyline on file,
 the biggest payout first, with its book; a game with no price goes last. A bigger payout means the
 market rates the pick less likely, and the note says so.
+
+**Upsets** (the owner's: "high paying underdogs with a decent chance to pull an upset"): beside High
+confidence, the underdogs the market pays +150 or more on (decimal 2.5, the best price on file) that
+our shown chance gives 30% or more - never the draw - the biggest payout first, with ours, the
+market's and (NFL) the model alone's chance side by side. `DESK.isUpset`/`upsetRule` hold the bar;
+the app's `upset_record` (a registered test of how such underdogs have done) overrides it and its
+sentence shows under the list; until it is on file the list says it is not measured yet. The note
+says most still lose and the market is hard to beat.

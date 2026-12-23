@@ -818,3 +818,12 @@ def test_a_feed_final_before_its_own_kickoff_is_no_result():
     assert early[0]["status"] == "final"
     assert ssch.provisional_results(early, set(), pd.Timestamp("2026-10-31 14:00")).empty
     assert len(ssch.provisional_results(early, set(), pd.Timestamp("2026-10-31 17:00"))) == 1
+
+
+def test_the_goal_tests_verdicts_go_into_matches_json_and_no_card_gets_a_number_without_one(run):
+    """soccer_goals.attach: with no result file (the tests' default), the
+    file says why and no card carries a first goal or a scorer."""
+    m, *_ = run("2026-10-30 18:00")
+    assert m["goals_measured"] == {"first_goal": {"missing_reason": "the test has not been run"},
+                                   "scorers": {"missing_reason": "the test has not been run"}}
+    assert not any("first_goal" in e or "scorers" in e for e in m["matches"])

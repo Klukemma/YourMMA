@@ -63,6 +63,7 @@ import numpy as np
 import pandas as pd
 
 import nfl_approach as nap
+import nfl_first_td as nftd
 import nfl_backtest as bt
 import nfl_close as nclose
 import nfl_data as nd
@@ -206,7 +207,8 @@ def log_pick(log, game, now, marks=None):
               "pick", "pick_prob", "home_prob", "model_prob", "market_prob", "market_source",
               "tier", "model_spread", "market_spread", "spread_pick", "model_total",
               "market_total", "total_pick", "home_qb", "away_qb", "market", "home_td", "away_td",
-              "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets", "rec_lines")
+              "home_td_all", "away_td_all", "home_leaders", "away_leaders", "tickets", "rec_lines",
+              "first_td")
     out = {k: game.get(k) for k in fields}
     out["tickets"] = logged_tickets(entry.get("tickets"), game.get("tickets"))
     out["qb_log"] = qb_log(entry.get("qb_log"), game, now)
@@ -643,6 +645,10 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
             nap.sync(log=log)
         except Exception as err:
             log(f"   [approach] failed, keeping the snapshot on file: {err}")
+        try:   # the same file again, one row a game: which side scored the first touchdown
+            nftd.sync(log=log)
+        except Exception as err:
+            log(f"   [first TD] failed, keeping the snapshot on file: {err}")
     games = nd.load_games()
     frame, state = nf.build_with_state(games, nd.load_team_games(), nd.load_qb_games(), nm.ELO)
     frame["market_prob"] = bt.market_prob(frame)
@@ -652,6 +658,11 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     tiers = backtest["tiers"][confirm]
 
     season, week, game_type = current_week(games, now)
+    try:   # each side's chance of the first touchdown (shipped by experiments/first_td_test.py)
+        first_td_live, first_td_sides = nftd.live(frame, preds, season), nftd.sides()
+    except Exception as err:   # never stops a card going out
+        log(f"   [first TD] failed, no chance shown: {err}")
+        first_td_live, first_td_sides = None, {}
     # G1-13: the engine's code and the last game its data holds, logged
     # with each pick (never shown).
     marks = {"code": code_stamp(), "data_through": stamp(games[games["played"]]["kickoff"].max())
@@ -758,6 +769,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                 game[f"{side}_qb"]["replaced_why"] = why_replaced(
                     injuries, season, week, row[side], before[side].get("id"), name)
             game.update(predict_game(row, models[season], market, tiers))
+            nftd.attach(game, first_td_live)
             out_now = off_roster(players.rosters, season, week)
             rec_proj = {}
             for side in ("home", "away"):
@@ -789,6 +801,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
             show_tickets(game, (history["picks"].get(row["game_id"]) or {}).get("tickets") or game["tickets"])
         else:
             show_logged(game, history["picks"].get(row["game_id"]), tiers)
+            nftd.attach(game, first_td_live, history["picks"].get(row["game_id"]), first_td_sides)
         for side in ("home", "away"):
             qb = game[f"{side}_qb"]
             if qb:
@@ -839,6 +852,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "total_enabled_at": backtest.get("total_enabled_at"),
         "caveats": cav, "as_of": stamp(now),
         "sgp": nx.sgp_block(history, nx.load_sgp_history(sgp2_history), nx.load_sgp_history(sgp_history)),
+        "first_td": nftd.record(),
     }, out_dir)
     teams = teams_payload(games, state, qb_names, now, season, players)
     for t in teams["teams"]:
