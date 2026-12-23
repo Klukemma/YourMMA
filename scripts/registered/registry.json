@@ -3829,6 +3829,75 @@
   },
   {
    "sport": "NFL",
+   "test": "median_map_test",
+   "arm": "rec",
+   "kind": "NFL yards median map MAE",
+   "n": 45376,
+   "effect": -0.05713699483323918,
+   "lo": -0.07557436296394876,
+   "hi": -0.038699626702529605,
+   "alpha": 0.05,
+   "se": 0.00940699333056178,
+   "mde": 0.02635449346178916,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "rec"
+    ],
+    "not_scored": []
+   },
+   "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "median_map_test",
+   "arm": "rush",
+   "kind": "NFL yards median map MAE",
+   "n": 21564,
+   "effect": -0.0583982649385271,
+   "lo": -0.0809580739598402,
+   "hi": -0.035838455917214004,
+   "alpha": 0.05,
+   "se": 0.01151031814832415,
+   "mde": 0.032247137180122364,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "rec"
+    ],
+    "not_scored": []
+   },
+   "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "NFL",
+   "test": "median_map_test",
+   "arm": "pass",
+   "kind": "NFL yards median map MAE",
+   "n": 5970,
+   "effect": 0.06606755731136538,
+   "lo": -0.06941075759015364,
+   "hi": 0.2015458722128844,
+   "alpha": 0.05,
+   "se": 0.06912285938423089,
+   "mde": 0.19365358108456251,
+   "better": "lower",
+   "verdict": {
+    "ship": [
+     "rec"
+    ],
+    "not_scored": []
+   },
+   "note": "a non-inferiority guard (+0.05 yards); the rule is the shown over-share",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "wind_pass_yards_test",
    "arm": "wind, 2016-2025",
    "kind": "NFL passing yards MAE",
@@ -3917,6 +3986,15 @@
    "arms": 1,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
+  },
+  "NFL yards median map MAE": {
+   "arms": 3,
+   "yardstick": 0.06223291112494624,
+   "not_cleared": 1,
+   "could_not_see_the_yardstick": 1,
+   "those": [
+    "median_map_test pass"
+   ]
   },
   "UFC KO vs submission log loss": {
    "arms": 1,

@@ -162,6 +162,13 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   their chance of sitting made touchdown chances slightly worse. The touchdown arm met C1-08's own
   2020-2025 rule (the Questionable rows' mean chance moved from 21.4% to 19.5% against 18.3%
   scored) but not the family's, so nothing changed there.
+- **True medians for the yards numbers (B1-11)** (`nfl/engine/experiments/median_map_test.py`,
+  registered and run once on 2026-12-23). A map fitted on earlier seasons moves each projection to
+  the middle outcome of projections like it, keeping the order of players. Receiving passed and
+  shipped: each team's top three receivers went over 50.3% of the time (51.8-51.9% before) and the
+  average miss fell 0.06 yards. Rushing failed (its 80+ group moved half a point further from
+  50%), and passing failed (no closer to 50%). A check on the games through 2027 can still take
+  the receiving map back.
 - **Last-game snap signals (B1-09)** (`nfl/engine/experiments/last_game_test.py`, registered and
   run once on 2026-12-23; family of three). The player's last game read on its own: his snap share,
   whether it was under half his usual share (an injury exit or a benching), and how far his

@@ -98,6 +98,27 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in median_map_test_plan.sha256 and main() refuses to
 run if it moves.
 
+  * Registered ccb485c, 2026-12-23 (sha256 11656af46d7e...), committed and
+    pushed before the run.
+  * The run, once, 2026-12-23 (median_map_test.json). The three baselines
+    equalled the shipped models on every row (gap 0.0).
+  * ONE OF THREE PASSES:
+      receiving  top-3 over-share 51.8% -> 50.3% (2016-19), 51.9% -> 50.3%
+                 (2020-25), 53.0% -> 50.9% (2026); MAE -0.057 yards (guard
+                 -0.039 < +0.05); no judged bin further from 50% (80+:
+                 40.5% -> 44.0%). PASS: the map ships for receiving.
+      rushing    top-3 over-share 51.9% -> 50.5% and 53.2% -> 51.4%; MAE
+                 -0.058 yards (guard -0.036); but the 80+ bin (398 rows)
+                 went 47.7% -> 47.2%, further from 50%. FAIL on (iii).
+      passing    over-share 49.7% -> 49.8% and 48.6% -> 48.6% (not closer
+                 in 2020-25); MAE +0.066 (guard +0.20); the 200-225 bin
+                 50.0% -> 50.5%. FAIL.
+    VERDICT: receiving ships in a separate change.
+  * Seen in the run: at registration the shown rows' projections ran LOW
+    (over 52-53%), not high as performance.json's bins had read; the 80+
+    receiving bin is still high (40.5% over) and the map moves it to 44.0%.
+    The future guard stands for the receiving map.
+
     python nfl/engine/experiments/median_map_test.py [--dry-run | --register]
 """
 
