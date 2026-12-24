@@ -1,0 +1,273 @@
+{
+ "checks": {
+  "price_far_from_close": {
+   "checked": 142,
+   "flagged": 0,
+   "hits": {
+    "checked": 99,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "misses": {
+    "checked": 43,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "not_checked": 0,
+   "what": "the logged market price sits more than 0.10 from the closing price (cut removed both sides)"
+  },
+  "qb_not_started": {
+   "checked": 142,
+   "flagged": 6,
+   "hits": {
+    "checked": 99,
+    "flagged": 4,
+    "share": 0.04040404040404041
+   },
+   "misses": {
+    "checked": 43,
+    "flagged": 2,
+    "share": 0.046511627906976744
+   },
+   "not_checked": 0,
+   "what": "the quarterback logged for a side is not the starter nflverse lists for it"
+  }
+ },
+ "checks_sources": {
+  "price_far_from_close": "nfl/data/games.csv.gz",
+  "qb_not_started": "nfl/data/games.csv.gz"
+ },
+ "flagged_picks": [
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Tanner McKee",
+     "logged_id": "00-0038400",
+     "logged_source": "replaced",
+     "side": "home",
+     "source": "nfl/data/games.csv.gz game_id=2026_07_DAL_PHI home_qb_id; nfl/data/prediction_history.json picks[2026_07_DAL_PHI].home_qb",
+     "started": "Jalen Hurts",
+     "started_id": "00-0036389",
+     "team": "PHI"
+    }
+   ],
+   "id": "2026_07_DAL_PHI",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Jalon Daniels",
+     "logged_id": "00-0041251",
+     "logged_source": "projected",
+     "side": "away",
+     "source": "nfl/data/games.csv.gz game_id=2026_07_TB_CAR away_qb_id; nfl/data/prediction_history.json picks[2026_07_TB_CAR].away_qb",
+     "started": "Baker Mayfield",
+     "started_id": "00-0034855",
+     "team": "TB"
+    }
+   ],
+   "id": "2026_07_TB_CAR",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Joe Fagnano",
+     "logged_id": "00-0040981",
+     "logged_source": "replaced",
+     "side": "home",
+     "source": "nfl/data/games.csv.gz game_id=2026_10_LAC_BAL home_qb_id; nfl/data/prediction_history.json picks[2026_10_LAC_BAL].home_qb",
+     "started": "Tyler Huntley",
+     "started_id": "00-0035993",
+     "team": "BAL"
+    }
+   ],
+   "id": "2026_10_LAC_BAL",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Jacoby Brissett",
+     "logged_id": "00-0033119",
+     "logged_source": "replaced",
+     "side": "home",
+     "source": "nfl/data/games.csv.gz game_id=2026_10_LA_ARI home_qb_id; nfl/data/prediction_history.json picks[2026_10_LA_ARI].home_qb",
+     "started": "Gardner Minshew",
+     "started_id": "00-0035289",
+     "team": "ARI"
+    }
+   ],
+   "id": "2026_10_LA_ARI",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Drew Lock",
+     "logged_id": "00-0035704",
+     "logged_source": "replaced",
+     "side": "away",
+     "source": "nfl/data/games.csv.gz game_id=2026_10_SEA_LV away_qb_id; nfl/data/prediction_history.json picks[2026_10_SEA_LV].away_qb",
+     "started": "Sam Darnold",
+     "started_id": "00-0034869",
+     "team": "SEA"
+    }
+   ],
+   "id": "2026_10_SEA_LV",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Tommy DeVito",
+     "logged_id": "00-0038476",
+     "logged_source": "replaced",
+     "side": "away",
+     "source": "nfl/data/games.csv.gz game_id=2026_12_NE_LAC away_qb_id; nfl/data/prediction_history.json picks[2026_12_NE_LAC].away_qb",
+     "started": "Drake Maye",
+     "started_id": "00-0039851",
+     "team": "NE"
+    }
+   ],
+   "id": "2026_12_NE_LAC",
+   "missed": false
+  }
+ ],
+ "graded": 142,
+ "log": "nfl/data/prediction_history.json",
+ "misses": 43,
+ "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
+ "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
+ "sport": "NFL",
+ "through": "2026-12-22T01:15:00Z",
+ "worst": [
+  {
+   "final": {
+    "away": 18,
+    "home": 16
+   },
+   "flags": [],
+   "id": "2026_06_ARI_LA",
+   "kickoff": "2026-10-18T20:05:00Z",
+   "loss": 1.914883,
+   "pick": "LA",
+   "pick_prob": 0.852641
+  },
+  {
+   "final": {
+    "away": 23,
+    "home": 20
+   },
+   "flags": [],
+   "id": "2026_15_NE_KC",
+   "kickoff": "2026-12-22T01:15:00Z",
+   "loss": 1.730346,
+   "pick": "KC",
+   "pick_prob": 0.822777
+  },
+  {
+   "final": {
+    "away": 27,
+    "home": 21
+   },
+   "flags": [],
+   "id": "2026_07_NYG_HOU",
+   "kickoff": "2026-10-25T17:00:00Z",
+   "loss": 1.70066,
+   "pick": "HOU",
+   "pick_prob": 0.817437
+  },
+  {
+   "final": {
+    "away": 24,
+    "home": 26
+   },
+   "flags": [],
+   "id": "2026_13_BUF_NE",
+   "kickoff": "2026-12-06T21:25:00Z",
+   "loss": 1.575679,
+   "pick": "BUF",
+   "pick_prob": 0.793133
+  },
+  {
+   "final": {
+    "away": 39,
+    "home": 38
+   },
+   "flags": [],
+   "id": "2026_12_PHI_DAL",
+   "kickoff": "2026-11-26T21:30:00Z",
+   "loss": 1.533477,
+   "pick": "DAL",
+   "pick_prob": 0.784216
+  },
+  {
+   "final": {
+    "away": 10,
+    "home": 27
+   },
+   "flags": [],
+   "id": "2026_13_CIN_CLE",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "loss": 1.406587,
+   "pick": "CIN",
+   "pick_prob": 0.755022
+  },
+  {
+   "final": {
+    "away": 33,
+    "home": 30
+   },
+   "flags": [],
+   "id": "2026_08_ARI_DAL",
+   "kickoff": "2026-11-01T18:00:00Z",
+   "loss": 1.366296,
+   "pick": "DAL",
+   "pick_prob": 0.74495
+  },
+  {
+   "final": {
+    "away": 26,
+    "home": 20
+   },
+   "flags": [],
+   "id": "2026_06_TEN_IND",
+   "kickoff": "2026-10-18T17:00:00Z",
+   "loss": 1.282764,
+   "pick": "IND",
+   "pick_prob": 0.72273
+  },
+  {
+   "final": {
+    "away": 20,
+    "home": 22
+   },
+   "flags": [],
+   "id": "2026_11_CIN_WAS",
+   "kickoff": "2026-11-24T01:15:00Z",
+   "loss": 1.265419,
+   "pick": "CIN",
+   "pick_prob": 0.717879
+  },
+  {
+   "final": {
+    "away": 32,
+    "home": 20
+   },
+   "flags": [],
+   "id": "2026_15_NO_TB",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "loss": 1.257198,
+   "pick": "TB",
+   "pick_prob": 0.71555
+  }
+ ]
+}
