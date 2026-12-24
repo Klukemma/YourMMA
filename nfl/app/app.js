@@ -1038,6 +1038,58 @@ const backYears = (sep = "–") => {
 // Under the bar: the spread and the total, the market's beside the model's
 // (and the final once there is one); the model's side only where its
 // backtest gate is open, as in the opened game.
+// The bet board on a game's front: what the market offers on the moneyline,
+// the spread and the total, each side's price and what a $100 bet wins at
+// it, our chance beside the moneyline, and our pick marked. The moneyline's
+// price is the best on file (its book named); the spread's and the total's
+// the typical price across the books. The model's own line sits under the
+// spread and the total; their sides show only once their gate opened.
+const winsOn100 = (o) => (o == null || !Number.isFinite(Number(o)) || Number(o) === 0 ? null
+  : Number(o) > 0 ? Number(o) : 10000 / Math.abs(Number(o)));
+const wins = (o) => { const w = winsOn100(o); return w == null ? "" : `<span class="bt-pay">$100 wins <b>$${Math.round(w)}</b></span>`; };
+function betTile(head, price, opts = {}) {
+  const pick = opts.pick ? ` bt-pick` : "";
+  return `<div class="bt${pick}"${opts.pick ? ` aria-label="Our pick"` : ""}>
+      <div class="bt-top"><span class="bt-side">${head}</span><b class="bt-price">${price == null ? "—" : esc(odds(price))}</b></div>
+      ${price == null ? `<span class="bt-pay mini">no price on file</span>` : wins(price)}
+      ${opts.sub ? `<span class="bt-sub">${opts.sub}</span>` : ""}${opts.pick ? `<span class="bt-tag">${icon("check")} our pick</span>` : ""}</div>`;
+}
+function betBoard(g, d) {
+  const m = g.market || {};
+  if (m.home_ml == null && m.spread == null && m.total == null && g.market_spread == null && g.market_total == null) return "";
+  const sp = d.spread_enabled_at != null ? g.spread_pick : null;
+  const tp = d.total_enabled_at != null ? g.total_pick : null;
+  const hp = g.home_prob;
+  const ours = (team) => (hp == null ? "" : `ours ${pct(team === g.home ? hp : 1 - hp)}`);
+  const mk = (team) => (g.market_prob == null ? "" : ` · market ${pct(team === g.home ? g.market_prob : 1 - g.market_prob)}`);
+  const mlPrice = (team) => (team === g.home ? (m.best_home_ml ?? m.home_ml) : (m.best_away_ml ?? m.away_ml));
+  const mlBook = (team) => (team === g.home ? m.best_home_book : m.best_away_book);
+  const mlTile = (team) => betTile(esc(team), mlPrice(team), { pick: g.pick === team,
+    sub: `${ours(team)}${mk(team)}${mlBook(team) ? `<br>best: ${esc(mlBook(team))}` : ""}` });
+  const row = (label, note, a, h) => `<div class="bb-row"><div class="bb-k">${label}${note ? `<span class="mini">${note}</span>` : ""}</div><div class="bb-two">${a}${h}</div></div>`;
+  const spreadPts = m.spread ?? g.market_spread, totalPts = m.total ?? g.market_total;
+  const rows = [];
+  if (m.home_ml != null || m.away_ml != null) rows.push(row("Moneyline", "to win the game", mlTile(g.away), mlTile(g.home)));
+  if (spreadPts != null) {
+    const awayLine = line(g.away, spreadPts), homeLine = line(g.home, -spreadPts);
+    rows.push(row("Spread", `model: ${favBy(g, g.model_spread)}`,
+      betTile(esc(awayLine), m.spread_price_away, { pick: sp && sp.team === g.away }),
+      betTile(esc(homeLine), m.spread_price_home, { pick: sp && sp.team === g.home })));
+  }
+  if (totalPts != null) {
+    const side = tp && String(tp.side).toUpperCase();
+    rows.push(row("Total points", `model: ${num(g.model_total, 1)}`,
+      betTile(`Over ${esc(num(totalPts, 1))}`, m.total_price_over, { pick: side === "OVER" }),
+      betTile(`Under ${esc(num(totalPts, 1))}`, m.total_price_under, { pick: side === "UNDER" })));
+  }
+  const books = Math.max(m.books || 0, m.spread_price_books || 0, m.total_price_books || 0);
+  const gate = !sp || !tp ? " Our spread and total sides show once they pass their test." : "";
+  return `<div class="betboard" aria-label="What you can bet on and what it pays">
+      <div class="bb-head"><span>Bet board</span><span class="mini">${books ? `${tally(books)} books` : ""}${m.as_of ? ` · prices ${esc(localStamp(m.as_of))}` : ""}</span></div>
+      ${rows.join("")}
+      <div class="mini bb-foot">Moneyline: the best price on file. Spread and total: the typical price across the books. Check your book's price before betting.${gate}</div></div>`;
+}
+
 function quickFacts(g, d) {
   const fin = g.status === "final" && g.score;
   const sp = d.spread_enabled_at != null ? g.spread_pick : null;
@@ -1056,7 +1108,11 @@ function quickFacts(g, d) {
   const m = g.market || {};
   const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
     m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini">best <span class="nowrap">${esc(g.away)} ${esc(odds(m.best_away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.best_home_ml))}</span></span>` : ""}</span></div>`;
-  return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}${firstTdRow(g, d)}</div>` : "";
+  // A game to come (or under way) shows the bet board in place of the three
+  // price rows; a final keeps them, graded.
+  const board = fin ? "" : betBoard(g, d);
+  const rows = board ? "" : `${ml}${spread}${total}`;
+  return chance || ml || spread || total || fin || board ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${rows}${firstTdRow(g, d)}</div>${board}` : "";
 }
 // A finished game: our pick, the market's favourite and the model alone,
 // each graded on the final (the market's from its no-vig chance logged
