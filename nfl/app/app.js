@@ -1055,7 +1055,7 @@ function quickFacts(g, d) {
     g.model_prob == null ? "—" : pct(side(g.model_prob), 1)} · market ${g.market_prob == null ? `<span class="mini">no price</span>` : pct(side(g.market_prob), 1)}</span></div>` : "";
   const m = g.market || {};
   const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
-    m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini nowrap">best ${esc(g.away)} ${esc(odds(m.best_away_ml))} · ${esc(g.home)} ${esc(odds(m.best_home_ml))}</span>` : ""}</span></div>`;
+    m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini">best <span class="nowrap">${esc(g.away)} ${esc(odds(m.best_away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.best_home_ml))}</span></span>` : ""}</span></div>`;
   return chance || ml || spread || total || fin ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${ml}${spread}${total}${firstTdRow(g, d)}</div>` : "";
 }
 // A finished game: our pick, the market's favourite and the model alone,
@@ -1152,6 +1152,113 @@ function trendsSection(g, d) {
   return `<div class="two">${trendCol(g.away, t.teams[g.away])}${trendCol(g.home, t.teams[g.home])}</div>
     ${league}<div class="mini"><b>${esc(t.note || "")}</b> Closing lines from nflverse; pushes are left out of the rates.</div>`;
 }
+
+// The season against the line on a game's front: both teams' spread, total
+// and first-TD records with their rates, one tap from every team's board.
+const rateTxt = (w, n) => (n ? `${pct(w / n)}` : "—");
+function trendMini(g, d) {
+  const t = d && d.trends && d.trends.teams;
+  if (!t || (!t[g.away] && !t[g.home])) return "";
+  const cell = (b, k) => {
+    if (!b) return `<span class="n">—</span>`;
+    if (k === "ftd") { const f = b.first_td, n = f.us + f.them + f.none;
+      return `<span class="n">${n ? `${tally(f.us)}/${tally(n)} <span class="mini">${rateTxt(f.us, n)}</span>` : "—"}</span>`; }
+    const r = (k === "ats" ? b.ats : b.ou).record;
+    return `<span class="n">${recOf(r)} <span class="mini">${rateTxt(r[0], r[0] + r[1])}</span></span>`;
+  };
+  const a = t[g.away], h = t[g.home];
+  const row = (label, k) => `<span class="k">${label}</span>${cell(a, k)}${cell(h, k)}`;
+  return `<div class="tmini trmini" aria-label="This season against the line">
+      <span class="k hd">This season against the line</span><span class="n hd">${esc(g.away)}</span><span class="n hd">${esc(g.home)}</span>
+      ${row("Covered the spread", "ats")}${row("Went over the total", "ou")}${row("Scored the first TD", "ftd")}
+      <button type="button" class="linkbtn trgo" data-trends-go="spread">Every team: spread, over/under, first TD</button></div>`;
+}
+
+// trends:begin - the Teams tab's boards: every team ranked by its rate against
+// the closing spread, the total, or at scoring the first touchdown.
+const TREND_MODES = [["spread", "Spread"], ["ou", "Over/under"], ["ftd", "First TD"]];
+let TREND_MODE = (() => { try { return localStorage.getItem("yournfl-trend") || "spread"; } catch (e) { return "spread"; } })();
+let TREND_WEEK = null;      // the week file the board was drawn from
+function trendStat(b, mode) {
+  if (mode === "ftd") {
+    const f = b.first_td, n = f.us + f.them + f.none;
+    return { w: f.us, n, head: `${tally(f.us)} of ${tally(n)}`, recent: f.recent,
+      sub: `gave it up ${tally(f.them)}${f.none ? ` · no touchdown ${tally(f.none)}` : ""}${f.not_on_file ? ` · ${tally(f.not_on_file)} without the play-by-play` : ""}` };
+  }
+  if (mode === "ou") {
+    const o = b.ou, r = o.record;
+    return { w: r[0], n: r[0] + r[1], head: `over ${recOf(r)}`, recent: o.recent,
+      sub: `home ${recOf(o.home)} · away ${recOf(o.away)}${o.avg_total == null ? "" : ` · ${num(o.avg_total, 1)} points a game against an average line of ${num(o.avg_line, 1)}`}` };
+  }
+  const a = b.ats, r = a.record;
+  return { w: r[0], n: r[0] + r[1], head: recOf(r), recent: a.recent,
+    sub: `home ${recOf(a.home)} · away ${recOf(a.away)} · favourite ${recOf(a.fav)} · underdog ${recOf(a.dog)}${a.avg_by == null ? "" : ` · ${signed(a.avg_by, 1)} against the line a game`}` };
+}
+function trendNext(team, wk) {
+  const g = ((wk && wk.games) || []).find((x) => (x.home === team || x.away === team) && x.status !== "final");
+  if (!g) return "";
+  const home = g.home === team, opp = home ? g.away : g.home;
+  const sp = g.market_spread, tot = g.market_total;
+  const line = sp == null ? "no line yet" : `${signed(home ? -sp : sp, 1)}`;
+  return `<div class="trnext">${esc(wk.label || "This week")}: ${home ? "vs" : "@"} ${esc(opp)} · ${line}${tot == null ? "" : ` · total ${num(tot, 1)}`}</div>`;
+}
+function trendsBoard(wk, mode) {
+  const t = wk && wk.trends;
+  if (!t || !t.teams) return `<div class="mini">The records against the line show after the next weekly run.</div>`;
+  const items = Object.keys(t.teams).map((team) => ({ team, b: t.teams[team], s: trendStat(t.teams[team], mode) }))
+    .filter((x) => x.b.games);
+  const rate = (x) => (x.s.n ? x.s.w / x.s.n : -1);
+  items.sort((x, y) => rate(y) - rate(x) || y.s.n - x.s.n || x.team.localeCompare(y.team));
+  const W = items.reduce((a, x) => a + x.s.w, 0), N = items.reduce((a, x) => a + x.s.n, 0);
+  const avg = N ? W / N : null;
+  const what = { spread: "covered the spread", ou: "went over the total", ftd: "scored the first touchdown" }[mode];
+  let placed = avg == null;
+  const rows = items.map((x, i) => {
+    const r = x.s.n ? x.s.w / x.s.n : null;
+    let line = "";
+    if (!placed && (r == null || r < avg)) { placed = true; line = `<div class="travg">League average ${pct(avg)}</div>`; }
+    return `${line}<details class="trow"><summary>
+        <span class="tr-n">${i + 1}</span>${teamChip(x.team)}
+        <span class="tr-main"><span class="tr-top"><b>${x.s.head}</b><b class="tr-rate">${r == null ? "—" : pct(r)}</b></span>
+          <span class="tbar" aria-hidden="true"><i style="width:${r == null ? 0 : Math.round(r * 100)}%"></i></span>
+          <span class="tr-last" aria-label="The last ${(x.s.recent || []).length}, newest first">${marks(x.s.recent)}</span></span>
+        <span class="chev">${icon("chevron")}</span></summary>
+      <div class="tr-body"><div class="mini">${x.s.sub}</div>${trendNext(x.team, wk)}
+        ${(x.b.log || []).length ? `<ul class="tlog">${x.b.log.map((g) => `<li><span class="nowrap">Wk ${esc(g.week)} ${g.home ? "vs" : "@"} ${esc(g.opp)} ${esc(g.score[0])}–${esc(g.score[1])}</span>
+          · <span class="nowrap">${g.line == null ? "no line" : `${esc(signed(-g.line, 1))} ${marks([g.cover])}`}</span>
+          · <span class="nowrap">${g.total_line == null ? "no total" : `${esc(g.total)} vs ${esc(g.total_line)} ${marks([g.ou])}`}</span>
+          · <span class="nowrap">first TD ${g.first_td == null ? `<span class="mini">not on file</span>` : marks([g.first_td])}</span></li>`).join("")}</ul>` : ""}</div></details>`;
+  }).join("") + (placed ? "" : `<div class="travg">League average ${pct(avg)}</div>`);
+  const lg = t.league || {};
+  const seg = `<div class="seg trseg" role="group" aria-label="Board">${TREND_MODES.map(([k, label]) =>
+    `<button type="button" data-tmode="${k}" aria-pressed="${k === mode}">${label}</button>`).join("")}</div>`;
+  const head = mode === "spread" && lg.games ? ` Home sides covered ${recOf(lg.home_ats)}${rateOf(lg.home_ats)}, favourites ${recOf(lg.fav_ats)}${rateOf(lg.fav_ats)}.` : "";
+  return `${seg}<p class="mini trhead">Every team ranked by how often it ${what} this season, ${tally(lg.games || 0)} games through the last run.${head} Tap a team for its splits, this week's line and every game.</p>
+    <div class="trlist">${rows}</div>
+    <p class="mini"><b>${esc(t.note || "")}</b> Closing lines from nflverse; pushes are left out of the rates. The same tables, as a page: nfl/TRENDS.md in the code.</p>`;
+}
+function drawTrends() {
+  const box = document.getElementById("trends-box");
+  if (box) box.innerHTML = trendsBoard(TREND_WEEK, TREND_MODE);
+}
+document.addEventListener("click", (e) => {
+  const m = e.target.closest && e.target.closest("[data-tmode]");
+  if (m) {
+    TREND_MODE = m.getAttribute("data-tmode");
+    try { localStorage.setItem("yournfl-trend", TREND_MODE); } catch (err) { /* private mode */ }
+    drawTrends();
+    return;
+  }
+  const go = e.target.closest && e.target.closest("[data-trends-go]");
+  if (go) {
+    e.preventDefault();
+    e.stopPropagation();
+    TREND_MODE = go.getAttribute("data-trends-go") || TREND_MODE;
+    if (TABS) TABS.show("teams", true);
+    setTimeout(() => { drawTrends(); const c = document.getElementById("trends-card"); if (c) c.scrollIntoView({ block: "start" }); }, 0);
+  }
+}, true);
+// trends:end
 
 let HISTORY = null;     // history.json (N2-01): past cards, per-team records
 const wl = (r) => (!r || !r[1] ? "—" : `${r[0]}–${r[1] - r[0]}`);
@@ -2655,6 +2762,7 @@ function gameRow(g, d) {
       <div class="pickline">${pickLine}${ph === "final" ? ["total", "spread"].map((k) => sideTag(k === "total" ? "O/U side" : "Spread side", sideResult(g, k))).join("") : ""}</div>
       ${quickFacts(g, d)}
       ${d.__past ? "" : teamMini(g)}
+      ${d.__past ? "" : trendMini(g, d)}
       ${tdPeek(g)}
       ${quickButtons(g, d.__past)}
       ${(g.alerts || []).map(alertLine).join("")}
@@ -3421,9 +3529,11 @@ const BOOT = {
     const options = divs.map((dv) => `<optgroup label="${esc(dv)}">${teams.filter((t) => t.division === dv)
       .sort((x, y) => nick(x).localeCompare(nick(y))).map(opt).join("")}</optgroup>`).join("")
       + teams.filter((t) => !t.division).map(opt).join("");
+    try { TREND_WEEK = WEEK || await load("week"); } catch (e) { TREND_WEEK = null; }
     el.innerHTML = `
       <div class="hero"><div class="eyebrow">${esc(d.season)} season</div><h1>Teams</h1>
-        <p class="lede">Ranked by Elo, after every game played so far.</p></div>
+        <p class="lede">Against the spread, the total and the first touchdown, then ranked by Elo.</p></div>
+      <div class="card" id="trends-card"><h2>Against the line</h2><div id="trends-box">${trendsBoard(TREND_WEEK, TREND_MODE)}</div></div>
       <div class="card"><h2>Compare</h2>
         <div class="pickers pair">
           <div class="field b"><label for="cmp-a">First team</label><select id="cmp-a">${options}</select></div>

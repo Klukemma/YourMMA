@@ -17,8 +17,8 @@ normal run, watches it and dispatches it again once if it was cancelled.
             card run at PFL_HOUR (P1-02, 0 credits)
     Soccer  Tuesday and Friday afternoons: football-data.co.uk's price file
             is read every POLL; when it changes, a predict run (free). With
-            SOCCER_COMP_ODDS on (it is OFF: the owner's go-ahead to spend
-            credits), the day's first such run also asks The Odds API for
+            SOCCER_COMP_ODDS on (the owner said yes on 2026-12-24),
+            the day's first such run also asks The Odds API for
             the European cups' and ESPN's other leagues' prices (comp_odds:
             1 credit per competition in play - h2h, one region), when the
             month's surplus covers SOCCER_COMP_ODDS_COST
@@ -62,7 +62,7 @@ NFL_LINE_COST, UFC_COST, TD_COST = 3, 1, 1
 # UECL, the Copa Libertadores, the Saudi Pro League, the A-League, K League
 # 1). SWITCHED OFF: it spends credits (at most 1 per key per run, 2 runs a
 # week: about 14 a week, 61 a month) and needs the owner's go-ahead.
-SOCCER_COMP_ODDS = False
+SOCCER_COMP_ODDS = True
 SOCCER_COMP_ODDS_COST = 7
 FINAL_TD_HOURS = 2                  # nfl_odds.FINAL_TD_HOURS: the games a final run prices
 CHECK_HOUR = 15                     # UTC: the UFC fight-week card check (US morning)

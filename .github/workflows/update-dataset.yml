@@ -107,8 +107,8 @@ jobs:
           # -> Actions -> Variables): the Monday early-week price (1 credit a
           # card week) and Pinnacle / Betfair named beside the US books
           # (recorded only; engine/odds_provider.py).
-          UFC_EARLY_ODDS: ${{ vars.UFC_EARLY_ODDS || 'off' }}
-          UFC_SHARP_BOOKS: ${{ vars.UFC_SHARP_BOOKS || 'off' }}
+          UFC_EARLY_ODDS: ${{ vars.UFC_EARLY_ODDS || 'on' }}
+          UFC_SHARP_BOOKS: ${{ vars.UFC_SHARP_BOOKS || 'on' }}
         # pipefail matters: without it the step's status is tee's, so a failing
         # sync reports green.
         run: |
