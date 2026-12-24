@@ -4477,6 +4477,23 @@
   },
   {
    "sport": "Soccer",
+   "test": "price_ratings_test",
+   "mde": 0.0010599619895818747,
+   "verdict": "PASS",
+   "arm": "price ratings minus model alone",
+   "kind": "soccer 1X2 log loss",
+   "n": 106188,
+   "effect": -0.00829297681132195,
+   "lo": -0.008962815683894858,
+   "hi": -0.007506083710759809,
+   "alpha": 0.05,
+   "se": 0.0003783436544171308,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "Soccer",
    "test": "scorers_test",
    "mde": 0.0021040235627535074,
    "verdict": "FAIL",
@@ -4508,6 +4525,40 @@
    "better": "lower",
    "role": "primary",
    "cleared": false
+  },
+  {
+   "sport": "Soccer",
+   "test": "scorers_v2_test",
+   "mde": 0.0009575090239570164,
+   "verdict": "PASS",
+   "arm": "candidate minus position",
+   "kind": "soccer anytime scorer log loss",
+   "n": 149960,
+   "effect": -0.0066577550753950925,
+   "lo": -0.00730492083300108,
+   "hi": -0.0060171759846163525,
+   "alpha": 0.05,
+   "se": 0.00034177401342870984,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "Soccer",
+   "test": "scorers_v2_test",
+   "mde": 0.0008667861358793372,
+   "verdict": "PASS",
+   "arm": "candidate minus position recal",
+   "kind": "soccer anytime scorer log loss",
+   "n": 149960,
+   "effect": -0.005818993692969293,
+   "lo": -0.006391214617595839,
+   "hi": -0.005222224979087046,
+   "alpha": 0.05,
+   "se": 0.00030939131541505226,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
   },
   {
    "sport": "NFL",
@@ -4840,10 +4891,17 @@
     "stats_backfill primary"
    ]
   },
-  "soccer anytime scorer log loss": {
-   "arms": 2,
+  "soccer 1X2 log loss": {
+   "arms": 1,
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
+  },
+  "soccer anytime scorer log loss": {
+   "arms": 4,
+   "yardstick": 0.008059972951056893,
+   "not_cleared": 1,
+   "could_not_see_the_yardstick": 0,
+   "those": []
   },
   "soccer first goal log loss": {
    "arms": 2,
