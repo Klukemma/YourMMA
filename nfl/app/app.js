@@ -1047,12 +1047,23 @@ const backYears = (sep = "–") => {
 const winsOn100 = (o) => (o == null || !Number.isFinite(Number(o)) || Number(o) === 0 ? null
   : Number(o) > 0 ? Number(o) : 10000 / Math.abs(Number(o)));
 const wins = (o) => { const w = winsOn100(o); return w == null ? "" : `<span class="bt-pay">$100 wins <b>$${Math.round(w)}</b></span>`; };
+// A finished game's tile: opts.result true (this side paid on the final),
+// false (it lost) or "push" (the stake back); undefined before the final.
 function betTile(head, price, opts = {}) {
-  const pick = opts.pick ? ` bt-pick` : "";
+  const r = opts.result;
+  const pick = `${opts.pick ? " bt-pick" : ""}${r === true ? " bt-won" : r === false ? " bt-lost" : r === "push" ? " bt-push" : ""}`;
+  const w = winsOn100(price);
+  const pay = price == null ? `<span class="bt-pay mini">no price on file</span>`
+    : r === true && w != null ? `<span class="bt-pay">$100 won <b>$${Math.round(w)}</b></span>`
+    : r === false ? `<span class="bt-pay">$100 lost</span>`
+    : r === "push" ? `<span class="bt-pay">push: the $100 back</span>` : wins(price);
+  const res = r === true ? `<span class="bt-res won">${icon("check")} Won</span>` : r === "push" ? `<span class="bt-res push">Push</span>` : "";
+  const ours = !opts.pick ? "" : r == null ? `<span class="bt-tag">${icon("check")} our pick</span>`
+    : `<span class="bt-tag ${r === true ? "won" : r === false ? "lost" : "push"}">our pick ${r === true ? "✓ won" : r === false ? "✗ lost" : "· push"}</span>`;
   return `<div class="bt${pick}"${opts.pick ? ` aria-label="Our pick"` : ""}>
       <div class="bt-top"><span class="bt-side">${head}</span><b class="bt-price">${price == null ? "—" : esc(odds(price))}</b></div>
-      ${price == null ? `<span class="bt-pay mini">no price on file</span>` : wins(price)}
-      ${opts.sub ? `<span class="bt-sub">${opts.sub}</span>` : ""}${opts.pick ? `<span class="bt-tag">${icon("check")} our pick</span>` : ""}</div>`;
+      ${res}${pay}
+      ${opts.sub ? `<span class="bt-sub">${opts.sub}</span>` : ""}${ours}</div>`;
 }
 // The model's spread or total side's past record at a gap like this one's
 // (week.json line_record: the backtest's latest period, the largest gap
@@ -1071,6 +1082,9 @@ function lineRecord(rec, edge, price) {
 function betBoard(g, d) {
   const m = g.market || {};
   if (m.home_ml == null && m.spread == null && m.total == null && g.market_spread == null && g.market_total == null) return "";
+  // A final: every tile graded on the score, at the line it shows.
+  const s = g.status === "final" && g.score && g.score.home != null && g.score.away != null ? g.score : null;
+  const grade = (x) => (s == null || x == null || !Number.isFinite(x) ? undefined : x === 0 ? "push" : x > 0);
   // The side the model's own line agrees with, on the spread and the total
   // (the owner's pick there), each with its past record beside it.
   const sp = g.spread_pick, tp = g.total_pick;
@@ -1080,32 +1094,43 @@ function betBoard(g, d) {
   const mk = (team) => (g.market_prob == null ? "" : ` · market ${pct(team === g.home ? g.market_prob : 1 - g.market_prob)}`);
   const mlPrice = (team) => (team === g.home ? (m.best_home_ml ?? m.home_ml) : (m.best_away_ml ?? m.away_ml));
   const mlBook = (team) => (team === g.home ? m.best_home_book : m.best_away_book);
-  const mlTile = (team) => betTile(esc(team), mlPrice(team), { pick: g.pick === team,
+  const margin = (team) => (s == null ? null : team === g.home ? s.home - s.away : s.away - s.home);
+  const mlTile = (team) => betTile(esc(team), mlPrice(team), { pick: g.pick === team, result: grade(margin(team)),
     sub: `${ours(team)}${mk(team)}${mlBook(team) ? `<br>best: ${esc(mlBook(team))}` : ""}` });
   const row = (label, note, a, h) => `<div class="bb-row"><div class="bb-k">${label}${note ? `<span class="mini">${note}</span>` : ""}</div><div class="bb-two">${a}${h}</div></div>`;
   const spreadPts = m.spread ?? g.market_spread, totalPts = m.total ?? g.market_total;
   const rows = [];
-  if (m.home_ml != null || m.away_ml != null) rows.push(row("Moneyline", "to win the game", mlTile(g.away), mlTile(g.home)));
+  if (m.home_ml != null || m.away_ml != null) rows.push(row("Moneyline", s ? `final: ${esc(g.away)} ${esc(s.away)}–${esc(s.home)} ${esc(g.home)}` : "to win the game",
+    mlTile(g.away), mlTile(g.home)));
   if (spreadPts != null) {
     const awayLine = line(g.away, spreadPts), homeLine = line(g.home, -spreadPts);
+    // spreadPts is the home side's expected margin: the away side gets it as its handicap.
+    const covers = (team) => (s == null ? null : margin(team) + (team === g.home ? -spreadPts : spreadPts));
     const tile = (team, label, price) => { const on = !!sp && sp.team === team;
-      return betTile(esc(label), price, { pick: on, sub: on ? lineRecord(lr.spread, sp.edge, price) : "" }); };
-    rows.push(row("Spread", `model: ${favBy(g, g.model_spread)}`,
+      return betTile(esc(label), price, { pick: on, result: grade(covers(team)), sub: on && !s ? lineRecord(lr.spread, sp.edge, price) : "" }); };
+    rows.push(row("Spread", `model: ${favBy(g, g.model_spread)}${s ? ` · final: ${favBy(g, s.home - s.away)}` : ""}`,
       tile(g.away, awayLine, m.spread_price_away), tile(g.home, homeLine, m.spread_price_home)));
   }
   if (totalPts != null) {
     const side = tp && String(tp.side).toUpperCase();
-    const tile = (s, price) => { const on = side === s;
-      return betTile(`${s === "OVER" ? "Over" : "Under"} ${esc(num(totalPts, 1))}`, price, { pick: on, sub: on ? lineRecord(lr.total, tp.edge, price) : "" }); };
-    rows.push(row("Total points", `model: ${num(g.model_total, 1)}`, tile("OVER", m.total_price_over), tile("UNDER", m.total_price_under)));
+    const over = s == null ? null : s.home + s.away - totalPts;
+    const tile = (k, price) => { const on = side === k;
+      return betTile(`${k === "OVER" ? "Over" : "Under"} ${esc(num(totalPts, 1))}`, price, { pick: on,
+        result: grade(over == null ? null : k === "OVER" ? over : -over), sub: on && !s ? lineRecord(lr.total, tp.edge, price) : "" }); };
+    rows.push(row("Total points", `model: ${num(g.model_total, 1)}${s ? ` · final: ${esc(s.home + s.away)}` : ""}`,
+      tile("OVER", m.total_price_over), tile("UNDER", m.total_price_under)));
   }
   const books = Math.max(m.books || 0, m.spread_price_books || 0, m.total_price_books || 0);
-  const lean = (sp || tp) && (d.spread_enabled_at == null || d.total_enabled_at == null)
-    ? " On the spread and the total, our pick is the side the model's own line agrees with; its past record is under it, and the market is hard to beat there." : "";
+  const lean = !((sp || tp) && (d.spread_enabled_at == null || d.total_enabled_at == null)) ? ""
+    : s ? " On the spread and the total, our pick was the side the model's own line agreed with; the market is hard to beat there."
+    : " On the spread and the total, our pick is the side the model's own line agrees with; its past record is under it, and the market is hard to beat there.";
   return `<div class="betboard" aria-label="What you can bet on and what it pays">
-      <div class="bb-head"><span>Bet board</span><span class="mini">${books ? `${tally(books)} books` : ""}${m.as_of ? ` · prices ${esc(localStamp(m.as_of))}` : ""}</span></div>
+      <div class="bb-head"><span>${s ? "Bet board · how it paid" : "Bet board"}</span><span class="mini">${books ? `${tally(books)} books` : ""}${
+        m.as_of ? ` · prices ${s ? "before kickoff, " : ""}${esc(localStamp(m.as_of))}` : ""}</span></div>
       ${rows.join("")}
-      <div class="mini bb-foot">Moneyline: the best price on file. Spread and total: the typical price across the books. Check your book's price before betting.${lean}</div></div>`;
+      <div class="mini bb-foot">${s
+        ? "Won: the side that paid on the final score, each graded at the line it shows; a push gives the stake back. The prices are the last ones on file before kickoff."
+        : "Moneyline: the best price on file. Spread and total: the typical price across the books. Check your book's price before betting."}${lean}</div></div>`;
 }
 
 function quickFacts(g, d) {
@@ -1126,9 +1151,9 @@ function quickFacts(g, d) {
   const m = g.market || {};
   const ml = m.home_ml == null ? "" : `<div class="qf"><span class="k">Moneyline</span><span class="v"><span class="nowrap">${esc(g.away)} ${esc(odds(m.away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.home_ml))}</span>${
     m.best_away_ml != null && m.best_home_ml != null ? ` <span class="mini">best <span class="nowrap">${esc(g.away)} ${esc(odds(m.best_away_ml))}</span> · <span class="nowrap">${esc(g.home)} ${esc(odds(m.best_home_ml))}</span></span>` : ""}</span></div>`;
-  // A game to come (or under way) shows the bet board in place of the three
-  // price rows; a final keeps them, graded.
-  const board = fin ? "" : betBoard(g, d);
+  // Every game shows the bet board in place of the three price rows; a
+  // final's is graded: the side that paid on each bet, and our pick's result.
+  const board = betBoard(g, d);
   const rows = board ? "" : `${ml}${spread}${total}`;
   return chance || ml || spread || total || fin || board ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${rows}${firstTdRow(g, d)}</div>${board}` : "";
 }

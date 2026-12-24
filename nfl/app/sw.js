@@ -7,7 +7,7 @@
 // app's. A worker's scope is its own directory, so neither controls the other.
 //
 // Bump CACHE when the shape of what is cached changes.
-const CACHE = "yournfl-v32";
+const CACHE = "yournfl-v33";
 // How long the page waits for the network before opening from the cache.
 const SHELL_WAIT = 2500;
 const DATA_CAP = 10000;   // ms before a hung data request falls back to the saved copy
