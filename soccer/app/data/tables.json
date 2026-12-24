@@ -1,14 +1,14 @@
 {
  "caveats": {
   "draws": "A draw is rarely the single likeliest result, so it is rarely the pick - even though about a quarter of matches end level. Its chance is always shown.",
-  "feeds": "Fixtures football-data.co.uk has not posted yet, and results it has not posted yet, come from two free, unofficial feeds - ESPN's public scoreboard and fixturedownload.com - which give dates, kickoff times and scores, never a price (in the leagues they cover: each league says which, and seven have neither). Until football-data.co.uk posts a match with its prices (Tuesday and Friday afternoons) its chances are the model's alone, and say so. A result from the feeds is provisional, and marked so, until football-data.co.uk posts its own; a provisional grade it disagrees with is corrected. Where the feeds have not confirmed a kickoff time, the pick closes at midnight UK time on match day. The model's ratings use only football-data.co.uk's results, with their shots where the league's history has them, through Dec 21.",
+  "feeds": "Fixtures football-data.co.uk has not posted yet, and results it has not posted yet, come from two free, unofficial feeds - ESPN's public scoreboard and fixturedownload.com - which give dates, kickoff times and scores, never a price (in the leagues they cover: each league says which, and seven have neither). Until football-data.co.uk posts a match with its prices (Tuesday and Friday afternoons) its chances are the model's alone, and say so. A result from the feeds is provisional, and marked so, until football-data.co.uk posts its own; a provisional grade it disagrees with is corrected. Where the feeds have not confirmed a kickoff time, the pick closes at midnight UK time on match day. The model's ratings use only football-data.co.uk's results, with their shots where the league's history has them, through Dec 23.",
   "model": "The pick is the betting market's chances, recalibrated on earlier seasons: across 2016-2025 in the top five the model alone picked 53.3% of results and the market 54.1%, and blending the model in added nothing the market did not already know. The model's own chances are shown beside each pick, labelled. Every league's pick is its own market's price, measured on its own seasons - the raw price, with the bookmakers' cut removed, where recalibrating it scored worse (D1, E1, E3, SC0, SC1, SC3, AUT, FIN, POL); each league's own numbers and caveats are with it. Betting the model where it disagreed with the price did not make money. Treat a pick as an opinion with a measured hit rate, not an edge.",
   "news": "The model does not read team news - injuries, suspensions, rotation. The betting market does, which is part of why the pick leans on it.",
   "rating": "The model rates each club's attack and defence from its goals, shots on target and shots - from its goals alone where its league's history has no shots, as that league says - weighted toward recent matches; a promoted club carries its rating up with a measured step. The rating is the model's own view - the pick on each match is the market's chances, because the market forecasts better.",
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-24T01:32:13Z",
+ "generated": "2026-12-24T15:46:39Z",
  "leagues": [
   {
    "caveats": [
@@ -13475,9 +13475,9 @@
    "country": "England",
    "group": "europe",
    "label": "League One (England)",
-   "model_through": "2026-12-19",
+   "model_through": "2026-12-22",
    "name": "League One",
-   "provisional": 1,
+   "provisional": 0,
    "results_through": "2026-12-22",
    "rows": [
     {
@@ -14166,7 +14166,6 @@
        "home": false,
        "league": "E2",
        "opponent": "Mansfield",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14213,8 +14212,8 @@
      "played": 19,
      "points": 27,
      "position": 11,
-     "provisional": 1,
-     "rating": -0.05861180278517275,
+     "provisional": 0,
+     "rating": -0.04973485125330024,
      "team": "Leyton Orient",
      "won": 8
     },
@@ -14703,7 +14702,6 @@
        "home": true,
        "league": "E2",
        "opponent": "Leyton Orient",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -14750,8 +14748,8 @@
      "played": 19,
      "points": 22,
      "position": 19,
-     "provisional": 1,
-     "rating": 0.009500562026830028,
+     "provisional": 0,
+     "rating": 0.0007339637483065875,
      "team": "Mansfield",
      "won": 5
     },
@@ -19183,9 +19181,9 @@
    "country": "Scotland",
    "group": "europe",
    "label": "Championship (Scotland)",
-   "model_through": "2026-12-19",
+   "model_through": "2026-12-23",
    "name": "Championship",
-   "provisional": 2,
+   "provisional": 0,
    "results_through": "2026-12-23",
    "rows": [
     {
@@ -19472,7 +19470,6 @@
        "home": false,
        "league": "SC1",
        "opponent": "Arbroath",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -19519,8 +19516,8 @@
      "played": 20,
      "points": 30,
      "position": 5,
-     "provisional": 1,
-     "rating": 0.1931136039847231,
+     "provisional": 0,
+     "rating": 0.19965582795050008,
      "team": "Inverness C",
      "won": 8
     },
@@ -19607,7 +19604,6 @@
        "home": true,
        "league": "SC1",
        "opponent": "Morton",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -19654,8 +19650,8 @@
      "played": 19,
      "points": 25,
      "position": 7,
-     "provisional": 1,
-     "rating": -0.07437341237464534,
+     "provisional": 0,
+     "rating": -0.06151694135957575,
      "team": "Ayr",
      "won": 7
     },
@@ -19675,7 +19671,6 @@
        "home": true,
        "league": "SC1",
        "opponent": "Inverness C",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -19722,8 +19717,8 @@
      "played": 20,
      "points": 23,
      "position": 8,
-     "provisional": 1,
-     "rating": -0.25132157548768763,
+     "provisional": 0,
+     "rating": -0.2562560565185017,
      "team": "Arbroath",
      "won": 7
     },
@@ -19743,7 +19738,6 @@
        "home": false,
        "league": "SC1",
        "opponent": "Ayr",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -19790,8 +19784,8 @@
      "played": 19,
      "points": 16,
      "position": 9,
-     "provisional": 1,
-     "rating": -0.41860322961526886,
+     "provisional": 0,
+     "rating": -0.4299926718408058,
      "team": "Morton",
      "won": 5
     },
@@ -19877,10 +19871,10 @@
    "country": "Scotland",
    "group": "europe",
    "label": "League One (Scotland)",
-   "model_through": "2026-12-19",
+   "model_through": "2026-12-23",
    "name": "League One",
    "provisional": 0,
-   "results_through": "2026-12-19",
+   "results_through": "2026-12-23",
    "rows": [
     {
      "club": {
@@ -19889,8 +19883,17 @@
       "fg": "#FFFFFF",
       "name": "Ross County"
      },
-     "drawn": 2,
+     "drawn": 3,
      "form": [
+      {
+       "date": "2026-12-23",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "SC2",
+       "opponent": "Montrose",
+       "result": "D"
+      },
       {
        "date": "2026-12-19",
        "ga": 0,
@@ -19926,26 +19929,17 @@
        "league": "SC2",
        "opponent": "Cove Rangers",
        "result": "W"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "SC2",
-       "opponent": "Hamilton",
-       "result": "W"
       }
      ],
      "ga": 13,
      "gd": 50,
      "gf": 63,
      "lost": 0,
-     "played": 19,
-     "points": 53,
+     "played": 20,
+     "points": 54,
      "position": 1,
      "provisional": 0,
-     "rating": 1.1767148715684401,
+     "rating": 1.0679246091427117,
      "team": "Ross County",
      "won": 17
     },
@@ -20153,6 +20147,73 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "MON",
+      "fg": "#FFFFFF",
+      "name": "Montrose"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-23",
+       "ga": 0,
+       "gf": 0,
+       "home": false,
+       "league": "SC2",
+       "opponent": "Ross County",
+       "result": "D"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 6,
+       "gf": 0,
+       "home": true,
+       "league": "SC2",
+       "opponent": "East Kilbride",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-12",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "SC2",
+       "opponent": "Airdrie Utd",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "SC2",
+       "opponent": "Queen of Sth",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "SC2",
+       "opponent": "Alloa",
+       "result": "D"
+      }
+     ],
+     "ga": 35,
+     "gd": -14,
+     "gf": 21,
+     "lost": 9,
+     "played": 20,
+     "points": 23,
+     "position": 5,
+     "provisional": 0,
+     "rating": -0.45994102128042735,
+     "team": "Montrose",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "COV",
       "fg": "#FFFFFF",
       "name": "Cove Rangers"
@@ -20211,7 +20272,7 @@
      "lost": 9,
      "played": 19,
      "points": 22,
-     "position": 5,
+     "position": 6,
      "provisional": 0,
      "rating": -0.0532545528835644,
      "team": "Cove Rangers",
@@ -20220,69 +20281,69 @@
     {
      "club": {
       "bg": "#5B6170",
-      "code": "MON",
+      "code": "EAS",
       "fg": "#FFFFFF",
-      "name": "Montrose"
+      "name": "East Fife"
      },
-     "drawn": 4,
+     "drawn": 6,
      "form": [
       {
+       "date": "2026-12-23",
+       "ga": 0,
+       "gf": 1,
+       "home": false,
+       "league": "SC2",
+       "opponent": "Alloa",
+       "result": "W"
+      },
+      {
        "date": "2026-12-19",
-       "ga": 6,
+       "ga": 4,
        "gf": 0,
        "home": true,
+       "league": "SC2",
+       "opponent": "Cove Rangers",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-12",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
        "league": "SC2",
        "opponent": "East Kilbride",
        "result": "L"
       },
       {
-       "date": "2026-12-12",
-       "ga": 1,
+       "date": "2026-12-05",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "SC2",
+       "opponent": "Ross County",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 2,
        "gf": 0,
        "home": true,
        "league": "SC2",
        "opponent": "Airdrie Utd",
        "result": "L"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "SC2",
-       "opponent": "Queen of Sth",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "SC2",
-       "opponent": "Alloa",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "SC2",
-       "opponent": "Cove Rangers",
-       "result": "L"
       }
      ],
-     "ga": 35,
-     "gd": -14,
-     "gf": 21,
+     "ga": 28,
+     "gd": -13,
+     "gf": 15,
      "lost": 9,
-     "played": 19,
-     "points": 22,
-     "position": 6,
+     "played": 20,
+     "points": 21,
+     "position": 7,
      "provisional": 0,
-     "rating": -0.5261193709422802,
-     "team": "Montrose",
-     "won": 6
+     "rating": -0.3416207710767323,
+     "team": "East Fife",
+     "won": 5
     },
     {
      "club": {
@@ -20345,78 +20406,11 @@
      "lost": 11,
      "played": 19,
      "points": 20,
-     "position": 7,
+     "position": 8,
      "provisional": 0,
      "rating": -0.21324220578027586,
      "team": "Peterhead",
      "won": 6
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "EAS",
-      "fg": "#FFFFFF",
-      "name": "East Fife"
-     },
-     "drawn": 6,
-     "form": [
-      {
-       "date": "2026-12-19",
-       "ga": 4,
-       "gf": 0,
-       "home": true,
-       "league": "SC2",
-       "opponent": "Cove Rangers",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-12",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "SC2",
-       "opponent": "East Kilbride",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "SC2",
-       "opponent": "Ross County",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 2,
-       "gf": 0,
-       "home": true,
-       "league": "SC2",
-       "opponent": "Airdrie Utd",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "SC2",
-       "opponent": "Peterhead",
-       "result": "W"
-      }
-     ],
-     "ga": 28,
-     "gd": -14,
-     "gf": 14,
-     "lost": 9,
-     "played": 19,
-     "points": 18,
-     "position": 8,
-     "provisional": 0,
-     "rating": -0.37605320497694916,
-     "team": "East Fife",
-     "won": 4
     },
     {
      "club": {
@@ -20495,6 +20489,15 @@
      "drawn": 4,
      "form": [
       {
+       "date": "2026-12-23",
+       "ga": 1,
+       "gf": 0,
+       "home": true,
+       "league": "SC2",
+       "opponent": "East Fife",
+       "result": "L"
+      },
+      {
        "date": "2026-12-19",
        "ga": 3,
        "gf": 0,
@@ -20529,26 +20532,17 @@
        "league": "SC2",
        "opponent": "Montrose",
        "result": "D"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 4,
-       "gf": 1,
-       "home": false,
-       "league": "SC2",
-       "opponent": "East Kilbride",
-       "result": "L"
       }
      ],
-     "ga": 34,
-     "gd": -14,
+     "ga": 35,
+     "gd": -15,
      "gf": 20,
-     "lost": 12,
-     "played": 19,
+     "lost": 13,
+     "played": 20,
      "points": 13,
      "position": 10,
      "provisional": 0,
-     "rating": -0.20344358593043044,
+     "rating": -0.23093457937402295,
      "team": "Alloa",
      "won": 3
     }
@@ -20567,10 +20561,10 @@
    "country": "Scotland",
    "group": "europe",
    "label": "League Two (Scotland)",
-   "model_through": "2026-12-19",
+   "model_through": "2026-12-23",
    "name": "League Two",
    "provisional": 0,
-   "results_through": "2026-12-19",
+   "results_through": "2026-12-23",
    "rows": [
     {
      "club": {
@@ -20649,6 +20643,15 @@
      "drawn": 3,
      "form": [
       {
+       "date": "2026-12-23",
+       "ga": 4,
+       "gf": 2,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Annan Athletic",
+       "result": "L"
+      },
+      {
        "date": "2026-12-19",
        "ga": 0,
        "gf": 3,
@@ -20683,26 +20686,17 @@
        "league": "SC3",
        "opponent": "Kelty Hearts",
        "result": "W"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 0,
-       "gf": 3,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Stirling",
-       "result": "W"
       }
      ],
-     "ga": 9,
-     "gd": 28,
-     "gf": 37,
-     "lost": 2,
-     "played": 17,
+     "ga": 13,
+     "gd": 26,
+     "gf": 39,
+     "lost": 3,
+     "played": 18,
      "points": 39,
      "position": 2,
      "provisional": 0,
-     "rating": 0.37322502242175193,
+     "rating": 0.3163162730555191,
      "team": "Stranraer",
      "won": 12
     },
@@ -20715,6 +20709,15 @@
      },
      "drawn": 5,
      "form": [
+      {
+       "date": "2026-12-23",
+       "ga": 4,
+       "gf": 0,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Forfar",
+       "result": "L"
+      },
       {
        "date": "2026-12-19",
        "ga": 3,
@@ -20750,26 +20753,17 @@
        "league": "SC3",
        "opponent": "Stranraer",
        "result": "L"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "SC3",
-       "opponent": "Stirling",
-       "result": "L"
       }
      ],
-     "ga": 29,
-     "gd": 6,
+     "ga": 33,
+     "gd": 2,
      "gf": 35,
-     "lost": 6,
-     "played": 18,
+     "lost": 7,
+     "played": 19,
      "points": 26,
      "position": 3,
      "provisional": 0,
-     "rating": 0.12457936380411505,
+     "rating": 0.04867935230852938,
      "team": "Elgin",
      "won": 7
     },
@@ -21044,6 +21038,140 @@
     {
      "club": {
       "bg": "#5B6170",
+      "code": "ANN",
+      "fg": "#FFFFFF",
+      "name": "Annan Athletic"
+     },
+     "drawn": 1,
+     "form": [
+      {
+       "date": "2026-12-23",
+       "ga": 2,
+       "gf": 4,
+       "home": false,
+       "league": "SC3",
+       "opponent": "Stranraer",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 2,
+       "gf": 3,
+       "home": false,
+       "league": "SC3",
+       "opponent": "Stirling",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-12",
+       "ga": 2,
+       "gf": 1,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Edinburgh City",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
+       "league": "SC3",
+       "opponent": "Elgin",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Forfar",
+       "result": "D"
+      }
+     ],
+     "ga": 34,
+     "gd": -6,
+     "gf": 28,
+     "lost": 12,
+     "played": 19,
+     "points": 19,
+     "position": 8,
+     "provisional": 0,
+     "rating": -0.14056163553116496,
+     "team": "Annan Athletic",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
+      "code": "FOR",
+      "fg": "#FFFFFF",
+      "name": "Forfar"
+     },
+     "drawn": 4,
+     "form": [
+      {
+       "date": "2026-12-23",
+       "ga": 0,
+       "gf": 4,
+       "home": false,
+       "league": "SC3",
+       "opponent": "Elgin",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 3,
+       "gf": 1,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Dumbarton",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 4,
+       "gf": 1,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Clyde",
+       "result": "L"
+      },
+      {
+       "date": "2026-11-21",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "SC3",
+       "opponent": "Annan Athletic",
+       "result": "D"
+      },
+      {
+       "date": "2026-11-14",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "SC3",
+       "opponent": "Spartans",
+       "result": "W"
+      }
+     ],
+     "ga": 34,
+     "gd": -11,
+     "gf": 23,
+     "lost": 9,
+     "played": 18,
+     "points": 19,
+     "position": 9,
+     "provisional": 0,
+     "rating": -0.24423814421864276,
+     "team": "Forfar",
+     "won": 5
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
       "code": "STI",
       "fg": "#FFFFFF",
       "name": "Stirling"
@@ -21102,145 +21230,11 @@
      "lost": 10,
      "played": 18,
      "points": 18,
-     "position": 8,
+     "position": 10,
      "provisional": 0,
      "rating": -0.4174649615684485,
      "team": "Stirling",
      "won": 5
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "ANN",
-      "fg": "#FFFFFF",
-      "name": "Annan Athletic"
-     },
-     "drawn": 1,
-     "form": [
-      {
-       "date": "2026-12-19",
-       "ga": 2,
-       "gf": 3,
-       "home": false,
-       "league": "SC3",
-       "opponent": "Stirling",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-12",
-       "ga": 2,
-       "gf": 1,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Edinburgh City",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "SC3",
-       "opponent": "Elgin",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Forfar",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 0,
-       "gf": 5,
-       "home": false,
-       "league": "SC3",
-       "opponent": "Dumbarton",
-       "result": "W"
-      }
-     ],
-     "ga": 32,
-     "gd": -8,
-     "gf": 24,
-     "lost": 12,
-     "played": 18,
-     "points": 16,
-     "position": 9,
-     "provisional": 0,
-     "rating": -0.20026865400887517,
-     "team": "Annan Athletic",
-     "won": 5
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "FOR",
-      "fg": "#FFFFFF",
-      "name": "Forfar"
-     },
-     "drawn": 4,
-     "form": [
-      {
-       "date": "2026-12-19",
-       "ga": 3,
-       "gf": 1,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Dumbarton",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 4,
-       "gf": 1,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Clyde",
-       "result": "L"
-      },
-      {
-       "date": "2026-11-21",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "SC3",
-       "opponent": "Annan Athletic",
-       "result": "D"
-      },
-      {
-       "date": "2026-11-14",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Spartans",
-       "result": "W"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "SC3",
-       "opponent": "Edinburgh City",
-       "result": "D"
-      }
-     ],
-     "ga": 34,
-     "gd": -15,
-     "gf": 19,
-     "lost": 9,
-     "played": 17,
-     "points": 16,
-     "position": 10,
-     "provisional": 0,
-     "rating": -0.3145450467683528,
-     "team": "Forfar",
-     "won": 4
     }
    ],
    "season": 2026,
@@ -23707,9 +23701,9 @@
    "country": "Portugal",
    "group": "europe",
    "label": "Primeira Liga",
-   "model_through": "2026-12-21",
+   "model_through": "2026-12-22",
    "name": "Primeira Liga",
-   "provisional": 2,
+   "provisional": 0,
    "results_through": "2026-12-22",
    "rows": [
     {
@@ -23862,7 +23856,6 @@
        "home": true,
        "league": "P1",
        "opponent": "Estoril",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -23909,8 +23902,8 @@
      "played": 15,
      "points": 33,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.955824799719123,
+     "provisional": 0,
+     "rating": 0.9484612651655722,
      "team": "Sp Lisbon",
      "won": 10
     },
@@ -23997,7 +23990,6 @@
        "home": true,
        "league": "P1",
        "opponent": "Academico Viseu",
-       "provisional": true,
        "result": "W"
       },
       {
@@ -24044,8 +24036,8 @@
      "played": 15,
      "points": 24,
      "position": 5,
-     "provisional": 1,
-     "rating": 0.3184773727078398,
+     "provisional": 0,
+     "rating": 0.33813966943850393,
      "team": "Sp Braga",
      "won": 7
     },
@@ -24199,7 +24191,6 @@
        "home": false,
        "league": "P1",
        "opponent": "Sp Braga",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -24246,8 +24237,8 @@
      "played": 15,
      "points": 21,
      "position": 8,
-     "provisional": 1,
-     "rating": -0.22868407546458647,
+     "provisional": 0,
+     "rating": -0.25139393799525434,
      "team": "Academico Viseu",
      "won": 6
     },
@@ -24870,7 +24861,6 @@
        "home": false,
        "league": "P1",
        "opponent": "Sp Lisbon",
-       "provisional": true,
        "result": "L"
       },
       {
@@ -24917,8 +24907,8 @@
      "played": 14,
      "points": 6,
      "position": 18,
-     "provisional": 1,
-     "rating": -0.24908491236362873,
+     "provisional": 0,
+     "rating": -0.24049270058549643,
      "team": "Estoril",
      "won": 1
     }
@@ -26164,9 +26154,9 @@
    "country": "Greece",
    "group": "europe",
    "label": "Super League (Greece)",
-   "model_through": "2026-12-20",
+   "model_through": "2026-12-23",
    "name": "Super League",
-   "provisional": 1,
+   "provisional": 0,
    "results_through": "2026-12-23",
    "rows": [
     {
@@ -26252,7 +26242,6 @@
        "home": true,
        "league": "G1",
        "opponent": "AEK",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -26299,8 +26288,8 @@
      "played": 15,
      "points": 36,
      "position": 2,
-     "provisional": 1,
-     "rating": 0.9062574081962487,
+     "provisional": 0,
+     "rating": 0.8942003772396506,
      "team": "Olympiakos",
      "won": 11
     },
@@ -26320,7 +26309,6 @@
        "home": false,
        "league": "G1",
        "opponent": "Olympiakos",
-       "provisional": true,
        "result": "D"
       },
       {
@@ -26367,8 +26355,8 @@
      "played": 15,
      "points": 34,
      "position": 3,
-     "provisional": 1,
-     "rating": 0.8628027598301778,
+     "provisional": 0,
+     "rating": 0.873628457709689,
      "team": "AEK",
      "won": 10
     },
@@ -42119,7 +42107,7 @@
    "table_note": "The overall table, both conferences together (the Supporters' Shield's); MLS Cup is left out."
   }
  ],
- "model_through": "2026-12-21",
+ "model_through": "2026-12-23",
  "schema": 1,
  "season": 2026,
  "season_label": "2026-27 season"
