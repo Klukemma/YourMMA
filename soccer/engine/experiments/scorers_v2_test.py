@@ -112,6 +112,14 @@ was scored on a judged match.
   may well not show.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
+
+  2026-12-24, before the one run. The first launch stopped at the priors
+  check, before any DEV or CONFIRM row was built: the priors recomputed
+  from the run's wider load (ESPN 2019-2025, the same warm-up appearances)
+  matched the registered ones only to about 1e-15 - the same sums added in
+  another order - and the check compared them exactly. The check now
+  allows a relative difference of 1e-12, and the run uses the registered
+  priors themselves. The plan, its hash and every input are unchanged.
 """
 
 import argparse
@@ -451,6 +459,14 @@ def judge(rows, best, ab0, pri):
 
 # ---------------------------------------------------------------- registration
 
+def _same_priors(a, b, tol=1e-12):
+    """Equal up to floating-point summation order (the note of 2026-12-24)."""
+    def flat(d):
+        return {f"{k}.{j}": v for k, x in d.items() for j, v in (x.items() if isinstance(x, dict) else [("", x)])}
+    fa, fb = flat(a), flat(b)
+    return fa.keys() == fb.keys() and all(abs(fa[k] - fb[k]) <= tol * max(1.0, abs(fb[k])) for k in fa)
+
+
 def check_plan(path=PLAN_FILE, register=False, pri=None):
     current = plan_sha256()
     if path.exists():
@@ -460,7 +476,7 @@ def check_plan(path=PLAN_FILE, register=False, pri=None):
                              f"{stored['sha256'][:12]} -> {current[:12]}")
         if stored["inputs"] != file_hashes():
             raise SystemExit("the input files differ from the registered ones")
-        if pri is not None and json.dumps(pri, sort_keys=True) != json.dumps(stored["warm_priors"], sort_keys=True):
+        if pri is not None and not _same_priors(pri, stored["warm_priors"]):
             raise SystemExit("the warm-up priors are not the registered ones")
         return stored
     if not register:
@@ -507,8 +523,8 @@ def dry_run(log=print):
 def run(log=print):
     t0 = time.time()
     inp = _inputs(WARM + DEV + CONFIRM, log)
-    pri = warm_priors(inp["tl"])
-    stored = check_plan(pri=pri)
+    stored = check_plan(pri=warm_priors(inp["tl"]))
+    pri = stored["warm_priors"]
     log("   DEV rows")
     dev = build(DEV, inp)
     table, best, ab0 = choose(dev, pri)
