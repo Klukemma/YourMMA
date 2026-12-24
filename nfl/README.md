@@ -567,6 +567,28 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
   confidence bands' cut points, the TD-price and credit rules (`nfl_odds.py`), and every feature list.
   Each changes only through a registered test and a pull request.
 
+## Betting history: spread, total, first touchdown (the owner's)
+
+Each opened game card has a section, "Betting history · spread, total,
+first TD", with both teams' records this season: against the closing
+spread (with home, away, favourite and underdog splits, and how far past
+the line they finished on average), over-under against the closing total
+(and their average combined score beside the average line), and how
+often they scored the first touchdown. Each record shows its rate
+(pushes left out), the last five results as marks, and a game-by-game
+list. One line gives the league's own rates to read a team's against.
+
+It comes from nfl/engine/nfl_trends.py on each weekly run (week.json
+"trends"): nflverse's closing lines and the play-by-play's first
+touchdown, games played before the run only. The same records are
+written to nfl/TRENDS.md, a page to read on GitHub. A game with no line,
+or whose play-by-play is not on file yet, is left out of that record and
+counted as such.
+
+It is history, never an input to a pick, and the card says so: what a
+team did against past closing lines is already in the price of its next
+game, so a hot cover streak is not an edge by itself.
+
 ## Quick view (the owner's)
 
 Above the week: **All · Today · Tomorrow · 7 days** and **High confidence** (`DESK.quickBar`, shared

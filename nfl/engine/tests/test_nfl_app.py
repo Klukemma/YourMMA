@@ -1713,3 +1713,40 @@ def test_the_upsets_filter_lists_underdogs_paying_well_with_a_decent_chance_bigg
     week["upset_record"] = {"min_decimal": 2.5, "min_chance": 0.3, "sentence": "Such underdogs won 1 of 3."}
     html2 = _render(tmp_path, week, evaluate='quickWeek(WEEK.games, WEEK, {day: "all", high: false, dog: true}).html')["evaled"]
     assert "Such underdogs won 1 of 3." in html2 and "not measured yet" not in html2
+
+
+# ---------------------------------------------------------------- betting history
+
+def _trend(games, ats, ou, ftd, log):
+    return {"games": games,
+            "ats": {"record": ats, "home": [1, 0, 0], "away": [0, 1, 1], "fav": [1, 0, 0], "dog": [0, 1, 1],
+                    "avg_by": 1.25, "no_line": 0, "recent": ["P", "L", "W"]},
+            "ou": {"record": ou, "home": [1, 0, 0], "away": [0, 2, 0], "avg_total": 44.5, "avg_line": 42.75,
+                   "no_line": 0, "recent": ["U", "U", "O"]},
+            "first_td": dict(ftd, recent=["them", None, "us"]), "log": log}
+
+
+@needs_node
+def test_the_betting_history_shows_each_teams_spread_total_and_first_td_record_and_says_it_is_priced_in(tmp_path):
+    log = [{"week": 2, "game_type": "REG", "opp": "DEN", "home": False, "score": [24, 27], "line": -3.0, "cover": "P",
+            "total_line": 43.0, "total": 51, "ou": "O", "first_td": "them"}]
+    trends = {"season": 2026, "note": "History, not a forecast: priced in.",
+              "teams": {"KC": _trend(3, [1, 1, 1], [1, 2, 0], {"us": 1, "them": 1, "none": 0, "not_on_file": 1}, log)},
+              "league": {"games": 40, "home_ats": [18, 20, 2], "fav_ats": [21, 17, 2], "ou": [22, 18, 0],
+                         "home_first_td": [24, 16, 0]}}
+    week = {"season": 2026, "week": 7, "label": "Week 7", "trends": trends, "games": [_lines_game()]}
+    html = _render(tmp_path, week, evaluate="trendsSection(WEEK.games[0], WEEK)")["evaled"]
+    assert "<b>1–1–1</b> <span class=\"mini\">50%</span> covered · beat the line by +1.3 a game on average" in html
+    assert "<b>over 1–2</b> <span class=\"mini\">33%</span> · scored 44.5 a game together against a line of 42.8" in html
+    assert "<b>scored first 1 of 2</b> <span class=\"mini\">50%</span> · gave it up 1" in html
+    assert "1 without the play-by-play" in html
+    assert "Wk 2 @ DEN 24–27" in html and "+3.0 <span class=\"tag flat\">P</span>" in html
+    assert "51 vs 43 <span class=\"tag flat\">O</span>" in html and "first TD <span class=\"tag bad\">2nd</span>" in html
+    # A team with no games on file says so; the league line and the caveat show.
+    assert "No games played this season on file." in html                       # LV
+    assert "home sides covered 18–20–2 <span class=\"mini\">47%</span>" in html
+    assert "the home side scored the first touchdown in 60%" in html
+    assert "History, not a forecast: priced in." in html
+    # A week written before the history: nothing at all.
+    del week["trends"]
+    assert _render(tmp_path, week, evaluate="trendsSection(WEEK.games[0], WEEK)")["evaled"] == ""
