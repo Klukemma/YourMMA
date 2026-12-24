@@ -1,0 +1,817 @@
+{
+ "verdict": {
+  "K": "PASS",
+  "M": "PASS"
+ },
+ "rule": "n >= 3000 and the bootstrap 95% upper end of mean d < 0, per arm",
+ "arms": {
+  "K": {
+   "n": 10722,
+   "weeks": 223,
+   "mean": -0.05116068973108614,
+   "se": 0.0029244100868222422,
+   "lo": -0.056878652812590566,
+   "hi": -0.04563137274891733,
+   "lo_se": -0.05689242822249461,
+   "hi_se": -0.04542895123967767,
+   "passed": true,
+   "log_loss": 0.8335339922033813,
+   "log_loss_constant": 0.8846946819344678
+  },
+  "M": {
+   "n": 10722,
+   "weeks": 223,
+   "mean": -0.046612972386224076,
+   "se": 0.0026511508464704867,
+   "lo": -0.05178134833153417,
+   "hi": -0.04147657125311895,
+   "lo_se": -0.051809132603875756,
+   "hi_se": -0.041416812168572396,
+   "passed": true,
+   "log_loss": 0.8380817095482435,
+   "log_loss_constant": 0.8846946819344678
+  }
+ },
+ "K_minus_M": {
+  "n": 10722,
+  "weeks": 223,
+  "mean": -0.0045477173448620475,
+  "se": 0.0009100439855931905,
+  "lo": -0.006349266960731132,
+  "hi": -0.002828933876192151,
+  "lo_se": -0.00633137079504122,
+  "hi_se": -0.0027640638946828753
+ },
+ "outcomes": {
+  "home": 0.5070882298078717,
+  "away": 0.4289311695579183,
+  "none": 0.06398060063421003
+ },
+ "by_league": {
+  "E0": {
+   "n": 2280,
+   "K_minus_C": -0.04596881334071074,
+   "M_minus_C": -0.04107635445897247,
+   "K_minus_M": -0.004892458881738271
+  },
+  "SP1": {
+   "n": 2274,
+   "K_minus_C": -0.04514941729541248,
+   "M_minus_C": -0.04125552134455298,
+   "K_minus_M": -0.003893895950859498
+  },
+  "I1": {
+   "n": 2277,
+   "K_minus_C": -0.0585180078216332,
+   "M_minus_C": -0.05539163418545576,
+   "K_minus_M": -0.0031263736361774376
+  },
+  "D1": {
+   "n": 1835,
+   "K_minus_C": -0.05636283177383609,
+   "M_minus_C": -0.04732276392905081,
+   "K_minus_M": -0.009040067844785275
+  },
+  "F1": {
+   "n": 2056,
+   "K_minus_C": -0.050775751865403194,
+   "M_minus_C": -0.048322530822486796,
+   "K_minus_M": -0.0024532210429163977
+  }
+ },
+ "by_season": {
+  "2020": {
+   "n": 1825,
+   "K_minus_C": -0.05345161578528536,
+   "M_minus_C": -0.04657758137645203
+  },
+  "2021": {
+   "n": 1823,
+   "K_minus_C": -0.04317394929434077,
+   "M_minus_C": -0.03949675855432521
+  },
+  "2022": {
+   "n": 1821,
+   "K_minus_C": -0.04458936899867408,
+   "M_minus_C": -0.042415832357207264
+  },
+  "2023": {
+   "n": 1751,
+   "K_minus_C": -0.056511397475540535,
+   "M_minus_C": -0.05262539141840751
+  },
+  "2024": {
+   "n": 1751,
+   "K_minus_C": -0.049316569726152525,
+   "M_minus_C": -0.04736905600823959
+  },
+  "2025": {
+   "n": 1751,
+   "K_minus_C": -0.06041553135821041,
+   "M_minus_C": -0.05165511416447816
+  }
+ },
+ "calibration": {
+  "K": {
+   "home": {
+    "in_the_large": {
+     "mean_p": 0.5140829864817998,
+     "observed": 0.5070882298078717
+    },
+    "bins": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "rows": 85,
+      "mean_p": 0.1790302825886019,
+      "observed": 0.18823529411764706
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "rows": 744,
+      "mean_p": 0.2603253632492723,
+      "observed": 0.260752688172043
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "rows": 1572,
+      "mean_p": 0.35487613521776507,
+      "observed": 0.3282442748091603
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "rows": 2661,
+      "mean_p": 0.4530145033141669,
+      "observed": 0.44269071777527247
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "rows": 2585,
+      "mean_p": 0.5466167805451988,
+      "observed": 0.5493230174081238
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "rows": 1814,
+      "mean_p": 0.646334646165826,
+      "observed": 0.6499448732083792
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "rows": 1037,
+      "mean_p": 0.7419922810575401,
+      "observed": 0.7261330761812922
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "rows": 224,
+      "mean_p": 0.8252671320902991,
+      "observed": 0.8080357142857143
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     }
+    ]
+   },
+   "away": {
+    "in_the_large": {
+     "mean_p": 0.4144279828513645,
+     "observed": 0.4289311695579183
+    },
+    "bins": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "rows": 3,
+      "mean_p": 0.09035578065748569,
+      "observed": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "rows": 593,
+      "mean_p": 0.16792915812152168,
+      "observed": 0.21079258010118043
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "rows": 1861,
+      "mean_p": 0.25463720661861067,
+      "observed": 0.2649113379903278
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "rows": 2729,
+      "mean_p": 0.35310401406979197,
+      "observed": 0.36386954928545256
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "rows": 2703,
+      "mean_p": 0.4476996775342075,
+      "observed": 0.46170921198668147
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "rows": 1582,
+      "mean_p": 0.5445597912300245,
+      "observed": 0.556890012642225
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "rows": 922,
+      "mean_p": 0.6415381824772919,
+      "observed": 0.6724511930585684
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "rows": 311,
+      "mean_p": 0.7341902578229025,
+      "observed": 0.7234726688102894
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "rows": 18,
+      "mean_p": 0.8158825323751282,
+      "observed": 0.7777777777777778
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     }
+    ]
+   },
+   "none": {
+    "in_the_large": {
+     "mean_p": 0.0714890306668355,
+     "observed": 0.06398060063421003
+    },
+    "bins": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "rows": 9303,
+      "mean_p": 0.06488956228879363,
+      "observed": 0.0582607760937332
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "rows": 1419,
+      "mean_p": 0.11475531278165131,
+      "observed": 0.1014799154334038
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     }
+    ]
+   }
+  },
+  "M": {
+   "home": {
+    "in_the_large": {
+     "mean_p": 0.5068341560644358,
+     "observed": 0.5070882298078717
+    },
+    "bins": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "rows": 54,
+      "mean_p": 0.18228855237844074,
+      "observed": 0.2777777777777778
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "rows": 591,
+      "mean_p": 0.2652370303809594,
+      "observed": 0.2639593908629442
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "rows": 1728,
+      "mean_p": 0.35452598115482886,
+      "observed": 0.32175925925925924
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "rows": 2856,
+      "mean_p": 0.45245198483184523,
+      "observed": 0.4492296918767507
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "rows": 2836,
+      "mean_p": 0.5483615315854481,
+      "observed": 0.5546544428772919
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "rows": 1789,
+      "mean_p": 0.6450869562689578,
+      "observed": 0.6679709334823924
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "rows": 732,
+      "mean_p": 0.7397871269786243,
+      "observed": 0.7527322404371585
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "rows": 136,
+      "mean_p": 0.8243775377511274,
+      "observed": 0.7941176470588235
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     }
+    ]
+   },
+   "away": {
+    "in_the_large": {
+     "mean_p": 0.4216155806117702,
+     "observed": 0.4289311695579183
+    },
+    "bins": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "rows": 327,
+      "mean_p": 0.1730078978329792,
+      "observed": 0.22324159021406728
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "rows": 1610,
+      "mean_p": 0.25801389287822407,
+      "observed": 0.24720496894409938
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "rows": 3016,
+      "mean_p": 0.3523118695887048,
+      "observed": 0.35046419098143233
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "rows": 2886,
+      "mean_p": 0.44719351495132115,
+      "observed": 0.46292446292446293
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "rows": 1804,
+      "mean_p": 0.5444992419521656,
+      "observed": 0.5515521064301552
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "rows": 861,
+      "mean_p": 0.6401871563605445,
+      "observed": 0.667828106852497
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "rows": 204,
+      "mean_p": 0.7378353108463561,
+      "observed": 0.7549019607843137
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "rows": 14,
+      "mean_p": 0.8155032031597182,
+      "observed": 0.7857142857142857
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     }
+    ]
+   },
+   "none": {
+    "in_the_large": {
+     "mean_p": 0.07155026332379409,
+     "observed": 0.06398060063421003
+    },
+    "bins": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "rows": 9448,
+      "mean_p": 0.06604560511799579,
+      "observed": 0.05874259102455546
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "rows": 1274,
+      "mean_p": 0.1123728777102795,
+      "observed": 0.10282574568288853
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "rows": 0,
+      "mean_p": null,
+      "observed": null
+     }
+    ]
+   }
+  }
+ },
+ "join": {
+  "E0": {
+   "espn": 2660,
+   "joined": 2660
+  },
+  "SP1": {
+   "espn": 2655,
+   "joined": 2655
+  },
+  "I1": {
+   "espn": 2661,
+   "joined": 2660,
+   "no_match": 1
+  },
+  "D1": {
+   "espn": 2142,
+   "joined": 2142
+  },
+  "F1": {
+   "espn": 2336,
+   "joined": 2336
+  }
+ },
+ "espn": {
+  "E0 2019": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "E0 2020": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "E0 2021": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "E0 2022": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "E0 2023": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "E0 2024": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "E0 2025": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "SP1 2019": {
+   "finals": 380,
+   "summaries": 379,
+   "goals_ok": 379
+  },
+  "SP1 2020": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "SP1 2021": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 379
+  },
+  "SP1 2022": {
+   "finals": 375,
+   "summaries": 375,
+   "goals_ok": 375
+  },
+  "SP1 2023": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "SP1 2024": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "SP1 2025": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "I1 2019": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "I1 2020": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "I1 2021": {
+   "finals": 380,
+   "summaries": 379,
+   "goals_ok": 379
+  },
+  "I1 2022": {
+   "finals": 381,
+   "summaries": 381,
+   "goals_ok": 381
+  },
+  "I1 2023": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "I1 2024": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "I1 2025": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "D1 2019": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 303
+  },
+  "D1 2020": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 306
+  },
+  "D1 2021": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 306
+  },
+  "D1 2022": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 306
+  },
+  "D1 2023": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 306
+  },
+  "D1 2024": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 305
+  },
+  "D1 2025": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 306
+  },
+  "F1 2019": {
+   "finals": 279,
+   "summaries": 279,
+   "goals_ok": 278
+  },
+  "F1 2020": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "F1 2021": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "F1 2022": {
+   "finals": 380,
+   "summaries": 380,
+   "goals_ok": 380
+  },
+  "F1 2023": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 305
+  },
+  "F1 2024": {
+   "finals": 306,
+   "summaries": 306,
+   "goals_ok": 306
+  },
+  "F1 2025": {
+   "finals": 305,
+   "summaries": 305,
+   "goals_ok": 305
+  }
+ },
+ "registry": [
+  {
+   "arm": "K minus constant",
+   "kind": "soccer first goal log loss",
+   "n": 10722,
+   "effect": -0.05116068973108614,
+   "lo": -0.056878652812590566,
+   "hi": -0.04563137274891733,
+   "alpha": 0.05,
+   "se": 0.0029244100868222422,
+   "better": "lower"
+  },
+  {
+   "arm": "M minus constant",
+   "kind": "soccer first goal log loss",
+   "n": 10722,
+   "effect": -0.046612972386224076,
+   "lo": -0.05178134833153417,
+   "hi": -0.04147657125311895,
+   "alpha": 0.05,
+   "se": 0.0026511508464704867,
+   "better": "lower"
+  }
+ ],
+ "generated": "2026-12-24T01:05:17Z",
+ "seconds": 90.7,
+ "plan_sha256": "4308bb88fce29cd9cab082f36fc9819490afebadcdf9e49fdf73c908b4956fc6",
+ "plan_registered_at": "2026-12-24T01:03:33Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-23, before any first-goal forecast was\nscored against a first goal.\n\n  The question. The card shows one score matrix per match. Read as two\n  independent scoring rates (soccer_goals.first_goal), it gives the chance\n  that the home side scores first, that the away side does, and that there\n  is no goal. Is that better than a constant?\n\n  The arms, fixed now and never tuned (soccer_goals.first_goal on a matrix\n  and the two rates behind it: P(no goal) is the matrix's 0-0, the rest is\n  split lam / (lam + nu)):\n    K  the market-implied matrix - soccer_scores.walk's, where the\n       home/draw/away and the over/under 2.5 are priced: what a priced card\n       shows;\n    M  the model's own matrix (shots_ratings' lam, nu, rho): what a card\n       with no price shows;\n    C  the constant: each league's home-first, away-first and no-goal\n       frequencies over its earlier ESPN seasons on file (every match whose\n       scoring plays add up to its score, dated before the season's first\n       match), half a match added to each.\n\n  The data. ESPN's match summaries (espn_goals.py, soccer/data/espn_goals/,\n  fetched by the sync-goals mode): the first scoring play of each final,\n  the shoot-out left out, an own goal counting for the side it counts for.\n  football-data.co.uk's results, prices and the model as the predict run\n  reads them (soccer_data.load_matches(leagues=\"all\"), goals_data.matrices).\n\n  The rows. The top five (E0 SP1 I1 D1 F1), ESPN's seasons 2020 to 2025\n  (2020-21 to 2025-26; 2019-20 is the warm-up C learns from; 2026-27 is\n  live and never judged): every ESPN final whose scoring plays add up to\n  the final score (goals_ok), that joins a football-data.co.uk result\n  (goals_data.join: both clubs mapped, the same day or one either side, the\n  same score), and for which K, M and C all exist.\n\n  The measure. Three outcomes: home first, away first, no goal. Per match\n  d = log loss of the arm less C's, for K and for M. Mean d over the rows,\n  its standard error clustered by ISO week, and a 95% interval from a\n  cluster bootstrap over the weeks (2,000 resamples, seed 20261223;\n  goals_data.bootstrap).\n\n  The rule. K PASSES when there are at least 3,000 rows AND the bootstrap\n  interval's upper end of K's mean d is below 0. M likewise, judged on its\n  own. A passing arm ships on the cards whose matrix it is: K's on a card\n  whose matrix is the market's, M's on a card whose matrix is the model's.\n  An arm that fails ships nothing, and the README says so with its numbers.\n  Reported beside it, deciding nothing: K less M the same way; n and mean d\n  per league and per season; the calibration of K and of M per outcome in\n  ten bins of predicted chance, 0-0.1 to 0.9-1 (rows, mean predicted,\n  observed frequency), and in the large (mean predicted against observed);\n  each league's join (ESPN finals, joined, unmapped, no match, score\n  differs) and its share of finals whose plays did not add up.\n\n  One look. main() refuses to run if the result file exists, and checks\n  the plan's hash and the input files' hashes against the registration.\n  --dry-run reads no first goal of a judged match.\n\n  If it passes, the card of a top-five match shows \"First goal\" - home,\n  away, no goal - from the matrix it already shows, with this test's\n  numbers beside it; no other league shows one (no goal times collected or\n  measured for them).\n\n  Smallest detectable effect: 0.0092 nats a match for K against C, 0.0083\n  for M against C (two-sided 95%, 80% power: scripts/power_check.mde of\n  the standard error predicted from the forecasts alone, 0.0033 and 0.0030,\n  on the 10,726 rows --dry-run found, clustered by ISO week, C there the\n  warm-up season's frequencies; K less M: 0.0026). No earlier test of a\n  first-goal forecast exists here, so there is no yardstick of the effect\n  to expect; K and M move the three chances by 0.087 and 0.080 on average\n  from C's.\n\n"
+}

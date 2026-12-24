@@ -143,3 +143,15 @@ def test_a_league_is_asked_one_club_schedule_at_a_time_following_the_opponents(t
     rows = {r["event_id"]: r for r in eh.read_season("test.1", 2020, tmp_path)}
     assert (rows["3"]["hg"], rows["3"]["ag"]) == ("0", "3")
     assert not any("dates=" in u for u in asked)
+
+
+def test_a_competition_keeps_its_last_failure_until_it_is_asked_again(tmp_path, monkeypatch):
+    monkeypatch.setitem(eh.COMPETITIONS, "bad.1", (2019, "11-15"))
+    monkeypatch.setitem(eh.COMPETITIONS, "bad.2", (2019, "11-15"))
+    monkeypatch.setattr(eh, "BY_TEAM", set())
+    quiet = dict(log=lambda *a: None, root=tmp_path, today=date(2021, 3, 1), pause=0)
+    eh.sync(["bad.1", "bad.2"], fetch=lambda url: (400, b""), **quiet)
+    assert set(eh.load_index(tmp_path / "index.json")["_errors"]) == {"bad.1", "bad.2"}
+    eh.sync(["bad.2"], fetch=lambda url: (200, json.dumps({"events": []}).encode()), **quiet)
+    errs = eh.load_index(tmp_path / "index.json").get("_errors", {})
+    assert "bad.1" in errs and errs["bad.1"].startswith("400")

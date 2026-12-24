@@ -310,6 +310,101 @@ over/under 2.5 (the side its chance favoured) and counted on the Record tab. Tha
 55.6% of 2016-2025 matches against 53.7% for always "yes" (2006-2015: 53.7% against 51.0%). Picks logged
 before it carry none of these and say so.
 
+## First goal and likeliest scorers
+
+football-data.co.uk has no goal times and no scorers. ESPN's free match summaries have both, so
+`espn_goals.py` keeps them for the top five in `soccer/data/espn_goals/`. They are fetched only on
+GitHub's machines:
+
+- **the past**: the `sync-goals` mode finds a season's matches one club schedule at a time, then asks
+  one summary per final. A complete season is never asked again. It sends one request at a time with
+  a pause and User-Agent `lines-probe/1.0`, and stops at a time budget; a later run goes on where it
+  stopped;
+- **new finals**: every predict run asks for the finals the feeds have just seen
+  (`espn_goals.refresh`, two minutes at most).
+
+Each final keeps:
+
+- its scoring plays in order: ESPN's minute, the club the goal counts for, the scorer, own goal,
+  penalty. The shoot-out is left out. The plays are checked against the final score both ways an own
+  goal can be filed; a match whose plays do not add up is kept but left out of every measure;
+- who took the field: starter, the minute he came on and went off (a red card ends his match), his
+  goals.
+
+On file: the 2019-20 to 2025-26 seasons of the top five, 12,454 finals (12,445 whose plays add up),
+and the current season as it is played. Clubs are joined to football-data.co.uk's by
+`soccer_feed.ESPN_CLUBS`. A club no longer in the league is joined by its matches
+(`experiments/goals_data.py`: same day, same score, one name per id, never against the table). Every
+judged final joined but one Serie A match.
+
+**No other league has them.** Collecting one costs an ESPN request per match, about 380 a
+league-season, and it would need a test of its own before a number could show. None was collected in
+this pass, so no other league's card shows either number.
+
+### The first goal: shown
+
+The card's own score matrix (`soccer_goals.first_goal`), read as two steady, independent scoring
+rates:
+
+- no goal is the matrix's 0-0;
+- the first goal is the home side's with chance lam / (lam + nu).
+
+The pre-registered `engine/experiments/first_goal_test.py` (registered, then run once) scored this
+against a constant: each league's home-first, away-first and no-goal rates over its earlier seasons.
+It used 10,722 top-five matches, 2020-21 to 2025-26, three outcomes, log loss, with a bootstrap over
+weeks. Both matrices passed:
+
+| matrix | log loss | constant's | difference (95% interval) |
+|---|---|---|---|
+| the market's (a priced card) | 0.834 | 0.885 | -0.051 (-0.057 to -0.046) |
+| the model's own (no price) | 0.838 | 0.885 | -0.047 (-0.052 to -0.041) |
+
+Every league and every season went the same way, and the market's beat the model's by 0.0045
+(-0.0063 to -0.0028).
+
+**Caveat:** in both, no goal is said a little too often (7.1% said, 6.4% happened) and the away side
+first a little too rarely (41.4% said, 42.9%). This is not corrected; a correction would need its own
+test.
+
+What the card shows:
+
+- an open top-five card shows **First goal: home x% · away y% · no goal z%** under its pick;
+- the opened card shows the same, from which matrix, and the measured record beside it:
+  `matches.json` `goals_measured.first_goal`, read from the result file, never typed in the app;
+- a locked card shows none, because the logged pick never carried it.
+
+### The likeliest scorers: tried and not shipped
+
+The plan (`soccer_goals.likeliest`, "if he plays"): for each club, the players who took the field in
+one of its last 3 league matches on file. Each player's chance of at least one goal came from three
+things multiplied together:
+
+- his share of the club's goals while he was on the pitch over its last 38 matches, shrunk towards his
+  position's share by 5 club goals' worth;
+- the club's expected goals on the card;
+- his usual minutes (his last 10 appearances).
+
+The pre-registered `engine/experiments/scorers_test.py` (registered, then run once) **failed**. It
+used 251,530 player-matches, 2021-22 to 2025-26.
+
+| forecast | log loss | difference from the share (95% interval) |
+|---|---|---|
+| the share | 0.2599 | |
+| his raw scoring rate | 0.2722 | the share beat it by 0.0123 (0.0108 to 0.0138) |
+| every player of his position the same share | **0.2584** | the share was worse by 0.0015 (0.0007 to 0.0022) |
+
+The share lost to the position share in every league and season. It is also too spread:
+
+- players it gave under 5% scored 3.4% of the time (it said 1.8%);
+- the three it would list per club took the field 83% of the time, and 21.0% of those scored against
+  23.4% said.
+
+So no card lists any scorer. The opened card of a top-five match says none is listed because the
+test failed, with these numbers read from `goals_measured.scorers`.
+
+A stronger shrink or a shot-based share would be a new plan and a new test, never a re-run of this
+one. Whether a player will play was never measured either.
+
 ## A closing-price yardstick, checked on DEV (E1-11 stage 1)
 
 Every 1X2 candidate for the pick has died at 0.5 to 1.7 standard errors on results.

@@ -62,9 +62,30 @@ scored against a first goal.
   numbers beside it; no other league shows one (no goal times collected or
   measured for them).
 
-  Smallest detectable effect: SDE_PLACEHOLDER
+  Smallest detectable effect: 0.0092 nats a match for K against C, 0.0083
+  for M against C (two-sided 95%, 80% power: scripts/power_check.mde of
+  the standard error predicted from the forecasts alone, 0.0033 and 0.0030,
+  on the 10,726 rows --dry-run found, clustered by ISO week, C there the
+  warm-up season's frequencies; K less M: 0.0026). No earlier test of a
+  first-goal forecast exists here, so there is no yardstick of the effect
+  to expect; K and M move the three chances by 0.087 and 0.080 on average
+  from C's.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
+
+  2026-12-24, after the one run (first_goal_test.json, registered
+  2026-12-24T01:03Z, run once at 01:05Z). Both arms PASS: on 10,722 rows
+  (223 weeks; every ESPN final of the six seasons joined but one Serie A
+  match), K's log loss 0.834 against C's 0.885, mean d -0.051 (bootstrap
+  95% -0.057 to -0.046); M's 0.838, mean d -0.047 (-0.052 to -0.041). K
+  beat M by 0.0045 (-0.0063 to -0.0028). Every league and every season
+  went the same way (K less C from -0.043 to -0.060 a season). In the
+  large K said home first 51.4% (happened 50.7%), away first 41.4%
+  (42.9%), no goal 7.1% (6.4%): no goal is a little too high and the away
+  side's first goal a little too low, in both arms - kept as a caveat in
+  the README, not corrected (a correction would need its own test). So the
+  card of an open top-five match shows the first goal from the matrix it
+  already shows, K's numbers beside a priced card, M's beside the rest.
 """
 
 import argparse
@@ -110,8 +131,8 @@ def plan_sha256(doc=None):
 
 
 def input_files():
-    """Every stored ESPN file the test reads, and football-data.co.uk's
-    season files of the five leagues."""
+    """Every stored ESPN file the test reads (football-data.co.uk's files
+    are rewritten by the runs and are not hashed)."""
     files = []
     for code in LEAGUES:
         slug = eg.slug_of(code)
