@@ -856,6 +856,9 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         # prints the market and model numbers and no side.
         "spread_enabled_at": backtest.get("spread_enabled_at"),
         "total_enabled_at": backtest.get("total_enabled_at"),
+        # The model's spread and total sides' backtest record, printed under
+        # the side the bet board marks as ours (the owner's choice, 2026-12-24).
+        "line_record": {"spread": backtest.get("spread"), "total": backtest.get("total")},
         "caveats": cav, "as_of": stamp(now),
         "sgp": nx.sgp_block(history, nx.load_sgp_history(sgp2_history), nx.load_sgp_history(sgp_history)),
         "first_td": nftd.record(),
