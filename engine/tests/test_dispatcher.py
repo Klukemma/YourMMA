@@ -139,19 +139,20 @@ def test_a_change_in_the_soccer_price_file_starts_a_run_on_posting_afternoons():
     d = dp.Dispatcher(actions, [], PLAN, log=lambda *_: None, fetch=lambda url: next(bodies))
     tue = datetime(2026, 12, 29, 14, 0, tzinfo=UTC)
     _run(d, actions, tue, 31)       # polls at :00 (baseline), :10, :20 (changed), :30
-    assert actions.dispatched == [("soccer.yml", {"mode": "predict"})]
+    # The competitions' prices are on (the owner's go-ahead) and PLAN's surplus covers them.
+    assert actions.dispatched == [("soccer.yml", {"mode": "predict", "comp_odds": "true"})]
     wed = FakeActions()
     d = dp.Dispatcher(wed, [], PLAN, log=lambda *_: None, fetch=lambda url: (_ for _ in ()).throw(AssertionError))
     _run(d, wed, datetime(2026, 12, 30, 14, 0, tzinfo=UTC), 30)              # not a posting day: no poll
     assert wed.dispatched == []
 
 
-def test_the_soccer_competitions_prices_are_switched_off_and_asked_once_a_day_when_on():
+def test_the_soccer_competitions_prices_are_switched_on_and_asked_once_a_day_within_the_surplus():
     """The European cups' and ESPN's other leagues' Odds API prices cost
-    credits: OFF until the owner's go-ahead; on, once a posting day, within
-    the month's surplus."""
-    assert dp.SOCCER_COMP_ODDS is False
-    assert dp.soccer_inputs(PLAN, False) == {"mode": "predict"}
+    credits: on since the owner's go-ahead (2026-12-24), once a posting day,
+    within the month's surplus; off, never asked."""
+    assert dp.SOCCER_COMP_ODDS is True
+    assert dp.soccer_inputs(PLAN, False, on=False) == {"mode": "predict"}
     rich = dict(PLAN, surplus=dp.SOCCER_COMP_ODDS_COST)
     assert dp.soccer_inputs(rich, False, on=True) == {"mode": "predict", "comp_odds": "true"}
     assert dp.soccer_inputs(rich, True, on=True) == {"mode": "predict"}

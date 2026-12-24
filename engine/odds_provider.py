@@ -126,8 +126,8 @@ def warn_if_unverified(provider=None, echo=print):
 # input. Nothing shown changes: odds_cache.parse_events and predict_card's
 # fetch leave SHARP_BOOKS out of the best price and the median.
 #
-# SWITCHED OFF until the owner turns it on (repository variable
-# UFC_SHARP_BOOKS=on): the billing rule it relies on - a named list of up to
+# ON since the owner said yes (2026-12-24; a repository variable
+# UFC_SHARP_BOOKS=off turns it off): the billing rule it relies on - a named list of up to
 # ten books costs what one region does - is read from a mirror of the docs,
 # not confirmed. The first call with it on checks the call's own cost
 # (x-requests-last) and Pinnacle's coverage of the card, and if it billed

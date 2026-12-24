@@ -102,8 +102,9 @@ def test_the_monday_sync_runs_it_and_commits_what_it_writes():
     sync = wf[wf.rindex("python engine/sync_kaggle.py sync"):]
     block = sync[:sync.index("Verify the dataset")]
     assert block.index("python engine/grade.py --write") < block.index("python engine/early_odds.py")
-    assert "UFC_EARLY_ODDS: ${{ vars.UFC_EARLY_ODDS || 'off' }}" in wf
-    assert "UFC_SHARP_BOOKS: ${{ vars.UFC_SHARP_BOOKS || 'off' }}" in wf
+    # On since the owner's go-ahead (2026-12-24); a repository variable set to off still turns each off.
+    assert "UFC_EARLY_ODDS: ${{ vars.UFC_EARLY_ODDS || 'on' }}" in wf
+    assert "UFC_SHARP_BOOKS: ${{ vars.UFC_SHARP_BOOKS || 'on' }}" in wf
     paths = wf[wf.index('PATHS="'):]
     paths = paths[:paths.index('"\n')]
     assert "engine/data/odds_snapshots.csv" in paths and "engine/data/sharp_books_check.json" in paths
