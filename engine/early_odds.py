@@ -11,8 +11,8 @@ model disagreed with the early one.
 
 Costs 1 credit (one call returns every upcoming MMA bout). It buys nothing,
 and says why in engine/data/odds_snapshots.csv, when:
-  - it is switched off: SWITCHED OFF until the owner turns it on (the
-    repository variable UFC_EARLY_ODDS=on, which the workflow passes in);
+  - it is switched off: ON since the owner said yes (2026-12-24); the
+    repository variable UFC_EARLY_ODDS=off turns it off;
   - no card on file (app/data/card.json) is 2 to 9 days away;
   - there is no API key;
   - the key's last counter reads under CREDIT_FLOOR credits left (the NFL

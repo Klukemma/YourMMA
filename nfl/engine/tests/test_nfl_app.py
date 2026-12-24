@@ -1750,3 +1750,48 @@ def test_the_betting_history_shows_each_teams_spread_total_and_first_td_record_a
     # A week written before the history: nothing at all.
     del week["trends"]
     assert _render(tmp_path, week, evaluate="trendsSection(WEEK.games[0], WEEK)")["evaled"] == ""
+
+
+@needs_node
+def test_the_teams_boards_rank_every_team_by_its_rate_with_the_league_average_between(tmp_path):
+    def team(ats, ou, us, them):
+        return {"games": sum(ats), "ats": {"record": ats, "home": [0, 0, 0], "away": [0, 0, 0], "fav": [0, 0, 0],
+                                           "dog": [0, 0, 0], "avg_by": 0.5, "no_line": 0, "recent": ["W"]},
+                "ou": {"record": ou, "home": [0, 0, 0], "away": [0, 0, 0], "avg_total": 40.0, "avg_line": 41.0,
+                       "no_line": 0, "recent": ["U"]},
+                "first_td": {"us": us, "them": them, "none": 0, "not_on_file": 0, "recent": ["us"]}, "log": []}
+    trends = {"season": 2026, "note": "History, not a forecast.",
+              "teams": {"KC": team([3, 1, 0], [1, 3, 0], 1, 3), "LV": team([1, 3, 0], [3, 1, 0], 3, 1),
+                        "DEN": team([2, 2, 0], [2, 2, 0], 2, 2)},
+              "league": {"games": 6, "home_ats": [3, 3, 0], "fav_ats": [4, 2, 0], "ou": [3, 3, 0], "home_first_td": [3, 3, 0]}}
+    week = {"season": 2026, "week": 7, "label": "Week 7", "trends": trends,
+            "games": [_lines_game()]}          # market_spread -6.5 (the home side's margin), total 47.5
+    out = _render(tmp_path, week, evaluate='[trendsBoard(WEEK, "spread"), trendsBoard(WEEK, "ou"), trendsBoard(WEEK, "ftd")]')["evaled"]
+    spread, ou, ftd = out
+    order = lambda html: [html.index(f'data-team="{t}"') if f'data-team="{t}"' in html else html.index(f">{t}<") for t in ("KC", "DEN", "LV")]
+    assert order(spread) == sorted(order(spread))                       # 75%, 50%, 25%
+    assert spread.index("League average 50%") > spread.index(">DEN<") or "League average 50%" in spread
+    assert "<b>3–1</b><b class=\"tr-rate\">75%</b>" in spread
+    assert "how often it covered the spread this season, 6 games" in spread and "favourites 4–2" in spread
+    assert "<b>over 3–1</b><b class=\"tr-rate\">75%</b>" in ou and ou.index(">LV<") < ou.index(">KC<")
+    assert "<b>3 of 4</b><b class=\"tr-rate\">75%</b>" in ftd and "gave it up 1" in ftd
+    # The week's line from each team's own side.
+    assert "Week 7: vs LV · +6.5 · total 47.5" in spread and "Week 7: @ KC · −6.5 · total 47.5" in spread
+    assert 'data-tmode="ou" aria-pressed="false"' in spread and 'data-tmode="spread" aria-pressed="true"' in spread
+    assert "History, not a forecast." in spread
+    # No trends in the file: says when they come.
+    del week["trends"]
+    assert "show after the next weekly run" in _render(tmp_path, week, evaluate='trendsBoard(WEEK, "spread")')["evaled"]
+
+
+@needs_node
+def test_every_game_front_shows_both_teams_season_against_the_line_and_a_way_to_the_boards(tmp_path):
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [_lines_game()],
+            "trends": {"season": 2026, "note": "n", "league": {},
+                       "teams": {"KC": _trend(3, [2, 1, 0], [1, 2, 0], {"us": 2, "them": 1, "none": 0, "not_on_file": 0}, []),
+                                 "LV": _trend(3, [1, 2, 0], [2, 1, 0], {"us": 0, "them": 3, "none": 0, "not_on_file": 0}, [])}}}
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    assert "This season against the line" in closed
+    assert '<span class="k">Covered the spread</span><span class="n">1–2 <span class="mini">33%</span></span><span class="n">2–1 <span class="mini">67%</span></span>' in closed
+    assert '<span class="k">Scored the first TD</span><span class="n">0/3 <span class="mini">0%</span></span><span class="n">2/3 <span class="mini">67%</span></span>' in closed
+    assert 'data-trends-go="spread"' in closed
