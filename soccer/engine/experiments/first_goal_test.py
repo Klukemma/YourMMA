@@ -72,6 +72,20 @@ scored against a first goal.
   from C's.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
+
+  2026-12-24, after the one run (first_goal_test.json, registered
+  2026-12-24T01:03Z, run once at 01:05Z). Both arms PASS: on 10,722 rows
+  (223 weeks; every ESPN final of the six seasons joined but one Serie A
+  match), K's log loss 0.834 against C's 0.885, mean d -0.051 (bootstrap
+  95% -0.057 to -0.046); M's 0.838, mean d -0.047 (-0.052 to -0.041). K
+  beat M by 0.0045 (-0.0063 to -0.0028). Every league and every season
+  went the same way (K less C from -0.043 to -0.060 a season). In the
+  large K said home first 51.4% (happened 50.7%), away first 41.4%
+  (42.9%), no goal 7.1% (6.4%): no goal is a little too high and the away
+  side's first goal a little too low, in both arms - kept as a caveat in
+  the README, not corrected (a correction would need its own test). So the
+  card of an open top-five match shows the first goal from the matrix it
+  already shows, K's numbers beside a priced card, M's beside the rest.
 """
 
 import argparse

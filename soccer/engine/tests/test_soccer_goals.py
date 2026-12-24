@@ -353,6 +353,12 @@ def test_the_card_prints_the_first_goal_and_the_scorers_with_the_measured_number
         assert got in panel, got
     assert _render("goalsWhoPanel(m, d)", {"home": m["home"], "away": m["away"]}, d) == ""
     assert _render("firstGoalLine(m)", {"home": m["home"], "away": m["away"]}, d) == ""
+    # the scorers test failed: no list, the record from the file and why none is listed
+    d["goals_measured"]["scorers"].update(verdict="FAIL", passed=False)
+    failed = _render("goalsWhoPanel(m, d)", dict(m, scorers=None), d)
+    for got in ("none listed: their pre-registered test failed (FAIL", "123,456 player-matches", "0.423"):
+        assert got in failed, got
+    assert "Saka" not in failed and "if he plays" not in failed
 
 
 def test_a_substitution_filed_with_its_own_clock_is_read_too():

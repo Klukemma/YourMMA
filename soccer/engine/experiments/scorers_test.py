@@ -79,6 +79,21 @@ judged match was scored.
   so there is no yardstick of the effect to expect.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
+
+  2026-12-24, after the one run (scorers_test.json, registered
+  2026-12-24T01:03Z, run once at 01:05Z). FAIL. On 251,530 player-matches
+  (187 weeks; 96,476 more candidates did not take the field), the share
+  forecast beat the raw rate - log loss 0.2599 against 0.2722, mean d
+  -0.0123 (bootstrap 95% -0.0138 to -0.0108) - but lost to an equal share
+  by position, 0.2584: mean d +0.0015 (+0.0007 to +0.0022), worse in every
+  league and every season. Its calibration is too spread: the players it
+  gives under 5% scored 3.4% of the time (it said 1.8%), those it gives
+  30-40% scored 29.4% (said 34.1%); the three it would list per club took
+  the field 83% of the time and, of those, 21.0% scored against 23.4%
+  said. Nothing ships: no card lists any scorer; the README records the
+  failure with these numbers. A player's own share, shrunk by 5 club goals,
+  carries more noise than signal here; a stronger shrink or a shot-based
+  share would be a new plan and a new test, never a re-run of this one.
 """
 
 import argparse
