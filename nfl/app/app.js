@@ -1024,6 +1024,48 @@ function firstTdRow(g, d) {
     <div class="mini">from ${esc(f.basis || r.basis || "")}${rec ? ` · ${rec}` : ""}</div>`);
 }
 
+// Each team's record this season against the closing spread and total, and
+// who scored the first touchdown (week.json "trends", nfl_trends.py): history
+// to read before betting, never an input to the pick. Rates leave pushes out.
+const recOf = (r) => (!r ? "—" : `${r[0]}–${r[1]}${r[2] ? `–${r[2]}` : ""}`);
+const rateOf = (r) => (!r || !(r[0] + r[1]) ? "" : ` <span class="mini">${pct(r[0] / (r[0] + r[1]))}</span>`);
+const MARK = { W: "good", L: "bad", P: "flat", O: "flat", U: "flat", us: "good", them: "bad", none: "flat" };
+const MARK_TXT = { us: "1st", them: "2nd", none: "none" };
+const marks = (xs) => (xs || []).map((x) => (x == null ? `<span class="tag flat">?</span>`
+  : `<span class="tag ${MARK[x] || "flat"}">${esc(MARK_TXT[x] || x)}</span>`)).join(" ");
+function trendCol(team, b) {
+  if (!b) return `<div><div class="eyebrow">${esc(team)}</div><div class="mini">No games played this season on file.</div></div>`;
+  const a = b.ats, o = b.ou, f = b.first_td, on = f.us + f.them + f.none;
+  const by = a.avg_by == null ? "" : ` · beat the line by ${a.avg_by > 0 ? "+" : ""}${a.avg_by.toFixed(1)} a game on average`;
+  const gap = o.avg_total == null ? "" : ` · scored ${o.avg_total.toFixed(1)} a game together against a line of ${o.avg_line.toFixed(1)}`;
+  const miss = (n, what) => (n ? ` · <span class="mini">${tally(n)} without ${what}</span>` : "");
+  const log = (b.log || []).map((r) => `<li><span class="nowrap">Wk ${esc(r.week)} ${r.home ? "vs" : "@"} ${esc(r.opp)} ${esc(r.score[0])}–${esc(r.score[1])}</span>
+      · <span class="nowrap">${r.line == null ? "no line" : `${esc(signed(-r.line, 1))} ${marks([r.cover])}`}</span>
+      · <span class="nowrap">${r.total_line == null ? "no total" : `${esc(r.total)} vs ${esc(r.total_line)} ${marks([r.ou])}`}</span>
+      · <span class="nowrap">first TD ${r.first_td == null ? `<span class="mini">not on file</span>` : marks([r.first_td])}</span></li>`).join("");
+  return `<div><div class="eyebrow">${esc(team)} · ${tally(b.games)} games</div>
+    <dl class="kv">
+      <dt>Spread</dt><dd><b>${recOf(a.record)}</b>${rateOf(a.record)} covered${by}
+        <div class="mini">home ${recOf(a.home)} · away ${recOf(a.away)} · favourite ${recOf(a.fav)} · underdog ${recOf(a.dog)}${miss(a.no_line, "a line")}</div>
+        <div>last ${(a.recent || []).length}: ${marks(a.recent)}</div></dd>
+      <dt>Total</dt><dd><b>over ${recOf(o.record)}</b>${rateOf(o.record)}${gap}
+        <div class="mini">home ${recOf(o.home)} · away ${recOf(o.away)}${miss(o.no_line, "a total")}</div>
+        <div>last ${(o.recent || []).length}: ${marks(o.recent)}</div></dd>
+      <dt>First TD</dt><dd>${on ? `<b>scored first ${tally(f.us)} of ${tally(on)}</b> <span class="mini">${pct(f.us / on)}</span> · gave it up ${tally(f.them)}${f.none ? ` · none ${tally(f.none)}` : ""}` : "none on file"}${miss(f.not_on_file, "the play-by-play")}
+        <div>last ${(f.recent || []).length}: ${marks(f.recent)}</div></dd>
+    </dl>
+    ${log ? `<details class="tdl5"><summary><span>Game by game</span><span class="more">Show</span></summary><ul class="tlog">${log}</ul></details>` : ""}</div>`;
+}
+function trendsSection(g, d) {
+  const t = d && d.trends;
+  if (!t || !t.teams) return "";
+  const lg = t.league || {};
+  const h = lg.home_first_td || [0, 0, 0], hn = h[0] + h[1] + h[2];
+  const league = lg.games ? `<div class="mini">The league this season, ${tally(lg.games)} games: home sides covered ${recOf(lg.home_ats)}${rateOf(lg.home_ats)}, favourites ${recOf(lg.fav_ats)}${rateOf(lg.fav_ats)}, overs ${recOf(lg.ou)}${rateOf(lg.ou)}${hn ? `, the home side scored the first touchdown in ${pct(h[0] / hn)}` : ""}.</div>` : "";
+  return `<div class="two">${trendCol(g.away, t.teams[g.away])}${trendCol(g.home, t.teams[g.home])}</div>
+    ${league}<div class="mini"><b>${esc(t.note || "")}</b> Closing lines from nflverse; pushes are left out of the rates.</div>`;
+}
+
 let HISTORY = null;     // history.json (N2-01): past cards, per-team records
 const wl = (r) => (!r || !r[1] ? "—" : `${r[0]}–${r[1] - r[0]}`);
 
@@ -2511,6 +2553,7 @@ function gameRow(g, d) {
         <div class="mini">${esc((d.caveats && d.caveats.props) || "")}</div>`)}
       ${DESK.sub(esc(sgpTitle(g)), sgpSection(g, d))}
       ${DESK.sub("Last 5 games", forms && `<div class="two">${forms}</div>`)}
+      ${DESK.sub("Betting history · spread, total, first TD", trendsSection(g, d))}
       ${DESK.closer(`${g.away} at ${g.home}`)}`;
   DETAILS.set(g.game_id, detail);
   CARD_SRC.set(g.game_id, { g, d });

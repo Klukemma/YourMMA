@@ -64,6 +64,7 @@ import pandas as pd
 
 import nfl_approach as nap
 import nfl_first_td as nftd
+import nfl_trends as ntr
 import nfl_backtest as bt
 import nfl_close as nclose
 import nfl_data as nd
@@ -839,6 +840,11 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     # archived before another week replaces it (nfl_archive.py).
     narchive.roll(Path(out_dir) / "week.json", {"season": season, "week": week, "game_type": game_type},
                   games, Path(out_dir) / "weeks")
+    try:   # never stops a card going out
+        trends = ntr.payload(games, season, now, first_td_sides)
+    except Exception as err:
+        log(f"   [trends] failed, none shown: {err}")
+        trends = None
     nx.write("week", {
         "season": season, "week": week, "game_type": game_type, "label": week_label(week, game_type),
         "sources": nx.sources(cache, news),
@@ -855,7 +861,13 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "first_td": nftd.record(),
         # The Upsets filter's past record (engine/experiments/upset_record_test.py).
         "upset_record": nx.upset_record(),
+        # Each team's record this season against the spread, the total and
+        # the first touchdown: history the owner reads, never a pick input.
+        "trends": trends,
     }, out_dir)
+    if trends is not None and Path(out_dir).resolve() == Path(nx.APP_DATA).resolve():
+        # nfl/TRENDS.md, the same records as a page to read on GitHub (the real run only).
+        (Path(nx.APP_DATA).parent.parent / "TRENDS.md").write_text(ntr.markdown(trends, stamp(now)) + "\n")
     teams = teams_payload(games, state, qb_names, now, season, players)
     for t in teams["teams"]:
         t["td_meters"] = nx.team_td_meters(td_meters, t["team"])
