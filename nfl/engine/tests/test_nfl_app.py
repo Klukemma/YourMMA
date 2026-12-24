@@ -1796,3 +1796,34 @@ def test_every_game_front_shows_both_teams_season_against_the_line_and_a_way_to_
     assert '<span class="k">Covered the spread</span><span class="n">1–2 <span class="mini">33%</span></span><span class="n">2–1 <span class="mini">67%</span></span>' in closed
     assert '<span class="k">Scored the first TD</span><span class="n">0/3 <span class="mini">0%</span></span><span class="n">2/3 <span class="mini">67%</span></span>' in closed
     assert 'data-trends-go="spread"' in closed
+
+
+@needs_node
+def test_the_bet_board_shows_each_side_its_price_and_what_a_hundred_wins_with_our_pick_marked(tmp_path):
+    market = {"home_ml": -180.0, "away_ml": 150.0, "best_home_ml": -170.0, "best_away_ml": 160.0,
+              "best_home_book": "BookA", "best_away_book": "BookB", "books": 8, "as_of": "2026-10-24T14:00:00Z",
+              "spread": -6.5, "spread_price_home": -110.0, "spread_price_away": -105.0, "spread_price_books": 7,
+              "total": 47.5, "total_price_over": -108.0, "total_price_under": None, "total_price_books": 6}
+    g = _lines_game(market=market, pick="KC", home_prob=0.64, market_prob=0.62)
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [g]}
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    board = closed.split('<div class="betboard"', 1)[1]
+    # Moneyline at the best price, its book, our chance and the market's; KC our pick.
+    assert '<span class="bt-side">KC</span><b class="bt-price">−170</b>' in board and "$100 wins <b>$59</b>" in board
+    assert '<span class="bt-side">LV</span><b class="bt-price">+160</b>' in board and "$100 wins <b>$160</b>" in board
+    assert "ours 64% · market 62%<br>best: BookA" in board and "ours 36% · market 38%<br>best: BookB" in board
+    assert board.count("bt-pick") == 1 and "our pick" in board
+    # The spread from each side (market spread -6.5 is the home side's margin) and the total.
+    assert '<span class="bt-side">LV −6.5</span><b class="bt-price">−105</b>' in board and "$100 wins <b>$95</b>" in board
+    assert '<span class="bt-side">KC +6.5</span><b class="bt-price">−110</b>' in board and "$100 wins <b>$91</b>" in board
+    assert '<span class="bt-side">Over 47.5</span><b class="bt-price">−108</b>' in board and "$100 wins <b>$93</b>" in board
+    assert '<span class="bt-side">Under 47.5</span><b class="bt-price">—</b>' in board and "no price on file" in board
+    # The gate closed: no spread or total side, said once.
+    assert "Our spread and total sides show once they pass their test." in board
+    # Gates open: the model's sides are marked too.
+    week.update(spread_enabled_at="2026-10-01", total_enabled_at="2026-10-01")
+    board = _render(tmp_path, week)["week"].split("</summary>", 1)[0].split('<div class="betboard"', 1)[1]
+    assert board.count("bt-pick") == 3 and "pass their test" not in board
+    # A final keeps its graded rows and has no board.
+    week["games"] = [_lines_game(market=market, status="final", kickoff="2020-10-25T20:25:00Z", score={"home": 24, "away": 17})]
+    assert "betboard" not in _render(tmp_path, week)["week"]

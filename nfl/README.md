@@ -596,6 +596,13 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
 
 ## Betting history: spread, total, first touchdown (the owner's)
 
+Each game to come shows a bet board on its front: the moneyline, the spread
+and the total, each side as a tile with its price and what $100 wins at it
+(the moneyline at the best price on file, its book named, with our chance and
+the market's; the spread and total at the typical price across the books),
+our pick marked, and the model's own line beside the spread and the total.
+A final keeps its graded rows instead.
+
 The Teams tab opens on "Against the line": three boards (Spread,
 Over/under, First TD) ranking every team by its rate this season, each
 row with its record, the rate as a bar, the last five, and a dashed line
