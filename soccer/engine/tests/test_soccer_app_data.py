@@ -64,7 +64,10 @@ def test_each_leagues_record_is_the_one_measured():
     _switched()
     perf = _payload("performance")
     rows = perf["backtest"]["by_league"]
-    assert [r["code"] for r in rows] == _payload("matches")["league_order"]
+    # Every measured league keeps its record; those in the app today are the
+    # app's own, in its order (a league whose season has ended, out of the
+    # app, still lists its record, marked off it).
+    assert [r["code"] for r in rows if r.get("in_app", True)] == _payload("matches")["league_order"]
     ver, _, _ = live.verdicts()
     for r in rows:
         if r["code"] in sc.COMPS:
