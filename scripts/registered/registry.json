@@ -4436,6 +4436,80 @@
    "cleared": true
   },
   {
+   "sport": "Soccer",
+   "test": "first_goal_test",
+   "mde": 0.008192984070941656,
+   "verdict": {
+    "K": "PASS",
+    "M": "PASS"
+   },
+   "arm": "K minus constant",
+   "kind": "soccer first goal log loss",
+   "n": 10722,
+   "effect": -0.05116068973108614,
+   "lo": -0.056878652812590566,
+   "hi": -0.04563137274891733,
+   "alpha": 0.05,
+   "se": 0.0029244100868222422,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "Soccer",
+   "test": "first_goal_test",
+   "mde": 0.007427425022459398,
+   "verdict": {
+    "K": "PASS",
+    "M": "PASS"
+   },
+   "arm": "M minus constant",
+   "kind": "soccer first goal log loss",
+   "n": 10722,
+   "effect": -0.046612972386224076,
+   "lo": -0.05178134833153417,
+   "hi": -0.04147657125311895,
+   "alpha": 0.05,
+   "se": 0.0026511508464704867,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "Soccer",
+   "test": "scorers_test",
+   "mde": 0.0021040235627535074,
+   "verdict": "FAIL",
+   "arm": "share minus raw",
+   "kind": "soccer anytime scorer log loss",
+   "n": 251530,
+   "effect": -0.012266626578042299,
+   "lo": -0.01381546158884938,
+   "hi": -0.010830887609943747,
+   "alpha": 0.05,
+   "se": 0.0007510118018721882,
+   "better": "lower",
+   "role": "primary",
+   "cleared": true
+  },
+  {
+   "sport": "Soccer",
+   "test": "scorers_test",
+   "mde": 0.001082445082782683,
+   "verdict": "FAIL",
+   "arm": "share minus position",
+   "kind": "soccer anytime scorer log loss",
+   "n": 251530,
+   "effect": 0.0014765859074893902,
+   "lo": 0.0007204771858392336,
+   "hi": 0.002236112116779546,
+   "alpha": 0.05,
+   "se": 0.00038636878713679585,
+   "better": "lower",
+   "role": "primary",
+   "cleared": false
+  },
+  {
    "sport": "NFL",
    "test": "upset_record_test",
    "arm": "NFL underdogs at the close",
@@ -4765,6 +4839,16 @@
     "method_rating_test W_vs_BASE.model",
     "stats_backfill primary"
    ]
+  },
+  "soccer anytime scorer log loss": {
+   "arms": 2,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
+  "soccer first goal log loss": {
+   "arms": 2,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
   },
   "underdog flat return at the close": {
    "arms": 3,

@@ -69,7 +69,8 @@ TOP = 3              # names a card lists per club
 # Each position group's share of the club's goals while its players were on
 # the pitch, on the warm-up seasons (ESPN's 2019 and 2020, the five leagues):
 # measured when experiments/scorers_test.py was registered, never refitted.
-POSITION_SHARE = None
+POSITION_SHARE = {"D": 0.02916678352076731, "F": 0.2517235068025136, "G": 0.00030429049599350845,
+                  "M": 0.08597467537704653, "U": 0.08836871877754922}
 
 # ESPN's position abbreviations (a line-up's place, "CD-L", "AM-R", ...) by
 # group; anything else (SUB, an empty one) is "U", read as the mean of all.

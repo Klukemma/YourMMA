@@ -1255,6 +1255,9 @@ function goalsWhoPanel(m, d) {
       <span class="mini">if he plays: whether he will is not measured, so an injured or dropped player can be listed; goals in his club's recent league matches on file</span>`]);
     const sr = scorersRecord(g.scorers);
     if (sr) rows.push(["Measured", `<span class="mini">${sr}</span>`]);
+  } else if (m.first_goal && g.scorers && g.scorers.verdict && !g.scorers.passed) {
+    const sr = scorersRecord(g.scorers);
+    if (sr) rows.push(["Scorers", `<span class="mini">none listed: their pre-registered test failed (${esc(g.scorers.verdict)}; a lower log loss is better) - ${sr}</span>`]);
   }
   if (!rows.length) return "";
   return `<div class="panel"><div class="eyebrow">First goal and likeliest scorers</div><dl class="kv">${

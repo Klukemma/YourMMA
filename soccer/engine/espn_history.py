@@ -548,7 +548,6 @@ def sync_by_teams(slug, index, today, budget, fetch=get, log=print, root=OUT, pa
 def sync(only=None, budget_s=BUDGET_S, fetch=get, log=print, root=OUT, index_path=None, today=None, pause=PAUSE):
     index_path = index_path or (root / "index.json")
     index = load_index(index_path)
-    index.pop("_errors", None)
     today = today or now_utc().date()
     budget = Budget(budget_s)
     total = 0
@@ -557,6 +556,13 @@ def sync(only=None, budget_s=BUDGET_S, fetch=get, log=print, root=OUT, index_pat
             log(f"   budget of {budget_s} s spent: {slug} and after not asked this run")
             break
         log(f"{slug}")
+        # _errors keeps each competition's last failure until it is asked
+        # again (a run of a few competitions keeps the others'): the app's
+        # reason for one with no history
+        errs = index.get("_errors") or {}
+        errs.pop(slug, None)
+        if not errs:
+            index.pop("_errors", None)
         try:
             if slug in BY_TEAM:
                 n, worked = sync_by_teams(slug, index, today, budget, fetch, log, root, pause)
