@@ -66,6 +66,29 @@ const DESK = (() => {
     return others.some((o) => o != null && Math.round(o * 100) === a) ? (s * 100).toFixed(1) : String(a);
   };
 
+  // I1-04: one formatter for every American price the four apps print,
+  // with the decimal price beside it when the phone asks: "+170 (2.70)".
+  // One choice for all four (they share an origin, so one key); storage
+  // blocked reads as off, and a change still holds for the visit.
+  const ODDS_KEY = "desk.odds";
+  let oddsMem = null;
+  const oddsDecimal = () => (store.get(ODDS_KEY) ?? oddsMem) === "decimal";
+  const decimalOf = (a) => (a > 0 ? 1 + a / 100 : a < 0 ? 1 + 100 / -a : null);
+  // a: the American odds (null: "—"). opt.dec: the exact decimal price when
+  // the caller has it, else worked out from a. opt.bare: the decimal is
+  // printed beside it already. opt.inner: it sits in brackets already, so
+  // the decimal follows a dot instead of a second pair.
+  function odds(a, opt = {}) {
+    const n = a == null || a === "" ? NaN : Number(a);
+    if (!Number.isFinite(n)) return "—";
+    const r = Math.round(n);
+    const am = r > 0 ? `+${r}` : r < 0 ? `−${Math.abs(r)}` : "0";
+    if (opt.bare || !oddsDecimal()) return am;
+    const d = +opt.dec > 1 ? +opt.dec : decimalOf(n);
+    if (d == null) return am;
+    return opt.inner ? `${am} · ${d.toFixed(2)}` : `${am} (${d.toFixed(2)})`;
+  }
+
   // The Close button at the foot of an opened match.
   const closer = (label) =>
     `<button class="detail-close" type="button" data-collapse aria-label="Close ${esc(label)}">${icon("chevron")}Close</button>`;
@@ -80,11 +103,12 @@ const DESK = (() => {
   const cardFold = (title, take, body) =>
     `<div class="card"><details class="cardfold"><summary><div class="cf-head"><h2>${title}</h2>${icon("chevron")}</div>${take ? `<div class="take">${take}</div>` : ""}</summary><div class="cardfold-body">${body}</div></details></div>`;
 
+  let reopening = false;
   // An opened match whose summary sits low on the screen scrolls up to it,
   // so the tap visibly does something. toggle does not bubble, hence capture.
   document.addEventListener("toggle", (e) => {
     const d = e.target;
-    if (!d.matches || !d.matches("details.match") || !d.open) return;
+    if (!d.matches || !d.matches("details.match") || !d.open || reopening) return;
     const bar = document.querySelector(".tabbar");
     const limit = (bar ? bar.getBoundingClientRect().top : window.innerHeight) - 160;
     if (d.querySelector("summary").getBoundingClientRect().bottom > limit)
@@ -201,6 +225,11 @@ const DESK = (() => {
     window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const served = () => location.protocol.startsWith("http");
   const canOfferInstall = () => served() && !standalone();
+  // I1-02: the four apps install as one (app/manifest.json, scoped to the
+  // whole site), under that manifest's short_name, whichever page it is
+  // installed from; the switch between them then stays in its window.
+  const SUITE = "YourMMA";
+  const ONE_APP = "One app holds all four - MMA, NFL, Soccer and Multi - and switching between them stays inside it.";
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
@@ -210,7 +239,7 @@ const DESK = (() => {
   window.addEventListener("appinstalled", () => {
     deferred = null;
     refreshInstallUI();
-    toast(`${cfg ? cfg.name : "The app"} is installed. Open it from your home screen.`);
+    toast(`${SUITE} is installed. Open it from your home screen.`);
   });
 
   async function install() {
@@ -248,7 +277,7 @@ const DESK = (() => {
           <button class="btn" type="button" data-close>Done</button></div>`;
     } else if (isIOS) {
       body = `<h2>Install ${name}</h2>
-        <p class="mini">It opens full screen from your home screen and works with no signal.</p>
+        <p class="mini">It opens full screen from your home screen and works with no signal. ${ONE_APP}</p>
         <ol class="steps">
           <li><span>Tap ${icon("share", 'class="inl"')} <b>Share</b> in Safari's toolbar</span></li>
           <li><span>Scroll down and tap ${icon("plus", 'class="inl"')} <b>Add to Home Screen</b></span></li>
@@ -259,8 +288,8 @@ const DESK = (() => {
           address bar. Already installed? Open ${name} from your home screen.</p>
         <div class="actions"><button class="btn" type="button" data-close>Got it</button></div>`;
     } else {
-      body = `<h2>Install ${name}</h2>
-        <p class="mini">It opens full screen from your home screen and works with no signal.</p>
+      body = `<h2>Install ${esc(SUITE)}</h2>
+        <p class="mini">It opens full screen from your home screen and works with no signal. ${ONE_APP}</p>
         <ol class="steps">
           <li><span>Open the browser menu ${icon("more", 'class="inl" style="transform:rotate(90deg)"')}</span></li>
           <li><span>Tap <b>Install app</b> or <b>Add to Home screen</b></span></li>
@@ -282,7 +311,7 @@ const DESK = (() => {
         || (+store.get(`${cfg.key}.visits`) || 0) < 2) return "";
     return `<div class="banner" data-install-banner>
       <img src="${esc(cfg.icon)}" alt="">
-      <div class="txt"><b>Install ${esc(cfg.name)}</b><span>Full screen, works offline</span></div>
+      <div class="txt"><b>Install ${esc(isIOS ? cfg.name : SUITE)}</b><span>All four apps in one, works offline</span></div>
       <button class="btn small" type="button" data-install>${icon("download")} Install</button>
       <button class="iconbtn" type="button" data-dismiss aria-label="Not now">${icon("close")}</button>
     </div>`;
@@ -310,14 +339,19 @@ const DESK = (() => {
       `<button type="button" data-theme-set="${mode}" aria-pressed="${t === mode}">${icon(ic, 'style="width:16px;height:16px;display:inline;vertical-align:-3px;margin-right:5px"')}${label}</button>`;
     const rows = [];
     if (canOfferInstall()) rows.push(`<button class="row" type="button" data-install>
-      <span class="ic">${icon("download")}</span><span class="t">Install ${esc(cfg.name)}<small>Home screen, full screen, offline</small></span></button>`);
+      <span class="ic">${icon("download")}</span><span class="t">Install ${esc(isIOS ? cfg.name : SUITE)}<small>All four apps in one, full screen, offline</small></span></button>`);
     if (served()) for (const sib of cfg.siblings || (cfg.sibling ? [cfg.sibling] : [])) rows.push(`<a class="row" href="${esc(sib.href)}">
       <span class="ic">${icon("swap")}</span><span class="t">Open ${esc(sib.name)}<small>${esc(sib.blurb || "")}</small></span></a>`);
     rows.push(`<button class="row" type="button" data-reload>
       <span class="ic">${icon("refresh")}</span><span class="t">Refresh<small>${esc(cfg.stamp ? cfg.stamp() : "Fetch the latest picks")}</small></span></button>`);
+    const dec = oddsDecimal();
+    const sample = () => `Prices read ${odds(150)}, in all four apps.`;
     const s = sheet(`<h2>${esc(cfg.name)}</h2>
       <div class="eyebrow" style="margin:14px 0 8px">Appearance</div>
       <div class="seg" role="group" aria-label="Theme">${opt("auto", "System", "auto")}${opt("light", "Light", "sun")}${opt("dark", "Dark", "moon")}</div>
+      <div class="eyebrow" style="margin:14px 0 8px">Odds</div>
+      <div class="seg" role="group" aria-label="Odds"><button type="button" data-odds-set="american" aria-pressed="${!dec}">American</button><button type="button" data-odds-set="decimal" aria-pressed="${dec}">With decimal</button></div>
+      <p class="mini" data-odds-sample style="margin-top:6px">${esc(sample())}</p>
       <div style="margin-top:8px">${rows.join("")}</div>
       <p class="mini" style="margin-top:10px">For entertainment and analysis. Not betting advice.</p>`);
     s.addEventListener("click", (e) => {
@@ -328,8 +362,23 @@ const DESK = (() => {
         applyTheme(mode);
         s.querySelectorAll("[data-theme-set]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       }
+      const o = e.target.closest("[data-odds-set]");
+      if (o) {
+        setOdds(o.getAttribute("data-odds-set") === "decimal");
+        s.querySelectorAll("[data-odds-set]").forEach((x) => x.setAttribute("aria-pressed", String(x === o)));
+        s.querySelector("[data-odds-sample]").textContent = sample();
+      }
       if (e.target.closest("[data-reload]")) { closeSheet(); reload(); }
     });
+  }
+
+  // The odds choice, kept on the phone; the tab on screen redraws with it.
+  function setOdds(on) {
+    const v = on ? "decimal" : "american";
+    if (v === (oddsDecimal() ? "decimal" : "american")) return;
+    oddsMem = v;
+    store.set(ODDS_KEY, v);
+    if (redrawTab) redrawTab();
   }
 
   function reload() {
@@ -370,8 +419,27 @@ const DESK = (() => {
     const sw = document.getElementById("sport-switch");
     if (sw && !served()) sw.hidden = true;
     if (!served()) document.querySelectorAll("[data-served-only]").forEach((x) => { x.hidden = true; });
+    if (served() && lastApp()) return;
     serviceWorker();
     if (served()) runnerBar();
+  }
+  // I1-02: the one window starts at MMA's start_url with ?open=last and goes
+  // on to the app used last, if it is one of the four; every app notes
+  // itself as it opens. The worker is registered before leaving, so the
+  // start page still opens with no signal next time.
+  const LAST_KEY = "desk.last";
+  function lastApp() {
+    const here = location.pathname;
+    const last = store.get(LAST_KEY);
+    const four = (cfg.siblings || []).map((x) => new URL(x.href, location.href).pathname);
+    if (new URLSearchParams(location.search).get("open") === "last" && last && last !== here && four.includes(last)) {
+      const go = () => location.replace(last);
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(go, go);
+      else go();
+      return true;
+    }
+    store.set(LAST_KEY, here);
+    return false;
   }
   // F1-15: when the runner that updates this app failed, say so on screen -
   // when, and in which step - until a run succeeds and clears the file. No
@@ -430,6 +498,7 @@ const DESK = (() => {
     paintBar();
   }
 
+  let redrawTab = null;
   // Wire a bottom tab bar: tabs are <button id="tab-NAME">, views
   // <section id="view-NAME">. boot[NAME]() runs the first time a tab opens.
   // Each tab keeps its scroll position, as a native tab bar does.
@@ -477,6 +546,22 @@ const DESK = (() => {
     let first = new URLSearchParams(location.search).get("tab") || store.get(storageKey);
     if (!names.includes(first)) first = fallback;
     show(first, false);
+    // A display choice changed, not the data: the tab on screen draws again
+    // through its boot, keeping its scroll and the cards that were open;
+    // the others draw afresh when next shown.
+    redrawTab = async () => {
+      const name = current;
+      const v = document.getElementById(`view-${name}`);
+      const open = [...v.querySelectorAll("details")].map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0);
+      const y = window.scrollY;
+      for (const t of names) if (t !== name) started[t] = false;
+      try { await boot[name](); } catch (e) { /* the boot says its own failure */ }
+      if (current !== name) return;
+      const all = v.querySelectorAll("details");
+      reopening = true;
+      for (const i of open) if (all[i]) all[i].open = true;
+      setTimeout(() => { reopening = false; window.scrollTo({ top: y }); }, 60);
+    };
     return { show, restart(name) { started[name] = false; } };
   }
 
@@ -654,7 +739,7 @@ const DESK = (() => {
   const upsetRule = (rec) => ({ dec: (rec && rec.min_decimal) || UPSET.dec, chance: (rec && rec.min_chance) || UPSET.chance });
   const isUpset = (dec, chance, rule = UPSET) => dec != null && chance != null && dec >= rule.dec && chance >= rule.chance;
   const pctS = (x) => `${Math.round(x * 100)}%`;
-  const americanS = (dec) => dec >= 2 ? `+${Math.round((dec - 1) * 100)}` : `−${Math.round(100 / (dec - 1))}`;
+  const americanS = (dec) => odds(dec >= 2 ? (dec - 1) * 100 : -100 / (dec - 1), { bare: true });
   const upsetNote = (rec) => {
     const r = upsetRule(rec);
     const what = `Upsets: underdogs paying ${americanS(r.dec)} or more (${r.dec.toFixed(1)} decimal) that our chance gives ${pctS(r.chance)} or more, the biggest payout first.`;
@@ -681,7 +766,8 @@ const DESK = (() => {
 
   return { icon, esc, ago, sheet, closeSheet, toast, install, banner, init, tabs, skeleton, store,
     share, closer, sub, cardFold, calm, fetched, savedBar, due, verdict, runnerLine, vsMarket, expectedRange, expectedRangeCaveat, staleLine, staleBar,
-    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote };
+    dayOf, inDay, quickGet, quickSet, quickBar, quickClick, quickOn, byPayout, upsetRule, isUpset, upsetNote,
+    odds, oddsDecimal, setOdds };
 })();
 // desk.js:end
 
@@ -702,10 +788,9 @@ const american = (dec) => {
   if (dec == null || !(dec > 1)) return null;
   return dec >= 2 ? Math.round((dec - 1) * 100) : Math.round(-100 / (dec - 1));
 };
-const odds = (dec) => {
-  const o = american(dec);
-  return o == null ? "—" : o > 0 ? `+${o}` : `−${Math.abs(o)}`;
-};
+// Through the shared formatter, with the exact decimal price beside it
+// when the phone asks for it (I1-04).
+const odds = (dec, opt = {}) => DESK.odds(american(dec), { dec, ...opt });
 const shortDate = (d) => {
   const t = new Date(`${d}T12:00:00Z`);
   return Number.isNaN(t.getTime()) ? (d || "") : t.toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -1495,7 +1580,7 @@ function quickView(every, d, w, q) {
     const rank = (x, i) => `<div class="qrank"><span class="n">${i + 1}</span>
         <span>${esc(pickName(x.m, x.side))} ${x.side === "H" ? "at home" : "away"} · ours ${pct(x.chance)}${
         x.market != null ? ` · market ${pct(x.market)}` : ""}</span>
-        <span>· pays <b>${esc(odds(x.dec))}</b> <span class="mini">(${esc(x.dec.toFixed(2))}, best price)</span></span></div>`;
+        <span>· pays <b>${esc(odds(x.dec, { bare: true }))}</b> <span class="mini">(${esc(x.dec.toFixed(2))}, best price)</span></span></div>`;
     html = list.length ? `<div class="eyebrow">${esc(dayWord)} · underdogs, biggest payout first</div>
         <div class="quicklist">${list.map((x, i) => `<div>${rank(x, i)}<div class="matches">${matchRow(x.m, d, ctx)}</div></div>`).join("")}</div>`
       : `<div class="empty">No priced underdog that clears the bar ${q.day === "all" ? "to come" : esc(dayWord.toLowerCase())}, in any league. Prices for the weekend come on Tuesday and Friday afternoons (UK time).</div>`;
@@ -1508,7 +1593,7 @@ function quickView(every, d, w, q) {
       const pay = payOf(m);
       return `<div class="qrank"><span class="n">${i + 1}</span>
         <span>${esc(pickName(m, m.pick))} · ${esc(BAND_WORD[m.band] || m.band)} ${pct(m.pick_prob)}</span>
-        <span>· ${pay ? `pays <b>${esc(odds(pay))}</b> <span class="mini">(${esc(pay.toFixed(2))}, best price)</span>` : `<span class="mini">no price yet</span>`}</span></div>`;
+        <span>· ${pay ? `pays <b>${esc(odds(pay, { bare: true }))}</b> <span class="mini">(${esc(pay.toFixed(2))}, best price)</span>` : `<span class="mini">no price yet</span>`}</span></div>`;
     };
     html = `${open.length ? `<div class="eyebrow">${esc(dayWord)} · still to play, biggest payout first</div>
         <div class="quicklist">${open.map((m, i) => `<div>${rank(m, i)}<div class="matches">${matchRow(m, d, ctx)}</div></div>`).join("")}</div>` : ""}

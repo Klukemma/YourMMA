@@ -40,7 +40,8 @@ def test_manifest_icons_exist_at_the_sizes_claimed():
 
 def test_the_page_is_installable_on_both_platforms():
     html = (APP / "index.html").read_text()
-    assert '<link rel="manifest" href="manifest.json">' in html
+    # I1-02: the one manifest all four apps share, scoped to the whole site.
+    assert '<link rel="manifest" href="../../app/manifest.json">' in html
     assert 'rel="apple-touch-icon"' in html and 'apple-mobile-web-app-capable' in html
     assert html.count('name="theme-color"') == 2
     assert '<script type="module" src="app.js"></script>' in html

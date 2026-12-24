@@ -383,3 +383,90 @@ def test_every_app_offers_the_upsets_filter_from_its_own_record():
     for app, rec in (("app/app.js", "upset_record"), ("nfl/app/app.js", "d.upset_record"), ("soccer/app/app.js", "d.upset_record")):
         code = (ROOT / app).read_text().split("// desk.js:end", 1)[1]
         assert "function dogOf(" in code and "DESK.isUpset(" in code and "DESK.upsetNote(" in code and rec in code, app
+
+
+# ---------------------------------------------------------------- decimal odds (I1-04)
+
+_STORE = 'this.localStorage = {{ v: {{"desk.odds": {mode}}}, getItem(k) {{ return this.v[k] ?? null; }}, setItem(k, x) {{ this.v[k] = String(x); }} }};'
+
+
+def _odds(expr, mode=None):
+    """expr against desk.js with the odds choice stored as mode (None: no
+    localStorage at all, as with storage blocked)."""
+    setup = "" if mode is None else _STORE.format(mode=f'"{mode}"')
+    return _desk(f"(() => {{ {setup} return {expr}; }})()")
+
+
+def test_the_odds_formatter_prints_american_and_the_decimal_beside_it_when_asked():
+    prices = "[170, -150, 100, -110, 0, null, undefined, '', 'x', 149.6].map((a) => DESK.odds(a))"
+    off = _odds(prices, "american")
+    assert off == ["+170", "−150", "+100", "−110", "0", "—", "—", "—", "—", "+150"]
+    on = _odds(prices, "decimal")
+    assert on[:4] == ["+170 (2.70)", "−150 (1.67)", "+100 (2.00)", "−110 (1.91)"]
+    assert on[4:9] == ["0", "—", "—", "—", "—"]        # no price, no decimal invented
+    # The caller's exact decimal wins; one printed beside it already is not
+    # printed twice; inside brackets the decimal follows a dot.
+    assert _odds('DESK.odds(150, { dec: 2.48 })', "decimal") == "+150 (2.48)"
+    assert _odds('DESK.odds(150, { bare: true })', "decimal") == "+150"
+    assert _odds('DESK.odds(-200, { inner: true })', "decimal") == "−200 · 1.50"
+    assert _odds('DESK.odds(150, { dec: 2.48, inner: true })', "american") == "+150"
+
+
+def test_the_odds_choice_defaults_off_and_holds_for_the_visit_with_storage_blocked():
+    # No localStorage on this page: off, and no error.
+    assert _odds("[DESK.oddsDecimal(), DESK.odds(170)]") == [False, "+170"]
+    # Switched on with storage blocked: it holds in memory for this visit.
+    assert _odds("(DESK.setOdds(true), [DESK.oddsDecimal(), DESK.odds(170)])") == [True, "+170 (2.70)"]
+    assert _odds("(DESK.setOdds(true), DESK.setOdds(false), DESK.odds(170))") == "+170"
+    # With storage, the choice is kept on the phone under one key for all four apps.
+    assert _odds('(DESK.setOdds(true), localStorage.getItem("desk.odds"))', "american") == "decimal"
+    # The upset note's price is unchanged by it: its decimal is printed beside it.
+    assert "+150 or more (2.5 decimal)" in _odds("DESK.upsetNote(null)", "decimal")
+
+
+def test_every_app_prints_its_prices_through_the_shared_formatter():
+    js = (ROOT / "shared" / "desk.js").read_text()
+    assert 'data-odds-set="american"' in js and 'data-odds-set="decimal"' in js   # the switch, in every app's menu
+    for name, app in APPS.items():
+        code = (app / "app.js").read_text().split("// desk.js:end", 1)[1]
+        assert re.search(r"const odds = \([^)]*\) => DESK\.odds\(", code), name
+        # No other hand-made American price: a "+" put before a positive price.
+        assert not re.search(r'[?:] `\+\$\{(?:o|a|Math\.round\(o\))\}`', code), name
+        # A price printed inside brackets never gets a second pair inside them.
+        for m in re.finditer(r"\(\$\{(?:esc\()?odds\(", code):
+            call = code[m.end():m.end() + 120]
+            assert "bare: true" in call or "inner: true" in call, (name, code[m.start():m.start() + 120])
+
+
+# ---------------------------------------------------------------- one installed window (I1-02)
+
+def test_the_four_apps_install_as_one_app_scoped_to_the_whole_site():
+    import json
+    from urllib.parse import urljoin
+    man_path = APPS["mma"] / "manifest.json"
+    man = json.loads(man_path.read_text())
+    # MMA's id and address are kept, so an existing MMA install updates in place.
+    assert man["id"] == "yourmma-fight-desk"
+    for base in ("https://klukemma.github.io/YourMMA/app/manifest.json", "http://127.0.0.1:8765/app/manifest.json"):
+        root = base.rsplit("/app/", 1)[0] + "/"
+        scope = urljoin(base, man["scope"])
+        assert scope == root, (base, scope)
+        start = urljoin(base, man["start_url"])
+        assert start.startswith(scope) and start.startswith(root + "app/") and "open=last" in start
+        for sc in man["shortcuts"]:
+            assert urljoin(base, sc["url"]).startswith(scope), sc
+    # Every page links that one manifest, and every app sits inside its scope.
+    for name, app in APPS.items():
+        html = (app / "index.html").read_text()
+        links = re.findall(r'<link rel="manifest" href="([^"]+)">', html)
+        assert len(links) == 1 and (app / links[0]).resolve() == man_path.resolve(), (name, links)
+        assert app.resolve().is_relative_to((man_path.parent / man["scope"]).resolve()), name
+    # The shortcuts open the other three apps, with icons that exist.
+    targets = {(man_path.parent / sc["url"]).resolve() for sc in man["shortcuts"]}
+    assert {APPS[n].resolve() for n in ("nfl", "soccer", "parlays")} <= targets
+    for sc in man["shortcuts"]:
+        for ic in sc.get("icons", []):
+            assert (man_path.parent / ic["src"]).exists(), ic
+    # The start page goes on to the app used last, one of the four only.
+    js = (ROOT / "shared" / "desk.js").read_text()
+    assert '"desk.last"' in js and 'get("open") === "last"' in js and "four.includes(last)" in js
