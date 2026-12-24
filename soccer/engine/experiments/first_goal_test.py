@@ -62,7 +62,14 @@ scored against a first goal.
   numbers beside it; no other league shows one (no goal times collected or
   measured for them).
 
-  Smallest detectable effect: SDE_PLACEHOLDER
+  Smallest detectable effect: 0.0092 nats a match for K against C, 0.0083
+  for M against C (two-sided 95%, 80% power: scripts/power_check.mde of
+  the standard error predicted from the forecasts alone, 0.0033 and 0.0030,
+  on the 10,726 rows --dry-run found, clustered by ISO week, C there the
+  warm-up season's frequencies; K less M: 0.0026). No earlier test of a
+  first-goal forecast exists here, so there is no yardstick of the effect
+  to expect; K and M move the three chances by 0.087 and 0.080 on average
+  from C's.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
 """
@@ -110,8 +117,8 @@ def plan_sha256(doc=None):
 
 
 def input_files():
-    """Every stored ESPN file the test reads, and football-data.co.uk's
-    season files of the five leagues."""
+    """Every stored ESPN file the test reads (football-data.co.uk's files
+    are rewritten by the runs and are not hashed)."""
     files = []
     for code in LEAGUES:
         slug = eg.slug_of(code)

@@ -69,7 +69,14 @@ judged match was scored.
   measured for them). Whether a player will play is not measured and is
   never claimed.
 
-  Smallest detectable effect: SDE_PLACEHOLDER
+  Smallest detectable effect: about 0.0051 nats a row for share against
+  raw, 0.0012 for share against position (two-sided 95%, 80% power:
+  scripts/power_check.mde of the standard error predicted from the
+  forecasts alone, clustered by ISO week, on --dry-run's stand-in - ESPN
+  2020's 49,533 rows with s_pos from 2019 alone, 0.0040 and 0.00098 -
+  scaled to the about 241,000 rows the judged seasons' 8,902 finals give
+  at 2020's 27 a match). No earlier test of a scorer forecast exists here,
+  so there is no yardstick of the effect to expect.
 
 POST-REGISTRATION NOTES - below this line; the hashed plan ends above.
 """

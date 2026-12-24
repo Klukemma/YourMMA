@@ -384,3 +384,50 @@ def test_espns_recorded_summaries_give_line_ups_and_scoring_plays_that_add_up():
         assert all(names[r["athlete_id"]] for r in rows)
         known = [sg.position_group(r["pos"]) for r in rows if r["start"]]
         assert known.count("G") == 2 and "U" not in known, (path.name, [r["pos"] for r in rows if r["start"]])
+
+
+# ----------------------------------------------------------------- the judges, on made-up rows
+
+def _days(n, rng):
+    return pd.Timestamp("2021-08-01") + pd.to_timedelta(rng.integers(0, 300, n), unit="D")
+
+
+def test_the_first_goal_judge_scores_every_arm_against_the_constant_and_writes_plain_json():
+    from experiments import first_goal_test as fgt
+    rng = np.random.default_rng(1)
+    n = 3200
+    rows = pd.DataFrame({"league": rng.choice(fgt.LEAGUES, n), "season": rng.choice(fgt.SEASONS, n),
+                         "day": _days(n, rng), "first": rng.choice(sg.OUTCOMES, n, p=[0.5, 0.42, 0.08])})
+    truth = {"home": 0.5, "away": 0.42, "none": 0.08}
+    for name, tilt in (("C", 0.0), ("K", 0.0), ("M", 0.2)):
+        p = np.array([[truth[o] for o in sg.OUTCOMES]] * n)
+        p[:, 0] += tilt
+        p /= p.sum(axis=1, keepdims=True)
+        for j, o in enumerate(sg.OUTCOMES):
+            rows[f"{name}_{o}"] = p[:, j]
+    r = fgt.judge(fgt.judged(rows), {"E0": {"espn": 1}}, {"E0 2021": {"finals": 1}})
+    json.loads(json.dumps(r, default=float))
+    assert r["arms"]["K"]["n"] == n and abs(r["arms"]["K"]["mean"]) < 1e-12
+    assert r["verdict"] == {"K": "FAIL", "M": "FAIL"}          # equal to the constant, and worse
+    assert r["arms"]["M"]["mean"] > 0
+    assert {e["kind"] for e in r["registry"]} == {"soccer first goal log loss"}
+    assert sum(b["rows"] for b in r["calibration"]["K"]["home"]["bins"]) == n
+
+
+def test_the_scorers_judge_counts_only_who_played_and_writes_plain_json():
+    from experiments import scorers_test as sct
+    rng = np.random.default_rng(2)
+    n = 12000
+    p = rng.uniform(0.01, 0.6, n)
+    played = rng.uniform(size=n) < 0.9
+    y = rng.uniform(size=n) < p
+    rows = pd.DataFrame({"league": rng.choice(sct.LEAGUES, n), "season": rng.choice(sct.SEASONS, n),
+                         "day": _days(n, rng), "played": played, "top": rng.uniform(size=n) < 0.2,
+                         "y": [bool(v) if pl else None for v, pl in zip(y, played)],
+                         "share": p, "raw": np.full(n, 0.12), "position": np.clip(p * 0.5 + 0.06, 0, 1)})
+    r = sct.judge(rows, {"E0": {"espn": 1}})
+    json.loads(json.dumps(r, default=float))
+    assert r["rows"] == int(played.sum()) and r["candidates_not_played"] == int((~played).sum())
+    assert r["verdict"] == "PASS"                              # the true chance beats both yardsticks
+    assert r["listed_top3"]["took_the_field"] <= r["listed_top3"]["listed"]
+    assert sum(b["rows"] for b in r["calibration"]["bins"]) == r["rows"]
