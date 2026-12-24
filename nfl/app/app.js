@@ -1054,11 +1054,27 @@ function betTile(head, price, opts = {}) {
       ${price == null ? `<span class="bt-pay mini">no price on file</span>` : wins(price)}
       ${opts.sub ? `<span class="bt-sub">${opts.sub}</span>` : ""}${opts.pick ? `<span class="bt-tag">${icon("check")} our pick</span>` : ""}</div>`;
 }
+// The model's spread or total side's past record at a gap like this one's
+// (week.json line_record: the backtest's latest period, the largest gap
+// bucket the pick's edge reaches), and the win rate the tile's price needs.
+function lineRecord(rec, edge, price) {
+  if (!rec) return "";
+  const periods = Object.keys(rec).sort();
+  const per = rec[periods[periods.length - 1]] || {};
+  const gaps = Object.keys(per).map(Number).filter((x) => Number.isFinite(x) && Math.abs(edge || 0) >= x).sort((a, b) => a - b);
+  const r = gaps.length ? per[String(gaps[gaps.length - 1])] || per[gaps[gaps.length - 1].toFixed(1)] : null;
+  const o = Number(price);
+  const need = Number.isFinite(o) && o !== 0 ? (o < 0 ? -o / (-o + 100) : 100 / (o + 100)) : null;
+  if (!r || !r.bets) return need == null ? "" : `this price needs ${pct(need, 1)} to profit`;
+  return `won ${pct(r.hit_rate, 1)} of ${tally(r.bets)} past bets (${esc(periods[periods.length - 1])})${need == null ? "" : ` · this price needs ${pct(need, 1)}`}`;
+}
 function betBoard(g, d) {
   const m = g.market || {};
   if (m.home_ml == null && m.spread == null && m.total == null && g.market_spread == null && g.market_total == null) return "";
-  const sp = d.spread_enabled_at != null ? g.spread_pick : null;
-  const tp = d.total_enabled_at != null ? g.total_pick : null;
+  // The side the model's own line agrees with, on the spread and the total
+  // (the owner's pick there), each with its past record beside it.
+  const sp = g.spread_pick, tp = g.total_pick;
+  const lr = d.line_record || {};
   const hp = g.home_prob;
   const ours = (team) => (hp == null ? "" : `ours ${pct(team === g.home ? hp : 1 - hp)}`);
   const mk = (team) => (g.market_prob == null ? "" : ` · market ${pct(team === g.home ? g.market_prob : 1 - g.market_prob)}`);
@@ -1072,22 +1088,24 @@ function betBoard(g, d) {
   if (m.home_ml != null || m.away_ml != null) rows.push(row("Moneyline", "to win the game", mlTile(g.away), mlTile(g.home)));
   if (spreadPts != null) {
     const awayLine = line(g.away, spreadPts), homeLine = line(g.home, -spreadPts);
+    const tile = (team, label, price) => { const on = !!sp && sp.team === team;
+      return betTile(esc(label), price, { pick: on, sub: on ? lineRecord(lr.spread, sp.edge, price) : "" }); };
     rows.push(row("Spread", `model: ${favBy(g, g.model_spread)}`,
-      betTile(esc(awayLine), m.spread_price_away, { pick: sp && sp.team === g.away }),
-      betTile(esc(homeLine), m.spread_price_home, { pick: sp && sp.team === g.home })));
+      tile(g.away, awayLine, m.spread_price_away), tile(g.home, homeLine, m.spread_price_home)));
   }
   if (totalPts != null) {
     const side = tp && String(tp.side).toUpperCase();
-    rows.push(row("Total points", `model: ${num(g.model_total, 1)}`,
-      betTile(`Over ${esc(num(totalPts, 1))}`, m.total_price_over, { pick: side === "OVER" }),
-      betTile(`Under ${esc(num(totalPts, 1))}`, m.total_price_under, { pick: side === "UNDER" })));
+    const tile = (s, price) => { const on = side === s;
+      return betTile(`${s === "OVER" ? "Over" : "Under"} ${esc(num(totalPts, 1))}`, price, { pick: on, sub: on ? lineRecord(lr.total, tp.edge, price) : "" }); };
+    rows.push(row("Total points", `model: ${num(g.model_total, 1)}`, tile("OVER", m.total_price_over), tile("UNDER", m.total_price_under)));
   }
   const books = Math.max(m.books || 0, m.spread_price_books || 0, m.total_price_books || 0);
-  const gate = !sp || !tp ? " Our spread and total sides show once they pass their test." : "";
+  const lean = (sp || tp) && (d.spread_enabled_at == null || d.total_enabled_at == null)
+    ? " On the spread and the total, our pick is the side the model's own line agrees with; its past record is under it, and the market is hard to beat there." : "";
   return `<div class="betboard" aria-label="What you can bet on and what it pays">
       <div class="bb-head"><span>Bet board</span><span class="mini">${books ? `${tally(books)} books` : ""}${m.as_of ? ` · prices ${esc(localStamp(m.as_of))}` : ""}</span></div>
       ${rows.join("")}
-      <div class="mini bb-foot">Moneyline: the best price on file. Spread and total: the typical price across the books. Check your book's price before betting.${gate}</div></div>`;
+      <div class="mini bb-foot">Moneyline: the best price on file. Spread and total: the typical price across the books. Check your book's price before betting.${lean}</div></div>`;
 }
 
 function quickFacts(g, d) {

@@ -1812,18 +1812,30 @@ def test_the_bet_board_shows_each_side_its_price_and_what_a_hundred_wins_with_ou
     assert '<span class="bt-side">KC</span><b class="bt-price">−170</b>' in board and "$100 wins <b>$59</b>" in board
     assert '<span class="bt-side">LV</span><b class="bt-price">+160</b>' in board and "$100 wins <b>$160</b>" in board
     assert "ours 64% · market 62%<br>best: BookA" in board and "ours 36% · market 38%<br>best: BookB" in board
-    assert board.count("bt-pick") == 1 and "our pick" in board
+    # Our pick on the spread and the total is the side the model's line agrees with
+    # (_lines_game: KC +6.5, the over), marked even before their gates open.
+    assert board.count("bt-pick") == 3 and board.count('aria-label="Our pick"') == 3
     # The spread from each side (market spread -6.5 is the home side's margin) and the total.
     assert '<span class="bt-side">LV −6.5</span><b class="bt-price">−105</b>' in board and "$100 wins <b>$95</b>" in board
     assert '<span class="bt-side">KC +6.5</span><b class="bt-price">−110</b>' in board and "$100 wins <b>$91</b>" in board
     assert '<span class="bt-side">Over 47.5</span><b class="bt-price">−108</b>' in board and "$100 wins <b>$93</b>" in board
     assert '<span class="bt-side">Under 47.5</span><b class="bt-price">—</b>' in board and "no price on file" in board
-    # The gate closed: no spread or total side, said once.
-    assert "Our spread and total sides show once they pass their test." in board
-    # Gates open: the model's sides are marked too.
+    assert "our pick is the side the model&#39;s own line agrees with" in board or "our pick is the side the model's own line agrees with" in board
+    # With the backtest's record on file, each marked side carries its record at
+    # the pick's gap (spread edge 2.5 reaches the 1.5 bucket; total edge 3.0 the 3
+    # bucket) from the latest period, and the rate its price needs.
+    week["line_record"] = {
+        "spread": {"2006-2015": {"0": {"bets": 900, "hit_rate": 0.55}},
+                   "2016-2025": {"0": {"bets": 2000, "hit_rate": 0.498}, "1.5": {"bets": 1200, "hit_rate": 0.511},
+                                 "3": {"bets": 600, "hit_rate": 0.53}}},
+        "total": {"2016-2025": {"0": {"bets": 2100, "hit_rate": 0.501}, "3": {"bets": 450, "hit_rate": 0.522}}}}
+    board = _render(tmp_path, week)["week"].split("</summary>", 1)[0].split('<div class="betboard"', 1)[1]
+    assert "won 51.1% of 1,200 past bets (2016-2025) · this price needs 52.4%" in board        # KC +6.5 at -110
+    assert "won 52.2% of 450 past bets (2016-2025) · this price needs 51.9%" in board          # over at -108
+    # Gates open: the same sides, without the lean sentence.
     week.update(spread_enabled_at="2026-10-01", total_enabled_at="2026-10-01")
     board = _render(tmp_path, week)["week"].split("</summary>", 1)[0].split('<div class="betboard"', 1)[1]
-    assert board.count("bt-pick") == 3 and "pass their test" not in board
+    assert board.count("bt-pick") == 3 and "own line agrees with" not in board
     # A final keeps its graded rows and has no board.
     week["games"] = [_lines_game(market=market, status="final", kickoff="2020-10-25T20:25:00Z", score={"home": 24, "away": 17})]
     assert "betboard" not in _render(tmp_path, week)["week"]

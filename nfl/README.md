@@ -601,6 +601,10 @@ and the total, each side as a tile with its price and what $100 wins at it
 (the moneyline at the best price on file, its book named, with our chance and
 the market's; the spread and total at the typical price across the books),
 our pick marked, and the model's own line beside the spread and the total.
+On the spread and the total our pick is the side the model's own line agrees
+with (the owner's choice, 2026-12-24), shown before its gate opens too, with
+the backtest's record for that side at a gap like this one's (week.json
+line_record) and the win rate the tile's price needs; read it as a lean.
 A final keeps its graded rows instead.
 
 The Teams tab opens on "Against the line": three boards (Spread,
