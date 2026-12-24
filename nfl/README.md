@@ -8,6 +8,33 @@ record beside them.
 The phone app is at **https://klukemma.github.io/YourMMA/nfl/app/**. Open it on a phone and
 use Add to Home Screen. `nfl/app/yournfl.html` is a single offline copy of the same app.
 
+## One installed app for all four (I1-02), and decimal odds (I1-04)
+
+The four pages - MMA (`app/`), NFL (`nfl/app/`), Soccer (`soccer/app/`) and Multi
+(`parlays/app/`) - install as **one** app. All four link the same manifest,
+`app/manifest.json`, whose `scope` is `../` (the whole site: `/YourMMA/` on Pages, `/` on
+the local test server), so an install from any of the four pages is the same app, and the
+switch at the top (MMA · NFL · Soccer · Multi) stays inside its window instead of opening a
+browser tab. Its `start_url` is `app/?open=last`: the MMA page goes straight on to the app
+used last (each page notes itself in `localStorage` as it opens), after registering its own
+worker so the start page also opens with no signal. Long-press the icon for NFL, Soccer and
+Multi shortcuts. Each app keeps its own service worker and cache, so each still works
+offline on its own.
+
+Installs made before this change: the manifest kept MMA's `id` (`yourmma-fight-desk`) and its
+address, so an existing MMA install updates in place and becomes the one window. An existing
+NFL, Soccer or Multi install keeps its own `id`, which no page links any more: the browser
+leaves it as it was (it still opens and works offline, but the switch still leaves its
+window). Install once from any page to get the one window; the old icon can then be removed.
+The old per-app `manifest.json` files stay, unlinked, as the record of what those installs
+hold. On an iPhone, Add to Home Screen adds the page you are on, with its own icon and name.
+
+**Decimal odds.** The menu (⋯ beside the switch) has an Odds choice - American, or with
+decimal - kept on the phone for all four apps (off by default, and off when storage is
+blocked). With it on, every American price reads like `+150 (2.50)`; estimated prices keep
+their est. mark. One formatter, `DESK.odds` in `shared/desk.js`, prints every price, and the
+tab on screen redraws when the choice changes.
+
 ## How a pick is made
 
 | Layer | What it is | Measured, 2016-2025 (walk-forward) |

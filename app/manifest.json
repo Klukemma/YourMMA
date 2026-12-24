@@ -2,9 +2,9 @@
   "id": "yourmma-fight-desk",
   "name": "YourMMA Fight Desk",
   "short_name": "YourMMA",
-  "description": "Simulated fight card predictions, fighter comparison and the model's own record.",
-  "start_url": ".",
-  "scope": ".",
+  "description": "MMA, NFL, soccer and same-day parlay picks in one app: simulated fight cards, game predictions beside the betting market, and each model's own measured record.",
+  "start_url": "./?open=last",
+  "scope": "../",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -46,6 +46,42 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "YourNFL picks",
+      "short_name": "NFL",
+      "url": "../nfl/app/",
+      "icons": [
+        {
+          "src": "../nfl/app/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "YourSoccer picks",
+      "short_name": "Soccer",
+      "url": "../soccer/app/",
+      "icons": [
+        {
+          "src": "../soccer/app/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "YourMulti same-day parlays",
+      "short_name": "Multi",
+      "url": "../parlays/app/",
+      "icons": [
+        {
+          "src": "../parlays/app/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
     {
       "name": "Compare fighters",
       "short_name": "Compare",
