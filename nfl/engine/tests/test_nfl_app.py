@@ -1836,6 +1836,23 @@ def test_the_bet_board_shows_each_side_its_price_and_what_a_hundred_wins_with_ou
     week.update(spread_enabled_at="2026-10-01", total_enabled_at="2026-10-01")
     board = _render(tmp_path, week)["week"].split("</summary>", 1)[0].split('<div class="betboard"', 1)[1]
     assert board.count("bt-pick") == 3 and "own line agrees with" not in board
-    # A final keeps its graded rows and has no board.
-    week["games"] = [_lines_game(market=market, status="final", kickoff="2020-10-25T20:25:00Z", score={"home": 24, "away": 17})]
-    assert "betboard" not in _render(tmp_path, week)["week"]
+    # A final keeps its board, graded on the score at the line each tile shows:
+    # KC won 24-17 (moneyline KC; KC +6.5 covered; 41 points, so the under).
+    week["games"] = [_lines_game(market=market, pick="KC", home_prob=0.64, market_prob=0.62, status="final",
+                                 kickoff="2020-10-25T20:25:00Z", score={"home": 24, "away": 17})]
+    html = _render(tmp_path, week)["week"]
+    board = html.split('<div class="betboard"', 1)[1].split("</details>", 1)[0]
+    assert "Bet board · how it paid" in board and "prices before kickoff" in board
+    import re
+    won = re.findall(r'<div class="bt[^"]*\bbt-won\b[^"]*"[^>]*>\s*<div class="bt-top"><span class="bt-side">([^<]*)<', board)
+    assert sorted(won) == ["KC", "KC +6.5", "Under 47.5"]
+    assert "$100 won <b>$59</b>" in board and "$100 won <b>$91</b>" in board and board.count("$100 lost") == 3
+    assert board.count("our pick ✓ won") == 2 and board.count("our pick ✗ lost") == 1   # KC twice; the over lost
+    assert "final: LV 17–24 KC" in board and "final: KC by 7.0" in board and "final: 41" in board
+    assert "past bets" not in board                                   # a final shows its result, not the record
+    assert "Won: the side that paid on the final score" in board
+    # A push: the line lands on the margin - both tiles give the stake back.
+    pushed = dict(market, spread=-7.0)
+    week["games"] = [_lines_game(market=pushed, status="final", kickoff="2020-10-25T20:25:00Z", score={"home": 17, "away": 24})]
+    board = _render(tmp_path, week)["week"].split('<div class="betboard"', 1)[1]
+    assert board.count("push: the $100 back") == 2 and board.count(">Push</span>") == 2

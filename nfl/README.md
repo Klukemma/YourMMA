@@ -605,7 +605,12 @@ On the spread and the total our pick is the side the model's own line agrees
 with (the owner's choice, 2026-12-24), shown before its gate opens too, with
 the backtest's record for that side at a gap like this one's (week.json
 line_record) and the win rate the tile's price needs; read it as a lean.
-A final keeps its graded rows instead.
+A final - this week's and every past week's card - keeps its board with the
+last prices on file before kickoff, graded on the score at the line each tile
+shows: the side that paid is marked Won ("$100 won $X"), the other "$100
+lost", a push gives the stake back on both, and our pick says won, lost or
+push (the owner's, 2026-12-24). The row notes put the final beside the
+model's line: the score, the margin, the total points.
 
 The Teams tab opens on "Against the line": three boards (Spread,
 Over/under, First TD) ranking every team by its rate this season, each
