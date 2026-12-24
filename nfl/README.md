@@ -569,6 +569,14 @@ Library versions are pinned exactly in `engine/requirements.txt` (G1-15), so a l
 
 ## Betting history: spread, total, first touchdown (the owner's)
 
+The Teams tab opens on "Against the line": three boards (Spread,
+Over/under, First TD) ranking every team by its rate this season, each
+row with its record, the rate as a bar, the last five, and a dashed line
+where the league average falls. Tap a team for its splits, this week's
+line from its own side, and every game. The front of every game card
+shows both teams' three records with their rates, and a link to the
+boards; the choice of board is kept on the phone.
+
 Each opened game card has a section, "Betting history · spread, total,
 first TD", with both teams' records this season: against the closing
 spread (with home, away, favourite and underdog splits, and how far past
