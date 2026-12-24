@@ -99,6 +99,7 @@ import soccer_model as smod
 import soccer_schedule as ssch
 import soccer_scores as ssc
 import soccer_teams as st
+import soccer_unpriced as sun
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 import market_record  # noqa: E402  (shared/market_record.py: the same scorer as the NFL's)
@@ -395,7 +396,8 @@ def same_day_guard(log):
 
 
 # E1-16: the live log loss, by how the pick was made and by league group.
-LIVE_BASES = {"recalibrated": "pick_recalibrated", "raw": "market", "model": "model"}   # basis -> backtest key
+LIVE_BASES = {"recalibrated": "pick_recalibrated", "raw": "market", "model": "model",
+              sun.BASIS: "price_ratings"}   # basis -> backtest key ("ratings": price_ratings_test.json)
 LIVE_MIN = 100                       # fewer settled picks in a cell: "too few yet (n)"
 
 
@@ -410,6 +412,7 @@ def live_log_loss(log):
     A provisional grade counts, as in the record; void picks do not; picks
     of the procedure before (no basis) are counted apart."""
     cells, before = {}, 0
+    ratings_result = sun.read()
     for p in log["picks"].values():
         res = (p.get("final") or {}).get("result")
         if p.get("void") or res not in ("H", "D", "A") or p.get("correct") is None:
@@ -438,15 +441,19 @@ def live_log_loss(log):
         for lg, k in c["leagues"].items():
             m = ((slg.SHIPPED.get(lg) or {}).get("measured") or {})
             conf = m.get("confirm") or {}
-            v = conf.get(LIVE_BASES[b])
+            if b == sun.BASIS:
+                v, n_bt = sun.backtest_of(lg, ratings_result)
+                span = bt.periods_for(lg)[1] if lg in sd.ALL_LEAGUES else None
+            else:
+                v, n_bt, span = conf.get(LIVE_BASES[b]), conf.get("matches") or 0, conf.get("seasons")
             if v is None:
                 continue
             acc += k * v
             w += k
-            bt_n += conf.get("matches") or 0
+            bt_n += n_bt
             closing += k if m.get("price") == "closing" else 0
-            if conf.get("seasons"):
-                periods.add(f"{conf['seasons'][0]}-{conf['seasons'][1]}")
+            if span:
+                periods.add(f"{span[0]}-{span[1]}")
         mean = float(x.mean())
         out.append({"basis": b, "group": g, "n": n, "provisional": c["provisional"],
                     "log_loss": mean, "se": se,
@@ -620,6 +627,8 @@ def match_entry(row, model_p, blend_p, model_only, p_o25, market_o25, matches, n
     pos = sx.positions(matches, league, int(row["season"]), row["date"])
     entry["home_position"], entry["away_position"] = pos.get(row["home"]), pos.get(row["away"])
     entry.update(score_fields(card if has else None, entry["pick_prob"], model_only, held))
+    if entry["basis"] == sun.BASIS and entry.get("band"):
+        entry["band_basis"] = sun.BASIS             # its band's hit rate is not measured: the app says so
     if not has:
         entry["no_pick_reason"] = NO_PICK.get(entry["basis"], NO_PICK["model"])
     return entry
@@ -1005,6 +1014,11 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         return ssc.card(walked[1][k], src, r["reason"], r["miss"], r["miss_on"],
                         withhold=slg.withheld(frame.at[i, "league"], src) if src else ())
     measured = measure_groups(frame, preds, blended, walked, on_record)
+    # A match with no price yet: the chances read off both clubs' recent
+    # prices where experiments/price_ratings_test.py shipped them (basis
+    # "ratings"; soccer_unpriced) - after the measurements above, which stay
+    # the model alone's.
+    blended, unpriced_info = sun.apply(frame, preds, blended, log=log)
     # What the app's form lines and tables read: the results with the
     # provisional ones, flagged - cut by club and league-season once (View).
     shown = ssch.shown(frame, sched.provisional)
@@ -1221,6 +1235,9 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
         # The first-goal and likeliest-scorer tests' verdicts and numbers
         # (soccer_goals.measured), which the cards print beside theirs.
         "goals_measured": goals_measured,
+        # A match with no price yet: the pre-registered test behind its
+        # chances (soccer_unpriced.record; the Method tab prints it)
+        "unpriced": sun.record(),
         # The Upsets filter's past record (engine/experiments/upset_record_test.py).
         "upset_record": sx.upset_record(),
     }, out_dir)
@@ -1232,7 +1249,7 @@ def run(sync=True, now=None, out_dir=sx.APP_DATA, log_path=sl.LOG, log=print, fe
                                               seasons=seasons),
                             model_through=data_through), out_dir)
     sx.write("performance", {"backtest": bts, "basis": basis, "track_record": live_record(history),
-                             "drift": sx.pick_drift(),
+                             "drift": sx.pick_drift(), "unpriced": sun.record(),
                              "model_through": data_through, "generated": sx.now_stamp(now)}, out_dir)
     return {"entries": entries, "shown": shown_picks, "off": off, "tbc": tbc, "results": results,
             "backtest": bts, "weights": weights, "frame": frame, "schedule": sched,

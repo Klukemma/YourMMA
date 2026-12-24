@@ -1181,6 +1181,9 @@ function bandRate(ms, basis, band, key) {
 // the top five's on another group's card; before, the top five's measure.
 function bandText(m, d, w) {
   if (!m.band) return "—";
+  if (m.band_basis === "ratings") {
+    return `<b>${esc(BAND_WORD[m.band] || m.band)}</b> <span class="mini">a pick read off recent prices this sure - its hit rate is not measured yet, so none is shown</span>`;
+  }
   const basis = m.band_basis === "model" ? "model" : "pick";
   const who = `${basis === "model" ? "the model's own picks" : "picks"} this sure`;
   if (d.bands && w) {
@@ -1311,6 +1314,14 @@ function firstGoalRecord(f, g) {
     num(a.log_loss, 3)}</span>; each league's earlier rates <span class="num">${num(a.log_loss_constant, 3)}</span>`,
     said: said ? fold("First goal: said and happened, per outcome", said) : "" };
 }
+// The card front's line: each club's likeliest scorer, if he plays.
+function scorersLine(m) {
+  const s = m.scorers;
+  if (!s) return "";
+  const one = (club, list) => (list && list.length ? `${esc(list[0].name || "unnamed")} (${esc(club.code)}) ${pct(list[0].p)}` : "");
+  const parts = [one(m.home, s.home), one(m.away, s.away)].filter(Boolean);
+  return parts.length ? `<div class="factline num">Likeliest to score: ${parts.join(" · ")} <span class="mini">if he plays</span></div>` : "";
+}
 function scorerList(club, list) {
   if (!list || !list.length) return `<div class="mini">${esc(club.name)}: not enough of its matches on file</div>`;
   return `<div><b>${esc(club.code)}</b>${list.map((x) => `<div>${esc(x.name || "unnamed")} <span class="num">${pct(x.p)}</span> <span class="mini">${
@@ -1319,9 +1330,21 @@ function scorerList(club, list) {
 function scorersRecord(s) {
   if (!s || s.rows == null) return "";
   const ll = s.log_loss || {}, t = s.listed_top3 || {};
+  const listed = t.share_played != null
+    ? `. Listed players took the field ${pct(t.share_played)} of the time; of those, ${pct(t.observed)} scored (said ${pct(t.mean_p)})` : "";
+  if (s.plan === 2) {
+    return `${esc(s.seasons || "")}, ${s.rows.toLocaleString()} player-matches: log loss <span class="num">${num(ll.candidate, 4)}</span>; an equal share by position <span class="num">${
+      num(ll.position, 4)}</span> (recalibrated <span class="num">${num(ll.position_recal, 4)}</span>)${listed}`;
+  }
   return `${esc(s.seasons || "")}, ${s.rows.toLocaleString()} player-matches: log loss <span class="num">${num(ll.share, 3)}</span>; his raw scoring rate <span class="num">${
-    num(ll.raw, 3)}</span>; an equal share by position <span class="num">${num(ll.position, 3)}</span>${t.share_played != null
-    ? `. Listed players took the field ${pct(t.share_played)} of the time; of those, ${pct(t.observed)} scored (said ${pct(t.mean_p)})` : ""}`;
+    num(ll.raw, 3)}</span>; an equal share by position <span class="num">${num(ll.position, 3)}</span>${listed}`;
+}
+function scorersMethod(s) {
+  const k = (s && s.method) || {};
+  if (s && s.plan === 2 && k.half_life != null) {
+    return `his goals per 90 minutes at every top-five club on file, recent ones counting most (half-life ${esc(k.half_life)} days), pulled toward his position's rate; times his club's expected goals here and his usual minutes`;
+  }
+  return "goals in his club's recent league matches on file";
 }
 function goalsWhoPanel(m, d) {
   const g = (d && d.goals_measured) || {};
@@ -1337,7 +1360,7 @@ function goalsWhoPanel(m, d) {
   }
   if (m.scorers) {
     rows.push(["Scorers", `${scorerList(m.home, m.scorers.home)}${scorerList(m.away, m.scorers.away)}
-      <span class="mini">if he plays: whether he will is not measured, so an injured or dropped player can be listed; goals in his club's recent league matches on file</span>`]);
+      <span class="mini">if he plays: whether he will is not measured, so an injured or dropped player can be listed. His chance: ${scorersMethod(g.scorers)}. Beside each: his goals in his club's recent league matches on file</span>`]);
     const sr = scorersRecord(g.scorers);
     if (sr) rows.push(["Measured", `<span class="mini">${sr}</span>`]);
   } else if (m.first_goal && g.scorers && g.scorers.verdict && !g.scorers.passed) {
@@ -1404,7 +1427,8 @@ function matchRow(m, d, ctx = {}) {
   const three = (x) => x ? `${esc(m.home.code)} ${pct(x.p_h, 1)} · draw ${pct(x.p_d, 1)} · ${esc(m.away.code)} ${pct(x.p_a, 1)}` : "—";
   const lead = [
     ["Pick", m.pick ? `<b>${esc(pickName(m, m.pick))}${m.pick === "D" ? "" : " to win"}</b> <span class="num">${pct(m.pick_prob, 1)}</span>
-      <span class="mini">${!m.market ? (notYet ? "No price yet - the model alone" : "model alone - no market price")
+      <span class="mini">${!m.market ? (m.basis === "ratings" ? "No price yet - read off both clubs' recent prices"
+        : notYet ? "No price yet - the model alone" : "model alone - no market price")
         : esc(m.pick_note || pickHow(m, league, d))}</span>` : waits ? `— <span class="mini">${esc(waitWhy)}</span>` : "—"],
     ["Band", eloRated(league) && !m.band ? `— <span class="mini">no bands were measured for this competition</span>` : bandText(m, d, w)],
     ["Price", price == null ? "—" : `<span class="num">${odds(price)}</span> <span class="mini">${m.price_source ? esc(m.price_source) : `average${
@@ -1464,7 +1488,7 @@ function matchRow(m, d, ctx = {}) {
       ${bar}
       <div class="pickline">${pickLine}</div>
       ${facts.length ? `<div class="factline num">${facts.join(" · ")}</div>` : ""}
-      ${firstGoalLine(m)}
+      ${firstGoalLine(m)}${scorersLine(m)}
     </summary>
     <div class="detail">
       <div class="panel"><div class="eyebrow">The pick</div>
@@ -1914,7 +1938,8 @@ function bandsCard(md, groups, w, league) {
 // was made and by league group, beside the backtest's for the same leagues
 // (performance.json track_record.log_loss_grid). Every number is the file's;
 // a cell with fewer settled picks than the file's minimum shows no value.
-const LL_BASIS = { recalibrated: "Market, recalibrated", raw: "Market, cut removed", model: "Model alone (no price yet)" };
+const LL_BASIS = { recalibrated: "Market, recalibrated", raw: "Market, cut removed", model: "Model alone (no price yet)",
+  ratings: "Recent prices (no price yet)" };
 function logLossCard(G, groups, w, league) {
   if (!G || !Array.isArray(G.cells)) return "";
   const cell = (c) => {
@@ -2224,6 +2249,37 @@ function leaguesCard(d) {
   </div>`;
 }
 
+// No price yet: the pre-registered test behind the chances of a match whose
+// price is not posted (matches.json "unpriced", from its result file). Every
+// number is the file's.
+// No price yet: begin
+const unpricedShips = (d) => !!(d && d.unpriced && d.unpriced.verdict === "PASS" && (d.unpriced.leagues || []).length);
+function unpricedCard(d) {
+  const u = d && d.unpriced;
+  if (!u || !u.verdict) return "";
+  const ll = u.log_loss || {}, pl = u.pooled || {}, mk = u.market_rows || {};
+  const g = u.by_group || {};
+  const row = (label, x) => (x && x.mean != null ? `<tr><td>${esc(label)}</td><td class="n">${num(x.mean, 4)}</td><td class="n">${
+    num(x.lo, 4)} to ${num(x.hi, 4)}</td><td class="n">${esc((x.n || 0).toLocaleString())}</td></tr>` : "");
+  const ships = unpricedShips(d);
+  return `<div class="card"><h2>No price yet</h2>
+    <p class="mini">${ships
+      ? `A match whose price is not posted yet is picked from the market's prices of both clubs' earlier matches: each club
+        carries a rating that every priced match moves toward the strength gap its price implied, and the model's own view is a
+        second input. It replaced the model alone after a pre-registered test, run once (${esc(u.test || "")}).`
+      : `A pre-registered test of picks read off both clubs' recent prices did not pass (${esc(u.verdict)}): a match with no
+        price yet keeps the model alone's pick.`}</p>
+    <dl class="kv">
+      <dt>Judged on</dt><dd>${esc((u.rows || 0).toLocaleString())} matches, each league's own later seasons</dd>
+      <dt>Log loss</dt><dd><span class="num">${num(ll.candidate, 4)}</span> read off recent prices · <span class="num">${
+        num(ll.model, 4)}</span> the model alone · <span class="num">${num(ll.base, 4)}</span> each league's earlier rates</dd>
+      <dt>The market</dt><dd><span class="num">${num(mk.market, 4)}</span> <span class="mini">on the ${esc((mk.rows || 0).toLocaleString())} of them that were priced - the market itself, which a match with no price yet cannot have</span></dd>
+    </dl>
+    <div class="scroll"><table class="tight"><thead><tr><th></th><th class="n">Difference</th><th class="n">95% interval</th><th class="n">Matches</th></tr></thead>
+      <tbody>${row("Every league", pl)}${row("Top five", g["top five"])}${row("Other European", g["other European"])}${row("Extra leagues", g.extra)}</tbody></table></div>
+    <p class="mini">Below zero: the recent prices' chances scored better than the model alone's. Its band shows no hit rate yet: that was not measured.</p></div>`;
+}
+// No price yet: end
 function methodHtml(d = MATCHES, failed = false) {
   // The pick is the market, recalibrated, unless the data says otherwise -
   // the Method tab can open before Matches has loaded.
@@ -2261,6 +2317,7 @@ function methodHtml(d = MATCHES, failed = false) {
         many ? " in its league's group" : ""}.
         A pick made by the model alone is shown with the rate of the model's own picks.</li>
     </ul></div>
+  ${unpricedCard(d)}
   ${scoresCard(d, failed)}
   ${leaguesCard(d)}
   <div class="card"><h2>Every number is point-in-time</h2>
@@ -2275,7 +2332,9 @@ function methodHtml(d = MATCHES, failed = false) {
     <ul class="plain">
       <li><b>Fixtures</b> - football-data.co.uk posts the weekend's matches with their prices on Friday afternoon and the
         midweek's on Tuesday. Before that, the next rounds come from two free, unofficial feeds, ESPN's scoreboard and
-        fixturedownload.com, and are labelled "No price yet": their chances are the model's alone. When the prices land,
+        fixturedownload.com, and are labelled "No price yet": ${unpricedShips(d)
+          ? "their chances are read off both clubs' prices in their recent matches, with the model's own view as a second input (No price yet, above)"
+          : "their chances are the model's alone"}. When the prices land,
         the pick becomes the market's, as long as the match has not kicked off.</li>
       <li><b>Results</b> - the feeds have the score the evening a match is played; football-data.co.uk days later. Until it
         does, the result is provisional and marked so: in the results, the tables and the live record. Its own result

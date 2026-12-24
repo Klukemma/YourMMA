@@ -193,10 +193,11 @@ def _day_num(day):
 
 # ---------------------------------------------------------------- the inputs
 
-def lam_by_club(seasons, frame=None, walked=None, log=print):
+def lam_by_club(seasons, frame=None, walked=None, log=print, root=None):
     """{(event id, ESPN team id): the club's expected goals in the shown
     matrix} for every ESPN final of `seasons` that joins a football-data.co.uk
-    match with a shown matrix; and the join report."""
+    match with a shown matrix; and the join report. root: the ESPN store
+    (espn_goals.OUT, read at call time, when None)."""
     frame = sd.load_matches(leagues="all") if frame is None else frame
     if walked is None:
         idx, _, info, _, _ = gd.matrices(frame, log)
@@ -205,7 +206,9 @@ def lam_by_club(seasons, frame=None, walked=None, log=print):
     pos = {i: k for k, i in enumerate(idx)}
     lam, nu = info["lam"].to_numpy(float), info["nu"].to_numpy(float)
     src = info["source"].to_numpy()
-    espn, _ = gd.espn_frame(LEAGUES, seasons)
+    espn, _ = gd.espn_frame(LEAGUES, seasons, eg.OUT if root is None else root)
+    if not len(espn):
+        return {}, {}, espn
     joined, report = gd.join(espn, frame, LEAGUES)
     out = {}
     for r in joined.itertuples():

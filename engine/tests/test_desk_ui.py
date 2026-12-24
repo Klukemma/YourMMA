@@ -120,6 +120,7 @@ TYPED = re.compile(r"\d%|\b(?:19|20)\d\d\b|\b\d{1,3}(?:,\d{3})+\b|\b\d+\.\d{2,}\
 # Reviewed exceptions: definitions, glossary examples and fixed thresholds -
 # never a measured result. Each is (app, text on the line, why it may stay).
 ALLOWED = [
+    ("soccer", '<th class="n">95% interval</th>', "the interval's level, fixed by the pre-registered plan, not a result"),
     ("mma", "v > 0.07", "a display threshold for the model-vs-market gap, not a result"),
     ("mma", '<b class="num">52%</b></dt>', "a glossary example of how a chance is printed"),
     ("mma", "Doubt 28%", "a glossary example"),

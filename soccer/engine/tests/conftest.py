@@ -59,3 +59,4 @@ def _espn_goals_in_tmp(tmp_path, monkeypatch):
     monkeypatch.setattr(espn_goals, "get", no_network)
     monkeypatch.setattr(soccer_goals, "FIRST_GOAL_TEST", tmp_path / "no_first_goal_test.json")
     monkeypatch.setattr(soccer_goals, "SCORERS_TEST", tmp_path / "no_scorers_test.json")
+    monkeypatch.setattr(soccer_goals, "SCORERS_V2_TEST", tmp_path / "no_scorers_v2_test.json")

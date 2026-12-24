@@ -437,3 +437,78 @@ def test_the_scorers_judge_counts_only_who_played_and_writes_plain_json():
     assert r["verdict"] == "PASS"                              # the true chance beats both yardsticks
     assert r["listed_top3"]["took_the_field"] <= r["listed_top3"]["listed"]
     assert sum(b["rows"] for b in r["calibration"]["bins"]) == r["rows"]
+
+
+# ----------------------------------------------------------------- the second plan (scorers_v2_test, passed)
+
+def _v2_result(kappa=20, half_life=730):
+    return {"verdict": "PASS", "rows": 149960, "plan_registered_at": "2026-12-24T17:14:00Z",
+            "generated": "2026-12-24T17:40:00Z",
+            "chosen": {"kappa": kappa, "half_life": half_life, "penalties_apart": False, "a": -0.2, "b": 0.9},
+            "warm_priors": {"m_pos": {"D": 0.03, "F": 0.24, "G": 0.0004, "M": 0.08, "U": 0.09},
+                            "n_pos": {"D": 0.028, "F": 0.21, "G": 0.0003, "M": 0.074, "U": 0.079}, "pi": 0.1},
+            "log_loss": {"candidate": 0.2527, "position": 0.2593, "position_recal": 0.2585, "share_v1": 0.2609},
+            "differences": {"candidate_minus_position": {"mean": -0.0067, "lo": -0.0073, "hi": -0.006}},
+            "listed_top3": {"share_played": 0.836, "observed": 0.2145, "mean_p": 0.2055}}
+
+
+def _club_list(n=8):
+    """A club's matches: striker 9 scores in every other match, a defender
+    never; both play 90 minutes."""
+    out = []
+    for i in range(n):
+        day = f"2026-10-{i + 1:02d}"
+        g = 1 if i % 2 == 0 else 0
+        out.append({"kickoff": day + "T15:00:00Z", "day": day, "event_id": f"e{i}", "goals": [30] * g,
+                    "apps": {"9": (0, 90, g, "F"), "4": (0, 90, 0, "D")}})
+    return out
+
+
+def test_the_second_plan_lists_by_its_own_measured_forecast_and_reads_its_constants_from_the_result():
+    from experiments import scorers_v2_test as sv2
+    lst = _club_list()
+    lam_of = {(r["event_id"], "100"): 1.5 for r in lst}
+    tl = sv2.timelines({("E0", "100"): lst}, lam_of, {})
+    res = _v2_result()
+    got = sg.v2_side(lst, "2026-10-20", 1.4, tl, {}, {}, "100", res, {"9": "Striker", "4": "Back"})
+    assert [x["id"] for x in got] == ["9", "4"] and got[0]["name"] == "Striker" and got[0]["goals"] == 4
+    # the striker's chance, by hand: 4 goals over 8 x 1.5 expected club goals, each weighted by its age
+    w = [0.5 ** ((sv2._day_num("2026-10-20") - sv2._day_num(r["day"])) / 730) for r in lst]
+    G = sum(wi * (1 if i % 2 == 0 else 0) for i, wi in enumerate(w))
+    X = sum(wi * 1.5 for wi in w)
+    r = (G + 20 * 0.24) / (X + 20)
+    p = 1 - math.exp(-r * 1.4 * 1.0)
+    z = math.log(p / (1 - p))
+    assert got[0]["p"] == pytest.approx(1 / (1 + math.exp(-(-0.2 + 0.9 * z))), abs=1e-4)
+    # too few earlier matches, or no expected goals: no list
+    assert sg.v2_side(lst, "2026-10-03", 1.4, tl, {}, {}, "100", res, {}) is None
+    assert sg.v2_side(lst, "2026-10-20", float("nan"), tl, {}, {}, "100", res, {}) is None
+
+
+def test_the_second_plans_result_replaces_the_scorers_block_and_keeps_the_first_plans_record(tmp_path):
+    first = {"verdict": "FAIL", "rows": 251530, "log_loss": {"share": 0.2599, "raw": 0.2722, "position": 0.2584}}
+    (tmp_path / "sc.json").write_text(json.dumps(first))
+    (tmp_path / "sc2.json").write_text(json.dumps(_v2_result()))
+    out = sg.measured(first=tmp_path / "none.json", scorers=tmp_path / "sc.json", scorers_v2=tmp_path / "sc2.json")
+    s = out["scorers"]
+    assert s["plan"] == 2 and s["passed"] and s["method"] == {"kappa": 20, "half_life": 730, "penalties_apart": False}
+    assert s["seasons"] == "2023-24 to 2025-26" and s["first_plan"]["verdict"] == "FAIL"
+    assert s["first_plan"]["log_loss"]["position"] == 0.2584
+    # with no second result the first plan's block is as before
+    out = sg.measured(first=tmp_path / "none.json", scorers=tmp_path / "sc.json", scorers_v2=tmp_path / "none2.json")
+    assert out["scorers"]["verdict"] == "FAIL" and "plan" not in out["scorers"]
+
+
+def test_the_card_front_names_each_clubs_likeliest_scorer_and_the_panel_prints_the_second_plans_record():
+    m = {"home": {"code": "ARS", "name": "Arsenal"}, "away": {"code": "TOT", "name": "Tottenham"},
+         "scorers": {"home": [{"id": "1", "name": "Saka", "p": 0.3712, "goals": 9, "apps": 30}],
+                     "away": [{"id": "2", "name": "Son", "p": 0.301, "goals": 7, "apps": 28}]}}
+    block = sg._scorers_v2_block(_v2_result(), {"verdict": "FAIL"})
+    d = {"goals_measured": {"scorers": block}}
+    line = _render("scorersLine(m)", m, d)
+    assert "Likeliest to score: Saka (ARS) 37% · Son (TOT) 30%" in line and "if he plays" in line
+    panel = _render("goalsWhoPanel(m, d)", m, d)
+    for got in ("149,960 player-matches", "0.2527", "0.2593", "recalibrated", "0.2585", "took the field 84%",
+                "21% scored (said 21%)", "half-life 730 days", "2023-24 to 2025-26", "Saka", "9 in 30"):
+        assert got in panel, got
+    assert _render("scorersLine(m)", {"home": m["home"], "away": m["away"]}, d) == ""
