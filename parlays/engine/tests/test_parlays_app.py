@@ -122,7 +122,9 @@ def _helpers(calls):
     body = js[js.index("const $ = (id)"):js.index("const BOOT = {")]
     stub = ("const DESK = { esc: (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => "
             "({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c])),"
-            " icon: () => '', cardFold: (a, b, c) => a + b + c, sub: (a, b) => a + b };\n"
+            " icon: () => '', cardFold: (a, b, c) => a + b + c, sub: (a, b) => a + b,"
+            # the shared price formatter with decimal odds off, its default
+            " odds: (a) => (a == null ? '—' : a > 0 ? `+${Math.round(a)}` : `−${Math.abs(Math.round(a))}`) };\n"
             "const document = { getElementById: () => null };\n")
     tail = ("\nconst setShape = (d) => { SHAPE = shapeOf(d); return SHAPE; };\n"
             "console.log(JSON.stringify(" + calls + "));")
