@@ -1,0 +1,1129 @@
+{
+ "verdict": "PASS",
+ "rule": "CONFIRM n >= 20000 and the pooled bootstrap 95% upper end of mean d < 0; a group ships where its own upper end < 0, a league of it where the candidate beat its base rates in both periods",
+ "rows": 106188,
+ "log_loss": {
+  "candidate": 1.007817282307389,
+  "model": 1.016110259118711,
+  "base": 1.0742638209812718
+ },
+ "pooled": {
+  "n": 106188,
+  "weeks": 495,
+  "mean": -0.00829297681132195,
+  "se": 0.0003783436544171308,
+  "lo": -0.008962815683894858,
+  "hi": -0.007506083710759809,
+  "lo_se": -0.009034516753607967,
+  "hi_se": -0.007551436869035932
+ },
+ "by_group": {
+  "top five": {
+   "n": 17937,
+   "weeks": 378,
+   "mean": -0.005359032600637575,
+   "se": 0.0008541850203308476,
+   "lo": -0.0070229170874383205,
+   "hi": -0.003656693994221578,
+   "lo_se": -0.007033204489825305,
+   "hi_se": -0.0036848607114498455
+  },
+  "other European": {
+   "n": 58702,
+   "weeks": 454,
+   "mean": -0.008267496878754966,
+   "se": 0.0004969357482814728,
+   "lo": -0.009226187082144365,
+   "hi": -0.007285538165198843,
+   "lo_se": -0.009241473055699714,
+   "hi_se": -0.007293520701810217
+  },
+  "extra": {
+   "n": 29549,
+   "weeks": 369,
+   "mean": -0.010124574506966223,
+   "se": 0.0007853441249971744,
+   "lo": -0.011688427627601779,
+   "hi": -0.008550375372965862,
+   "lo_se": -0.011663820719572185,
+   "hi_se": -0.008585328294360262
+  }
+ },
+ "by_league": {
+  "E0": {
+   "group": "top five",
+   "dev": {
+    "n": 3592,
+    "candidate": 0.9689550290741998,
+    "model": 0.971003093437802,
+    "base": 1.0671422692882413,
+    "d": -0.0020480643636021645
+   },
+   "confirm": {
+    "n": 3800,
+    "candidate": 0.9553825717307937,
+    "model": 0.9609203367842867,
+    "base": 1.0663460329492866,
+    "d": -0.005537765053493016
+   },
+   "beats_base_both": true
+  },
+  "SP1": {
+   "group": "top five",
+   "dev": {
+    "n": 3641,
+    "candidate": 0.9535713748850146,
+    "model": 0.9568738164819423,
+    "base": 1.0481877796745485,
+    "d": -0.0033024415969276077
+   },
+   "confirm": {
+    "n": 3800,
+    "candidate": 0.9723893070680195,
+    "model": 0.9761814972633477,
+    "base": 1.0675993428264152,
+    "d": -0.003792190195328171
+   },
+   "beats_base_both": true
+  },
+  "I1": {
+   "group": "top five",
+   "dev": {
+    "n": 3621,
+    "candidate": 0.9824508214557668,
+    "model": 0.9869367255149949,
+    "base": 1.0619339619129484,
+    "d": -0.004485904059228107
+   },
+   "confirm": {
+    "n": 3800,
+    "candidate": 0.9513542300709092,
+    "model": 0.958655220789854,
+    "base": 1.08377585366923,
+    "d": -0.007300990718944744
+   },
+   "beats_base_both": true
+  },
+  "D1": {
+   "group": "top five",
+   "dev": {
+    "n": 2907,
+    "candidate": 1.0002745630389522,
+    "model": 1.0026933120357104,
+    "base": 1.0664719727642926,
+    "d": -0.002418748996758202
+   },
+   "confirm": {
+    "n": 3060,
+    "candidate": 0.9868889251281411,
+    "model": 0.9915127315453527,
+    "base": 1.0701720746151404,
+    "d": -0.004623806417211607
+   },
+   "beats_base_both": true
+  },
+  "F1": {
+   "group": "top five",
+   "dev": {
+    "n": 3611,
+    "candidate": 1.020267334333118,
+    "model": 1.0223974189378442,
+    "base": 1.0718526243928754,
+    "d": -0.002130084604726301
+   },
+   "confirm": {
+    "n": 3477,
+    "candidate": 0.9888882771699337,
+    "model": 0.9942890610190731,
+    "base": 1.0755772516234428,
+    "d": -0.0054007838491394455
+   },
+   "beats_base_both": true
+  },
+  "E1": {
+   "group": "other European",
+   "dev": {
+    "n": 5208,
+    "candidate": 1.0516852983779483,
+    "model": 1.0549586026867788,
+    "base": 1.0789000670479385,
+    "d": -0.003273304308830438
+   },
+   "confirm": {
+    "n": 5520,
+    "candidate": 1.0371406712116056,
+    "model": 1.0438676600143408,
+    "base": 1.0759474180955657,
+    "d": -0.0067269888027352565
+   },
+   "beats_base_both": true
+  },
+  "SP2": {
+   "group": "other European",
+   "dev": {
+    "n": 4422,
+    "candidate": 1.042534419599594,
+    "model": 1.0483631270505689,
+    "base": 1.065800042456392,
+    "d": -0.005828707450974857
+   },
+   "confirm": {
+    "n": 4620,
+    "candidate": 1.0397406715793562,
+    "model": 1.0462586890215404,
+    "base": 1.0678485559082869,
+    "d": -0.006518017442184165
+   },
+   "beats_base_both": true
+  },
+  "I2": {
+   "group": "other European",
+   "dev": {
+    "n": 4424,
+    "candidate": 1.0461182388166284,
+    "model": 1.0518516607602604,
+    "base": 1.0729277001074684,
+    "d": -0.005733421943632022
+   },
+   "confirm": {
+    "n": 3926,
+    "candidate": 1.0484647466575445,
+    "model": 1.059201127231867,
+    "base": 1.0814841226078271,
+    "d": -0.01073638057432258
+   },
+   "beats_base_both": true
+  },
+  "D2": {
+   "group": "other European",
+   "dev": {
+    "n": 2907,
+    "candidate": 1.0378411357438775,
+    "model": 1.045692543496922,
+    "base": 1.0716748777602898,
+    "d": -0.007851407753044493
+   },
+   "confirm": {
+    "n": 3060,
+    "candidate": 1.0513703986949596,
+    "model": 1.0549386235243896,
+    "base": 1.0775504092645893,
+    "d": -0.003568224829429978
+   },
+   "beats_base_both": true
+  },
+  "F2": {
+   "group": "other European",
+   "dev": {
+    "n": 3600,
+    "candidate": 1.0477597932945242,
+    "model": 1.0563521533559879,
+    "base": 1.0636039650874192,
+    "d": -0.008592360061463689
+   },
+   "confirm": {
+    "n": 3550,
+    "candidate": 1.0508968143167432,
+    "model": 1.0552423905557262,
+    "base": 1.0887639145964585,
+    "d": -0.004345576238983018
+   },
+   "beats_base_both": true
+  },
+  "E2": {
+   "group": "other European",
+   "dev": {
+    "n": 5223,
+    "candidate": 1.0425405905431013,
+    "model": 1.0489161764871555,
+    "base": 1.0760820243965292,
+    "d": -0.006375585944054185
+   },
+   "confirm": {
+    "n": 5368,
+    "candidate": 1.0278497446835604,
+    "model": 1.039716967598686,
+    "base": 1.0745191963508787,
+    "d": -0.011867222915125542
+   },
+   "beats_base_both": true
+  },
+  "E3": {
+   "group": "other European",
+   "dev": {
+    "n": 5223,
+    "candidate": 1.0610822663115955,
+    "model": 1.062534747446126,
+    "base": 1.0843794502695834,
+    "d": -0.0014524811345304478
+   },
+   "confirm": {
+    "n": 5408,
+    "candidate": 1.0526324341371411,
+    "model": 1.0585668609753516,
+    "base": 1.079998380740137,
+    "d": -0.005934426838210438
+   },
+   "beats_base_both": true
+  },
+  "EC": {
+   "group": "other European",
+   "dev": {
+    "n": 5190,
+    "candidate": 1.0255306265933604,
+    "model": 1.0309248983067754,
+    "base": 1.072335661783498,
+    "d": -0.005394271713415
+   },
+   "confirm": {
+    "n": 5298,
+    "candidate": 1.027455426655968,
+    "model": 1.0332220920286987,
+    "base": 1.0771886125022776,
+    "d": -0.00576666537273085
+   },
+   "beats_base_both": true
+  },
+  "SC0": {
+   "group": "other European",
+   "dev": {
+    "n": 2148,
+    "candidate": 0.9868067977674952,
+    "model": 0.9935392854704914,
+    "base": 1.073545862308368,
+    "d": -0.0067324877029961705
+   },
+   "confirm": {
+    "n": 2231,
+    "candidate": 0.9410486408242352,
+    "model": 0.9517077577849646,
+    "base": 1.0690151472174552,
+    "d": -0.010659116960729409
+   },
+   "beats_base_both": true
+  },
+  "SC1": {
+   "group": "other European",
+   "dev": {
+    "n": 1701,
+    "candidate": 1.0228791711839371,
+    "model": 1.0231393726897637,
+    "base": 1.078574684703874,
+    "d": -0.0002602015058266183
+   },
+   "confirm": {
+    "n": 1712,
+    "candidate": 1.0472065767710268,
+    "model": 1.0517320540203963,
+    "base": 1.0885401711408746,
+    "d": -0.0045254772493694695
+   },
+   "beats_base_both": true
+  },
+  "SC2": {
+   "group": "other European",
+   "dev": {
+    "n": 1705,
+    "candidate": 1.0096843899650685,
+    "model": 1.0148726333178828,
+    "base": 1.0610623048759096,
+    "d": -0.005188243352814315
+   },
+   "confirm": {
+    "n": 1689,
+    "candidate": 1.0121127511474464,
+    "model": 1.0176389580064025,
+    "base": 1.0719751771740105,
+    "d": -0.005526206858956106
+   },
+   "beats_base_both": true
+  },
+  "SC3": {
+   "group": "other European",
+   "dev": {
+    "n": 1705,
+    "candidate": 1.0296905080401393,
+    "model": 1.0312346888635346,
+    "base": 1.0584070515219608,
+    "d": -0.001544180823395358
+   },
+   "confirm": {
+    "n": 1687,
+    "candidate": 1.0278354113918517,
+    "model": 1.0409612069238803,
+    "base": 1.0757506910504127,
+    "d": -0.013125795532028528
+   },
+   "beats_base_both": true
+  },
+  "N1": {
+   "group": "other European",
+   "dev": {
+    "n": 2881,
+    "candidate": 0.9549632519877171,
+    "model": 0.9612147307543438,
+    "base": 1.0540125328092702,
+    "d": -0.0062514787666266836
+   },
+   "confirm": {
+    "n": 2986,
+    "candidate": 0.9391226053605913,
+    "model": 0.9439946387870282,
+    "base": 1.063763772713074,
+    "d": -0.004872033426436828
+   },
+   "beats_base_both": true
+  },
+  "B1": {
+   "group": "other European",
+   "dev": {
+    "n": 2415,
+    "candidate": 0.9838733679116886,
+    "model": 0.9902249333478806,
+    "base": 1.0574370335357395,
+    "d": -0.006351565436192086
+   },
+   "confirm": {
+    "n": 2805,
+    "candidate": 0.989872268189142,
+    "model": 1.0037111300233659,
+    "base": 1.0731542889257186,
+    "d": -0.013838861834223892
+   },
+   "beats_base_both": true
+  },
+  "P1": {
+   "group": "other European",
+   "dev": {
+    "n": 2420,
+    "candidate": 0.947239297907723,
+    "model": 0.9554791961598733,
+    "base": 1.0745464852457103,
+    "d": -0.008239898252150324
+   },
+   "confirm": {
+    "n": 3060,
+    "candidate": 0.9216919149410006,
+    "model": 0.9348542679290697,
+    "base": 1.0695057520456877,
+    "d": -0.013162352988069115
+   },
+   "beats_base_both": true
+  },
+  "T1": {
+   "group": "other European",
+   "dev": {
+    "n": 2873,
+    "candidate": 1.0006643288325883,
+    "model": 1.007994832966632,
+    "base": 1.063260982506667,
+    "d": -0.0073305041340436805
+   },
+   "confirm": {
+    "n": 3394,
+    "candidate": 0.9839398707977484,
+    "model": 0.9927334111574748,
+    "base": 1.0670447016436322,
+    "d": -0.00879354035972646
+   },
+   "beats_base_both": true
+  },
+  "G1": {
+   "group": "other European",
+   "dev": {
+    "n": 2411,
+    "candidate": 0.9350672374365907,
+    "model": 0.9454391935933555,
+    "base": 1.046155340449482,
+    "d": -0.010371956156764783
+   },
+   "confirm": {
+    "n": 2388,
+    "candidate": 0.9376246886521619,
+    "model": 0.9530075614867204,
+    "base": 1.0812381318088644,
+    "d": -0.015382872834558525
+   },
+   "beats_base_both": true
+  },
+  "ARG": {
+   "group": "extra",
+   "dev": {
+    "n": 2435,
+    "candidate": 1.0322146038424298,
+    "model": 1.0438487936716674,
+    "base": 1.0732326694826664,
+    "d": -0.011634189829237584
+   },
+   "confirm": {
+    "n": 3165,
+    "candidate": 1.0613812358658667,
+    "model": 1.0683971735868265,
+    "base": 1.0806924447303763,
+    "d": -0.007015937720959764
+   },
+   "beats_base_both": true
+  },
+  "AUT": {
+   "group": "extra",
+   "dev": {
+    "n": 1097,
+    "candidate": 1.0029073783030238,
+    "model": 1.0129367082146794,
+    "base": 1.062649642622125,
+    "d": -0.010029329911655616
+   },
+   "confirm": {
+    "n": 1361,
+    "candidate": 1.0188270512266229,
+    "model": 1.0199807889207932,
+    "base": 1.0919039071023582,
+    "d": -0.0011537376941703759
+   },
+   "beats_base_both": true
+  },
+  "BRA": {
+   "group": "extra",
+   "dev": {
+    "n": 2279,
+    "candidate": 1.0011044464352754,
+    "model": 1.0121367427559709,
+    "base": 1.0361075971391065,
+    "d": -0.011032296320695467
+   },
+   "confirm": {
+    "n": 2660,
+    "candidate": 1.01170005302517,
+    "model": 1.0191576277179941,
+    "base": 1.0610132342164684,
+    "d": -0.007457574692824043
+   },
+   "beats_base_both": true
+  },
+  "CHN": {
+   "group": "extra",
+   "dev": {
+    "n": 960,
+    "candidate": 0.9904615066952821,
+    "model": 1.0025095520220952,
+    "base": 1.0608276633852358,
+    "d": -0.01204804532681314
+   },
+   "confirm": {
+    "n": 1608,
+    "candidate": 0.9284695787094698,
+    "model": 0.9538816549525898,
+    "base": 1.068464647104058,
+    "d": -0.02541207624312003
+   },
+   "beats_base_both": true
+  },
+  "DNK": {
+   "group": "extra",
+   "dev": {
+    "n": 1355,
+    "candidate": 1.0133287480054898,
+    "model": 1.0247243843800105,
+    "base": 1.075586341959221,
+    "d": -0.011395636374520679
+   },
+   "confirm": {
+    "n": 1399,
+    "candidate": 1.0193737356796788,
+    "model": 1.029911605974649,
+    "base": 1.0780256375289043,
+    "d": -0.010537870294970109
+   },
+   "beats_base_both": true
+  },
+  "FIN": {
+   "group": "extra",
+   "dev": {
+    "n": 1196,
+    "candidate": 1.0225453376185056,
+    "model": 1.0330588773030869,
+    "base": 1.0780824074998172,
+    "d": -0.010513539684581241
+   },
+   "confirm": {
+    "n": 1150,
+    "candidate": 0.990942476931388,
+    "model": 1.0102997393655124,
+    "base": 1.0786960810298691,
+    "d": -0.01935726243412439
+   },
+   "beats_base_both": true
+  },
+  "IRL": {
+   "group": "extra",
+   "dev": {
+    "n": 1191,
+    "candidate": 0.9511173516907104,
+    "model": 0.9605613313099478,
+    "base": 1.0654144119919209,
+    "d": -0.009443979619237375
+   },
+   "confirm": {
+    "n": 1189,
+    "candidate": 0.989915642256632,
+    "model": 1.002546809332005,
+    "base": 1.077426401884555,
+    "d": -0.012631167075372929
+   },
+   "beats_base_both": true
+  },
+  "JPN": {
+   "group": "extra",
+   "dev": {
+    "n": 1845,
+    "candidate": 1.035954808269198,
+    "model": 1.039379757200893,
+    "base": 1.0747287685827998,
+    "d": -0.003424948931694871
+   },
+   "confirm": {
+    "n": 2372,
+    "candidate": 1.0395790423130578,
+    "model": 1.047600594895091,
+    "base": 1.0827930643742683,
+    "d": -0.008021552582033298
+   },
+   "beats_base_both": true
+  },
+  "MEX": {
+   "group": "extra",
+   "dev": {
+    "n": 2004,
+    "candidate": 1.0457034455586272,
+    "model": 1.0492945909829352,
+    "base": 1.073792955036147,
+    "d": -0.003591145424308051
+   },
+   "confirm": {
+    "n": 2317,
+    "candidate": 1.0145040224871218,
+    "model": 1.0223159908972979,
+    "base": 1.0682928323627476,
+    "d": -0.007811968410176062
+   },
+   "beats_base_both": true
+  },
+  "NOR": {
+   "group": "extra",
+   "dev": {
+    "n": 1451,
+    "candidate": 1.0058327890469332,
+    "model": 1.0114768259808586,
+    "base": 1.0551228381743016,
+    "d": -0.005644036933925456
+   },
+   "confirm": {
+    "n": 1689,
+    "candidate": 0.9831470398132701,
+    "model": 0.9939487471517384,
+    "base": 1.0603631973503345,
+    "d": -0.010801707338468303
+   },
+   "beats_base_both": true
+  },
+  "POL": {
+   "group": "extra",
+   "dev": {
+    "n": 1776,
+    "candidate": 1.0506550184361518,
+    "model": 1.0581960712769518,
+    "base": 1.0757502514277437,
+    "d": -0.007541052840799978
+   },
+   "confirm": {
+    "n": 2066,
+    "candidate": 1.0426558424436918,
+    "model": 1.0498013437123803,
+    "base": 1.0732886303346563,
+    "d": -0.007145501268688514
+   },
+   "beats_base_both": true
+  },
+  "ROU": {
+   "group": "extra",
+   "dev": {
+    "n": 1694,
+    "candidate": 1.0134479639144598,
+    "model": 1.0281688982583945,
+    "base": 1.0820979905873878,
+    "d": -0.014720934343934733
+   },
+   "confirm": {
+    "n": 2181,
+    "candidate": 1.0108024902360189,
+    "model": 1.0278540123197457,
+    "base": 1.0795821720735264,
+    "d": -0.017051522083726844
+   },
+   "beats_base_both": true
+  },
+  "SWE": {
+   "group": "extra",
+   "dev": {
+    "n": 1452,
+    "candidate": 0.9883658340040818,
+    "model": 1.0037334977747063,
+    "base": 1.07210578680066,
+    "d": -0.015367663770624485
+   },
+   "confirm": {
+    "n": 1690,
+    "candidate": 0.996803566204415,
+    "model": 1.0080532521034034,
+    "base": 1.0720747291241282,
+    "d": -0.011249685898988337
+   },
+   "beats_base_both": true
+  },
+  "SWZ": {
+   "group": "extra",
+   "dev": {
+    "n": 1082,
+    "candidate": 1.001932247666758,
+    "model": 1.012488448822855,
+    "base": 1.0735458711612558,
+    "d": -0.0105562011560969
+   },
+   "confirm": {
+    "n": 1413,
+    "candidate": 1.0351568376850055,
+    "model": 1.0460320895813178,
+    "base": 1.0769619254915714,
+    "d": -0.010875251896312221
+   },
+   "beats_base_both": true
+  },
+  "USA": {
+   "group": "extra",
+   "dev": {
+    "n": 2189,
+    "candidate": 1.0032917798239291,
+    "model": 1.0109024072188253,
+    "base": 1.0228059335671673,
+    "d": -0.007610627394896152
+   },
+   "confirm": {
+    "n": 3289,
+    "candidate": 1.0342645348517852,
+    "model": 1.0406408201455633,
+    "base": 1.0586927014526704,
+    "d": -0.0063762852937780945
+   },
+   "beats_base_both": true
+  }
+ },
+ "ships": {
+  "E0": true,
+  "SP1": true,
+  "I1": true,
+  "D1": true,
+  "F1": true,
+  "E1": true,
+  "SP2": true,
+  "I2": true,
+  "D2": true,
+  "F2": true,
+  "E2": true,
+  "E3": true,
+  "EC": true,
+  "SC0": true,
+  "SC1": true,
+  "SC2": true,
+  "SC3": true,
+  "N1": true,
+  "B1": true,
+  "P1": true,
+  "T1": true,
+  "G1": true,
+  "ARG": true,
+  "AUT": true,
+  "BRA": true,
+  "CHN": true,
+  "DNK": true,
+  "FIN": true,
+  "IRL": true,
+  "JPN": true,
+  "MEX": true,
+  "NOR": true,
+  "POL": true,
+  "ROU": true,
+  "SWE": true,
+  "SWZ": true,
+  "USA": true
+ },
+ "market_rows": {
+  "rows": 106099,
+  "market": 1.0025375189108217,
+  "candidate": 1.00801610759439,
+  "model": 1.0163196112889776
+ },
+ "top_outcome_happened": {
+  "candidate": 0.49940671262289527,
+  "model": 0.4920895016386032,
+  "base": 0.4359626323125024
+ },
+ "calibration": {
+  "home": [
+   {
+    "tenth": 0,
+    "rows": 1044,
+    "mean_p": 0.07861242394678823,
+    "observed": 0.06704980842911877
+   },
+   {
+    "tenth": 1,
+    "rows": 5252,
+    "mean_p": 0.15865911880808797,
+    "observed": 0.1568926123381569
+   },
+   {
+    "tenth": 2,
+    "rows": 13220,
+    "mean_p": 0.25708927731119685,
+    "observed": 0.2596822995461422
+   },
+   {
+    "tenth": 3,
+    "rows": 24330,
+    "mean_p": 0.3531277413983847,
+    "observed": 0.3504726674886971
+   },
+   {
+    "tenth": 4,
+    "rows": 27664,
+    "mean_p": 0.44867461054833674,
+    "observed": 0.44129554655870445
+   },
+   {
+    "tenth": 5,
+    "rows": 18841,
+    "mean_p": 0.5450144292761627,
+    "observed": 0.5414786900907596
+   },
+   {
+    "tenth": 6,
+    "rows": 9338,
+    "mean_p": 0.64363953934547,
+    "observed": 0.6347183551081602
+   },
+   {
+    "tenth": 7,
+    "rows": 4341,
+    "mean_p": 0.7439076122348215,
+    "observed": 0.7502879520847731
+   },
+   {
+    "tenth": 8,
+    "rows": 1956,
+    "mean_p": 0.8418272220466467,
+    "observed": 0.848159509202454
+   },
+   {
+    "tenth": 9,
+    "rows": 202,
+    "mean_p": 0.918599728311143,
+    "observed": 0.9257425742574258
+   }
+  ],
+  "draw": [
+   {
+    "tenth": 0,
+    "rows": 1056,
+    "mean_p": 0.07963400596640187,
+    "observed": 0.08901515151515152
+   },
+   {
+    "tenth": 1,
+    "rows": 10269,
+    "mean_p": 0.16392085766269213,
+    "observed": 0.16827344434706398
+   },
+   {
+    "tenth": 2,
+    "rows": 81757,
+    "mean_p": 0.26295526451837437,
+    "observed": 0.26772019521264234
+   },
+   {
+    "tenth": 3,
+    "rows": 13106,
+    "mean_p": 0.3124596444564065,
+    "observed": 0.319853502212727
+   }
+  ],
+  "away": [
+   {
+    "tenth": 0,
+    "rows": 4687,
+    "mean_p": 0.07009312371618147,
+    "observed": 0.05995306165991039
+   },
+   {
+    "tenth": 1,
+    "rows": 19719,
+    "mean_p": 0.15864351767604096,
+    "observed": 0.15700593336376084
+   },
+   {
+    "tenth": 2,
+    "rows": 34157,
+    "mean_p": 0.2505896678992178,
+    "observed": 0.24592323681822173
+   },
+   {
+    "tenth": 3,
+    "rows": 25639,
+    "mean_p": 0.34512662386114035,
+    "observed": 0.34548929365419867
+   },
+   {
+    "tenth": 4,
+    "rows": 12293,
+    "mean_p": 0.44321219704491044,
+    "observed": 0.4465956235255837
+   },
+   {
+    "tenth": 5,
+    "rows": 5578,
+    "mean_p": 0.5432274232967087,
+    "observed": 0.542309071351739
+   },
+   {
+    "tenth": 6,
+    "rows": 2605,
+    "mean_p": 0.6435618058420528,
+    "observed": 0.6483685220729367
+   },
+   {
+    "tenth": 7,
+    "rows": 1217,
+    "mean_p": 0.7426890416469326,
+    "observed": 0.7428101889893179
+   },
+   {
+    "tenth": 8,
+    "rows": 284,
+    "mean_p": 0.834045366088927,
+    "observed": 0.8591549295774648
+   }
+  ]
+ },
+ "registry": [
+  {
+   "arm": "price ratings minus model alone",
+   "kind": "soccer 1X2 log loss",
+   "n": 106188,
+   "effect": -0.00829297681132195,
+   "lo": -0.008962815683894858,
+   "hi": -0.007506083710759809,
+   "alpha": 0.05,
+   "se": 0.0003783436544171308,
+   "better": "lower"
+  }
+ ],
+ "chosen": {
+  "k": 0.35,
+  "shrink": 0.2,
+  "blend": true,
+  "rest": false,
+  "log_loss": 1.0133579369776777
+ },
+ "dev_table": [
+  {
+   "k": 0.15,
+   "shrink": 0.0,
+   "blend": false,
+   "rest": false,
+   "log_loss": 1.0146242838541863
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.0,
+   "blend": false,
+   "rest": true,
+   "log_loss": 1.0146406998752069
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.0,
+   "blend": true,
+   "rest": false,
+   "log_loss": 1.014244453391145
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.0,
+   "blend": true,
+   "rest": true,
+   "log_loss": 1.014260062536255
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.2,
+   "blend": false,
+   "rest": false,
+   "log_loss": 1.0144167403461197
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.2,
+   "blend": false,
+   "rest": true,
+   "log_loss": 1.0144324103068476
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.2,
+   "blend": true,
+   "rest": false,
+   "log_loss": 1.01411016609178
+  },
+  {
+   "k": 0.15,
+   "shrink": 0.2,
+   "blend": true,
+   "rest": true,
+   "log_loss": 1.0141256542837487
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.0,
+   "blend": false,
+   "rest": false,
+   "log_loss": 1.013905010957689
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.0,
+   "blend": false,
+   "rest": true,
+   "log_loss": 1.0139214682828228
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.0,
+   "blend": true,
+   "rest": false,
+   "log_loss": 1.013601051116639
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.0,
+   "blend": true,
+   "rest": true,
+   "log_loss": 1.0136179706497832
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.2,
+   "blend": false,
+   "rest": false,
+   "log_loss": 1.013675688550849
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.2,
+   "blend": false,
+   "rest": true,
+   "log_loss": 1.013691785681485
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.2,
+   "blend": true,
+   "rest": false,
+   "log_loss": 1.0134427509846966
+  },
+  {
+   "k": 0.25,
+   "shrink": 0.2,
+   "blend": true,
+   "rest": true,
+   "log_loss": 1.013458009029475
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.0,
+   "blend": false,
+   "rest": false,
+   "log_loss": 1.0139825535869649
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.0,
+   "blend": false,
+   "rest": true,
+   "log_loss": 1.013999805666585
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.0,
+   "blend": true,
+   "rest": false,
+   "log_loss": 1.013561208934877
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.0,
+   "blend": true,
+   "rest": true,
+   "log_loss": 1.0135778241242743
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.2,
+   "blend": false,
+   "rest": false,
+   "log_loss": 1.0136793638809132
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.2,
+   "blend": false,
+   "rest": true,
+   "log_loss": 1.0136961086848244
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.2,
+   "blend": true,
+   "rest": false,
+   "log_loss": 1.0133579369776777
+  },
+  {
+   "k": 0.35,
+   "shrink": 0.2,
+   "blend": true,
+   "rest": true,
+   "log_loss": 1.0133744197797552
+  }
+ ],
+ "dev": {
+  "rows": 97834,
+  "model_alone": 1.0194156141657031
+ },
+ "thetas_latest": {
+  "2027-01-01": [
+   0.8955745617341271,
+   0.20216321032756607,
+   -0.07180525712238577,
+   1.114395439966851
+  ],
+  "2027-07-01": [
+   0.8955706037034172,
+   0.20215859987418622,
+   -0.07180299539053905,
+   1.114397266750276
+  ]
+ },
+ "generated": "2026-12-24T17:32:47Z",
+ "seconds": 499.6,
+ "plan_sha256": "5de2acba28fe91712b9fec12c24b717fd5d089b604b57f1c3f6f409351745b45",
+ "plan_registered_at": "2026-12-24T17:24:19Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-24, before any chance of this\ncandidate was scored against a result.\n\n  The question. A match with no price posted yet is picked by the model\n  alone (the shots-based ratings, soccer_model.predict as the predict run\n  calls it). Live, those picks are the app's weakest: the European\n  divisions' \"model\" cell of the Record tab read 1.055 log loss on 315\n  settled picks on 2026-12-24, against 0.93-0.99 for the picks read off a\n  price. Is a forecast from the market's prices of each club's EARLIER\n  matches better than the model alone, on every league whose unpriced\n  matches get the model alone's pick (soccer_leagues.model_alone(): all 37\n  in the app)?\n\n  The candidate (soccer_price_ratings, its notes; constants fixed there and\n  never tuned on results: KH, KC, K_CAP, H0, REST_CAP, NEWCOMER_AFTER,\n  MIN_OFFSETS, DEFAULT_OFFSET, REFIT_MONTHS): one rating per club and\n  league moved after each priced match toward the strength gap its price\n  implied, and an ordered logit refitted every 1 January and 1 July on\n  every earlier match (every league pooled; a league's first season on\n  file only warms up).\n\n  The choice, on DEV only (each league's own: 2006-2015 for the European\n  divisions, 2013-2018 for the extra leagues; soccer_backtest.periods_for).\n  Every combination of\n    k        0.15, 0.25, 0.35       (how far one price moves a rating)\n    shrink   0.0, 0.2               (pull toward the league's mean each season)\n    blend    no, yes                (the model alone's own gap as a second input)\n    rest     no, yes                (the two clubs' rest-day gap as an input)\n  - 24 - is scored on the DEV rows of every judged league pooled (mean\n  three-way log loss); the lowest is chosen (ties: the first in that order).\n\n  The rows. Every match of a judged league in one of its periods with a\n  result (H D A), a model-alone chance, a base rate (soccer_scores.baseline,\n  as the league measurement reads it) and a candidate chance - the same rows\n  for every arm. A match's own price is never read for its own chance.\n\n  The measure, on CONFIRM (each league's own: 2016-2025, 2019-2025), with\n  the choice frozen. Per row the three-way log loss; d = candidate's less\n  the model alone's. Mean d, its standard error clustered by ISO week, and a\n  95% interval from a cluster bootstrap over the weeks (2,000 resamples,\n  seed 20261223; goals_data.bootstrap) - pooled, and for each group: the\n  top five (soccer_data.TOP), the other European divisions, the extra\n  leagues (soccer_data.EXTRA).\n\n  The rule. PASS when CONFIRM has at least 20,000 rows AND the pooled\n  interval's upper end is below 0. Then the candidate replaces the model\n  alone for a group's unpriced matches only where that group's own upper\n  end is also below 0, and in such a group only in a league where the\n  candidate beat the league's base rates in BOTH its periods (the rule the\n  model alone ships by today, soccer_leagues.rule_model_alone). Anything\n  else: nothing ships but the record, in the README. Reported beside it,\n  deciding nothing: the DEV table of all 24; per league n, mean d, both log\n  losses and the base rate's; how often each arm's top outcome happened;\n  on the CONFIRM rows that were priced, the market's own log loss beside\n  both (how far from the price each still is); the candidate's calibration\n  per outcome in tenths.\n\n  One look. main() refuses to run if the result file exists, and checks\n  the plan's hash and soccer_price_ratings.py's against the registration.\n  --dry-run scores no result.\n\n  If it passes, the app's \"No price yet\" cards in the shipped leagues read\n  the candidate, labelled as read off the clubs' recent prices, with this\n  test's numbers on the Method tab; the model alone stays beside every pick\n  as it is.\n\n  Smallest detectable effect: about 0.0012 nats a match, pooled\n  (two-sided 95%, 80% power: scripts/power_check.mde of the standard error\n  predicted from the chances alone - the market's no-vig price taken as the\n  truth where posted, else the mean of the two arms - clustered by ISO\n  week, on --dry-run's stand-in: DEV's 97,834 rows with k 0.25, shrink 0.0,\n  no blend, no rest, 0.00046; scaled to CONFIRM's 106,188 rows with a\n  result: 0.00044). A group's own is larger (fewer rows): the top five's\n  about 0.003. No forecast for unpriced matches has been measured against\n  the model alone here before.\n\n"
+}

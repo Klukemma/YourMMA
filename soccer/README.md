@@ -400,6 +400,48 @@ What the card shows:
   `matches.json` `goals_measured.first_goal`, read from the result file, never typed in the app;
 - a locked card shows none, because the logged pick never carried it.
 
+### The likeliest scorers, second plan: shown
+
+The pre-registered `engine/experiments/scorers_v2_test.py` (registered 2026-12-24, plan hash in
+`scorers_v2_test_plan.sha256`, run once) **passed**. Its forecast for a player, "if he plays":
+
+- **his scoring rate**: his goals over his club's *expected* goals while he was on the pitch, over his
+  whole history on file at every top-five club since 2019-20, recent matches counting most;
+- **pulled toward his position's rate** by a fixed strength, so a short good run does not make a star;
+- times **his club's expected goals in this match** (the card's own score matrix) and **his usual
+  minutes** (his last 10 appearances);
+- recalibrated once on the development seasons.
+
+The strength of the pull (kappa), how fast old goals fade (the half-life), and whether penalty duty
+counts apart were chosen on 2021-22 and 2022-23 only (40 combinations). The choice: kappa 20, a
+half-life of 730 days, penalties not apart. Judged once on 2023-24 to 2025-26, 149,960 player-matches
+(113 weeks):
+
+| forecast | log loss | candidate's difference (95% interval) |
+|---|---|---|
+| **the second plan** | **0.2527** | |
+| every player of his position the same share (the forecast that beat the first plan) | 0.2593 | -0.0067 (-0.0073 to -0.0060) |
+| the same, recalibrated on 2021-23 | 0.2585 | -0.0058 (-0.0064 to -0.0052) |
+| the first plan's share, on the same rows | 0.2609 | |
+
+It beat both in every league and every season. Calibrated: players given under 5% scored 2.8% of the
+time (said 2.5%), those given 20-30% scored 24.4% (said 24.0%), those given 40-50% scored 47.8% (said
+43.9%). The three it lists per club took the field 84% of the time, and 21.5% of those scored (said
+20.5%).
+
+**What the card shows** (top five only; `soccer_goals.v2_attach`, the experiment's own functions):
+
+- an open card's front: **Likeliest to score:** each club's top name and chance, "if he plays";
+- the opened card: each club's three likeliest with their chances and goals in the club's recent
+  matches on file, the method, and the record above, read from `goals_measured.scorers` (the result
+  file), never typed in the app;
+- the first plan's failed record is kept inside it (`goals_measured.scorers.first_plan`).
+
+**Caveats.** Whether a player will play - injury, suspension, rotation - is not measured: an injured
+or dropped player can be listed, and the card says so. A transfer from outside the top five starts at
+his position's rate. The current season's line-ups on file depend on ESPN's summaries reaching the
+data (the goals sync, and each predict run's refresh of the newest finals).
+
 ### The likeliest scorers: tried and not shipped
 
 The plan (`soccer_goals.likeliest`, "if he plays"): for each club, the players who took the field in
@@ -445,6 +487,42 @@ close is scored down by it. So it may only ever be a second criterion beside res
 one, and no pick changed. Pinnacle's close went stale in July 2025: a later use needs the average or
 the Betfair Exchange close (stored since 2026-12-23), checked again first.
 
+## No price yet: read off the clubs' recent prices (shown)
+
+Before football-data.co.uk posts a match with its prices, its pick used to be the model alone's
+(shots and results ratings). Those picks were the app's weakest. A second forecast was pre-registered
+(`experiments/price_ratings_test.py`, plan registered 2026-12-24T17:24:19Z, run once): each club
+carries a rating that every priced match it plays moves toward the strength gap the market's price
+implied (`soccer_price_ratings.py`, measured and never edited since), shrunk part of the way to the
+league's average at each new season, with newcomers' starting step measured online. The two clubs'
+ratings, with the model alone's own gap as a second input, go through an ordered logit refitted every
+1 January and 1 July on earlier matches only. Chosen on DEV (each league's earlier seasons), judged on
+CONFIRM (its later seasons), every match of every league, priced or not, scored as if unpriced.
+
+| CONFIRM, 106,188 matches | Log loss |
+| --- | --- |
+| Read off recent prices (shown) | 1.0078 |
+| The model alone (before) | 1.0161 |
+| Each league's earlier rates | 1.0743 |
+| The market itself, on the 106,099 priced | 1.0025 |
+
+Difference to the model alone: -0.0083 (bootstrap 95% -0.0090 to -0.0075, by week). Better in each
+group: top five -0.0054, other European -0.0083, extra leagues -0.0101, and it beat its base rates in
+both periods in all 37 leagues, so it ships in all 37. The likeliest outcome happened 49.9% of the time
+against the model alone's 49.2%.
+
+- **Rest days were tried and added nothing** (DEV 1.01337 with, 1.01336 without), so they are not used.
+- **The market is still better.** A posted price beats it (1.0025 against 1.0078 on the same matches):
+  once a price lands, the pick becomes the market's, as before.
+- **Its band has no hit rate yet.** The bands' rates were measured on the market's picks and the model
+  alone's; these picks were not measured that way, so the band shows without a rate and says so.
+- **The live record** grades these picks as their own row ("Recent prices (no price yet)"), beside
+  each league's CONFIRM log loss from the result file.
+- **A club with no rating yet** (no priced match on file) keeps the model alone's pick, labelled.
+- Every number the app shows for it is read from `experiments/price_ratings_test.json`
+  (matches.json and performance.json "unpriced"); `soccer_unpriced.py` reads the chosen settings and
+  the leagues from the same file and changes nothing without a PASS.
+
 ## Point in time
 
 Every model predicts a match only from matches on earlier days, checked by
@@ -467,8 +545,9 @@ was answered.
 - **One match, one row, one pick.** A pairing (league, season, home, away) is played once a
   season. Where football-data.co.uk has posted the fixture, its row is the match - its id and its
   prices; the feeds add only their kickoffs. A match only the feeds list is shown and picked with
-  **no price**: the model's own chances, labelled "No price yet". When football-data.co.uk posts
-  it with prices before kickoff, the market's pick replaces the model's under the same id (or the
+  **no price**: the chances read off both clubs' recent prices (No price yet, above; the model's
+  own where a club has no rating yet), labelled "No price yet". When football-data.co.uk posts
+  it with prices before kickoff, the market's pick replaces it under the same id (or the
   pick moves to football-data.co.uk's id if the feeds dated it differently; nothing is voided).
   **A priced pick is never replaced by an unpriced one**: if football-data.co.uk's fixtures file
   (replaced whole on every sync) stops listing a match it had priced, the pick stays the market's

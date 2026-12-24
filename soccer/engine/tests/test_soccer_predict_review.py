@@ -237,8 +237,10 @@ def test_a_break_with_the_next_round_on_the_feeds_does_not_drop_a_league_and_not
     """NOR's last result is ~12 weeks old and football-data.co.uk has posted
     nothing since November: out, and not_in_app says why. The feeds list
     its next match (Bodo/Glimt v Molde, which never was played on its
-    November date): it is in the app, and that match is picked by the model
-    alone."""
+    November date): it is in the app, and that match is picked with no price
+    yet - read off the clubs' recent prices where price_ratings_test shipped
+    the league (soccer_unpriced), the model alone where it did not."""
+    import soccer_unpriced as sun
     import soccer_feed as sfeed
     m, *_ = run("2026-12-20 12:00")
     assert "NOR" not in m["league_order"]
@@ -253,7 +255,8 @@ def test_a_break_with_the_next_round_on_the_feeds_does_not_drop_a_league_and_not
     m, _, perf, log, out = run("2026-12-20 12:00")
     assert "NOR" in m["league_order"] and "NOR" not in m["not_in_app"]
     back = by_home(m)["Bodo/Glimt"]
-    assert back["status"] == "upcoming" and back["pick"] and back["basis"] == "model"
+    no_price = sun.BASIS if "NOR" in sun.shipped_leagues(sun.read()) else "model"
+    assert back["status"] == "upcoming" and back["pick"] and back["basis"] == no_price
     assert back["price_status"] == "not_yet" and back["match_id"] in log["picks"]
     # the leagues still out say why; the Record keeps every decided league
     assert set(m["not_in_app"]) == {"E0", "FIN", "SWE"} and all("why" in v for v in m["not_in_app"].values())

@@ -55,6 +55,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 OUTCOMES = ("home", "away", "none")
 
@@ -274,6 +275,8 @@ def likeliest(club_list, day, lam_club, names, top=TOP, shares=None):
 EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
 FIRST_GOAL_TEST = EXPERIMENTS / "first_goal_test.json"
 SCORERS_TEST = EXPERIMENTS / "scorers_test.json"
+SCORERS_V2_TEST = EXPERIMENTS / "scorers_v2_test.json"
+V2_FIRST_SEASON = 2019       # the second plan read every ESPN season on file from this one
 # Which arm of the first-goal test a card's matrix is: soccer_scores' source.
 ARM_OF_SOURCE = {"market": "K", "model": "M"}
 
@@ -287,12 +290,29 @@ def _read(path):
         return None, f"its result could not be read ({err.__class__.__name__})"
 
 
-def measured(first=None, scorers=None):
+def _scorers_v2_block(r, first_plan):
+    ch = r.get("chosen") or {}
+    return {"test": "soccer/engine/experiments/scorers_v2_test.py", "plan": 2,
+            "registered_at": r.get("plan_registered_at"), "run_at": r.get("generated"),
+            "verdict": r.get("verdict"), "passed": r.get("verdict") == "PASS", "rows": r.get("rows"),
+            "log_loss": r.get("log_loss"), "differences": r.get("differences"),
+            "listed_top3": r.get("listed_top3"), "calibration": r.get("calibration"),
+            "by_league": r.get("by_league"), "by_season": r.get("by_season"),
+            "method": {"kappa": ch.get("kappa"), "half_life": ch.get("half_life"),
+                       "penalties_apart": ch.get("penalties_apart")},
+            "seasons": SEASONS_TEXT["scorers_v2"], "leagues": list(LEAGUES_MEASURED),
+            "first_plan": first_plan}
+
+
+def measured(first=None, scorers=None, scorers_v2=None):
     """matches.json's goals_measured: each test's verdict and the numbers a
     card prints beside its number, read from the result files; a test not
-    run, or unreadable, is {"missing_reason"} and ships nothing."""
+    run, or unreadable, is {"missing_reason"} and ships nothing. The
+    scorers' block is the second plan's where its result is on file, with
+    the first plan's record kept inside it (first_plan)."""
     out = {}
     first, scorers = first or FIRST_GOAL_TEST, scorers or SCORERS_TEST
+    scorers_v2 = scorers_v2 or SCORERS_V2_TEST
     r, why = _read(first)
     if r is None:
         out["first_goal"] = {"missing_reason": why}
@@ -318,12 +338,16 @@ def measured(first=None, scorers=None):
                           "log_loss": r.get("log_loss"), "differences": r.get("differences"),
                           "listed_top3": r.get("listed_top3"), "calibration": r.get("calibration"),
                           "seasons": SEASONS_TEXT["scorers"], "leagues": list(LEAGUES_MEASURED)}
+    r, _ = _read(scorers_v2)
+    if r is not None:
+        out["scorers"] = _scorers_v2_block(r, out["scorers"])
     return out
 
 
 # The leagues and seasons the two tests judged (their plans).
 LEAGUES_MEASURED = ("E0", "SP1", "I1", "D1", "F1")
-SEASONS_TEXT = {"first_goal": "2020-21 to 2025-26", "scorers": "2021-22 to 2025-26"}
+SEASONS_TEXT = {"first_goal": "2020-21 to 2025-26", "scorers": "2021-22 to 2025-26",
+                "scorers_v2": "2023-24 to 2025-26"}
 
 
 def _ships_first_goal(block, source):
@@ -363,7 +387,10 @@ def attach(entries, frame, walked, refresh=False, log=print, root=None, results=
                     e["first_goal"] = {"home": float(p[0]), "away": float(p[1]), "none": float(p[2]), "source": s}
                     shown += 1
         listed = 0
-        if sc.get("passed") and POSITION_SHARE:
+        if sc.get("passed") and sc.get("plan") == 2:
+            listed = v2_attach(open_, frame, walked, k_of, root=root,
+                               result=_read((results or {}).get("scorers_v2") or SCORERS_V2_TEST)[0])
+        elif sc.get("passed") and POSITION_SHARE:
             seasons = sorted({int(e["season"]) for e in open_})
             ms, ps = eg.load(LEAGUES_MEASURED, sorted({y for s in seasons for y in (s - 1, s)}), root)
             clubs = club_matches(ms, ps, eg.decode_goals)
@@ -387,3 +414,74 @@ def attach(entries, frame, walked, refresh=False, log=print, root=None, results=
     except Exception as err:                       # noqa: BLE001 - the cards stand without them
         log(f"   goals: not added ({err.__class__.__name__}: {str(err)[:200]})")
     return block
+
+
+# ------------------------------------------------- the second plan, as measured
+
+def v2_side(lst, day, lam_club, tl, pen_a, pen_t, club, result, names, top=TOP):
+    """One club's list by the second plan's forecast (scorers_v2_test, run
+    once and passed): up to `top` candidates by their chance if he plays,
+    each {"id", "name", "p", "goals", "apps", "pos"}; None where the club
+    has fewer than MIN_HISTORY earlier matches on file or no expected goals.
+    Built row by row with the experiment's own functions."""
+    from experiments import scorers_v2_test as sv2
+    hist = history_before(lst or [], day)
+    if len(hist) < MIN_HISTORY or lam_club is None or not np.isfinite(lam_club):
+        return None
+    ch, pri = result["chosen"], result["warm_priors"]
+    H = ch["half_life"]
+    cands = candidates(hist)
+    club_pen = sum(pen_t.get((h["event_id"], club), 0) for h in hist)
+    dn = sv2._day_num(day)
+    rows = []
+    for aid, c in cands.items():
+        mine = sum(pen_a.get((h["event_id"], aid), 0) for h in hist if aid in h["apps"])
+        g, gn, x = sv2._decayed(tl[aid], dn, (H,))[H] if aid in tl else (0.0, 0.0, 0.0)
+        rows.append({"id": aid, "pos": c["pos"], "lam": float(lam_club), "minutes": c["minutes"],
+                     "t_pen": mine / (club_pen + 1), f"g_{H}": g, f"gn_{H}": gn, f"x_{H}": x,
+                     "goals": c["g"], "apps": c["n"]})
+    if not rows:
+        return None
+    df = pd.DataFrame(rows)
+    df["p"] = sv2.recal(sv2.chance(df, ch["kappa"], H, ch["penalties_apart"], pri), (ch["a"], ch["b"]))
+    df = df.sort_values(["p", "id"], ascending=[False, True]).head(top)
+    return [{"id": r.id, "name": names.get(r.id) or None, "p": round(float(r.p), 4), "goals": int(r.goals),
+             "apps": int(r.apps), "pos": r.pos} for r in df.itertuples()]
+
+
+def v2_attach(open_, frame, walked, k_of, root=None, result=None, log=print):
+    """Each open card's two lists by the second plan; returns how many cards
+    got one."""
+    import espn_goals as eg
+    import soccer_feed as sfeed
+    from experiments import scorers_v2_test as sv2
+    if not open_ or not result:
+        return 0
+    seasons = tuple(range(V2_FIRST_SEASON, max(int(e["season"]) for e in open_) + 1))
+    ms, ps = eg.load(LEAGUES_MEASURED, seasons, root)
+    clubs = club_matches(ms, ps, eg.decode_goals)
+    lam_of, _, _ = sv2.lam_by_club(seasons, frame=frame, walked=walked, root=root, log=lambda *a: None)
+    pen_a, pen_t = sv2.penalties(ms)
+    tl = sv2.timelines(clubs, lam_of, pen_a)
+    names = {}
+    for code in LEAGUES_MEASURED:
+        names.update(eg.read_names(eg.slug_of(code), root))
+    idx, mats, info = walked
+    lam, nu = info["lam"].to_numpy(float), info["nu"].to_numpy(float)
+    src = info["source"].to_numpy()
+    listed = 0
+    for e in open_:
+        k = k_of[e["match_id"]]
+        if not isinstance(src[k], str):
+            continue
+        inv = {v[1]: tid for tid, v in sfeed.ESPN_CLUBS.get(e["league"], {}).items()}
+        lists = {}
+        for side, key, rate in (("home", "home_key", lam[k]), ("away", "away_key", nu[k])):
+            tid = inv.get(e.get(key))
+            lst = clubs.get((e["league"], tid)) if tid else None
+            lists[side] = v2_side(lst, str(e["kickoff"])[:10], rate, tl, pen_a, pen_t, tid, result, names) \
+                if lst else None
+        if lists["home"] or lists["away"]:
+            e["scorers"] = dict(lists, source=src[k])
+            listed += 1
+    return listed

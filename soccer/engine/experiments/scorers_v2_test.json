@@ -1,0 +1,609 @@
+{
+ "verdict": "PASS",
+ "rule": "CONFIRM n >= 10000 and the bootstrap 95% upper end of both mean d < 0",
+ "rows": 149960,
+ "candidates_not_played": 56612,
+ "scored_rate": 0.08342891437716725,
+ "log_loss": {
+  "candidate": 0.25264973947469654,
+  "position": 0.2593074945500916,
+  "position_recal": 0.2584687331676658,
+  "share_v1": 0.26089483342502534
+ },
+ "brier": {
+  "candidate": 0.07002739248950016,
+  "position": 0.07129000133189158,
+  "position_recal": 0.0712631395291112,
+  "share_v1": 0.07083486797014185
+ },
+ "differences": {
+  "candidate_minus_position": {
+   "n": 149960,
+   "weeks": 113,
+   "mean": -0.0066577550753950925,
+   "se": 0.00034177401342870984,
+   "lo": -0.00730492083300108,
+   "hi": -0.0060171759846163525,
+   "lo_se": -0.00732761983785088,
+   "hi_se": -0.005987890312939305
+  },
+  "candidate_minus_position_recal": {
+   "n": 149960,
+   "weeks": 113,
+   "mean": -0.005818993692969293,
+   "se": 0.00030939131541505226,
+   "lo": -0.006391214617595839,
+   "hi": -0.005222224979087046,
+   "lo_se": -0.00642538953309544,
+   "hi_se": -0.005212597852843145
+  }
+ },
+ "calibration": {
+  "bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.05,
+    "rows": 65769,
+    "mean_p": 0.025248404300458903,
+    "observed": 0.028402438838966686
+   },
+   {
+    "lo": 0.05,
+    "hi": 0.1,
+    "rows": 40884,
+    "mean_p": 0.07114265911747941,
+    "observed": 0.06530672145582624
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.15,
+    "rows": 19258,
+    "mean_p": 0.12251777726708912,
+    "observed": 0.12202720947138851
+   },
+   {
+    "lo": 0.15,
+    "hi": 0.2,
+    "rows": 10918,
+    "mean_p": 0.17283112925975944,
+    "observed": 0.17567320021982047
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "rows": 9641,
+    "mean_p": 0.24034099425893113,
+    "observed": 0.24395809563323306
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.4,
+    "rows": 2600,
+    "mean_p": 0.338884632661692,
+    "observed": 0.3453846153846154
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "rows": 640,
+    "mean_p": 0.43879575612084043,
+    "observed": 0.478125
+   },
+   {
+    "lo": 0.5,
+    "hi": 1.0,
+    "rows": 250,
+    "mean_p": 0.5539484575565711,
+    "observed": 0.596
+   }
+  ],
+  "in_the_large": {
+   "mean_p": 0.0829095783578341,
+   "observed": 0.08342891437716725
+  }
+ },
+ "listed_top3": {
+  "listed": 31293,
+  "took_the_field": 26160,
+  "share_played": 0.8359697056849774,
+  "scored": 5612,
+  "mean_p": 0.2054948369189156,
+  "observed": 0.21452599388379204
+ },
+ "by_league": {
+  "E0": {
+   "n": 31795,
+   "candidate_minus_position": -0.00677565547082217,
+   "candidate_minus_position_recal": -0.005936796306903572
+  },
+  "SP1": {
+   "n": 33040,
+   "candidate_minus_position": -0.005768159890738608,
+   "candidate_minus_position_recal": -0.005734213971230108
+  },
+  "I1": {
+   "n": 32858,
+   "candidate_minus_position": -0.006483827539698828,
+   "candidate_minus_position_recal": -0.00558961397598622
+  },
+  "D1": {
+   "n": 26334,
+   "candidate_minus_position": -0.007741834057777139,
+   "candidate_minus_position_recal": -0.0068600683188968685
+  },
+  "F1": {
+   "n": 25933,
+   "candidate_minus_position": -0.006766124985328595,
+   "candidate_minus_position_recal": -0.005016035586991407
+  }
+ },
+ "by_season": {
+  "2023": {
+   "n": 49733,
+   "candidate_minus_position": -0.0065995884229184095,
+   "candidate_minus_position_recal": -0.0057296788707851196
+  },
+  "2024": {
+   "n": 50147,
+   "candidate_minus_position": -0.0069200884357610145,
+   "candidate_minus_position_recal": -0.006260743457915176
+  },
+  "2025": {
+   "n": 50080,
+   "candidate_minus_position": -0.006452834370629778,
+   "candidate_minus_position_recal": -0.005465348896422655
+  }
+ },
+ "registry": [
+  {
+   "arm": "candidate minus position",
+   "kind": "soccer anytime scorer log loss",
+   "n": 149960,
+   "effect": -0.0066577550753950925,
+   "lo": -0.00730492083300108,
+   "hi": -0.0060171759846163525,
+   "alpha": 0.05,
+   "se": 0.00034177401342870984,
+   "better": "lower"
+  },
+  {
+   "arm": "candidate minus position recal",
+   "kind": "soccer anytime scorer log loss",
+   "n": 149960,
+   "effect": -0.005818993692969293,
+   "lo": -0.006391214617595839,
+   "hi": -0.005222224979087046,
+   "alpha": 0.05,
+   "se": 0.00030939131541505226,
+   "better": "lower"
+  }
+ ],
+ "chosen": {
+  "kappa": 20,
+  "half_life": 730,
+  "penalties_apart": false,
+  "a": -0.23621776746075532,
+  "b": 0.878704890405552,
+  "log_loss_raw": 0.25169980691450844,
+  "log_loss": 0.2510633730877042
+ },
+ "position_recal": [
+  -0.2292899231169966,
+  0.8864528443618384
+ ],
+ "dev_table": [
+  {
+   "kappa": 5,
+   "half_life": 180,
+   "penalties_apart": false,
+   "a": -0.4229971019146693,
+   "b": 0.7821052211191962,
+   "log_loss_raw": 0.2542985588575686,
+   "log_loss": 0.2523208949602618
+  },
+  {
+   "kappa": 5,
+   "half_life": 180,
+   "penalties_apart": true,
+   "a": -0.38792302990567346,
+   "b": 0.7772018194497505,
+   "log_loss_raw": 0.2548920116207439,
+   "log_loss": 0.2527126483188269
+  },
+  {
+   "kappa": 5,
+   "half_life": 365,
+   "penalties_apart": false,
+   "a": -0.43116111721271405,
+   "b": 0.7783223596046387,
+   "log_loss_raw": 0.25419242545133536,
+   "log_loss": 0.25216326618325147
+  },
+  {
+   "kappa": 5,
+   "half_life": 365,
+   "penalties_apart": true,
+   "a": -0.39450849185654513,
+   "b": 0.7751772705947456,
+   "log_loss_raw": 0.2547163921995101,
+   "log_loss": 0.2525418723723509
+  },
+  {
+   "kappa": 5,
+   "half_life": 730,
+   "penalties_apart": false,
+   "a": -0.4501167339214045,
+   "b": 0.7679916124826459,
+   "log_loss_raw": 0.25461964950743726,
+   "log_loss": 0.25240342368221014
+  },
+  {
+   "kappa": 5,
+   "half_life": 730,
+   "penalties_apart": true,
+   "a": -0.4133028283704104,
+   "b": 0.7658064568630654,
+   "log_loss_raw": 0.2550901599687528,
+   "log_loss": 0.25275190526144814
+  },
+  {
+   "kappa": 5,
+   "half_life": null,
+   "penalties_apart": false,
+   "a": -0.48773951902502183,
+   "b": 0.7471271345336293,
+   "log_loss_raw": 0.25563653936216074,
+   "log_loss": 0.2529953249649627
+  },
+  {
+   "kappa": 5,
+   "half_life": null,
+   "penalties_apart": true,
+   "a": -0.4519157606529591,
+   "b": 0.7457512271039121,
+   "log_loss_raw": 0.2560438162648127,
+   "log_loss": 0.25329740345059654
+  },
+  {
+   "kappa": 10,
+   "half_life": 180,
+   "penalties_apart": false,
+   "a": -0.2933743007140362,
+   "b": 0.8494051234484215,
+   "log_loss_raw": 0.2525716214410976,
+   "log_loss": 0.2516333507422845
+  },
+  {
+   "kappa": 10,
+   "half_life": 180,
+   "penalties_apart": true,
+   "a": -0.24937268269948307,
+   "b": 0.8454333987665769,
+   "log_loss_raw": 0.2529872200894709,
+   "log_loss": 0.2518587998616177
+  },
+  {
+   "kappa": 10,
+   "half_life": 365,
+   "penalties_apart": false,
+   "a": -0.3146893834242574,
+   "b": 0.8390961646463643,
+   "log_loss_raw": 0.2524302492178476,
+   "log_loss": 0.2513657815585645
+  },
+  {
+   "kappa": 10,
+   "half_life": 365,
+   "penalties_apart": true,
+   "a": -0.2701858126917032,
+   "b": 0.8366480524101939,
+   "log_loss_raw": 0.2528377149556234,
+   "log_loss": 0.25162302236391265
+  },
+  {
+   "kappa": 10,
+   "half_life": 730,
+   "penalties_apart": false,
+   "a": -0.33929333917766136,
+   "b": 0.8259819865776211,
+   "log_loss_raw": 0.2527489757324644,
+   "log_loss": 0.2515129537365743
+  },
+  {
+   "kappa": 10,
+   "half_life": 730,
+   "penalties_apart": true,
+   "a": -0.2947765435467399,
+   "b": 0.8246177618236692,
+   "log_loss_raw": 0.2531229529134777,
+   "log_loss": 0.2517564315109823
+  },
+  {
+   "kappa": 10,
+   "half_life": null,
+   "penalties_apart": false,
+   "a": -0.3821153682586768,
+   "b": 0.8025324139597181,
+   "log_loss_raw": 0.2536005866585349,
+   "log_loss": 0.25201678557106993
+  },
+  {
+   "kappa": 10,
+   "half_life": null,
+   "penalties_apart": true,
+   "a": -0.33861938648410334,
+   "b": 0.8022098637566868,
+   "log_loss_raw": 0.25392322099706033,
+   "log_loss": 0.25222560401794797
+  },
+  {
+   "kappa": 20,
+   "half_life": 180,
+   "penalties_apart": false,
+   "a": -0.1862583018106881,
+   "b": 0.9027655829402226,
+   "log_loss_raw": 0.2520459715112446,
+   "log_loss": 0.25160088979589
+  },
+  {
+   "kappa": 20,
+   "half_life": 180,
+   "penalties_apart": true,
+   "a": -0.1327055497281074,
+   "b": 0.9003478054506912,
+   "log_loss_raw": 0.2522336577592146,
+   "log_loss": 0.2515910920424035
+  },
+  {
+   "kappa": 20,
+   "half_life": 365,
+   "penalties_apart": false,
+   "a": -0.21012679004926046,
+   "b": 0.8920140365243103,
+   "log_loss_raw": 0.25162131085005146,
+   "log_loss": 0.25109631401080845
+  },
+  {
+   "kappa": 20,
+   "half_life": 365,
+   "penalties_apart": true,
+   "a": -0.1579261920249938,
+   "b": 0.8901629115446851,
+   "log_loss_raw": 0.2518774461661049,
+   "log_loss": 0.2511845679393295
+  },
+  {
+   "kappa": 20,
+   "half_life": 730,
+   "penalties_apart": false,
+   "a": -0.23621776746075532,
+   "b": 0.878704890405552,
+   "log_loss_raw": 0.25169980691450844,
+   "log_loss": 0.2510633730877042
+  },
+  {
+   "kappa": 20,
+   "half_life": 730,
+   "penalties_apart": true,
+   "a": -0.1844612833318691,
+   "b": 0.8777531100785286,
+   "log_loss_raw": 0.25195786703944056,
+   "log_loss": 0.25116955858659407
+  },
+  {
+   "kappa": 20,
+   "half_life": null,
+   "penalties_apart": false,
+   "a": -0.280930361347167,
+   "b": 0.8548590546667879,
+   "log_loss_raw": 0.25224710865322275,
+   "log_loss": 0.2513732367065816
+  },
+  {
+   "kappa": 20,
+   "half_life": null,
+   "penalties_apart": true,
+   "a": -0.23029494603797984,
+   "b": 0.8550337142973101,
+   "log_loss_raw": 0.25248057221907977,
+   "log_loss": 0.25146977582736596
+  },
+  {
+   "kappa": 40,
+   "half_life": 180,
+   "penalties_apart": false,
+   "a": -0.1239968909298671,
+   "b": 0.9314851081637037,
+   "log_loss_raw": 0.2525948098741069,
+   "log_loss": 0.2523083640695096
+  },
+  {
+   "kappa": 40,
+   "half_life": 180,
+   "penalties_apart": true,
+   "a": -0.06034176802202209,
+   "b": 0.9318341879695798,
+   "log_loss_raw": 0.2525217144438224,
+   "log_loss": 0.252012016964351
+  },
+  {
+   "kappa": 40,
+   "half_life": 365,
+   "penalties_apart": false,
+   "a": -0.13532881834001595,
+   "b": 0.9278360781995743,
+   "log_loss_raw": 0.25181620196405397,
+   "log_loss": 0.25151445015179713
+  },
+  {
+   "kappa": 40,
+   "half_life": 365,
+   "penalties_apart": true,
+   "a": -0.07542730125296715,
+   "b": 0.9271493379680784,
+   "log_loss_raw": 0.25187859025984743,
+   "log_loss": 0.2513795117139771
+  },
+  {
+   "kappa": 40,
+   "half_life": 730,
+   "penalties_apart": false,
+   "a": -0.15420952162262627,
+   "b": 0.9189518710455647,
+   "log_loss_raw": 0.2515707601065439,
+   "log_loss": 0.2512232468325353
+  },
+  {
+   "kappa": 40,
+   "half_life": 730,
+   "penalties_apart": true,
+   "a": -0.09571903615365583,
+   "b": 0.9184585093538632,
+   "log_loss_raw": 0.25167944806157355,
+   "log_loss": 0.2511495091929256
+  },
+  {
+   "kappa": 40,
+   "half_life": null,
+   "penalties_apart": false,
+   "a": -0.19218985556111579,
+   "b": 0.899511215641177,
+   "log_loss_raw": 0.25168060844520207,
+   "log_loss": 0.25121031955038226
+  },
+  {
+   "kappa": 40,
+   "half_life": null,
+   "penalties_apart": true,
+   "a": -0.1352389337093594,
+   "b": 0.899784394102963,
+   "log_loss_raw": 0.2518069004912565,
+   "log_loss": 0.2511683472783488
+  },
+  {
+   "kappa": 80,
+   "half_life": 180,
+   "penalties_apart": false,
+   "a": -0.10918158290241183,
+   "b": 0.9358977182595777,
+   "log_loss_raw": 0.2537409812449963,
+   "log_loss": 0.25346749102420246
+  },
+  {
+   "kappa": 80,
+   "half_life": 180,
+   "penalties_apart": true,
+   "a": -0.03546568916115481,
+   "b": 0.9400847553349709,
+   "log_loss_raw": 0.2534101170903234,
+   "log_loss": 0.25288378511206616
+  },
+  {
+   "kappa": 80,
+   "half_life": 365,
+   "penalties_apart": false,
+   "a": -0.10293456222717687,
+   "b": 0.9411047572753286,
+   "log_loss_raw": 0.25278714841425876,
+   "log_loss": 0.25253795233774096
+  },
+  {
+   "kappa": 80,
+   "half_life": 365,
+   "penalties_apart": true,
+   "a": -0.03475154962500355,
+   "b": 0.942883531371826,
+   "log_loss_raw": 0.2526224089220954,
+   "log_loss": 0.25214016450986115
+  },
+  {
+   "kappa": 80,
+   "half_life": 730,
+   "penalties_apart": false,
+   "a": -0.10784120751107214,
+   "b": 0.9397347812003788,
+   "log_loss_raw": 0.25227646832085543,
+   "log_loss": 0.2520235875286412
+  },
+  {
+   "kappa": 80,
+   "half_life": 730,
+   "penalties_apart": true,
+   "a": -0.042403988504306496,
+   "b": 0.9406423657980378,
+   "log_loss_raw": 0.2521957729411042,
+   "log_loss": 0.25172398719372513
+  },
+  {
+   "kappa": 80,
+   "half_life": null,
+   "penalties_apart": false,
+   "a": -0.12881741413299375,
+   "b": 0.9298329599725849,
+   "log_loss_raw": 0.2519355591495956,
+   "log_loss": 0.2516411280928756
+  },
+  {
+   "kappa": 80,
+   "half_life": null,
+   "penalties_apart": true,
+   "a": -0.06596232965694451,
+   "b": 0.9305163182953083,
+   "log_loss_raw": 0.2519208085878265,
+   "log_loss": 0.25142267092098886
+  }
+ ],
+ "dev_rows": 101570,
+ "warm_priors": {
+  "m_pos": {
+   "D": 0.02889283942599508,
+   "F": 0.24134680258571722,
+   "G": 0.00035393161518677027,
+   "M": 0.08350392617045152,
+   "U": 0.0882066637932811
+  },
+  "n_pos": {
+   "D": 0.02794871973307453,
+   "F": 0.21105051184552542,
+   "G": 0.0002528082965619788,
+   "M": 0.07394868559568671,
+   "U": 0.07881176272941523
+  },
+  "pi": 0.10651563961342617
+ },
+ "join": {
+  "E0": {
+   "espn": 2660,
+   "joined": 2660
+  },
+  "SP1": {
+   "espn": 2655,
+   "joined": 2655
+  },
+  "I1": {
+   "espn": 2661,
+   "joined": 2660,
+   "no_match": 1
+  },
+  "D1": {
+   "espn": 2142,
+   "joined": 2142
+  },
+  "F1": {
+   "espn": 2336,
+   "joined": 2336
+  }
+ },
+ "position_share": {
+  "D": 0.02916678352076731,
+  "F": 0.2517235068025136,
+  "G": 0.00030429049599350845,
+  "M": 0.08597467537704653,
+  "U": 0.08836871877754922
+ },
+ "generated": "2026-12-24T17:23:03Z",
+ "seconds": 160.3,
+ "plan_sha256": "b5dc461c86cdbed59a64e152aaa23bab1cf3b3d93ba726fa44d2d94a1c300806",
+ "plan_registered_at": "2026-12-24T17:13:59Z",
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-24, before any forecast of this plan\nwas scored on a judged match.\n\n  Why a second plan. The first (scorers_test.py, run once on 2026-12-24)\n  failed: a player's share of his club's goals over its last 38 matches,\n  pulled toward his position's share by 5 club goals' worth, lost to his\n  position's share alone, and was too spread. Its notes named the fixes a\n  new plan could try: a stronger pull, and more of his history. This plan\n  makes both a choice of the earlier seasons, reads his whole history on\n  file at every top-five club, measures his exposure in his club's EXPECTED\n  goals while he was on (not the goals it happened to score), and adds one\n  variable: who takes the club's penalties.\n\n  The forecast, for a candidate (soccer_goals.candidates on the club's last\n  38 matches, unchanged: he took the field in one of its last 3; his\n  minutes the mean of his last 10 appearances over 90; his position group\n  G D M F, or U) in a match where his club's expected goals are lam (the\n  shown matrix's, as in the first test):\n    his history  every appearance of his on file in the five leagues on a\n                 day before the match, at any club, with that match's club\n                 expected goals lam_j known: minutes m_j, goals g_j (own\n                 goals never count), penalty goals q_j; each weighted\n                 w_j = 0.5 ** (days before the match / H) (H = None: 1)\n    exposure     X = sum w_j * m_j / 90 * lam_j\n    pooled rate  without penalties apart:\n                   r = (sum w_j g_j + kappa * m_pos) / (X + kappa)\n                 with penalties apart:\n                   r = (sum w_j (g_j - q_j) + kappa * n_pos) / (X + kappa)\n                       + pi * t\n                 m_pos (n_pos): his group's goals (non-penalty goals),\n                 plus half a goal so that no group's is 0 (no keeper\n                 scored in the warm-up), over its exposure X on the\n                 warm-up seasons; pi the share of the\n                 warm-up's goals that were penalties; t his share of the\n                 club's penalty goals over its last 38 matches,\n                 t = (his) / (the club's + 1)\n    chance       p = 1 - exp(-r * lam * minutes)\n    recalibrated p' = 1 / (1 + exp(-(a + b * logit p)))\n  The warm-up seasons, ESPN 2019 and 2020 (2019-20, 2020-21), fix m_pos,\n  n_pos and pi (warm_priors(); written into the registration).\n\n  The choice, on DEV only. DEV is ESPN 2021 and 2022 (2021-22, 2022-23).\n  Every combination of kappa in (5, 10, 20, 40, 80), H in (180, 365, 730,\n  None) and penalties apart (no, yes) - 40 - is scored on DEV's rows, each\n  with its own (a, b) fitted on DEV's rows (maximum likelihood); the one\n  with the lowest DEV log loss after its recalibration is chosen (ties: the\n  first in that order), with its (a, b). The yardstick's own recalibration\n  (a0, b0) is fitted the same way on DEV.\n\n  The rows. As in the first test: one per candidate who took the field\n  (the \"if he plays\" the number claims), for every final of the top five\n  (E0 SP1 I1 D1 F1) whose scoring plays add up and that has line-ups,\n  joined to a football-data.co.uk result with a shown matrix, whose club\n  has at least 5 earlier matches on file. The outcome: he scored at least\n  one goal (own goals apart).\n\n  The judged seasons. CONFIRM is ESPN 2023, 2024 and 2025 (2023-24 to\n  2025-26), read once, with the choice and every constant frozen by DEV.\n  The first test scored its two forecasts on 2021-2025; this plan's\n  forecast was scored on none of them.\n\n  The measure, on CONFIRM. Per row the log loss of each forecast:\n    candidate        p' above\n    position         1 - exp(-s_pos * lam * minutes), s_pos as in the first\n                     test (soccer_goals.POSITION_SHARE) - the forecast that\n                     beat the first plan\n    position, recal  the same with DEV's (a0, b0) - so a pass cannot come\n                     from recalibration alone: the player's own rate must\n                     add to it\n  d = candidate's less each yardstick's. Mean d, its standard error\n  clustered by ISO week, and a 95% interval from a cluster bootstrap over\n  the weeks (2,000 resamples, seed 20261223; goals_data.bootstrap).\n\n  The rule. PASS when CONFIRM has at least 10,000 rows AND the bootstrap\n  interval's upper end is below 0 for BOTH differences. Anything else\n  fails: nothing ships but the record, in the README. Reported beside it,\n  deciding nothing: the DEV table of all 40; Brier scores; n and both mean\n  d per league and per season; the candidate's calibration in bins of its\n  chance (0-0.05, 0.05-0.1, 0.1-0.15, 0.15-0.2, 0.2-0.3, 0.3-0.4, 0.4-0.5,\n  0.5-1) and in the large; for the three candidates of each club with the\n  highest candidate chance - the card's list - how many took the field and,\n  of those, how many scored against the chances given; the first plan's\n  share forecast on the same rows.\n\n  One look. main() refuses to run if the result file exists, and checks\n  the plan's hash, the input files' hashes and the warm-up priors against\n  the registration. --dry-run reads no goal of a DEV or CONFIRM match.\n\n  If it passes, the opened card of a top-five match lists each club's\n  three likeliest scorers by this forecast, with their chance \"if he plays\"\n  and this test's numbers beside it; no other league lists any. Whether a\n  player will play - injury, suspension, rotation - is not measured and is\n  never claimed; the card says so.\n\n  Smallest detectable effect: about 0.0011 nats a row against the\n  position share (two-sided 95%, 80% power: scripts/power_check.mde of the\n  standard error predicted from the forecasts alone, clustered by ISO week,\n  on --dry-run's stand-in - ESPN 2020's 49,533 rows from 1,822 finals, the\n  priors from 2019 alone, kappa 20, H 365, no penalties apart, no\n  recalibration: 0.00064, a smallest detectable effect of 0.0018 - scaled\n  to the about 143,000 rows CONFIRM's 5,253 finals that add up give at\n  2020's 27.2 a match: 0.00038). Against the position share recalibrated\n  it was not predicted apart (its recalibration is fitted on DEV); it is of\n  the same order. The first test measured its own forecast 0.0015 worse\n  than the position share (95% +0.0007 to +0.0022); no forecast of this\n  kind has been measured better here, so a real gain smaller than 0.0011\n  may well not show.\n\n"
+}
