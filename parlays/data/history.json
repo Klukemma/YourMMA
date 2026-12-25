@@ -31515,7 +31515,7 @@
    "day": "2026-12-25",
    "kind": "underdog",
    "built_at": "2026-12-24T18:56:28Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.1643,
    "p": 0.23652,
    "p_market": 0.222811,
@@ -31686,7 +31686,7 @@
    "day": "2026-12-25",
    "kind": "underdog_v2",
    "built_at": "2026-12-24T18:56:28Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.7518,
    "p": 0.235256,
    "p_market": 0.246116,
@@ -33168,6 +33168,159 @@
    "bets": [
     "1X2",
     "TOTAL"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-25",
+   "kind": "underdog",
+   "built_at": "2026-12-25T18:05:50Z",
+   "status": "pending",
+   "multiplier": 4.1643,
+   "p": 0.23652,
+   "p_market": 0.222811,
+   "first_start": "2026-12-25T21:30:00Z",
+   "last_start": "2026-12-26T01:15:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_LA_SEA",
+     "event": "LA @ SEA",
+     "pick": "LA",
+     "opponent": "SEA",
+     "kickoff": "2026-12-26T01:15:00Z",
+     "decimal": 2.65,
+     "p": 0.38183599999999995,
+     "p_model": 0.37560400000000005,
+     "p_market": 0.3634123806590699,
+     "names": {
+      "game_id": "2026_16_LA_SEA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "price_at": "2026-12-25T00:04:12Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_BUF_DEN",
+     "event": "BUF @ DEN",
+     "pick": "BUF",
+     "opponent": "DEN",
+     "kickoff": "2026-12-25T21:30:00Z",
+     "decimal": 1.5714285714285714,
+     "p": 0.619428,
+     "p_model": 0.5737,
+     "p_market": 0.6131070000000001,
+     "names": {
+      "game_id": "2026_16_BUF_DEN",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-25T00:04:12Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_16_LA_SEA",
+    "pick": "LA",
+    "lot_key": "2026_16_LA_SEA",
+    "rank": 0,
+    "candidates": 2,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-25",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-25T18:05:50Z",
+   "status": "pending",
+   "multiplier": 3.7518,
+   "p": 0.235256,
+   "p_market": 0.246116,
+   "first_start": "2026-12-25T21:30:00Z",
+   "last_start": "2026-12-26T01:15:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_BUF_DEN",
+     "event": "BUF @ DEN",
+     "pick": "DEN",
+     "opponent": "BUF",
+     "kickoff": "2026-12-25T21:30:00Z",
+     "decimal": 2.48,
+     "p": 0.380572,
+     "p_model": 0.4263,
+     "p_market": 0.3878702397743301,
+     "names": {
+      "game_id": "2026_16_BUF_DEN",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "price_at": "2026-12-25T00:04:12Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "2026_16_BUF_DEN",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_LA_SEA",
+     "event": "LA @ SEA",
+     "pick": "SEA",
+     "opponent": "LA",
+     "kickoff": "2026-12-26T01:15:00Z",
+     "decimal": 1.5128205128205128,
+     "p": 0.618164,
+     "p_model": 0.624396,
+     "p_market": 0.634531,
+     "names": {
+      "game_id": "2026_16_LA_SEA",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-25T00:04:12Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_16_BUF_DEN",
+    "pick": "DEN",
+    "lot_key": "2026_16_BUF_DEN",
+    "rank": 0,
+    "candidates": 2,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
    ],
    "estimated": false,
    "paid": null,
