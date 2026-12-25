@@ -1,0 +1,31 @@
+{
+ "generated": "2026-12-25T05:21:45Z",
+ "cut": "2026-12-25 00:00:00",
+ "z": 1.959964,
+ "weather_columns": [
+  "wind",
+  "wind_strong",
+  "rain",
+  "cold",
+  "rec_wind",
+  "rec_rain"
+ ],
+ "checks": {
+  "baseline": {
+   "ok": false,
+   "max_abs_gap": 1.9102633166373506e-05
+  }
+ },
+ "verdict": "NOT SCORED: the baseline does not reproduce nfl_td",
+ "seconds": 17.4,
+ "plan_sha256": "3ba59fc6c86d6bc78924aff7e6f0c6c83e1a3579912badb305a9c68d2dac435e",
+ "plan_registered_at": "2026-12-25T05:21:24Z",
+ "inputs": {
+  "games": "0fe1672e0fcfb049a4efb89b45d60f72be32459bbd6bf1bcfc71353d829552bd",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "ca762b1737126e0a164c754ff7d05b5e08c84ce22aa5d8032962091388eb75e8",
+  "weather": "599ba1184f3e0a15678e9156f50da6344a8fced29b8e1bfccc51df829b72fa1d"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-25, before this file computed any\nlog loss of any touchdown chance that reads weather.\n\n  Why. The owner, 2026-12-25: in bad weather the ball is hard to catch, so\n  touchdowns - receivers' above all - are less likely; lower them. The\n  touchdown model (nfl_td, logistic on nfl_td.FEATURES) reads the team's\n  implied points - the market's total and spread where posted, which\n  already price the weather - but nothing that says the weather is bad,\n  so it cannot move scoring from receivers to runners.\n\n  What was seen before. experiments/weather_test.py (run 2026-12-25, FAIL\n  in all three arms): the forecast in the model's game total, receiving\n  and rushing yards. Its total arm went the expected way (-0.09 points a\n  game, -1.2 in wind of 15+ mph) without clearing its rule; receiving yards\n  -0.009 yards; rushing nothing. Nothing has measured weather in the\n  touchdown model.\n\n  The weather. nfl_weather.inputs, as weather_test.py: wind, wind_strong,\n  rain, cold over the game window, 0 under a roof; FITS read the\n  reanalysis, JUDGED rows the forecast issued a day before. Two more, so\n  that receivers can lose more than runners:\n    rec_wind  wind x receiver      receiver: position WR or TE\n    rec_rain  rain x receiver\n  A judged open-air row without a day-ahead forecast is not judged\n  (counted); a training open-air row without reanalysis enters at 0\n  (counted).\n\n  The baseline and the candidate. Baseline: nfl_td's shipped learner\n  (StandardScaler + logistic, C = nfl_td.LOGISTIC_C) on nfl_td.FEATURES,\n  refitted here; it must equal nfl_td.walk_forward's \"logistic\" column on\n  every judged row to 1e-6, or nothing is scored. Candidate: the same\n  learner on the same rows with the six weather columns added. Season S is\n  fitted on nfl_td's labelled rows of nfl_td.TRAIN_FROM (2013) to S - 1.\n\n  The rows. nfl_td's rows (one per player-game), labelled, seasons 2024,\n  2025 and 2026, kicked off before 2026-12-25T00:00Z.\n\n  The measure. Per row, the candidate's log loss minus the baseline's; its\n  mean; its standard error clustered by week (season and week: a week's\n  weather systems span several games), with G/(G-1).\n\n  The rule. PASS only if the mean's two-sided 95% interval (z = 1.96) lies\n  entirely below 0.\n\n  What ships. By the owner's instruction the touchdown chances read the\n  weather whatever the verdict, labelled with it (as the game total, by\n  the owner's choice after weather_test.py). A PASS lets the label say the\n  weather was measured to help; a FAIL says it did not clear its test.\n  One exception: if the interval lies entirely ABOVE 0 - the weather\n  measured to make the chances worse - nothing ships and the owner is\n  told.\n\n  Secondary, reported and never a reason to pass: each season; by\n  position (QB, RB, WR, TE); the rows in rough weather (open air and wind\n  15+ mph, rain 1 mm+ or 32F or below) and in calm weather - the mean\n  chance each projection gave and the share that scored, for receivers\n  (WR, TE) and for the rest; the upper bound - the judged rows with the\n  reanalysis in place of the forecast; the candidate's weather\n  coefficients (standardised scale) in the 2026 fit.\n\n  Smallest detectable effect (from --dry-run, which reads no judged\n  outcome: each judged row's outcome is drawn 200 times from the\n  baseline's own chance, d is scored on those draws with both projections,\n  and the week-clustered standard error averaged; 80% power at the\n  two-sided z = 1.96):\n    0.00040 nats a player-game (predicted SE 0.00014), on 19,296 judged\n    rows in 59 weeks. The registry's yardstick for \"NFL touchdown log\n    loss\" (scripts/registered/registry.json) is 0.00033: this test cannot\n    quite see an effect that size.\n  A fail smaller than this is not evidence that the weather does nothing.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into weather_td_test_plan.sha256 at registration,\n  and main() refuses to run if either has moved.\n\n"
+}

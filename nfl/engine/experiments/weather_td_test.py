@@ -84,6 +84,16 @@ run if it moves.
     python nfl/engine/experiments/weather_td_test.py --dry-run
     python nfl/engine/experiments/weather_td_test.py --register
     python nfl/engine/experiments/weather_td_test.py
+
+  Run once, 2026-12-25T05:21Z: NOT SCORED. The refitted baseline differed
+  from nfl_td.walk_forward's chances by up to 1.9e-5 (the plan allows
+  1e-6), so the check stopped the run before any log loss was computed: no
+  outcome was read. The cause is numerical: the baseline was fitted on rows
+  sliced from one array of the whole frame, nfl_td on a frame sliced first
+  - the same numbers in a different memory order, so the scaler's sums and
+  the solver's stopping point differ in the last digits. The test is
+  re-registered, unchanged otherwise, as experiments/weather_td_test2.py,
+  whose baseline is nfl_td.fit itself.
 """
 
 import argparse
