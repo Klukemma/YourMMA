@@ -1,10 +1,10 @@
 {
  "checks": {
   "price_far_from_close": {
-   "checked": 142,
+   "checked": 143,
    "flagged": 0,
    "hits": {
-    "checked": 99,
+    "checked": 100,
     "flagged": 0,
     "share": 0.0
    },
@@ -17,12 +17,12 @@
    "what": "the logged market price sits more than 0.10 from the closing price (cut removed both sides)"
   },
   "qb_not_started": {
-   "checked": 142,
-   "flagged": 6,
+   "checked": 143,
+   "flagged": 7,
    "hits": {
-    "checked": 99,
-    "flagged": 4,
-    "share": 0.04040404040404041
+    "checked": 100,
+    "flagged": 5,
+    "share": 0.05
    },
    "misses": {
     "checked": 43,
@@ -139,15 +139,32 @@
    ],
    "id": "2026_12_NE_LAC",
    "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
+     "logged": "Tanner McKee",
+     "logged_id": "00-0038400",
+     "logged_source": "replaced",
+     "side": "home",
+     "source": "nfl/data/games.csv.gz game_id=2026_16_HOU_PHI home_qb_id; nfl/data/prediction_history.json picks[2026_16_HOU_PHI].home_qb",
+     "started": "Joe Milton III",
+     "started_id": "00-0039398",
+     "team": "PHI"
+    }
+   ],
+   "id": "2026_16_HOU_PHI",
+   "missed": false
   }
  ],
- "graded": 142,
+ "graded": 143,
  "log": "nfl/data/prediction_history.json",
  "misses": 43,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "NFL",
- "through": "2026-12-22T01:15:00Z",
+ "through": "2026-12-25T01:15:00Z",
  "worst": [
   {
    "final": {

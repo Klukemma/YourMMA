@@ -162,11 +162,11 @@
     "season": 2025
    },
    {
-    "accuracy": 0.671171,
-    "games": 222,
-    "log_loss": 0.610432,
-    "market_accuracy": 0.671171,
-    "market_log_loss": 0.613203,
+    "accuracy": 0.672646,
+    "games": 223,
+    "log_loss": 0.609121,
+    "market_accuracy": 0.672646,
+    "market_log_loss": 0.611971,
     "season": 2026
    }
   ],
@@ -600,8 +600,8 @@
   "tiers": "STRONG, SOLID, LEAN and TOSS-UP are bands of the pick's probability. The percentage beside each is how often picks in that band won in 2016-2025 - measured, not promised.",
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
- "data_through": "2026-12-21",
- "generated": "2026-12-25T00:06:10Z",
+ "data_through": "2026-12-24",
+ "generated": "2026-12-25T06:01:35Z",
  "props": {
   "2014-2019": {
    "pass": {
@@ -2070,6 +2070,21 @@
      "scored": 35
     },
     "week": 15
+   },
+   {
+    "rest": {
+     "n": 0,
+     "no_td": 0,
+     "rate": null
+    },
+    "rest_from": [],
+    "season": 2026,
+    "top3": {
+     "n": 6,
+     "rate": 0.333333,
+     "scored": 2
+    },
+    "week": 16
    }
   ],
   "definition": "Two meters from the live record - touchdown picks logged before kickoff, games graded from the box score. TOP 3 -> SCORED: of the times a player was in his team's top three most likely touchdown scorers, how often he scored a rushing or receiving touchdown; a pick who did not play is left out, as every chance was if he plays. NOT TOP 3 -> NO TD: of the times a player played without being in that top three, how often he did not score. Where the whole list a bettor could back (every active QB, RB, FB, WR and TE) was logged before kickoff, 'not top 3' is the rest of that list who played. Games logged before that list was, with only the top three, rebuild 'not top 3' from the snap counts: every other player of the team who took an offensive snap at QB, RB, FB, WR or TE, his touchdowns from the box score (none if he has no box-score line).",
@@ -2084,12 +2099,12 @@
     "rate": 0.893157
    },
    "top3": {
-    "n": 776,
-    "rate": 0.373711,
-    "scored": 290
+    "n": 782,
+    "rate": 0.373402,
+    "scored": 292
    }
   },
-  "pending": 0,
+  "pending": 2,
   "players": [
    {
     "gsis_id": "00-0037744",
@@ -5434,8 +5449,8 @@
     },
     "team": "HOU",
     "top3": {
-     "n": 8,
-     "rate": 0.375,
+     "n": 9,
+     "rate": 0.333333,
      "scored": 3
     }
    },
@@ -5450,7 +5465,7 @@
     },
     "team": "HOU",
     "top3": {
-     "n": 7,
+     "n": 8,
      "rate": 0.0,
      "scored": 0
     }
@@ -5501,6 +5516,22 @@
      "n": 2,
      "rate": 0.0,
      "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0039849",
+    "name": "Marvin Harrison Jr.",
+    "position": "WR",
+    "rest": {
+     "n": 6,
+     "no_td": 3,
+     "rate": 0.5
+    },
+    "team": "HOU",
+    "top3": {
+     "n": 1,
+     "rate": 1.0,
+     "scored": 1
     }
    },
    {
@@ -5591,22 +5622,6 @@
      "n": 6,
      "no_td": 4,
      "rate": 0.666667
-    },
-    "team": "HOU",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0039849",
-    "name": "Marvin Harrison Jr.",
-    "position": "WR",
-    "rest": {
-     "n": 6,
-     "no_td": 3,
-     "rate": 0.5
     },
     "team": "HOU",
     "top3": {
@@ -9212,9 +9227,25 @@
     },
     "team": "PHI",
     "top3": {
-     "n": 5,
+     "n": 6,
      "rate": 0.0,
      "scored": 0
+    }
+   },
+   {
+    "gsis_id": "00-0036912",
+    "name": "DeVonta Smith",
+    "position": "WR",
+    "rest": {
+     "n": 0,
+     "no_td": 0,
+     "rate": null
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 6,
+     "rate": 0.5,
+     "scored": 3
     }
    },
    {
@@ -9234,19 +9265,19 @@
     }
    },
    {
-    "gsis_id": "00-0036912",
-    "name": "DeVonta Smith",
-    "position": "WR",
+    "gsis_id": "00-0038555",
+    "name": "Tank Bigsby",
+    "position": "RB",
     "rest": {
-     "n": 0,
-     "no_td": 0,
-     "rate": null
+     "n": 1,
+     "no_td": 1,
+     "rate": 1.0
     },
     "team": "PHI",
     "top3": {
-     "n": 5,
-     "rate": 0.6,
-     "scored": 3
+     "n": 1,
+     "rate": 1.0,
+     "scored": 1
     }
    },
    {
@@ -9477,22 +9508,6 @@
     "gsis_id": "00-0038092",
     "name": "Erik Ezukanma",
     "position": "WR",
-    "rest": {
-     "n": 1,
-     "no_td": 1,
-     "rate": 1.0
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 0,
-     "rate": null,
-     "scored": 0
-    }
-   },
-   {
-    "gsis_id": "00-0038555",
-    "name": "Tank Bigsby",
-    "position": "RB",
     "rest": {
      "n": 1,
      "no_td": 1,
@@ -11456,6 +11471,34 @@
     }
    },
    {
+    "name": "Houston Texans",
+    "rest": {
+     "n": 74,
+     "no_td": 62,
+     "rate": 0.837838
+    },
+    "team": "HOU",
+    "top3": {
+     "n": 27,
+     "rate": 0.222222,
+     "scored": 6
+    }
+   },
+   {
+    "name": "Philadelphia Eagles",
+    "rest": {
+     "n": 74,
+     "no_td": 69,
+     "rate": 0.932432
+    },
+    "team": "PHI",
+    "top3": {
+     "n": 27,
+     "rate": 0.37037,
+     "scored": 10
+    }
+   },
+   {
     "name": "Pittsburgh Steelers",
     "rest": {
      "n": 76,
@@ -11512,20 +11555,6 @@
     }
    },
    {
-    "name": "Houston Texans",
-    "rest": {
-     "n": 74,
-     "no_td": 62,
-     "rate": 0.837838
-    },
-    "team": "HOU",
-    "top3": {
-     "n": 24,
-     "rate": 0.208333,
-     "scored": 5
-    }
-   },
-   {
     "name": "Indianapolis Colts",
     "rest": {
      "n": 75,
@@ -11537,20 +11566,6 @@
      "n": 23,
      "rate": 0.26087,
      "scored": 6
-    }
-   },
-   {
-    "name": "Philadelphia Eagles",
-    "rest": {
-     "n": 74,
-     "no_td": 69,
-     "rate": 0.932432
-    },
-    "team": "PHI",
-    "top3": {
-     "n": 24,
-     "rate": 0.375,
-     "scored": 9
     }
    },
    {
@@ -11699,43 +11714,43 @@
   "definition": "Our touchdown chance against the books' anytime-TD price, both logged before kickoff and graded from the box score. Counted: a listed player with a chance and a price seen before kickoff, who played (a bet on a player who does not play is void). Our top 3 is each team's three most likely scorers; every priced player is the whole list with a chance; above the books' is where our chance was higher than the chance the price implies. 'Books said' is 1 / the consensus price, the books' margin left in, so it reads above the books' fair chance. Return is the profit per 1 staked on every such pick at the consensus price (est.: a bettor's own book pays its own price), with a 95% interval from resampling whole games. A return below 0% lost money; an interval that crosses 0% has not shown either way.",
   "groups": {
    "above_book": {
-    "books": 0.137907,
-    "brier_books": 0.11406,
-    "brier_ours": 0.116195,
-    "games": 61,
-    "n": 401,
-    "ours": 0.165117,
-    "rate": 0.154613,
-    "roi": 0.003523,
-    "roi_high": 0.275619,
-    "roi_low": -0.239756,
+    "books": 0.138243,
+    "brier_books": 0.113728,
+    "brier_ours": 0.115922,
+    "games": 62,
+    "n": 403,
+    "ours": 0.165503,
+    "rate": 0.153846,
+    "roi": -0.001458,
+    "roi_high": 0.278697,
+    "roi_low": -0.246524,
     "scored": 62
    },
    "all": {
-    "books": 0.224516,
-    "brier_books": 0.147717,
-    "brier_ours": 0.149355,
-    "games": 61,
-    "n": 1139,
-    "ours": 0.196619,
-    "rate": 0.215101,
-    "roi": -0.07474,
-    "roi_high": 0.034442,
-    "roi_low": -0.18773,
-    "scored": 245
+    "books": 0.224885,
+    "brier_books": 0.148138,
+    "brier_ours": 0.149842,
+    "games": 62,
+    "n": 1145,
+    "ours": 0.196903,
+    "rate": 0.215721,
+    "roi": -0.073562,
+    "roi_high": 0.042158,
+    "roi_low": -0.184411,
+    "scored": 247
    },
    "top3": {
-    "books": 0.389271,
-    "brier_books": 0.218129,
-    "brier_ours": 0.219822,
-    "games": 61,
-    "n": 355,
-    "ours": 0.333537,
-    "rate": 0.374648,
-    "roi": -0.013372,
-    "roi_high": 0.123469,
-    "roi_low": -0.153105,
-    "scored": 133
+    "books": 0.387704,
+    "brier_books": 0.218294,
+    "brier_ours": 0.220196,
+    "games": 62,
+    "n": 361,
+    "ours": 0.332162,
+    "rate": 0.373961,
+    "roi": -0.010657,
+    "roi_high": 0.120409,
+    "roi_low": -0.148295,
+    "scored": 135
    }
   },
   "weeks": [
@@ -11754,20 +11769,24 @@
    {
     "season": 2026,
     "week": 15
+   },
+   {
+    "season": 2026,
+    "week": 16
    }
   ]
  },
  "track_record": {
-  "accuracy": 0.697183,
+  "accuracy": 0.699301,
   "ats": {
    "correct": 68,
-   "picks": 141
+   "picks": 142
   },
   "basis": "one pick per game, the last one logged before kickoff",
   "by_season": [
    {
-    "correct": 99,
-    "picks": 142,
+    "correct": 100,
+    "picks": 143,
     "season": 2026
    }
   ],
@@ -11831,14 +11850,20 @@
     "picks": 15,
     "season": 2026,
     "week": 15
+   },
+   {
+    "correct": 1,
+    "picks": 1,
+    "season": 2026,
+    "week": 16
    }
   ],
   "close_gap": {
    "after": {
-    "final": null,
+    "final": 0.003566,
     "first": null,
     "first_games": 0,
-    "games": 0
+    "games": 1
    },
    "before": {
     "final": 0.007418,
@@ -11853,16 +11878,16 @@
   "close_record": {
    "by_season": [
     {
-     "graded": 142,
+     "graded": 143,
      "median_price_age_h": 5.44,
      "missing": {},
      "regular": {
-      "graded": 142,
+      "graded": 143,
       "share": 1.0,
-      "with_close": 142
+      "with_close": 143
      },
      "season": 2026,
-     "with_close": 142
+     "with_close": 143
     }
    ],
    "forward_test": {
@@ -11876,14 +11901,14 @@
    "target": "at least 240 of 272 regular-season games a season with a close, every gap with its reason",
    "target_share": 0.882353
   },
-  "correct": 99,
+  "correct": 100,
   "expected_range": {
    "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-   "expected": 96.595691,
-   "hi": 105,
+   "expected": 97.327438,
+   "hi": 106,
    "level": 0.9,
    "lo": 88,
-   "miss_rate": 0.096982,
+   "miss_rate": 0.08123,
    "replay": {
     "bound": 2.310527,
     "expected_outside": 0.855672,
@@ -11891,16 +11916,16 @@
     "outside": 1,
     "units": 10
    },
-   "right": 99,
+   "right": 100,
    "scope": "in the 2026 season",
    "sentence": "That is inside the range.",
-   "settled": 142,
+   "settled": 143,
    "word": "inside"
   },
-  "graded": 142,
-  "log_loss": 0.589126,
+  "graded": 143,
+  "log_loss": 0.58719,
   "logged": 159,
-  "pending": 16,
+  "pending": 15,
   "qb_check": {
    "games": [
     {
@@ -11950,53 +11975,61 @@
      "source": "replaced",
      "started": "Drake Maye",
      "team": "NE"
+    },
+    {
+     "game_id": "2026_16_HOU_PHI",
+     "logged": "Tanner McKee",
+     "qb_entries": 2,
+     "source": "replaced",
+     "started": "Joe Milton III",
+     "team": "PHI"
     }
    ],
    "no_logged_id": 2,
-   "share": 0.021127,
-   "team_games": 284,
-   "wrong": 6
+   "share": 0.024476,
+   "team_games": 286,
+   "wrong": 7
   },
   "td": {
-   "picks": 776,
-   "scored": 290
+   "picks": 782,
+   "scored": 292
   },
   "totals": {
    "correct": 69,
-   "picks": 143
+   "picks": 144
   },
   "vs_market": {
    "all": {
-    "games": 142,
-    "rate": 0.697183,
-    "right": 99
+    "games": 143,
+    "rate": 0.699301,
+    "right": 100
    },
    "diff": {
-    "groups": 10,
-    "hi": 0.002021,
+    "groups": 11,
+    "hi": 0.001852,
     "level": 0.95,
-    "lo": -0.005512,
-    "mean": -0.001745
+    "lo": -0.005612,
+    "mean": -0.00188
    },
    "level": 0.95,
    "market": {
-    "games": 142,
-    "log_loss": 0.590871,
-    "rate": 0.690141,
-    "right": 98
-   },
-   "ours": {
-    "games": 142,
-    "log_loss": 0.589126,
-    "rate": 0.697183,
+    "games": 143,
+    "log_loss": 0.58907,
+    "rate": 0.692308,
     "right": 99
    },
-   "priced": 142,
+   "ours": {
+    "games": 143,
+    "log_loss": 0.58719,
+    "rate": 0.699301,
+    "right": 100
+   },
+   "priced": 143,
    "small": false
   },
   "yards": {
-   "over": 418,
-   "picks": 767
+   "over": 420,
+   "picks": 773
   }
  },
  "trained_on": 6484

@@ -4,16 +4,16 @@
   2025
  ],
  "basis": "picks logged before kickoff (prediction_history.json); the backtest is the 2016-2025 walk-forward the Record tab reports",
- "generated": "2026-12-25T00:06:10Z",
+ "generated": "2026-12-25T06:01:35Z",
  "schema": 1,
  "score_miss": {
-  "games": 142,
-  "market_margin": 9.200704,
-  "market_margin_games": 142,
-  "market_total": 10.260563,
-  "market_total_games": 142,
-  "model_margin": 9.44979,
-  "model_total": 10.688005
+  "games": 143,
+  "market_margin": 9.153846,
+  "market_margin_games": 143,
+  "market_total": 10.227273,
+  "market_total_games": 143,
+  "model_margin": 9.409507,
+  "model_total": 10.69909
  },
  "split": {
   "halves": {
@@ -535,25 +535,25 @@
    },
    "live": {
     "market_winner": [
-     3,
-     8
+     4,
+     9
     ],
     "over_under_push": [
      4,
-     4,
+     5,
      0
     ],
     "spread": [
      6,
-     8
+     9
     ],
     "total": [
      4,
-     8
+     9
     ],
     "winner": [
-     3,
-     8
+     4,
+     9
     ]
    }
   },
@@ -1042,25 +1042,25 @@
    },
    "live": {
     "market_winner": [
-     5,
-     9
+     6,
+     10
     ],
     "over_under_push": [
      4,
-     5,
+     6,
      0
     ],
     "spread": [
      6,
-     9
+     10
     ],
     "total": [
      4,
-     9
+     10
     ],
     "winner": [
-     5,
-     9
+     6,
+     10
     ]
    }
   },
@@ -1305,19 +1305,22 @@
    "games": [
     {
      "away": "HOU",
-     "correct": null,
-     "final": null,
+     "correct": true,
+     "final": {
+      "away": 17,
+      "home": 13
+     },
      "game_id": "2026_16_HOU_PHI",
      "game_type": "REG",
      "home": "PHI",
      "kickoff": "2026-12-25T01:15:00Z",
-     "market_correct": null,
+     "market_correct": true,
      "market_pick": "HOU",
      "market_pick_prob": 0.71657,
      "market_prob": 0.28343,
      "market_spread": -6.5,
      "market_total": 35.5,
-     "model_correct": null,
+     "model_correct": true,
      "model_pick": "HOU",
      "model_prob": 0.305574,
      "model_score": {
@@ -1328,15 +1331,18 @@
      "model_total": 42.273144,
      "pick": "HOU",
      "pick_prob": 0.731747,
-     "score_off": null,
-     "spread_correct": null,
+     "score_off": {
+      "margin": 3.689206,
+      "total": 12.273144
+     },
+     "spread_correct": false,
      "spread_pick": {
       "edge": 1.189206,
       "line": -6.5,
       "team": "HOU"
      },
      "tier": "SOLID",
-     "total_correct": null,
+     "total_correct": false,
      "total_pick": {
       "edge": 6.773144,
       "line": 35.5,
@@ -1361,11 +1367,11 @@
      "model_pick": "CHI",
      "model_prob": 0.621996,
      "model_score": {
-      "away": 23.935605,
-      "home": 25.546979
+      "away": 22.960418,
+      "home": 24.571793
      },
      "model_spread": 1.611374,
-     "model_total": 49.482584,
+     "model_total": 47.532211,
      "pick": "CHI",
      "pick_prob": 0.616028,
      "score_off": null,
@@ -1378,9 +1384,9 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.482584,
+      "edge": 0.467789,
       "line": 48.0,
-      "side": "OVER"
+      "side": "UNDER"
      }
     },
     {
@@ -1401,11 +1407,11 @@
      "model_pick": "BUF",
      "model_prob": 0.4263,
      "model_score": {
-      "away": 25.834217,
-      "home": 23.481923
+      "away": 26.263058,
+      "home": 23.910764
      },
      "model_spread": -2.352294,
-     "model_total": 49.316141,
+     "model_total": 50.173823,
      "pick": "BUF",
      "pick_prob": 0.619428,
      "score_off": null,
@@ -1418,7 +1424,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 3.183859,
+      "edge": 2.326177,
       "line": 52.5,
       "side": "UNDER"
      }
@@ -1441,11 +1447,11 @@
      "model_pick": "SEA",
      "model_prob": 0.624396,
      "model_score": {
-      "away": 19.707693,
-      "home": 23.772159
+      "away": 20.262396,
+      "home": 24.326863
      },
      "model_spread": 4.064466,
-     "model_total": 43.479851,
+     "model_total": 44.589259,
      "pick": "SEA",
      "pick_prob": 0.618164,
      "score_off": null,
@@ -1458,7 +1464,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 4.479851,
+      "edge": 5.589259,
       "line": 39.0,
       "side": "OVER"
      }
@@ -1481,11 +1487,11 @@
      "model_pick": "CIN",
      "model_prob": 0.384484,
      "model_score": {
-      "away": 26.348995,
-      "home": 23.030433
+      "away": 26.394018,
+      "home": 23.075456
      },
      "model_spread": -3.318562,
-     "model_total": 49.379427,
+     "model_total": 49.469474,
      "pick": "CIN",
      "pick_prob": 0.75975,
      "score_off": null,
@@ -1498,7 +1504,7 @@
      "tier": "STRONG",
      "total_correct": null,
      "total_pick": {
-      "edge": 4.120573,
+      "edge": 4.030526,
       "line": 53.5,
       "side": "UNDER"
      }
@@ -1521,11 +1527,11 @@
      "model_pick": "MIN",
      "model_prob": 0.721169,
      "model_score": {
-      "away": 18.845955,
-      "home": 25.895822
+      "away": 18.915975,
+      "home": 25.965842
      },
      "model_spread": 7.049867,
-     "model_total": 44.741776,
+     "model_total": 44.881817,
      "pick": "MIN",
      "pick_prob": 0.73138,
      "score_off": null,
@@ -1538,7 +1544,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 2.241776,
+      "edge": 2.381817,
       "line": 42.5,
       "side": "OVER"
      }
@@ -1561,11 +1567,11 @@
      "model_pick": "NO",
      "model_prob": 0.709932,
      "model_score": {
-      "away": 19.234209,
-      "home": 26.220615
+      "away": 19.261478,
+      "home": 26.247884
      },
      "model_spread": 6.986406,
-     "model_total": 45.454825,
+     "model_total": 45.509362,
      "pick": "NO",
      "pick_prob": 0.712294,
      "score_off": null,
@@ -1578,7 +1584,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.954825,
+      "edge": 1.009362,
       "line": 44.5,
       "side": "OVER"
      }
@@ -1601,11 +1607,11 @@
      "model_pick": "CAR",
      "model_prob": 0.462481,
      "model_score": {
-      "away": 22.216882,
-      "home": 21.736029
+      "away": 22.771065,
+      "home": 22.290212
      },
      "model_spread": -0.480853,
-     "model_total": 43.952912,
+     "model_total": 45.061278,
      "pick": "CAR",
      "pick_prob": 0.612764,
      "score_off": null,
@@ -1618,7 +1624,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.952912,
+      "edge": 2.061278,
       "line": 43.0,
       "side": "OVER"
      }
@@ -1641,11 +1647,11 @@
      "model_pick": "BAL",
      "model_prob": 0.547174,
      "model_score": {
-      "away": 19.97095,
-      "home": 21.42865
+      "away": 20.130346,
+      "home": 21.588046
      },
      "model_spread": 1.4577,
-     "model_total": 41.399599,
+     "model_total": 41.718393,
      "pick": "BAL",
      "pick_prob": 0.593284,
      "score_off": null,
@@ -1658,7 +1664,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.399599,
+      "edge": 0.718393,
       "line": 41.0,
       "side": "OVER"
      }
@@ -1681,11 +1687,11 @@
      "model_pick": "LAC",
      "model_prob": 0.432281,
      "model_score": {
-      "away": 21.276783,
-      "home": 19.220854
+      "away": 21.597831,
+      "home": 19.541902
      },
      "model_spread": -2.055929,
-     "model_total": 40.497637,
+     "model_total": 41.139733,
      "pick": "LAC",
      "pick_prob": 0.65419,
      "score_off": null,
@@ -1698,7 +1704,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.002363,
+      "edge": 0.360267,
       "line": 41.5,
       "side": "UNDER"
      }
@@ -1721,11 +1727,11 @@
      "model_pick": "NE",
      "model_prob": 0.44201,
      "model_score": {
-      "away": 21.781021,
-      "home": 20.167485
+      "away": 22.222917,
+      "home": 20.609381
      },
      "model_spread": -1.613536,
-     "model_total": 41.948506,
+     "model_total": 42.832298,
      "pick": "NYJ",
      "pick_prob": 0.568146,
      "score_off": null,
@@ -1738,7 +1744,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.948506,
+      "edge": 1.832298,
       "line": 41.0,
       "side": "OVER"
      }
@@ -1761,11 +1767,11 @@
      "model_pick": "TB",
      "model_prob": 0.479952,
      "model_score": {
-      "away": 22.921379,
-      "home": 22.361482
+      "away": 22.951139,
+      "home": 22.391242
      },
      "model_spread": -0.559897,
-     "model_total": 45.282861,
+     "model_total": 45.34238,
      "pick": "TB",
      "pick_prob": 0.609949,
      "score_off": null,
@@ -1778,7 +1784,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 2.782861,
+      "edge": 2.84238,
       "line": 42.5,
       "side": "OVER"
      }
@@ -1801,11 +1807,11 @@
      "model_pick": "LV",
      "model_prob": 0.588312,
      "model_score": {
-      "away": 23.738649,
-      "home": 26.30153
+      "away": 23.767379,
+      "home": 26.330261
      },
      "model_spread": 2.562882,
-     "model_total": 50.040179,
+     "model_total": 50.09764,
      "pick": "LV",
      "pick_prob": 0.592096,
      "score_off": null,
@@ -1818,7 +1824,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.459821,
+      "edge": 1.40236,
       "line": 51.5,
       "side": "UNDER"
      }
@@ -1841,11 +1847,11 @@
      "model_pick": "SF",
      "model_prob": 0.390308,
      "model_score": {
-      "away": 25.993559,
-      "home": 22.455598
+      "away": 26.787639,
+      "home": 23.249678
      },
      "model_spread": -3.53796,
-     "model_total": 48.449157,
+     "model_total": 50.037317,
      "pick": "SF",
      "pick_prob": 0.621108,
      "score_off": null,
@@ -1858,7 +1864,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.449157,
+      "edge": 3.037317,
       "line": 47.0,
       "side": "OVER"
      }
@@ -1881,11 +1887,11 @@
      "model_pick": "JAX",
      "model_prob": 0.366044,
      "model_score": {
-      "away": 29.0132,
-      "home": 24.655297
+      "away": 29.060228,
+      "home": 24.702326
      },
      "model_spread": -4.357902,
-     "model_total": 53.668497,
+     "model_total": 53.762553,
      "pick": "JAX",
      "pick_prob": 0.655724,
      "score_off": null,
@@ -1898,7 +1904,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.331503,
+      "edge": 1.237447,
       "line": 55.0,
       "side": "UNDER"
      }
@@ -1921,11 +1927,11 @@
      "model_pick": "DET",
      "model_prob": 0.766175,
      "model_score": {
-      "away": 20.52118,
-      "home": 29.425419
+      "away": 20.560522,
+      "home": 29.464761
      },
      "model_spread": 8.904239,
-     "model_total": 49.946599,
+     "model_total": 50.025283,
      "pick": "DET",
      "pick_prob": 0.703135,
      "score_off": null,
@@ -1938,15 +1944,15 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.053401,
+      "edge": 0.025283,
       "line": 50.0,
-      "side": "UNDER"
+      "side": "OVER"
      }
     }
    ],
    "market_winner": [
-    0,
-    0
+    1,
+    1
    ],
    "model_vs_market": {
     "games": 1,
@@ -1958,20 +1964,24 @@
     16,
     16
    ],
-   "score_off": null,
+   "score_off": {
+    "games": 1,
+    "margin": 3.689206,
+    "total": 12.273144
+   },
    "season": 2026,
    "spread": [
     0,
-    0
+    1
    ],
    "total": [
     0,
-    0
+    1
    ],
    "week": 16,
    "winner": [
-    0,
-    0
+    1,
+    1
    ]
   },
   {
