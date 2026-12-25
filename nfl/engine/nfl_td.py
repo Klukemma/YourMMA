@@ -158,6 +158,7 @@ import nfl_data as nd
 import nfl_draft_prior as ndp
 import nfl_last_game as nlg
 import nfl_vacated as nv
+import nfl_weather as nw
 
 DEV = (2014, 2019)
 CONFIRM = (2020, 2025)
@@ -555,10 +556,11 @@ class TdModel:
         return self.estimator.predict_proba(_x(rows, self.columns))[:, 1]
 
 
-def fit(train, kind=MODEL):
-    """One learner ('logistic', 'hgb', 'usage' or 'base') on labelled rows."""
+def fit(train, kind=MODEL, columns=None):
+    """One learner ('logistic', 'hgb', 'usage' or 'base') on labelled rows;
+    `columns` replaces the logistic's FEATURES (the weather model's)."""
     if kind == "logistic":
-        est, cols = make_pipeline(StandardScaler(), LogisticRegression(C=LOGISTIC_C, max_iter=3000)), FEATURES
+        est, cols = make_pipeline(StandardScaler(), LogisticRegression(C=LOGISTIC_C, max_iter=3000)), columns or FEATURES
     elif kind == "hgb":
         est, cols = HistGradientBoostingClassifier(**HGB), FEATURES
     elif kind == "usage":
@@ -748,16 +750,39 @@ def summary(rep):
 @dataclass
 class TdLive:
     """What the weekly run predicts from: MODEL fitted on every season
-    before `season`, and the state after every game played."""
+    before `season`, and the state after every game played; `weather`, the
+    same learner with the game-day weather added (WEATHER_FEATURES), or
+    None."""
     season: int
     model: TdModel
     state: dict
+    weather: TdModel = None
 
 
-def fit_live(season=None, games=None, lines=None, built=None):
+# The owner's instruction (2026-12-25): the touchdown chances read the
+# game-day weather - in bad weather the ball is hard to catch. Measured by
+# experiments/weather_td_test2.py, whose verdict the app prints beside them
+# (nfl_weather.verdicts()). The rule is its candidate exactly: FEATURES plus
+# nfl_weather.TD_INPUTS, fitted with the reanalysis (an open-air game
+# without one at 0), read with the latest forecast (0 under a roof); a game
+# in the open with no forecast on file keeps MODEL's chances.
+WEATHER_FEATURES = FEATURES + nw.TD_INPUTS
+
+
+def fit_weather(train, roof, store):
+    """The weather learner on `train` (labelled rows): `roof` {game_id: roof
+    class}, `store` nfl_weather.load()."""
+    w = nw.inputs(train["game_id"], train["game_id"].map(roof).isin(nw.ROOFED).to_numpy(), store, "reanalysis")
+    cols = nw.td_columns(train["position"].to_numpy(), w)
+    return fit(train.assign(**{c: np.nan_to_num(v, nan=0.0) for c, v in cols.items()}),
+               "logistic", columns=WEATHER_FEATURES)
+
+
+def fit_live(season=None, games=None, lines=None, built=None, roof=None, weather=None):
     """The live model for `season` (default: the season of the next game
     still to be played). `built` - build_with_state()'s result - saves a
-    rebuild when the caller has one."""
+    rebuild when the caller has one. With `roof` ({game_id: roof class})
+    and `weather` (nfl_weather.load()), the weather learner too."""
     if games is None and (built is None or season is None):
         games = nd.load_games()
     if built is None:
@@ -767,7 +792,8 @@ def fit_live(season=None, games=None, lines=None, built=None):
         future = games.loc[~games["played"], "season"]
         season = int(future.min()) if len(future) else int(games["season"].max())
     train = frame[labelled(frame) & frame["season"].between(TRAIN_FROM, season - 1)]
-    return TdLive(season, fit(train, MODEL), state)
+    wx = fit_weather(train, roof, weather) if roof is not None and weather is not None else None
+    return TdLive(season, fit(train, MODEL), state, wx)
 
 
 def next_game(live, team):
@@ -825,7 +851,7 @@ def candidates(live, team, roster=None, min_usage=MIN_USAGE):
 
 
 def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=False,
-                 min_usage=MIN_USAGE, game_id=None, out_ids=()):
+                 min_usage=MIN_USAGE, game_id=None, out_ids=(), weather=None):
     """Every candidate's chance of a rushing or receiving TD in `team`'s
     next game, if he plays, highest first.
 
@@ -835,7 +861,9 @@ def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=Fal
     roster: gsis ids to draw candidates from instead of the
     most-recent-game rule; game_id: the game (its coach row; None: the
     team's next game); out_ids: gsis ids the game's injury report lists
-    Out or Doubtful (who else is out).
+    Out or Doubtful (who else is out); weather: the game's nfl_weather
+    INPUTS (nfl_weather.game_inputs()) - read by live.weather where both
+    are there, else MODEL's chances.
     """
     exclude = set(exclude or ())
     pool = [(g, pl) for g, pl in candidates(live, team, roster, min_usage) if g not in exclude]
@@ -844,8 +872,11 @@ def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=Fal
     implied = DEFAULT_IMPLIED if implied is None or implied != implied else float(implied)
     gid = game_id if game_id is not None else next_game(live, team)
     listed = listed_for(live, gid, team, out_ids)
-    probs = live.model.predict(_live_frame(live, team, [(g, pl.position, pl) for g, pl in pool],
-                                           implied, home, playoff, gid, listed))
+    rows = _live_frame(live, team, [(g, pl.position, pl) for g, pl in pool], implied, home, playoff, gid, listed)
+    if weather is not None and live.weather is not None:
+        probs = live.weather.predict(rows.assign(**nw.td_columns(rows["position"].to_numpy(), weather)))
+    else:
+        probs = live.model.predict(rows)
     out = []
     for (gsis, pl), prob in zip(pool, probs):
         this_season = pl.season == live.season
@@ -861,7 +892,7 @@ def predict_team(live, team, implied, home, exclude=(), roster=None, playoff=Fal
 
 
 def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=None, playoff=False,
-                   ships=(), min_usage=MIN_USAGE, game_id=None, out_ids=()):
+                   ships=(), min_usage=MIN_USAGE, game_id=None, out_ids=(), weather=None):
     """Every player a bettor can back to score for `team`, ranked: the
     candidates of predict_team() with their chance exactly as it gives it,
     and every other player at QB, RB, FB, WR or TE - under MIN_USAGE, or
@@ -876,7 +907,7 @@ def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=
 
     bettable: [(gsis_id, name, position)] - the active roster at those
     positions; None lists everyone predict_team()'s rule draws from, at any
-    usage. exclude, roster, playoff, min_usage, game_id, out_ids: as
+    usage. exclude, roster, playoff, min_usage, game_id, out_ids, weather: as
     predict_team().
 
     Each entry: predict_team()'s keys, plus group (usage_group()), candidate
@@ -888,7 +919,7 @@ def predict_roster(live, team, implied, home, exclude=(), roster=None, bettable=
     ships = set(ships or ())
     gid = game_id if game_id is not None else next_game(live, team)
     listed = predict_team(live, team, implied, home, exclude=exclude, roster=roster, playoff=playoff,
-                          min_usage=min_usage, game_id=gid, out_ids=out_ids)
+                          min_usage=min_usage, game_id=gid, out_ids=out_ids, weather=weather)
     players = live.state["players"]
     for c in listed:
         pl = players[c["gsis_id"]]

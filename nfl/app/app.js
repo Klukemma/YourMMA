@@ -1116,8 +1116,11 @@ function betBoard(g, d) {
     const over = s == null ? null : s.home + s.away - totalPts;
     const tile = (k, price) => { const on = side === k;
       return betTile(`${k === "OVER" ? "Over" : "Under"} ${esc(num(totalPts, 1))}`, price, { pick: on,
-        result: grade(over == null ? null : k === "OVER" ? over : -over), sub: on && !s ? lineRecord(lr.total, tp.edge, price) : "" }); };
-    rows.push(row("Total points", `model: ${num(g.model_total, 1)}${s ? ` · final: ${esc(s.home + s.away)}` : ""}`,
+        result: grade(over == null ? null : k === "OVER" ? over : -over),
+        sub: on && !s ? lineRecord(g.total_weather && lr.total_weather ? lr.total_weather : lr.total, tp.edge, price) : "" }); };
+    const wxNote = g.total_weather && g.model_total_no_weather != null
+      ? ` with the weather (${num(g.model_total_no_weather, 1)} without)` : "";
+    rows.push(row("Total points", `model: ${num(g.model_total, 1)}${wxNote}${s ? ` · final: ${esc(s.home + s.away)}` : ""}`,
       tile("OVER", m.total_price_over), tile("UNDER", m.total_price_under)));
   }
   const books = Math.max(m.books || 0, m.spread_price_books || 0, m.total_price_books || 0);
@@ -1131,6 +1134,38 @@ function betBoard(g, d) {
       <div class="mini bb-foot">${s
         ? "Won: the side that paid on the final score, each graded at the line it shows; a push gives the stake back. The prices are the last ones on file before kickoff."
         : "Moneyline: the best price on file. Spread and total: the typical price across the books. Check your book's price before betting."}${lean}</div></div>`;
+}
+
+// The game-day weather (week.json weather, Open-Meteo): under a roof, or the
+// latest forecast for the kickoff's hour and the two after - and which of
+// the model's numbers read it (total_weather, td_weather), each with its
+// pre-registered test's verdict (week.json weather_model).
+function wxVerdict(d, k, many) {
+  const v = ((d.weather_model || {})[k] || {}).verdict;
+  return v === "PASS" ? (many ? "their tests passed" : "its test passed")
+    : v === "FAIL" ? (many ? "not proven: their tests did not pass" : "not proven: its test did not pass") : "not measured yet";
+}
+function weatherRow(g, d) {
+  const w = g.weather;
+  if (!w) return "";
+  const items = [];
+  if (g.total_weather) items.push(["the model's total", "total"]);
+  if (g.td_weather) items.push(["the touchdown chances", "td"]);
+  const same = items.length > 1 && wxVerdict(d, items[0][1]) === wxVerdict(d, items[1][1]);
+  const readsTxt = !items.length ? (g.status === "upcoming" ? "the model does not read it for this game" : "")
+    : same ? `read by ${items[0][0]} and ${items[1][0]} (${esc(wxVerdict(d, items[0][1], true))})`
+    : `read by ${items.map(([n, k]) => `${n} (${esc(wxVerdict(d, k))})`).join(" and ")}`;
+  let v;
+  if (w.roofed) {
+    v = `Under a roof <span class="mini">${w.roof === "retractable" ? "a retractable roof, closed in bad weather" : "a dome"}: no weather on the field${readsTxt ? `<br>${readsTxt}` : ""}</span>`;
+  } else if (w.missing) {
+    v = `— <span class="mini">${esc(w.missing)}</span>`;
+  } else {
+    const rough = w.wind_mph >= 15 || w.precip_mm >= 1 || w.temp_f <= 32;
+    v = `${rough ? `<span class="tag warn">Rough weather</span> ` : ""}<span class="nowrap">${esc(w.temp_f)}°F</span> · <span class="nowrap">wind ${num(w.wind_mph, 0)} mph</span> · <span class="nowrap">${
+      w.precip_mm >= 0.1 ? `rain ${num(w.precip_mm, 1)} mm` : "dry"}</span> <span class="mini">${esc(w.source || "forecast")} for the first ${esc(w.window_hours)} hours, ${esc(localStamp(w.fetched_at))}${readsTxt ? `<br>${readsTxt}` : ""}</span>`;
+  }
+  return `<div class="qf"><span class="k">Weather</span><span class="v">${v}</span></div>`;
 }
 
 function quickFacts(g, d) {
@@ -1155,7 +1190,8 @@ function quickFacts(g, d) {
   // final's is graded: the side that paid on each bet, and our pick's result.
   const board = betBoard(g, d);
   const rows = board ? "" : `${ml}${spread}${total}`;
-  return chance || ml || spread || total || fin || board ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${rows}${firstTdRow(g, d)}</div>${board}` : "";
+  const wx = weatherRow(g, d);
+  return chance || ml || spread || total || fin || board || wx ? `<div class="quick">${chance}${finalPicks(g)}${scoreRow(g)}${rows}${wx}${firstTdRow(g, d)}</div>${board}` : "";
 }
 // A finished game: our pick, the market's favourite and the model alone,
 // each graded on the final (the market's from its no-vig chance logged
@@ -4185,7 +4221,10 @@ const METHOD_HTML = `
         carries and targets of teammates listed Out or Doubtful, measured before it was switched on. Players
         on injured reserve are not on the report and are not counted. Nothing soft moves a number until it
         has been measured to.</li>
-      <li>Weather is left out: the schedule records it after the game, and a forecast was never stored.</li>
+      <li>Weather: the schedule records it only after the game, so the forecast for each game in the open is
+        stored before kickoff (Open-Meteo). Only the game total and the touchdown chances read it; each card
+        shows the forecast and the verdict of the test that measured it. The winner, the spread and the yards
+        do not read the weather.</li>
       <li data-value-off>No game is labelled a bet.</li>
     </ul></div>
   <div class="note">Data: nflverse (schedules and closing lines, team and quarterback statistics, injury reports).

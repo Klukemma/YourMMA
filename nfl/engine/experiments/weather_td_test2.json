@@ -1,0 +1,290 @@
+{
+ "generated": "2026-12-25T05:24:19Z",
+ "cut": "2026-12-25 00:00:00",
+ "z": 1.959964,
+ "weather_columns": [
+  "wind",
+  "wind_strong",
+  "rain",
+  "cold",
+  "rec_wind",
+  "rec_rain"
+ ],
+ "checks": {
+  "baseline": {
+   "ok": true,
+   "max_abs_gap": 0.0
+  }
+ },
+ "judged": {
+  "rows": 19296,
+  "diff": -3.065681746616943e-05,
+  "se": 0.0001360226885589386,
+  "se_game": 0.00011708506844429593,
+  "lo": -0.00026013933655452546,
+  "hi": 0.00019882570162218661,
+  "log_loss": {
+   "base": 0.3875056094370047,
+   "candidate": 0.38747495261953846
+  },
+  "said": {
+   "base": 0.1652518053005931,
+   "candidate": 0.16574720649961933
+  },
+  "scored": 0.16780679933665008,
+  "weeks": 59
+ },
+ "passed": false,
+ "by_season": {
+  "2024": {
+   "rows": 6953,
+   "diff": 0.0003716349347920643,
+   "se": 0.00021189931954483743,
+   "se_game": 0.00015891318647129,
+   "lo": 6.017081018304892e-05,
+   "hi": 0.0006830990594010797,
+   "log_loss": {
+    "base": 0.384755144739473,
+    "candidate": 0.38512677967426506
+   },
+   "said": {
+    "base": 0.1658436200357768,
+    "candidate": 0.16696457834472833
+   },
+   "scored": 0.16841651085862216,
+   "weeks": 22
+  },
+  "2025": {
+   "rows": 6876,
+   "diff": -0.0002577094032595837,
+   "se": 0.00020755931749649487,
+   "se_game": 0.00018191815622285091,
+   "lo": -0.0006142624404027474,
+   "hi": 9.884363388358005e-05,
+   "log_loss": {
+    "base": 0.390405620753088,
+    "candidate": 0.39014791134982835
+   },
+   "said": {
+    "base": 0.16646967209664348,
+    "candidate": 0.1668765128635598
+   },
+   "scored": 0.16652123327515997,
+   "weeks": 22
+  },
+  "2026": {
+   "rows": 5467,
+   "diff": -0.0002567261376666415,
+   "se": 0.0002994707013938249,
+   "se_game": 0.00024282171657729465,
+   "lo": -0.0007326479605763423,
+   "hi": 0.00021919568524305923,
+   "log_loss": {
+    "base": 0.3873562593789379,
+    "candidate": 0.3870995332412713
+   },
+   "said": {
+    "base": 0.16296738240990818,
+    "candidate": 0.16277857708723636
+   },
+   "scored": 0.1686482531552954,
+   "weeks": 15
+  }
+ },
+ "by_position": {
+  "QB": {
+   "rows": 1971,
+   "diff": 6.900536856278215e-05,
+   "se": 0.0003445799909998019,
+   "se_game": 0.00031896257913838574,
+   "lo": -0.000556149803895605,
+   "hi": 0.0006941605410211691,
+   "log_loss": {
+    "base": 0.36549730865544144,
+    "candidate": 0.36556631402400425
+   },
+   "said": {
+    "base": 0.13586627646730118,
+    "candidate": 0.13590274577804518
+   },
+   "scored": 0.13647894469812277,
+   "weeks": 59
+  },
+  "RB": {
+   "rows": 4148,
+   "diff": -0.0002389131167171805,
+   "se": 0.00021872374010102385,
+   "se_game": 0.00026334866244986536,
+   "lo": -0.0007550670145670685,
+   "hi": 0.00027724078113270745,
+   "log_loss": {
+    "base": 0.4816465912224543,
+    "candidate": 0.4814076781057372
+   },
+   "said": {
+    "base": 0.2461513886667336,
+    "candidate": 0.24674937887355025
+   },
+   "scored": 0.2567502410800386,
+   "weeks": 59
+  },
+  "WR": {
+   "rows": 7710,
+   "diff": -8.790535077336773e-05,
+   "se": 0.0002586396745614931,
+   "se_game": 0.0002446486593634495,
+   "lo": -0.0005674079157739917,
+   "hi": 0.0003915972142272562,
+   "log_loss": {
+    "base": 0.40562350523863905,
+    "candidate": 0.4055355998878656
+   },
+   "said": {
+    "base": 0.16728693567790384,
+    "candidate": 0.16794299424435832
+   },
+   "scored": 0.17068741893644618,
+   "weeks": 59
+  },
+  "TE": {
+   "rows": 4942,
+   "diff": 0.00022395080443944441,
+   "se": 0.00025719459186722665,
+   "se_game": 0.0002865189856308394,
+   "lo": -0.00033761609271351807,
+   "hi": 0.0007855177015924069,
+   "log_loss": {
+    "base": 0.3150360675464649,
+    "candidate": 0.3152600183509043
+   },
+   "said": {
+    "base": 0.11899583286726972,
+    "candidate": 0.1193452294220395
+   },
+   "scored": 0.1151355726426548,
+   "weeks": 59
+  }
+ },
+ "weather": {
+  "rough receivers": {
+   "rows": 1823,
+   "diff": -0.0006770170697262349,
+   "se": 0.0009245776058586816,
+   "se_game": 0.0009691119698522817,
+   "lo": -0.0025764416426057924,
+   "hi": 0.0012224075031533228,
+   "log_loss": {
+    "base": 0.366889764068468,
+    "candidate": 0.36621274699874184
+   },
+   "said": {
+    "base": 0.14739759841735112,
+    "candidate": 0.13762105956572684
+   },
+   "scored": 0.1437191442676906,
+   "weeks": 43
+  },
+  "rough the rest": {
+   "rows": 968,
+   "diff": -0.00040200300514511226,
+   "se": 0.000987026618859212,
+   "se_game": 0.0009316522713262986,
+   "lo": -0.0022280079174628897,
+   "hi": 0.0014240019071726654,
+   "log_loss": {
+    "base": 0.4085494096390709,
+    "candidate": 0.40814740663392574
+   },
+   "said": {
+    "base": 0.19700401695379657,
+    "candidate": 0.18971041634864697
+   },
+   "scored": 0.1921487603305785,
+   "weeks": 43
+  },
+  "calm open air receivers": {
+   "rows": 6565,
+   "diff": 4.261061537733436e-05,
+   "se": 0.00014530802613803984,
+   "se_game": 0.00012572305602700804,
+   "lo": -0.0002038020484055844,
+   "hi": 0.00028902327916025314,
+   "log_loss": {
+    "base": 0.3733575814529886,
+    "candidate": 0.37340019206836594
+   },
+   "said": {
+    "base": 0.14673949170647546,
+    "candidate": 0.14581628174057734
+   },
+   "scored": 0.14942878903274942,
+   "weeks": 57
+  },
+  "calm open air the rest": {
+   "rows": 3441,
+   "diff": -9.929658640434123e-05,
+   "se": 0.00010105866040798627,
+   "se_game": 9.918953217150825e-05,
+   "lo": -0.0002937044986373392,
+   "hi": 9.511132582865677e-05,
+   "log_loss": {
+    "base": 0.43049664851511366,
+    "candidate": 0.43039735192870937
+   },
+   "said": {
+    "base": 0.1954349667942186,
+    "candidate": 0.19581858521372375
+   },
+   "scored": 0.2054635280441732,
+   "weeks": 57
+  }
+ },
+ "upper_bound": {
+  "rows": 19296,
+  "diff": -0.00010030842512109298,
+  "se": 0.00014428654484561877,
+  "se_game": 0.00013667981816669345,
+  "lo": -0.00036819594825435815,
+  "hi": 0.00016757909801217222,
+  "log_loss": {
+   "base": 0.3875056094370047,
+   "candidate": 0.3874053010118836
+  },
+  "said": {
+   "base": 0.1652518053005931,
+   "candidate": 0.16593272193231523
+  },
+  "scored": 0.16780679933665008,
+  "weeks": 59
+ },
+ "coefficients_2026_fit": {
+  "wind": -0.01375081427642744,
+  "wind_strong": -0.005315084764366992,
+  "rain": -0.031244337829627836,
+  "cold": -0.00683575146095693,
+  "rec_wind": -0.027921806634161023,
+  "rec_rain": -0.004151572388966073
+ },
+ "training_open_air_without_reanalysis": {
+  "2024": 0,
+  "2025": 0,
+  "2026": 0
+ },
+ "coverage": {
+  "eligible_open_air": 12797,
+  "judged_open_air": 12797,
+  "judged_rows": 19296
+ },
+ "verdict": "FAIL",
+ "seconds": 18.3,
+ "plan_sha256": "cf6f250f60c6e7287692a5bdffce1ed3952a3dad526a7c21b7ae52c313a2767b",
+ "plan_registered_at": "2026-12-25T05:23:58Z",
+ "inputs": {
+  "games": "0fe1672e0fcfb049a4efb89b45d60f72be32459bbd6bf1bcfc71353d829552bd",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "ca762b1737126e0a164c754ff7d05b5e08c84ce22aa5d8032962091388eb75e8",
+  "weather": "599ba1184f3e0a15678e9156f50da6344a8fced29b8e1bfccc51df829b72fa1d"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-25, before this file computed any\nlog loss of any touchdown chance that reads weather.\n\n  The second registration. experiments/weather_td_test.py, the same test,\n  ran once (2026-12-25T05:21Z) and was NOT SCORED: its refitted baseline\n  differed from nfl_td's chances by up to 1.9e-5 (allowed: 1e-6) - the\n  same rows in a different memory order - and its check stopped it before\n  any log loss was computed, so no outcome was read. This file is that\n  test with one change: the baseline is nfl_td.fit itself on the same\n  frame slices nfl_td.walk_forward uses, and the candidate's columns are\n  read from the frame the same way.\n\n  Why. The owner, 2026-12-25: in bad weather the ball is hard to catch, so\n  touchdowns - receivers' above all - are less likely; lower them. The\n  touchdown model (nfl_td, logistic on nfl_td.FEATURES) reads the team's\n  implied points - the market's total and spread where posted, which\n  already price the weather - but nothing that says the weather is bad,\n  so it cannot move scoring from receivers to runners.\n\n  What was seen before. experiments/weather_test.py (run 2026-12-25, FAIL\n  in all three arms): the forecast in the model's game total, receiving\n  and rushing yards. Its total arm went the expected way (-0.09 points a\n  game, -1.2 in wind of 15+ mph) without clearing its rule; receiving yards\n  -0.009 yards; rushing nothing. Nothing has measured weather in the\n  touchdown model.\n\n  The weather. nfl_weather.inputs, as weather_test.py: wind, wind_strong,\n  rain, cold over the game window, 0 under a roof; FITS read the\n  reanalysis, JUDGED rows the forecast issued a day before. Two more, so\n  that receivers can lose more than runners:\n    rec_wind  wind x receiver      receiver: position WR or TE\n    rec_rain  rain x receiver\n  A judged open-air row without a day-ahead forecast is not judged\n  (counted); a training open-air row without reanalysis enters at 0\n  (counted).\n\n  The baseline and the candidate. Baseline: nfl_td's shipped learner\n  (StandardScaler + logistic, C = nfl_td.LOGISTIC_C) on nfl_td.FEATURES,\n  refitted here; it must equal nfl_td.walk_forward's \"logistic\" column on\n  every judged row to 1e-6, or nothing is scored. Candidate: the same\n  learner on the same rows with the six weather columns added. Season S is\n  fitted on nfl_td's labelled rows of nfl_td.TRAIN_FROM (2013) to S - 1.\n\n  The rows. nfl_td's rows (one per player-game), labelled, seasons 2024,\n  2025 and 2026, kicked off before 2026-12-25T00:00Z.\n\n  The measure. Per row, the candidate's log loss minus the baseline's; its\n  mean; its standard error clustered by week (season and week: a week's\n  weather systems span several games), with G/(G-1).\n\n  The rule. PASS only if the mean's two-sided 95% interval (z = 1.96) lies\n  entirely below 0.\n\n  What ships. By the owner's instruction the touchdown chances read the\n  weather whatever the verdict, labelled with it (as the game total, by\n  the owner's choice after weather_test.py). A PASS lets the label say the\n  weather was measured to help; a FAIL says it did not clear its test.\n  One exception: if the interval lies entirely ABOVE 0 - the weather\n  measured to make the chances worse - nothing ships and the owner is\n  told.\n\n  Secondary, reported and never a reason to pass: each season; by\n  position (QB, RB, WR, TE); the rows in rough weather (open air and wind\n  15+ mph, rain 1 mm+ or 32F or below) and in calm weather - the mean\n  chance each projection gave and the share that scored, for receivers\n  (WR, TE) and for the rest; the upper bound - the judged rows with the\n  reanalysis in place of the forecast; the candidate's weather\n  coefficients (standardised scale) in the 2026 fit.\n\n  Smallest detectable effect (from --dry-run, which reads no judged\n  outcome: each judged row's outcome is drawn 200 times from the\n  baseline's own chance, d is scored on those draws with both projections,\n  and the week-clustered standard error averaged; 80% power at the\n  two-sided z = 1.96):\n    0.00040 nats a player-game (predicted SE 0.00014), on 19,296 judged\n    rows in 59 weeks. The registry's yardstick for \"NFL touchdown log\n    loss\" (scripts/registered/registry.json) is 0.00033: this test cannot\n    quite see an effect that size.\n  A fail smaller than this is not evidence that the weather does nothing.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into weather_td_test2_plan.sha256 at registration,\n  and main() refuses to run if either has moved.\n\n"
+}
