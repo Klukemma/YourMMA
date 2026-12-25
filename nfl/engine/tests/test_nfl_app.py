@@ -1856,3 +1856,38 @@ def test_the_bet_board_shows_each_side_its_price_and_what_a_hundred_wins_with_ou
     week["games"] = [_lines_game(market=pushed, status="final", kickoff="2020-10-25T20:25:00Z", score={"home": 17, "away": 24})]
     board = _render(tmp_path, week)["week"].split('<div class="betboard"', 1)[1]
     assert board.count("push: the $100 back") == 2 and board.count(">Push</span>") == 2
+
+
+@needs_node
+def test_each_game_shows_its_weather_what_reads_it_and_the_tests_verdict_from_the_payload(tmp_path):
+    wx = {"roofed": False, "source": "Open-Meteo forecast", "wind_mph": 16.4, "precip_mm": 2.3, "temp_f": 35,
+          "fetched_at": "2026-10-24T14:00:00Z", "window_hours": 3}
+    g = _lines_game(weather=wx, total_weather=True, td_weather=True, model_total_no_weather=53.2)
+    week = {"season": 2026, "week": 7, "label": "Week 7", "games": [g],
+            "weather_model": {"total": {"verdict": "FAIL"}, "td": {"verdict": "FAIL"}},
+            "line_record": {"total": {"2016-2025": {"0": {"bets": 2100, "hit_rate": 0.501}, "3": {"bets": 450, "hit_rate": 0.522}}},
+                            "total_weather": {"2024-2026": {"0": {"bets": 700, "hit_rate": 0.511}, "3": {"bets": 180, "hit_rate": 0.533}}}}}
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    row = closed.split('<span class="k">Weather</span>', 1)[1].split("</div>", 1)[0]
+    assert "Rough weather" in row and "35°F" in row and "wind 16 mph" in row and "rain 2.3 mm" in row
+    assert "Open-Meteo forecast for the first 3 hours" in row
+    assert "read by the model's total and the touchdown chances (not proven: their tests did not pass)" in html_escape(row, quote=False) \
+        or "read by the model&#39;s total and the touchdown chances (not proven: their tests did not pass)" in row
+    board = closed.split('<div class="betboard"', 1)[1]
+    # The total row: the weather total, the one without beside it, and the weather total's own record.
+    assert "model: 50.5 with the weather (53.2 without)" in board
+    assert "won 53.3% of 180 past bets (2024-2026)" in board and "2016-2025" not in board
+    # The verdicts come from the payload: a pass reads as one, each its own when they differ.
+    week["weather_model"] = {"total": {"verdict": "PASS"}, "td": {"verdict": "FAIL"}}
+    row = _render(tmp_path, week)["week"].split('<span class="k">Weather</span>', 1)[1].split("</div>", 1)[0]
+    assert "(its test passed) and the touchdown chances (not proven: its test did not pass)" in row
+    # Under a roof; a total without weather keeps the backtest's record and no "with the weather".
+    week["games"] = [_lines_game(weather={"roofed": True, "roof": "dome"}, total_weather=False, td_weather=False)]
+    closed = _render(tmp_path, week)["week"].split("</summary>", 1)[0]
+    assert "Under a roof" in closed and "a dome: no weather on the field" in closed
+    assert "the model does not read it for this game" in closed and "with the weather" not in closed
+    assert "(2016-2025)" in closed
+    # No forecast yet: says why, never a 0.
+    week["games"] = [_lines_game(weather={"roofed": False, "missing": "no forecast on file yet: Open-Meteo forecasts 16 days ahead"})]
+    row = _render(tmp_path, week)["week"].split('<span class="k">Weather</span>', 1)[1].split("</div>", 1)[0]
+    assert "no forecast on file yet" in row and "0 mph" not in row

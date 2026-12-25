@@ -257,6 +257,50 @@ def roofed_of(frame):
     return frame["roof_class"].isin(ROOFED).to_numpy()
 
 
+def game_inputs(game_id, roof_class, store, kind="forecast"):
+    """INPUTS for one game: 0 under a roof, `kind`'s weather in the open,
+    None for a game in the open with none on file."""
+    w = inputs([game_id], [roof_class in ROOFED], store, kind).iloc[0]
+    vals = w[INPUTS].to_numpy(float)
+    return {c: float(v) for c, v in zip(INPUTS, vals)} if np.isfinite(vals).all() else None
+
+
+# The touchdown model's weather columns (experiments/weather_td_test2.py):
+# INPUTS, and wind and rain again for receivers, so a receiver can lose more
+# than a runner.
+RECEIVERS = ("WR", "TE")
+TD_INPUTS = INPUTS + ["rec_wind", "rec_rain"]
+
+
+def td_columns(positions, w):
+    """{TD_INPUTS column: array} for rows of `positions` from INPUTS `w`
+    (a frame of aligned rows, or one game's dict)."""
+    rec = pd.Series(positions).isin(RECEIVERS).to_numpy(float)
+    out = {c: np.broadcast_to(np.asarray(w[c], float), rec.shape).copy() for c in INPUTS}
+    out["rec_wind"] = out["wind"] * rec
+    out["rec_rain"] = out["rain"] * rec
+    return out
+
+
+TESTS = {"total": ("experiments/weather_test.json", lambda r: r["arms"]["total"]["verdict"]),
+         "td": ("experiments/weather_td_test2.json", lambda r: r["verdict"])}
+
+
+def verdicts(root=Path(__file__).resolve().parent):
+    """week.json's "weather_model": for the total and the touchdown chances,
+    which pre-registered test measured them and its verdict, read from the
+    result files (None where a file is missing)."""
+    out = {}
+    for k, (rel, read) in TESTS.items():
+        path = root / rel
+        try:
+            verdict = read(json.loads(path.read_text()))
+        except (OSError, KeyError, ValueError):
+            verdict = None
+        out[k] = {"test": f"nfl/engine/{rel.replace('.json', '.py')}", "verdict": verdict}
+    return out
+
+
 def played_open_air(frame, seasons, before=None):
     """Games of `seasons` (inclusive pair) in the open (not under a roof),
     kicked off before `before` (default now)."""
@@ -326,16 +370,83 @@ FIRST = {"forecast_day1": 2024, "reanalysis": 2002}
 def card(game_id, roof_class, store):
     """What a game's card shows: under a roof, or the latest forecast on
     file for its window (kind "forecast"; for a played game, the last one
-    fetched before kickoff) - else why there is none."""
+    fetched before kickoff, else the one issued the day before) - else why
+    there is none."""
     if roof_class in ROOFED:
         return {"roofed": True, "roof": roof_class}
-    w = store[(store["game_id"] == game_id) & (store["kind"] == "forecast")]
+    mine = store[store["game_id"] == game_id]
+    w = mine[mine["kind"] == "forecast"]
+    source = "Open-Meteo forecast"
+    if not len(w):
+        w, source = mine[mine["kind"] == "forecast_day1"], "Open-Meteo forecast issued the day before"
     if not len(w):
         return {"roofed": False, "missing": "no forecast on file yet: Open-Meteo forecasts 16 days ahead"}
     r = w.iloc[-1]
-    return {"roofed": False, "source": "Open-Meteo forecast", "wind_mph": round(float(r["wind_mph"]), 1),
+    return {"roofed": False, "source": source, "wind_mph": round(float(r["wind_mph"]), 1),
             "precip_mm": round(float(r["precip_mm"]), 1), "temp_f": round(float(r["temp_f"])),
             "fetched_at": r["fetched_at"], "window_hours": WINDOW_HOURS}
+
+
+# ---------------------------------------------------------------- the game total
+
+# The owner's choice (2026-12-25, after experiments/weather_test.py FAILED -
+# see its notes): the model's game total reads the weather anyway, labelled.
+# The rule is the test's candidate exactly: nfl_model's total ridge
+# (StandardScaler + Ridge, nfl_model.RIDGE_ALPHA) on nfl_features.
+# TOTAL_FEATURES plus INPUTS, fitted on the played games of
+# nfl_backtest.TRAIN_FROM to the season before with the reanalysis (an
+# open-air game without one enters at 0), and read with the latest forecast
+# (a game under a roof at 0). A game in the open with no forecast on file
+# keeps nfl_model's total without weather.
+RECORD_FROM = FIRST["forecast_day1"]     # the first season a forecast from before kickoff is on file
+
+
+def _total_x(frame, w):
+    import nfl_features as nf
+    import nfl_model as nm
+    return np.column_stack([nm._x(frame, nf.TOTAL_FEATURES), np.nan_to_num(w[INPUTS].to_numpy(float), nan=0.0)])
+
+
+def fit_total(frame, season, store):
+    """The weather total's ridge for `season`: fitted on frame's played games
+    of nfl_backtest.TRAIN_FROM to season - 1, with the reanalysis."""
+    import nfl_backtest as bt
+    import nfl_model as nm
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    train = frame[frame["played"] & frame["season"].between(bt.TRAIN_FROM, season - 1)]
+    w = inputs(train["game_id"], roofed_of(train), store, "reanalysis")
+    model = make_pipeline(StandardScaler(), Ridge(alpha=nm.RIDGE_ALPHA))
+    return model.fit(_total_x(train, w), train["total"].astype(float).to_numpy())
+
+
+def total_for(model, rows, store, kind="forecast"):
+    """The weather total for `rows` (frame rows) with `kind`'s weather; NaN
+    for a game in the open with none on file."""
+    w = inputs(rows["game_id"], roofed_of(rows), store, kind)
+    pred = model.predict(_total_x(rows, w))
+    pred[~np.isfinite(w[INPUTS].to_numpy(float)).all(axis=1)] = np.nan
+    return pred
+
+
+def total_record(frame, store, last_season, edges=(0, 1.5, 3)):
+    """The weather total's side of the closing total, as nfl_backtest.
+    line_report() reads nfl_model's: each season from RECORD_FROM to
+    `last_season` read with the forecast issued the day before kickoff, by
+    a fit on the seasons before it. {"<first>-<last>": {edge: {bets,
+    hit_rate}}}, or {} before any such game is played."""
+    import nfl_backtest as bt
+    pred = pd.Series(np.nan, index=frame.index)
+    for season in range(RECORD_FROM, last_season + 1):
+        rows = frame[(frame["season"] == season) & frame["played"]]
+        before = frame["played"] & frame["season"].between(bt.TRAIN_FROM, season - 1)
+        if len(rows) and before.any():
+            pred.loc[rows.index] = total_for(fit_total(frame, season, store), rows, store, "forecast_day1")
+    if not pred.notna().any():
+        return {}
+    return bt.line_report(frame, pred, frame["total_line"], frame["total"],
+                          periods=((RECORD_FROM, last_season),), edges=edges)
 
 
 if __name__ == "__main__":

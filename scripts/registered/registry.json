@@ -4362,6 +4362,78 @@
   },
   {
    "sport": "NFL",
+   "test": "weather_test",
+   "arm": "total, 2024-2026 forecast",
+   "kind": "NFL game total MAE",
+   "n": 794,
+   "effect": -0.0910769457135904,
+   "lo": -0.21436980819309556,
+   "hi": 0.03221591676591476,
+   "alpha": 0.016666657570408194,
+   "se": 0.0515012082304385,
+   "mde": 0.16663737288090233,
+   "better": "lower",
+   "verdict": "FAIL",
+   "note": "the day-ahead forecast; week-clustered; family of three",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "weather_test",
+   "arm": "rec, 2024-2026 forecast",
+   "kind": "NFL receiving yards MAE",
+   "n": 11806,
+   "effect": -0.008601423114165632,
+   "lo": -0.026080028305013533,
+   "hi": 0.008877182076682269,
+   "alpha": 0.016666657570408194,
+   "se": 0.007301065669240303,
+   "mde": 0.023623337085790775,
+   "better": "lower",
+   "verdict": "FAIL",
+   "note": "the day-ahead forecast; week-clustered; family of three",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "weather_test",
+   "arm": "rush, 2024-2026 forecast",
+   "kind": "NFL rushing yards MAE",
+   "n": 5720,
+   "effect": 0.0010232120081041223,
+   "lo": -0.002071352139441813,
+   "hi": 0.004117776155650057,
+   "alpha": 0.016666657570408194,
+   "se": 0.0012926441104545298,
+   "mde": 0.004182480878357439,
+   "better": "lower",
+   "verdict": "FAIL",
+   "note": "the day-ahead forecast; week-clustered; family of three",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
+   "test": "weather_td_test2",
+   "arm": "weather, 2024-2026 forecast",
+   "kind": "NFL touchdown log loss",
+   "n": 19296,
+   "effect": -3.065681746616943e-05,
+   "lo": -0.00026013933655452546,
+   "hi": 0.00019882570162218661,
+   "alpha": 0.05,
+   "se": 0.00011708506844429593,
+   "mde": 0.0003280237970152846,
+   "better": "lower",
+   "verdict": "FAIL",
+   "note": "the day-ahead forecast; week-clustered",
+   "role": "primary",
+   "cleared": false
+  },
+  {
+   "sport": "NFL",
    "test": "sgp2_pair_test",
    "arm": "challenger minus incumbent, SMALL",
    "kind": "NFL ticket hit rate",
@@ -4775,6 +4847,11 @@
    "yardstick": null,
    "reason": "fewer than 3 past effects of this kind"
   },
+  "NFL game total MAE": {
+   "arms": 1,
+   "yardstick": null,
+   "reason": "fewer than 3 past effects of this kind"
+  },
   "NFL passing yards MAE": {
    "arms": 3,
    "yardstick": 0.10302452661433743,
@@ -4787,21 +4864,24 @@
    ]
   },
   "NFL receiving yards MAE": {
-   "arms": 7,
-   "yardstick": 0.009787283398275327,
-   "not_cleared": 6,
-   "could_not_see_the_yardstick": 2,
+   "arms": 8,
+   "yardstick": 0.009559428461015443,
+   "not_cleared": 7,
+   "could_not_see_the_yardstick": 3,
    "those": [
     "own_injury_test C_own",
-    "qb_change_test C"
+    "qb_change_test C",
+    "weather_test rec, 2024-2026 forecast"
    ]
   },
   "NFL rushing yards MAE": {
-   "arms": 6,
-   "yardstick": 0.020757631361719153,
-   "not_cleared": 3,
-   "could_not_see_the_yardstick": 0,
-   "those": []
+   "arms": 7,
+   "yardstick": 0.01682050107419581,
+   "not_cleared": 4,
+   "could_not_see_the_yardstick": 1,
+   "those": [
+    "qb_change_test R"
+   ]
   },
   "NFL ticket hit rate": {
    "arms": 1,
@@ -4814,11 +4894,13 @@
    "reason": "fewer than 3 past effects of this kind"
   },
   "NFL touchdown log loss": {
-   "arms": 10,
-   "yardstick": 0.0003285442632858461,
-   "not_cleared": 5,
-   "could_not_see_the_yardstick": 0,
-   "those": []
+   "arms": 11,
+   "yardstick": 0.00030766333469840377,
+   "not_cleared": 6,
+   "could_not_see_the_yardstick": 1,
+   "those": [
+    "weather_td_test2 weather, 2024-2026 forecast"
+   ]
   },
   "NFL vacated usage C loss": {
    "arms": 1,

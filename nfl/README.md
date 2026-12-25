@@ -184,6 +184,32 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   was started and the weather question for passing yards is closed. The effect is below what the
   test could detect (0.25 yards), so this is not proof that wind does nothing. The gain was in
   winds of 15 mph and up, which is only a hypothesis for a new test.
+- **Game-day weather: the total, receiving and rushing yards, failed; shipped for the total by the
+  owner's choice** (`nfl/engine/experiments/weather_test.py`, registered and run once on
+  2026-12-25). `nfl/engine/nfl_weather.py` stores each open-air game's wind, rain and temperature
+  over its first three hours from Open-Meteo (free, no key): the reanalysis since 2002 (what a
+  model is fitted on) and the forecast issued the day before (from 2024, what a test is judged on).
+  Wind, strong wind, rain and cold were added to the game total and to receiving and rushing yards,
+  judged at a family-wise 95% on 2024-2026. None cleared it. The total's error moved -0.09 points a
+  game (-0.21 to +0.03; the smallest effect the test could see was 0.15), most in rough weather:
+  -1.15 in wind of 15 mph and up (26 games), -0.39 in rain, -0.41 in freezing cold. With the actual
+  weather on 2016-2023 it cleared (-0.10, -0.18 to -0.02). Receiving yards -0.009, rushing nothing.
+  After the result the owner chose to have the total read the weather anyway: the model's total,
+  its predicted score and the bet board's side of the total use the latest forecast, and each card
+  says the test did not pass. The side of the closing total it took on 2024-2026 won 52.0% of 791
+  (without weather: 51.7%); that record, read with the day-ahead forecast, is printed under the
+  total pick. The first-touchdown side keeps the total without weather.
+- **Game-day weather in the touchdown chances, failed; shipped by the owner's instruction**
+  (`nfl/engine/experiments/weather_td_test2.py`, registered and run once on 2026-12-25). The owner
+  asked that bad weather lower the touchdown chances. The same weather, plus wind and rain again for
+  wide receivers and tight ends, was added to the touchdown model and judged by log loss on
+  2024-2026 at 95%: -0.00003 a player-game (-0.00026 to +0.00020; the smallest effect the test could
+  see was 0.0004). In rough weather the chances fall (receivers' by about a point); 2024 alone was
+  worse with it. The plan shipped it whatever the verdict unless it was measured to hurt, so the
+  chances read the latest forecast, and each card says the test did not pass. Its first
+  registration (`weather_td_test.py`) scored nothing: its baseline missed the shipped model's by
+  2e-5, so it stopped before computing a log loss, and it was re-registered with the shipped code's
+  own fit.
 
 - **The player's own injury tag (B1-08 with C1-08)** (`nfl/engine/experiments/own_injury_test.py`,
   registered and run once on 2026-12-23; family of four, the vacated design). The player's own
@@ -264,7 +290,8 @@ choose on 2006-2015, and ship only what does not make 2016-2025 worse for the pi
   2014-2019 the player's own red-zone and goal-to-go shares, added on top of the coach set, made the
   touchdown log loss worse (+0.00005, SE 0.00008), so the yard-bucket version was not built.
 - **Weather forecasts for passing yards (A1-16)** are the same work as F1-12 above and close with
-  it: no forecast store was started.
+  it: no forecast store was started. (2026-12-25: a store exists now, for the total and the
+  touchdown chances above; passing yards still do not read it.)
 
 ## The game card at a glance (N2-01)
 
@@ -511,13 +538,16 @@ A rookie leg is a touchdown leg on a player in his first NFL season.
   is the starting quarterback: if the schedule's projected starter is listed Out, the model
   uses the team's last starter instead, and the app says so.
 - **Weather is left out.** The schedule records temperature and wind after the game, and no
-  forecast was ever stored.
+  forecast was ever stored. *Since 2026-12-25:* the forecast is stored (`nfl_weather.py`) and the
+  game total and the touchdown chances read it, though neither cleared its test (above); every
+  card shows the forecast and says what reads it. The winner, the spread and the yards do not.
 
 ## Files
 
     nfl/engine/nfl_data.py        nflverse snapshot: sync + loaders (franchise codes, UTC kickoffs)
     nfl/engine/nfl_elo.py         Elo
     nfl/engine/nfl_features.py    one kickoff-ordered pass -> pre-game features
+    nfl/engine/nfl_weather.py     game-day weather (Open-Meteo): the store, the inputs, the weather total
     nfl/engine/nfl_model.py       winner / margin / total models, market blend, walk-forward
     nfl/engine/nfl_backtest.py    protocol, metrics, confidence bands, value gate
     nfl/engine/nfl_odds.py        the-odds-api (ODDS_API_KEY) with cache; schedule lines as fallback

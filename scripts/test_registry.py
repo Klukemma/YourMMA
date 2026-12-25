@@ -205,6 +205,28 @@ def rows():
                     "n": j["rows"], "effect": j["diff"], "lo": j["lo"], "hi": j["hi"], "alpha": 0.05, "se": j["se_game"],
                     "mde": pc.mde(j["se_game"], 0.05), "better": "lower", "verdict": w["verdict"],
                     "note": "recorded game wind: an upper bound on a forecast; week-clustered"})
+    # The game-day weather tests (2026-12-25): the total and the yards on
+    # the forecast issued the day before (Bonferroni over three arms), and
+    # the touchdown chances; week-clustered.
+    wt = NFL / "weather_test.json"
+    if wt.exists():
+        w = json.loads(wt.read_text())
+        alpha = 2 * (1 - NormalDist().cdf(w["z"]))
+        names = {"total": "NFL game total MAE", "rec": "NFL receiving yards MAE", "rush": "NFL rushing yards MAE"}
+        for arm, a in w["arms"].items():
+            j = a["judged"]
+            out.append({"sport": "NFL", "test": "weather_test", "arm": f"{arm}, 2024-2026 forecast", "kind": names[arm],
+                        "n": j["rows"], "effect": j["diff"], "lo": j["lo"], "hi": j["hi"], "alpha": alpha,
+                        "se": j["se_game"], "mde": pc.mde(j["se_game"], alpha), "better": "lower",
+                        "verdict": a["verdict"], "note": "the day-ahead forecast; week-clustered; family of three"})
+    wtd = NFL / "weather_td_test2.json"
+    if wtd.exists():
+        w = json.loads(wtd.read_text())
+        j = w["judged"]
+        out.append({"sport": "NFL", "test": "weather_td_test2", "arm": "weather, 2024-2026 forecast", "kind": "NFL touchdown log loss",
+                    "n": j["rows"], "effect": j["diff"], "lo": j["lo"], "hi": j["hi"], "alpha": 0.05, "se": j["se_game"],
+                    "mde": pc.mde(j["se_game"], 0.05), "better": "lower", "verdict": w["verdict"],
+                    "note": "the day-ahead forecast; week-clustered"})
     pair = json.loads((NFL / "sgp2_pair_test.json").read_text())
     d = pair["pooled_small_hit_diff"]
     se = (d["hi"] - d["lo"]) / (2 * z)

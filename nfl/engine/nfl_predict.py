@@ -85,6 +85,7 @@ import nfl_returning as nret
 import nfl_sgp as sgp
 import nfl_sgp2 as sgp2
 import nfl_td as ntd
+import nfl_weather as nw
 import nfl_vacated as nv
 
 LOG = Path(os.environ.get("NFL_PREDICTIONS_LOG") or (nd.DATA / "prediction_history.json"))
@@ -629,6 +630,26 @@ def predict_game(row, models, market, tiers):
     return out
 
 
+def weather_total(game, row, model, store):
+    """The model's total and its side of the market's total read the game's
+    weather (nfl_weather.total_for, the latest forecast): model_total
+    becomes the weather total, model_total_no_weather keeps predict_game()'s,
+    and total_weather says which the card shows. A game in the open with no
+    forecast on file (or no weather model) keeps the total without weather."""
+    game["model_total_no_weather"] = game.get("model_total")
+    game["total_weather"] = False
+    if model is None or game.get("model_total") is None:
+        return game
+    t = float(nw.total_for(model, row.to_frame().T.infer_objects(), store)[0])
+    if not np.isfinite(t):
+        return game
+    game["model_total"], game["total_weather"] = t, True
+    if game.get("market_total") is not None:
+        gap = t - game["market_total"]
+        game["total_pick"] = {"side": "OVER" if gap > 0 else "UNDER", "line": game["market_total"], "edge": abs(gap)}
+    return game
+
+
 # ---------------------------------------------------------------- the run
 
 def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
@@ -702,7 +723,21 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     td_lines = ntd.load_lines()          # also each listed player's last five (nfl_form)
     td_built = ntd.build_with_state(games, td_lines)
     td_report = ntd.report(td_built[0], ntd.walk_forward(td_built[0]))
-    td_live = ntd.fit_live(season, games=games, built=td_built)
+    # The forecast for each open-air game of the week (Open-Meteo, free),
+    # and the played games' weather for the store; offline, what is stored.
+    weather = nw.refresh(frame, now, set(slate["game_id"]), log=log) if sync else nw.load()
+    roof = dict(zip(frame["game_id"], frame["roof_class"]))
+    try:   # the touchdown chances read the weather (the owner's instruction; nfl_td.WEATHER_FEATURES)
+        td_live = ntd.fit_live(season, games=games, built=td_built, roof=roof, weather=weather)
+    except Exception as err:   # never stops a card going out
+        log(f"   [weather] touchdown chances without the weather: {err}")
+        td_live = ntd.fit_live(season, games=games, built=td_built)
+    try:   # the game total reads the weather (the owner's choice; nfl_weather.fit_total)
+        wx_total = nw.fit_total(frame, season, weather)
+        wx_record = nw.total_record(frame, weather, season)
+    except Exception as err:
+        log(f"   [weather] the total without the weather: {err}")
+        wx_total, wx_record = None, {}
     td_ships = ntd.shipped_groups(td_report)
     props_built = nprops.build_with_state(games, nprops.load_lines(), listed=td_built[1]["listed"],
                                           injuries=injuries, last=td_built[1]["last_table"])
@@ -731,6 +766,7 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
             "neutral": bool(row["neutral"]), "div_game": bool(row["div_game"]),
             "roof": row["roof"] if isinstance(row["roof"], str) else row["roof_class"],
             "stadium": row["stadium"] if isinstance(row["stadium"], str) else None,
+            "weather": nw.card(row["game_id"], row["roof_class"], weather),
             "home_rest": _num(row["home_rest_days"]), "away_rest": _num(row["away_rest_days"]),
             "elo": {"home": _num(row["home_elo"]), "away": _num(row["away_elo"])},
             "home_qb": qb_info(row, "home", state, qb_names),
@@ -770,13 +806,16 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
                 game[f"{side}_qb"]["replaced_why"] = why_replaced(
                     injuries, season, week, row[side], before[side].get("id"), name)
             game.update(predict_game(row, models[season], market, tiers))
-            nftd.attach(game, first_td_live)
+            nftd.attach(game, first_td_live)     # the first-TD side reads the total without weather
+            wx_in = nw.game_inputs(row["game_id"], row["roof_class"], weather)
+            weather_total(game, row, wx_total, weather)
+            game["td_weather"] = wx_in is not None and td_live.weather is not None
             out_now = off_roster(players.rosters, season, week)
             rec_proj = {}
             for side in ("home", "away"):
                 game[f"{side}_td"], game[f"{side}_td_all"] = touchdown_picks(
                     td_live, players, row, side, game, market, full_injuries[side], out_now, season,
-                    week, ships=td_ships)
+                    week, ships=td_ships, weather=wx_in)
                 proj, game[f"{side}_leaders"] = yardage(props_live, players, row, side, game, market,
                                                         full_injuries[side], out_now, season, week,
                                                         td_live=td_live,
@@ -858,7 +897,13 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
         "total_enabled_at": backtest.get("total_enabled_at"),
         # The model's spread and total sides' backtest record, printed under
         # the side the bet board marks as ours (the owner's choice, 2026-12-24).
-        "line_record": {"spread": backtest.get("spread"), "total": backtest.get("total")},
+        "line_record": {"spread": backtest.get("spread"), "total": backtest.get("total"),
+                        # the weather total's side, read with the forecast issued the day before
+                        # kickoff (nfl_weather.total_record): printed under a total that reads weather
+                        "total_weather": wx_record or None},
+        # Which pre-registered tests measured the weather the total and the
+        # touchdown chances read, and their verdicts (nfl_weather.verdicts).
+        "weather_model": nw.verdicts(),
         "caveats": cav, "as_of": stamp(now),
         "sgp": nx.sgp_block(history, nx.load_sgp_history(sgp2_history), nx.load_sgp_history(sgp_history)),
         "first_td": nftd.record(),
@@ -887,7 +932,8 @@ def run(sync=True, now=None, out_dir=nx.APP_DATA, log_path=LOG, log=print,
     return out_games
 
 
-def touchdown_picks(live, players, row, side, game, market, injuries, off, season, week, ships=()):
+def touchdown_picks(live, players, row, side, game, market, injuries, off, season, week, ships=(),
+                    weather=None):
     """(the team's TD_SHOWN most likely scorers, every player a bettor can
     back to score) for a game still to come.
 
@@ -900,14 +946,16 @@ def touchdown_picks(live, players, row, side, game, market, injuries, off, seaso
     or off the active roster are left out, Doubtful and Questionable ones
     kept and marked - every probability is conditional on the player playing.
     Those listed Out or Doubtful are also who else is out (listed_out()):
-    their carries and targets are read as going to the others."""
+    their carries and targets are read as going to the others. `weather`:
+    the game's nfl_weather inputs, read by the touchdown model's weather
+    learner (nfl_td.predict_team)."""
     home = side == "home"
     implied, _against = _implied(game, market, home)
     status, exclude, roster = _who_plays(players, row, side, injuries, off, season, week)
     full = ntd.predict_roster(live, row[side], implied, home, exclude=exclude, roster=roster,
                               bettable=_bettable(players, row, side, season, week),
                               playoff=row["game_type"] != "REG", ships=ships, game_id=row["game_id"],
-                              out_ids=listed_out(injuries))
+                              out_ids=listed_out(injuries), weather=weather)
     entries = [{"gsis_id": p["gsis_id"], "name": p["name"], "position": p["position"],
                 "prob": p["prob"], "tds_season": p["tds_season"], "games_season": p["games_season"],
                 "status": status.get(p["gsis_id"], "active")} for p in full]
