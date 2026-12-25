@@ -2799,8 +2799,8 @@
    "blend": {
     "2006-2015": {
      "accuracy": 0.5259324168903007,
-     "brier": 0.5849145214407315,
-     "log_loss": 0.9808168979698635,
+     "brier": 0.5849145214414093,
+     "log_loss": 0.9808168979709372,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
@@ -2817,16 +2817,16 @@
    "model": {
     "2006-2015": {
      "accuracy": 0.5205652007229311,
-     "brier": 0.5897579969695496,
-     "log_loss": 0.9878265555926677,
+     "brier": 0.5897579969695463,
+     "log_loss": 0.9878265555926603,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
     },
     "2016-2025": {
      "accuracy": 0.5334522747546833,
-     "brier": 0.5800638617302333,
-     "log_loss": 0.9753568321809263,
+     "brier": 0.5800638617302322,
+     "log_loss": 0.9753568321809251,
      "market_accuracy": 0.5408675289919714,
      "market_log_loss": 0.9651619270661266,
      "matches": 17936
@@ -3157,7 +3157,7 @@
   "run_at": "2026-12-22T15:42:55Z",
   "test": "soccer/engine/experiments/pick_drift_test.py"
  },
- "generated": "2026-12-25T21:42:09Z",
+ "generated": "2026-12-25T22:11:14Z",
  "model_through": "2026-12-23",
  "schema": 1,
  "track_record": {
@@ -3236,11 +3236,11 @@
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 415.8575326882792,
+     "expected": 415.8575326882791,
      "hi": 439,
      "level": 0.9,
      "lo": 393,
-     "miss_rate": 0.09428232157925452,
+     "miss_rate": 0.0942823215792545,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3378,7 +3378,7 @@
      "hi": 208,
      "level": 0.9,
      "lo": 178,
-     "miss_rate": 0.08450302391294325,
+     "miss_rate": 0.08450302391294323,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3405,22 +3405,22 @@
      },
      "diff": {
       "groups": 8,
-      "hi": 0.007008951774194265,
+      "hi": 0.007008951774194266,
       "level": 0.95,
-      "lo": -0.005537190374159954,
-      "mean": 0.0007358807000171561
+      "lo": -0.005537190374159953,
+      "mean": 0.0007358807000171568
      },
      "level": 0.95,
      "market": {
       "games": 289,
-      "log_loss": 0.9649093936858328,
+      "log_loss": 0.9649093936858331,
       "rate": 0.5397923875432526,
       "right": 156
      },
      "market_own": 41,
      "ours": {
       "games": 289,
-      "log_loss": 0.9656452743858497,
+      "log_loss": 0.9656452743858495,
       "rate": 0.5397923875432526,
       "right": 156
      },
@@ -5552,7 +5552,7 @@
   "corrected": 0,
   "expected_range": {
    "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-   "expected": 788.4375952260887,
+   "expected": 788.4375952260888,
    "hi": 820,
    "level": 0.9,
    "lo": 757,
@@ -5832,10 +5832,10 @@
    },
    "diff": {
     "groups": 9,
-    "hi": 0.0005295590294874418,
+    "hi": 0.0005295590294874413,
     "level": 0.95,
-    "lo": -0.006534646366933873,
-    "mean": -0.0030025436687232156
+    "lo": -0.0065346463669338755,
+    "mean": -0.003002543668723217
    },
    "level": 0.95,
    "market": {
