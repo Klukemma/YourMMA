@@ -111,6 +111,32 @@ POST-REGISTRATION NOTES - added after registration. Nothing above this line
 changes: its sha256 is in weather_test_plan.sha256 and main() refuses to run
 if it moves.
 
+  Run once, 2026-12-25 (registered 04:59:59Z). Result in weather_test.json.
+  Every baseline reproduced the shipped model (largest gap 1e-10).
+
+  VERDICT: FAIL in all three arms.
+    total  -0.091 points a game (MAE 10.39 -> 10.30), interval -0.214 to
+           +0.032, on 794 games. 2024 +0.05, 2025 -0.16, 2026 -0.17. In the
+           bands: wind 15+ mph -1.15 (26 games), rain 1 mm+ -0.39 (47),
+           freezing -0.41 (52), calm and dry -0.09, under a roof +0.01. The
+           upper bound with the actual weather: -0.114 on the same games;
+           -0.101 (-0.180 to -0.023) on 2016-2023, which clears. The side of
+           the closing total: 409 of 791 without weather, 411 with.
+           Coefficients (standardised): wind -1.35, strong wind -0.22, rain
+           -0.73, cold -0.28. The observed effect is below the plan's
+           smallest detectable one (0.150): not evidence of no effect.
+    rec    -0.009 yards (-0.026 to +0.009); wind 15+ -0.28.
+    rush   +0.001 yards (-0.002 to +0.004): nothing.
+
+  THE OWNER'S CHOICE, 2026-12-25, after this result: the model's game
+  total, the predicted score built from it and the bet board's side of the
+  total read the weather anyway - the candidate's rule (fitted on the
+  reanalysis, live on the latest forecast; a game in the open without a
+  forecast keeps the total without weather) - labelled on every card as not
+  having cleared this test, its live record kept. The total that other
+  models read (nfl_first_td's input, total_pred) is unchanged. Receiving
+  and rushing yards do not read the weather.
+
     python nfl/engine/experiments/weather_test.py --dry-run
     python nfl/engine/experiments/weather_test.py --register
     python nfl/engine/experiments/weather_test.py

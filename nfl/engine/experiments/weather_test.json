@@ -1,0 +1,543 @@
+{
+ "generated": "2026-12-25T05:00:34Z",
+ "cut": "2026-12-25 00:00:00",
+ "z": 2.39398,
+ "inputs_used": [
+  "wind",
+  "wind_strong",
+  "rain",
+  "cold"
+ ],
+ "checks": {
+  "total": {
+   "ok": true,
+   "max_abs_gap": 1.2789769243681803e-13
+  },
+  "rec": {
+   "ok": true,
+   "max_abs_gap": 2.916067387559451e-11
+  },
+  "rush": {
+   "ok": true,
+   "max_abs_gap": 1.340509925285005e-10
+  }
+ },
+ "arms": {
+  "total": {
+   "judged": {
+    "rows": 794,
+    "diff": -0.0910769457135904,
+    "se": 0.045385832145054435,
+    "se_game": 0.0515012082304385,
+    "lo": -0.21436980819309556,
+    "hi": 0.03221591676591476,
+    "mae": {
+     "base": 10.392620343824923,
+     "candidate": 10.301543398111331
+    },
+    "weeks": 59
+   },
+   "pass": false,
+   "by_season": {
+    "2024": {
+     "rows": 285,
+     "diff": 0.04856159031022267,
+     "se": 0.06461732700593198,
+     "se_game": 0.07050108497996614,
+     "lo": -0.12021659711011667,
+     "hi": 0.217339777730562,
+     "mae": {
+      "base": 9.812156824760814,
+      "candidate": 9.860718415071036
+     },
+     "weeks": 22
+    },
+    "2025": {
+     "rows": 285,
+     "diff": -0.16492075918163976,
+     "se": 0.07777502215249868,
+     "se_game": 0.07734843211388999,
+     "lo": -0.35009135869365016,
+     "hi": 0.02024984033037061,
+     "mae": {
+      "base": 10.565592679625674,
+      "candidate": 10.400671920444033
+     },
+     "weeks": 22
+    },
+    "2026": {
+     "rows": 224,
+     "diff": -0.17478898110820046,
+     "se": 0.09604016254993701,
+     "se_game": 0.11926579024728014,
+     "lo": -0.46030889764438415,
+     "hi": 0.11073093542798323,
+     "mae": {
+      "base": 10.911080108244818,
+      "candidate": 10.736291127136619
+     },
+     "weeks": 15
+    }
+   },
+   "open_air": {
+    "rows": 526,
+    "diff": -0.1417254961360081,
+    "se": 0.06836556963948712,
+    "se_game": 0.07756239989435237,
+    "lo": -0.3274083302350898,
+    "hi": 0.043957337963073606,
+    "mae": {
+     "base": 10.48386514306939,
+     "candidate": 10.342139646933383
+    },
+    "weeks": 58
+   },
+   "bands": {
+    "under a roof": {
+     "rows": 268,
+     "diff": 0.008330283846826443,
+     "mae": {
+      "base": 10.213535402024212,
+      "candidate": 10.221865685871037
+     }
+    },
+    "open air calm and dry": {
+     "rows": 411,
+     "diff": -0.08546756048692727,
+     "mae": {
+      "base": 10.385660089076945,
+      "candidate": 10.300192528590015
+     }
+    },
+    "wind 15+ mph": {
+     "rows": 26,
+     "diff": -1.1541003311488578,
+     "mae": {
+      "base": 12.273519514195751,
+      "candidate": 11.11941918304689
+     }
+    },
+    "rain 1 mm+": {
+     "rows": 47,
+     "diff": -0.39240978130630355,
+     "mae": {
+      "base": 9.738116335513585,
+      "candidate": 9.34570655420728
+     }
+    },
+    "freezing (32F or below)": {
+     "rows": 52,
+     "diff": -0.40804896537421176,
+     "mae": {
+      "base": 10.561679927010609,
+      "candidate": 10.153630961636397
+     }
+    }
+   },
+   "upper_bound": {
+    "judged_reanalysis": {
+     "rows": 794,
+     "diff": -0.11427941184740704,
+     "se": 0.05315133217496231,
+     "se_game": 0.05399295504979964,
+     "lo": -0.24353746637752638,
+     "hi": 0.014978642682712304,
+     "mae": {
+      "base": 10.392620343824923,
+      "candidate": 10.278340931977514
+     },
+     "weeks": 59
+    },
+    "2016-2023_reanalysis": {
+     "rows": 2191,
+     "diff": -0.10104447338846849,
+     "se": 0.030687505574304576,
+     "se_game": 0.032820952537941726,
+     "lo": -0.17961717734525023,
+     "hi": -0.02247176943168676,
+     "mae": {
+      "base": 10.705182588043026,
+      "candidate": 10.604138114654559
+     },
+     "weeks": 171
+    }
+   },
+   "coverage": {
+    "judged_open_air": 526,
+    "judged_open_air_with_forecast": 526
+   },
+   "lean": {
+    "baseline": {
+     "bets": 791,
+     "won": 409,
+     "rate": 0.5170670037926675
+    },
+    "candidate": {
+     "bets": 791,
+     "won": 411,
+     "rate": 0.5195954487989887
+    }
+   },
+   "coefficients_2026_fit": {
+    "wind": -1.3513576044508162,
+    "wind_strong": -0.22311326114766877,
+    "rain": -0.731561875643059,
+    "cold": -0.2781353367121448
+   },
+   "training_open_air_without_reanalysis": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "verdict": "FAIL"
+  },
+  "rec": {
+   "judged": {
+    "rows": 11806,
+    "diff": -0.008601423114165632,
+    "se": 0.00692206971813077,
+    "se_game": 0.007301065669240303,
+    "lo": -0.026080028305013533,
+    "hi": 0.008877182076682269,
+    "mae": {
+     "base": 18.109126732903047,
+     "candidate": 18.100525309788882
+    },
+    "weeks": 59
+   },
+   "pass": false,
+   "by_season": {
+    "2024": {
+     "rows": 4308,
+     "diff": -0.008143083638613017,
+     "se": 0.010590612746897135,
+     "se_game": 0.009856093323180699,
+     "lo": -0.031738373932441145,
+     "hi": 0.015452206655215113,
+     "mae": {
+      "base": 18.001578697972654,
+      "candidate": 17.993435614334043
+     },
+     "weeks": 22
+    },
+    "2025": {
+     "rows": 4177,
+     "diff": -0.015112264423383722,
+     "se": 0.012519342251360031,
+     "se_game": 0.013968336764820287,
+     "lo": -0.04855218327162819,
+     "hi": 0.018327654424860743,
+     "mae": {
+      "base": 17.902413352538517,
+      "candidate": 17.887301088115134
+     },
+     "weeks": 22
+    },
+    "2026": {
+     "rows": 3321,
+     "diff": -0.001006946243366692,
+     "se": 0.01299708091412057,
+     "se_game": 0.014853981180053278,
+     "lo": -0.03656708010879064,
+     "hi": 0.03455318762205726,
+     "mae": {
+      "base": 18.508632521600063,
+      "candidate": 18.507625575356695
+     },
+     "weeks": 15
+    }
+   },
+   "open_air": {
+    "rows": 7874,
+    "diff": -0.012012309568390427,
+    "se": 0.00865339775441115,
+    "se_game": 0.008233669509526491,
+    "lo": -0.03172354970080665,
+    "hi": 0.007698930564025801,
+    "mae": {
+     "base": 17.950889251860808,
+     "candidate": 17.938876942292413
+    },
+    "weeks": 58
+   },
+   "bands": {
+    "under a roof": {
+     "rows": 3932,
+     "diff": -0.0017709755199219884,
+     "mae": {
+      "base": 18.426004130086824,
+      "candidate": 18.424233154566906
+     }
+    },
+    "open air calm and dry": {
+     "rows": 6139,
+     "diff": -0.005890803047585177,
+     "mae": {
+      "base": 18.01958166571224,
+      "candidate": 18.013690862664657
+     }
+    },
+    "wind 15+ mph": {
+     "rows": 390,
+     "diff": -0.27860713695333666,
+     "mae": {
+      "base": 16.813482640694932,
+      "candidate": 16.534875503741596
+     }
+    },
+    "rain 1 mm+": {
+     "rows": 703,
+     "diff": -0.03255869845721412,
+     "mae": {
+      "base": 18.488917880689772,
+      "candidate": 18.456359182232564
+     }
+    },
+    "freezing (32F or below)": {
+     "rows": 792,
+     "diff": -0.015077413200277676,
+     "mae": {
+      "base": 17.17130847747773,
+      "candidate": 17.156231064277456
+     }
+    }
+   },
+   "upper_bound": {
+    "judged_reanalysis": {
+     "rows": 11806,
+     "diff": -0.013630221468854719,
+     "se": 0.007223318487042548,
+     "se_game": 0.007687053186767718,
+     "lo": -0.0320328730569129,
+     "hi": 0.0047724301192034625,
+     "mae": {
+      "base": 18.109126732903047,
+      "candidate": 18.095496511434195
+     },
+     "weeks": 59
+    },
+    "2016-2023_reanalysis": {
+     "rows": 33570,
+     "diff": -0.023411173913873328,
+     "se": 0.0054252497022606065,
+     "se_game": 0.005580177569833156,
+     "lo": -0.036770007412502505,
+     "hi": -0.01005234041524415,
+     "mae": {
+      "base": 18.85642394908901,
+      "candidate": 18.833012775175135
+     },
+     "weeks": 171
+    }
+   },
+   "coverage": {
+    "judged_open_air": 7874,
+    "judged_open_air_with_forecast": 7874
+   },
+   "coefficients_2026_fit": {
+    "wind": -0.04445807969405432,
+    "wind_strong": -0.022972946591351483,
+    "rain": -0.03620263583051723,
+    "cold": -0.02788169269573057
+   },
+   "training_open_air_without_reanalysis": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "verdict": "FAIL"
+  },
+  "rush": {
+   "judged": {
+    "rows": 5720,
+    "diff": 0.0010232120081041223,
+    "se": 0.0015332858693831604,
+    "se_game": 0.0012926441104545298,
+    "lo": -0.002071352139441813,
+    "hi": 0.004117776155650057,
+    "mae": {
+     "base": 17.341465793113066,
+     "candidate": 17.34248900512117
+    },
+    "weeks": 59
+   },
+   "pass": false,
+   "by_season": {
+    "2024": {
+     "rows": 2128,
+     "diff": 0.002310058000404954,
+     "se": 0.002550898844062488,
+     "se_game": 0.0025283941098632103,
+     "lo": -0.0037428669307253744,
+     "hi": 0.008362982931535283,
+     "mae": {
+      "base": 17.664196877747752,
+      "candidate": 17.666506935748156
+     },
+     "weeks": 22
+    },
+    "2025": {
+     "rows": 2037,
+     "diff": 0.0013251558126974059,
+     "se": 0.002876002686292048,
+     "se_game": 0.0022060111605985027,
+     "lo": -0.003955990785552198,
+     "hi": 0.00660630241094701,
+     "mae": {
+      "base": 17.135494124448247,
+      "candidate": 17.136819280260944
+     },
+     "weeks": 22
+    },
+    "2026": {
+     "rows": 1555,
+     "diff": -0.0011333589253831374,
+     "se": 0.0023317514264371703,
+     "se_game": 0.0016365256150589623,
+     "lo": -0.005051168517321992,
+     "hi": 0.002784450666555717,
+     "mae": {
+      "base": 17.16962819888002,
+      "candidate": 17.168494839954636
+     },
+     "weeks": 15
+    }
+   },
+   "open_air": {
+    "rows": 3820,
+    "diff": 0.0004748267995862719,
+    "se": 0.0022329034073023625,
+    "se_game": 0.0019302957042884954,
+    "lo": -0.0041462625105663006,
+    "hi": 0.005095916109738844,
+    "mae": {
+     "base": 17.199112801143944,
+     "candidate": 17.199587627943526
+    },
+    "weeks": 58
+   },
+   "bands": {
+    "under a roof": {
+     "rows": 1900,
+     "diff": 0.0021257549010189588,
+     "mae": {
+      "base": 17.62767022959835,
+      "candidate": 17.629795984499374
+     }
+    },
+    "open air calm and dry": {
+     "rows": 2981,
+     "diff": -0.0009172655229716147,
+     "mae": {
+      "base": 17.17741124104146,
+      "candidate": 17.17649397551849
+     }
+    },
+    "wind 15+ mph": {
+     "rows": 198,
+     "diff": -0.030367950068103704,
+     "mae": {
+      "base": 17.13584676345547,
+      "candidate": 17.105478813387368
+     }
+    },
+    "rain 1 mm+": {
+     "rows": 329,
+     "diff": 0.010988708113855503,
+     "mae": {
+      "base": 16.121666898499953,
+      "candidate": 16.13265560661381
+     }
+    },
+    "freezing (32F or below)": {
+     "rows": 392,
+     "diff": 0.02014320020235993,
+     "mae": {
+      "base": 18.086727726910865,
+      "candidate": 18.106870927113224
+     }
+    }
+   },
+   "upper_bound": {
+    "judged_reanalysis": {
+     "rows": 5720,
+     "diff": 0.0011658074210512516,
+     "se": 0.0015911812559102573,
+     "se_game": 0.0014267043755428004,
+     "lo": -0.0022496943199107017,
+     "hi": 0.004581309162013205,
+     "mae": {
+      "base": 17.341465793113066,
+      "candidate": 17.342631600534116
+     },
+     "weeks": 59
+    },
+    "2016-2023_reanalysis": {
+     "rows": 15844,
+     "diff": 0.0016224811231966053,
+     "se": 0.0019492970826826817,
+     "se_game": 0.0018440067054839252,
+     "lo": -0.002792034049597802,
+     "hi": 0.006036996295991012,
+     "mae": {
+      "base": 17.40318835644019,
+      "candidate": 17.404810837563385
+     },
+     "weeks": 171
+    }
+   },
+   "coverage": {
+    "judged_open_air": 3820,
+    "judged_open_air_with_forecast": 3820
+   },
+   "coefficients_2026_fit": {
+    "wind": 0.0034251009191677067,
+    "wind_strong": 0.0046216314637959385,
+    "rain": 0.003469622387603659,
+    "cold": -0.008234134294309652
+   },
+   "training_open_air_without_reanalysis": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "verdict": "FAIL"
+  }
+ },
+ "seconds": 30.0,
+ "plan_sha256": "96fa96a3c3264b828f9c4853a3ccf022baa081a08024afea634e82d96b2ed133",
+ "plan_registered_at": "2026-12-25T04:59:59Z",
+ "inputs": {
+  "games": "0fe1672e0fcfb049a4efb89b45d60f72be32459bbd6bf1bcfc71353d829552bd",
+  "player_games": "9869d705a1fde3d44f3588eb061bd1d299378d95bc67517c4bb222017c7dfcda",
+  "snaps": "b51a1554022c3db4c2cd4d44a0d679c713143d8ed130ac61e61422757320c774",
+  "player_ids": "ca762b1737126e0a164c754ff7d05b5e08c84ce22aa5d8032962091388eb75e8",
+  "injuries": "6884fe69e7b838febc9b110590251be3ecb29e85b407582b52418a49c67a551c",
+  "weather": "599ba1184f3e0a15678e9156f50da6344a8fced29b8e1bfccc51df829b72fa1d"
+ },
+ "plan": "PRE-REGISTERED PLAN - written 2026-12-25, before this file computed any\nerror of any projection that reads weather.\n\n  Why. The owner, 2026-12-25: the model's total and its players' yards do\n  not know the weather - rain and wind make the ball hard to throw and\n  catch, so points and receiving yards fall and teams run. The model's\n  total (nfl_model.fit_total) reads no weather; the market's total does.\n\n  What was seen before. wind_totals_test.py (2026-12-20, FAIL): betting the\n  under in windy games did not beat the closing total. wind_pass_yards_test\n  .py (2026-12-22, FAIL): adding the recorded wind to the passing-yards\n  projection did not clear its rule (2016-2025 mean change -0.18 yards,\n  interval -0.36 to +0.001); its bands were -2.5 yards at 15-19 mph and\n  -3.6 at 20+. That plan closed the weather question for PASSING yards, so\n  passing yards are not tested here. Nothing has measured weather in the\n  model's game total, nor in receiving or rushing yards, and nothing has\n  measured precipitation or a forecast at all. VARIABLES.md reports the\n  recorded wind's correlation with (final total - closing total), -0.08.\n\n  The weather (nfl_weather.py, Open-Meteo, free). Per game, over the game\n  window (the kickoff's hour and the two after, UTC): the mean wind at 10 m\n  (mph), the total precipitation (mm) and the mean temperature (F), at the\n  stadium's coordinates (nfl_weather.VENUES). The inputs (nfl_weather\n  .inputs): wind; wind_strong = max(0, wind - 10); rain = precipitation\n  capped at 10 mm; cold = max(0, 40 - temperature). All four are 0 for a\n  game under a roof (roof class dome or retractable, as the total model's\n  own dome input). Two kinds:\n    reanalysis     ERA5, what the weather was: every FIT reads these\n    forecast_day1  the forecast issued about a day before each hour (on file\n                   from the 2024 season): every JUDGED projection reads\n                   these. The live app reads a forecast hours before\n                   kickoff, so judging on a day-old one is the harder test.\n  A judged open-air game without a day-ahead forecast is not judged (both\n  projections dropped; counted). A training open-air game without\n  reanalysis enters with zero inputs (counted).\n\n  The three arms. Each: the shipped learner, and the same learner with the\n  four inputs added - same rows, same fit, same walk-forward (season S\n  fitted on every earlier season from the model's own first training\n  season).\n    total  nfl_model's total: ridge (alpha 10, standardised) on\n           nfl_features.TOTAL_FEATURES, fitted on played games from\n           nfl_backtest.TRAIN_FROM (2002) to S - 1. The baseline must equal\n           nfl_model.walk_forward's total_pred on every judged row to 1e-9.\n    rec    nfl_props' receiving-yards ridge (_RootRidge on\n           ridge_columns(\"rec\")), its rows and positions, from\n           nfl_props.TRAIN_FROM (2013). Measured on nfl_props.measured(,\n           \"rec\"). The baseline must equal nfl_props.walk_forward's rec_ridge\n           to 1e-6.\n    rush   the same for rushing yards (\"rush\").\n\n  The rows. JUDGED: seasons 2024, 2025 and 2026, kicked off before\n  2026-12-25T00:00Z, with the outcome on file (the game's total points; a\n  player's labelled yards). Nothing else decides.\n\n  The measure. Per row d = |candidate - outcome| - |baseline - outcome|; its\n  mean; its standard error clustered by week (season and week: one week's\n  weather systems span several games), with G/(G-1)\n  (nfl_backtest.paired_diff).\n\n  The rule. Three arms, so each is judged at a family-wise 95%: an arm\n  PASSES only if its two-sided 98.33% interval (z = 2.3940) of the mean d\n  lies entirely below 0. Each arm ships on its own verdict:\n    total PASS  the model's total (and the predicted score built from it,\n                and the side the model's total agrees with on the bet\n                board) reads the weather: fitted on reanalysis, live on the\n                latest forecast for the stadium\n    rec / rush PASS  that projection reads the weather the same way\n  A FAIL ships nothing of that arm. Either way the forecast itself is shown\n  on each game as information, labelled with what reads it.\n\n  Secondary, reported and never a reason to pass: each season; open-air\n  rows only; mean d by forecast band (under a roof; open air calm and dry -\n  wind under 15 mph, under 1 mm, above 32F; wind 15+ mph; rain 1 mm+;\n  freezing, 32F or below - the last three overlap); the upper bound - the\n  same judged rows and 2016-2023 with the reanalysis in place of the\n  forecast; for the total, the side of the closing total each projection\n  agrees with and how often that side won (pushes and ties no bet); the\n  candidates' weather coefficients (standardised scale) in the 2026 fits;\n  the forecast and reanalysis coverage.\n\n  Smallest detectable effect (from --dry-run, which scores no judged row:\n  its fits, like the walk-forward's, learn from the seasons before the one\n  they project, but no judged row's own outcome is read and no error on a\n  judged row is computed. The baseline's out-of-sample residuals on\n  2016-2023 are resampled onto the judged rows' baseline projections, 200\n  times; d is scored against those simulated outcomes with the candidate's\n  projections, and the week-clustered standard error averaged; 80% power at\n  the two-sided z = 2.3940):\n    total  0.150 points a game (predicted SE 0.046), on 794 judged games in\n           59 weeks. Its kind (the game total's MAE) has no past effects in\n           scripts/registered/registry.json: no yardstick to compare with.\n    rec    0.022 yards a player-game (predicted SE 0.0069), on 11,806 judged\n           rows in 59 weeks. The registry's yardstick for \"NFL receiving\n           yards MAE\" is 0.0098: this arm cannot see an effect that size.\n    rush   0.0049 yards a player-game (predicted SE 0.0015), on 5,720 judged\n           rows in 59 weeks. The yardstick for \"NFL rushing yards MAE\" is\n           0.021: this arm can.\n  A fail smaller than its arm's figure is not evidence that the weather\n  does nothing.\n\n  One run; the result file is never overwritten. The plan's text and the\n  input files are hashed into weather_test_plan.sha256 at registration, and\n  main() refuses to run if either has moved.\n\n"
+}
