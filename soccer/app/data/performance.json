@@ -2799,8 +2799,8 @@
    "blend": {
     "2006-2015": {
      "accuracy": 0.5259324168903007,
-     "brier": 0.5849145214414093,
-     "log_loss": 0.9808168979709372,
+     "brier": 0.5849145214407315,
+     "log_loss": 0.9808168979698635,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
@@ -2817,16 +2817,16 @@
    "model": {
     "2006-2015": {
      "accuracy": 0.5205652007229311,
-     "brier": 0.5897579969695463,
-     "log_loss": 0.9878265555926603,
+     "brier": 0.5897579969695496,
+     "log_loss": 0.9878265555926677,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
     },
     "2016-2025": {
      "accuracy": 0.5334522747546833,
-     "brier": 0.5800638617302322,
-     "log_loss": 0.9753568321809251,
+     "brier": 0.5800638617302333,
+     "log_loss": 0.9753568321809263,
      "market_accuracy": 0.5408675289919714,
      "market_log_loss": 0.9651619270661266,
      "matches": 17936
@@ -3157,12 +3157,12 @@
   "run_at": "2026-12-22T15:42:55Z",
   "test": "soccer/engine/experiments/pick_drift_test.py"
  },
- "generated": "2026-12-26T14:59:00Z",
+ "generated": "2026-12-26T17:02:17Z",
  "model_through": "2026-12-23",
  "schema": 1,
  "track_record": {
-  "btts_correct": 634,
-  "btts_settled": 1121,
+  "btts_correct": 665,
+  "btts_settled": 1173,
   "by_basis": {
    "before every league": {
     "btts_correct": 54,
@@ -3198,26 +3198,26 @@
     "settled": 0
    },
    "raw": {
-    "btts_correct": 126,
-    "btts_settled": 217,
-    "correct": 139,
+    "btts_correct": 142,
+    "btts_settled": 244,
+    "correct": 148,
     "corrected": 0,
-    "ou_correct": 140,
-    "ou_settled": 217,
-    "pending": 35,
-    "provisional": 2,
-    "settled": 248
+    "ou_correct": 155,
+    "ou_settled": 244,
+    "pending": 8,
+    "provisional": 29,
+    "settled": 275
    },
    "recalibrated": {
-    "btts_correct": 282,
-    "btts_settled": 498,
-    "correct": 416,
+    "btts_correct": 297,
+    "btts_settled": 523,
+    "correct": 432,
     "corrected": 0,
-    "ou_correct": 421,
-    "ou_settled": 719,
-    "pending": 58,
-    "provisional": 4,
-    "settled": 787
+    "ou_correct": 439,
+    "ou_settled": 745,
+    "pending": 32,
+    "provisional": 30,
+    "settled": 813
    }
   },
   "by_group": {
@@ -3230,17 +3230,17 @@
     "settled": 0
    },
    "europe": {
-    "btts_correct": 314,
-    "btts_settled": 565,
-    "correct": 435,
+    "btts_correct": 344,
+    "btts_settled": 613,
+    "correct": 458,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 418.36865899502425,
-     "hi": 442,
+     "expected": 443.6650758508214,
+     "hi": 468,
      "level": 0.9,
-     "lo": 395,
-     "miss_rate": 0.08843386786899599,
+     "lo": 420,
+     "miss_rate": 0.09092207633671502,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3248,45 +3248,45 @@
       "outside": 26,
       "units": 325
      },
-     "right": 435,
+     "right": 458,
      "scope": "in each league's current season",
      "sentence": "That is inside the range.",
-     "settled": 837,
+     "settled": 886,
      "word": "inside"
     },
-    "ou_correct": 470,
-    "ou_settled": 809,
-    "pending": 225,
-    "provisional": 5,
-    "settled": 837,
+    "ou_correct": 501,
+    "ou_settled": 858,
+    "pending": 176,
+    "provisional": 54,
+    "settled": 886,
     "vs_market": {
      "all": {
-      "games": 678,
-      "rate": 0.5103244837758112,
-      "right": 346
+      "games": 700,
+      "rate": 0.5142857142857142,
+      "right": 360
      },
      "diff": {
       "groups": 7,
-      "hi": -0.0015571315642414416,
+      "hi": -0.0018154203993693335,
       "level": 0.95,
-      "lo": -0.01216835606887127,
-      "mean": -0.006862743816556356
+      "lo": -0.011856717059371236,
+      "mean": -0.006836068729370285
      },
      "level": 0.95,
      "market": {
-      "games": 363,
-      "log_loss": 0.9379375828791481,
-      "rate": 0.559228650137741,
-      "right": 203
+      "games": 385,
+      "log_loss": 0.9363092795034189,
+      "rate": 0.561038961038961,
+      "right": 216
      },
-     "market_own": 159,
+     "market_own": 186,
      "ours": {
-      "games": 363,
-      "log_loss": 0.9310748390625916,
-      "rate": 0.5619834710743802,
-      "right": 204
+      "games": 385,
+      "log_loss": 0.929473210774048,
+      "rate": 0.5662337662337662,
+      "right": 218
      },
-     "priced": 363,
+     "priced": 385,
      "small": true
     }
    },
@@ -3368,17 +3368,17 @@
     "settled": 0
    },
    "top": {
-    "btts_correct": 178,
-    "btts_settled": 305,
-    "correct": 190,
+    "btts_correct": 179,
+    "btts_settled": 309,
+    "correct": 192,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 193.57119812185712,
-     "hi": 208,
+     "expected": 195.62797829122707,
+     "hi": 210,
      "level": 0.9,
-     "lo": 179,
-     "miss_rate": 0.0955167633474206,
+     "lo": 181,
+     "miss_rate": 0.09756088679444672,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3386,45 +3386,45 @@
       "outside": 26,
       "units": 325
      },
-     "right": 190,
+     "right": 192,
      "scope": "in each league's current season",
      "sentence": "That is inside the range.",
-     "settled": 352,
+     "settled": 356,
      "word": "inside"
     },
-    "ou_correct": 218,
-    "ou_settled": 352,
-    "pending": 58,
-    "provisional": 1,
-    "settled": 352,
+    "ou_correct": 220,
+    "ou_settled": 356,
+    "pending": 54,
+    "provisional": 5,
+    "settled": 356,
     "vs_market": {
      "all": {
-      "games": 311,
-      "rate": 0.5401929260450161,
-      "right": 168
+      "games": 315,
+      "rate": 0.5396825396825397,
+      "right": 170
      },
      "diff": {
       "groups": 8,
-      "hi": 0.0069225413128682104,
+      "hi": 0.007028348257797981,
       "level": 0.95,
-      "lo": -0.00557252918847785,
-      "mean": 0.0006750060621951802
+      "lo": -0.005333504678116271,
+      "mean": 0.0008474217898408552
      },
      "level": 0.95,
      "market": {
-      "games": 290,
-      "log_loss": 0.9644558495734398,
-      "rate": 0.5413793103448276,
-      "right": 157
+      "games": 294,
+      "log_loss": 0.9668004871411906,
+      "rate": 0.5408163265306123,
+      "right": 159
      },
      "market_own": 41,
      "ours": {
-      "games": 290,
-      "log_loss": 0.9651308556356343,
-      "rate": 0.5413793103448276,
-      "right": 157
+      "games": 294,
+      "log_loss": 0.9676479089310307,
+      "rate": 0.5408163265306123,
+      "right": 159
      },
-     "priced": 290,
+     "priced": 294,
      "small": true
     }
    }
@@ -3552,11 +3552,11 @@
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 19.355251888961384,
-     "hi": 24,
+     "expected": 19.741797821331275,
+     "hi": 25,
      "level": 0.9,
      "lo": 15,
-     "miss_rate": 0.0887314474661555,
+     "miss_rate": 0.06516413225035488,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3567,42 +3567,42 @@
      "right": 16,
      "scope": "in its 2026-27 season",
      "sentence": "That is inside the range.",
-     "settled": 37,
+     "settled": 38,
      "word": "inside"
     },
     "ou_correct": 23,
-    "ou_settled": 37,
-    "pending": 8,
-    "provisional": 1,
-    "settled": 37,
+    "ou_settled": 38,
+    "pending": 7,
+    "provisional": 2,
+    "settled": 38,
     "vs_market": {
      "all": {
-      "games": 37,
-      "rate": 0.43243243243243246,
+      "games": 38,
+      "rate": 0.42105263157894735,
       "right": 16
      },
      "diff": {
       "groups": 5,
-      "hi": 0.007827412730462807,
+      "hi": 0.008071672967694227,
       "level": 0.95,
-      "lo": -0.02739173864371979,
-      "mean": -0.009782162956628492
+      "lo": -0.026805337556867197,
+      "mean": -0.009366832294586484
      },
      "level": 0.95,
      "market": {
-      "games": 21,
-      "log_loss": 0.8957012064173282,
-      "rate": 0.5714285714285714,
+      "games": 22,
+      "log_loss": 0.902656676319218,
+      "rate": 0.5454545454545454,
       "right": 12
      },
      "market_own": 0,
      "ours": {
-      "games": 21,
-      "log_loss": 0.8859190434606997,
-      "rate": 0.5714285714285714,
+      "games": 22,
+      "log_loss": 0.8932898440246315,
+      "rate": 0.5454545454545454,
       "right": 12
      },
-     "priced": 21,
+     "priced": 22,
      "small": true
     }
    },
@@ -3869,78 +3869,17 @@
     }
    },
    "E0": {
-    "btts_correct": 45,
-    "btts_settled": 81,
-    "correct": 39,
-    "corrected": 0,
-    "expected_range": {
-     "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 43.30250594668885,
-     "hi": 50,
-     "level": 0.9,
-     "lo": 36,
-     "miss_rate": 0.08732613883149501,
-     "replay": {
-      "bound": 37.042961443553445,
-      "expected_outside": 28.63884338998558,
-      "ok": true,
-      "outside": 26,
-      "units": 325
-     },
-     "right": 39,
-     "scope": "in its 2026-27 season",
-     "sentence": "That is inside the range.",
-     "settled": 81,
-     "word": "inside"
-    },
-    "ou_correct": 41,
-    "ou_settled": 81,
-    "pending": 29,
-    "provisional": 1,
-    "settled": 81,
-    "vs_market": {
-     "all": {
-      "games": 81,
-      "rate": 0.48148148148148145,
-      "right": 39
-     },
-     "diff": {
-      "groups": 8,
-      "hi": 0.01145681038863067,
-      "level": 0.95,
-      "lo": -0.0035010865563514454,
-      "mean": 0.003977861916139612
-     },
-     "level": 0.95,
-     "market": {
-      "games": 78,
-      "log_loss": 1.0392153315160022,
-      "rate": 0.47435897435897434,
-      "right": 37
-     },
-     "market_own": 0,
-     "ours": {
-      "games": 78,
-      "log_loss": 1.0431931934321421,
-      "rate": 0.47435897435897434,
-      "right": 37
-     },
-     "priced": 78,
-     "small": true
-    }
-   },
-   "E1": {
-    "btts_correct": 48,
-    "btts_settled": 86,
+    "btts_correct": 46,
+    "btts_settled": 85,
     "correct": 41,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 41.75586818655526,
-     "hi": 49,
+     "expected": 45.35928611605876,
+     "hi": 53,
      "level": 0.9,
-     "lo": 34,
-     "miss_rate": 0.07755753583681822,
+     "lo": 38,
+     "miss_rate": 0.07471400598279274,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3951,14 +3890,75 @@
      "right": 41,
      "scope": "in its 2026-27 season",
      "sentence": "That is inside the range.",
-     "settled": 86,
+     "settled": 85,
      "word": "inside"
     },
-    "ou_correct": 47,
-    "ou_settled": 86,
-    "pending": 34,
-    "provisional": 2,
-    "settled": 86,
+    "ou_correct": 43,
+    "ou_settled": 85,
+    "pending": 25,
+    "provisional": 5,
+    "settled": 85,
+    "vs_market": {
+     "all": {
+      "games": 85,
+      "rate": 0.4823529411764706,
+      "right": 41
+     },
+     "diff": {
+      "groups": 8,
+      "hi": 0.01162963837361691,
+      "level": 0.95,
+      "lo": -0.002759797455677908,
+      "mean": 0.004434920458969501
+     },
+     "level": 0.95,
+     "market": {
+      "games": 82,
+      "log_loss": 1.0439749109934227,
+      "rate": 0.47560975609756095,
+      "right": 39
+     },
+     "market_own": 0,
+     "ours": {
+      "games": 82,
+      "log_loss": 1.0484098314523926,
+      "rate": 0.47560975609756095,
+      "right": 39
+     },
+     "priced": 82,
+     "small": true
+    }
+   },
+   "E1": {
+    "btts_correct": 54,
+    "btts_settled": 96,
+    "correct": 42,
+    "corrected": 0,
+    "expected_range": {
+     "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
+     "expected": 46.664686212533745,
+     "hi": 55,
+     "level": 0.9,
+     "lo": 39,
+     "miss_rate": 0.07662611946970285,
+     "replay": {
+      "bound": 37.042961443553445,
+      "expected_outside": 28.63884338998558,
+      "ok": true,
+      "outside": 26,
+      "units": 325
+     },
+     "right": 42,
+     "scope": "in its 2026-27 season",
+     "sentence": "That is inside the range.",
+     "settled": 96,
+     "word": "inside"
+    },
+    "ou_correct": 51,
+    "ou_settled": 96,
+    "pending": 24,
+    "provisional": 12,
+    "settled": 96,
     "vs_market": {
      "all": {
       "games": 25,
@@ -3968,24 +3968,24 @@
      "diff": null,
      "level": 0.95,
      "market": null,
-     "market_own": 61,
+     "market_own": 71,
      "ours": null,
      "priced": 0,
      "small": null
     }
    },
    "E2": {
-    "btts_correct": 44,
-    "btts_settled": 74,
-    "correct": 31,
+    "btts_correct": 52,
+    "btts_settled": 86,
+    "correct": 38,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 34.71999380316754,
-     "hi": 42,
+     "expected": 41.24825849033673,
+     "hi": 49,
      "level": 0.9,
-     "lo": 28,
-     "miss_rate": 0.07682330092749953,
+     "lo": 34,
+     "miss_rate": 0.07890196790941238,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3993,60 +3993,60 @@
       "outside": 26,
       "units": 325
      },
-     "right": 31,
+     "right": 38,
      "scope": "in its 2026-27 season",
      "sentence": "That is inside the range.",
-     "settled": 74,
+     "settled": 86,
      "word": "inside"
     },
-    "ou_correct": 45,
-    "ou_settled": 74,
-    "pending": 36,
-    "provisional": 0,
-    "settled": 74,
+    "ou_correct": 52,
+    "ou_settled": 86,
+    "pending": 24,
+    "provisional": 12,
+    "settled": 86,
     "vs_market": {
      "all": {
-      "games": 74,
-      "rate": 0.4189189189189189,
-      "right": 31
+      "games": 86,
+      "rate": 0.4418604651162791,
+      "right": 38
      },
      "diff": {
-      "groups": 5,
-      "hi": 0.02568289217920614,
+      "groups": 6,
+      "hi": 0.01538254485235968,
       "level": 0.95,
-      "lo": -0.021697772515375222,
-      "mean": 0.0019925598319154567
+      "lo": -0.015808584480458843,
+      "mean": -0.000213019814049582
      },
      "level": 0.95,
      "market": {
-      "games": 19,
-      "log_loss": 1.022071349185586,
-      "rate": 0.5263157894736842,
-      "right": 10
+      "games": 31,
+      "log_loss": 0.987317475691571,
+      "rate": 0.5483870967741935,
+      "right": 17
      },
      "market_own": 0,
      "ours": {
-      "games": 19,
-      "log_loss": 1.0240639090175012,
-      "rate": 0.5263157894736842,
-      "right": 10
+      "games": 31,
+      "log_loss": 0.9871044558775212,
+      "rate": 0.5483870967741935,
+      "right": 17
      },
-     "priced": 19,
+     "priced": 31,
      "small": true
     }
    },
    "E3": {
-    "btts_correct": 39,
-    "btts_settled": 74,
-    "correct": 36,
+    "btts_correct": 45,
+    "btts_settled": 84,
+    "correct": 39,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 33.84754400586537,
-     "hi": 41,
+     "expected": 38.42977344919469,
+     "hi": 46,
      "level": 0.9,
-     "lo": 27,
-     "miss_rate": 0.07716373576324702,
+     "lo": 31,
+     "miss_rate": 0.0765822155979376,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -4054,17 +4054,17 @@
       "outside": 26,
       "units": 325
      },
-     "right": 36,
+     "right": 39,
      "scope": "in its 2026-27 season",
      "sentence": "That is inside the range.",
-     "settled": 74,
+     "settled": 84,
      "word": "inside"
     },
-    "ou_correct": 40,
-    "ou_settled": 74,
-    "pending": 36,
-    "provisional": 0,
-    "settled": 74,
+    "ou_correct": 46,
+    "ou_settled": 84,
+    "pending": 26,
+    "provisional": 10,
+    "settled": 84,
     "vs_market": {
      "all": {
       "games": 48,
@@ -4074,24 +4074,24 @@
      "diff": null,
      "level": 0.95,
      "market": null,
-     "market_own": 26,
+     "market_own": 36,
      "ours": null,
      "priced": 0,
      "small": null
     }
    },
    "EC": {
-    "btts_correct": 50,
-    "btts_settled": 80,
-    "correct": 40,
+    "btts_correct": 56,
+    "btts_settled": 89,
+    "correct": 47,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 40.01471748582907,
-     "hi": 47,
+     "expected": 44.9872948895497,
+     "hi": 53,
      "level": 0.9,
-     "lo": 33,
-     "miss_rate": 0.08622284945065223,
+     "lo": 37,
+     "miss_rate": 0.06464718474926778,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -4099,45 +4099,45 @@
       "outside": 26,
       "units": 325
      },
-     "right": 40,
+     "right": 47,
      "scope": "in its 2026-27 season",
      "sentence": "That is inside the range.",
-     "settled": 80,
+     "settled": 89,
      "word": "inside"
     },
-    "ou_correct": 51,
-    "ou_settled": 80,
-    "pending": 35,
-    "provisional": 2,
-    "settled": 80,
+    "ou_correct": 60,
+    "ou_settled": 89,
+    "pending": 26,
+    "provisional": 11,
+    "settled": 89,
     "vs_market": {
      "all": {
-      "games": 80,
-      "rate": 0.5,
-      "right": 40
+      "games": 89,
+      "rate": 0.5280898876404494,
+      "right": 47
      },
      "diff": {
       "groups": 6,
-      "hi": -0.0014894877999283192,
+      "hi": -0.0030302175132683384,
       "level": 0.95,
-      "lo": -0.012498159876109489,
-      "mean": -0.006993823838018904
+      "lo": -0.012347170648803394,
+      "mean": -0.007688694081035867
      },
      "level": 0.95,
      "market": {
-      "games": 38,
-      "log_loss": 0.974851131490469,
-      "rate": 0.5263157894736842,
-      "right": 20
+      "games": 47,
+      "log_loss": 0.953529050301101,
+      "rate": 0.5531914893617021,
+      "right": 26
      },
      "market_own": 0,
      "ours": {
-      "games": 38,
-      "log_loss": 0.9678573076524501,
-      "rate": 0.5263157894736842,
-      "right": 20
+      "games": 47,
+      "log_loss": 0.9458403562200652,
+      "rate": 0.574468085106383,
+      "right": 27
      },
-     "priced": 38,
+     "priced": 47,
      "small": true
     }
    },
@@ -4876,17 +4876,17 @@
     }
    },
    "SC0": {
-    "btts_correct": 21,
-    "btts_settled": 36,
-    "correct": 22,
+    "btts_correct": 24,
+    "btts_settled": 40,
+    "correct": 24,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 19.545335052481494,
-     "hi": 24,
+     "expected": 21.47524021686341,
+     "hi": 26,
      "level": 0.9,
-     "lo": 15,
-     "miss_rate": 0.08325139068279094,
+     "lo": 16,
+     "miss_rate": 0.0732158053910602,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -4894,17 +4894,17 @@
       "outside": 26,
       "units": 325
      },
-     "right": 22,
+     "right": 24,
      "scope": "in its 2026-27 season",
      "sentence": "That is inside the range.",
-     "settled": 36,
+     "settled": 40,
      "word": "inside"
     },
-    "ou_correct": 28,
-    "ou_settled": 36,
-    "pending": 18,
-    "provisional": 0,
-    "settled": 36,
+    "ou_correct": 30,
+    "ou_settled": 40,
+    "pending": 14,
+    "provisional": 4,
+    "settled": 40,
     "vs_market": {
      "all": {
       "games": 2,
@@ -4914,24 +4914,24 @@
      "diff": null,
      "level": 0.95,
      "market": null,
-     "market_own": 34,
+     "market_own": 38,
      "ours": null,
      "priced": 0,
      "small": null
     }
    },
    "SC1": {
-    "btts_correct": 5,
-    "btts_settled": 13,
-    "correct": 19,
+    "btts_correct": 6,
+    "btts_settled": 16,
+    "correct": 22,
     "corrected": 0,
     "expected_range": {
      "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-     "expected": 13.477004759253132,
-     "hi": 18,
+     "expected": 15.46508095810108,
+     "hi": 20,
      "level": 0.9,
-     "lo": 9,
-     "miss_rate": 0.04783853835243024,
+     "lo": 11,
+     "miss_rate": 0.05974099797544989,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -4939,17 +4939,17 @@
       "outside": 26,
       "units": 325
      },
-     "right": 19,
+     "right": 22,
      "scope": "in its 2026-27 season",
      "sentence": "That is more than the range: more right than our chances expected.",
-     "settled": 27,
+     "settled": 30,
      "word": "more than"
     },
-    "ou_correct": 15,
-    "ou_settled": 27,
-    "pending": 8,
-    "provisional": 0,
-    "settled": 27,
+    "ou_correct": 18,
+    "ou_settled": 30,
+    "pending": 5,
+    "provisional": 3,
+    "settled": 30,
     "vs_market": {
      "all": {
       "games": 14,
@@ -4959,7 +4959,7 @@
      "diff": null,
      "level": 0.95,
      "market": null,
-     "market_own": 13,
+     "market_own": 16,
      "ours": null,
      "priced": 0,
      "small": null
@@ -5524,21 +5524,21 @@
     "settled": 217
    },
    {
-    "correct": 12,
+    "correct": 37,
     "label": "Week of Dec 21",
-    "provisional": 6,
-    "settled": 23
+    "provisional": 59,
+    "settled": 76
    }
   ],
   "close_record": {
    "all": {
     "median_price_age_h": 23.54,
     "missing": {
-     "football-data.co.uk has not posted the match yet": 6
+     "football-data.co.uk has not posted the match yet": 59
     },
-    "priced": 1141,
+    "priced": 1194,
     "priced_with_close": 1135,
-    "settled": 1536,
+    "settled": 1589,
     "with_close": 1530
    },
    "forward_test": {
@@ -5550,15 +5550,15 @@
    "note": "graded facts beside each pick, never a model input and not shown on the phone",
    "source": "football-data.co.uk closing average prices (AvgCH/D/A), margin removed in proportion"
   },
-  "correct": 807,
+  "correct": 832,
   "corrected": 0,
   "expected_range": {
    "caveat": "Outside the range means our chances ran too high or too low this season, not that a streak will continue. The range is what the chances shown would give if they were right; it is not a promise.",
-   "expected": 791.3907133824649,
-   "hi": 823,
+   "expected": 818.7439104076327,
+   "hi": 851,
    "level": 0.9,
-   "lo": 760,
-   "miss_rate": 0.09259102833875035,
+   "lo": 787,
+   "miss_rate": 0.09308461874066115,
    "replay": {
     "bound": 37.042961443553445,
     "expected_outside": 28.63884338998558,
@@ -5566,30 +5566,30 @@
     "outside": 26,
     "units": 325
    },
-   "right": 807,
+   "right": 832,
    "scope": "in each league's current season",
    "sentence": "That is inside the range.",
-   "settled": 1536,
+   "settled": 1589,
    "word": "inside"
   },
   "log_loss_grid": {
    "cells": [
     {
-     "backtest": 0.9958276584022037,
+     "backtest": 0.9973367272727272,
      "backtest_matches": 42069,
      "backtest_periods": [
       "2016-2025"
      ],
-     "backtest_picks": 363,
+     "backtest_picks": 385,
      "basis": "recalibrated",
      "closing_picks": 0,
      "group": "europe",
-     "hi": 0.9792176092502002,
+     "hi": 0.9761576887556733,
      "leagues": {
-      "B1": 21,
+      "B1": 22,
       "D2": 23,
-      "E2": 19,
-      "EC": 38,
+      "E2": 31,
+      "EC": 47,
       "F2": 11,
       "G1": 27,
       "I2": 35,
@@ -5599,11 +5599,11 @@
       "SP2": 51,
       "T1": 37
      },
-     "lo": 0.8829320688749823,
-     "log_loss": 0.9310748390625913,
-     "n": 363,
-     "provisional": 3,
-     "se": 0.024071385093804444
+     "lo": 0.8827887327924222,
+     "log_loss": 0.9294732107740478,
+     "n": 385,
+     "provisional": 25,
+     "se": 0.023342238990812808
     },
     {
      "backtest": 1.009045625,
@@ -5635,51 +5635,51 @@
      "se": 0.02974836304339226
     },
     {
-     "backtest": 0.9597863586956521,
+     "backtest": 0.9596253723404254,
      "backtest_matches": 14876,
      "backtest_periods": [
       "2016-2025"
      ],
-     "backtest_picks": 184,
+     "backtest_picks": 188,
      "basis": "recalibrated",
      "closing_picks": 0,
      "group": "top",
-     "hi": 1.0952331853133528,
+     "hi": 1.0969055424225251,
      "leagues": {
-      "E0": 58,
+      "E0": 62,
       "F1": 33,
       "I1": 45,
       "SP1": 48
      },
-     "lo": 0.9294526786724162,
-     "log_loss": 1.0123429319928845,
-     "n": 184,
-     "provisional": 1,
-     "se": 0.041445126660234116
+     "lo": 0.9336437828761968,
+     "log_loss": 1.015274662649361,
+     "n": 188,
+     "provisional": 5,
+     "se": 0.04081543988658207
     },
     {
-     "backtest": 1.014633962264151,
+     "backtest": 1.016307688172043,
      "backtest_matches": 16553,
      "backtest_periods": [
       "2016-2025"
      ],
-     "backtest_picks": 159,
+     "backtest_picks": 186,
      "basis": "raw",
      "closing_picks": 0,
      "group": "europe",
-     "hi": 1.031574175790783,
+     "hi": 1.0450948097784287,
      "leagues": {
-      "E1": 61,
-      "E3": 26,
-      "SC0": 34,
-      "SC1": 13,
+      "E1": 71,
+      "E3": 36,
+      "SC0": 38,
+      "SC1": 16,
       "SC3": 25
      },
-     "lo": 0.9115351305714122,
-     "log_loss": 0.9715546531810976,
-     "n": 159,
-     "provisional": 2,
-     "se": 0.030009761304842678
+     "lo": 0.9330282279158335,
+     "log_loss": 0.9890615188471311,
+     "n": 186,
+     "provisional": 29,
+     "se": 0.02801664546564879
     },
     {
      "backtest": 1.0230770833333331,
@@ -5810,10 +5810,10 @@
    "min": 100,
    "no_basis": 108
   },
-  "ou_correct": 830,
-  "ou_settled": 1430,
-  "pending": 284,
-  "provisional": 6,
+  "ou_correct": 863,
+  "ou_settled": 1483,
+  "pending": 231,
+  "provisional": 59,
   "same_day_close": {
    "by_week": [],
    "judged": 0,
@@ -5825,35 +5825,35 @@
    "void": 0,
    "void_rate": null
   },
-  "settled": 1536,
+  "settled": 1589,
   "vs_market": {
    "all": {
-    "games": 1288,
-    "rate": 0.5186335403726708,
-    "right": 668
+    "games": 1314,
+    "rate": 0.5205479452054794,
+    "right": 684
    },
    "diff": {
     "groups": 9,
-    "hi": 0.0005880585276251569,
+    "hi": 0.00047522711864464483,
     "level": 0.95,
-    "lo": -0.006453026513516186,
-    "mean": -0.0029324839929455145
+    "lo": -0.0063642987463298165,
+    "mean": -0.0029445358138425856
    },
    "level": 0.95,
    "market": {
-    "games": 893,
-    "log_loss": 0.9621523447555275,
-    "rate": 0.5386338185890257,
-    "right": 481
+    "games": 919,
+    "log_loss": 0.9616506210376322,
+    "rate": 0.5397170837867247,
+    "right": 496
    },
-   "market_own": 248,
+   "market_own": 275,
    "ours": {
-    "games": 893,
-    "log_loss": 0.959219860762584,
-    "rate": 0.5386338185890257,
-    "right": 481
+    "games": 919,
+    "log_loss": 0.9587060852237919,
+    "rate": 0.5408052230685527,
+    "right": 497
    },
-   "priced": 893,
+   "priced": 919,
    "small": true
   }
  },
