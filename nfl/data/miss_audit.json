@@ -1,10 +1,10 @@
 {
  "checks": {
   "price_far_from_close": {
-   "checked": 143,
+   "checked": 144,
    "flagged": 0,
    "hits": {
-    "checked": 100,
+    "checked": 101,
     "flagged": 0,
     "share": 0.0
    },
@@ -17,12 +17,12 @@
    "what": "the logged market price sits more than 0.10 from the closing price (cut removed both sides)"
   },
   "qb_not_started": {
-   "checked": 143,
+   "checked": 144,
    "flagged": 7,
    "hits": {
-    "checked": 100,
+    "checked": 101,
     "flagged": 5,
-    "share": 0.05
+    "share": 0.04950495049504951
    },
    "misses": {
     "checked": 43,
@@ -158,13 +158,13 @@
    "missed": false
   }
  ],
- "graded": 143,
+ "graded": 144,
  "log": "nfl/data/prediction_history.json",
  "misses": 43,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "NFL",
- "through": "2026-12-25T01:15:00Z",
+ "through": "2026-12-25T18:00:00Z",
  "worst": [
   {
    "final": {

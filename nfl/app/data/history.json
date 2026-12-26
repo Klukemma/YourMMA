@@ -4,16 +4,16 @@
   2025
  ],
  "basis": "picks logged before kickoff (prediction_history.json); the backtest is the 2016-2025 walk-forward the Record tab reports",
- "generated": "2026-12-25T20:22:46Z",
+ "generated": "2026-12-26T00:04:39Z",
  "schema": 1,
  "score_miss": {
-  "games": 143,
-  "market_margin": 9.153846,
-  "market_margin_games": 143,
-  "market_total": 10.227273,
-  "market_total_games": 143,
-  "model_margin": 9.409507,
-  "model_total": 10.69909
+  "games": 144,
+  "market_margin": 9.100694,
+  "market_margin_games": 144,
+  "market_total": 10.211806,
+  "market_total_games": 144,
+  "model_margin": 9.346862,
+  "model_total": 10.677098
  },
  "split": {
   "halves": {
@@ -262,25 +262,25 @@
    },
    "live": {
     "market_winner": [
-     8,
-     9
+     9,
+     10
     ],
     "over_under_push": [
      7,
-     2,
+     3,
      0
     ],
     "spread": [
-     3,
-     9
+     4,
+     10
     ],
     "total": [
-     2,
-     9
+     3,
+     10
     ],
     "winner": [
-     8,
-     9
+     9,
+     10
     ]
    }
   },
@@ -496,25 +496,25 @@
    },
    "live": {
     "market_winner": [
-     7,
-     9
+     8,
+     10
     ],
     "over_under_push": [
      3,
-     6,
+     7,
      0
     ],
     "spread": [
-     6,
-     9
+     7,
+     10
     ],
     "total": [
-     5,
-     9
+     6,
+     10
     ],
     "winner": [
-     7,
-     9
+     8,
+     10
     ]
    }
   },
@@ -1351,19 +1351,22 @@
     },
     {
      "away": "GB",
-     "correct": null,
-     "final": null,
+     "correct": true,
+     "final": {
+      "away": 19,
+      "home": 21
+     },
      "game_id": "2026_16_GB_CHI",
      "game_type": "REG",
      "home": "CHI",
      "kickoff": "2026-12-25T18:00:00Z",
-     "market_correct": null,
+     "market_correct": true,
      "market_pick": "CHI",
      "market_pick_prob": 0.625565,
      "market_prob": 0.625565,
      "market_spread": 3.5,
      "market_total": 48.0,
-     "model_correct": null,
+     "model_correct": true,
      "model_pick": "CHI",
      "model_prob": 0.621996,
      "model_score": {
@@ -1374,15 +1377,18 @@
      "model_total": 47.532211,
      "pick": "CHI",
      "pick_prob": 0.616028,
-     "score_off": null,
-     "spread_correct": null,
+     "score_off": {
+      "margin": 0.388626,
+      "total": 7.532211
+     },
+     "spread_correct": true,
      "spread_pick": {
       "edge": 1.888626,
       "line": 3.5,
       "team": "GB"
      },
      "tier": "LEAN",
-     "total_correct": null,
+     "total_correct": true,
      "total_pick": {
       "edge": 0.467789,
       "line": 48.0,
@@ -1439,32 +1445,32 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "market_correct": null,
      "market_pick": "SEA",
-     "market_pick_prob": 0.634531,
-     "market_prob": 0.634531,
-     "market_spread": 3.5,
+     "market_pick_prob": 0.650704,
+     "market_prob": 0.650704,
+     "market_spread": 4.0,
      "market_total": 38.0,
      "model_correct": null,
      "model_pick": "SEA",
      "model_prob": 0.624396,
      "model_score": {
-      "away": 20.281495,
-      "home": 24.345961
+      "away": 20.168426,
+      "home": 24.232892
      },
      "model_spread": 4.064466,
-     "model_total": 44.627456,
+     "model_total": 44.401318,
      "pick": "SEA",
-     "pick_prob": 0.618164,
+     "pick_prob": 0.634551,
      "score_off": null,
      "spread_correct": null,
      "spread_pick": {
-      "edge": 0.564466,
-      "line": -3.5,
+      "edge": 0.064466,
+      "line": -4.0,
       "team": "SEA"
      },
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 6.627456,
+      "edge": 6.401318,
       "line": 38.0,
       "side": "OVER"
      }
@@ -1479,21 +1485,21 @@
      "kickoff": "2026-12-26T21:30:00Z",
      "market_correct": null,
      "market_pick": "CIN",
-     "market_pick_prob": 0.770538,
-     "market_prob": 0.229462,
+     "market_pick_prob": 0.77644,
+     "market_prob": 0.22356,
      "market_spread": -8.5,
      "market_total": 54.0,
      "model_correct": null,
      "model_pick": "CIN",
      "model_prob": 0.384484,
      "model_score": {
-      "away": 26.394018,
-      "home": 23.075456
+      "away": 26.399632,
+      "home": 23.08107
      },
      "model_spread": -3.318562,
-     "model_total": 49.469474,
+     "model_total": 49.480702,
      "pick": "CIN",
-     "pick_prob": 0.781315,
+     "pick_prob": 0.782581,
      "score_off": null,
      "spread_correct": null,
      "spread_pick": {
@@ -1504,7 +1510,7 @@
      "tier": "STRONG",
      "total_correct": null,
      "total_pick": {
-      "edge": 4.530526,
+      "edge": 4.519298,
       "line": 54.0,
       "side": "UNDER"
      }
@@ -1527,11 +1533,11 @@
      "model_pick": "MIN",
      "model_prob": 0.721169,
      "model_score": {
-      "away": 18.915975,
-      "home": 25.965842
+      "away": 18.921589,
+      "home": 25.971456
      },
      "model_spread": 7.049867,
-     "model_total": 44.881817,
+     "model_total": 44.893044,
      "pick": "MIN",
      "pick_prob": 0.73138,
      "score_off": null,
@@ -1544,7 +1550,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.881817,
+      "edge": 1.893044,
       "line": 43.0,
       "side": "OVER"
      }
@@ -1567,11 +1573,11 @@
      "model_pick": "NO",
      "model_prob": 0.709932,
      "model_score": {
-      "away": 19.261478,
-      "home": 26.247884
+      "away": 19.267092,
+      "home": 26.253498
      },
      "model_spread": 6.986406,
-     "model_total": 45.509362,
+     "model_total": 45.52059,
      "pick": "NO",
      "pick_prob": 0.71161,
      "score_off": null,
@@ -1584,7 +1590,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.509362,
+      "edge": 0.52059,
       "line": 45.0,
       "side": "OVER"
      }
@@ -1607,11 +1613,11 @@
      "model_pick": "CAR",
      "model_prob": 0.462481,
      "model_score": {
-      "away": 22.928278,
-      "home": 22.447425
+      "away": 22.842492,
+      "home": 22.361639
      },
      "model_spread": -0.480853,
-     "model_total": 45.375702,
+     "model_total": 45.204132,
      "pick": "CAR",
      "pick_prob": 0.612119,
      "score_off": null,
@@ -1624,7 +1630,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 2.375702,
+      "edge": 2.204132,
       "line": 43.0,
       "side": "OVER"
      }
@@ -1647,11 +1653,11 @@
      "model_pick": "BAL",
      "model_prob": 0.547174,
      "model_score": {
-      "away": 20.369409,
-      "home": 21.827109
+      "away": 20.556457,
+      "home": 22.014157
      },
      "model_spread": 1.4577,
-     "model_total": 42.196517,
+     "model_total": 42.570614,
      "pick": "BAL",
      "pick_prob": 0.593284,
      "score_off": null,
@@ -1664,7 +1670,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.196517,
+      "edge": 1.570614,
       "line": 41.0,
       "side": "OVER"
      }
@@ -1679,21 +1685,21 @@
      "kickoff": "2026-12-27T18:00:00Z",
      "market_correct": null,
      "market_pick": "LAC",
-     "market_pick_prob": 0.661304,
-     "market_prob": 0.338696,
+     "market_pick_prob": 0.663648,
+     "market_prob": 0.336352,
      "market_spread": -4.0,
      "market_total": 41.5,
      "model_correct": null,
      "model_pick": "LAC",
      "model_prob": 0.432281,
      "model_score": {
-      "away": 21.707829,
-      "home": 19.651901
+      "away": 22.036751,
+      "home": 19.980823
      },
      "model_spread": -2.055929,
-     "model_total": 41.35973,
+     "model_total": 42.017574,
      "pick": "LAC",
-     "pick_prob": 0.654897,
+     "pick_prob": 0.655419,
      "score_off": null,
      "spread_correct": null,
      "spread_pick": {
@@ -1704,9 +1710,9 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.14027,
+      "edge": 0.517574,
       "line": 41.5,
-      "side": "UNDER"
+      "side": "OVER"
      }
     },
     {
@@ -1727,11 +1733,11 @@
      "model_pick": "NE",
      "model_prob": 0.44201,
      "model_score": {
-      "away": 22.586452,
-      "home": 20.972916
+      "away": 22.577726,
+      "home": 20.964189
      },
      "model_spread": -1.613536,
-     "model_total": 43.559368,
+     "model_total": 43.541915,
      "pick": "NYJ",
      "pick_prob": 0.583115,
      "score_off": null,
@@ -1744,7 +1750,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 2.559368,
+      "edge": 2.541915,
       "line": 41.0,
       "side": "OVER"
      }
@@ -1759,21 +1765,21 @@
      "kickoff": "2026-12-27T18:00:00Z",
      "market_correct": null,
      "market_pick": "TB",
-     "market_pick_prob": 0.587142,
-     "market_prob": 0.412858,
+     "market_pick_prob": 0.601084,
+     "market_prob": 0.398916,
      "market_spread": -3.0,
-     "market_total": 42.5,
+     "market_total": 41.5,
      "model_correct": null,
      "model_pick": "TB",
      "model_prob": 0.479952,
      "model_score": {
-      "away": 22.951139,
-      "home": 22.391242
+      "away": 22.956753,
+      "home": 22.396855
      },
      "model_spread": -0.559897,
-     "model_total": 45.34238,
+     "model_total": 45.353608,
      "pick": "TB",
-     "pick_prob": 0.610978,
+     "pick_prob": 0.614004,
      "score_off": null,
      "spread_correct": null,
      "spread_pick": {
@@ -1784,8 +1790,8 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 2.84238,
-      "line": 42.5,
+      "edge": 3.853608,
+      "line": 41.5,
       "side": "OVER"
      }
     },
@@ -1799,21 +1805,21 @@
      "kickoff": "2026-12-27T21:05:00Z",
      "market_correct": null,
      "market_pick": "LV",
-     "market_pick_prob": 0.585987,
-     "market_prob": 0.585987,
+     "market_pick_prob": 0.587178,
+     "market_prob": 0.587178,
      "market_spread": 3.0,
      "market_total": 51.5,
      "model_correct": null,
      "model_pick": "LV",
      "model_prob": 0.588312,
      "model_score": {
-      "away": 23.767379,
-      "home": 26.330261
+      "away": 23.772993,
+      "home": 26.335875
      },
      "model_spread": 2.562882,
-     "model_total": 50.09764,
+     "model_total": 50.108868,
      "pick": "LV",
-     "pick_prob": 0.592457,
+     "pick_prob": 0.592718,
      "score_off": null,
      "spread_correct": null,
      "spread_pick": {
@@ -1824,7 +1830,7 @@
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.40236,
+      "edge": 1.391132,
       "line": 51.5,
       "side": "UNDER"
      }
@@ -1839,32 +1845,32 @@
      "kickoff": "2026-12-27T21:25:00Z",
      "market_correct": null,
      "market_pick": "SF",
-     "market_pick_prob": 0.610558,
-     "market_prob": 0.389442,
-     "market_spread": -3.0,
+     "market_pick_prob": 0.584047,
+     "market_prob": 0.415953,
+     "market_spread": -2.5,
      "market_total": 47.0,
      "model_correct": null,
      "model_pick": "SF",
      "model_prob": 0.390308,
      "model_score": {
-      "away": 26.651222,
-      "home": 23.113261
+      "away": 26.825993,
+      "home": 23.288032
      },
      "model_spread": -3.53796,
-     "model_total": 49.764483,
+     "model_total": 50.114025,
      "pick": "SF",
-     "pick_prob": 0.620787,
+     "pick_prob": 0.602143,
      "score_off": null,
      "spread_correct": null,
      "spread_pick": {
-      "edge": 0.53796,
-      "line": -3.0,
+      "edge": 1.03796,
+      "line": -2.5,
       "team": "SF"
      },
      "tier": "LEAN",
      "total_correct": null,
      "total_pick": {
-      "edge": 2.764483,
+      "edge": 3.114025,
       "line": 47.0,
       "side": "OVER"
      }
@@ -1887,11 +1893,11 @@
      "model_pick": "JAX",
      "model_prob": 0.366044,
      "model_score": {
-      "away": 29.060228,
-      "home": 24.702326
+      "away": 29.065842,
+      "home": 24.707939
      },
      "model_spread": -4.357902,
-     "model_total": 53.762553,
+     "model_total": 53.773781,
      "pick": "JAX",
      "pick_prob": 0.65594,
      "score_off": null,
@@ -1904,7 +1910,7 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 1.237447,
+      "edge": 1.226219,
       "line": 55.0,
       "side": "UNDER"
      }
@@ -1927,11 +1933,11 @@
      "model_pick": "DET",
      "model_prob": 0.766175,
      "model_score": {
-      "away": 20.560522,
-      "home": 29.464761
+      "away": 20.566136,
+      "home": 29.470375
      },
      "model_spread": 8.904239,
-     "model_total": 50.025283,
+     "model_total": 50.03651,
      "pick": "DET",
      "pick_prob": 0.703322,
      "score_off": null,
@@ -1944,15 +1950,15 @@
      "tier": "SOLID",
      "total_correct": null,
      "total_pick": {
-      "edge": 0.025283,
+      "edge": 0.03651,
       "line": 50.0,
       "side": "OVER"
      }
     }
    ],
    "market_winner": [
-    1,
-    1
+    2,
+    2
    ],
    "model_vs_market": {
     "games": 1,
@@ -1965,23 +1971,23 @@
     16
    ],
    "score_off": {
-    "games": 1,
-    "margin": 3.689206,
-    "total": 12.273144
+    "games": 2,
+    "margin": 2.038916,
+    "total": 9.902677
    },
    "season": 2026,
    "spread": [
-    0,
-    1
+    1,
+    2
    ],
    "total": [
-    0,
-    1
+    1,
+    2
    ],
    "week": 16,
    "winner": [
-    1,
-    1
+    2,
+    2
    ]
   },
   {

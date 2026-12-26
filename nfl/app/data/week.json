@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T20:20:32Z",
+ "as_of": "2026-12-26T00:02:53Z",
  "byes": [],
  "caveats": {
   "injuries": "Injury report from the league's official practice reports via nflverse. The pick reads only who starts at quarterback. The touchdown chances and projected yards count the carries and targets of teammates listed Out or Doubtful; players on injured reserve are not on the report and are not counted.",
@@ -17,7 +17,7 @@
   "tiers": "STRONG, SOLID, LEAN and TOSS-UP are bands of the pick's probability. The percentage beside each is how often picks in that band won in 2016-2025 - measured, not promised.",
   "value_off": "No game is labelled a bet: backing the model where it disagreed with the closing moneyline did not make money in 2016-2025 at any edge tested."
  },
- "data_through": "2026-12-24",
+ "data_through": "2026-12-25",
  "first_td": {
   "basis": "the market's spread and total",
   "games": 5431,
@@ -7065,6 +7065,8 @@
     "home": 0.57869,
     "likelier": "CHI",
     "none": 0.003003,
+    "scored_first": null,
+    "scored_reason": "the game's play-by-play is not on file yet",
     "spread": 3.5,
     "total": 48.0
    },
@@ -9581,6 +9583,10 @@
    "pick": "CHI",
    "pick_prob": 0.616028,
    "roof": "outdoors",
+   "score": {
+    "away": 19,
+    "home": 21
+   },
    "season": 2026,
    "spread_pick": {
     "edge": 1.888626,
@@ -9588,7 +9594,7 @@
     "team": "GB"
    },
    "stadium": "Soldier Field",
-   "status": "in progress",
+   "status": "final",
    "td_meters": {
     "away": {
      "rest": {
@@ -9892,11 +9898,6 @@
       "line": "3,377 pass yds, 24 TD, 14 INT, 499 rush yds",
       "name": "Josh Allen",
       "position": "QB",
-      "proj": {
-       "pass_yds": 248.8082,
-       "rec_yds": null,
-       "rush_yds": 24.133509
-      },
       "rank": 1,
       "reason": null,
       "status": "active",
@@ -9908,11 +9909,6 @@
       "line": "50 rec, 727 yds, 7 TD",
       "name": "DJ Moore",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 48.375403,
-       "rush_yds": 0.0
-      },
       "rank": 2,
       "reason": null,
       "status": "active",
@@ -9924,11 +9920,6 @@
       "line": "60 rec, 860 yds, 4 TD",
       "name": "Khalil Shakir",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 53.467962,
-       "rush_yds": 0.640719
-      },
       "rank": 3,
       "reason": null,
       "status": "active",
@@ -12083,11 +12074,6 @@
       "line": "39 rec, 541 yds, 6 TD",
       "name": "Pat Bryant",
       "position": "WR",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 41.474685,
-       "rush_yds": 0.15057
-      },
       "rank": 1,
       "reason": null,
       "status": "active",
@@ -12099,11 +12085,6 @@
       "line": "137 rush yds, 371 rec yds, 3 TD",
       "name": "RJ Harvey",
       "position": "RB",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 30.955617,
-       "rush_yds": 14.233077
-      },
       "rank": 2,
       "reason": null,
       "status": "active",
@@ -12115,11 +12096,6 @@
       "line": "505 rush yds, 229 rec yds, 9 TD",
       "name": "Jonah Coleman",
       "position": "RB",
-      "proj": {
-       "pass_yds": null,
-       "rec_yds": 15.839,
-       "rush_yds": 47.458001
-      },
       "rank": 3,
       "reason": null,
       "status": "active",
@@ -14254,6 +14230,7 @@
     "00-0041091": "Out"
    },
    "kickoff": "2026-12-25T21:30:00Z",
+   "logged_at": "2026-12-25T20:20:32Z",
    "market": {
     "as_of": "2026-12-25T20:20:44Z",
     "away_ml": -169.0,
@@ -14287,7 +14264,6 @@
    "model_prob": 0.4263,
    "model_spread": -2.352294,
    "model_total": 50.782242,
-   "model_total_no_weather": 49.357104,
    "neutral": false,
    "news": [
     {
@@ -14422,221 +14398,6 @@
    ],
    "pick": "BUF",
    "pick_prob": 0.617446,
-   "rec_lines": {
-    "missing": null,
-    "players": [
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 2,
-      "est": true,
-      "feed_name": "Jonah Coleman",
-      "gsis_id": "00-0041496",
-      "line": 10.5,
-      "match": "exact",
-      "over": -114.0,
-      "proj": 15.8,
-      "source": "US books' line, not Stake's",
-      "under": -114.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 5,
-      "books_at_line": 1,
-      "est": true,
-      "feed_name": "RJ Harvey",
-      "gsis_id": "00-0040730",
-      "line": 33.5,
-      "match": "exact",
-      "over": -113.0,
-      "proj": 31.0,
-      "source": "US books' line, not Stake's",
-      "under": -113.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 5,
-      "books_at_line": 2,
-      "est": true,
-      "feed_name": "Pat Bryant",
-      "gsis_id": "00-0040134",
-      "line": 60.5,
-      "match": "exact",
-      "over": -113.5,
-      "proj": 41.5,
-      "source": "US books' line, not Stake's",
-      "under": -111.5
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 5,
-      "books_at_line": 3,
-      "est": true,
-      "feed_name": "Jaylen Waddle",
-      "gsis_id": "00-0036613",
-      "line": 39.5,
-      "match": "exact",
-      "over": -112.0,
-      "proj": 39.0,
-      "source": "US books' line, not Stake's",
-      "under": -115.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 2,
-      "est": true,
-      "feed_name": "Courtland Sutton",
-      "gsis_id": "00-0034348",
-      "line": 20.5,
-      "match": "exact",
-      "over": -114.4,
-      "proj": 22.0,
-      "source": "US books' line, not Stake's",
-      "under": -115.5
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 5,
-      "est": true,
-      "feed_name": "Evan Engram",
-      "gsis_id": "00-0033881",
-      "line": 15.5,
-      "match": "exact",
-      "over": -112.0,
-      "proj": 15.4,
-      "source": "US books' line, not Stake's",
-      "under": -115.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 5,
-      "est": true,
-      "feed_name": "Troy Franklin",
-      "gsis_id": "00-0039868",
-      "line": 6.5,
-      "match": "exact",
-      "over": -118.0,
-      "proj": 12.0,
-      "source": "US books' line, not Stake's",
-      "under": -110.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 4,
-      "est": true,
-      "feed_name": "Adam Trautman",
-      "gsis_id": "00-0036422",
-      "line": 8.5,
-      "match": "exact",
-      "over": -114.5,
-      "proj": 7.7,
-      "source": "US books' line, not Stake's",
-      "under": -113.5
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 6,
-      "est": true,
-      "feed_name": "James Cook",
-      "gsis_id": "00-0037248",
-      "line": 8.5,
-      "match": "exact",
-      "over": -109.5,
-      "proj": 7.5,
-      "source": "US books' line, not Stake's",
-      "under": -119.5
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 5,
-      "books_at_line": 3,
-      "est": true,
-      "feed_name": "Khalil Shakir",
-      "gsis_id": "00-0037261",
-      "line": 53.5,
-      "match": "exact",
-      "over": -113.0,
-      "proj": 53.5,
-      "source": "US books' line, not Stake's",
-      "under": -113.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 5,
-      "books_at_line": 3,
-      "est": true,
-      "feed_name": "DJ Moore",
-      "gsis_id": "00-0034827",
-      "line": 55.5,
-      "match": "exact",
-      "over": -114.0,
-      "proj": 48.4,
-      "source": "US books' line, not Stake's",
-      "under": -113.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 5,
-      "books_at_line": 2,
-      "est": true,
-      "feed_name": "Dalton Kincaid",
-      "gsis_id": "00-0038933",
-      "line": 41.5,
-      "match": "exact",
-      "over": -114.0,
-      "proj": 31.4,
-      "source": "US books' line, not Stake's",
-      "under": -111.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 1,
-      "est": true,
-      "feed_name": "Keon Coleman",
-      "gsis_id": "00-0039901",
-      "line": 19.5,
-      "match": "exact",
-      "over": -113.0,
-      "proj": 27.8,
-      "source": "US books' line, not Stake's",
-      "under": -113.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 4,
-      "est": true,
-      "feed_name": "Ty Johnson",
-      "gsis_id": "00-0035537",
-      "line": 15.5,
-      "match": "exact",
-      "over": -117.0,
-      "proj": 13.5,
-      "source": "US books' line, not Stake's",
-      "under": -111.0
-     },
-     {
-      "as_of": "2026-12-25T20:20:44Z",
-      "books": 6,
-      "books_at_line": 5,
-      "est": true,
-      "feed_name": "Dawson Knox",
-      "gsis_id": "00-0035689",
-      "line": 9.5,
-      "match": "exact",
-      "over": -110.0,
-      "proj": 10.0,
-      "source": "US books' line, not Stake's",
-      "under": -118.0
-     }
-    ]
-   },
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
@@ -14645,7 +14406,7 @@
     "team": "DEN"
    },
    "stadium": "Empower Field at Mile High",
-   "status": "upcoming",
+   "status": "in progress",
    "td_meters": {
     "away": {
      "rest": {
@@ -14672,7 +14433,6 @@
      }
     }
    },
-   "td_weather": true,
    "tickets": [
     {
      "built": false,
@@ -14748,7 +14508,6 @@
     "line": 53.0,
     "side": "UNDER"
    },
-   "total_weather": true,
    "weather": {
     "fetched_at": "2026-12-25T20:21:15Z",
     "precip_mm": 0.0,
@@ -14906,21 +14665,21 @@
      "name": "Matthew Stafford",
      "position": "QB",
      "status": "active",
-     "yards": 203.009966
+     "yards": 202.149569
     },
     "receiving": {
      "gsis_id": "00-0040590",
      "name": "Konata Mumpfield",
      "position": "WR",
      "status": "active",
-     "yards": 29.838813
+     "yards": 29.750334
     },
     "rushing": {
      "gsis_id": "00-0039738",
      "name": "Blake Corum",
      "position": "RB",
      "status": "active",
-     "yards": 75.180001
+     "yards": 74.989587
     }
    },
    "away_name": "Los Angeles Rams",
@@ -14958,8 +14717,8 @@
       "position": "RB",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 7.203057,
-       "rush_yds": 75.180001
+       "rec_yds": 7.174605,
+       "rush_yds": 74.989587
       },
       "rank": 1,
       "reason": null,
@@ -14973,9 +14732,9 @@
       "name": "Matthew Stafford",
       "position": "QB",
       "proj": {
-       "pass_yds": 203.009966,
+       "pass_yds": 202.149569,
        "rec_yds": null,
-       "rush_yds": 0.425325
+       "rush_yds": 0.42702
       },
       "rank": 2,
       "reason": null,
@@ -15102,23 +14861,23 @@
      "name": "Blake Corum",
      "position": "RB",
      "price": {
-      "american": 132.5,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 135.0,
-      "best_book": "DraftKings",
+      "american": 130.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 132.0,
+      "best_book": "BetRivers",
       "books": 6,
-      "decimal": 2.325,
+      "decimal": 2.3,
       "est": true,
-      "implied": 0.430108,
+      "implied": 0.434783,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.411075,
+     "prob": 0.406249,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 7.203057,
-      "rush_yds": 75.180001
+      "rec_yds": 7.174605,
+      "rush_yds": 74.989587
      },
      "status": "active",
      "tds_season": 8
@@ -15219,23 +14978,23 @@
      "name": "Kyren Williams",
      "position": "RB",
      "price": {
-      "american": 284.9,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 295.0,
+      "american": 280.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 300.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 3.849,
+      "decimal": 3.8,
       "est": true,
-      "implied": 0.259808,
+      "implied": 0.263158,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.246285,
+     "prob": 0.243189,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 9.77911,
-      "rush_yds": 27.90588
+      "rec_yds": 9.71522,
+      "rush_yds": 27.842937
      },
      "status": "active",
      "tds_season": 9
@@ -15337,9 +15096,9 @@
      "position": "TE",
      "price": {
       "american": 384.9,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 390.0,
-      "best_book": "DraftKings",
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 410.0,
+      "best_book": "BetRivers",
       "books": 6,
       "decimal": 4.849,
       "est": true,
@@ -15348,10 +15107,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.194168,
+     "prob": 0.19073,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 23.652477,
+      "rec_yds": 23.59092,
       "rush_yds": null
      },
      "status": "active",
@@ -15456,19 +15215,19 @@
      "name": "Blake Corum",
      "position": "RB",
      "price": {
-      "american": 132.5,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 135.0,
-      "best_book": "DraftKings",
+      "american": 130.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 132.0,
+      "best_book": "BetRivers",
       "books": 6,
-      "decimal": 2.325,
+      "decimal": 2.3,
       "est": true,
-      "implied": 0.430108,
+      "implied": 0.434783,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.411075,
+     "prob": 0.406249,
      "rank": 1,
      "status": "active",
      "tds_season": 8
@@ -15570,19 +15329,19 @@
      "name": "Kyren Williams",
      "position": "RB",
      "price": {
-      "american": 284.9,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 295.0,
+      "american": 280.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 300.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 3.849,
+      "decimal": 3.8,
       "est": true,
-      "implied": 0.259808,
+      "implied": 0.263158,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.246285,
+     "prob": 0.243189,
      "rank": 2,
      "status": "active",
      "tds_season": 9
@@ -15685,9 +15444,9 @@
      "position": "TE",
      "price": {
       "american": 384.9,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 390.0,
-      "best_book": "DraftKings",
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 410.0,
+      "best_book": "BetRivers",
       "books": 6,
       "decimal": 4.849,
       "est": true,
@@ -15696,7 +15455,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.194168,
+     "prob": 0.19073,
      "rank": 3,
      "status": "active",
      "tds_season": 1
@@ -15798,19 +15557,19 @@
      "name": "Konata Mumpfield",
      "position": "WR",
      "price": {
-      "american": 384.9,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 389.8,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 425.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 4.849,
+      "decimal": 4.898,
       "est": true,
-      "implied": 0.206228,
+      "implied": 0.204165,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.18247,
+     "prob": 0.179421,
      "rank": 4,
      "status": "active",
      "tds_season": 2
@@ -15912,19 +15671,19 @@
      "name": "Tyler Higbee",
      "position": "TE",
      "price": {
-      "american": 412.2,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 460.0,
+      "american": 412.6,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 480.0,
       "best_book": "BetRivers",
       "books": 6,
-      "decimal": 5.122,
+      "decimal": 5.126,
       "est": true,
-      "implied": 0.195236,
+      "implied": 0.195084,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.154357,
+     "prob": 0.15173,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -16026,19 +15785,19 @@
      "name": "Max Klare",
      "position": "TE",
      "price": {
-      "american": 924.4,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 1000.0,
+      "american": 900.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 950.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 10.244,
+      "decimal": 10.0,
       "est": true,
-      "implied": 0.097618,
+      "implied": 0.1,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.097945,
+     "prob": 0.09644,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -16141,7 +15900,7 @@
      "position": "WR",
      "price": {
       "american": 1224.5,
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 1300.0,
       "best_book": "DraftKings",
       "books": 6,
@@ -16152,7 +15911,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.071299,
+     "prob": 0.070249,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -16254,19 +16013,19 @@
      "name": "Tutu Atwell",
      "position": "WR",
      "price": {
-      "american": 1100.0,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 1000.0,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 1250.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 12.0,
+      "decimal": 11.0,
       "est": true,
-      "implied": 0.083333,
+      "implied": 0.090909,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.068816,
+     "prob": 0.06766,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -16369,7 +16128,7 @@
      "position": "QB",
      "price": {
       "american": 2200.0,
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 2500.0,
       "best_book": "DraftKings",
       "books": 6,
@@ -16380,7 +16139,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.066572,
+     "prob": 0.065917,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -16483,9 +16242,9 @@
      "position": "WR",
      "price": {
       "american": 1100.0,
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 1300.0,
-      "best_book": "BetMGM",
+      "best_book": "FanDuel",
       "books": 6,
       "decimal": 12.0,
       "est": true,
@@ -16494,7 +16253,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.063668,
+     "prob": 0.062633,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -16596,19 +16355,19 @@
      "name": "Ronnie Rivers",
      "position": "RB",
      "price": {
-      "american": 4000.0,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 5000.0,
+      "american": 2896.7,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 4000.0,
       "best_book": "FanDuel",
       "books": 6,
-      "decimal": 41.0,
+      "decimal": 29.967,
       "est": true,
-      "implied": 0.02439,
+      "implied": 0.03337,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.046713,
+     "prob": 0.046266,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -16662,7 +16421,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.042683,
+     "prob": 0.042286,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -16764,19 +16523,19 @@
      "name": "Jack Stoll",
      "position": "TE",
      "price": {
-      "american": 3397.1,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 5000.0,
-      "best_book": "FanDuel",
+      "american": 3733.8,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 4000.0,
+      "best_book": "DraftKings",
       "books": 4,
-      "decimal": 34.971,
+      "decimal": 38.338,
       "est": true,
-      "implied": 0.028595,
+      "implied": 0.026084,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.023997,
+     "prob": 0.023836,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -16833,19 +16592,19 @@
      "name": "Brennan Presley",
      "position": "WR",
      "price": {
-      "american": 3300.0,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 5000.0,
-      "best_book": "FanDuel",
-      "books": 5,
-      "decimal": 34.0,
+      "american": 2400.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 2400.0,
+      "best_book": "BetOnline.ag",
+      "books": 1,
+      "decimal": 25.0,
       "est": true,
-      "implied": 0.029412,
+      "implied": 0.04,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.017839,
+     "prob": 0.017801,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -16897,13 +16656,13 @@
    },
    "first_td": {
     "arm": "M",
-    "away": 0.401086,
+    "away": 0.391374,
     "basis": "the market's spread and total",
     "fitted_on": "2003-2025",
-    "home": 0.588842,
+    "home": 0.598554,
     "likelier": "SEA",
     "none": 0.010072,
-    "spread": 3.5,
+    "spread": 4.0,
     "total": 38.0
    },
    "game_id": "2026_16_LA_SEA",
@@ -17040,21 +16799,21 @@
      "name": "Sam Darnold",
      "position": "QB",
      "status": "active",
-     "yards": 205.966307
+     "yards": 206.80843
     },
     "receiving": {
      "gsis_id": "00-0038543",
      "name": "Jaxon Smith-Njigba",
      "position": "WR",
      "status": "active",
-     "yards": 91.28064
+     "yards": 91.713417
     },
     "rushing": {
      "gsis_id": "00-0038797",
      "name": "Emanuel Wilson",
      "position": "RB",
      "status": "active",
-     "yards": 66.968031
+     "yards": 67.29002
     }
    },
    "home_name": "Seattle Seahawks",
@@ -17092,8 +16851,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 91.28064,
-       "rush_yds": 0.458862
+       "rec_yds": 91.713417,
+       "rush_yds": 0.46791
       },
       "rank": 1,
       "reason": null,
@@ -17119,8 +16878,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 18.34188,
-       "rush_yds": 0.003884
+       "rec_yds": 18.412696,
+       "rush_yds": 0.004126
       },
       "rank": 3,
       "reason": null,
@@ -17129,7 +16888,7 @@
      }
     ]
    },
-   "home_prob": 0.618164,
+   "home_prob": 0.634551,
    "home_qb": {
     "change": false,
     "id": "00-0034869",
@@ -17238,7 +16997,7 @@
      "position": "WR",
      "price": {
       "american": -102.5,
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 100.0,
       "best_book": "DraftKings",
       "books": 6,
@@ -17249,11 +17008,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.484603,
+     "prob": 0.487152,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 91.28064,
-      "rush_yds": 0.458862
+      "rec_yds": 91.713417,
+      "rush_yds": 0.46791
      },
      "status": "active",
      "tds_season": 15
@@ -17354,23 +17113,23 @@
      "name": "Emanuel Wilson",
      "position": "RB",
      "price": {
-      "american": 157.3,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 170.0,
+      "american": 152.5,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 160.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 2.573,
+      "decimal": 2.525,
       "est": true,
-      "implied": 0.388651,
+      "implied": 0.39604,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.403364,
+     "prob": 0.40626,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 7.474705,
-      "rush_yds": 66.968031
+      "rec_yds": 7.499843,
+      "rush_yds": 67.29002
      },
      "status": "active",
      "tds_season": 4
@@ -17471,22 +17230,22 @@
      "name": "AJ Barner",
      "position": "TE",
      "price": {
-      "american": 202.5,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 215.0,
-      "best_book": "DraftKings",
+      "american": 205.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 225.0,
+      "best_book": "BetRivers",
       "books": 6,
-      "decimal": 3.025,
+      "decimal": 3.05,
       "est": true,
-      "implied": 0.330579,
+      "implied": 0.327869,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.282308,
+     "prob": 0.282979,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 24.413757,
+      "rec_yds": 24.475421,
       "rush_yds": null
      },
      "status": "active",
@@ -17592,7 +17351,7 @@
      "position": "WR",
      "price": {
       "american": -102.5,
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 100.0,
       "best_book": "DraftKings",
       "books": 6,
@@ -17603,7 +17362,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.484603,
+     "prob": 0.487152,
      "rank": 1,
      "status": "active",
      "tds_season": 15
@@ -17705,19 +17464,19 @@
      "name": "Emanuel Wilson",
      "position": "RB",
      "price": {
-      "american": 157.3,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 170.0,
+      "american": 152.5,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 160.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 2.573,
+      "decimal": 2.525,
       "est": true,
-      "implied": 0.388651,
+      "implied": 0.39604,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.403364,
+     "prob": 0.40626,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -17819,19 +17578,19 @@
      "name": "AJ Barner",
      "position": "TE",
      "price": {
-      "american": 202.5,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 215.0,
-      "best_book": "DraftKings",
+      "american": 205.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 225.0,
+      "best_book": "BetRivers",
       "books": 6,
-      "decimal": 3.025,
+      "decimal": 3.05,
       "est": true,
-      "implied": 0.330579,
+      "implied": 0.327869,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.282308,
+     "prob": 0.282979,
      "rank": 3,
      "status": "active",
      "tds_season": 5
@@ -17934,8 +17693,8 @@
      "position": "WR",
      "price": {
       "american": 359.8,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 390.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 400.0,
       "best_book": "BetRivers",
       "books": 6,
       "decimal": 4.598,
@@ -17945,7 +17704,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.175392,
+     "prob": 0.176038,
      "rank": 4,
      "status": "active",
      "tds_season": 6
@@ -18047,19 +17806,19 @@
      "name": "Rashid Shaheed",
      "position": "WR",
      "price": {
-      "american": 525.0,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 537.3,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 550.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 6.25,
+      "decimal": 6.373,
       "est": true,
-      "implied": 0.16,
+      "implied": 0.156912,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.143247,
+     "prob": 0.143509,
      "rank": 5,
      "status": "active",
      "tds_season": 1
@@ -18161,19 +17920,19 @@
      "name": "Velus Jones Jr.",
      "position": "RB",
      "price": {
-      "american": 2700.0,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 2163.8,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 2800.0,
       "best_book": "DraftKings",
-      "books": 5,
-      "decimal": 28.0,
+      "books": 6,
+      "decimal": 22.638,
       "est": true,
-      "implied": 0.035714,
+      "implied": 0.044174,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.086675,
+     "prob": 0.087041,
      "rank": 6,
      "status": "active",
      "tds_season": 0
@@ -18275,19 +18034,19 @@
      "name": "Tory Horton",
      "position": "WR",
      "price": {
-      "american": 1300.0,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 1348.3,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 1400.0,
-      "best_book": "BetRivers",
+      "best_book": "DraftKings",
       "books": 6,
-      "decimal": 14.0,
+      "decimal": 14.483,
       "est": true,
-      "implied": 0.071429,
+      "implied": 0.069046,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.084615,
+     "prob": 0.085273,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -18389,19 +18148,19 @@
      "name": "Eric Saubert",
      "position": "TE",
      "price": {
-      "american": 1848.7,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 1800.0,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 2000.0,
       "best_book": "FanDuel",
       "books": 6,
-      "decimal": 19.487,
+      "decimal": 19.0,
       "est": true,
-      "implied": 0.051316,
+      "implied": 0.052632,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.066804,
+     "prob": 0.067343,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -18503,19 +18262,19 @@
      "name": "Sam Darnold",
      "position": "QB",
      "price": {
-      "american": 1300.0,
-      "as_of": "2026-12-25T19:27:37Z",
-      "best_american": 1650.0,
-      "best_book": "BetMGM",
+      "american": 1400.0,
+      "as_of": "2026-12-26T00:03:02Z",
+      "best_american": 1500.0,
+      "best_book": "BetRivers",
       "books": 6,
-      "decimal": 14.0,
+      "decimal": 15.0,
       "est": true,
-      "implied": 0.071429,
+      "implied": 0.066667,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.066699,
+     "prob": 0.067004,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -18617,19 +18376,19 @@
      "name": "Nick Kallerup",
      "position": "TE",
      "price": {
-      "american": 3617.3,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 3397.1,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 4000.0,
       "best_book": "DraftKings",
       "books": 6,
-      "decimal": 37.173,
+      "decimal": 34.971,
       "est": true,
-      "implied": 0.026901,
+      "implied": 0.028595,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.05316,
+     "prob": 0.053552,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -18728,7 +18487,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.026401,
+     "prob": 0.026566,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -18842,7 +18601,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.024072,
+     "prob": 0.024214,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -18944,19 +18703,19 @@
      "name": "Brady Russell",
      "position": "FB",
      "price": {
-      "american": 3397.1,
-      "as_of": "2026-12-25T19:27:37Z",
+      "american": 2896.7,
+      "as_of": "2026-12-26T00:03:02Z",
       "best_american": 5000.0,
       "best_book": "BetMGM",
       "books": 6,
-      "decimal": 34.971,
+      "decimal": 29.967,
       "est": true,
-      "implied": 0.028595,
+      "implied": 0.03337,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.015338,
+     "prob": 0.015384,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -19070,7 +18829,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.014413,
+     "prob": 0.014446,
      "rank": 14,
      "status": "questionable",
      "tds_season": 0
@@ -19088,41 +18847,73 @@
    },
    "kickoff": "2026-12-26T01:15:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
-    "away_ml": 165.0,
-    "best_away_book": "FanDuel",
-    "best_away_ml": 166.0,
-    "best_home_book": "BetUS",
-    "best_home_ml": -190.0,
+    "as_of": "2026-12-26T00:03:01Z",
+    "away_ml": 175.0,
+    "best_away_book": "BetOnline.ag",
+    "best_away_ml": 179.0,
+    "best_home_book": "BetRivers",
+    "best_home_ml": -195.0,
     "books": 9,
-    "home_ml": -194.0,
-    "home_prob": 0.634531,
+    "home_ml": -208.0,
+    "home_prob": 0.650704,
     "opening_spread": 5.0,
     "opening_total": 40.5,
     "source": "the-odds-api",
-    "spread": 3.5,
+    "spread": 4.0,
     "spread_price_away": -110.0,
-    "spread_price_books": 9,
+    "spread_price_books": 5,
     "spread_price_home": -110.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 38.0,
-    "total_price_books": 6,
+    "total_price_books": 7,
     "total_price_missing": null,
-    "total_price_over": -110.0,
+    "total_price_over": -109.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -109.0
+    "total_price_under": -110.0
    },
-   "market_prob": 0.634531,
+   "market_prob": 0.650704,
    "market_source": "the-odds-api",
-   "market_spread": 3.5,
+   "market_spread": 4.0,
    "market_total": 38.0,
    "model_prob": 0.624396,
    "model_spread": 4.064466,
-   "model_total": 44.627456,
-   "model_total_no_weather": 43.520814,
+   "model_total": 44.401318,
+   "model_total_no_weather": 43.536201,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/myles-garrett-is-active-for-rams-seahawks-on-christmas",
+     "players": [
+      "Myles Garrett"
+     ],
+     "published": "2026-12-25T23:57:24Z",
+     "source": "ProFootballTalk",
+     "summary": "Rams edge rusher Myles Garrett is officially active for the final Christmas Day matchup between Los Angeles and Seattle.",
+     "teams": [
+      "LA",
+      "SEA"
+     ],
+     "title": "Myles Garrett is active for Rams-Seahawks on Christmas"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://sports.yahoo.com/nfl/articles/joe-mixon-seahawks-debut-vs-221109572.html",
+     "players": [
+      "Zach Charbonnet"
+     ],
+     "published": "2026-12-25T22:11:09Z",
+     "source": "Yahoo Sports",
+     "summary": "Zach Charbonnet\u2019s concussion opens up the door for Joe Mixon\u2019s Seahawks debut.",
+     "teams": [
+      "LA",
+      "SEA"
+     ],
+     "title": "Joe Mixon to make Seahawks debut vs. Rams following practice squad elevation"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T19:27:27Z",
@@ -19220,132 +19011,99 @@
       "SEA"
      ],
      "title": "Trent McDuffie and Rams on a mission to shut down Seahawks star Jaxon Smith-Njigba"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-25T00:04:02Z",
-     "link": "https://sports.yahoo.com/nfl/articles/rams-olb-myles-garrett-questionable-211418375.html",
-     "players": [
-      "Myles Garrett"
-     ],
-     "published": "2026-12-24T21:14:18Z",
-     "source": "Yahoo Sports",
-     "summary": "Rams outside linebacker Myles Garrett (knee) returned to practice Thursday, getting in limited work ahead of Friday's game against the Seahawks.",
-     "teams": [
-      "LA",
-      "SEA"
-     ],
-     "title": "Rams OLB Myles Garrett questionable"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-25T00:04:02Z",
-     "link": "https://sports.yahoo.com/nfl/articles/rams-list-myles-garrett-questionable-211048412.html",
-     "players": [
-      "Myles Garrett",
-      "Zach Charbonnet"
-     ],
-     "published": "2026-12-24T21:10:48Z",
-     "source": "Yahoo Sports",
-     "summary": "Seahawks rule out Zach Charbonnet",
-     "teams": [
-      "LA",
-      "SEA"
-     ],
-     "title": "Rams list Myles Garrett as questionable"
     }
    ],
    "pick": "SEA",
-   "pick_prob": 0.618164,
+   "pick_prob": 0.634551,
    "rec_lines": {
     "missing": null,
     "players": [
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 5,
-      "books_at_line": 3,
+      "books_at_line": 4,
       "est": true,
       "feed_name": "Jaxon Smith-Njigba",
       "gsis_id": "00-0038543",
-      "line": 94.5,
-      "match": "exact",
-      "over": -114.0,
-      "proj": 91.3,
-      "source": "US books' line, not Stake's",
-      "under": -114.0
-     },
-     {
-      "as_of": "2026-12-25T19:27:37Z",
-      "books": 6,
-      "books_at_line": 2,
-      "est": true,
-      "feed_name": "Emanuel Wilson",
-      "gsis_id": "00-0038797",
-      "line": 12.5,
+      "line": 97.5,
       "match": "exact",
       "over": -113.5,
-      "proj": 7.5,
+      "proj": 91.7,
       "source": "US books' line, not Stake's",
       "under": -113.5
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
+      "books": 6,
+      "books_at_line": 4,
+      "est": true,
+      "feed_name": "Emanuel Wilson",
+      "gsis_id": "00-0038797",
+      "line": 13.5,
+      "match": "exact",
+      "over": -107.5,
+      "proj": 7.5,
+      "source": "US books' line, not Stake's",
+      "under": -123.0
+     },
+     {
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
       "books_at_line": 3,
       "est": true,
       "feed_name": "AJ Barner",
       "gsis_id": "00-0039793",
-      "line": 17.5,
+      "line": 18.5,
       "match": "exact",
-      "over": -119.0,
-      "proj": 24.4,
+      "over": -115.0,
+      "proj": 24.5,
       "source": "US books' line, not Stake's",
-      "under": -109.0
+      "under": -112.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
       "books_at_line": 4,
       "est": true,
       "feed_name": "Rashid Shaheed",
       "gsis_id": "00-0037545",
-      "line": 16.5,
+      "line": 17.5,
       "match": "exact",
-      "over": -113.5,
+      "over": -110.5,
       "proj": 17.1,
       "source": "US books' line, not Stake's",
-      "under": -113.5
+      "under": -117.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
-      "books_at_line": 4,
+      "books_at_line": 3,
       "est": true,
       "feed_name": "Cooper Kupp",
       "gsis_id": "00-0033908",
       "line": 20.5,
       "match": "exact",
-      "over": -113.5,
-      "proj": 18.3,
+      "over": -115.0,
+      "proj": 18.4,
       "source": "US books' line, not Stake's",
       "under": -114.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
-      "books_at_line": 5,
+      "books_at_line": 6,
       "est": true,
       "feed_name": "Blake Corum",
       "gsis_id": "00-0039738",
       "line": 10.5,
       "match": "exact",
-      "over": -115.0,
+      "over": -114.5,
       "proj": 7.2,
       "source": "US books' line, not Stake's",
-      "under": -113.0
+      "under": -112.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
       "books_at_line": 4,
       "est": true,
@@ -19353,69 +19111,69 @@
       "gsis_id": "00-0037840",
       "line": 15.5,
       "match": "exact",
-      "over": -115.5,
-      "proj": 9.8,
+      "over": -111.5,
+      "proj": 9.7,
       "source": "US books' line, not Stake's",
-      "under": -110.5
+      "under": -115.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 5,
       "books_at_line": 3,
       "est": true,
       "feed_name": "Konata Mumpfield",
       "gsis_id": "00-0040590",
-      "line": 42.5,
+      "line": 41.5,
       "match": "exact",
-      "over": -113.0,
+      "over": -114.0,
       "proj": 29.8,
       "source": "US books' line, not Stake's",
-      "under": -113.0
+      "under": -114.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
-      "books": 5,
-      "books_at_line": 4,
+      "as_of": "2026-12-26T00:03:02Z",
+      "books": 4,
+      "books_at_line": 2,
       "est": true,
       "feed_name": "Colby Parkinson",
       "gsis_id": "00-0036244",
       "line": 30.5,
       "match": "exact",
-      "over": -112.5,
-      "proj": 23.7,
+      "over": -114.0,
+      "proj": 23.6,
       "source": "US books' line, not Stake's",
       "under": -114.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
-      "books_at_line": 3,
+      "books_at_line": 4,
       "est": true,
       "feed_name": "Tyler Higbee",
       "gsis_id": "00-0033110",
-      "line": 25.5,
+      "line": 27.5,
       "match": "exact",
-      "over": -119.0,
+      "over": -114.5,
       "proj": 18.5,
       "source": "US books' line, not Stake's",
-      "under": -109.0
+      "under": -114.5
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
-      "books_at_line": 4,
+      "books_at_line": 6,
       "est": true,
       "feed_name": "Max Klare",
       "gsis_id": "00-0041510",
       "line": 10.5,
       "match": "exact",
-      "over": -116.0,
+      "over": -114.5,
       "proj": 6.5,
       "source": "US books' line, not Stake's",
-      "under": -110.5
+      "under": -114.5
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 5,
       "books_at_line": 5,
       "est": true,
@@ -19423,46 +19181,46 @@
       "gsis_id": "00-0041399",
       "line": 5.5,
       "match": "exact",
-      "over": -120.0,
+      "over": -118.0,
       "proj": 3.5,
       "source": "US books' line, not Stake's",
-      "under": -109.0
+      "under": -110.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 6,
-      "books_at_line": 4,
+      "books_at_line": 3,
       "est": true,
       "feed_name": "Tutu Atwell",
       "gsis_id": "00-0036849",
       "line": 9.5,
       "match": "exact",
-      "over": -113.5,
+      "over": -114.0,
       "proj": 3.0,
       "source": "US books' line, not Stake's",
-      "under": -113.5
+      "under": -114.0
      },
      {
-      "as_of": "2026-12-25T19:27:37Z",
+      "as_of": "2026-12-26T00:03:02Z",
       "books": 5,
-      "books_at_line": 3,
+      "books_at_line": 4,
       "est": true,
       "feed_name": "Xavier Smith",
       "gsis_id": "00-0038359",
-      "line": 2.5,
+      "line": 3.5,
       "match": "exact",
-      "over": -115.0,
+      "over": -111.0,
       "proj": 0.5,
       "source": "US books' line, not Stake's",
-      "under": -112.0
+      "under": -115.5
      }
     ]
    },
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
-    "edge": 0.564466,
-    "line": -3.5,
+    "edge": 0.064466,
+    "line": -4.0,
     "team": "SEA"
    },
    "stadium": "Lumen Field",
@@ -19506,7 +19264,7 @@
      "kind": "small",
      "legs": [],
      "pick": "SEA",
-     "pick_prob": 0.618164,
+     "pick_prob": 0.634551,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -19522,7 +19280,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "SEA",
-     "pick_prob": 0.618164,
+     "pick_prob": 0.634551,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -19538,7 +19296,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "SEA",
-     "pick_prob": 0.618164,
+     "pick_prob": 0.634551,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -19554,7 +19312,7 @@
      "kind": "large",
      "legs": [],
      "pick": "SEA",
-     "pick_prob": 0.618164,
+     "pick_prob": 0.634551,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -19565,18 +19323,18 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 6.627456,
+    "edge": 6.401318,
     "line": 38.0,
     "side": "OVER"
    },
    "total_weather": true,
    "weather": {
-    "fetched_at": "2026-12-25T20:21:15Z",
+    "fetched_at": "2026-12-26T00:03:28Z",
     "precip_mm": 0.0,
     "roofed": false,
     "source": "Open-Meteo forecast",
-    "temp_f": 42,
-    "wind_mph": 5.5,
+    "temp_f": 43,
+    "wind_mph": 6.4,
     "window_hours": 3
    },
    "week": 16
@@ -22146,7 +21904,7 @@
      }
     ]
    },
-   "home_prob": 0.218685,
+   "home_prob": 0.217419,
    "home_qb": {
     "change": false,
     "id": "00-0039164",
@@ -24176,41 +23934,57 @@
    },
    "kickoff": "2026-12-26T21:30:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
-    "away_ml": -404.0,
+    "as_of": "2026-12-26T00:03:01Z",
+    "away_ml": -420.0,
     "best_away_book": "BetRivers",
     "best_away_ml": -385.0,
-    "best_home_book": "BetMGM",
-    "best_home_ml": 333.0,
+    "best_home_book": "MyBookie.ag",
+    "best_home_ml": 339.0,
     "books": 9,
-    "home_ml": 316.0,
-    "home_prob": 0.229462,
+    "home_ml": 330.0,
+    "home_prob": 0.22356,
     "opening_spread": -7.5,
     "opening_total": 51.0,
     "source": "the-odds-api",
     "spread": -8.5,
-    "spread_price_away": -106.5,
-    "spread_price_books": 2,
-    "spread_price_home": -113.0,
+    "spread_price_away": -108.0,
+    "spread_price_books": 3,
+    "spread_price_home": -112.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 54.0,
-    "total_price_books": 5,
+    "total_price_books": 6,
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
     "total_price_under": -110.0
    },
-   "market_prob": 0.229462,
+   "market_prob": 0.22356,
    "market_source": "the-odds-api",
    "market_spread": -8.5,
    "market_total": 54.0,
    "model_prob": 0.384484,
    "model_spread": -3.318562,
-   "model_total": 49.469474,
-   "model_total_no_weather": 49.42039,
+   "model_total": 49.480702,
+   "model_total_no_weather": 49.435777,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.profootballrumors.com/2026/12/bengals-place-s-kyle-dugger-on-ir-activate-lb-oren-burks",
+     "players": [
+      "Kyle Dugger",
+      "Oren Burks"
+     ],
+     "published": "2026-12-25T22:54:38Z",
+     "source": "Pro Football Rumors",
+     "summary": "The Bengals swapped defenders on injured reserve on Friday, shutting down safety Kyle Dugger for the season but activating linebacker Oren Burks. Cincinnati also ...",
+     "teams": [
+      "CIN"
+     ],
+     "title": "Bengals Place S Kyle Dugger On IR, Activate LB Oren Burks"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-24T12:54:46Z",
@@ -24315,25 +24089,10 @@
       "IND"
      ],
      "title": "Colts Place Grover Stewart, CJ Allen On IR"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-23T01:35:20Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zac-taylor-joe-burrow-will-be-limited-with-soreness-but-will-play-saturday-vs-colts",
-     "players": [
-      "Joe Burrow"
-     ],
-     "published": "2026-12-22T18:23:16Z",
-     "source": "ProFootballTalk",
-     "summary": "While Joe Burrow is slated to be on the injury report this week, he should still be fine to play in Saturday's game against the Colts.",
-     "teams": [
-      "IND"
-     ],
-     "title": "Zac Taylor: Joe Burrow will be limited with \"soreness,\" but will play Saturday vs. Colts"
     }
    ],
    "pick": "CIN",
-   "pick_prob": 0.781315,
+   "pick_prob": 0.782581,
    "rec_lines": {
     "missing": null,
     "players": [
@@ -24574,11 +24333,11 @@
    "tickets": [
     {
      "built": true,
-     "chance": 0.488976,
+     "chance": 0.489768,
      "confident": 0.725,
      "confident_game": true,
      "est": true,
-     "est_payout": 1.876001,
+     "est_payout": 1.861821,
      "est_payout_reason": null,
      "kind": "small",
      "legs": [
@@ -24605,9 +24364,9 @@
        "team": "CIN"
       },
       {
-       "american": -404.0,
-       "chance": 0.781315,
-       "decimal": 1.247525,
+       "american": -420.0,
+       "chance": 0.782581,
+       "decimal": 1.238095,
        "est": true,
        "key": "WIN:CIN",
        "kind": "WIN",
@@ -24618,7 +24377,7 @@
       }
      ],
      "pick": "CIN",
-     "pick_prob": 0.781315,
+     "pick_prob": 0.782581,
      "reason": null,
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -24634,18 +24393,18 @@
      "kind": "rookie",
      "legs": [],
      "pick": "CIN",
-     "pick_prob": 0.781315,
+     "pick_prob": 0.782581,
      "reason": "no rookie TD leg on the pick's team with a chance of 25% or more available",
      "td_floor": 0.275,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.274461,
+     "chance": 0.274906,
      "confident": 0.725,
      "confident_game": true,
      "est": true,
-     "est_payout": 3.235421,
+     "est_payout": 3.210966,
      "est_payout_reason": null,
      "kind": "medium",
      "legs": [
@@ -24672,9 +24431,9 @@
        "team": "CIN"
       },
       {
-       "american": -404.0,
-       "chance": 0.781315,
-       "decimal": 1.247525,
+       "american": -420.0,
+       "chance": 0.782581,
+       "decimal": 1.238095,
        "est": true,
        "key": "WIN:CIN",
        "kind": "WIN",
@@ -24707,18 +24466,18 @@
       }
      ],
      "pick": "CIN",
-     "pick_prob": 0.781315,
+     "pick_prob": 0.782581,
      "reason": null,
      "td_floor": 0.275,
      "version": "sgp-v2"
     },
     {
      "built": true,
-     "chance": 0.069235,
+     "chance": 0.069619,
      "confident": 0.725,
      "confident_game": true,
      "est": true,
-     "est_payout": 10.349266,
+     "est_payout": 10.279659,
      "est_payout_reason": null,
      "kind": "large",
      "legs": [
@@ -24767,9 +24526,9 @@
        "team": "IND"
       },
       {
-       "american": -106.5,
-       "chance": 0.492938,
-       "decimal": 1.938967,
+       "american": -108.0,
+       "chance": 0.49567,
+       "decimal": 1.925926,
        "est": true,
        "key": "SPREAD:CIN",
        "kind": "SPREAD",
@@ -24794,7 +24553,7 @@
       }
      ],
      "pick": "CIN",
-     "pick_prob": 0.781315,
+     "pick_prob": 0.782581,
      "reason": null,
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -24805,7 +24564,7 @@
    "tier": "STRONG",
    "tier_hit_rate": 0.820244,
    "total_pick": {
-    "edge": 4.530526,
+    "edge": 4.519298,
     "line": 54.0,
     "side": "UNDER"
    },
@@ -29533,14 +29292,14 @@
    },
    "kickoff": "2026-12-27T01:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": 270.0,
     "best_away_book": "BetUS",
-    "best_away_ml": 275.0,
+    "best_away_ml": 280.0,
     "best_home_book": "BetMGM",
     "best_home_ml": -325.0,
     "books": 9,
-    "home_ml": -340.0,
+    "home_ml": -350.0,
     "home_prob": 0.740221,
     "opening_spread": 6.5,
     "opening_total": 42.5,
@@ -29564,8 +29323,8 @@
    "market_total": 43.0,
    "model_prob": 0.721169,
    "model_spread": 7.049867,
-   "model_total": 44.881817,
-   "model_total_no_weather": 44.782739,
+   "model_total": 44.893044,
+   "model_total_no_weather": 44.798126,
    "neutral": false,
    "news": [
     {
@@ -29941,7 +29700,7 @@
      "confident": 0.725,
      "confident_game": true,
      "est": true,
-     "est_payout": 2.289593,
+     "est_payout": 2.274725,
      "est_payout_reason": null,
      "kind": "small",
      "legs": [
@@ -29968,9 +29727,9 @@
        "team": "MIN"
       },
       {
-       "american": -340.0,
+       "american": -350.0,
        "chance": 0.73138,
-       "decimal": 1.294118,
+       "decimal": 1.285714,
        "est": true,
        "key": "WIN:MIN",
        "kind": "WIN",
@@ -30008,7 +29767,7 @@
      "confident": 0.725,
      "confident_game": true,
      "est": true,
-     "est_payout": 4.371041,
+     "est_payout": 4.342657,
      "est_payout_reason": null,
      "kind": "medium",
      "legs": [
@@ -30035,9 +29794,9 @@
        "team": "MIN"
       },
       {
-       "american": -340.0,
+       "american": -350.0,
        "chance": 0.73138,
-       "decimal": 1.294118,
+       "decimal": 1.285714,
        "est": true,
        "key": "WIN:MIN",
        "kind": "WIN",
@@ -30070,7 +29829,7 @@
       "confident": 0.725,
       "confident_game": true,
       "est": true,
-      "est_payout": 4.380545,
+      "est_payout": 4.3521,
       "est_payout_reason": null,
       "kind": "medium",
       "legs": [
@@ -30097,9 +29856,9 @@
         "team": "MIN"
        },
        {
-        "american": -340.0,
+        "american": -350.0,
         "chance": 0.73138,
-        "decimal": 1.294118,
+        "decimal": 1.285714,
         "est": true,
         "key": "WIN:MIN",
         "kind": "WIN",
@@ -30226,7 +29985,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.881817,
+    "edge": 1.893044,
     "line": 43.0,
     "side": "OVER"
    },
@@ -34729,7 +34488,7 @@
    "injury_status": {},
    "kickoff": "2026-12-27T18:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": 225.0,
     "best_away_book": "FanDuel",
     "best_away_ml": 250.0,
@@ -34760,10 +34519,39 @@
    "market_total": 45.0,
    "model_prob": 0.709932,
    "model_spread": 6.986406,
-   "model_total": 45.509362,
-   "model_total_no_weather": 45.495788,
+   "model_total": 45.52059,
+   "model_total_no_weather": 45.511175,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.cbssports.com/nfl/news/nfl-week-16-injuries-jeremiyah-love-return-cleveland-defense-injuries-playoff-push/",
+     "players": [
+      "Jeremiyah Love"
+     ],
+     "published": "2026-12-25T22:16:58Z",
+     "source": "CBS Sports",
+     "summary": "After some Christmas Eve and Christmas Day action, teams are gearing up for another full weekend of NFL action.",
+     "teams": [],
+     "title": "NFL Week 16 injuries: Jeremiyah Love to return, Cleveland defense facing injuries amid playoff push"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jeremiyah-love-will-play-for-the-cardinals-on-sunday",
+     "players": [
+      "Jeremiyah Love"
+     ],
+     "published": "2026-12-25T20:31:46Z",
+     "source": "ProFootballTalk",
+     "summary": "When the Cardinals activated running back Jeremiyah Love from injured reserve on Thursday, they did not commit to playing him in Sunday's game against the Saints.",
+     "teams": [
+      "ARI",
+      "NO"
+     ],
+     "title": "Jeremiyah Love will play for the Cardinals on Sunday"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T20:20:32Z",
@@ -34852,37 +34640,6 @@
       "ARI"
      ],
      "title": "Carson Beck ready for a second chance to start"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T12:54:46Z",
-     "link": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-23-26",
-     "players": [
-      "Andrew Wingard",
-      "Lake McRee"
-     ],
-     "published": "2026-12-24T00:48:37Z",
-     "source": "Pro Football Rumors",
-     "summary": "Here are Wednesday\u2019s midweek minor moves: Arizona Cardinals Signed off Steelers\u2019 practice squad: TE Lake McRee Designated for return from IR: S Andrew Wingard ...",
-     "teams": [
-      "ARI"
-     ],
-     "title": "Minor NFL Transactions: 12/23/26"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T12:54:46Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/cardinals-make-several-moves-but-none-involve-jeremiyah-love",
-     "players": [
-      "Jeremiyah Love"
-     ],
-     "published": "2026-12-23T22:15:27Z",
-     "source": "ProFootballTalk",
-     "summary": "The Cardinals announced a handful of moves Wednesday, but they did not activate running back Jeremiyah Love from injured reserve.",
-     "teams": [
-      "ARI"
-     ],
-     "title": "Cardinals make several moves, but none involve Jeremiyah Love"
     }
    ],
    "pick": "NO",
@@ -34998,7 +34755,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 0.509362,
+    "edge": 0.52059,
     "line": 45.0,
     "side": "OVER"
    },
@@ -35327,7 +35084,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.613919,
+     "prob": 0.613488,
      "proj": {
       "pass_yds": null,
       "rec_yds": 14.36767,
@@ -35444,7 +35201,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.407449,
+     "prob": 0.40608,
      "proj": {
       "pass_yds": null,
       "rec_yds": 61.206339,
@@ -35561,7 +35318,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.269243,
+     "prob": 0.268129,
      "proj": {
       "pass_yds": null,
       "rec_yds": 24.463893,
@@ -35681,7 +35438,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.613919,
+     "prob": 0.613488,
      "rank": 1,
      "status": "active",
      "tds_season": 19
@@ -35795,7 +35552,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.407449,
+     "prob": 0.40608,
      "rank": 2,
      "status": "active",
      "tds_season": 8
@@ -35909,7 +35666,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.269243,
+     "prob": 0.268129,
      "rank": 3,
      "status": "active",
      "tds_season": 6
@@ -36023,7 +35780,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.26858,
+     "prob": 0.267468,
      "rank": 4,
      "status": "active",
      "tds_season": 4
@@ -36137,7 +35894,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.177522,
+     "prob": 0.176696,
      "rank": 5,
      "status": "active",
      "tds_season": 5
@@ -36251,7 +36008,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.166232,
+     "prob": 0.165981,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -36365,7 +36122,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.146659,
+     "prob": 0.145951,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -36479,7 +36236,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.118803,
+     "prob": 0.118211,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -36593,7 +36350,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.080107,
+     "prob": 0.079973,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -36707,7 +36464,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.057563,
+     "prob": 0.057465,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -37049,7 +36806,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.04306,
+     "prob": 0.042985,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -37543,7 +37300,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.310801,
+     "prob": 0.310412,
      "proj": {
       "pass_yds": null,
       "rec_yds": 14.070782,
@@ -37660,7 +37417,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.278963,
+     "prob": 0.277824,
      "proj": {
       "pass_yds": null,
       "rec_yds": 47.205604,
@@ -37777,7 +37534,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.229635,
+     "prob": 0.228633,
      "proj": {
       "pass_yds": null,
       "rec_yds": 23.739448,
@@ -37897,7 +37654,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.310801,
+     "prob": 0.310412,
      "rank": 1,
      "status": "active",
      "tds_season": 3
@@ -38011,7 +37768,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.278963,
+     "prob": 0.277824,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -38125,7 +37882,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.229635,
+     "prob": 0.228633,
      "rank": 3,
      "status": "active",
      "tds_season": 7
@@ -38239,7 +37996,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.198469,
+     "prob": 0.19818,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -38353,7 +38110,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.192802,
+     "prob": 0.191921,
      "rank": 5,
      "status": "active",
      "tds_season": 1
@@ -38467,7 +38224,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.140831,
+     "prob": 0.140146,
      "rank": 6,
      "status": "active",
      "tds_season": 3
@@ -38581,7 +38338,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.121198,
+     "prob": 0.120595,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -38695,7 +38452,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.113379,
+     "prob": 0.11281,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -38809,7 +38566,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075924,
+     "prob": 0.075527,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -38923,7 +38680,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.074313,
+     "prob": 0.074188,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -39534,10 +39291,10 @@
    "injury_status": {},
    "kickoff": "2026-12-27T18:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": -155.0,
     "best_away_book": "DraftKings",
-    "best_away_ml": -150.0,
+    "best_away_ml": -151.0,
     "best_home_book": "BetUS",
     "best_home_ml": 138.0,
     "books": 9,
@@ -39547,9 +39304,9 @@
     "opening_total": 42.5,
     "source": "the-odds-api",
     "spread": -3.0,
-    "spread_price_away": -103.5,
-    "spread_price_books": 8,
-    "spread_price_home": -115.5,
+    "spread_price_away": -103.0,
+    "spread_price_books": 9,
+    "spread_price_home": -116.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 43.0,
@@ -39565,10 +39322,43 @@
    "market_total": 43.0,
    "model_prob": 0.462481,
    "model_spread": -0.480853,
-   "model_total": 45.375702,
-   "model_total_no_weather": 43.993875,
+   "model_total": 45.204132,
+   "model_total_no_weather": 44.009262,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/steelers-list-chris-boswell-pat-freiermuth-as-questionable",
+     "players": [
+      "Chris Boswell",
+      "Pat Freiermuth"
+     ],
+     "published": "2026-12-25T22:18:37Z",
+     "source": "ProFootballTalk",
+     "summary": "Steelers kicker Chris Boswell did not play in Week 15 and his status for Sunday's game against the Panthers remains uncertain.",
+     "teams": [
+      "CAR",
+      "PIT"
+     ],
+     "title": "Steelers list Chris Boswell, Pat Freiermuth as questionable"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://sports.yahoo.com/nfl/articles/mason-mccormick-steelers-panthers-215044632.html",
+     "players": [
+      "Mason McCormick"
+     ],
+     "published": "2026-12-25T21:50:44Z",
+     "source": "Yahoo Sports",
+     "summary": "Pittsburgh's top guard will remain on injured reserve vs. Carolina.",
+     "teams": [
+      "CAR",
+      "PIT"
+     ],
+     "title": "Mason McCormick OUT for Steelers-Panthers"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T00:04:02Z",
@@ -39660,34 +39450,6 @@
       "PIT"
      ],
      "title": "Week 16 QB Power Rankings: Bryce Young climbs into top five, Patrick Mahomes continues slump"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-23T14:00:48Z",
-     "link": "https://sports.yahoo.com/nfl/articles/darren-waller-handling-uncertainty-panthers-110406500.html",
-     "players": [
-      "Darren Waller"
-     ],
-     "published": "2026-12-23T11:04:06Z",
-     "source": "Yahoo Sports",
-     "summary": "Carolina Panthers tight end Darren Waller speaks with USA TODAY Sports about his role on the team and how he balances music.",
-     "teams": [
-      "CAR"
-     ],
-     "title": "Darren Waller on handling uncertainty before Panthers, continuing music"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T12:54:46Z",
-     "link": "https://www.rotowire.com//football/player/pat-freiermuth-15267",
-     "players": [
-      "Pat Freiermuth"
-     ],
-     "published": "2026-12-23T02:31:00Z",
-     "source": "RotoWire",
-     "summary": "Freiermuth didn't participate in Wednesday's practice due to a knee injury. Visit RotoWire.com for more analysis on this update.",
-     "teams": [],
-     "title": "Pat Freiermuth: Sidelined Wednesday with knee issue"
     }
    ],
    "pick": "CAR",
@@ -39803,18 +39565,18 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 2.375702,
+    "edge": 2.204132,
     "line": 43.0,
     "side": "OVER"
    },
    "total_weather": true,
    "weather": {
-    "fetched_at": "2026-12-25T20:21:15Z",
+    "fetched_at": "2026-12-26T00:03:28Z",
     "precip_mm": 0.0,
     "roofed": false,
     "source": "Open-Meteo forecast",
     "temp_f": 45,
-    "wind_mph": 4.7,
+    "wind_mph": 5.4,
     "window_hours": 3
    },
    "week": 16
@@ -40156,7 +39918,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.334027,
+     "prob": 0.334831,
      "proj": {
       "pass_yds": null,
       "rec_yds": 11.298046,
@@ -40273,7 +40035,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.261155,
+     "prob": 0.263333,
      "proj": {
       "pass_yds": null,
       "rec_yds": 48.636206,
@@ -40390,7 +40152,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.236598,
+     "prob": 0.237251,
      "proj": {
       "pass_yds": null,
       "rec_yds": 20.034919,
@@ -40510,7 +40272,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.334027,
+     "prob": 0.334831,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -40624,7 +40386,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.261155,
+     "prob": 0.263333,
      "rank": 2,
      "status": "active",
      "tds_season": 5
@@ -40738,7 +40500,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.236598,
+     "prob": 0.237251,
      "rank": 3,
      "status": "active",
      "tds_season": 1
@@ -40852,7 +40614,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.232891,
+     "prob": 0.234908,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -40966,7 +40728,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.227179,
+     "prob": 0.227813,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -41080,7 +40842,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.184668,
+     "prob": 0.186369,
      "rank": 6,
      "status": "active",
      "tds_season": 3
@@ -41194,7 +40956,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.134035,
+     "prob": 0.135348,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -41308,7 +41070,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.128855,
+     "prob": 0.129261,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -41422,7 +41184,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.043863,
+     "prob": 0.044337,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -41764,7 +41526,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.031775,
+     "prob": 0.031886,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -42530,7 +42292,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.421493,
+     "prob": 0.422374,
      "proj": {
       "pass_yds": null,
       "rec_yds": 1.827815,
@@ -42647,7 +42409,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.330759,
+     "prob": 0.333256,
      "proj": {
       "pass_yds": null,
       "rec_yds": 68.394375,
@@ -42764,7 +42526,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.308552,
+     "prob": 0.309322,
      "proj": {
       "pass_yds": null,
       "rec_yds": 19.167859,
@@ -42884,7 +42646,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.421493,
+     "prob": 0.422374,
      "rank": 1,
      "status": "active",
      "tds_season": 14
@@ -42998,7 +42760,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.330759,
+     "prob": 0.333256,
      "rank": 2,
      "status": "active",
      "tds_season": 5
@@ -43112,7 +42874,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.308552,
+     "prob": 0.309322,
      "rank": 3,
      "status": "active",
      "tds_season": 3
@@ -43226,7 +42988,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.17124,
+     "prob": 0.172843,
      "rank": 4,
      "status": "active",
      "tds_season": 1
@@ -43340,7 +43102,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.160399,
+     "prob": 0.161921,
      "rank": 5,
      "status": "active",
      "tds_season": 0
@@ -43454,7 +43216,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.122479,
+     "prob": 0.123694,
      "rank": 6,
      "status": "active",
      "tds_season": 3
@@ -43568,7 +43330,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.117109,
+     "prob": 0.118278,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -43637,7 +43399,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.113433,
+     "prob": 0.113796,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -43751,7 +43513,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.092581,
+     "prob": 0.092885,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -44225,7 +43987,7 @@
    "injury_status": {},
    "kickoff": "2026-12-27T18:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": 140.0,
     "best_away_book": "Bovada",
     "best_away_ml": 153.0,
@@ -44256,10 +44018,27 @@
    "market_total": 41.0,
    "model_prob": 0.547174,
    "model_spread": 1.4577,
-   "model_total": 42.196517,
-   "model_total_no_weather": 41.440562,
+   "model_total": 42.570614,
+   "model_total_no_weather": 41.455949,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-green-ruled-out-kyle-hamilton-listed-as-questionable-for-ravens",
+     "players": [
+      "Kyle Hamilton",
+      "Mike Green"
+     ],
+     "published": "2026-12-25T20:23:39Z",
+     "source": "ProFootballTalk",
+     "summary": "The Ravens are banged up on defense heading into Sunday's game against the Browns.",
+     "teams": [
+      "BAL",
+      "CLE"
+     ],
+     "title": "Mike Green ruled out, Kyle Hamilton listed as questionable for Ravens"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T20:20:32Z",
@@ -44363,21 +44142,6 @@
       "BAL"
      ],
      "title": "Ravens WR Rashod Bateman placed on NFL exempt list following domestic violence indictment"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-22T17:36:05Z",
-     "link": "https://sports.yahoo.com/nfl/articles/rashod-bateman-placed-commissioner-exempt-164919114.html",
-     "players": [
-      "Rashod Bateman"
-     ],
-     "published": "2026-12-22T16:49:19Z",
-     "source": "Yahoo Sports",
-     "summary": "Ravens receiver Rashod Bateman has been placed on the Commissioner Exempt List, the NFL announced on Tuesday.",
-     "teams": [
-      "BAL"
-     ],
-     "title": "Rashod Bateman placed on Commissioner Exempt List"
     }
    ],
    "pick": "BAL",
@@ -44493,18 +44257,18 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 1.196517,
+    "edge": 1.570614,
     "line": 41.0,
     "side": "OVER"
    },
    "total_weather": true,
    "weather": {
-    "fetched_at": "2026-12-25T20:21:15Z",
+    "fetched_at": "2026-12-26T00:03:28Z",
     "precip_mm": 0.0,
     "roofed": false,
     "source": "Open-Meteo forecast",
     "temp_f": 45,
-    "wind_mph": 6.6,
+    "wind_mph": 5.3,
     "window_hours": 3
    },
    "week": 16
@@ -44846,7 +44610,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.416079,
+     "prob": 0.417643,
      "proj": {
       "pass_yds": null,
       "rec_yds": 7.809452,
@@ -44963,7 +44727,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.327836,
+     "prob": 0.332272,
      "proj": {
       "pass_yds": null,
       "rec_yds": 44.882945,
@@ -45080,7 +44844,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.260109,
+     "prob": 0.263988,
      "proj": {
       "pass_yds": null,
       "rec_yds": 33.347703,
@@ -45200,7 +44964,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.416079,
+     "prob": 0.417643,
      "rank": 1,
      "status": "active",
      "tds_season": 6
@@ -45314,7 +45078,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.327836,
+     "prob": 0.332272,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -45428,7 +45192,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.260109,
+     "prob": 0.263988,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -45542,7 +45306,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.247133,
+     "prob": 0.248332,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -45656,7 +45420,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.194949,
+     "prob": 0.198116,
      "rank": 5,
      "status": "active",
      "tds_season": 0
@@ -45770,7 +45534,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.188836,
+     "prob": 0.189823,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -45884,7 +45648,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.167235,
+     "prob": 0.170047,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -45998,7 +45762,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.148523,
+     "prob": 0.151078,
      "rank": 8,
      "status": "active",
      "tds_season": 1
@@ -46067,7 +45831,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.121438,
+     "prob": 0.122126,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -46181,7 +45945,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.108697,
+     "prob": 0.109322,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -46295,7 +46059,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.10704,
+     "prob": 0.108973,
      "rank": 11,
      "status": "active",
      "tds_season": 2
@@ -46409,7 +46173,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.102991,
+     "prob": 0.104859,
      "rank": 12,
      "status": "active",
      "tds_season": 2
@@ -46523,7 +46287,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.072285,
+     "prob": 0.073642,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -46637,7 +46401,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.049272,
+     "prob": 0.049574,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -46736,7 +46500,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.04903,
+     "prob": 0.049331,
      "rank": 15,
      "status": "active",
      "tds_season": 0
@@ -47062,7 +46826,7 @@
      }
     ]
    },
-   "home_prob": 0.345103,
+   "home_prob": 0.344581,
    "home_qb": {
     "change": false,
     "id": "00-0040014",
@@ -47182,7 +46946,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.284971,
+     "prob": 0.286283,
      "proj": {
       "pass_yds": null,
       "rec_yds": 1.62712,
@@ -47299,7 +47063,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.224601,
+     "prob": 0.228113,
      "proj": {
       "pass_yds": null,
       "rec_yds": 41.772446,
@@ -47416,7 +47180,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.173405,
+     "prob": 0.174329,
      "proj": {
       "pass_yds": null,
       "rec_yds": 0.680882,
@@ -47536,7 +47300,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.284971,
+     "prob": 0.286283,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -47650,7 +47414,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.224601,
+     "prob": 0.228113,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -47764,7 +47528,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.173405,
+     "prob": 0.174329,
      "rank": 3,
      "status": "active",
      "tds_season": 1
@@ -47878,7 +47642,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.160547,
+     "prob": 0.161416,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -47992,7 +47756,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.147691,
+     "prob": 0.150234,
      "rank": 5,
      "status": "active",
      "tds_season": 1
@@ -48106,7 +47870,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.140234,
+     "prob": 0.142671,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -48220,7 +47984,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.133767,
+     "prob": 0.136108,
      "rank": 7,
      "status": "active",
      "tds_season": 3
@@ -48334,7 +48098,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.128932,
+     "prob": 0.129656,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -48448,7 +48212,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.096469,
+     "prob": 0.098232,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -48562,7 +48326,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.095402,
+     "prob": 0.095959,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -48676,7 +48440,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.076134,
+     "prob": 0.077557,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -48790,7 +48554,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.061229,
+     "prob": 0.0616,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -49003,7 +48767,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.048783,
+     "prob": 0.049722,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -49165,15 +48929,15 @@
    "injury_status": {},
    "kickoff": "2026-12-27T18:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
-    "away_ml": -222.0,
+    "as_of": "2026-12-26T00:03:01Z",
+    "away_ml": -225.0,
     "best_away_book": "DraftKings",
-    "best_away_ml": -209.0,
+    "best_away_ml": -213.0,
     "best_home_book": "BetUS",
     "best_home_ml": 190.0,
     "books": 9,
-    "home_ml": 184.0,
-    "home_prob": 0.338696,
+    "home_ml": 185.0,
+    "home_prob": 0.336352,
     "opening_spread": -3.5,
     "opening_total": 42.0,
     "source": "the-odds-api",
@@ -49190,14 +48954,14 @@
     "total_price_source": "the-odds-api",
     "total_price_under": -110.0
    },
-   "market_prob": 0.338696,
+   "market_prob": 0.336352,
    "market_source": "the-odds-api",
    "market_spread": -4.0,
    "market_total": 41.5,
    "model_prob": 0.432281,
    "model_spread": -2.055929,
-   "model_total": 41.35973,
-   "model_total_no_weather": 40.5386,
+   "model_total": 42.017574,
+   "model_total_no_weather": 40.553987,
    "neutral": false,
    "news": [
     {
@@ -49314,7 +49078,7 @@
     }
    ],
    "pick": "LAC",
-   "pick_prob": 0.654897,
+   "pick_prob": 0.655419,
    "rec_lines": {
     "missing": "no receiving-yards line bought for this game before kickoff",
     "players": []
@@ -49367,7 +49131,7 @@
      "kind": "small",
      "legs": [],
      "pick": "LAC",
-     "pick_prob": 0.654897,
+     "pick_prob": 0.655419,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -49383,7 +49147,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "LAC",
-     "pick_prob": 0.654897,
+     "pick_prob": 0.655419,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -49399,7 +49163,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "LAC",
-     "pick_prob": 0.654897,
+     "pick_prob": 0.655419,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -49415,7 +49179,7 @@
      "kind": "large",
      "legs": [],
      "pick": "LAC",
-     "pick_prob": 0.654897,
+     "pick_prob": 0.655419,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -49426,18 +49190,18 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 0.14027,
+    "edge": 0.517574,
     "line": 41.5,
-    "side": "UNDER"
+    "side": "OVER"
    },
    "total_weather": true,
    "weather": {
-    "fetched_at": "2026-12-25T20:21:15Z",
+    "fetched_at": "2026-12-26T00:03:28Z",
     "precip_mm": 0.1,
     "roofed": false,
     "source": "Open-Meteo forecast",
-    "temp_f": 76,
-    "wind_mph": 6.0,
+    "temp_f": 78,
+    "wind_mph": 3.6,
     "window_hours": 3
    },
    "week": 16
@@ -49760,7 +49524,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.352331,
+     "prob": 0.353302,
      "proj": {
       "pass_yds": null,
       "rec_yds": 20.879458,
@@ -49877,7 +49641,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.197851,
+     "prob": 0.198073,
      "proj": {
       "pass_yds": null,
       "rec_yds": 25.308534,
@@ -49994,7 +49758,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.192552,
+     "prob": 0.19277,
      "proj": {
       "pass_yds": null,
       "rec_yds": 37.226046,
@@ -50114,7 +49878,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.352331,
+     "prob": 0.353302,
      "rank": 1,
      "status": "active",
      "tds_season": 8
@@ -50228,7 +49992,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.197851,
+     "prob": 0.198073,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -50342,7 +50106,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.192552,
+     "prob": 0.19277,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -50456,7 +50220,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.191597,
+     "prob": 0.191814,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -50570,7 +50334,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.189559,
+     "prob": 0.189774,
      "rank": 5,
      "status": "active",
      "tds_season": 4
@@ -50684,7 +50448,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.18289,
+     "prob": 0.1831,
      "rank": 6,
      "status": "active",
      "tds_season": 4
@@ -50798,7 +50562,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.110474,
+     "prob": 0.110893,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -50912,7 +50676,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.103946,
+     "prob": 0.104342,
      "rank": 8,
      "status": "active",
      "tds_season": 3
@@ -51026,7 +50790,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.08948,
+     "prob": 0.089594,
      "rank": 9,
      "status": "active",
      "tds_season": 2
@@ -51140,7 +50904,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075211,
+     "prob": 0.075507,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -51254,7 +51018,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.071297,
+     "prob": 0.07139,
      "rank": 11,
      "status": "active",
      "tds_season": 2
@@ -51308,7 +51072,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.057729,
+     "prob": 0.05796,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -51422,7 +51186,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.054344,
+     "prob": 0.054563,
      "rank": 13,
      "status": "active",
      "tds_season": 1
@@ -52106,7 +51870,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.366561,
+     "prob": 0.367548,
      "proj": {
       "pass_yds": null,
       "rec_yds": 7.615005,
@@ -52223,7 +51987,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.337599,
+     "prob": 0.337912,
      "proj": {
       "pass_yds": null,
       "rec_yds": 56.274678,
@@ -52340,7 +52104,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.30598,
+     "prob": 0.306884,
      "proj": {
       "pass_yds": null,
       "rec_yds": 10.303587,
@@ -52460,7 +52224,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.366561,
+     "prob": 0.367548,
      "rank": 1,
      "status": "active",
      "tds_season": 4
@@ -52574,7 +52338,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.337599,
+     "prob": 0.337912,
      "rank": 2,
      "status": "active",
      "tds_season": 4
@@ -52688,7 +52452,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.30598,
+     "prob": 0.306884,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -52802,7 +52566,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.219011,
+     "prob": 0.219251,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -52916,7 +52680,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.21849,
+     "prob": 0.21873,
      "rank": 5,
      "status": "active",
      "tds_season": 3
@@ -53030,7 +52794,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.20123,
+     "prob": 0.201455,
      "rank": 6,
      "status": "active",
      "tds_season": 3
@@ -53144,7 +52908,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.180975,
+     "prob": 0.181183,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -53258,7 +53022,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.086526,
+     "prob": 0.086862,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -53486,7 +53250,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.075248,
+     "prob": 0.075346,
      "rank": 10,
      "status": "active",
      "tds_season": 2
@@ -53555,7 +53319,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.072474,
+     "prob": 0.07276,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -53669,7 +53433,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.0593,
+     "prob": 0.059379,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -54249,14 +54013,14 @@
    "injury_status": {},
    "kickoff": "2026-12-27T18:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": 129.0,
     "best_away_book": "LowVig.ag",
     "best_away_ml": 135.0,
     "best_home_book": "MyBookie.ag",
     "best_home_ml": -145.0,
     "books": 9,
-    "home_ml": -152.0,
+    "home_ml": -155.0,
     "home_prob": 0.57899,
     "opening_spread": 2.0,
     "opening_total": 41.0,
@@ -54280,10 +54044,44 @@
    "market_total": 41.0,
    "model_prob": 0.44201,
    "model_spread": -1.613536,
-   "model_total": 43.559368,
-   "model_total_no_weather": 41.989468,
+   "model_total": 43.541915,
+   "model_total_no_weather": 42.004856,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-list-tommy-devito-rhamondre-stevenson-as-questionable",
+     "players": [
+      "Rhamondre Stevenson",
+      "Tommy DeVito"
+     ],
+     "published": "2026-12-25T21:42:59Z",
+     "source": "ProFootballTalk",
+     "summary": "Patriots quarterback Tommy DeVito will carry a questionable designation into Sunday's game against the Jets.",
+     "teams": [
+      "NE",
+      "NYJ"
+     ],
+     "title": "Patriots list Tommy DeVito, Rhamondre Stevenson as questionable"
+    },
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://sports.yahoo.com/nfl/articles/patriots-vs-jets-friday-injury-213124855.html",
+     "players": [
+      "Rhamondre Stevenson",
+      "Tommy DeVito"
+     ],
+     "published": "2026-12-25T21:31:24Z",
+     "source": "Yahoo Sports",
+     "summary": "Game statuses for Week 16 at MetLife Stadium.",
+     "teams": [
+      "NE",
+      "NYJ"
+     ],
+     "title": "Patriots vs. Jets Friday injury report: Tommy DeVito, Rhamondre Stevenson questionable for Week 16"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T19:27:27Z",
@@ -54375,35 +54173,6 @@
       "NYJ"
      ],
      "title": "Patriots vs. Jets Thursday injury report: TreVeyon Henderson misses second consecutive practice"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T18:52:23Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/david-bailey-limited-with-hamstring-injury-jets-expect-him-to-play-sunday",
-     "players": [
-      "David Bailey"
-     ],
-     "published": "2026-12-24T15:57:20Z",
-     "source": "ProFootballTalk",
-     "summary": "Jets rookie linebacker David Bailey is dealing with a hamstring injury, but the team does not expect it to keep him from playing against the Patriots on Sunday.",
-     "teams": [
-      "NE",
-      "NYJ"
-     ],
-     "title": "David Bailey limited with hamstring injury, Jets expect him to play Sunday"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T12:54:46Z",
-     "link": "https://sports.yahoo.com/nfl/articles/christian-gonzalez-plans-appeal-fine-100000802.html",
-     "players": [
-      "Christian Gonzalez"
-     ],
-     "published": "2026-12-24T10:00:00Z",
-     "source": "Yahoo Sports",
-     "summary": "Gonzalez was flagged for unnecessary roughness.",
-     "teams": [],
-     "title": "Christian Gonzalez plans to appeal fine for hit on Patrick Mahomes"
     }
    ],
    "pick": "NYJ",
@@ -54519,18 +54288,18 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 2.559368,
+    "edge": 2.541915,
     "line": 41.0,
     "side": "OVER"
    },
    "total_weather": true,
    "weather": {
-    "fetched_at": "2026-12-25T20:21:15Z",
-    "precip_mm": 0.2,
+    "fetched_at": "2026-12-26T00:03:28Z",
+    "precip_mm": 0.0,
     "roofed": false,
     "source": "Open-Meteo forecast",
-    "temp_f": 45,
-    "wind_mph": 3.3,
+    "temp_f": 46,
+    "wind_mph": 4.0,
     "window_hours": 3
    },
    "week": 16
@@ -54640,21 +54409,21 @@
      "name": "Baker Mayfield",
      "position": "QB",
      "status": "active",
-     "yards": 218.718578
+     "yards": 214.997794
     },
     "receiving": {
      "gsis_id": "00-0040129",
      "name": "Emeka Egbuka",
      "position": "WR",
      "status": "active",
-     "yards": 43.67484
+     "yards": 43.251041
     },
     "rushing": {
      "gsis_id": "00-0039361",
      "name": "Bucky Irving",
      "position": "RB",
      "status": "active",
-     "yards": 81.173207
+     "yards": 80.74854
     }
    },
    "away_name": "Tampa Bay Buccaneers",
@@ -54692,8 +54461,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 30.212149,
-       "rush_yds": 0.06957
+       "rec_yds": 29.799148,
+       "rush_yds": 0.070425
       },
       "rank": 1,
       "reason": null,
@@ -54708,7 +54477,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 31.436288,
+       "rec_yds": 31.086075,
        "rush_yds": null
       },
       "rank": 2,
@@ -54724,8 +54493,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 7.161001,
-       "rush_yds": 0.084728
+       "rec_yds": 7.072142,
+       "rush_yds": 0.088243
       },
       "rank": 3,
       "reason": null,
@@ -54853,11 +54622,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.526862,
+     "prob": 0.517168,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 13.53251,
-      "rush_yds": 81.173207
+      "rec_yds": 13.392719,
+      "rush_yds": 80.74854
      },
      "status": "active",
      "tds_season": 12
@@ -54970,48 +54739,48 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.288266,
+     "prob": 0.283366,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 43.67484,
-      "rush_yds": 0.215284
+      "rec_yds": 43.251041,
+      "rush_yds": 0.216568
      },
      "status": "active",
      "tds_season": 4
     },
     {
-     "games_season": 14,
-     "gsis_id": "00-0041048",
+     "games_season": 10,
+     "gsis_id": "00-0038951",
      "last5": [
       {
-       "carries": 0,
+       "carries": 21,
        "date": "2026-12-20",
        "game_type": "REG",
        "home": true,
        "neutral": false,
        "opponent": "NO",
-       "receptions": 3,
-       "scored": false,
+       "receptions": 0,
+       "scored": true,
        "season": 2026,
-       "targets": 6,
-       "tds": 0,
+       "targets": 2,
+       "tds": 2,
        "team": "TB",
-       "yards": 29
+       "yards": 93
       },
       {
-       "carries": 0,
+       "carries": 4,
        "date": "2026-12-13",
        "game_type": "REG",
        "home": false,
        "neutral": false,
        "opponent": "BAL",
-       "receptions": 6,
-       "scored": true,
+       "receptions": 0,
+       "scored": false,
        "season": 2026,
-       "targets": 9,
-       "tds": 2,
+       "targets": 0,
+       "tds": 0,
        "team": "TB",
-       "yards": 75
+       "yards": 24
       },
       {
        "carries": 0,
@@ -55020,13 +54789,13 @@
        "home": true,
        "neutral": false,
        "opponent": "LAC",
-       "receptions": 2,
+       "receptions": 0,
        "scored": false,
        "season": 2026,
-       "targets": 3,
+       "targets": 0,
        "tds": 0,
        "team": "TB",
-       "yards": 37
+       "yards": 0
       },
       {
        "carries": 0,
@@ -55035,66 +54804,66 @@
        "home": true,
        "neutral": false,
        "opponent": "CAR",
-       "receptions": 3,
+       "receptions": 1,
        "scored": false,
        "season": 2026,
-       "targets": 6,
+       "targets": 1,
        "tds": 0,
        "team": "TB",
-       "yards": 46
+       "yards": 9
       },
       {
        "carries": 0,
-       "date": "2026-11-22",
+       "date": "2026-11-08",
        "game_type": "REG",
        "home": false,
        "neutral": false,
-       "opponent": "DET",
-       "receptions": 5,
-       "scored": true,
+       "opponent": "CHI",
+       "receptions": 0,
+       "scored": false,
        "season": 2026,
-       "targets": 7,
-       "tds": 2,
+       "targets": 0,
+       "tds": 0,
        "team": "TB",
-       "yards": 56
+       "yards": 0
       }
      ],
      "last5_reason": null,
      "meters": {
       "rest": {
        "n": 6,
-       "no_td": 5,
-       "rate": 0.833333
+       "no_td": 4,
+       "rate": 0.666667
       },
       "top3": {
-       "n": 2,
-       "rate": 0.5,
-       "scored": 1
+       "n": 0,
+       "rate": null,
+       "scored": 0
       }
      },
-     "name": "Ted Hurst",
-     "position": "WR",
+     "name": "Sean Tucker",
+     "position": "RB",
      "price": {
-      "american": 250.0,
+      "american": -167.0,
       "as_of": "2026-12-22T12:16:26Z",
-      "best_american": 250.0,
+      "best_american": -167.0,
       "best_book": "BetOnline.ag",
       "books": 1,
-      "decimal": 3.5,
+      "decimal": 1.598802,
       "est": true,
-      "implied": 0.285714,
+      "implied": 0.625468,
       "match": "exact",
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.259326,
+     "prob": 0.255112,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 30.212149,
-      "rush_yds": 0.06957
+      "rec_yds": 0.0,
+      "rush_yds": 23.81706
      },
      "status": "active",
-     "tds_season": 5
+     "tds_season": 4
     }
    ],
    "away_td_all": [
@@ -55207,7 +54976,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.526862,
+     "prob": 0.517168,
      "rank": 1,
      "status": "active",
      "tds_season": 12
@@ -55321,8 +55090,122 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.288266,
+     "prob": 0.283366,
      "rank": 2,
+     "status": "active",
+     "tds_season": 4
+    },
+    {
+     "games_season": 10,
+     "group": "3+",
+     "gsis_id": "00-0038951",
+     "last5": [
+      {
+       "carries": 21,
+       "date": "2026-12-20",
+       "game_type": "REG",
+       "home": true,
+       "neutral": false,
+       "opponent": "NO",
+       "receptions": 0,
+       "scored": true,
+       "season": 2026,
+       "targets": 2,
+       "tds": 2,
+       "team": "TB",
+       "yards": 93
+      },
+      {
+       "carries": 4,
+       "date": "2026-12-13",
+       "game_type": "REG",
+       "home": false,
+       "neutral": false,
+       "opponent": "BAL",
+       "receptions": 0,
+       "scored": false,
+       "season": 2026,
+       "targets": 0,
+       "tds": 0,
+       "team": "TB",
+       "yards": 24
+      },
+      {
+       "carries": 0,
+       "date": "2026-12-06",
+       "game_type": "REG",
+       "home": true,
+       "neutral": false,
+       "opponent": "LAC",
+       "receptions": 0,
+       "scored": false,
+       "season": 2026,
+       "targets": 0,
+       "tds": 0,
+       "team": "TB",
+       "yards": 0
+      },
+      {
+       "carries": 0,
+       "date": "2026-11-30",
+       "game_type": "REG",
+       "home": true,
+       "neutral": false,
+       "opponent": "CAR",
+       "receptions": 1,
+       "scored": false,
+       "season": 2026,
+       "targets": 1,
+       "tds": 0,
+       "team": "TB",
+       "yards": 9
+      },
+      {
+       "carries": 0,
+       "date": "2026-11-08",
+       "game_type": "REG",
+       "home": false,
+       "neutral": false,
+       "opponent": "CHI",
+       "receptions": 0,
+       "scored": false,
+       "season": 2026,
+       "targets": 0,
+       "tds": 0,
+       "team": "TB",
+       "yards": 0
+      }
+     ],
+     "last5_reason": null,
+     "meters": {
+      "rest": {
+       "n": 6,
+       "no_td": 4,
+       "rate": 0.666667
+      },
+      "top3": {
+       "n": 0,
+       "rate": null,
+       "scored": 0
+      }
+     },
+     "name": "Sean Tucker",
+     "position": "RB",
+     "price": {
+      "american": -167.0,
+      "as_of": "2026-12-22T12:16:26Z",
+      "best_american": -167.0,
+      "best_book": "BetOnline.ag",
+      "books": 1,
+      "decimal": 1.598802,
+      "est": true,
+      "implied": 0.625468,
+      "match": "exact",
+      "missing": null,
+      "source": "the-odds-api"
+     },
+     "prob": 0.255112,
+     "rank": 3,
      "status": "active",
      "tds_season": 4
     },
@@ -55435,124 +55318,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.259326,
-     "rank": 3,
-     "status": "active",
-     "tds_season": 5
-    },
-    {
-     "games_season": 10,
-     "group": "3+",
-     "gsis_id": "00-0038951",
-     "last5": [
-      {
-       "carries": 21,
-       "date": "2026-12-20",
-       "game_type": "REG",
-       "home": true,
-       "neutral": false,
-       "opponent": "NO",
-       "receptions": 0,
-       "scored": true,
-       "season": 2026,
-       "targets": 2,
-       "tds": 2,
-       "team": "TB",
-       "yards": 93
-      },
-      {
-       "carries": 4,
-       "date": "2026-12-13",
-       "game_type": "REG",
-       "home": false,
-       "neutral": false,
-       "opponent": "BAL",
-       "receptions": 0,
-       "scored": false,
-       "season": 2026,
-       "targets": 0,
-       "tds": 0,
-       "team": "TB",
-       "yards": 24
-      },
-      {
-       "carries": 0,
-       "date": "2026-12-06",
-       "game_type": "REG",
-       "home": true,
-       "neutral": false,
-       "opponent": "LAC",
-       "receptions": 0,
-       "scored": false,
-       "season": 2026,
-       "targets": 0,
-       "tds": 0,
-       "team": "TB",
-       "yards": 0
-      },
-      {
-       "carries": 0,
-       "date": "2026-11-30",
-       "game_type": "REG",
-       "home": true,
-       "neutral": false,
-       "opponent": "CAR",
-       "receptions": 1,
-       "scored": false,
-       "season": 2026,
-       "targets": 1,
-       "tds": 0,
-       "team": "TB",
-       "yards": 9
-      },
-      {
-       "carries": 0,
-       "date": "2026-11-08",
-       "game_type": "REG",
-       "home": false,
-       "neutral": false,
-       "opponent": "CHI",
-       "receptions": 0,
-       "scored": false,
-       "season": 2026,
-       "targets": 0,
-       "tds": 0,
-       "team": "TB",
-       "yards": 0
-      }
-     ],
-     "last5_reason": null,
-     "meters": {
-      "rest": {
-       "n": 6,
-       "no_td": 4,
-       "rate": 0.666667
-      },
-      "top3": {
-       "n": 0,
-       "rate": null,
-       "scored": 0
-      }
-     },
-     "name": "Sean Tucker",
-     "position": "RB",
-     "price": {
-      "american": -167.0,
-      "as_of": "2026-12-22T12:16:26Z",
-      "best_american": -167.0,
-      "best_book": "BetOnline.ag",
-      "books": 1,
-      "decimal": 1.598802,
-      "est": true,
-      "implied": 0.625468,
-      "match": "exact",
-      "missing": null,
-      "source": "the-odds-api"
-     },
-     "prob": 0.258959,
+     "prob": 0.254664,
      "rank": 4,
      "status": "active",
-     "tds_season": 4
+     "tds_season": 5
     },
     {
      "games_season": 14,
@@ -55663,7 +55432,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.225165,
+     "prob": 0.221236,
      "rank": 5,
      "status": "active",
      "tds_season": 1
@@ -55777,7 +55546,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.1709,
+     "prob": 0.167924,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -55891,7 +55660,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.137816,
+     "prob": 0.135214,
      "rank": 7,
      "status": "active",
      "tds_season": 0
@@ -56005,7 +55774,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.131732,
+     "prob": 0.129849,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -56119,7 +55888,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.104617,
+     "prob": 0.103077,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -56233,7 +56002,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.102875,
+     "prob": 0.101368,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -56347,7 +56116,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.101219,
+     "prob": 0.09932,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -56461,7 +56230,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.071578,
+     "prob": 0.070493,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -56575,7 +56344,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.059802,
+     "prob": 0.058904,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -56689,7 +56458,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.05341,
+     "prob": 0.052713,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -56803,7 +56572,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.034603,
+     "prob": 0.034154,
      "rank": 15,
      "status": "active",
      "tds_season": 0
@@ -56917,7 +56686,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.018059,
+     "prob": 0.017982,
      "rank": 16,
      "status": "active",
      "tds_season": 0
@@ -56931,14 +56700,14 @@
    },
    "first_td": {
     "arm": "M",
-    "away": 0.52628,
+    "away": 0.527183,
     "basis": "the market's spread and total",
     "fitted_on": "2003-2025",
-    "home": 0.467877,
+    "home": 0.466222,
     "likelier": "TB",
-    "none": 0.005843,
+    "none": 0.006595,
     "spread": -3.0,
-    "total": 42.5
+    "total": 41.5
    },
    "game_id": "2026_16_TB_ATL",
    "game_type": "REG",
@@ -57045,21 +56814,21 @@
      "name": "Andy Dalton",
      "position": "QB",
      "status": "active",
-     "yards": 225.208439
+     "yards": 221.522818
     },
     "receiving": {
      "gsis_id": "00-0037238",
      "name": "Drake London",
      "position": "WR",
      "status": "active",
-     "yards": 45.835161
+     "yards": 45.201224
     },
     "rushing": {
      "gsis_id": "00-0038542",
      "name": "Bijan Robinson",
      "position": "RB",
      "status": "active",
-     "yards": 70.685418
+     "yards": 70.250302
     }
    },
    "home_name": "Atlanta Falcons",
@@ -57097,8 +56866,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 45.835161,
-       "rush_yds": 0.000646
+       "rec_yds": 45.201224,
+       "rush_yds": 0.000587
       },
       "rank": 1,
       "reason": null,
@@ -57129,8 +56898,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 33.249001,
-       "rush_yds": 0.023054
+       "rec_yds": 32.896144,
+       "rush_yds": 0.023845
       },
       "rank": 3,
       "reason": null,
@@ -57139,7 +56908,7 @@
      }
     ]
    },
-   "home_prob": 0.389022,
+   "home_prob": 0.385996,
    "home_qb": {
     "change": false,
     "id": "00-0027973",
@@ -57261,11 +57030,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.476194,
+     "prob": 0.465596,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 20.650182,
-      "rush_yds": 70.685418
+      "rec_yds": 20.39203,
+      "rush_yds": 70.250302
      },
      "status": "active",
      "tds_season": 9
@@ -57378,11 +57147,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.275735,
+     "prob": 0.269794,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 45.835161,
-      "rush_yds": 0.000646
+      "rec_yds": 45.201224,
+      "rush_yds": 0.000587
      },
      "status": "active",
      "tds_season": 3
@@ -57495,10 +57264,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.261003,
+     "prob": 0.255783,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 29.858361,
+      "rec_yds": 29.40889,
       "rush_yds": null
      },
      "status": "active",
@@ -57615,7 +57384,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.476194,
+     "prob": 0.465596,
      "rank": 1,
      "status": "active",
      "tds_season": 9
@@ -57729,7 +57498,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.275735,
+     "prob": 0.269794,
      "rank": 2,
      "status": "active",
      "tds_season": 3
@@ -57843,7 +57612,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.261003,
+     "prob": 0.255783,
      "rank": 3,
      "status": "active",
      "tds_season": 5
@@ -57957,7 +57726,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.232283,
+     "prob": 0.227916,
      "rank": 4,
      "status": "active",
      "tds_season": 3
@@ -58071,7 +57840,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.195353,
+     "prob": 0.191727,
      "rank": 5,
      "status": "active",
      "tds_season": 4
@@ -58185,7 +57954,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.138285,
+     "prob": 0.136026,
      "rank": 6,
      "status": "active",
      "tds_season": 1
@@ -58299,7 +58068,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.093885,
+     "prob": 0.092519,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -58353,7 +58122,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.090475,
+     "prob": 0.089186,
      "rank": 8,
      "status": "active",
      "tds_season": 0
@@ -58467,7 +58236,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.082834,
+     "prob": 0.081584,
      "rank": 9,
      "status": "active",
      "tds_season": 0
@@ -58536,7 +58305,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.068002,
+     "prob": 0.067103,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -58650,7 +58419,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.066911,
+     "prob": 0.065733,
      "rank": 11,
      "status": "active",
      "tds_season": 0
@@ -58764,7 +58533,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.065169,
+     "prob": 0.064105,
      "rank": 12,
      "status": "active",
      "tds_season": 1
@@ -58878,7 +58647,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.057703,
+     "prob": 0.056886,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -58992,7 +58761,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.056706,
+     "prob": 0.055745,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -59106,7 +58875,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.028819,
+     "prob": 0.028564,
      "rank": 15,
      "status": "active",
      "tds_season": 1
@@ -59116,39 +58885,39 @@
    "injury_status": {},
    "kickoff": "2026-12-27T18:00:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
-    "away_ml": -157.0,
-    "best_away_book": "DraftKings",
-    "best_away_ml": -153.0,
-    "best_home_book": "BetOnline.ag",
-    "best_home_ml": 137.0,
+    "as_of": "2026-12-26T00:03:01Z",
+    "away_ml": -167.0,
+    "best_away_book": "BetOnline.ag",
+    "best_away_ml": -163.0,
+    "best_home_book": "Bovada",
+    "best_home_ml": 150.0,
     "books": 9,
-    "home_ml": 130.0,
-    "home_prob": 0.412858,
+    "home_ml": 142.0,
+    "home_prob": 0.398916,
     "opening_spread": -3.5,
     "opening_total": 42.5,
     "source": "the-odds-api",
     "spread": -3.0,
-    "spread_price_away": -101.0,
+    "spread_price_away": -115.0,
     "spread_price_books": 9,
-    "spread_price_home": -115.0,
+    "spread_price_home": -103.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
-    "total": 42.5,
-    "total_price_books": 8,
+    "total": 41.5,
+    "total_price_books": 5,
     "total_price_missing": null,
-    "total_price_over": -112.0,
+    "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -106.5
+    "total_price_under": -110.0
    },
-   "market_prob": 0.412858,
+   "market_prob": 0.398916,
    "market_source": "the-odds-api",
    "market_spread": -3.0,
-   "market_total": 42.5,
+   "market_total": 41.5,
    "model_prob": 0.479952,
    "model_spread": -0.559897,
-   "model_total": 45.34238,
-   "model_total_no_weather": 45.323824,
+   "model_total": 45.353608,
+   "model_total_no_weather": 45.339211,
    "neutral": false,
    "news": [
     {
@@ -59265,7 +59034,7 @@
     }
    ],
    "pick": "TB",
-   "pick_prob": 0.610978,
+   "pick_prob": 0.614004,
    "rec_lines": {
     "missing": "no receiving-yards line bought for this game before kickoff",
     "players": []
@@ -59318,7 +59087,7 @@
      "kind": "small",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.610978,
+     "pick_prob": 0.614004,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -59334,7 +59103,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.610978,
+     "pick_prob": 0.614004,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -59350,7 +59119,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.610978,
+     "pick_prob": 0.614004,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -59366,7 +59135,7 @@
      "kind": "large",
      "legs": [],
      "pick": "TB",
-     "pick_prob": 0.610978,
+     "pick_prob": 0.614004,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -59377,8 +59146,8 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 2.84238,
-    "line": 42.5,
+    "edge": 3.853608,
+    "line": 41.5,
     "side": "OVER"
    },
    "total_weather": true,
@@ -61759,7 +61528,7 @@
      }
     ]
    },
-   "home_prob": 0.592457,
+   "home_prob": 0.592718,
    "home_qb": {
     "change": false,
     "id": "00-0041562",
@@ -63953,21 +63722,21 @@
    "injury_status": {},
    "kickoff": "2026-12-27T21:05:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
-    "away_ml": 130.0,
+    "as_of": "2026-12-26T00:03:01Z",
+    "away_ml": 133.0,
     "best_away_book": "LowVig.ag",
     "best_away_ml": 137.0,
-    "best_home_book": "DraftKings",
+    "best_home_book": "FanDuel",
     "best_home_ml": -154.0,
     "books": 9,
     "home_ml": -157.0,
-    "home_prob": 0.585987,
+    "home_prob": 0.587178,
     "opening_spread": 2.5,
     "opening_total": 49.5,
     "source": "the-odds-api",
     "spread": 3.0,
     "spread_price_away": -115.0,
-    "spread_price_books": 8,
+    "spread_price_books": 7,
     "spread_price_home": -105.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
@@ -63978,14 +63747,14 @@
     "total_price_source": "the-odds-api",
     "total_price_under": -105.0
    },
-   "market_prob": 0.585987,
+   "market_prob": 0.587178,
    "market_source": "the-odds-api",
    "market_spread": 3.0,
    "market_total": 51.5,
    "model_prob": 0.588312,
    "model_spread": 2.562882,
-   "model_total": 50.09764,
-   "model_total_no_weather": 50.081142,
+   "model_total": 50.108868,
+   "model_total_no_weather": 50.096529,
    "neutral": false,
    "news": [
     {
@@ -64110,7 +63879,7 @@
     }
    ],
    "pick": "LV",
-   "pick_prob": 0.592457,
+   "pick_prob": 0.592718,
    "rec_lines": {
     "missing": "no receiving-yards line bought for this game before kickoff",
     "players": []
@@ -64163,7 +63932,7 @@
      "kind": "small",
      "legs": [],
      "pick": "LV",
-     "pick_prob": 0.592457,
+     "pick_prob": 0.592718,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -64179,7 +63948,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "LV",
-     "pick_prob": 0.592457,
+     "pick_prob": 0.592718,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -64195,7 +63964,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "LV",
-     "pick_prob": 0.592457,
+     "pick_prob": 0.592718,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -64211,7 +63980,7 @@
      "kind": "large",
      "legs": [],
      "pick": "LV",
-     "pick_prob": 0.592457,
+     "pick_prob": 0.592718,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -64222,7 +63991,7 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 1.40236,
+    "edge": 1.391132,
     "line": 51.5,
     "side": "UNDER"
    },
@@ -64338,21 +64107,21 @@
      "name": "Brock Purdy",
      "position": "QB",
      "status": "active",
-     "yards": 241.559089
+     "yards": 240.581089
     },
     "receiving": {
      "gsis_id": "00-0033288",
      "name": "George Kittle",
      "position": "TE",
      "status": "active",
-     "yards": 47.719852
+     "yards": 47.589739
     },
     "rushing": {
      "gsis_id": "00-0033280",
      "name": "Christian McCaffrey",
      "position": "RB",
      "status": "active",
-     "yards": 44.102931
+     "yards": 43.957251
     }
    },
    "away_name": "San Francisco 49ers",
@@ -64389,9 +64158,9 @@
       "name": "Brock Purdy",
       "position": "QB",
       "proj": {
-       "pass_yds": 241.559089,
+       "pass_yds": 240.581089,
        "rec_yds": null,
-       "rush_yds": 12.466388
+       "rush_yds": 12.465492
       },
       "rank": 1,
       "reason": null,
@@ -64406,7 +64175,7 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 44.967228,
+       "rec_yds": 44.830574,
        "rush_yds": 0.0
       },
       "rank": 2,
@@ -64422,8 +64191,8 @@
       "position": "RB",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 37.752812,
-       "rush_yds": 44.102931
+       "rec_yds": 37.657183,
+       "rush_yds": 43.957251
       },
       "rank": 3,
       "reason": null,
@@ -64551,11 +64320,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.522555,
+     "prob": 0.519042,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 37.752812,
-      "rush_yds": 44.102931
+      "rec_yds": 37.657183,
+      "rush_yds": 43.957251
      },
      "status": "active",
      "tds_season": 17
@@ -64668,10 +64437,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.340327,
+     "prob": 0.339922,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 47.719852,
+      "rec_yds": 47.589739,
       "rush_yds": null
      },
      "status": "active",
@@ -64785,10 +64554,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.310844,
+     "prob": 0.310401,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 44.967228,
+      "rec_yds": 44.830574,
       "rush_yds": 0.0
      },
      "status": "active",
@@ -64905,7 +64674,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.522555,
+     "prob": 0.519042,
      "rank": 1,
      "status": "active",
      "tds_season": 17
@@ -65019,7 +64788,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.340327,
+     "prob": 0.339922,
      "rank": 2,
      "status": "active",
      "tds_season": 11
@@ -65133,7 +64902,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.310844,
+     "prob": 0.310401,
      "rank": 3,
      "status": "active",
      "tds_season": 4
@@ -65247,7 +65016,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.290013,
+     "prob": 0.289791,
      "rank": 4,
      "status": "active",
      "tds_season": 5
@@ -65361,7 +65130,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.247771,
+     "prob": 0.246582,
      "rank": 5,
      "status": "active",
      "tds_season": 4
@@ -65475,7 +65244,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.206614,
+     "prob": 0.206514,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -65589,7 +65358,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.16179,
+     "prob": 0.161136,
      "rank": 7,
      "status": "active",
      "tds_season": 2
@@ -65703,7 +65472,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.140332,
+     "prob": 0.13983,
      "rank": 8,
      "status": "active",
      "tds_season": 4
@@ -65817,7 +65586,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.120263,
+     "prob": 0.120412,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -65931,7 +65700,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.110863,
+     "prob": 0.111176,
      "rank": 10,
      "status": "active",
      "tds_season": 1
@@ -66045,7 +65814,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.093894,
+     "prob": 0.094124,
      "rank": 11,
      "status": "active",
      "tds_season": 1
@@ -66159,7 +65928,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.072531,
+     "prob": 0.072045,
      "rank": 12,
      "status": "active",
      "tds_season": 1
@@ -66273,7 +66042,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.064002,
+     "prob": 0.063815,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -66387,7 +66156,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.061857,
+     "prob": 0.061598,
      "rank": 14,
      "status": "active",
      "tds_season": 0
@@ -66501,7 +66270,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.041301,
+     "prob": 0.041049,
      "rank": 15,
      "status": "active",
      "tds_season": 0
@@ -66615,7 +66384,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.019691,
+     "prob": 0.019648,
      "rank": 16,
      "status": "active",
      "tds_season": 0
@@ -66667,13 +66436,13 @@
    },
    "first_td": {
     "arm": "M",
-    "away": 0.522391,
+    "away": 0.514223,
     "basis": "the market's spread and total",
     "fitted_on": "2003-2025",
-    "home": 0.47422,
+    "home": 0.482387,
     "likelier": "SF",
     "none": 0.00339,
-    "spread": -3.0,
+    "spread": -2.5,
     "total": 47.0
    },
    "game_id": "2026_16_SF_KC",
@@ -66781,21 +66550,21 @@
      "name": "Patrick Mahomes",
      "position": "QB",
      "status": "active",
-     "yards": 228.904314
+     "yards": 229.830764
     },
     "receiving": {
      "gsis_id": "00-0030506",
      "name": "Travis Kelce",
      "position": "TE",
      "status": "active",
-     "yards": 43.341949
+     "yards": 43.484926
     },
     "rushing": {
      "gsis_id": "00-0038134",
      "name": "Kenneth Walker III",
      "position": "RB",
      "status": "active",
-     "yards": 81.641029
+     "yards": 81.925881
     }
    },
    "home_name": "Kansas City Chiefs",
@@ -66832,9 +66601,9 @@
       "name": "Patrick Mahomes",
       "position": "QB",
       "proj": {
-       "pass_yds": 228.904314,
+       "pass_yds": 229.830764,
        "rec_yds": null,
-       "rush_yds": 9.940611
+       "rush_yds": 9.940107
       },
       "rank": 1,
       "reason": null,
@@ -66849,7 +66618,7 @@
       "position": "TE",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 43.341949,
+       "rec_yds": 43.484926,
        "rush_yds": null
       },
       "rank": 2,
@@ -66865,8 +66634,8 @@
       "position": "WR",
       "proj": {
        "pass_yds": null,
-       "rec_yds": 23.180784,
-       "rush_yds": 0.025258
+       "rec_yds": 23.226061,
+       "rush_yds": 0.025841
       },
       "rank": 3,
       "reason": null,
@@ -66875,7 +66644,7 @@
      }
     ]
    },
-   "home_prob": 0.379213,
+   "home_prob": 0.397857,
    "home_qb": {
     "change": false,
     "id": "00-0033873",
@@ -66995,11 +66764,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.542815,
+     "prob": 0.548608,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 17.0691,
-      "rush_yds": 81.641029
+      "rec_yds": 17.200124,
+      "rush_yds": 81.925881
      },
      "status": "active",
      "tds_season": 14
@@ -67112,10 +66881,10 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.296992,
+     "prob": 0.302194,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 43.341949,
+      "rec_yds": 43.484926,
       "rush_yds": null
      },
      "status": "active",
@@ -67229,11 +66998,11 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.24951,
+     "prob": 0.253795,
      "proj": {
       "pass_yds": null,
-      "rec_yds": 40.412337,
-      "rush_yds": 0.036762
+      "rec_yds": 40.483819,
+      "rush_yds": 0.037583
      },
      "status": "active",
      "tds_season": 2
@@ -67349,7 +67118,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.542815,
+     "prob": 0.548608,
      "rank": 1,
      "status": "active",
      "tds_season": 14
@@ -67463,7 +67232,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.296992,
+     "prob": 0.302194,
      "rank": 2,
      "status": "active",
      "tds_season": 6
@@ -67577,7 +67346,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.24951,
+     "prob": 0.253795,
      "rank": 3,
      "status": "active",
      "tds_season": 2
@@ -67691,7 +67460,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.244693,
+     "prob": 0.247429,
      "rank": 4,
      "status": "active",
      "tds_season": 6
@@ -67805,7 +67574,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.191782,
+     "prob": 0.195257,
      "rank": 5,
      "status": "active",
      "tds_season": 2
@@ -67919,7 +67688,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.160542,
+     "prob": 0.163276,
      "rank": 6,
      "status": "active",
      "tds_season": 2
@@ -68033,7 +67802,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.146553,
+     "prob": 0.149151,
      "rank": 7,
      "status": "active",
      "tds_season": 1
@@ -68147,7 +67916,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.138689,
+     "prob": 0.141027,
      "rank": 8,
      "status": "active",
      "tds_season": 2
@@ -68261,7 +68030,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.112088,
+     "prob": 0.113265,
      "rank": 9,
      "status": "active",
      "tds_season": 1
@@ -68375,7 +68144,7 @@
       "missing": "no anytime-TD price under his name",
       "source": null
      },
-     "prob": 0.063655,
+     "prob": 0.064311,
      "rank": 10,
      "status": "active",
      "tds_season": 0
@@ -68489,7 +68258,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.046413,
+     "prob": 0.046723,
      "rank": 11,
      "status": "active",
      "tds_season": 1
@@ -68603,7 +68372,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.045174,
+     "prob": 0.045456,
      "rank": 12,
      "status": "active",
      "tds_season": 0
@@ -68717,7 +68486,7 @@
       "missing": null,
       "source": "the-odds-api"
      },
-     "prob": 0.036692,
+     "prob": 0.036912,
      "rank": 13,
      "status": "active",
      "tds_season": 0
@@ -68765,22 +68534,22 @@
    "injury_status": {},
    "kickoff": "2026-12-27T21:25:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
-    "away_ml": -175.0,
-    "best_away_book": "Bovada",
-    "best_away_ml": -168.0,
-    "best_home_book": "FanDuel",
-    "best_home_ml": 152.0,
+    "as_of": "2026-12-26T00:03:01Z",
+    "away_ml": -155.0,
+    "best_away_book": "BetUS",
+    "best_away_ml": -150.0,
+    "best_home_book": "BetRivers",
+    "best_home_ml": 143.0,
     "books": 9,
-    "home_ml": 148.0,
-    "home_prob": 0.389442,
+    "home_ml": 131.0,
+    "home_prob": 0.415953,
     "opening_spread": -2.5,
     "opening_total": 48.5,
     "source": "the-odds-api",
-    "spread": -3.0,
-    "spread_price_away": -114.5,
-    "spread_price_books": 8,
-    "spread_price_home": -103.5,
+    "spread": -2.5,
+    "spread_price_away": -116.0,
+    "spread_price_books": 7,
+    "spread_price_home": -100.0,
     "spread_price_missing": null,
     "spread_price_source": "the-odds-api",
     "total": 47.0,
@@ -68788,18 +68557,34 @@
     "total_price_missing": null,
     "total_price_over": -110.0,
     "total_price_source": "the-odds-api",
-    "total_price_under": -109.0
+    "total_price_under": -110.0
    },
-   "market_prob": 0.389442,
+   "market_prob": 0.415953,
    "market_source": "the-odds-api",
-   "market_spread": -3.0,
+   "market_spread": -2.5,
    "market_total": 47.0,
    "model_prob": 0.390308,
    "model_spread": -3.53796,
-   "model_total": 49.764483,
-   "model_total_no_weather": 48.49012,
+   "model_total": 50.114025,
+   "model_total_no_weather": 48.505507,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-evans-deebo-samuel-ruled-out-for-sunday",
+     "players": [
+      "Mike Evans"
+     ],
+     "published": "2026-12-25T21:16:27Z",
+     "source": "ProFootballTalk",
+     "summary": "The 49ers will be without both wideouts against the Chiefs",
+     "teams": [
+      "KC",
+      "SF"
+     ],
+     "title": "Mike Evans, Deebo Samuel ruled out for Sunday"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T05:59:25Z",
@@ -68909,25 +68694,10 @@
       "SF"
      ],
      "title": "Chiefs coach gushes over shirtless Christian McCaffrey photo ahead of 49ers clash"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T18:52:23Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patrick-mahomes-you-cant-use-injuries-as-an-excuse-at-this-time-of-year",
-     "players": [
-      "Patrick Mahomes"
-     ],
-     "published": "2026-12-24T15:36:40Z",
-     "source": "ProFootballTalk",
-     "summary": "Chiefs quarterback Patrick Mahomes was a full participant in Wednesday's practice, but his continued presence on the team's injury report was a topic of conversation during his weekly press conference.",
-     "teams": [
-      "KC"
-     ],
-     "title": "Patrick Mahomes: You can't use injuries as an excuse at this time of year"
     }
    ],
    "pick": "SF",
-   "pick_prob": 0.620787,
+   "pick_prob": 0.602143,
    "rec_lines": {
     "missing": "no receiving-yards line bought for this game before kickoff",
     "players": []
@@ -68935,8 +68705,8 @@
    "roof": "outdoors",
    "season": 2026,
    "spread_pick": {
-    "edge": 0.53796,
-    "line": -3.0,
+    "edge": 1.03796,
+    "line": -2.5,
     "team": "SF"
    },
    "stadium": "GEHA Field at Arrowhead Stadium",
@@ -68980,7 +68750,7 @@
      "kind": "small",
      "legs": [],
      "pick": "SF",
-     "pick_prob": 0.620787,
+     "pick_prob": 0.602143,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -68996,7 +68766,7 @@
      "kind": "rookie",
      "legs": [],
      "pick": "SF",
-     "pick_prob": 0.620787,
+     "pick_prob": 0.602143,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -69012,7 +68782,7 @@
      "kind": "medium",
      "legs": [],
      "pick": "SF",
-     "pick_prob": 0.620787,
+     "pick_prob": 0.602143,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -69028,7 +68798,7 @@
      "kind": "large",
      "legs": [],
      "pick": "SF",
-     "pick_prob": 0.620787,
+     "pick_prob": 0.602143,
      "reason": "not a confident game: the pick's chance is below 72.5%",
      "td_floor": 0.275,
      "version": "sgp-v2"
@@ -69039,18 +68809,18 @@
    "tier": "LEAN",
    "tier_hit_rate": 0.584192,
    "total_pick": {
-    "edge": 2.764483,
+    "edge": 3.114025,
     "line": 47.0,
     "side": "OVER"
    },
    "total_weather": true,
    "weather": {
-    "fetched_at": "2026-12-25T20:21:15Z",
+    "fetched_at": "2026-12-26T00:03:28Z",
     "precip_mm": 0.0,
     "roofed": false,
     "source": "Open-Meteo forecast",
-    "temp_f": 44,
-    "wind_mph": 4.6,
+    "temp_f": 43,
+    "wind_mph": 3.3,
     "window_hours": 3
    },
    "week": 16
@@ -73595,7 +73365,7 @@
    "injury_status": {},
    "kickoff": "2026-12-28T01:20:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": -205.0,
     "best_away_book": "BetRivers",
     "best_away_ml": -195.0,
@@ -73626,10 +73396,23 @@
    "market_total": 55.0,
    "model_prob": 0.366044,
    "model_spread": -4.357902,
-   "model_total": 53.762553,
-   "model_total_no_weather": 53.70946,
+   "model_total": 53.773781,
+   "model_total_no_weather": 53.724847,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://sports.yahoo.com/nfl/articles/ceedee-lamb-keeps-getting-fined-220000720.html",
+     "players": [
+      "CeeDee Lamb"
+     ],
+     "published": "2026-12-25T22:00:00Z",
+     "source": "Yahoo Sports",
+     "summary": "CeeDee Lamb doesn\u2019t understand why he keeps getting fine",
+     "teams": [],
+     "title": "CeeDee Lamb keeps getting fined by the NFL and doesn\u2019t know why"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T05:59:25Z",
@@ -73736,22 +73519,6 @@
       "JAX"
      ],
      "title": "Jags \u2018Prepared\u2019 To Tag WR Parker Washington In Offseason"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-24T12:54:46Z",
-     "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/trevor-lawrence-listed-as-full-participant-in-wednesdays-practice",
-     "players": [
-      "Trevor Lawrence"
-     ],
-     "published": "2026-12-23T21:31:41Z",
-     "source": "ProFootballTalk",
-     "summary": "Jaguars quarterback Trevor Lawrence appears on track to return for Sunday\u2019s game against the Cowboys.",
-     "teams": [
-      "DAL",
-      "JAX"
-     ],
-     "title": "Trevor Lawrence listed as full participant in Wednesday's practice"
     }
    ],
    "pick": "JAX",
@@ -73867,7 +73634,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 1.237447,
+    "edge": 1.226219,
     "line": 55.0,
     "side": "UNDER"
    },
@@ -78225,7 +77992,7 @@
    "injury_status": {},
    "kickoff": "2026-12-29T01:15:00Z",
    "market": {
-    "as_of": "2026-12-25T20:20:44Z",
+    "as_of": "2026-12-26T00:03:01Z",
     "away_ml": 225.0,
     "best_away_book": "BetRivers",
     "best_away_ml": 230.0,
@@ -78256,10 +78023,25 @@
    "market_total": 50.0,
    "model_prob": 0.766175,
    "model_spread": 8.904239,
-   "model_total": 50.025283,
-   "model_total_no_weather": 49.987562,
+   "model_total": 50.03651,
+   "model_total_no_weather": 50.002949,
    "neutral": false,
    "news": [
+    {
+     "dated_by_feed": true,
+     "gathered": "2026-12-26T00:02:53Z",
+     "link": "https://sports.yahoo.com/nfl/articles/detroit-lions-injury-report-amon-211828574.html",
+     "players": [
+      "Amon-Ra St. Brown"
+     ],
+     "published": "2026-12-25T22:22:19Z",
+     "source": "Yahoo Sports",
+     "summary": "Detroit Lions WR Amon-Ra St. Brown was listed as limited in an estimated injury report.",
+     "teams": [
+      "DET"
+     ],
+     "title": "Detroit Lions injury report: Amon-Ra St. Brown \u2018returns\u2019 to practice"
+    },
     {
      "dated_by_feed": true,
      "gathered": "2026-12-25T19:27:27Z",
@@ -78365,23 +78147,6 @@
       "DET"
      ],
      "title": "Amon-Ra St. Brown: Lions pay me a lot of money, I'll try to play through broken rib"
-    },
-    {
-     "dated_by_feed": true,
-     "gathered": "2026-12-25T00:04:02Z",
-     "link": "https://sports.yahoo.com/nfl/articles/lions-giants-week-16-injury-214852145.html",
-     "players": [
-      "Amon-Ra St. Brown",
-      "Devin Cochran"
-     ],
-     "published": "2026-12-24T21:48:52Z",
-     "source": "Yahoo Sports",
-     "summary": "Taking a closer look at the Detroit Lions and New York Giants initial injury report for Week 16.",
-     "teams": [
-      "DET",
-      "NYG"
-     ],
-     "title": "Lions, Giants Week 16 injury report: Amon-Ra St. Brown no practice; Devin Cochran returns"
     }
    ],
    "pick": "DET",
@@ -78497,7 +78262,7 @@
    "tier": "SOLID",
    "tier_hit_rate": 0.725974,
    "total_pick": {
-    "edge": 0.025283,
+    "edge": 0.03651,
     "line": 50.0,
     "side": "OVER"
    },
@@ -78509,7 +78274,7 @@
    "week": 16
   }
  ],
- "generated": "2026-12-25T20:22:37Z",
+ "generated": "2026-12-26T00:04:32Z",
  "label": "Week 16",
  "line_record": {
   "spread": {
@@ -78575,8 +78340,8 @@
   "total_weather": {
    "2024-2026": {
     "0": {
-     "bets": 792,
-     "hit_rate": 0.520202
+     "bets": 793,
+     "hit_rate": 0.520807
     },
     "1.5": {
      "bets": 465,
@@ -84380,25 +84145,25 @@
  },
  "sources": [
   {
-   "at": "2026-12-25T20:20:44Z",
+   "at": "2026-12-26T00:03:01Z",
    "limit_h": 72,
    "name": "The books' lines",
    "why": null
   },
   {
-   "at": "2026-12-25T20:20:44Z",
+   "at": "2026-12-26T00:03:02Z",
    "limit_h": 36,
    "name": "Touchdown prices",
    "why": null
   },
   {
-   "at": "2026-12-25T20:20:32Z",
+   "at": "2026-12-26T00:02:53Z",
    "limit_h": 30,
    "name": "Schedule, scores and injuries (nflverse)",
    "why": null
   },
   {
-   "at": "2026-12-25T20:20:32Z",
+   "at": "2026-12-26T00:02:53Z",
    "limit_h": 24,
    "name": "News (RotoWire)",
    "why": null
@@ -84445,13 +84210,13 @@
   "league": {
    "fav_ats": [
     111,
-    107,
+    108,
     7
    ],
-   "games": 225,
+   "games": 226,
    "home_ats": [
     105,
-    113,
+    114,
     7
    ],
    "home_first_td": [
@@ -84461,7 +84226,7 @@
    ],
    "ou": [
     122,
-    103,
+    104,
     0
    ]
   },
@@ -85995,7 +85760,7 @@
    },
    "CHI": {
     "ats": {
-     "avg_by": 2.89,
+     "avg_by": 2.6,
      "away": [
       4,
       3,
@@ -86008,43 +85773,59 @@
      ],
      "fav": [
       6,
-      5,
+      6,
       0
      ],
      "home": [
       4,
-      3,
+      4,
       0
      ],
      "no_line": 0,
      "recent": [
       "L",
       "L",
+      "L",
       "W",
-      "W",
-      "L"
+      "W"
      ],
      "record": [
       8,
-      6,
+      7,
       0
      ]
     },
     "first_td": {
      "none": 1,
-     "not_on_file": 0,
+     "not_on_file": 1,
      "recent": [
+      null,
       "us",
       "us",
       "them",
-      "them",
-      "us"
+      "them"
      ],
      "them": 4,
      "us": 9
     },
-    "games": 14,
+    "games": 15,
     "log": [
+     {
+      "cover": "L",
+      "first_td": null,
+      "game_type": "REG",
+      "home": true,
+      "line": 3.5,
+      "opp": "GB",
+      "ou": "U",
+      "score": [
+       21,
+       19
+      ],
+      "total": 40,
+      "total_line": 47.5,
+      "week": 16
+     },
      {
       "cover": "L",
       "first_td": "us",
@@ -86272,7 +86053,7 @@
     ],
     "ou": {
      "avg_line": 47.5,
-     "avg_total": 48.79,
+     "avg_total": 48.2,
      "away": [
       6,
       1,
@@ -86280,20 +86061,20 @@
      ],
      "home": [
       2,
-      5,
+      6,
       0
      ],
      "no_line": 0,
      "recent": [
+      "U",
       "O",
       "O",
       "U",
-      "O",
-      "U"
+      "O"
      ],
      "record": [
       8,
-      6,
+      7,
       0
      ]
     }
@@ -87825,14 +87606,14 @@
    },
    "GB": {
     "ats": {
-     "avg_by": 0.14,
+     "avg_by": 0.23,
      "away": [
-      3,
+      4,
       3,
       1
      ],
      "dog": [
-      4,
+      5,
       3,
       0
      ],
@@ -87849,32 +87630,48 @@
      "no_line": 0,
      "recent": [
       "W",
-      "L",
       "W",
       "L",
+      "W",
       "L"
      ],
      "record": [
-      7,
+      8,
       6,
       1
      ]
     },
     "first_td": {
      "none": 0,
-     "not_on_file": 0,
+     "not_on_file": 1,
      "recent": [
+      null,
       "us",
       "them",
       "us",
-      "them",
       "them"
      ],
      "them": 4,
      "us": 10
     },
-    "games": 14,
+    "games": 15,
     "log": [
+     {
+      "cover": "W",
+      "first_td": null,
+      "game_type": "REG",
+      "home": false,
+      "line": -3.5,
+      "opp": "CHI",
+      "ou": "U",
+      "score": [
+       19,
+       21
+      ],
+      "total": 40,
+      "total_line": 47.5,
+      "week": 16
+     },
      {
       "cover": "W",
       "first_td": "us",
@@ -88101,11 +87898,11 @@
      }
     ],
     "ou": {
-     "avg_line": 46.29,
-     "avg_total": 46.5,
+     "avg_line": 46.37,
+     "avg_total": 46.07,
      "away": [
       3,
-      4,
+      5,
       0
      ],
      "home": [
@@ -88116,14 +87913,14 @@
      "no_line": 0,
      "recent": [
       "U",
-      "O",
-      "O",
       "U",
+      "O",
+      "O",
       "U"
      ],
      "record": [
       5,
-      9,
+      10,
       0
      ]
     }
