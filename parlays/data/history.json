@@ -31999,7 +31999,7 @@
    "day": "2026-12-26",
    "kind": "underdog_v2",
    "built_at": "2026-12-24T18:56:28Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.7847,
    "p": 0.17817,
    "p_market": 0.179928,
@@ -34202,7 +34202,7 @@
    "day": "2026-12-26",
    "kind": "underdog",
    "built_at": "2026-12-26T11:45:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.8038,
    "p": 0.17696,
    "p_market": 0.187743,
@@ -34701,6 +34701,160 @@
     "salt": "sameday-dog-v1",
     "version": 1
    },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-26",
+   "kind": "underdog",
+   "built_at": "2026-12-26T13:18:04Z",
+   "status": "pending",
+   "multiplier": 4.8038,
+   "p": 0.17696,
+   "p_market": 0.187743,
+   "first_start": "2026-12-26T15:00:00Z",
+   "last_start": "2026-12-26T21:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261226-fulham-brighton",
+     "event": "Fulham v Brighton",
+     "pick": "Fulham",
+     "opponent": "E0",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 3.88,
+     "p": 0.226123973498591,
+     "p_model": null,
+     "p_market": 0.24179978398044458,
+     "names": {
+      "match_id": "E0-20261226-fulham-brighton",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-24T15:45:31Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_CIN_IND",
+     "event": "CIN @ IND",
+     "pick": "CIN",
+     "opponent": "IND",
+     "kickoff": "2026-12-26T21:30:00Z",
+     "decimal": 1.2380952380952381,
+     "p": 0.782581,
+     "p_model": 0.615516,
+     "p_market": 0.77644,
+     "names": {
+      "game_id": "2026_16_CIN_IND",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T00:03:01Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E0-20261226-fulham-brighton",
+    "pick": "Fulham",
+    "lot_key": "E0-20261226-fulham-brighton",
+    "rank": 0,
+    "candidates": 4,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-26",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-26T13:18:04Z",
+   "status": "pending",
+   "multiplier": 4.7847,
+   "p": 0.17817,
+   "p_market": 0.179928,
+   "first_start": "2026-12-26T15:00:00Z",
+   "last_start": "2026-12-26T15:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-miltonkeynesdons-leytonorient",
+     "event": "Milton Keynes Dons v Leyton Orient",
+     "pick": "Leyton Orient",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 3.89,
+     "p": 0.22511893988441578,
+     "p_model": null,
+     "p_market": 0.2380836645412175,
+     "names": {
+      "match_id": "E2-20261226-miltonkeynesdons-leytonorient",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "E2-20261226-miltonkeynesdons-leytonorient",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-luton-bromley",
+     "event": "Luton Town v Bromley",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.23,
+     "p": 0.7914469203890032,
+     "p_model": null,
+     "p_market": 0.7557361382613439,
+     "names": {
+      "match_id": "E2-20261226-luton-bromley",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E2-20261226-miltonkeynesdons-leytonorient",
+    "pick": "Leyton Orient",
+    "lot_key": "E2-20261226-miltonkeynesdons-leytonorient",
+    "rank": 0,
+    "candidates": 48,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
    "paid": null,
    "profit": null
   }
