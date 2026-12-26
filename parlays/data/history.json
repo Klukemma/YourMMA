@@ -31465,7 +31465,7 @@
      "price_source": "consensus moneyline",
      "dog": null,
      "price_at": "2026-12-24T18:52:33Z",
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "NFL",
@@ -31617,7 +31617,7 @@
      "error_pct": null,
      "lot_key": null,
      "moneyline_source": null,
-     "outcome": null
+     "outcome": "won"
     },
     {
      "sport": "NFL",
@@ -32219,7 +32219,7 @@
    "day": "2026-12-27",
    "kind": "likeliest",
    "built_at": "2026-12-24T18:56:28Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0214,
    "p": 0.308958,
    "p_market": 0.286349,
@@ -33562,7 +33562,7 @@
    "day": "2026-12-26",
    "kind": "underdog",
    "built_at": "2026-12-25T20:39:51Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.8404,
    "p": 0.176674,
    "p_market": 0.186316,
@@ -33630,7 +33630,7 @@
    "day": "2026-12-26",
    "kind": "likeliest_v2",
    "built_at": "2026-12-25T20:39:51Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0151,
    "p": 0.27245,
    "p_market": 0.23313,
@@ -33789,7 +33789,7 @@
    "day": "2026-12-26",
    "kind": "mixed",
    "built_at": "2026-12-25T20:39:51Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0191,
    "p": 0.278405,
    "p_market": 0.249348,
@@ -33923,7 +33923,7 @@
    "day": "2026-12-27",
    "kind": "underdog",
    "built_at": "2026-12-25T20:39:51Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.3818,
    "p": 0.269852,
    "p_market": 0.273239,
@@ -34195,6 +34195,512 @@
     "OU25"
    ],
    "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-26",
+   "kind": "underdog",
+   "built_at": "2026-12-26T11:45:15Z",
+   "status": "pending",
+   "multiplier": 4.8038,
+   "p": 0.17696,
+   "p_market": 0.187743,
+   "first_start": "2026-12-26T15:00:00Z",
+   "last_start": "2026-12-26T21:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261226-fulham-brighton",
+     "event": "Fulham v Brighton",
+     "pick": "Fulham",
+     "opponent": "E0",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 3.88,
+     "p": 0.226123973498591,
+     "p_model": null,
+     "p_market": 0.24179978398044458,
+     "names": {
+      "match_id": "E0-20261226-fulham-brighton",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-24T15:45:31Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_CIN_IND",
+     "event": "CIN @ IND",
+     "pick": "CIN",
+     "opponent": "IND",
+     "kickoff": "2026-12-26T21:30:00Z",
+     "decimal": 1.2380952380952381,
+     "p": 0.782581,
+     "p_model": 0.615516,
+     "p_market": 0.77644,
+     "names": {
+      "game_id": "2026_16_CIN_IND",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T00:03:01Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E0-20261226-fulham-brighton",
+    "pick": "Fulham",
+    "lot_key": "E0-20261226-fulham-brighton",
+    "rank": 0,
+    "candidates": 5,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-26",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-26T11:45:15Z",
+   "status": "pending",
+   "multiplier": 3.1083,
+   "p": 0.267801,
+   "p_market": 0.230721,
+   "first_start": "2026-12-26T15:00:00Z",
+   "last_start": "2026-12-26T21:30:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-huddersfield-blackpool",
+     "event": "Huddersfield Town v Blackpool",
+     "pick": "Huddersfield Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.34,
+     "p": 0.7251070590210686,
+     "p_model": null,
+     "p_market": 0.6912895572412998,
+     "names": {
+      "match_id": "E2-20261226-huddersfield-blackpool",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-leicester-afcwimbledon",
+     "event": "Leicester City v AFC Wimbledon",
+     "pick": "Leicester City",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.28,
+     "p": 0.7612371947033114,
+     "p_model": null,
+     "p_market": 0.7261244102769646,
+     "names": {
+      "match_id": "E2-20261226-leicester-afcwimbledon",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-luton-bromley",
+     "event": "Luton Town v Bromley",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.23,
+     "p": 0.7914469203890032,
+     "p_model": null,
+     "p_market": 0.7557361382613439,
+     "names": {
+      "match_id": "E2-20261226-luton-bromley",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SC0-20261226-celtic-motherwell",
+     "event": "Celtic v Motherwell",
+     "pick": "Celtic",
+     "opponent": "SC0",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.19,
+     "p": 0.783319216275024,
+     "p_model": null,
+     "p_market": 0.783319216275024,
+     "names": {
+      "match_id": "SC0-20261226-celtic-motherwell",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_CIN_IND",
+     "event": "CIN @ IND",
+     "pick": "CIN",
+     "opponent": "IND",
+     "kickoff": "2026-12-26T21:30:00Z",
+     "decimal": 1.2380952380952381,
+     "p": 0.782581,
+     "p_model": 0.615516,
+     "p_market": 0.77644,
+     "names": {
+      "game_id": "2026_16_CIN_IND",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T00:03:01Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-26",
+   "kind": "mixed",
+   "built_at": "2026-12-26T11:45:15Z",
+   "status": "pending",
+   "multiplier": 3.0192,
+   "p": 0.277889,
+   "p_market": 0.24098,
+   "first_start": "2026-12-26T15:00:00Z",
+   "last_start": "2026-12-26T15:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-huddersfield-blackpool",
+     "event": "Huddersfield Town v Blackpool",
+     "pick": "Huddersfield Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.34,
+     "p": 0.7251070590210686,
+     "p_model": null,
+     "p_market": 0.6912895572412998,
+     "names": {
+      "match_id": "E2-20261226-huddersfield-blackpool",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-leicester-afcwimbledon",
+     "event": "Leicester City v AFC Wimbledon",
+     "pick": "Over 2.5 goals",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.42,
+     "p": 0.6553398058252428,
+     "p_model": null,
+     "p_market": 0.6553398058252428,
+     "names": {
+      "match_id": "E2-20261226-leicester-afcwimbledon",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261226-luton-bromley",
+     "event": "Luton Town v Bromley",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.23,
+     "p": 0.7914469203890032,
+     "p_model": null,
+     "p_market": 0.7557361382613439,
+     "names": {
+      "match_id": "E2-20261226-luton-bromley",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:EC-20261226-borehamwood-wealdstone",
+     "event": "Boreham Wood v Wealdstone",
+     "pick": "Boreham Wood",
+     "opponent": "EC",
+     "kickoff": "2026-12-26T15:00:00Z",
+     "decimal": 1.29,
+     "p": 0.7388908242254458,
+     "p_model": null,
+     "p_market": 0.7038554376951526,
+     "names": {
+      "match_id": "EC-20261226-borehamwood-wealdstone",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-27",
+   "kind": "likeliest",
+   "built_at": "2026-12-26T11:45:15Z",
+   "status": "pending",
+   "multiplier": 3.0741,
+   "p": 0.305367,
+   "p_market": 0.280985,
+   "first_start": "2026-12-27T18:00:00Z",
+   "last_start": "2026-12-27T19:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_ARI_NO",
+     "event": "ARI @ NO",
+     "pick": "NO",
+     "opponent": "ARI",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.3636363636363638,
+     "p": 0.71161,
+     "p_model": 0.709932,
+     "p_market": 0.70446,
+     "names": {
+      "game_id": "2026_16_ARI_NO",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T00:03:01Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_TB_ATL",
+     "event": "TB @ ATL",
+     "pick": "TB",
+     "opponent": "ATL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.5988023952095807,
+     "p": 0.614004,
+     "p_model": 0.5200480000000001,
+     "p_market": 0.601084,
+     "names": {
+      "game_id": "2026_16_TB_ATL",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T00:03:01Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261227-crystalpalace-arsenal",
+     "event": "Crystal Palace v Arsenal",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2026-12-27T19:00:00Z",
+     "decimal": 1.41,
+     "p": 0.6988900811281279,
+     "p_model": null,
+     "p_market": 0.6635784525171445,
+     "names": {
+      "match_id": "E0-20261227-crystalpalace-arsenal",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-27",
+   "kind": "underdog",
+   "built_at": "2026-12-26T11:45:15Z",
+   "status": "pending",
+   "multiplier": 3.15,
+   "p": 0.283119,
+   "p_market": 0.293022,
+   "first_start": "2026-12-27T18:00:00Z",
+   "last_start": "2026-12-27T21:25:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_SF_KC",
+     "event": "SF @ KC",
+     "pick": "KC",
+     "opponent": "SF",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "decimal": 2.31,
+     "p": 0.397857,
+     "p_model": 0.390308,
+     "p_market": 0.41595302177636406,
+     "names": {
+      "game_id": "2026_16_SF_KC",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "price_at": "2026-12-26T00:03:01Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_ARI_NO",
+     "event": "ARI @ NO",
+     "pick": "NO",
+     "opponent": "ARI",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.3636363636363638,
+     "p": 0.71161,
+     "p_model": 0.709932,
+     "p_market": 0.70446,
+     "names": {
+      "game_id": "2026_16_ARI_NO",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T00:03:01Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_16_SF_KC",
+    "pick": "KC",
+    "lot_key": "2026_16_SF_KC",
+    "rank": 0,
+    "candidates": 10,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
    "paid": null,
    "profit": null
   }
