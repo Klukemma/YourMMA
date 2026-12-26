@@ -33097,7 +33097,7 @@
    "day": "2026-12-28",
    "kind": "mixed",
    "built_at": "2026-12-25T06:03:09Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.1309,
    "p": 0.296082,
    "p_market": 0.282754,
@@ -34562,7 +34562,7 @@
    "day": "2026-12-27",
    "kind": "likeliest",
    "built_at": "2026-12-26T11:45:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0741,
    "p": 0.305367,
    "p_market": 0.280985,
@@ -34641,7 +34641,7 @@
    "day": "2026-12-27",
    "kind": "underdog",
    "built_at": "2026-12-26T11:45:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.15,
    "p": 0.283119,
    "p_market": 0.293022,
@@ -34943,6 +34943,232 @@
    "estimated": false,
    "paid": 0.0,
    "profit": -1.0
+  },
+  {
+   "day": "2026-12-27",
+   "kind": "likeliest",
+   "built_at": "2026-12-26T20:37:51Z",
+   "status": "pending",
+   "multiplier": 3.0406,
+   "p": 0.30711,
+   "p_market": 0.284339,
+   "first_start": "2026-12-27T18:00:00Z",
+   "last_start": "2026-12-27T19:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_ARI_NO",
+     "event": "ARI @ NO",
+     "pick": "NO",
+     "opponent": "ARI",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.3636363636363638,
+     "p": 0.713985,
+     "p_model": 0.749449,
+     "p_market": 0.705073,
+     "names": {
+      "game_id": "2026_16_ARI_NO",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T20:19:04Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_TB_ATL",
+     "event": "TB @ ATL",
+     "pick": "TB",
+     "opponent": "ATL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.5813953488372094,
+     "p": 0.615455,
+     "p_model": 0.5200480000000001,
+     "p_market": 0.60773,
+     "names": {
+      "game_id": "2026_16_TB_ATL",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T20:19:04Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261227-crystalpalace-arsenal",
+     "event": "Crystal Palace v Arsenal",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2026-12-27T19:00:00Z",
+     "decimal": 1.41,
+     "p": 0.6988900811281279,
+     "p_model": null,
+     "p_market": 0.6635784525171445,
+     "names": {
+      "match_id": "E0-20261227-crystalpalace-arsenal",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-27",
+   "kind": "underdog",
+   "built_at": "2026-12-26T20:37:51Z",
+   "status": "pending",
+   "multiplier": 3.1909,
+   "p": 0.283527,
+   "p_market": 0.291069,
+   "first_start": "2026-12-27T18:00:00Z",
+   "last_start": "2026-12-27T21:25:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_SF_KC",
+     "event": "SF @ KC",
+     "pick": "KC",
+     "opponent": "SF",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "decimal": 2.34,
+     "p": 0.39710500000000004,
+     "p_model": 0.390308,
+     "p_market": 0.412821758135017,
+     "names": {
+      "game_id": "2026_16_SF_KC",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "price_at": "2026-12-26T20:19:04Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_ARI_NO",
+     "event": "ARI @ NO",
+     "pick": "NO",
+     "opponent": "ARI",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "decimal": 1.3636363636363638,
+     "p": 0.713985,
+     "p_model": 0.749449,
+     "p_market": 0.705073,
+     "names": {
+      "game_id": "2026_16_ARI_NO",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2026-12-26T20:19:04Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_16_SF_KC",
+    "pick": "KC",
+    "lot_key": "2026_16_SF_KC",
+    "rank": 0,
+    "candidates": 10,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-28",
+   "kind": "mixed",
+   "built_at": "2026-12-26T20:37:51Z",
+   "status": "pending",
+   "multiplier": 3.1309,
+   "p": 0.296082,
+   "p_market": 0.282754,
+   "first_start": "2026-12-28T18:00:00Z",
+   "last_start": "2026-12-29T01:15:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:P1-20261228-maritimo-spbraga",
+     "event": "Maritimo v Sp Braga",
+     "pick": "Sp Braga",
+     "opponent": "P1",
+     "kickoff": "2026-12-28T18:00:00Z",
+     "decimal": 1.64,
+     "p": 0.5908764387560747,
+     "p_model": null,
+     "p_market": 0.5642788850481725,
+     "names": {
+      "match_id": "P1-20261228-maritimo-spbraga",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-24T15:45:31Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_16_NYG_DET",
+     "event": "NYG @ DET",
+     "pick": "NYG +6",
+     "opponent": "DET",
+     "kickoff": "2026-12-29T01:15:00Z",
+     "decimal": 1.9090909090909092,
+     "p": 0.5010897994768964,
+     "p_model": null,
+     "p_market": 0.5010897994768964,
+     "names": {
+      "game_id": "2026_16_NYG_DET",
+      "home": false,
+      "line": 6.0
+     },
+     "price_source": "consensus price at the consensus line",
+     "dog": null,
+     "price_at": "2026-12-26T20:19:04Z",
+     "bet": "SPREAD",
+     "bet_detail": "NYG +6",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "SPREAD"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
   }
  ]
 }
