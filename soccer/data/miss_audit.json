@@ -1,12 +1,12 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1595,
+   "checked": 1598,
    "flagged": 3,
    "hits": {
-    "checked": 834,
+    "checked": 837,
     "flagged": 2,
-    "share": 0.002398081534772182
+    "share": 0.0023894862604540022
    },
    "misses": {
     "checked": 761,
@@ -17,10 +17,10 @@
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1595,
+   "checked": 1598,
    "flagged": 0,
    "hits": {
-    "checked": 834,
+    "checked": 837,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,12 +33,12 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1595,
-   "flagged": 65,
+   "checked": 1598,
+   "flagged": 68,
    "hits": {
-    "checked": 834,
-    "flagged": 30,
-    "share": 0.03597122302158273
+    "checked": 837,
+    "flagged": 33,
+    "share": 0.03942652329749104
    },
    "misses": {
     "checked": 761,
@@ -85,6 +85,30 @@
    ],
    "id": "B1-20261226-oudheverleeleuven-westerlo",
    "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-27T01:42:01Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[B1-20261226-raallalouviere-beveren].final"
+    }
+   ],
+   "id": "B1-20261226-raallalouviere-beveren",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-27T01:42:01Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[B1-20261226-standard-stgilloise].final"
+    }
+   ],
+   "id": "B1-20261226-standard-stgilloise",
+   "missed": false
   },
   {
    "flags": [
@@ -145,6 +169,18 @@
    ],
    "id": "E0-20261226-ipswich-brentford",
    "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-27T01:41:34Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[E0-20261226-newcastle-mancity].final"
+    }
+   ],
+   "id": "E0-20261226-newcastle-mancity",
+   "missed": false
   },
   {
    "flags": [
@@ -872,13 +908,13 @@
    "missed": false
   }
  ],
- "graded": 1595,
+ "graded": 1598,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
  "misses": 761,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-26T17:45:00Z",
+ "through": "2026-12-26T20:00:00Z",
  "worst": [
   {
    "flags": [],
