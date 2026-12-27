@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T13:31:35Z",
+ "generated": "2026-12-27T14:53:15Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -343,7 +343,7 @@
    "underdog_v2": {
     "day": "2026-12-27",
     "kind": "underdog_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -360,7 +360,7 @@
       "price_at": "2026-12-24T15:45:31Z",
       "american": 219,
       "reason": "Soccer: chance 28%, market 29%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": true,
       "bet": "1X2",
@@ -407,8 +407,8 @@
     "first_start": "2026-12-27T11:30:00Z",
     "last_start": "2026-12-27T15:00:00Z",
     "built_at": "2026-12-24T15:54:11Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -567,119 +567,38 @@
    },
    "cannot_both_win": false,
    "ufc_day": false,
-   "missing": {
-    "OU25": {
-     "no over/under 2.5 price posted": 9
-    }
-   },
+   "missing": {},
    "likeliest_v2": {
     "day": "2026-12-28",
     "kind": "likeliest_v2",
-    "status": "none",
-    "legs": [],
-    "multiplier": null,
-    "p": null,
-    "p_market": null,
-    "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
-    "version": 2,
-    "estimated": false
-   },
-   "underdog_v2": {
-    "day": "2026-12-28",
-    "kind": "underdog_v2",
     "status": "open",
     "legs": [
      {
       "sport": "Soccer",
-      "key": "Soccer:P1-20261228-gilvicente-arouca",
-      "event": "Gil Vicente v Arouca",
-      "pick": "Arouca",
-      "opponent": "P1",
-      "kickoff": "2026-12-28T18:45:00Z",
-      "decimal": 3.52,
-      "p": 0.25303562085271597,
+      "key": "Soccer:EC-20261228-sutton-southend",
+      "event": "Sutton v Southend",
+      "pick": "Southend",
+      "opponent": "EC",
+      "kickoff": "2026-12-28T15:00:00Z",
+      "decimal": 1.83,
+      "p": 0.5157036120759223,
       "p_model": null,
-      "p_market": 0.2632506609593353,
+      "p_market": 0.4962104001130198,
       "price_source": "average price",
-      "price_at": "2026-12-24T15:45:31Z",
-      "american": 252,
-      "reason": "Soccer: chance 25%, market 26%",
-      "outcome": null,
-      "void_reason": null,
-      "dog": true,
-      "bet": "1X2",
-      "bet_detail": null,
-      "label": "Arouca to win",
-      "market": "1X2",
-      "estimated": false,
-      "error_pct": null,
-      "moneyline_source": null
-     },
-     {
-      "sport": "Soccer",
-      "key": "Soccer:P1-20261228-porto-nacional",
-      "event": "Porto v Nacional",
-      "pick": "Porto",
-      "opponent": "P1",
-      "kickoff": "2026-12-28T20:45:00Z",
-      "decimal": 1.09,
-      "p": 0.88733738396266,
-      "p_model": null,
-      "p_market": 0.8559572253703623,
-      "price_source": "average price",
-      "price_at": "2026-12-24T15:45:31Z",
-      "american": -1111,
-      "reason": "Soccer: chance 89%, market 86%",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -120,
+      "reason": "Soccer: chance 52%, market 50%",
       "outcome": null,
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
       "bet_detail": "winner",
-      "label": "Porto to win",
+      "label": "Southend to win",
       "market": "1X2",
       "estimated": false,
       "error_pct": null,
       "moneyline_source": null
-     }
-    ],
-    "multiplier": 3.8368,
-    "p": 0.224528,
-    "p_market": 0.225331,
-    "sports": [
-     "Soccer"
-    ],
-    "first_start": "2026-12-28T18:45:00Z",
-    "last_start": "2026-12-28T20:45:00Z",
-    "built_at": "2026-12-24T15:54:11Z",
-    "paid": null,
-    "profit": null,
-    "missing_reason": null,
-    "none_reason": null,
-    "version": 2,
-    "bets": [
-     "1X2"
-    ],
-    "estimated": false,
-    "dog": {
-     "pick": "Arouca",
-     "event": "Gil Vicente v Arouca",
-     "sport": "Soccer",
-     "rank": 0,
-     "candidates": 2,
-     "salt": "sameday-dog-v2",
-     "version": 2
-    },
-    "lands_1_in": 4,
-    "only_one": false,
-    "best_of_books": false,
-    "price_note": null
-   },
-   "mixed": {
-    "day": "2026-12-28",
-    "kind": "mixed",
-    "status": "open",
-    "legs": [
+     },
      {
       "sport": "Soccer",
       "key": "Soccer:P1-20261228-maritimo-spbraga",
@@ -705,44 +624,210 @@
       "estimated": false,
       "error_pct": null,
       "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0012,
+    "p": 0.304717,
+    "p_market": 0.280001,
+    "sports": [
+     "Soccer"
+    ],
+    "first_start": "2026-12-28T15:00:00Z",
+    "last_start": "2026-12-28T18:00:00Z",
+    "built_at": "2026-12-27T14:53:15Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-28",
+    "kind": "underdog_v2",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261228-woking-yeovil",
+      "event": "Woking v Yeovil",
+      "pick": "Yeovil",
+      "opponent": "EC",
+      "kickoff": "2026-12-28T15:00:00Z",
+      "decimal": 2.72,
+      "p": 0.33181303232687476,
+      "p_model": null,
+      "p_market": 0.33383723434352813,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": 172,
+      "reason": "Soccer: chance 33%, market 33%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": true,
+      "bet": "1X2",
+      "bet_detail": null,
+      "label": "Yeovil to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
      },
      {
-      "sport": "NFL",
-      "key": "NFL:2026_16_NYG_DET",
-      "event": "NYG @ DET",
-      "pick": "Over 50",
-      "opponent": "NYG",
-      "kickoff": "2026-12-29T01:15:00Z",
-      "decimal": 1.9090909090909092,
-      "p": 0.5010897994768962,
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261228-fylde-gateshead",
+      "event": "Fylde v Gateshead",
+      "pick": "Fylde",
+      "opponent": "EC",
+      "kickoff": "2026-12-28T15:00:00Z",
+      "decimal": 1.33,
+      "p": 0.7169057709417415,
       "p_model": null,
-      "p_market": 0.5010897994768962,
-      "price_source": "consensus price at the consensus line",
-      "price_at": "2026-12-27T13:27:50Z",
-      "american": -110,
-      "reason": "NFL: chance 50%, the market's (no-vig)",
+      "p_market": 0.6830411844966442,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -303,
+      "reason": "Soccer: chance 72%, market 68%",
       "outcome": null,
       "void_reason": null,
       "dog": false,
-      "bet": "TOTAL",
-      "bet_detail": "Over 50",
-      "label": "Over 50",
-      "market": "Total",
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Fylde to win",
+      "market": "1X2",
       "estimated": false,
       "error_pct": null,
       "moneyline_source": null
      }
     ],
-    "multiplier": 3.1309,
-    "p": 0.296082,
-    "p_market": 0.282754,
+    "multiplier": 3.6176,
+    "p": 0.237879,
+    "p_market": 0.228025,
     "sports": [
-     "NFL",
      "Soccer"
     ],
-    "first_start": "2026-12-28T18:00:00Z",
-    "last_start": "2026-12-29T01:15:00Z",
-    "built_at": "2026-12-27T13:31:35Z",
+    "first_start": "2026-12-28T15:00:00Z",
+    "last_start": "2026-12-28T15:00:00Z",
+    "built_at": "2026-12-27T14:53:15Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "1X2"
+    ],
+    "estimated": false,
+    "dog": {
+     "pick": "Yeovil",
+     "event": "Woking v Yeovil",
+     "sport": "Soccer",
+     "rank": 0,
+     "candidates": 6,
+     "salt": "sameday-dog-v2",
+     "version": 2
+    },
+    "lands_1_in": 4,
+    "only_one": false,
+    "best_of_books": false,
+    "price_note": null
+   },
+   "mixed": {
+    "day": "2026-12-28",
+    "kind": "mixed",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261228-fylde-gateshead",
+      "event": "Fylde v Gateshead",
+      "pick": "Fylde",
+      "opponent": "EC",
+      "kickoff": "2026-12-28T15:00:00Z",
+      "decimal": 1.33,
+      "p": 0.7169057709417415,
+      "p_model": null,
+      "p_market": 0.6830411844966442,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -303,
+      "reason": "Soccer: chance 72%, market 68%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Fylde to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261228-worthing-aldershot",
+      "event": "Worthing v Aldershot",
+      "pick": "Over 2.5 goals",
+      "opponent": "EC",
+      "kickoff": "2026-12-28T15:00:00Z",
+      "decimal": 1.38,
+      "p": 0.672209026128266,
+      "p_model": null,
+      "p_market": 0.672209026128266,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -263,
+      "reason": "Soccer: chance 67%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "OU25",
+      "bet_detail": "Over 2.5 goals",
+      "label": "Over 2.5 goals",
+      "market": "Over/under",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "key": "Soccer:P1-20261228-maritimo-spbraga",
+      "event": "Maritimo v Sp Braga",
+      "pick": "Sp Braga",
+      "opponent": "P1",
+      "kickoff": "2026-12-28T18:00:00Z",
+      "decimal": 1.64,
+      "p": 0.5908764387560747,
+      "p_model": null,
+      "p_market": 0.5642788850481725,
+      "price_source": "average price",
+      "price_at": "2026-12-24T15:45:31Z",
+      "american": -156,
+      "reason": "Soccer: chance 59%, market 56%",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "1X2",
+      "bet_detail": "winner",
+      "label": "Sp Braga to win",
+      "market": "1X2",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.0101,
+    "p": 0.28475,
+    "p_market": 0.259087,
+    "sports": [
+     "Soccer"
+    ],
+    "first_start": "2026-12-28T15:00:00Z",
+    "last_start": "2026-12-28T18:00:00Z",
+    "built_at": "2026-12-27T14:53:15Z",
     "paid": null,
     "profit": null,
     "missing_reason": null,
@@ -750,7 +835,173 @@
     "version": 2,
     "bets": [
      "1X2",
-     "TOTAL"
+     "OU25"
+    ],
+    "estimated": false
+   },
+   "props": null,
+   "v2_cannot_both_win": false,
+   "in_play": false
+  },
+  {
+   "day": "2026-12-29",
+   "today": false,
+   "past": false,
+   "likeliest": {
+    "day": "2026-12-29",
+    "kind": "likeliest",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   },
+   "underdog": {
+    "day": "2026-12-29",
+    "kind": "underdog",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_dog",
+    "missing_reason": "No underdog ticket: no underdog on this day is priced 2.00-4.00 (+100 to +300) with at least a 20% chance."
+   },
+   "cannot_both_win": false,
+   "ufc_day": false,
+   "missing": {
+    "OU25": {
+     "no over/under 2.5 price posted": 41
+    }
+   },
+   "likeliest_v2": {
+    "day": "2026-12-29",
+    "kind": "likeliest_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fit",
+    "missing_reason": "No combination of this day's priced winner picks (each at least a 50% chance) pays 3-5x with 6 legs or fewer.",
+    "version": 2,
+    "estimated": false
+   },
+   "underdog_v2": {
+    "day": "2026-12-29",
+    "kind": "underdog_v2",
+    "status": "none",
+    "legs": [],
+    "multiplier": null,
+    "p": null,
+    "p_market": null,
+    "none_reason": "no_fill",
+    "missing_reason": "No underdog ticket: there is 3 underdogs priced 2.00-4.00 (+100 to +300), but no favourites on other events bring any of them to 3-5x.",
+    "version": 2,
+    "estimated": false
+   },
+   "mixed": {
+    "day": "2026-12-29",
+    "kind": "mixed",
+    "status": "open",
+    "legs": [
+     {
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261229-forestgreen-solihull",
+      "event": "Forest Green v Solihull",
+      "pick": "Over 2.5 goals",
+      "opponent": "EC",
+      "kickoff": "2026-12-29T19:00:00Z",
+      "decimal": 1.43,
+      "p": 0.6469135802469136,
+      "p_model": null,
+      "p_market": 0.6469135802469136,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -233,
+      "reason": "Soccer: chance 65%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "OU25",
+      "bet_detail": "Over 2.5 goals",
+      "label": "Over 2.5 goals",
+      "market": "Over/under",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261229-bostonutd-harrogate",
+      "event": "Boston Utd v Harrogate",
+      "pick": "Over 2.5 goals",
+      "opponent": "EC",
+      "kickoff": "2026-12-29T19:45:00Z",
+      "decimal": 1.7,
+      "p": 0.543010752688172,
+      "p_model": null,
+      "p_market": 0.543010752688172,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -143,
+      "reason": "Soccer: chance 54%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "OU25",
+      "bet_detail": "Over 2.5 goals",
+      "label": "Over 2.5 goals",
+      "market": "Over/under",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     },
+     {
+      "sport": "Soccer",
+      "key": "Soccer:EC-20261229-wealdstone-eastleigh",
+      "event": "Wealdstone v Eastleigh",
+      "pick": "Over 2.5 goals",
+      "opponent": "EC",
+      "kickoff": "2026-12-29T19:45:00Z",
+      "decimal": 1.59,
+      "p": 0.5826771653543307,
+      "p_model": null,
+      "p_market": 0.5826771653543307,
+      "price_source": "average price",
+      "price_at": "2026-12-27T14:42:53Z",
+      "american": -169,
+      "reason": "Soccer: chance 58%, the market's (no-vig)",
+      "outcome": null,
+      "void_reason": null,
+      "dog": false,
+      "bet": "OU25",
+      "bet_detail": "Over 2.5 goals",
+      "label": "Over 2.5 goals",
+      "market": "Over/under",
+      "estimated": false,
+      "error_pct": null,
+      "moneyline_source": null
+     }
+    ],
+    "multiplier": 3.8653,
+    "p": 0.204683,
+    "p_market": 0.204683,
+    "sports": [
+     "Soccer"
+    ],
+    "first_start": "2026-12-29T19:00:00Z",
+    "last_start": "2026-12-29T19:45:00Z",
+    "built_at": "2026-12-27T14:53:15Z",
+    "paid": null,
+    "profit": null,
+    "missing_reason": null,
+    "none_reason": null,
+    "version": 2,
+    "bets": [
+     "OU25"
     ],
     "estimated": false
    },
@@ -840,6 +1091,17 @@
   },
   {
    "day": "2026-12-28",
+   "kind": "likeliest",
+   "status": "none",
+   "legs": [],
+   "multiplier": null,
+   "p": null,
+   "p_market": null,
+   "none_reason": "no_fit",
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+  },
+  {
+   "day": "2026-12-29",
    "kind": "likeliest",
    "status": "none",
    "legs": [],
@@ -1236,7 +1498,7 @@
    "roi": 0.4,
    "implied_roi": -0.1677,
    "estimated": 0,
-   "pending": 1,
+   "pending": 2,
    "last": [
     {
      "day": "2026-12-12",
@@ -1355,26 +1617,14 @@
    ]
   },
   "underdog_v2": {
-   "settled": 28,
+   "settled": 29,
    "won": 5,
-   "units": -8.82,
-   "roi": -0.315,
-   "implied_roi": -0.1236,
+   "units": -9.82,
+   "roi": -0.3386,
+   "implied_roi": -0.1246,
    "estimated": 0,
-   "pending": 2,
+   "pending": 1,
    "last": [
-    {
-     "day": "2026-12-13",
-     "status": "lost",
-     "multiplier": 3.9918,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "NFL",
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-14",
      "status": "lost",
@@ -1474,6 +1724,17 @@
       "Soccer"
      ],
      "estimated": false
+    },
+    {
+     "day": "2026-12-27",
+     "status": "lost",
+     "multiplier": 4.3065,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "Soccer"
+     ],
+     "estimated": false
     }
    ]
   },
@@ -1484,7 +1745,7 @@
    "roi": 0.0204,
    "implied_roi": -0.1662,
    "estimated": 0,
-   "pending": 2,
+   "pending": 3,
    "last": [
     {
      "day": "2026-12-12",
@@ -7553,20 +7814,19 @@
    "why": null
   },
   {
-   "at": "2026-12-24T15:45:31Z",
+   "at": "2026-12-27T14:42:53Z",
    "limit_h": 96,
    "name": "Soccer: Prices (football-data.co.uk)",
    "why": null
   },
   {
-   "at": "2026-12-27T01:41:34Z",
+   "at": "2026-12-27T14:43:53Z",
    "limit_h": 30,
    "name": "Soccer: Fixtures and scores (ESPN)",
    "why": null
   }
  ],
  "next_starts": [
-  "2026-12-27T14:00:00Z",
   "2026-12-27T15:00:00Z",
   "2026-12-27T15:30:00Z",
   "2026-12-27T16:15:00Z",
@@ -7633,6 +7893,8 @@
   "2027-01-05T17:30:00Z",
   "2027-01-05T19:30:00Z",
   "2027-01-05T19:45:00Z",
-  "2027-01-05T20:15:00Z"
+  "2027-01-05T20:15:00Z",
+  "2027-01-06T11:30:00Z",
+  "2027-01-06T14:00:00Z"
  ]
 }
