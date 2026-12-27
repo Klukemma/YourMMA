@@ -1,31 +1,31 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1598,
+   "checked": 1601,
    "flagged": 3,
    "hits": {
-    "checked": 837,
+    "checked": 838,
     "flagged": 2,
-    "share": 0.0023894862604540022
+    "share": 0.002386634844868735
    },
    "misses": {
-    "checked": 761,
+    "checked": 763,
     "flagged": 1,
-    "share": 0.001314060446780552
+    "share": 0.001310615989515072
    },
    "not_checked": 0,
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1598,
+   "checked": 1601,
    "flagged": 0,
    "hits": {
-    "checked": 837,
+    "checked": 838,
     "flagged": 0,
     "share": 0.0
    },
    "misses": {
-    "checked": 761,
+    "checked": 763,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,17 +33,17 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1598,
-   "flagged": 68,
+   "checked": 1601,
+   "flagged": 60,
    "hits": {
-    "checked": 837,
-    "flagged": 33,
-    "share": 0.03942652329749104
+    "checked": 838,
+    "flagged": 26,
+    "share": 0.031026252983293555
    },
    "misses": {
-    "checked": 761,
-    "flagged": 35,
-    "share": 0.045992115637319315
+    "checked": 763,
+    "flagged": 34,
+    "share": 0.04456094364351245
    },
    "not_checked": 0,
    "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
@@ -109,6 +109,18 @@
    ],
    "id": "B1-20261226-standard-stgilloise",
    "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-27T14:44:13Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[B1-20261227-anderlecht-sttruiden].final"
+    }
+   ],
+   "id": "B1-20261227-anderlecht-sttruiden",
+   "missed": true
   },
   {
    "flags": [
@@ -638,138 +650,6 @@
   {
    "flags": [
     {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T14:58:38Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-aldershot-woking].final"
-    }
-   ],
-   "id": "EC-20261226-aldershot-woking",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-borehamwood-wealdstone].final"
-    }
-   ],
-   "id": "EC-20261226-borehamwood-wealdstone",
-   "missed": true
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T14:58:38Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-eastleigh-worthing].final"
-    }
-   ],
-   "id": "EC-20261226-eastleigh-worthing",
-   "missed": true
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-gateshead-carlisle].final"
-    }
-   ],
-   "id": "EC-20261226-gateshead-carlisle",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-harrogate-halifax].final"
-    }
-   ],
-   "id": "EC-20261226-harrogate-halifax",
-   "missed": true
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-hartlepool-bostonutd].final"
-    }
-   ],
-   "id": "EC-20261226-hartlepool-bostonutd",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-kidderminster-forestgreen].final"
-    }
-   ],
-   "id": "EC-20261226-kidderminster-forestgreen",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-scunthorpe-altrincham].final"
-    }
-   ],
-   "id": "EC-20261226-scunthorpe-altrincham",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-solihull-tamworth].final"
-    }
-   ],
-   "id": "EC-20261226-solihull-tamworth",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-southend-hornchurch].final"
-    }
-   ],
-   "id": "EC-20261226-southend-hornchurch",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
-     "check": "result_provisional",
-     "graded_on": "ESPN",
-     "seen_at": "2026-12-26T17:02:02Z",
-     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261226-yeovil-sutton].final"
-    }
-   ],
-   "id": "EC-20261226-yeovil-sutton",
-   "missed": false
-  },
-  {
-   "flags": [
-    {
      "check": "kickoff_sources_disagree",
      "logged_kickoff": "2026-11-07T18:00:00Z",
      "source": "soccer/data/prediction_history.json (with its monthly archive) picks[F1-20261107-auxerre-parisfc].kickoff_sources",
@@ -810,6 +690,18 @@
    ],
    "id": "I2-20261226-avellino-juvestabia",
    "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-27T14:44:03Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[I2-20261227-modena-palermo].final"
+    }
+   ],
+   "id": "I2-20261227-modena-palermo",
+   "missed": true
   },
   {
    "flags": [
@@ -876,6 +768,18 @@
     {
      "check": "result_provisional",
      "graded_on": "ESPN",
+     "seen_at": "2026-12-27T14:44:10Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[SC0-20261227-hearts-hibernian].final"
+    }
+   ],
+   "id": "SC0-20261227-hearts-hibernian",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
      "seen_at": "2026-12-26T17:02:04Z",
      "source": "soccer/data/prediction_history.json (with its monthly archive) picks[SC1-20261226-dunfermline-raithrvs].final"
     }
@@ -908,13 +812,13 @@
    "missed": false
   }
  ],
- "graded": 1598,
+ "graded": 1601,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
- "misses": 761,
+ "misses": 763,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-26T20:00:00Z",
+ "through": "2026-12-27T12:30:00Z",
  "worst": [
   {
    "flags": [],
