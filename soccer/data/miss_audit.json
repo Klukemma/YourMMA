@@ -1,12 +1,12 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1625,
+   "checked": 1626,
    "flagged": 3,
    "hits": {
-    "checked": 850,
+    "checked": 851,
     "flagged": 2,
-    "share": 0.002352941176470588
+    "share": 0.0023501762632197414
    },
    "misses": {
     "checked": 775,
@@ -17,10 +17,10 @@
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1625,
+   "checked": 1626,
    "flagged": 0,
    "hits": {
-    "checked": 850,
+    "checked": 851,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,12 +33,12 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1625,
-   "flagged": 84,
+   "checked": 1626,
+   "flagged": 85,
    "hits": {
-    "checked": 850,
-    "flagged": 38,
-    "share": 0.04470588235294118
+    "checked": 851,
+    "flagged": 39,
+    "share": 0.045828437132784956
    },
    "misses": {
     "checked": 775,
@@ -996,6 +996,18 @@
     {
      "check": "result_provisional",
      "graded_on": "ESPN",
+     "seen_at": "2026-12-28T20:05:12Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261228-maritimo-spbraga].final"
+    }
+   ],
+   "id": "P1-20261228-maritimo-spbraga",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
      "seen_at": "2026-12-26T17:02:03Z",
      "source": "soccer/data/prediction_history.json (with its monthly archive) picks[SC0-20261226-celtic-motherwell].final"
     }
@@ -1100,13 +1112,13 @@
    "missed": false
   }
  ],
- "graded": 1625,
+ "graded": 1626,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
  "misses": 775,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-28T15:00:00Z",
+ "through": "2026-12-28T18:00:00Z",
  "worst": [
   {
    "flags": [],
