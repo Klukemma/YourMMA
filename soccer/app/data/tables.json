@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-28T20:05:28Z",
+ "generated": "2026-12-28T21:43:23Z",
  "leagues": [
   {
    "caveats": [
@@ -23869,7 +23869,7 @@
    "label": "Primeira Liga",
    "model_through": "2026-12-22",
    "name": "Primeira Liga",
-   "provisional": 2,
+   "provisional": 3,
    "results_through": "2026-12-28",
    "rows": [
     {
@@ -24216,8 +24216,18 @@
       "fg": "#FFFFFF",
       "name": "Gil Vicente"
      },
-     "drawn": 3,
+     "drawn": 4,
      "form": [
+      {
+       "date": "2026-12-28",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "P1",
+       "opponent": "Arouca",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-19",
        "ga": 0,
@@ -24253,25 +24263,16 @@
        "league": "P1",
        "opponent": "Estoril",
        "result": "W"
-      },
-      {
-       "date": "2026-11-08",
-       "ga": 1,
-       "gf": 2,
-       "home": false,
-       "league": "P1",
-       "opponent": "Santa Clara",
-       "result": "W"
       }
      ],
-     "ga": 14,
+     "ga": 15,
      "gd": 1,
-     "gf": 15,
+     "gf": 16,
      "lost": 5,
-     "played": 15,
-     "points": 24,
+     "played": 16,
+     "points": 25,
      "position": 6,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.036700806411237075,
      "team": "Gil Vicente",
      "won": 7
@@ -24283,8 +24284,18 @@
       "fg": "#FFFFFF",
       "name": "Arouca"
      },
-     "drawn": 5,
+     "drawn": 6,
      "form": [
+      {
+       "date": "2026-12-28",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "P1",
+       "opponent": "Gil Vicente",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-19",
        "ga": 1,
@@ -24320,25 +24331,16 @@
        "league": "P1",
        "opponent": "Rio Ave",
        "result": "D"
-      },
-      {
-       "date": "2026-11-06",
-       "ga": 1,
-       "gf": 0,
-       "home": false,
-       "league": "P1",
-       "opponent": "Famalicao",
-       "result": "L"
       }
      ],
-     "ga": 13,
+     "ga": 14,
      "gd": 4,
-     "gf": 17,
+     "gf": 18,
      "lost": 4,
-     "played": 15,
-     "points": 23,
+     "played": 16,
+     "points": 24,
      "position": 7,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.11860157439609575,
      "team": "Arouca",
      "won": 6

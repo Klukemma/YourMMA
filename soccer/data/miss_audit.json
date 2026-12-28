@@ -1,7 +1,7 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1626,
+   "checked": 1627,
    "flagged": 3,
    "hits": {
     "checked": 851,
@@ -9,15 +9,15 @@
     "share": 0.0023501762632197414
    },
    "misses": {
-    "checked": 775,
+    "checked": 776,
     "flagged": 1,
-    "share": 0.0012903225806451613
+    "share": 0.001288659793814433
    },
    "not_checked": 0,
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1626,
+   "checked": 1627,
    "flagged": 0,
    "hits": {
     "checked": 851,
@@ -25,7 +25,7 @@
     "share": 0.0
    },
    "misses": {
-    "checked": 775,
+    "checked": 776,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,17 +33,17 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1626,
-   "flagged": 85,
+   "checked": 1627,
+   "flagged": 86,
    "hits": {
     "checked": 851,
     "flagged": 39,
     "share": 0.045828437132784956
    },
    "misses": {
-    "checked": 775,
-    "flagged": 46,
-    "share": 0.05935483870967742
+    "checked": 776,
+    "flagged": 47,
+    "share": 0.06056701030927835
    },
    "not_checked": 0,
    "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
@@ -996,6 +996,18 @@
     {
      "check": "result_provisional",
      "graded_on": "ESPN",
+     "seen_at": "2026-12-28T21:43:08Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261228-gilvicente-arouca].final"
+    }
+   ],
+   "id": "P1-20261228-gilvicente-arouca",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
      "seen_at": "2026-12-28T20:05:12Z",
      "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261228-maritimo-spbraga].final"
     }
@@ -1112,13 +1124,13 @@
    "missed": false
   }
  ],
- "graded": 1626,
+ "graded": 1627,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
- "misses": 775,
+ "misses": 776,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-28T18:00:00Z",
+ "through": "2026-12-28T18:45:00Z",
  "worst": [
   {
    "flags": [],
