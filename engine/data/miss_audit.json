@@ -1,0 +1,371 @@
+{
+ "checks": {
+  "bout_changed": {
+   "checked": 223,
+   "flagged": 18,
+   "hits": {
+    "checked": 134,
+    "flagged": 12,
+    "share": 0.08955223880597014
+   },
+   "misses": {
+    "checked": 89,
+    "flagged": 6,
+    "share": 0.06741573033707865
+   },
+   "not_checked": 0,
+   "what": "a corner stepped in as a replacement on that card (engine/data/fight_changes.csv)"
+  },
+  "stale_price": {
+   "checked": 9,
+   "flagged": 0,
+   "hits": {
+    "checked": 4,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "misses": {
+    "checked": 5,
+    "flagged": 0,
+    "share": 0.0
+   },
+   "not_checked": 214,
+   "what": "the price behind the pick was more than 72 hours old at the first bout"
+  }
+ },
+ "flagged_picks": [
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC 324: Gaethje vs. Pimblett",
+     "replaced": "Grasso",
+     "source": "engine/data/fight_changes.csv line 741",
+     "stepped_in": "natalia silva"
+    }
+   ],
+   "id": "2026-01-24 Natalia Silva vs Rose Namajunas",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Bautista vs. Oliveira",
+     "replaced": "Satybaldiev",
+     "source": "engine/data/fight_changes.csv line 745",
+     "stepped_in": "dustin jacoby"
+    }
+   ],
+   "id": "2026-02-07 Dustin Jacoby vs Julius Walker",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Bautista vs. Oliveira",
+     "replaced": "Souza",
+     "source": "engine/data/fight_changes.csv line 743",
+     "stepped_in": "niko price"
+    }
+   ],
+   "id": "2026-02-07 Nikolay Veretennikov vs Niko Price",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Bautista vs. Oliveira",
+     "replaced": "Spann",
+     "source": "engine/data/fight_changes.csv line 744",
+     "stepped_in": "jailton almeida"
+    }
+   ],
+   "id": "2026-02-07 Rizvan Kuniev vs Jailton Almeida",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Strickland vs. Hernandez",
+     "replaced": "Holland",
+     "source": "engine/data/fight_changes.csv line 748",
+     "stepped_in": "uros medic"
+    }
+   ],
+   "id": "2026-02-21 Geoff Neal vs Uros Medic",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Strickland vs. Hernandez",
+     "replaced": "Vanderford",
+     "source": "engine/data/fight_changes.csv line 747",
+     "stepped_in": "phil rowe"
+    }
+   ],
+   "id": "2026-02-21 Phil Rowe vs Jean-Paul Lebosnoyani",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Moreno vs. Kavanagh",
+     "replaced": "Almabayev",
+     "source": "engine/data/fight_changes.csv line 750",
+     "stepped_in": "lone er kavanagh"
+    }
+   ],
+   "id": "2026-02-27 Brandon Moreno vs Lone'er Kavanagh",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC 326: Holloway vs. Oliveira 2",
+     "replaced": "Costa",
+     "source": "engine/data/fight_changes.csv line 752",
+     "stepped_in": "gregory rodrigues"
+    }
+   ],
+   "id": "2026-03-07 Gregory Rodrigues vs Brunno Ferreira",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Adesanya vs. Pyfer",
+     "replaced": "Luciano",
+     "source": "engine/data/fight_changes.csv line 757",
+     "stepped_in": "bruna brasil"
+    }
+   ],
+   "id": "2026-03-28 Bruna Brasil vs Alexia Thainara",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Adesanya vs. Pyfer",
+     "replaced": "Harris",
+     "source": "engine/data/fight_changes.csv line 759",
+     "stepped_in": "niko price"
+    }
+   ],
+   "id": "2026-03-28 Michael Chiesa vs Niko Price",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Sterling vs. Zalal",
+     "replaced": "Rocha",
+     "source": "engine/data/fight_changes.csv line 766",
+     "stepped_in": "cody durden"
+    }
+   ],
+   "id": "2026-04-25 Jafel Filho vs Cody Durden",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Sterling vs. Zalal",
+     "replaced": "Frye",
+     "source": "engine/data/fight_changes.csv line 764",
+     "stepped_in": "marcus buchecha"
+    }
+   ],
+   "id": "2026-04-25 Marcus Buchecha vs Ryan Spann",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Sterling vs. Zalal",
+     "replaced": "Santos",
+     "source": "engine/data/fight_changes.csv line 763",
+     "stepped_in": "joselyne edwards"
+    }
+   ],
+   "id": "2026-04-25 Norma Dumont vs Joselyne Edwards",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Muhammad vs. Bonfim",
+     "replaced": "Henry",
+     "source": "engine/data/fight_changes.csv line 775",
+     "stepped_in": "santiago luna"
+    }
+   ],
+   "id": "2026-06-06 Bryce Mitchell vs Santiago Luna",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Muhammad vs. Bonfim",
+     "replaced": "Elekana",
+     "source": "engine/data/fight_changes.csv line 773",
+     "stepped_in": "junior tafa"
+    }
+   ],
+   "id": "2026-06-06 Iwo Baraniewski vs Junior Tafa",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Muhammad vs. Bonfim",
+     "replaced": "Wik\u0142acz",
+     "source": "engine/data/fight_changes.csv line 772",
+     "stepped_in": "john yannis"
+    }
+   ],
+   "id": "2026-06-06 Marcus McGhee vs John Yannis",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Muhammad vs. Bonfim",
+     "replaced": "Rodr\u00edguez",
+     "source": "engine/data/fight_changes.csv line 774",
+     "stepped_in": "alessandro costa"
+    }
+   ],
+   "id": "2026-06-06 Matt Schnell vs Alessandro Costa",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "bout_changed",
+     "event": "UFC Fight Night: Kape vs. Horiguchi",
+     "replaced": "Chikadze",
+     "source": "engine/data/fight_changes.csv line 776",
+     "stepped_in": "andre fili"
+    }
+   ],
+   "id": "2026-06-20 Andre Fili vs Vinicius Oliveira",
+   "missed": false
+  }
+ ],
+ "graded": 223,
+ "log": "engine/data/prediction_history.json",
+ "misses": 89,
+ "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
+ "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
+ "sport": "UFC",
+ "through": "2026-12-12",
+ "worst": [
+  {
+   "event": "UFC Fight Night: Adesanya vs. Pyfer",
+   "flags": [],
+   "id": "2026-03-28 Mansur Abdul-Malik vs Yousri Belgaroui",
+   "loss": 2.766115,
+   "pick": "Mansur Abdul-Malik",
+   "win_probability": 0.9370940655081434,
+   "winner": "Yousri Belgaroui"
+  },
+  {
+   "event": "UFC Fight Night: Moicano vs. Duncan",
+   "flags": [],
+   "id": "2026-04-05 Azamat Bekoev vs Tresean Gore",
+   "loss": 2.363866,
+   "pick": "Azamat Bekoev",
+   "win_probability": 0.9059441275342163,
+   "winner": "Tresean Gore"
+  },
+  {
+   "event": "UFC Fight Night: Kape vs. Horiguchi",
+   "flags": [],
+   "id": "2026-06-20 Andre Lima vs Kevin Borjas",
+   "loss": 2.267783,
+   "pick": "Andre Lima",
+   "win_probability": 0.8964585252418534,
+   "winner": "Kevin Borjas"
+  },
+  {
+   "event": "UFC Fight Night: Strickland vs. Hernandez",
+   "flags": [],
+   "id": "2026-02-21 Jordan Leavitt vs Yadier del Valle",
+   "loss": 2.262072,
+   "pick": "Yadier del Valle",
+   "win_probability": 0.8958654867979166,
+   "winner": "Jordan Leavitt"
+  },
+  {
+   "event": "UFC Vegas 114: Emmett vs. Vallejos",
+   "flags": [],
+   "id": "2026-03-14 Ion Cutelaba vs Oumar Sy",
+   "loss": 2.125815,
+   "pick": "Oumar Sy",
+   "win_probability": 0.8806643153263839,
+   "winner": "Ion Cutelaba"
+  },
+  {
+   "event": "UFC Fight Night: Adesanya vs. Pyfer",
+   "flags": [],
+   "id": "2026-03-28 Ignacio Bahamondes vs Tofiq Musayev",
+   "loss": 2.024716,
+   "pick": "Ignacio Bahamondes",
+   "win_probability": 0.8679686188820097,
+   "winner": "Tofiq Musayev"
+  },
+  {
+   "event": "UFC Fight Night: Muhammad vs. Bonfim",
+   "flags": [],
+   "id": "2026-06-06 Jordan Leavitt vs Joanderson Brito",
+   "loss": 1.964532,
+   "pick": "Jordan Leavitt",
+   "win_probability": 0.8597784572634919,
+   "winner": "Joanderson Brito"
+  },
+  {
+   "event": "UFC Freedom 250: Topuria vs. Gaethje (White House)",
+   "flags": [],
+   "id": "2026-06-14 Ilia Topuria vs Justin Gaethje",
+   "loss": 1.941632,
+   "pick": "Ilia Topuria",
+   "win_probability": 0.8565303372456393,
+   "winner": "Justin Gaethje"
+  },
+  {
+   "event": "UFC Fight Night: Moicano vs. Duncan",
+   "flags": [],
+   "id": "2026-04-05 Ethyn Ewing vs Rafael Estevam",
+   "loss": 1.929191,
+   "pick": "Rafael Estevam",
+   "win_probability": 0.8547343791465699,
+   "winner": "Ethyn Ewing"
+  },
+  {
+   "event": "Fight Night Las Vegas - Bautista vs Oliveira",
+   "flags": [],
+   "id": "2026-02-07 Muin Gafurov vs Jakub Wiklacz",
+   "loss": 1.925652,
+   "pick": "Muin Gafurov",
+   "win_probability": 0.8542192581544051,
+   "winner": "Jakub Wiklacz"
+  }
+ ]
+}
