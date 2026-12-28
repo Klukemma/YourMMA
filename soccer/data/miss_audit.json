@@ -1,31 +1,31 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1616,
+   "checked": 1625,
    "flagged": 3,
    "hits": {
-    "checked": 845,
+    "checked": 850,
     "flagged": 2,
-    "share": 0.002366863905325444
+    "share": 0.002352941176470588
    },
    "misses": {
-    "checked": 771,
+    "checked": 775,
     "flagged": 1,
-    "share": 0.0012970168612191958
+    "share": 0.0012903225806451613
    },
    "not_checked": 0,
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1616,
+   "checked": 1625,
    "flagged": 0,
    "hits": {
-    "checked": 845,
+    "checked": 850,
     "flagged": 0,
     "share": 0.0
    },
    "misses": {
-    "checked": 771,
+    "checked": 775,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,17 +33,17 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1616,
-   "flagged": 75,
+   "checked": 1625,
+   "flagged": 84,
    "hits": {
-    "checked": 845,
-    "flagged": 33,
-    "share": 0.03905325443786982
+    "checked": 850,
+    "flagged": 38,
+    "share": 0.04470588235294118
    },
    "misses": {
-    "checked": 771,
-    "flagged": 42,
-    "share": 0.054474708171206226
+    "checked": 775,
+    "flagged": 46,
+    "share": 0.05935483870967742
    },
    "not_checked": 0,
    "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
@@ -722,6 +722,114 @@
   {
    "flags": [
     {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-altrincham-barrow].final"
+    }
+   ],
+   "id": "EC-20261228-altrincham-barrow",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-carlisle-hartlepool].final"
+    }
+   ],
+   "id": "EC-20261228-carlisle-hartlepool",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-fylde-gateshead].final"
+    }
+   ],
+   "id": "EC-20261228-fylde-gateshead",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-halifax-scunthorpe].final"
+    }
+   ],
+   "id": "EC-20261228-halifax-scunthorpe",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-hornchurch-borehamwood].final"
+    }
+   ],
+   "id": "EC-20261228-hornchurch-borehamwood",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-sutton-southend].final"
+    }
+   ],
+   "id": "EC-20261228-sutton-southend",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-tamworth-kidderminster].final"
+    }
+   ],
+   "id": "EC-20261228-tamworth-kidderminster",
+   "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-woking-yeovil].final"
+    }
+   ],
+   "id": "EC-20261228-woking-yeovil",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-28T19:08:54Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261228-worthing-aldershot].final"
+    }
+   ],
+   "id": "EC-20261228-worthing-aldershot",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
      "check": "kickoff_sources_disagree",
      "logged_kickoff": "2026-11-07T18:00:00Z",
      "source": "soccer/data/prediction_history.json (with its monthly archive) picks[F1-20261107-auxerre-parisfc].kickoff_sources",
@@ -992,13 +1100,13 @@
    "missed": false
   }
  ],
- "graded": 1616,
+ "graded": 1625,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
- "misses": 771,
+ "misses": 775,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-27T19:00:00Z",
+ "through": "2026-12-28T15:00:00Z",
  "worst": [
   {
    "flags": [],
