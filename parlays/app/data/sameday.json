@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T02:23:57Z",
+ "generated": "2026-12-28T13:17:32Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -82,8 +82,8 @@
  "days": [
   {
    "day": "2026-12-27",
-   "today": true,
-   "past": false,
+   "today": false,
+   "past": true,
    "likeliest": {
     "day": "2026-12-27",
     "kind": "likeliest",
@@ -536,11 +536,11 @@
    },
    "props": null,
    "v2_cannot_both_win": false,
-   "in_play": false
+   "in_play": true
   },
   {
    "day": "2026-12-28",
-   "today": false,
+   "today": true,
    "past": false,
    "likeliest": {
     "day": "2026-12-28",
@@ -551,7 +551,8 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fit",
-    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+    "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
+    "next_day": null
    },
    "underdog": {
     "day": "2026-12-28",
@@ -562,7 +563,8 @@
     "p": null,
     "p_market": null,
     "none_reason": "no_fill",
-    "missing_reason": "No underdog ticket: there is an underdog priced 2.00-4.00 (+100 to +300), but no favourites on other events bring it to 3-5x."
+    "missing_reason": "No underdog ticket: there is an underdog priced 2.00-4.00 (+100 to +300), but no favourites on other events bring it to 3-5x. No underdog ticket in the next 7 days yet.",
+    "next_day": null
    },
    "cannot_both_win": false,
    "ufc_day": false,
@@ -1011,83 +1013,6 @@
  ],
  "tickets": [
   {
-   "day": "2026-12-27",
-   "kind": "likeliest",
-   "status": "locked",
-   "legs": [
-    {
-     "sport": "NFL",
-     "key": "NFL:2026_16_ARI_NO",
-     "event": "ARI @ NO",
-     "pick": "NO",
-     "opponent": "ARI",
-     "kickoff": "2026-12-27T18:00:00Z",
-     "decimal": 1.2840909090909092,
-     "p": 0.745637,
-     "p_model": 0.749449,
-     "p_market": 0.748419,
-     "price_source": "consensus moneyline",
-     "price_at": "2026-12-27T16:49:50Z",
-     "american": -352,
-     "reason": "NFL: chance 75%, model 75%, market 75%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "key": "NFL:2026_16_LAC_MIA",
-     "event": "LAC @ MIA",
-     "pick": "LAC",
-     "opponent": "MIA",
-     "kickoff": "2026-12-27T18:00:00Z",
-     "decimal": 1.4504504504504505,
-     "p": 0.655212,
-     "p_model": 0.567719,
-     "p_market": 0.662721,
-     "price_source": "consensus moneyline",
-     "price_at": "2026-12-27T16:49:50Z",
-     "american": -222,
-     "reason": "NFL: chance 66%, model 57%, market 66%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    },
-    {
-     "sport": "NFL",
-     "key": "NFL:2026_16_SF_KC",
-     "event": "SF @ KC",
-     "pick": "SF",
-     "opponent": "KC",
-     "kickoff": "2026-12-27T21:25:00Z",
-     "decimal": 1.6451612903225805,
-     "p": 0.602895,
-     "p_model": 0.609692,
-     "p_market": 0.587501,
-     "price_source": "consensus moneyline",
-     "price_at": "2026-12-27T16:49:50Z",
-     "american": -155,
-     "reason": "NFL: chance 60%, model 61%, market 59%",
-     "outcome": null,
-     "void_reason": null,
-     "dog": false
-    }
-   ],
-   "multiplier": 3.0641,
-   "p": 0.294545,
-   "p_market": 0.291396,
-   "sports": [
-    "NFL"
-   ],
-   "first_start": "2026-12-27T18:00:00Z",
-   "last_start": "2026-12-27T21:25:00Z",
-   "built_at": "2026-12-27T17:09:08Z",
-   "paid": null,
-   "profit": null,
-   "missing_reason": null,
-   "none_reason": null
-  },
-  {
    "day": "2026-12-28",
    "kind": "likeliest",
    "status": "none",
@@ -1096,7 +1021,8 @@
    "p": null,
    "p_market": null,
    "none_reason": "no_fit",
-   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer."
+   "missing_reason": "No combination of this day's priced picks (each at least a 50% chance) pays 3-5x with six legs or fewer. No likeliest ticket in the next 7 days yet.",
+   "next_day": null
   },
   {
    "day": "2026-12-29",
