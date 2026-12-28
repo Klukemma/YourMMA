@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T15:08:22Z",
+ "generated": "2026-12-28T19:18:12Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -589,7 +589,7 @@
       "price_at": "2026-12-27T14:42:53Z",
       "american": -120,
       "reason": "Soccer: chance 52%, market 50%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -649,7 +649,7 @@
    "underdog_v2": {
     "day": "2026-12-28",
     "kind": "underdog_v2",
-    "status": "locked",
+    "status": "lost",
     "legs": [
      {
       "sport": "Soccer",
@@ -666,7 +666,7 @@
       "price_at": "2026-12-27T14:42:53Z",
       "american": 172,
       "reason": "Soccer: chance 33%, market 33%",
-      "outcome": null,
+      "outcome": "lost",
       "void_reason": null,
       "dog": true,
       "bet": "1X2",
@@ -692,7 +692,7 @@
       "price_at": "2026-12-27T14:42:53Z",
       "american": -303,
       "reason": "Soccer: chance 72%, market 68%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -713,8 +713,8 @@
     "first_start": "2026-12-28T15:00:00Z",
     "last_start": "2026-12-28T15:00:00Z",
     "built_at": "2026-12-27T14:53:15Z",
-    "paid": null,
-    "profit": null,
+    "paid": 0.0,
+    "profit": -1.0,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -756,7 +756,7 @@
       "price_at": "2026-12-27T14:42:53Z",
       "american": -303,
       "reason": "Soccer: chance 72%, market 68%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -782,7 +782,7 @@
       "price_at": "2026-12-27T14:42:53Z",
       "american": -263,
       "reason": "Soccer: chance 67%, the market's (no-vig)",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "OU25",
@@ -1542,25 +1542,14 @@
    ]
   },
   "underdog_v2": {
-   "settled": 29,
+   "settled": 30,
    "won": 5,
-   "units": -9.82,
-   "roi": -0.3386,
-   "implied_roi": -0.1246,
+   "units": -10.82,
+   "roi": -0.3607,
+   "implied_roi": -0.1263,
    "estimated": 0,
-   "pending": 1,
+   "pending": 0,
    "last": [
-    {
-     "day": "2026-12-14",
-     "status": "lost",
-     "multiplier": 3.9762,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-16",
      "status": "lost",
@@ -1654,6 +1643,17 @@
      "day": "2026-12-27",
      "status": "lost",
      "multiplier": 4.3065,
+     "paid": 0.0,
+     "profit": -1.0,
+     "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2026-12-28",
+     "status": "lost",
+     "multiplier": 3.6176,
      "paid": 0.0,
      "profit": -1.0,
      "sports": [
@@ -7745,15 +7745,13 @@
    "why": null
   },
   {
-   "at": "2026-12-28T02:14:32Z",
+   "at": "2026-12-28T19:08:34Z",
    "limit_h": 30,
    "name": "Soccer: Fixtures and scores (ESPN)",
    "why": null
   }
  ],
  "next_starts": [
-  "2026-12-28T18:00:00Z",
-  "2026-12-28T18:45:00Z",
   "2026-12-28T20:45:00Z",
   "2026-12-29T01:15:00Z",
   "2026-12-29T18:00:00Z",
@@ -7811,6 +7809,7 @@
   "2027-01-06T17:00:00Z",
   "2027-01-06T19:30:00Z",
   "2027-01-06T19:45:00Z",
-  "2027-01-06T20:15:00Z"
+  "2027-01-06T20:15:00Z",
+  "2027-01-07T17:30:00Z"
  ]
 }
