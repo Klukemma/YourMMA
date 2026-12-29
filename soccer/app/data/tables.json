@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-29T21:03:22Z",
+ "generated": "2026-12-29T21:22:51Z",
  "leagues": [
   {
    "caveats": [
@@ -20,8 +20,8 @@
    "label": "Premier League",
    "model_through": "2026-12-27",
    "name": "Premier League",
-   "provisional": 0,
-   "results_through": "2026-12-27",
+   "provisional": 1,
+   "results_through": "2026-12-29",
    "rows": [
     {
      "club": {
@@ -86,9 +86,77 @@
      "points": 38,
      "position": 1,
      "provisional": 0,
-     "rating": 0.5983254446707278,
+     "rating": 0.5983254446707279,
      "team": "Arsenal",
      "won": 11
+    },
+    {
+     "club": {
+      "bg": "#0057B8",
+      "code": "BHA",
+      "fg": "#FFFFFF",
+      "name": "Brighton"
+     },
+     "drawn": 4,
+     "form": [
+      {
+       "date": "2026-12-29",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "E0",
+       "opponent": "Tottenham",
+       "provisional": true,
+       "result": "D"
+      },
+      {
+       "date": "2026-12-26",
+       "ga": 0,
+       "gf": 4,
+       "home": false,
+       "league": "E0",
+       "opponent": "Fulham",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-20",
+       "ga": 0,
+       "gf": 4,
+       "home": true,
+       "league": "E0",
+       "opponent": "Ipswich",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-13",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Everton",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 0,
+       "gf": 0,
+       "home": false,
+       "league": "E0",
+       "opponent": "Nott'm Forest",
+       "result": "D"
+      }
+     ],
+     "ga": 12,
+     "gd": 25,
+     "gf": 37,
+     "lost": 4,
+     "played": 18,
+     "points": 34,
+     "position": 2,
+     "provisional": 1,
+     "rating": 0.46869930316073205,
+     "team": "Brighton",
+     "won": 10
     },
     {
      "club": {
@@ -151,77 +219,10 @@
      "lost": 3,
      "played": 17,
      "points": 34,
-     "position": 2,
-     "provisional": 0,
-     "rating": 0.5807400524841855,
-     "team": "Man City",
-     "won": 10
-    },
-    {
-     "club": {
-      "bg": "#0057B8",
-      "code": "BHA",
-      "fg": "#FFFFFF",
-      "name": "Brighton"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-12-26",
-       "ga": 0,
-       "gf": 4,
-       "home": false,
-       "league": "E0",
-       "opponent": "Fulham",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-20",
-       "ga": 0,
-       "gf": 4,
-       "home": true,
-       "league": "E0",
-       "opponent": "Ipswich",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-13",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Everton",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "E0",
-       "opponent": "Nott'm Forest",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 0,
-       "gf": 0,
-       "home": false,
-       "league": "E0",
-       "opponent": "Bournemouth",
-       "result": "D"
-      }
-     ],
-     "ga": 11,
-     "gd": 25,
-     "gf": 36,
-     "lost": 4,
-     "played": 17,
-     "points": 33,
      "position": 3,
      "provisional": 0,
-     "rating": 0.46869930316073205,
-     "team": "Brighton",
+     "rating": 0.5807400524841857,
+     "team": "Man City",
      "won": 10
     },
     {
@@ -488,7 +489,7 @@
      "points": 26,
      "position": 7,
      "provisional": 0,
-     "rating": 0.009981741735972216,
+     "rating": 0.009981741735972438,
      "team": "Brentford",
      "won": 6
     },
@@ -622,7 +623,7 @@
      "points": 25,
      "position": 9,
      "provisional": 0,
-     "rating": -0.3461052311171757,
+     "rating": -0.34610523111717595,
      "team": "Hull",
      "won": 6
     },
@@ -700,8 +701,18 @@
       "fg": "#FFFFFF",
       "name": "Tottenham Hotspur"
      },
-     "drawn": 5,
+     "drawn": 6,
      "form": [
+      {
+       "date": "2026-12-29",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "E0",
+       "opponent": "Brighton",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-26",
        "ga": 0,
@@ -737,25 +748,16 @@
        "league": "E0",
        "opponent": "Arsenal",
        "result": "D"
-      },
-      {
-       "date": "2026-12-03",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "E0",
-       "opponent": "Fulham",
-       "result": "D"
       }
      ],
-     "ga": 17,
+     "ga": 18,
      "gd": 1,
-     "gf": 18,
+     "gf": 19,
      "lost": 6,
-     "played": 17,
-     "points": 23,
+     "played": 18,
+     "points": 24,
      "position": 11,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.032295493862527724,
      "team": "Tottenham",
      "won": 6
@@ -823,7 +825,7 @@
      "points": 23,
      "position": 12,
      "provisional": 0,
-     "rating": 0.15649968103891743,
+     "rating": 0.15649968103891765,
      "team": "Bournemouth",
      "won": 6
     },
@@ -1024,7 +1026,7 @@
      "points": 17,
      "position": 15,
      "provisional": 0,
-     "rating": -0.25033122318072065,
+     "rating": -0.2503312231807209,
      "team": "Sunderland",
      "won": 4
     },
@@ -1091,7 +1093,7 @@
      "points": 16,
      "position": 16,
      "provisional": 0,
-     "rating": -0.5467829469533629,
+     "rating": -0.5467829469533632,
      "team": "Coventry",
      "won": 5
     },
@@ -1158,7 +1160,7 @@
      "points": 14,
      "position": 17,
      "provisional": 0,
-     "rating": 0.1711443945236577,
+     "rating": 0.17114439452365793,
      "team": "Man United",
      "won": 3
     },
@@ -1510,7 +1512,7 @@
      "points": 43,
      "position": 2,
      "provisional": 0,
-     "rating": 0.9479189730776372,
+     "rating": 0.9479189730776374,
      "team": "Real Madrid",
      "won": 14
     },
@@ -2448,7 +2450,7 @@
      "points": 16,
      "position": 16,
      "provisional": 0,
-     "rating": -0.25875048736854867,
+     "rating": -0.25875048736854855,
      "team": "Getafe",
      "won": 4
     },
@@ -2716,7 +2718,7 @@
      "points": 5,
      "position": 20,
      "provisional": 0,
-     "rating": -0.7357853344293467,
+     "rating": -0.7357853344293469,
      "team": "Malaga",
      "won": 0
     }
@@ -2869,7 +2871,7 @@
      "points": 37,
      "position": 2,
      "provisional": 0,
-     "rating": 0.9154789992268888,
+     "rating": 0.9154789992268884,
      "team": "Inter",
      "won": 11
     },
@@ -3003,7 +3005,7 @@
      "points": 33,
      "position": 4,
      "provisional": 0,
-     "rating": 0.5820591048140449,
+     "rating": 0.5820591048140447,
      "team": "Roma",
      "won": 10
     },
@@ -3338,7 +3340,7 @@
      "points": 23,
      "position": 9,
      "provisional": 0,
-     "rating": 0.16817747281575146,
+     "rating": 0.16817747281575124,
      "team": "Atalanta",
      "won": 6
     },
@@ -3405,7 +3407,7 @@
      "points": 21,
      "position": 10,
      "provisional": 0,
-     "rating": 0.3981620711053909,
+     "rating": 0.39816207110539115,
      "team": "Napoli",
      "won": 5
     },
@@ -3539,7 +3541,7 @@
      "points": 19,
      "position": 12,
      "provisional": 0,
-     "rating": -0.18056256435844298,
+     "rating": -0.1805625643584432,
      "team": "Monza",
      "won": 6
     },
@@ -3606,7 +3608,7 @@
      "points": 17,
      "position": 13,
      "provisional": 0,
-     "rating": -0.3136966493227188,
+     "rating": -0.3136966493227187,
      "team": "Cagliari",
      "won": 5
     },
@@ -3673,7 +3675,7 @@
      "points": 17,
      "position": 14,
      "provisional": 0,
-     "rating": -0.3114139822638958,
+     "rating": -0.3114139822638957,
      "team": "Genoa",
      "won": 5
     },
@@ -3740,7 +3742,7 @@
      "points": 15,
      "position": 15,
      "provisional": 0,
-     "rating": -0.3130359956817397,
+     "rating": -0.3130359956817399,
      "team": "Sassuolo",
      "won": 4
     },
@@ -3807,7 +3809,7 @@
      "points": 13,
      "position": 16,
      "provisional": 0,
-     "rating": -0.3835705540912273,
+     "rating": -0.3835705540912272,
      "team": "Lecce",
      "won": 4
     },
@@ -3874,7 +3876,7 @@
      "points": 12,
      "position": 17,
      "provisional": 0,
-     "rating": -0.13630193953703507,
+     "rating": -0.1363019395370353,
      "team": "Fiorentina",
      "won": 3
     },
@@ -4008,7 +4010,7 @@
      "points": 11,
      "position": 19,
      "provisional": 0,
-     "rating": -0.3769315350008199,
+     "rating": -0.3769315350008201,
      "team": "Venezia",
      "won": 3
     },
@@ -4161,7 +4163,7 @@
      "points": 31,
      "position": 1,
      "provisional": 0,
-     "rating": 0.591596887351598,
+     "rating": 0.5915968873515975,
      "team": "Leverkusen",
      "won": 10
     },
@@ -4228,7 +4230,7 @@
      "points": 30,
      "position": 2,
      "provisional": 0,
-     "rating": 0.15414369556138152,
+     "rating": 0.1541436955613813,
      "team": "Freiburg",
      "won": 9
     },
@@ -4295,7 +4297,7 @@
      "points": 30,
      "position": 3,
      "provisional": 0,
-     "rating": 0.37513632395460994,
+     "rating": 0.3751363239546097,
      "team": "Dortmund",
      "won": 9
     },
@@ -4429,7 +4431,7 @@
      "points": 25,
      "position": 5,
      "provisional": 0,
-     "rating": 0.5092188589733186,
+     "rating": 0.5092188589733184,
      "team": "RB Leipzig",
      "won": 8
     },
@@ -4563,7 +4565,7 @@
      "points": 20,
      "position": 7,
      "provisional": 0,
-     "rating": -0.20497499192841406,
+     "rating": -0.20497499192841429,
      "team": "Elversberg",
      "won": 6
     },
@@ -4630,7 +4632,7 @@
      "points": 20,
      "position": 8,
      "provisional": 0,
-     "rating": -0.026621696818201146,
+     "rating": -0.026621696818201368,
      "team": "Ein Frankfurt",
      "won": 5
     },
@@ -4697,7 +4699,7 @@
      "points": 19,
      "position": 9,
      "provisional": 0,
-     "rating": 0.17021257932883982,
+     "rating": 0.17021257932883938,
      "team": "Hoffenheim",
      "won": 6
     },
@@ -4898,7 +4900,7 @@
      "points": 17,
      "position": 12,
      "provisional": 0,
-     "rating": -0.07735007968793828,
+     "rating": -0.0773500796879385,
      "team": "Mainz",
      "won": 5
     },
@@ -4965,7 +4967,7 @@
      "points": 17,
      "position": 13,
      "provisional": 0,
-     "rating": 0.13724417751864904,
+     "rating": 0.1372441775186488,
      "team": "Stuttgart",
      "won": 5
     },
@@ -5652,7 +5654,7 @@
      "points": 23,
      "position": 5,
      "provisional": 0,
-     "rating": 0.12066348360610157,
+     "rating": 0.1206634836061018,
      "team": "Monaco",
      "won": 6
     },
@@ -6322,7 +6324,7 @@
      "points": 13,
      "position": 15,
      "provisional": 0,
-     "rating": -0.01511868790640225,
+     "rating": -0.015118687906402473,
      "team": "Strasbourg",
      "won": 4
     },
@@ -6810,7 +6812,7 @@
      "points": 42,
      "position": 4,
      "provisional": 0,
-     "rating": -0.06707391820695285,
+     "rating": -0.06707391820695241,
      "team": "Stoke",
      "won": 13
     },
@@ -6944,7 +6946,7 @@
      "points": 39,
      "position": 6,
      "provisional": 0,
-     "rating": 0.24659971609956344,
+     "rating": 0.24659971609956322,
      "team": "Southampton",
      "won": 11
     },
@@ -7011,7 +7013,7 @@
      "points": 36,
      "position": 7,
      "provisional": 0,
-     "rating": 0.11070518017309161,
+     "rating": 0.11070518017309139,
      "team": "Swansea",
      "won": 10
     },
@@ -7145,7 +7147,7 @@
      "points": 35,
      "position": 9,
      "provisional": 0,
-     "rating": 0.1274131648749901,
+     "rating": 0.12741316487499033,
      "team": "Sheffield United",
      "won": 9
     },
@@ -7213,7 +7215,7 @@
      "points": 35,
      "position": 10,
      "provisional": 1,
-     "rating": -0.02575692501330651,
+     "rating": -0.025756925013306287,
      "team": "Wrexham",
      "won": 9
     },
@@ -7280,7 +7282,7 @@
      "points": 33,
      "position": 11,
      "provisional": 0,
-     "rating": 0.2639843494649965,
+     "rating": 0.26398434946499627,
      "team": "Norwich",
      "won": 9
     },
@@ -7616,7 +7618,7 @@
      "points": 28,
      "position": 16,
      "provisional": 0,
-     "rating": -0.03632900185059018,
+     "rating": -0.0363290018505904,
      "team": "Cardiff",
      "won": 7
     },
@@ -7750,7 +7752,7 @@
      "points": 27,
      "position": 18,
      "provisional": 0,
-     "rating": 0.008591734075370727,
+     "rating": 0.008591734075370505,
      "team": "Millwall",
      "won": 7
     },
@@ -7884,7 +7886,7 @@
      "points": 21,
      "position": 20,
      "provisional": 0,
-     "rating": -0.24592956118377196,
+     "rating": -0.24592956118377218,
      "team": "Watford",
      "won": 5
     },
@@ -8018,7 +8020,7 @@
      "points": 20,
      "position": 22,
      "provisional": 0,
-     "rating": -0.1790333594147242,
+     "rating": -0.17903335941472442,
      "team": "Bristol City",
      "won": 5
     },
@@ -8240,7 +8242,7 @@
      "points": 46,
      "position": 1,
      "provisional": 0,
-     "rating": 0.4689730518216221,
+     "rating": 0.4689730518216222,
      "team": "Castellon",
      "won": 14
     },
@@ -8843,7 +8845,7 @@
      "points": 28,
      "position": 10,
      "provisional": 0,
-     "rating": 0.018712240778005373,
+     "rating": 0.018712240778005595,
      "team": "Sp Gijon",
      "won": 8
     },
@@ -8977,7 +8979,7 @@
      "points": 26,
      "position": 12,
      "provisional": 0,
-     "rating": 0.0446628393316415,
+     "rating": 0.044662839331641724,
      "team": "Oviedo",
      "won": 7
     },
@@ -9111,7 +9113,7 @@
      "points": 24,
      "position": 14,
      "provisional": 0,
-     "rating": -0.10073338217897365,
+     "rating": -0.10073338217897387,
      "team": "Tenerife",
      "won": 5
     },
@@ -9580,7 +9582,7 @@
      "points": 15,
      "position": 21,
      "provisional": 0,
-     "rating": -0.2655729364714724,
+     "rating": -0.2655729364714726,
      "team": "Cadiz",
      "won": 3
     },
@@ -9869,7 +9871,7 @@
      "points": 36,
      "position": 3,
      "provisional": 0,
-     "rating": 0.20419597329786754,
+     "rating": 0.20419597329786776,
      "team": "Mantova",
      "won": 10
     },
@@ -10070,7 +10072,7 @@
      "points": 28,
      "position": 6,
      "provisional": 0,
-     "rating": -0.06570898548734094,
+     "rating": -0.06570898548734116,
      "team": "Ascoli",
      "won": 6
     },
@@ -10338,7 +10340,7 @@
      "points": 25,
      "position": 10,
      "provisional": 0,
-     "rating": -0.09133973905914483,
+     "rating": -0.09133973905914461,
      "team": "Cesena",
      "won": 6
     },
@@ -10405,7 +10407,7 @@
      "points": 24,
      "position": 11,
      "provisional": 0,
-     "rating": 0.17333455547626597,
+     "rating": 0.1733345554762662,
      "team": "Pisa",
      "won": 6
     },
@@ -10606,7 +10608,7 @@
      "points": 23,
      "position": 14,
      "provisional": 0,
-     "rating": -0.13583413913410958,
+     "rating": -0.13583413913410936,
      "team": "Juve Stabia",
      "won": 6
     },
@@ -10673,7 +10675,7 @@
      "points": 23,
      "position": 15,
      "provisional": 0,
-     "rating": -0.2513396241805963,
+     "rating": -0.2513396241805961,
      "team": "Arezzo",
      "won": 6
     },
@@ -10740,7 +10742,7 @@
      "points": 21,
      "position": 16,
      "provisional": 0,
-     "rating": -0.0010564665196890477,
+     "rating": -0.0010564665196892697,
      "team": "Catanzaro",
      "won": 5
     },
@@ -10807,7 +10809,7 @@
      "points": 20,
      "position": 17,
      "provisional": 0,
-     "rating": -0.3811455321657867,
+     "rating": -0.38114553216578684,
      "team": "Padova",
      "won": 5
     },
@@ -10874,7 +10876,7 @@
      "points": 17,
      "position": 18,
      "provisional": 0,
-     "rating": -0.21847377602590723,
+     "rating": -0.21847377602590712,
      "team": "Virtus Entella",
      "won": 4
     },
@@ -11008,7 +11010,7 @@
      "points": 13,
      "position": 20,
      "provisional": 0,
-     "rating": -0.4515273017944814,
+     "rating": -0.4515273017944812,
      "team": "Vicenza",
      "won": 2
     }
@@ -11162,7 +11164,7 @@
      "points": 33,
      "position": 2,
      "provisional": 0,
-     "rating": 0.3305873040417924,
+     "rating": 0.33058730404179215,
      "team": "Magdeburg",
      "won": 10
     },
@@ -11296,7 +11298,7 @@
      "points": 26,
      "position": 4,
      "provisional": 0,
-     "rating": 0.19521965890926873,
+     "rating": 0.19521965890926896,
      "team": "Nurnberg",
      "won": 7
     },
@@ -11497,7 +11499,7 @@
      "points": 22,
      "position": 7,
      "provisional": 0,
-     "rating": -0.08576644683461443,
+     "rating": -0.08576644683461465,
      "team": "Dresden",
      "won": 6
     },
@@ -12389,7 +12391,7 @@
      "points": 30,
      "position": 2,
      "provisional": 0,
-     "rating": 0.06002428191467479,
+     "rating": 0.06002428191467457,
      "team": "Nancy",
      "won": 9
     },
@@ -12523,7 +12525,7 @@
      "points": 26,
      "position": 4,
      "provisional": 0,
-     "rating": 0.14872182086299635,
+     "rating": 0.14872182086299657,
      "team": "Montpellier",
      "won": 7
     },
@@ -12590,7 +12592,7 @@
      "points": 24,
      "position": 5,
      "provisional": 0,
-     "rating": 0.058288957052752055,
+     "rating": 0.05828895705275228,
      "team": "Dunkerque",
      "won": 7
     },
@@ -12657,7 +12659,7 @@
      "points": 23,
      "position": 6,
      "provisional": 0,
-     "rating": 0.05809907231475786,
+     "rating": 0.05809907231475808,
      "team": "Metz",
      "won": 6
     },
@@ -12724,7 +12726,7 @@
      "points": 23,
      "position": 7,
      "provisional": 0,
-     "rating": 0.008449281386225582,
+     "rating": 0.008449281386225804,
      "team": "Red Star",
      "won": 7
     },
@@ -12925,7 +12927,7 @@
      "points": 21,
      "position": 10,
      "provisional": 0,
-     "rating": 0.044062269775117846,
+     "rating": 0.044062269775117624,
      "team": "Annecy",
      "won": 6
     },
@@ -12992,7 +12994,7 @@
      "points": 19,
      "position": 11,
      "provisional": 0,
-     "rating": -0.08670027371943578,
+     "rating": -0.086700273719436,
      "team": "Boulogne",
      "won": 4
     },
@@ -13260,7 +13262,7 @@
      "points": 13,
      "position": 15,
      "provisional": 0,
-     "rating": -0.2335172780788256,
+     "rating": -0.23351727807882583,
      "team": "Sochaux",
      "won": 2
     },
@@ -13461,7 +13463,7 @@
      "points": 11,
      "position": 18,
      "provisional": 0,
-     "rating": -0.3737202019519368,
+     "rating": -0.37372020195193667,
      "team": "Grenoble",
      "won": 3
     }
@@ -13545,7 +13547,7 @@
      "points": 42,
      "position": 1,
      "provisional": 0,
-     "rating": 0.45715378990702304,
+     "rating": 0.4571537899070228,
      "team": "Stockport",
      "won": 13
     },
@@ -13612,7 +13614,7 @@
      "points": 42,
      "position": 2,
      "provisional": 0,
-     "rating": 0.4018688603522269,
+     "rating": 0.4018688603522267,
      "team": "Huddersfield",
      "won": 12
     },
@@ -13746,7 +13748,7 @@
      "points": 35,
      "position": 4,
      "provisional": 0,
-     "rating": 0.2961221542061008,
+     "rating": 0.2961221542061012,
      "team": "Luton",
      "won": 10
     },
@@ -13880,7 +13882,7 @@
      "points": 34,
      "position": 6,
      "provisional": 0,
-     "rating": 0.06129903410062232,
+     "rating": 0.06129903410062243,
      "team": "Bradford",
      "won": 9
     },
@@ -14081,7 +14083,7 @@
      "points": 30,
      "position": 9,
      "provisional": 0,
-     "rating": -0.07451141003788608,
+     "rating": -0.07451141003788586,
      "team": "Cambridge",
      "won": 8
     },
@@ -14282,7 +14284,7 @@
      "points": 28,
      "position": 12,
      "provisional": 0,
-     "rating": 0.00036804897238207346,
+     "rating": 0.0003680489723822955,
      "team": "Notts County",
      "won": 7
     },
@@ -14416,7 +14418,7 @@
      "points": 26,
      "position": 14,
      "provisional": 0,
-     "rating": -0.1876546259695071,
+     "rating": -0.18765462596950688,
      "team": "Doncaster",
      "won": 7
     },
@@ -14550,7 +14552,7 @@
      "points": 24,
      "position": 16,
      "provisional": 0,
-     "rating": 0.04773024108957902,
+     "rating": 0.047730241089578795,
      "team": "Wycombe",
      "won": 5
     },
@@ -14617,7 +14619,7 @@
      "points": 23,
      "position": 17,
      "provisional": 0,
-     "rating": -0.22957825174588697,
+     "rating": -0.22957825174588709,
      "team": "Wigan",
      "won": 6
     },
@@ -14751,7 +14753,7 @@
      "points": 22,
      "position": 19,
      "provisional": 0,
-     "rating": -0.023645355126682643,
+     "rating": -0.023645355126682865,
      "team": "Mansfield",
      "won": 5
     },
@@ -14818,7 +14820,7 @@
      "points": 20,
      "position": 20,
      "provisional": 0,
-     "rating": -0.524864448526213,
+     "rating": -0.5248644485262131,
      "team": "AFC Wimbledon",
      "won": 5
     },
@@ -14885,7 +14887,7 @@
      "points": 19,
      "position": 21,
      "provisional": 0,
-     "rating": -0.29554131115713167,
+     "rating": -0.29554131115713145,
      "team": "Peterboro",
      "won": 4
     },
@@ -15019,7 +15021,7 @@
      "points": 15,
      "position": 23,
      "provisional": 0,
-     "rating": -0.12541022420871406,
+     "rating": -0.12541022420871384,
      "team": "Barnsley",
      "won": 3
     },
@@ -15086,7 +15088,7 @@
      "points": 15,
      "position": 24,
      "provisional": 0,
-     "rating": -0.78923951141785,
+     "rating": -0.7892395114178501,
      "team": "Bromley",
      "won": 3
     }
@@ -15172,7 +15174,7 @@
      "points": 40,
      "position": 1,
      "provisional": 0,
-     "rating": 0.3855257105886132,
+     "rating": 0.38552571058861296,
      "team": "Barnet",
      "won": 11
     },
@@ -15239,7 +15241,7 @@
      "points": 38,
      "position": 2,
      "provisional": 0,
-     "rating": 0.1758415792900021,
+     "rating": 0.17584157929000188,
      "team": "Salford",
      "won": 11
     },
@@ -15306,7 +15308,7 @@
      "points": 37,
      "position": 3,
      "provisional": 0,
-     "rating": 0.3795187681903389,
+     "rating": 0.3795187681903387,
      "team": "Chesterfield",
      "won": 11
     },
@@ -15373,7 +15375,7 @@
      "points": 35,
      "position": 4,
      "provisional": 0,
-     "rating": 0.009370735304870204,
+     "rating": 0.009370735304870426,
      "team": "Tranmere",
      "won": 9
     },
@@ -15440,7 +15442,7 @@
      "points": 33,
      "position": 5,
      "provisional": 0,
-     "rating": 0.17525675549555841,
+     "rating": 0.17525675549555864,
      "team": "Walsall",
      "won": 8
     },
@@ -15507,7 +15509,7 @@
      "points": 32,
      "position": 6,
      "provisional": 0,
-     "rating": 0.3894355953761859,
+     "rating": 0.38943559537618566,
      "team": "Grimsby",
      "won": 8
     },
@@ -15842,7 +15844,7 @@
      "points": 29,
      "position": 11,
      "provisional": 0,
-     "rating": -0.12295834223424773,
+     "rating": -0.12295834223424751,
      "team": "Crewe",
      "won": 6
     },
@@ -15976,7 +15978,7 @@
      "points": 28,
      "position": 13,
      "provisional": 0,
-     "rating": 0.049873249621128046,
+     "rating": 0.049873249621127935,
      "team": "Exeter",
      "won": 7
     },
@@ -16177,7 +16179,7 @@
      "points": 27,
      "position": 16,
      "provisional": 0,
-     "rating": -0.2372228610424021,
+     "rating": -0.2372228610424023,
      "team": "Rochdale",
      "won": 8
     },
@@ -16244,7 +16246,7 @@
      "points": 24,
      "position": 17,
      "provisional": 0,
-     "rating": 0.053357151705387906,
+     "rating": 0.053357151705387684,
      "team": "Oldham",
      "won": 6
     },
@@ -16378,7 +16380,7 @@
      "points": 23,
      "position": 19,
      "provisional": 0,
-     "rating": -0.21768890025055487,
+     "rating": -0.2176889002505551,
      "team": "Swindon",
      "won": 6
     },
@@ -16866,7 +16868,7 @@
      "points": 48,
      "position": 2,
      "provisional": 0,
-     "rating": 0.6511526353930868,
+     "rating": 0.6511526353930865,
      "team": "Southend",
      "won": 14
     },
@@ -16933,7 +16935,7 @@
      "points": 44,
      "position": 3,
      "provisional": 0,
-     "rating": 0.6475740156422904,
+     "rating": 0.6475740156422902,
      "team": "Carlisle",
      "won": 13
     },
@@ -17000,7 +17002,7 @@
      "points": 42,
      "position": 4,
      "provisional": 0,
-     "rating": -0.04114696377481297,
+     "rating": -0.041146963774813194,
      "team": "Yeovil",
      "won": 12
     },
@@ -17201,7 +17203,7 @@
      "points": 40,
      "position": 7,
      "provisional": 0,
-     "rating": 0.43979185115493014,
+     "rating": 0.43979185115493036,
      "team": "Harrogate",
      "won": 12
     },
@@ -17268,7 +17270,7 @@
      "points": 40,
      "position": 8,
      "provisional": 0,
-     "rating": -0.039206601196114965,
+     "rating": -0.03920660119611519,
      "team": "Altrincham",
      "won": 12
     },
@@ -17469,7 +17471,7 @@
      "points": 36,
      "position": 11,
      "provisional": 0,
-     "rating": 0.1786327611181706,
+     "rating": 0.1786327611181704,
      "team": "Woking",
      "won": 11
     },
@@ -17872,7 +17874,7 @@
      "points": 29,
      "position": 17,
      "provisional": 0,
-     "rating": -0.3165376382491003,
+     "rating": -0.31653763824910053,
      "team": "Sutton",
      "won": 8
     },
@@ -18141,7 +18143,7 @@
      "points": 22,
      "position": 21,
      "provisional": 0,
-     "rating": -0.2718235319413216,
+     "rating": -0.27182353194132136,
      "team": "Tamworth",
      "won": 6
     },
@@ -18275,7 +18277,7 @@
      "points": 18,
      "position": 23,
      "provisional": 0,
-     "rating": -0.20903619014357622,
+     "rating": -0.209036190143576,
      "team": "Boston Utd",
      "won": 5
     },
@@ -18342,7 +18344,7 @@
      "points": 11,
      "position": 24,
      "provisional": 0,
-     "rating": -0.6328017780040197,
+     "rating": -0.63280177800402,
      "team": "Gateshead",
      "won": 3
     }
@@ -18428,7 +18430,7 @@
      "points": 48,
      "position": 1,
      "provisional": 0,
-     "rating": 0.9195659393831797,
+     "rating": 0.9195659393831795,
      "team": "Rangers",
      "won": 15
     },
@@ -18495,7 +18497,7 @@
      "points": 44,
      "position": 2,
      "provisional": 0,
-     "rating": 0.9651721725302529,
+     "rating": 0.9651721725302527,
      "team": "Celtic",
      "won": 14
     },
@@ -18696,7 +18698,7 @@
      "points": 27,
      "position": 5,
      "provisional": 0,
-     "rating": -0.12289935102883343,
+     "rating": -0.1228993510288332,
      "team": "Falkirk",
      "won": 7
     },
@@ -18897,7 +18899,7 @@
      "points": 21,
      "position": 8,
      "provisional": 0,
-     "rating": -0.19817919719349475,
+     "rating": -0.19817919719349453,
      "team": "St Johnstone",
      "won": 5
     },
@@ -18964,7 +18966,7 @@
      "points": 21,
      "position": 9,
      "provisional": 0,
-     "rating": -0.3155982203207388,
+     "rating": -0.3155982203207386,
      "team": "Aberdeen",
      "won": 6
     },
@@ -19031,7 +19033,7 @@
      "points": 21,
      "position": 10,
      "provisional": 0,
-     "rating": -0.2944294788022075,
+     "rating": -0.29442947880220727,
      "team": "St Mirren",
      "won": 6
     },
@@ -19098,7 +19100,7 @@
      "points": 18,
      "position": 11,
      "provisional": 0,
-     "rating": -0.0033364074766777385,
+     "rating": -0.0033364074766775165,
      "team": "Hibernian",
      "won": 5
     },
@@ -19588,7 +19590,7 @@
      "points": 26,
      "position": 6,
      "provisional": 0,
-     "rating": 0.03596987094884563,
+     "rating": 0.035969870948845406,
      "team": "Raith Rvs",
      "won": 7
     },
@@ -19722,7 +19724,7 @@
      "points": 23,
      "position": 8,
      "provisional": 0,
-     "rating": -0.2562560565185019,
+     "rating": -0.2562560565185017,
      "team": "Arbroath",
      "won": 7
     },
@@ -19789,7 +19791,7 @@
      "points": 16,
      "position": 9,
      "provisional": 0,
-     "rating": -0.4299926718408059,
+     "rating": -0.4299926718408058,
      "team": "Morton",
      "won": 5
     },
@@ -20077,7 +20079,7 @@
      "points": 37,
      "position": 3,
      "provisional": 0,
-     "rating": 0.46929517733422244,
+     "rating": 0.4692951773342229,
      "team": "East Kilbride",
      "won": 11
     },
@@ -20144,7 +20146,7 @@
      "points": 29,
      "position": 4,
      "provisional": 0,
-     "rating": 0.15315753881454186,
+     "rating": 0.15315753881454208,
      "team": "Airdrie Utd",
      "won": 8
     },
@@ -20211,7 +20213,7 @@
      "points": 23,
      "position": 5,
      "provisional": 0,
-     "rating": -0.19139933990824431,
+     "rating": -0.1913993399082441,
      "team": "Peterhead",
      "won": 7
     },
@@ -20278,7 +20280,7 @@
      "points": 23,
      "position": 6,
      "provisional": 0,
-     "rating": -0.45994102128042713,
+     "rating": -0.45994102128042735,
      "team": "Montrose",
      "won": 6
     },
@@ -20479,7 +20481,7 @@
      "points": 15,
      "position": 9,
      "provisional": 0,
-     "rating": -0.6070978322757021,
+     "rating": -0.6070978322757026,
      "team": "Queen of Sth",
      "won": 4
     },
@@ -20546,7 +20548,7 @@
      "points": 13,
      "position": 10,
      "provisional": 0,
-     "rating": -0.23093457937402317,
+     "rating": -0.23093457937402295,
      "team": "Alloa",
      "won": 3
     }
@@ -20633,7 +20635,7 @@
      "points": 41,
      "position": 1,
      "provisional": 0,
-     "rating": 0.5045833530904298,
+     "rating": 0.5045833530904296,
      "team": "Clyde",
      "won": 12
     },
@@ -20700,7 +20702,7 @@
      "points": 39,
      "position": 2,
      "provisional": 0,
-     "rating": 0.3163162730555189,
+     "rating": 0.3163162730555191,
      "team": "Stranraer",
      "won": 12
     },
@@ -20767,7 +20769,7 @@
      "points": 28,
      "position": 3,
      "provisional": 0,
-     "rating": 0.25958829660443317,
+     "rating": 0.2595882966044334,
      "team": "Spartans",
      "won": 8
     },
@@ -20968,7 +20970,7 @@
      "points": 26,
      "position": 6,
      "provisional": 0,
-     "rating": -0.10769799016394987,
+     "rating": -0.1076979901639501,
      "team": "Edinburgh City",
      "won": 7
     },
@@ -21035,7 +21037,7 @@
      "points": 21,
      "position": 7,
      "provisional": 0,
-     "rating": -0.33499292210281495,
+     "rating": -0.33499292210281517,
      "team": "Dumbarton",
      "won": 6
     },
@@ -21389,7 +21391,7 @@
      "points": 36,
      "position": 2,
      "provisional": 0,
-     "rating": 0.6484899791729895,
+     "rating": 0.6484899791729897,
      "team": "Ajax",
      "won": 10
     },
@@ -21523,7 +21525,7 @@
      "points": 33,
      "position": 4,
      "provisional": 0,
-     "rating": 0.7164199054891973,
+     "rating": 0.7164199054891969,
      "team": "Twente",
      "won": 10
     },
@@ -21590,7 +21592,7 @@
      "points": 30,
      "position": 5,
      "provisional": 0,
-     "rating": 0.47393383573130987,
+     "rating": 0.4739338357313101,
      "team": "AZ Alkmaar",
      "won": 9
     },
@@ -21724,7 +21726,7 @@
      "points": 24,
      "position": 7,
      "provisional": 0,
-     "rating": -0.3319852405666692,
+     "rating": -0.33198524056666945,
      "team": "For Sittard",
      "won": 6
     },
@@ -21858,7 +21860,7 @@
      "points": 23,
      "position": 9,
      "provisional": 0,
-     "rating": 0.13884915640495565,
+     "rating": 0.13884915640495543,
      "team": "Groningen",
      "won": 6
     },
@@ -22260,7 +22262,7 @@
      "points": 16,
      "position": 15,
      "provisional": 0,
-     "rating": -0.3815970826899351,
+     "rating": -0.38159708268993486,
      "team": "Sparta Rotterdam",
      "won": 4
     },
@@ -22394,7 +22396,7 @@
      "points": 10,
      "position": 17,
      "provisional": 0,
-     "rating": -0.4445799317393446,
+     "rating": -0.4445799317393444,
      "team": "Den Haag",
      "won": 2
     },
@@ -22883,7 +22885,7 @@
      "points": 22,
      "position": 6,
      "provisional": 0,
-     "rating": 0.1924579703958098,
+     "rating": 0.19245797039580959,
      "team": "Genk",
      "won": 6
     },
@@ -22950,7 +22952,7 @@
      "points": 21,
      "position": 7,
      "provisional": 0,
-     "rating": -0.24707991568429932,
+     "rating": -0.24707991568429954,
      "team": "Lommel SK",
      "won": 5
     },
@@ -23017,7 +23019,7 @@
      "points": 21,
      "position": 8,
      "provisional": 0,
-     "rating": -0.24390284931606931,
+     "rating": -0.24390284931606954,
      "team": "Standard",
      "won": 6
     },
@@ -23352,7 +23354,7 @@
      "points": 18,
      "position": 13,
      "provisional": 0,
-     "rating": -0.14231082113834415,
+     "rating": -0.14231082113834437,
      "team": "Westerlo",
      "won": 5
     },
@@ -23486,7 +23488,7 @@
      "points": 16,
      "position": 15,
      "provisional": 0,
-     "rating": -0.20890803144982684,
+     "rating": -0.20890803144982706,
      "team": "Antwerp",
      "won": 4
     },
@@ -23907,7 +23909,7 @@
      "points": 33,
      "position": 3,
      "provisional": 0,
-     "rating": 0.9484612651655723,
+     "rating": 0.9484612651655722,
      "team": "Sp Lisbon",
      "won": 10
     },
@@ -24175,7 +24177,7 @@
      "points": 24,
      "position": 7,
      "provisional": 0,
-     "rating": -0.10233401451254354,
+     "rating": -0.10233401451254331,
      "team": "Arouca",
      "won": 6
     },
@@ -24444,7 +24446,7 @@
      "points": 17,
      "position": 11,
      "provisional": 0,
-     "rating": -0.27212486533160574,
+     "rating": -0.2721248653316055,
      "team": "Nacional",
      "won": 5
     },
@@ -24914,7 +24916,7 @@
      "points": 6,
      "position": 18,
      "provisional": 0,
-     "rating": -0.24049270058549665,
+     "rating": -0.24049270058549643,
      "team": "Estoril",
      "won": 1
     }
@@ -25002,7 +25004,7 @@
      "points": 39,
      "position": 1,
      "provisional": 0,
-     "rating": 0.8028434456568561,
+     "rating": 0.802843445656856,
      "team": "Galatasaray",
      "won": 12
     },
@@ -25136,7 +25138,7 @@
      "points": 34,
      "position": 3,
      "provisional": 0,
-     "rating": 0.3746953847558321,
+     "rating": 0.37469538475583186,
      "team": "Trabzonspor",
      "won": 11
     },
@@ -25806,7 +25808,7 @@
      "points": 16,
      "position": 13,
      "provisional": 0,
-     "rating": -0.22670370394885686,
+     "rating": -0.22670370394885708,
      "team": "Corum",
      "won": 5
     },
@@ -26007,7 +26009,7 @@
      "points": 14,
      "position": 16,
      "provisional": 0,
-     "rating": -0.20765154003430708,
+     "rating": -0.20765154003430686,
      "team": "Samsunspor",
      "won": 4
     },
@@ -26228,7 +26230,7 @@
      "points": 42,
      "position": 1,
      "provisional": 0,
-     "rating": 0.7607178600831987,
+     "rating": 0.760717860083199,
      "team": "Panathinaikos",
      "won": 14
     },
@@ -26362,7 +26364,7 @@
      "points": 34,
      "position": 3,
      "provisional": 0,
-     "rating": 0.8736284577096889,
+     "rating": 0.873628457709689,
      "team": "AEK",
      "won": 10
     },
@@ -26429,7 +26431,7 @@
      "points": 28,
      "position": 4,
      "provisional": 0,
-     "rating": 0.5545643632809975,
+     "rating": 0.5545643632809977,
      "team": "PAOK",
      "won": 9
     },
@@ -26496,7 +26498,7 @@
      "points": 27,
      "position": 5,
      "provisional": 0,
-     "rating": -0.22886096930498567,
+     "rating": -0.22886096930498545,
      "team": "OFI Crete",
      "won": 8
     },
@@ -26697,7 +26699,7 @@
      "points": 19,
      "position": 8,
      "provisional": 0,
-     "rating": -0.2388756526732576,
+     "rating": -0.23887565267325783,
      "team": "Kalamata",
      "won": 5
     },
@@ -26831,7 +26833,7 @@
      "points": 13,
      "position": 10,
      "provisional": 0,
-     "rating": -0.31449057138007463,
+     "rating": -0.31449057138007486,
      "team": "Iraklis",
      "won": 3
     },
@@ -26965,7 +26967,7 @@
      "points": 9,
      "position": 12,
      "provisional": 0,
-     "rating": -0.3558343078585242,
+     "rating": -0.3558343078585241,
      "team": "Asteras Tripolis",
      "won": 1
     },
@@ -27390,7 +27392,7 @@
      "points": 57,
      "position": 4,
      "provisional": 0,
-     "rating": 0.062098668271931334,
+     "rating": 0.06209866827193122,
      "team": "Ind. Rivadavia",
      "won": 16
     },
@@ -27457,7 +27459,7 @@
      "points": 57,
      "position": 5,
      "provisional": 0,
-     "rating": 0.041554415899773156,
+     "rating": 0.041554415899773045,
      "team": "Gimnasia L.P.",
      "won": 17
     },
@@ -27725,7 +27727,7 @@
      "points": 49,
      "position": 9,
      "provisional": 0,
-     "rating": 0.08437813638476677,
+     "rating": 0.08437813638476666,
      "team": "Belgrano",
      "won": 13
     },
@@ -27859,7 +27861,7 @@
      "points": 47,
      "position": 11,
      "provisional": 0,
-     "rating": 0.1321598029079264,
+     "rating": 0.13215980290792628,
      "team": "Lanus",
      "won": 12
     },
@@ -27993,7 +27995,7 @@
      "points": 47,
      "position": 13,
      "provisional": 0,
-     "rating": -0.011247385070801919,
+     "rating": -0.011247385070801807,
      "team": "Defensa y Justicia",
      "won": 12
     },
@@ -28127,7 +28129,7 @@
      "points": 44,
      "position": 15,
      "provisional": 0,
-     "rating": 0.05268421783842292,
+     "rating": 0.05268421783842303,
      "team": "Huracan",
      "won": 11
     },
@@ -28328,7 +28330,7 @@
      "points": 41,
      "position": 18,
      "provisional": 0,
-     "rating": -0.0618757624007632,
+     "rating": -0.06187576240076309,
      "team": "San Lorenzo",
      "won": 10
     },
@@ -28730,7 +28732,7 @@
      "points": 36,
      "position": 24,
      "provisional": 0,
-     "rating": -0.11861647277840537,
+     "rating": -0.11861647277840548,
      "team": "Platense",
      "won": 8
     },
@@ -28864,7 +28866,7 @@
      "points": 32,
      "position": 26,
      "provisional": 0,
-     "rating": -0.1747055664668291,
+     "rating": -0.17470556646682922,
      "team": "Atl. Tucuman",
      "won": 7
     },
@@ -28998,7 +29000,7 @@
      "points": 23,
      "position": 28,
      "provisional": 0,
-     "rating": -0.1427794496272462,
+     "rating": -0.1427794496272463,
      "team": "Dep. Riestra",
      "won": 3
     },
@@ -29065,7 +29067,7 @@
      "points": 19,
      "position": 29,
      "provisional": 0,
-     "rating": -0.44767205029908597,
+     "rating": -0.4476720502990862,
      "team": "Aldosivi",
      "won": 3
     },
@@ -29221,7 +29223,7 @@
      "points": 42,
      "position": 1,
      "provisional": 0,
-     "rating": 0.9112343669141433,
+     "rating": 0.9112343669141435,
      "team": "SK Rapid",
      "won": 14
     },
@@ -29288,7 +29290,7 @@
      "points": 35,
      "position": 2,
      "provisional": 0,
-     "rating": 0.9919814071757752,
+     "rating": 0.9919814071757754,
      "team": "Salzburg",
      "won": 10
     },
@@ -29355,7 +29357,7 @@
      "points": 35,
      "position": 3,
      "provisional": 0,
-     "rating": 0.8829717702740045,
+     "rating": 0.8829717702740048,
      "team": "LASK",
      "won": 11
     },
@@ -29556,7 +29558,7 @@
      "points": 23,
      "position": 6,
      "provisional": 0,
-     "rating": -0.15057398622931184,
+     "rating": -0.15057398622931162,
      "team": "Ried",
      "won": 6
     },
@@ -29891,7 +29893,7 @@
      "points": 13,
      "position": 11,
      "provisional": 0,
-     "rating": -0.7270074761230148,
+     "rating": -0.7270074761230145,
      "team": "Grazer AK",
      "won": 3
     },
@@ -30047,7 +30049,7 @@
      "points": 82,
      "position": 1,
      "provisional": 0,
-     "rating": 0.8520061064365949,
+     "rating": 0.8520061064365948,
      "team": "Flamengo RJ",
      "won": 24
     },
@@ -30181,7 +30183,7 @@
      "points": 72,
      "position": 3,
      "provisional": 0,
-     "rating": 0.3650149449138038,
+     "rating": 0.36501494491380393,
      "team": "Cruzeiro",
      "won": 22
     },
@@ -30315,7 +30317,7 @@
      "points": 60,
      "position": 5,
      "provisional": 0,
-     "rating": 0.08377757255312535,
+     "rating": 0.08377757255312512,
      "team": "Bahia",
      "won": 16
     },
@@ -30382,7 +30384,7 @@
      "points": 58,
      "position": 6,
      "provisional": 0,
-     "rating": 0.030530308466422573,
+     "rating": 0.03053030846642235,
      "team": "Athletico-PR",
      "won": 16
     },
@@ -30449,7 +30451,7 @@
      "points": 56,
      "position": 7,
      "provisional": 0,
-     "rating": 0.13839746880838155,
+     "rating": 0.13839746880838133,
      "team": "Santos",
      "won": 15
     },
@@ -30516,7 +30518,7 @@
      "points": 53,
      "position": 8,
      "provisional": 0,
-     "rating": 0.045220033541304216,
+     "rating": 0.04522003354130433,
      "team": "Bragantino",
      "won": 15
     },
@@ -30583,7 +30585,7 @@
      "points": 53,
      "position": 9,
      "provisional": 0,
-     "rating": 0.061557638223513234,
+     "rating": 0.061557638223513456,
      "team": "Vasco",
      "won": 15
     },
@@ -30650,7 +30652,7 @@
      "points": 52,
      "position": 10,
      "provisional": 0,
-     "rating": 0.007952466879389553,
+     "rating": 0.007952466879389442,
      "team": "Atletico-MG",
      "won": 14
     },
@@ -30784,7 +30786,7 @@
      "points": 47,
      "position": 12,
      "provisional": 0,
-     "rating": 0.08823488943152435,
+     "rating": 0.08823488943152424,
      "team": "Corinthians",
      "won": 12
     },
@@ -30851,7 +30853,7 @@
      "points": 47,
      "position": 13,
      "provisional": 0,
-     "rating": -0.19836996227858006,
+     "rating": -0.19836996227857995,
      "team": "Coritiba",
      "won": 12
     },
@@ -31052,7 +31054,7 @@
      "points": 44,
      "position": 16,
      "provisional": 0,
-     "rating": -0.31568354012158406,
+     "rating": -0.3156835401215843,
      "team": "Vitoria",
      "won": 12
     },
@@ -31119,7 +31121,7 @@
      "points": 43,
      "position": 17,
      "provisional": 0,
-     "rating": -0.20541402278518284,
+     "rating": -0.20541402278518306,
      "team": "Botafogo RJ",
      "won": 11
     },
@@ -31186,7 +31188,7 @@
      "points": 41,
      "position": 18,
      "provisional": 0,
-     "rating": -0.14231241715368703,
+     "rating": -0.14231241715368737,
      "team": "Internacional",
      "won": 10
     },
@@ -31253,7 +31255,7 @@
      "points": 32,
      "position": 19,
      "provisional": 0,
-     "rating": -0.4769519596680215,
+     "rating": -0.4769519596680214,
      "team": "Remo",
      "won": 7
     },
@@ -31408,7 +31410,7 @@
      "points": 39,
      "position": 1,
      "provisional": 0,
-     "rating": 0.7840245160474777,
+     "rating": 0.7840245160474775,
      "team": "Midtjylland",
      "won": 11
     },
@@ -31542,7 +31544,7 @@
      "points": 33,
      "position": 3,
      "provisional": 0,
-     "rating": 0.31684417280639576,
+     "rating": 0.31684417280639554,
      "team": "Viborg",
      "won": 10
     },
@@ -31743,7 +31745,7 @@
      "points": 24,
      "position": 6,
      "provisional": 0,
-     "rating": -0.07458045538344238,
+     "rating": -0.0745804553834426,
      "team": "Odense",
      "won": 6
     },
@@ -31877,7 +31879,7 @@
      "points": 20,
      "position": 8,
      "provisional": 0,
-     "rating": -0.06449009055084809,
+     "rating": -0.06449009055084787,
      "team": "Horsens",
      "won": 5
     },
@@ -31944,7 +31946,7 @@
      "points": 16,
      "position": 9,
      "provisional": 0,
-     "rating": -0.439801650745808,
+     "rating": -0.4398016507458078,
      "team": "Randers FC",
      "won": 4
     },
@@ -32011,7 +32013,7 @@
      "points": 15,
      "position": 10,
      "provisional": 0,
-     "rating": -0.5965524301878287,
+     "rating": -0.5965524301878284,
      "team": "Silkeborg",
      "won": 3
     },
@@ -32300,7 +32302,7 @@
      "points": 38,
      "position": 2,
      "provisional": 0,
-     "rating": 0.8024479052516027,
+     "rating": 0.8024479052516025,
      "team": "Sanfrecce Hiroshima",
      "won": 11
     },
@@ -32367,7 +32369,7 @@
      "points": 38,
      "position": 3,
      "provisional": 0,
-     "rating": 0.34768247574616384,
+     "rating": 0.3476824757461636,
      "team": "Kashiwa Reysol",
      "won": 12
     },
@@ -32635,7 +32637,7 @@
      "points": 31,
      "position": 7,
      "provisional": 0,
-     "rating": 0.24488865786388891,
+     "rating": 0.2448886578638887,
      "team": "Yokohama F. Marinos",
      "won": 7
     },
@@ -32769,7 +32771,7 @@
      "points": 26,
      "position": 9,
      "provisional": 0,
-     "rating": -0.21809188702628846,
+     "rating": -0.21809188702628834,
      "team": "Okayama",
      "won": 7
     },
@@ -33506,7 +33508,7 @@
      "points": 9,
      "position": 20,
      "provisional": 0,
-     "rating": -0.36471418015223434,
+     "rating": -0.36471418015223445,
      "team": "Avispa Fukuoka",
      "won": 2
     }
@@ -33595,7 +33597,7 @@
      "points": 33,
      "position": 1,
      "provisional": 0,
-     "rating": 0.4963205869659646,
+     "rating": 0.4963205869659648,
      "team": "Guadalajara Chivas",
      "won": 9
     },
@@ -33796,7 +33798,7 @@
      "points": 28,
      "position": 4,
      "provisional": 0,
-     "rating": -0.22216428333489646,
+     "rating": -0.22216428333489668,
      "team": "Atlas",
      "won": 8
     },
@@ -34064,7 +34066,7 @@
      "points": 25,
      "position": 8,
      "provisional": 0,
-     "rating": 0.36960302586632654,
+     "rating": 0.36960302586632676,
      "team": "Pachuca",
      "won": 7
     },
@@ -34198,7 +34200,7 @@
      "points": 25,
      "position": 10,
      "provisional": 0,
-     "rating": -0.2139794909281354,
+     "rating": -0.21397949092813562,
      "team": "Santos Laguna",
      "won": 8
     },
@@ -34332,7 +34334,7 @@
      "points": 21,
      "position": 12,
      "provisional": 0,
-     "rating": -0.3031902244136645,
+     "rating": -0.3031902244136646,
      "team": "Queretaro",
      "won": 6
     },
@@ -34399,7 +34401,7 @@
      "points": 20,
      "position": 13,
      "provisional": 0,
-     "rating": -0.4029251425307666,
+     "rating": -0.4029251425307667,
      "team": "Puebla",
      "won": 5
     },
@@ -34466,7 +34468,7 @@
      "points": 20,
      "position": 14,
      "provisional": 0,
-     "rating": -0.18462279150721295,
+     "rating": -0.18462279150721272,
      "team": "Atl. San Luis",
      "won": 5
     },
@@ -34734,7 +34736,7 @@
      "points": 12,
      "position": 18,
      "provisional": 0,
-     "rating": -0.6017163000515482,
+     "rating": -0.6017163000515484,
      "team": "Juarez",
      "won": 3
     }
@@ -34823,7 +34825,7 @@
      "points": 74,
      "position": 1,
      "provisional": 0,
-     "rating": 1.410697976328438,
+     "rating": 1.4106979763284382,
      "team": "Bodo/Glimt",
      "won": 24
     },
@@ -34957,7 +34959,7 @@
      "points": 54,
      "position": 3,
      "provisional": 0,
-     "rating": 0.7801431981720588,
+     "rating": 0.780143198172059,
      "team": "Rosenborg",
      "won": 16
     },
@@ -35091,7 +35093,7 @@
      "points": 50,
      "position": 5,
      "provisional": 0,
-     "rating": 0.40484557852151926,
+     "rating": 0.4048455785215195,
      "team": "Tromso",
      "won": 14
     },
@@ -35158,7 +35160,7 @@
      "points": 45,
      "position": 6,
      "provisional": 0,
-     "rating": 0.5795736505207232,
+     "rating": 0.5795736505207236,
      "team": "Molde",
      "won": 13
     },
@@ -35292,7 +35294,7 @@
      "points": 35,
      "position": 8,
      "provisional": 0,
-     "rating": -0.1776362165550729,
+     "rating": -0.17763621655507267,
      "team": "Fredrikstad",
      "won": 9
     },
@@ -35359,7 +35361,7 @@
      "points": 34,
      "position": 9,
      "provisional": 0,
-     "rating": 0.07699482647694889,
+     "rating": 0.07699482647694911,
      "team": "Sandefjord",
      "won": 8
     },
@@ -35493,7 +35495,7 @@
      "points": 34,
      "position": 11,
      "provisional": 0,
-     "rating": -0.43941056513633026,
+     "rating": -0.43941056513633003,
      "team": "KFUM Oslo",
      "won": 9
     },
@@ -35560,7 +35562,7 @@
      "points": 33,
      "position": 12,
      "provisional": 0,
-     "rating": -0.23287048334123872,
+     "rating": -0.2328704833412385,
      "team": "Valerenga",
      "won": 9
     },
@@ -35627,7 +35629,7 @@
      "points": 33,
      "position": 13,
      "provisional": 0,
-     "rating": -0.3719992352675505,
+     "rating": -0.3719992352675503,
      "team": "Kristiansund",
      "won": 9
     },
@@ -35694,7 +35696,7 @@
      "points": 32,
      "position": 14,
      "provisional": 0,
-     "rating": -0.33601019213851835,
+     "rating": -0.3360101921385181,
      "team": "HamKam",
      "won": 8
     },
@@ -35761,7 +35763,7 @@
      "points": 28,
      "position": 15,
      "provisional": 0,
-     "rating": -0.2661989325328469,
+     "rating": -0.26619893253284665,
      "team": "Aalesund",
      "won": 6
     },
@@ -35918,7 +35920,7 @@
      "points": 40,
      "position": 1,
      "provisional": 0,
-     "rating": 0.7962602600926667,
+     "rating": 0.7962602600926665,
      "team": "Lech Poznan",
      "won": 12
     },
@@ -35985,7 +35987,7 @@
      "points": 38,
      "position": 2,
      "provisional": 0,
-     "rating": 0.36408654432775933,
+     "rating": 0.36408654432775955,
      "team": "Gornik Zabrze",
      "won": 11
     },
@@ -36052,7 +36054,7 @@
      "points": 32,
      "position": 3,
      "provisional": 0,
-     "rating": 0.3494847482689877,
+     "rating": 0.34948474826898757,
      "team": "Legia",
      "won": 8
     },
@@ -36253,7 +36255,7 @@
      "points": 29,
      "position": 6,
      "provisional": 0,
-     "rating": 0.005531839497651347,
+     "rating": 0.005531839497651125,
      "team": "Zaglebie",
      "won": 8
     },
@@ -36588,7 +36590,7 @@
      "points": 21,
      "position": 11,
      "provisional": 0,
-     "rating": 0.27689084214693893,
+     "rating": 0.2768908421469387,
      "team": "Rakow",
      "won": 7
     },
@@ -36655,7 +36657,7 @@
      "points": 21,
      "position": 12,
      "provisional": 0,
-     "rating": -0.22244792743973307,
+     "rating": -0.22244792743973285,
      "team": "Motor Lublin",
      "won": 5
     },
@@ -36990,7 +36992,7 @@
      "points": 14,
      "position": 17,
      "provisional": 0,
-     "rating": -0.4113093304125317,
+     "rating": -0.4113093304125315,
      "team": "Wieczysta Krakow",
      "won": 4
     },
@@ -37057,7 +37059,7 @@
      "points": 14,
      "position": 18,
      "provisional": 0,
-     "rating": -0.3629507541522261,
+     "rating": -0.362950754152226,
      "team": "Slask Wroclaw",
      "won": 3
     }
@@ -37279,7 +37281,7 @@
      "points": 39,
      "position": 3,
      "provisional": 0,
-     "rating": 0.4931106574133435,
+     "rating": 0.4931106574133437,
      "team": "Dinamo Bucuresti",
      "won": 12
     },
@@ -37346,7 +37348,7 @@
      "points": 38,
      "position": 4,
      "provisional": 0,
-     "rating": 0.5298727506316674,
+     "rating": 0.5298727506316675,
      "team": "U. Cluj",
      "won": 12
     },
@@ -37413,7 +37415,7 @@
      "points": 35,
      "position": 5,
      "provisional": 0,
-     "rating": 0.11311093285101559,
+     "rating": 0.11311093285101581,
      "team": "Corvinul",
      "won": 10
     },
@@ -37480,7 +37482,7 @@
      "points": 33,
      "position": 6,
      "provisional": 0,
-     "rating": -0.040169388148263985,
+     "rating": -0.04016938814826376,
      "team": "Petrolul",
      "won": 10
     },
@@ -38083,7 +38085,7 @@
      "points": 10,
      "position": 15,
      "provisional": 0,
-     "rating": -0.6308006538667537,
+     "rating": -0.6308006538667535,
      "team": "FC Voluntari",
      "won": 2
     },
@@ -38150,7 +38152,7 @@
      "points": 10,
      "position": 16,
      "provisional": 0,
-     "rating": -0.6976143742234278,
+     "rating": -0.6976143742234276,
      "team": "Csikszereda M. Ciuc",
      "won": 2
     }
@@ -38238,7 +38240,7 @@
      "points": 64,
      "position": 1,
      "provisional": 0,
-     "rating": 0.4119616424202288,
+     "rating": 0.41196164242022904,
      "team": "Sirius",
      "won": 20
     },
@@ -38372,7 +38374,7 @@
      "points": 55,
      "position": 3,
      "provisional": 0,
-     "rating": 0.6449274260866835,
+     "rating": 0.6449274260866836,
      "team": "Djurgarden",
      "won": 17
     },
@@ -39176,7 +39178,7 @@
      "points": 26,
      "position": 15,
      "provisional": 0,
-     "rating": -0.57161396151369,
+     "rating": -0.5716139615136899,
      "team": "Halmstad",
      "won": 7
     },
@@ -39668,7 +39670,7 @@
      "points": 21,
      "position": 6,
      "provisional": 0,
-     "rating": 0.08655891077363176,
+     "rating": 0.08655891077363198,
      "team": "Luzern",
      "won": 5
     },
@@ -39735,7 +39737,7 @@
      "points": 19,
      "position": 7,
      "provisional": 0,
-     "rating": 0.03688746208529148,
+     "rating": 0.036887462085291256,
      "team": "Servette",
      "won": 5
     },
@@ -40159,7 +40161,7 @@
      "points": 77,
      "position": 1,
      "provisional": 0,
-     "rating": 0.6058078909256912,
+     "rating": 0.6058078909256914,
      "team": "Nashville SC",
      "won": 23
     },
@@ -40226,7 +40228,7 @@
      "points": 64,
      "position": 2,
      "provisional": 0,
-     "rating": 0.8611369375587498,
+     "rating": 0.8611369375587496,
      "team": "Vancouver Whitecaps",
      "won": 19
     },
@@ -40293,7 +40295,7 @@
      "points": 60,
      "position": 3,
      "provisional": 0,
-     "rating": 0.3697783592463746,
+     "rating": 0.36977835924637414,
      "team": "Inter Miami",
      "won": 16
     },
@@ -40427,7 +40429,7 @@
      "points": 58,
      "position": 5,
      "provisional": 0,
-     "rating": 0.1552215348749295,
+     "rating": 0.15522153487492973,
      "team": "New England Revolution",
      "won": 18
     },
@@ -40561,7 +40563,7 @@
      "points": 54,
      "position": 7,
      "provisional": 0,
-     "rating": 0.35152076473837757,
+     "rating": 0.3515207647383778,
      "team": "Charlotte",
      "won": 15
     },
@@ -40628,7 +40630,7 @@
      "points": 54,
      "position": 8,
      "provisional": 0,
-     "rating": 0.19621768794360062,
+     "rating": 0.19621768794360084,
      "team": "St. Louis City",
      "won": 15
     },
@@ -40762,7 +40764,7 @@
      "points": 51,
      "position": 10,
      "provisional": 0,
-     "rating": -0.09446086721759372,
+     "rating": -0.0944608672175935,
      "team": "Houston Dynamo",
      "won": 14
     },
@@ -40829,7 +40831,7 @@
      "points": 50,
      "position": 11,
      "provisional": 0,
-     "rating": 0.36133621917688385,
+     "rating": 0.36133621917688363,
      "team": "Philadelphia Union",
      "won": 14
     },
@@ -40896,7 +40898,7 @@
      "points": 47,
      "position": 12,
      "provisional": 0,
-     "rating": 0.3060749335613919,
+     "rating": 0.3060749335613917,
      "team": "Los Angeles FC",
      "won": 12
     },
@@ -41030,7 +41032,7 @@
      "points": 46,
      "position": 14,
      "provisional": 0,
-     "rating": -0.02145074915215761,
+     "rating": -0.021450749152157833,
      "team": "Portland Timbers",
      "won": 13
     },
@@ -41097,7 +41099,7 @@
      "points": 46,
      "position": 15,
      "provisional": 0,
-     "rating": 0.013536539926940261,
+     "rating": 0.013536539926940483,
      "team": "Seattle Sounders",
      "won": 12
     },
@@ -41365,7 +41367,7 @@
      "points": 44,
      "position": 19,
      "provisional": 0,
-     "rating": 0.0896435580590138,
+     "rating": 0.08964355805901358,
      "team": "Minnesota United",
      "won": 11
     },
@@ -41633,7 +41635,7 @@
      "points": 42,
      "position": 23,
      "provisional": 0,
-     "rating": -0.19630947571244395,
+     "rating": -0.19630947571244373,
      "team": "New York Red Bulls",
      "won": 12
     },
@@ -41700,7 +41702,7 @@
      "points": 39,
      "position": 24,
      "provisional": 0,
-     "rating": -0.3580502198818474,
+     "rating": -0.3580502198818476,
      "team": "Toronto FC",
      "won": 9
     },
@@ -41767,7 +41769,7 @@
      "points": 38,
      "position": 25,
      "provisional": 0,
-     "rating": -0.06474335441280665,
+     "rating": -0.06474335441280687,
      "team": "San Diego FC",
      "won": 9
     },
@@ -41834,7 +41836,7 @@
      "points": 34,
      "position": 26,
      "provisional": 0,
-     "rating": -0.48626323967301976,
+     "rating": -0.48626323967302,
      "team": "Austin FC",
      "won": 8
     },
@@ -41901,7 +41903,7 @@
      "points": 33,
      "position": 27,
      "provisional": 0,
-     "rating": -0.4315017660779803,
+     "rating": -0.4315017660779801,
      "team": "Atlanta Utd",
      "won": 9
     },
@@ -41968,7 +41970,7 @@
      "points": 33,
      "position": 28,
      "provisional": 0,
-     "rating": -0.6223752593020545,
+     "rating": -0.6223752593020547,
      "team": "DC United",
      "won": 7
     },
@@ -42035,7 +42037,7 @@
      "points": 26,
      "position": 29,
      "provisional": 0,
-     "rating": -0.6960721651724888,
+     "rating": -0.6960721651724887,
      "team": "CF Montreal",
      "won": 6
     },
