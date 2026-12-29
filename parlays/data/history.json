@@ -36385,7 +36385,7 @@
    "day": "2026-12-29",
    "kind": "likeliest_v2",
    "built_at": "2026-12-29T16:45:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0636,
    "p": 0.292923,
    "p_market": 0.265818,
@@ -36489,7 +36489,7 @@
    "day": "2026-12-29",
    "kind": "underdog_v2",
    "built_at": "2026-12-29T16:45:37Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 4.8575,
    "p": 0.182582,
    "p_market": 0.178941,
@@ -37113,6 +37113,169 @@
    "bets": [
     "1X2",
     "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-29",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-29T19:13:43Z",
+   "status": "pending",
+   "multiplier": 3.0072,
+   "p": 0.316143,
+   "p_market": 0.291562,
+   "first_start": "2026-12-29T19:30:00Z",
+   "last_start": "2026-12-29T20:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261229-hull-leeds",
+     "event": "Hull City v Leeds United",
+     "pick": "Leeds United",
+     "opponent": "E0",
+     "kickoff": "2026-12-29T19:30:00Z",
+     "decimal": 1.79,
+     "p": 0.5491262820395176,
+     "p_model": null,
+     "p_market": 0.5268166598131939,
+     "names": {
+      "match_id": "E0-20261229-hull-leeds",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:P1-20261229-benfica-splisbon",
+     "event": "Benfica v Sp Lisbon",
+     "pick": "Benfica",
+     "opponent": "P1",
+     "kickoff": "2026-12-29T20:45:00Z",
+     "decimal": 1.68,
+     "p": 0.5757192973862755,
+     "p_model": null,
+     "p_market": 0.5534412235461498,
+     "names": {
+      "match_id": "P1-20261229-benfica-splisbon",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-29",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-29T19:13:43Z",
+   "status": "pending",
+   "multiplier": 4.8575,
+   "p": 0.182582,
+   "p_market": 0.178941,
+   "first_start": "2026-12-29T19:45:00Z",
+   "last_start": "2026-12-29T19:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-stockport-huddersfield",
+     "event": "Stockport v Huddersfield Town",
+     "pick": "Huddersfield Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 3.35,
+     "p": 0.2691788762693084,
+     "p_model": null,
+     "p_market": 0.27787213751738865,
+     "names": {
+      "match_id": "E2-20261229-stockport-huddersfield",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "E2-20261229-stockport-huddersfield",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-afcwimbledon-luton",
+     "event": "AFC Wimbledon v Luton Town",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 1.45,
+     "p": 0.6782916352493974,
+     "p_model": null,
+     "p_market": 0.6439706001130766,
+     "names": {
+      "match_id": "E2-20261229-afcwimbledon-luton",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E2-20261229-stockport-huddersfield",
+    "pick": "Huddersfield Town",
+    "lot_key": "E2-20261229-stockport-huddersfield",
+    "rank": 0,
+    "candidates": 27,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
    ],
    "estimated": false,
    "paid": null,
