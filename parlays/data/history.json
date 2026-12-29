@@ -35961,7 +35961,7 @@
    "day": "2026-12-29",
    "kind": "mixed",
    "built_at": "2026-12-27T14:53:15Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.8653,
    "p": 0.204683,
    "p_market": 0.204683,
@@ -36313,6 +36313,810 @@
    "estimated": false,
    "paid": 0.0,
    "profit": -1.0
+  },
+  {
+   "day": "2026-12-29",
+   "kind": "underdog",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 4.9926,
+   "p": 0.180738,
+   "p_market": 0.177702,
+   "first_start": "2026-12-29T19:30:00Z",
+   "last_start": "2026-12-29T20:15:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261229-tottenham-brighton",
+     "event": "Tottenham Hotspur v Brighton",
+     "pick": "Tottenham Hotspur",
+     "opponent": "E0",
+     "kickoff": "2026-12-29T19:30:00Z",
+     "decimal": 3.14,
+     "p": 0.2907807083801125,
+     "p_model": null,
+     "p_market": 0.3004001753977064,
+     "names": {
+      "match_id": "E0-20261229-tottenham-brighton",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261229-everton-mancity",
+     "event": "Everton v Manchester City",
+     "pick": "Manchester City",
+     "opponent": "E0",
+     "kickoff": "2026-12-29T20:15:00Z",
+     "decimal": 1.59,
+     "p": 0.6215599442458318,
+     "p_model": null,
+     "p_market": 0.5915492957746479,
+     "names": {
+      "match_id": "E0-20261229-everton-mancity",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E0-20261229-tottenham-brighton",
+    "pick": "Tottenham Hotspur",
+    "lot_key": "E0-20261229-tottenham-brighton",
+    "rank": 0,
+    "candidates": 1,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-29",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 3.0636,
+   "p": 0.292923,
+   "p_market": 0.265818,
+   "first_start": "2026-12-29T19:45:00Z",
+   "last_start": "2026-12-29T20:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E1-20261229-middlesbrough-bolton",
+     "event": "Middlesbrough v Bolton",
+     "pick": "Middlesbrough",
+     "opponent": "E1",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 1.39,
+     "p": 0.6744055196191495,
+     "p_model": null,
+     "p_market": 0.6744055196191495,
+     "names": {
+      "match_id": "E1-20261229-middlesbrough-bolton",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-afcwimbledon-luton",
+     "event": "AFC Wimbledon v Luton Town",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 1.45,
+     "p": 0.6782916352493974,
+     "p_model": null,
+     "p_market": 0.6439706001130766,
+     "names": {
+      "match_id": "E2-20261229-afcwimbledon-luton",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-reading-peterboro",
+     "event": "Reading v Peterboro",
+     "pick": "Reading",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T20:00:00Z",
+     "decimal": 1.52,
+     "p": 0.640348504082535,
+     "p_model": null,
+     "p_market": 0.6120653363644019,
+     "names": {
+      "match_id": "E2-20261229-reading-peterboro",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-29",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 4.8575,
+   "p": 0.182582,
+   "p_market": 0.178941,
+   "first_start": "2026-12-29T19:45:00Z",
+   "last_start": "2026-12-29T19:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-stockport-huddersfield",
+     "event": "Stockport v Huddersfield Town",
+     "pick": "Huddersfield Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 3.35,
+     "p": 0.2691788762693084,
+     "p_model": null,
+     "p_market": 0.27787213751738865,
+     "names": {
+      "match_id": "E2-20261229-stockport-huddersfield",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "E2-20261229-stockport-huddersfield",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-afcwimbledon-luton",
+     "event": "AFC Wimbledon v Luton Town",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 1.45,
+     "p": 0.6782916352493974,
+     "p_model": null,
+     "p_market": 0.6439706001130766,
+     "names": {
+      "match_id": "E2-20261229-afcwimbledon-luton",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E2-20261229-stockport-huddersfield",
+    "pick": "Huddersfield Town",
+    "lot_key": "E2-20261229-stockport-huddersfield",
+    "rank": 0,
+    "candidates": 29,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-29",
+   "kind": "mixed",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 3.0663,
+   "p": 0.296715,
+   "p_market": 0.268101,
+   "first_start": "2026-12-29T19:45:00Z",
+   "last_start": "2026-12-29T20:15:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E2-20261229-afcwimbledon-luton",
+     "event": "AFC Wimbledon v Luton Town",
+     "pick": "Luton Town",
+     "opponent": "E2",
+     "kickoff": "2026-12-29T19:45:00Z",
+     "decimal": 1.45,
+     "p": 0.6782916352493974,
+     "p_model": null,
+     "p_market": 0.6439706001130766,
+     "names": {
+      "match_id": "E2-20261229-afcwimbledon-luton",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E1-20261229-birmingham-cardiff",
+     "event": "Birmingham v Cardiff City",
+     "pick": "Over 2.5 goals",
+     "opponent": "E1",
+     "kickoff": "2026-12-29T20:00:00Z",
+     "decimal": 1.33,
+     "p": 0.7037861915367484,
+     "p_model": null,
+     "p_market": 0.7037861915367484,
+     "names": {
+      "match_id": "E1-20261229-birmingham-cardiff",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261229-everton-mancity",
+     "event": "Everton v Manchester City",
+     "pick": "Manchester City",
+     "opponent": "E0",
+     "kickoff": "2026-12-29T20:15:00Z",
+     "decimal": 1.59,
+     "p": 0.6215599442458318,
+     "p_model": null,
+     "p_market": 0.5915492957746479,
+     "names": {
+      "match_id": "E0-20261229-everton-mancity",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-30",
+   "kind": "likeliest",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 3.6684,
+   "p": 0.260811,
+   "p_market": 0.225747,
+   "first_start": "2026-12-30T19:30:00Z",
+   "last_start": "2026-12-30T20:15:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-fulham-arsenal",
+     "event": "Fulham v Arsenal",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.47,
+     "p": 0.6702360810748839,
+     "p_model": null,
+     "p_market": 0.637043750057797,
+     "names": {
+      "match_id": "E0-20261230-fulham-arsenal",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-manunited-sunderland",
+     "event": "Manchester United v Sunderland",
+     "pick": "Manchester United",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.55,
+     "p": 0.6335501094399959,
+     "p_model": null,
+     "p_market": 0.6058827094295675,
+     "names": {
+      "match_id": "E0-20261230-manunited-sunderland",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-ipswich-chelsea",
+     "event": "Ipswich Town v Chelsea",
+     "pick": "Chelsea",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T20:15:00Z",
+     "decimal": 1.61,
+     "p": 0.6142105765534817,
+     "p_model": null,
+     "p_market": 0.5848759598512759,
+     "names": {
+      "match_id": "E0-20261230-ipswich-chelsea",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-30",
+   "kind": "underdog",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 4.9686,
+   "p": 0.180245,
+   "p_market": 0.176891,
+   "first_start": "2026-12-30T19:30:00Z",
+   "last_start": "2026-12-30T19:30:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-newcastle-nottmforest",
+     "event": "Newcastle United v Nottingham Forest",
+     "pick": "Nottingham Forest",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 3.38,
+     "p": 0.2689274746688237,
+     "p_model": null,
+     "p_market": 0.2776750675517256,
+     "names": {
+      "match_id": "E0-20261230-newcastle-nottmforest",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-fulham-arsenal",
+     "event": "Fulham v Arsenal",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.47,
+     "p": 0.6702360810748839,
+     "p_model": null,
+     "p_market": 0.637043750057797,
+     "names": {
+      "match_id": "E0-20261230-fulham-arsenal",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E0-20261230-newcastle-nottmforest",
+    "pick": "Nottingham Forest",
+    "lot_key": "E0-20261230-newcastle-nottmforest",
+    "rank": 0,
+    "candidates": 3,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-30",
+   "kind": "likeliest_v2",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 3.0651,
+   "p": 0.293297,
+   "p_market": 0.268317,
+   "first_start": "2026-12-30T19:30:00Z",
+   "last_start": "2026-12-30T19:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-coventry-brentford",
+     "event": "Coventry City v Brentford",
+     "pick": "Brentford",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.75,
+     "p": 0.5611337124084222,
+     "p_model": null,
+     "p_market": 0.5367819876323072,
+     "names": {
+      "match_id": "E0-20261230-coventry-brentford",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-manunited-sunderland",
+     "event": "Manchester United v Sunderland",
+     "pick": "Manchester United",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.55,
+     "p": 0.6335501094399959,
+     "p_model": null,
+     "p_market": 0.6058827094295675,
+     "names": {
+      "match_id": "E0-20261230-manunited-sunderland",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SC0-20261230-rangers-dundee",
+     "event": "Rangers v Dundee",
+     "pick": "Rangers",
+     "opponent": "SC0",
+     "kickoff": "2026-12-30T19:45:00Z",
+     "decimal": 1.13,
+     "p": 0.8250132287818053,
+     "p_model": null,
+     "p_market": 0.8250132287818053,
+     "names": {
+      "match_id": "SC0-20261230-rangers-dundee",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-30",
+   "kind": "underdog_v2",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 3.8955,
+   "p": 0.234606,
+   "p_market": 0.222883,
+   "first_start": "2026-12-30T19:30:00Z",
+   "last_start": "2026-12-30T20:15:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:P1-20261230-estoril-alverca",
+     "event": "Estoril v Alverca",
+     "pick": "Alverca",
+     "opponent": "P1",
+     "kickoff": "2026-12-30T20:15:00Z",
+     "decimal": 2.65,
+     "p": 0.3500349557850969,
+     "p_model": null,
+     "p_market": 0.34987143278674704,
+     "names": {
+      "match_id": "P1-20261230-estoril-alverca",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "P1-20261230-estoril-alverca",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-fulham-arsenal",
+     "event": "Fulham v Arsenal",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.47,
+     "p": 0.6702360810748839,
+     "p_model": null,
+     "p_market": 0.637043750057797,
+     "names": {
+      "match_id": "E0-20261230-fulham-arsenal",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:P1-20261230-estoril-alverca",
+    "pick": "Alverca",
+    "lot_key": "P1-20261230-estoril-alverca",
+    "rank": 0,
+    "candidates": 6,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2026-12-30",
+   "kind": "mixed",
+   "built_at": "2026-12-29T16:45:37Z",
+   "status": "pending",
+   "multiplier": 3.0532,
+   "p": 0.295895,
+   "p_market": 0.268959,
+   "first_start": "2026-12-30T19:30:00Z",
+   "last_start": "2026-12-30T19:45:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-fulham-arsenal",
+     "event": "Fulham v Arsenal",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.47,
+     "p": 0.6702360810748839,
+     "p_model": null,
+     "p_market": 0.637043750057797,
+     "names": {
+      "match_id": "E0-20261230-fulham-arsenal",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20261230-manunited-sunderland",
+     "event": "Manchester United v Sunderland",
+     "pick": "Manchester United",
+     "opponent": "E0",
+     "kickoff": "2026-12-30T19:30:00Z",
+     "decimal": 1.55,
+     "p": 0.6335501094399959,
+     "p_model": null,
+     "p_market": 0.6058827094295675,
+     "names": {
+      "match_id": "E0-20261230-manunited-sunderland",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:SC0-20261230-dundeeunited-celtic",
+     "event": "Dundee United v Celtic",
+     "pick": "Over 2.5 goals",
+     "opponent": "SC0",
+     "kickoff": "2026-12-30T19:45:00Z",
+     "decimal": 1.34,
+     "p": 0.6968325791855203,
+     "p_model": null,
+     "p_market": 0.6968325791855203,
+     "names": {
+      "match_id": "SC0-20261230-dundeeunited-celtic",
+      "over": true,
+      "line": 2.5
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-29T16:36:17Z",
+     "bet": "OU25",
+     "bet_detail": "Over 2.5 goals",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2",
+    "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
   }
  ]
 }
