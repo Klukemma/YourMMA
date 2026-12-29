@@ -1,31 +1,31 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1634,
+   "checked": 1637,
    "flagged": 3,
    "hits": {
-    "checked": 855,
+    "checked": 856,
     "flagged": 2,
-    "share": 0.0023391812865497076
+    "share": 0.002336448598130841
    },
    "misses": {
-    "checked": 779,
+    "checked": 781,
     "flagged": 1,
-    "share": 0.0012836970474967907
+    "share": 0.0012804097311139564
    },
    "not_checked": 0,
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1634,
+   "checked": 1637,
    "flagged": 0,
    "hits": {
-    "checked": 855,
+    "checked": 856,
     "flagged": 0,
     "share": 0.0
    },
    "misses": {
-    "checked": 779,
+    "checked": 781,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,23 +33,35 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1634,
-   "flagged": 0,
+   "checked": 1637,
+   "flagged": 3,
    "hits": {
-    "checked": 855,
-    "flagged": 0,
-    "share": 0.0
+    "checked": 856,
+    "flagged": 1,
+    "share": 0.0011682242990654205
    },
    "misses": {
-    "checked": 779,
-    "flagged": 0,
-    "share": 0.0
+    "checked": 781,
+    "flagged": 2,
+    "share": 0.002560819462227913
    },
    "not_checked": 0,
    "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
   }
  },
  "flagged_picks": [
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-29T21:02:40Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[E1-20261229-wrexham-blackburn].final"
+    }
+   ],
+   "id": "E1-20261229-wrexham-blackburn",
+   "missed": true
+  },
   {
    "flags": [
     {
@@ -64,6 +76,18 @@
    ],
    "id": "E3-20261226-fleetwoodtown-crewe",
    "missed": true
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-29T21:02:53Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[EC-20261229-forestgreen-solihull].final"
+    }
+   ],
+   "id": "EC-20261229-forestgreen-solihull",
+   "missed": false
   },
   {
    "flags": [
@@ -96,15 +120,27 @@
    ],
    "id": "F1-20261107-parissg-troyes",
    "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2026-12-29T21:03:01Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[P1-20261229-casapia-famalicao].final"
+    }
+   ],
+   "id": "P1-20261229-casapia-famalicao",
+   "missed": true
   }
  ],
- "graded": 1634,
+ "graded": 1637,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
- "misses": 779,
+ "misses": 781,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2026-12-28T20:45:00Z",
+ "through": "2026-12-29T19:00:00Z",
  "worst": [
   {
    "flags": [],
