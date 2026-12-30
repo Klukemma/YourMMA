@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2026-12-30T18:44:05Z",
+ "generated": "2026-12-30T22:58:31Z",
  "leagues": [
   {
    "caveats": [
@@ -20,8 +20,8 @@
    "label": "Premier League",
    "model_through": "2026-12-27",
    "name": "Premier League",
-   "provisional": 3,
-   "results_through": "2026-12-29",
+   "provisional": 10,
+   "results_through": "2026-12-30",
    "rows": [
     {
      "club": {
@@ -32,6 +32,16 @@
      },
      "drawn": 5,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "E0",
+       "opponent": "Fulham",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-27",
        "ga": 1,
@@ -67,28 +77,19 @@
        "league": "E0",
        "opponent": "Tottenham",
        "result": "D"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Brentford",
-       "result": "D"
       }
      ],
-     "ga": 15,
-     "gd": 14,
-     "gf": 29,
+     "ga": 16,
+     "gd": 15,
+     "gf": 31,
      "lost": 1,
-     "played": 17,
-     "points": 38,
+     "played": 18,
+     "points": 41,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.5983254446707279,
      "team": "Arsenal",
-     "won": 11
+     "won": 12
     },
     {
      "club": {
@@ -228,6 +229,74 @@
     },
     {
      "club": {
+      "bg": "#C8102E",
+      "code": "LIV",
+      "fg": "#FFFFFF",
+      "name": "Liverpool"
+     },
+     "drawn": 6,
+     "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 5,
+       "home": false,
+       "league": "E0",
+       "opponent": "Aston Villa",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-26",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "E0",
+       "opponent": "Hull",
+       "result": "D"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Tottenham",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-12",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "E0",
+       "opponent": "Leeds",
+       "result": "D"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "E0",
+       "opponent": "Chelsea",
+       "result": "L"
+      }
+     ],
+     "ga": 19,
+     "gd": 10,
+     "gf": 29,
+     "lost": 3,
+     "played": 18,
+     "points": 33,
+     "position": 4,
+     "provisional": 1,
+     "rating": 0.34454985681675754,
+     "team": "Liverpool",
+     "won": 9
+    },
+    {
+     "club": {
       "bg": "#FFFFFF",
       "code": "LEE",
       "fg": "#1D428A",
@@ -288,145 +357,11 @@
      "lost": 4,
      "played": 18,
      "points": 30,
-     "position": 4,
+     "position": 5,
      "provisional": 1,
      "rating": 0.03831576767961553,
      "team": "Leeds",
      "won": 8
-    },
-    {
-     "club": {
-      "bg": "#C8102E",
-      "code": "LIV",
-      "fg": "#FFFFFF",
-      "name": "Liverpool"
-     },
-     "drawn": 6,
-     "form": [
-      {
-       "date": "2026-12-26",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Hull",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-19",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Tottenham",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-12",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "E0",
-       "opponent": "Leeds",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "E0",
-       "opponent": "Chelsea",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Sunderland",
-       "result": "W"
-      }
-     ],
-     "ga": 17,
-     "gd": 7,
-     "gf": 24,
-     "lost": 3,
-     "played": 17,
-     "points": 30,
-     "position": 5,
-     "provisional": 0,
-     "rating": 0.34454985681675754,
-     "team": "Liverpool",
-     "won": 8
-    },
-    {
-     "club": {
-      "bg": "#670E36",
-      "code": "AVL",
-      "fg": "#95BFE5",
-      "name": "Aston Villa"
-     },
-     "drawn": 7,
-     "form": [
-      {
-       "date": "2026-12-26",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Leeds",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-21",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "E0",
-       "opponent": "Chelsea",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-13",
-       "ga": 0,
-       "gf": 6,
-       "home": false,
-       "league": "E0",
-       "opponent": "Coventry",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 3,
-       "gf": 3,
-       "home": true,
-       "league": "E0",
-       "opponent": "Crystal Palace",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Everton",
-       "result": "W"
-      }
-     ],
-     "ga": 23,
-     "gd": 8,
-     "gf": 31,
-     "lost": 3,
-     "played": 17,
-     "points": 28,
-     "position": 6,
-     "provisional": 0,
-     "rating": 0.13708698863544178,
-     "team": "Aston Villa",
-     "won": 7
     },
     {
      "club": {
@@ -437,6 +372,16 @@
      },
      "drawn": 8,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 3,
+       "home": false,
+       "league": "E0",
+       "opponent": "Coventry",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-26",
        "ga": 0,
@@ -472,28 +417,19 @@
        "league": "E0",
        "opponent": "Man City",
        "result": "D"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "E0",
-       "opponent": "Arsenal",
-       "result": "D"
       }
      ],
-     "ga": 17,
-     "gd": 12,
-     "gf": 29,
+     "ga": 18,
+     "gd": 14,
+     "gf": 32,
      "lost": 3,
-     "played": 17,
-     "points": 26,
-     "position": 7,
-     "provisional": 0,
+     "played": 18,
+     "points": 29,
+     "position": 6,
+     "provisional": 1,
      "rating": 0.009981741735972438,
      "team": "Brentford",
-     "won": 6
+     "won": 7
     },
     {
      "club": {
@@ -504,6 +440,16 @@
      },
      "drawn": 2,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 0,
+       "gf": 4,
+       "home": false,
+       "league": "E0",
+       "opponent": "Ipswich",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-27",
        "ga": 1,
@@ -539,28 +485,87 @@
        "league": "E0",
        "opponent": "Liverpool",
        "result": "W"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Crystal Palace",
-       "result": "W"
       }
      ],
      "ga": 30,
-     "gd": 3,
-     "gf": 33,
+     "gd": 7,
+     "gf": 37,
      "lost": 7,
-     "played": 17,
-     "points": 26,
-     "position": 8,
-     "provisional": 0,
+     "played": 18,
+     "points": 29,
+     "position": 7,
+     "provisional": 1,
      "rating": 0.13615634947224686,
      "team": "Chelsea",
-     "won": 8
+     "won": 9
+    },
+    {
+     "club": {
+      "bg": "#670E36",
+      "code": "AVL",
+      "fg": "#95BFE5",
+      "name": "Aston Villa"
+     },
+     "drawn": 7,
+     "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 5,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Liverpool",
+       "provisional": true,
+       "result": "L"
+      },
+      {
+       "date": "2026-12-26",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Leeds",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-21",
+       "ga": 0,
+       "gf": 2,
+       "home": false,
+       "league": "E0",
+       "opponent": "Chelsea",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-13",
+       "ga": 0,
+       "gf": 6,
+       "home": false,
+       "league": "E0",
+       "opponent": "Coventry",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 3,
+       "gf": 3,
+       "home": true,
+       "league": "E0",
+       "opponent": "Crystal Palace",
+       "result": "D"
+      }
+     ],
+     "ga": 28,
+     "gd": 5,
+     "gf": 33,
+     "lost": 4,
+     "played": 18,
+     "points": 28,
+     "position": 8,
+     "provisional": 1,
+     "rating": 0.13708698863544178,
+     "team": "Aston Villa",
+     "won": 7
     },
     {
      "club": {
@@ -569,8 +574,18 @@
       "fg": "#FFFFFF",
       "name": "Newcastle United"
      },
-     "drawn": 4,
+     "drawn": 5,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Nott'm Forest",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-26",
        "ga": 2,
@@ -606,27 +621,86 @@
        "league": "E0",
        "opponent": "Sunderland",
        "result": "L"
+      }
+     ],
+     "ga": 25,
+     "gd": 3,
+     "gf": 28,
+     "lost": 6,
+     "played": 18,
+     "points": 26,
+     "position": 9,
+     "provisional": 1,
+     "rating": -0.030777797921134997,
+     "team": "Newcastle",
+     "won": 7
+    },
+    {
+     "club": {
+      "bg": "#DA291C",
+      "code": "BOU",
+      "fg": "#000000",
+      "name": "Bournemouth"
+     },
+     "drawn": 5,
+     "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 0,
+       "gf": 2,
+       "home": false,
+       "league": "E0",
+       "opponent": "Crystal Palace",
+       "provisional": true,
+       "result": "W"
       },
       {
-       "date": "2026-12-02",
+       "date": "2026-12-26",
        "ga": 1,
-       "gf": 2,
+       "gf": 0,
+       "home": false,
+       "league": "E0",
+       "opponent": "Tottenham",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 1,
+       "gf": 1,
        "home": true,
        "league": "E0",
-       "opponent": "Man United",
-       "result": "W"
+       "opponent": "Coventry",
+       "result": "D"
+      },
+      {
+       "date": "2026-12-13",
+       "ga": 4,
+       "gf": 1,
+       "home": false,
+       "league": "E0",
+       "opponent": "Arsenal",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 2,
+       "gf": 0,
+       "home": true,
+       "league": "E0",
+       "opponent": "Hull",
+       "result": "L"
       }
      ],
      "ga": 23,
-     "gd": 3,
-     "gf": 26,
+     "gd": 1,
+     "gf": 24,
      "lost": 6,
-     "played": 17,
-     "points": 25,
-     "position": 9,
-     "provisional": 0,
-     "rating": -0.030777797921134997,
-     "team": "Newcastle",
+     "played": 18,
+     "points": 26,
+     "position": 10,
+     "provisional": 1,
+     "rating": 0.15649968103891765,
+     "team": "Bournemouth",
      "won": 7
     },
     {
@@ -691,7 +765,7 @@
      "lost": 5,
      "played": 18,
      "points": 25,
-     "position": 10,
+     "position": 11,
      "provisional": 1,
      "rating": -0.34610523111717595,
      "team": "Hull",
@@ -759,7 +833,7 @@
      "lost": 6,
      "played": 18,
      "points": 24,
-     "position": 11,
+     "position": 12,
      "provisional": 1,
      "rating": -0.032295493862527724,
      "team": "Tottenham",
@@ -767,51 +841,52 @@
     },
     {
      "club": {
-      "bg": "#DA291C",
-      "code": "BOU",
-      "fg": "#000000",
-      "name": "Bournemouth"
+      "bg": "#DD0000",
+      "code": "NFO",
+      "fg": "#FFFFFF",
+      "name": "Nottingham Forest"
      },
-     "drawn": 5,
+     "drawn": 7,
      "form": [
       {
-       "date": "2026-12-26",
-       "ga": 1,
-       "gf": 0,
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 2,
        "home": false,
        "league": "E0",
-       "opponent": "Tottenham",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-19",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "E0",
-       "opponent": "Coventry",
+       "opponent": "Newcastle",
+       "provisional": true,
        "result": "D"
       },
       {
-       "date": "2026-12-13",
-       "ga": 4,
-       "gf": 1,
+       "date": "2026-12-27",
+       "ga": 2,
+       "gf": 0,
        "home": false,
        "league": "E0",
-       "opponent": "Arsenal",
+       "opponent": "Man United",
        "result": "L"
+      },
+      {
+       "date": "2026-12-20",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Everton",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-13",
+       "ga": 2,
+       "gf": 2,
+       "home": false,
+       "league": "E0",
+       "opponent": "Sunderland",
+       "result": "D"
       },
       {
        "date": "2026-12-05",
-       "ga": 2,
-       "gf": 0,
-       "home": true,
-       "league": "E0",
-       "opponent": "Hull",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-02",
        "ga": 0,
        "gf": 0,
        "home": true,
@@ -820,17 +895,17 @@
        "result": "D"
       }
      ],
-     "ga": 23,
-     "gd": -1,
-     "gf": 22,
-     "lost": 6,
-     "played": 17,
-     "points": 23,
-     "position": 12,
-     "provisional": 0,
-     "rating": 0.15649968103891765,
-     "team": "Bournemouth",
-     "won": 6
+     "ga": 25,
+     "gd": -6,
+     "gf": 19,
+     "lost": 7,
+     "played": 18,
+     "points": 19,
+     "position": 13,
+     "provisional": 1,
+     "rating": -0.004793009464609588,
+     "team": "Nott'm Forest",
+     "won": 4
     },
     {
      "club": {
@@ -894,7 +969,7 @@
      "lost": 7,
      "played": 18,
      "points": 19,
-     "position": 13,
+     "position": 14,
      "provisional": 1,
      "rating": -0.16240886282973777,
      "team": "Everton",
@@ -902,69 +977,70 @@
     },
     {
      "club": {
-      "bg": "#DD0000",
-      "code": "NFO",
-      "fg": "#FFFFFF",
-      "name": "Nottingham Forest"
+      "bg": "#DA291C",
+      "code": "MUN",
+      "fg": "#FBE122",
+      "name": "Manchester United"
      },
-     "drawn": 6,
+     "drawn": 5,
      "form": [
       {
-       "date": "2026-12-27",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "E0",
-       "opponent": "Man United",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-20",
-       "ga": 1,
+       "date": "2026-12-30",
+       "ga": 0,
        "gf": 2,
        "home": true,
        "league": "E0",
-       "opponent": "Everton",
+       "opponent": "Sunderland",
+       "provisional": true,
        "result": "W"
+      },
+      {
+       "date": "2026-12-27",
+       "ga": 0,
+       "gf": 2,
+       "home": true,
+       "league": "E0",
+       "opponent": "Nott'm Forest",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-20",
+       "ga": 3,
+       "gf": 2,
+       "home": false,
+       "league": "E0",
+       "opponent": "Arsenal",
+       "result": "L"
       },
       {
        "date": "2026-12-13",
        "ga": 2,
-       "gf": 2,
-       "home": false,
-       "league": "E0",
-       "opponent": "Sunderland",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 0,
-       "gf": 0,
-       "home": true,
-       "league": "E0",
-       "opponent": "Brighton",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
        "gf": 1,
        "home": false,
        "league": "E0",
-       "opponent": "Hull",
-       "result": "D"
+       "opponent": "Crystal Palace",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 1,
+       "gf": 3,
+       "home": true,
+       "league": "E0",
+       "opponent": "Coventry",
+       "result": "W"
       }
      ],
-     "ga": 23,
-     "gd": -6,
-     "gf": 17,
-     "lost": 7,
-     "played": 17,
-     "points": 18,
-     "position": 14,
-     "provisional": 0,
-     "rating": -0.004793009464609588,
-     "team": "Nott'm Forest",
+     "ga": 35,
+     "gd": -10,
+     "gf": 25,
+     "lost": 9,
+     "played": 18,
+     "points": 17,
+     "position": 15,
+     "provisional": 1,
+     "rating": 0.17114439452365793,
+     "team": "Man United",
      "won": 4
     },
     {
@@ -976,6 +1052,16 @@
      },
      "drawn": 5,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 0,
+       "home": false,
+       "league": "E0",
+       "opponent": "Man United",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-26",
        "ga": 0,
@@ -1011,25 +1097,16 @@
        "league": "E0",
        "opponent": "Newcastle",
        "result": "W"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Liverpool",
-       "result": "L"
       }
      ],
-     "ga": 25,
-     "gd": -9,
+     "ga": 27,
+     "gd": -11,
      "gf": 16,
-     "lost": 8,
-     "played": 17,
+     "lost": 9,
+     "played": 18,
      "points": 17,
-     "position": 15,
-     "provisional": 0,
+     "position": 16,
+     "provisional": 1,
      "rating": -0.2503312231807209,
      "team": "Sunderland",
      "won": 4
@@ -1043,6 +1120,16 @@
      },
      "drawn": 1,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 3,
+       "gf": 1,
+       "home": true,
+       "league": "E0",
+       "opponent": "Brentford",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-27",
        "ga": 3,
@@ -1078,95 +1165,19 @@
        "league": "E0",
        "opponent": "Man United",
        "result": "L"
-      },
-      {
-       "date": "2026-12-01",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Ipswich",
-       "result": "W"
       }
      ],
-     "ga": 37,
-     "gd": -19,
-     "gf": 18,
-     "lost": 11,
-     "played": 17,
+     "ga": 40,
+     "gd": -21,
+     "gf": 19,
+     "lost": 12,
+     "played": 18,
      "points": 16,
-     "position": 16,
-     "provisional": 0,
+     "position": 17,
+     "provisional": 1,
      "rating": -0.5467829469533632,
      "team": "Coventry",
      "won": 5
-    },
-    {
-     "club": {
-      "bg": "#DA291C",
-      "code": "MUN",
-      "fg": "#FBE122",
-      "name": "Manchester United"
-     },
-     "drawn": 5,
-     "form": [
-      {
-       "date": "2026-12-27",
-       "ga": 0,
-       "gf": 2,
-       "home": true,
-       "league": "E0",
-       "opponent": "Nott'm Forest",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-20",
-       "ga": 3,
-       "gf": 2,
-       "home": false,
-       "league": "E0",
-       "opponent": "Arsenal",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-13",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Crystal Palace",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 1,
-       "gf": 3,
-       "home": true,
-       "league": "E0",
-       "opponent": "Coventry",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Newcastle",
-       "result": "L"
-      }
-     ],
-     "ga": 35,
-     "gd": -12,
-     "gf": 23,
-     "lost": 9,
-     "played": 17,
-     "points": 14,
-     "position": 17,
-     "provisional": 0,
-     "rating": 0.17114439452365793,
-     "team": "Man United",
-     "won": 3
     },
     {
      "club": {
@@ -1177,6 +1188,16 @@
      },
      "drawn": 7,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 1,
+       "home": true,
+       "league": "E0",
+       "opponent": "Arsenal",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-26",
        "ga": 4,
@@ -1212,25 +1233,16 @@
        "league": "E0",
        "opponent": "Everton",
        "result": "D"
-      },
-      {
-       "date": "2026-12-03",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Tottenham",
-       "result": "D"
       }
      ],
-     "ga": 27,
-     "gd": -12,
-     "gf": 15,
-     "lost": 8,
-     "played": 17,
+     "ga": 29,
+     "gd": -13,
+     "gf": 16,
+     "lost": 9,
+     "played": 18,
      "points": 13,
      "position": 18,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.15579522934395706,
      "team": "Fulham",
      "won": 2
@@ -1244,6 +1256,16 @@
      },
      "drawn": 4,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 0,
+       "home": true,
+       "league": "E0",
+       "opponent": "Bournemouth",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-27",
        "ga": 1,
@@ -1279,25 +1301,16 @@
        "league": "E0",
        "opponent": "Aston Villa",
        "result": "D"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E0",
-       "opponent": "Chelsea",
-       "result": "L"
       }
      ],
-     "ga": 39,
-     "gd": -16,
+     "ga": 41,
+     "gd": -18,
      "gf": 23,
-     "lost": 10,
-     "played": 17,
+     "lost": 11,
+     "played": 18,
      "points": 13,
      "position": 19,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.4219601990213049,
      "team": "Crystal Palace",
      "won": 3
@@ -1311,6 +1324,16 @@
      },
      "drawn": 4,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 4,
+       "gf": 0,
+       "home": true,
+       "league": "E0",
+       "opponent": "Chelsea",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-26",
        "ga": 0,
@@ -1346,25 +1369,16 @@
        "league": "E0",
        "opponent": "Leeds",
        "result": "L"
-      },
-      {
-       "date": "2026-12-01",
-       "ga": 2,
-       "gf": 0,
-       "home": false,
-       "league": "E0",
-       "opponent": "Coventry",
-       "result": "L"
       }
      ],
-     "ga": 35,
-     "gd": -17,
+     "ga": 39,
+     "gd": -21,
      "gf": 18,
-     "lost": 10,
-     "played": 17,
+     "lost": 11,
+     "played": 18,
      "points": 13,
      "position": 20,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.5660227204986914,
      "team": "Ipswich",
      "won": 3
@@ -18442,8 +18456,8 @@
    "label": "Premiership",
    "model_through": "2026-12-27",
    "name": "Premiership",
-   "provisional": 0,
-   "results_through": "2026-12-27",
+   "provisional": 6,
+   "results_through": "2026-12-30",
    "rows": [
     {
      "club": {
@@ -18454,6 +18468,16 @@
      },
      "drawn": 3,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 0,
+       "gf": 3,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Dundee",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-26",
        "ga": 1,
@@ -18489,28 +18513,19 @@
        "league": "SC0",
        "opponent": "Dundee United",
        "result": "W"
-      },
-      {
-       "date": "2026-11-28",
-       "ga": 1,
-       "gf": 2,
-       "home": true,
-       "league": "SC0",
-       "opponent": "Falkirk",
-       "result": "W"
       }
      ],
      "ga": 16,
-     "gd": 25,
-     "gf": 41,
+     "gd": 28,
+     "gf": 44,
      "lost": 1,
-     "played": 19,
-     "points": 48,
+     "played": 20,
+     "points": 51,
      "position": 1,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.9195659393831795,
      "team": "Rangers",
-     "won": 15
+     "won": 16
     },
     {
      "club": {
@@ -18521,6 +18536,16 @@
      },
      "drawn": 2,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 2,
+       "home": false,
+       "league": "SC0",
+       "opponent": "Dundee United",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-26",
        "ga": 1,
@@ -18556,28 +18581,19 @@
        "league": "SC0",
        "opponent": "Dundee",
        "result": "W"
-      },
-      {
-       "date": "2026-11-29",
-       "ga": 3,
-       "gf": 1,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Hearts",
-       "result": "L"
       }
      ],
-     "ga": 17,
-     "gd": 28,
-     "gf": 45,
+     "ga": 18,
+     "gd": 29,
+     "gf": 47,
      "lost": 3,
-     "played": 19,
-     "points": 44,
+     "played": 20,
+     "points": 47,
      "position": 2,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.9651721725302527,
      "team": "Celtic",
-     "won": 14
+     "won": 15
     },
     {
      "club": {
@@ -18586,8 +18602,18 @@
       "fg": "#FFFFFF",
       "name": "Hearts"
      },
-     "drawn": 2,
+     "drawn": 3,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 0,
+       "gf": 0,
+       "home": false,
+       "league": "SC0",
+       "opponent": "St Johnstone",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-27",
        "ga": 0,
@@ -18623,25 +18649,16 @@
        "league": "SC0",
        "opponent": "St Mirren",
        "result": "W"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 4,
-       "home": true,
-       "league": "SC0",
-       "opponent": "Aberdeen",
-       "result": "W"
       }
      ],
      "ga": 28,
      "gd": 23,
      "gf": 51,
      "lost": 5,
-     "played": 19,
-     "points": 38,
+     "played": 20,
+     "points": 39,
      "position": 3,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.675744737524782,
      "team": "Hearts",
      "won": 12
@@ -18656,6 +18673,16 @@
      "drawn": 5,
      "form": [
       {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 1,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Celtic",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-26",
        "ga": 0,
        "gf": 1,
@@ -18690,25 +18717,16 @@
        "league": "SC0",
        "opponent": "Aberdeen",
        "result": "W"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Rangers",
-       "result": "L"
       }
      ],
-     "ga": 30,
-     "gd": -3,
-     "gf": 27,
-     "lost": 6,
-     "played": 19,
+     "ga": 32,
+     "gd": -4,
+     "gf": 28,
+     "lost": 7,
+     "played": 20,
      "points": 29,
      "position": 4,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.09998961367529557,
      "team": "Dundee United",
      "won": 8
@@ -18722,6 +18740,16 @@
      },
      "drawn": 6,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "SC0",
+       "opponent": "Kilmarnock",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-26",
        "ga": 1,
@@ -18757,25 +18785,16 @@
        "league": "SC0",
        "opponent": "Dundee",
        "result": "L"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "SC0",
-       "opponent": "Motherwell",
-       "result": "D"
       }
      ],
-     "ga": 22,
-     "gd": 4,
-     "gf": 26,
-     "lost": 7,
-     "played": 20,
+     "ga": 24,
+     "gd": 3,
+     "gf": 27,
+     "lost": 8,
+     "played": 21,
      "points": 27,
      "position": 5,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.1228993510288332,
      "team": "Falkirk",
      "won": 7
@@ -18789,6 +18808,16 @@
      },
      "drawn": 2,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "SC0",
+       "opponent": "Rangers",
+       "provisional": true,
+       "result": "L"
+      },
       {
        "date": "2026-12-26",
        "ga": 2,
@@ -18824,25 +18853,16 @@
        "league": "SC0",
        "opponent": "Falkirk",
        "result": "W"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 3,
-       "gf": 1,
-       "home": true,
-       "league": "SC0",
-       "opponent": "Celtic",
-       "result": "L"
       }
      ],
-     "ga": 37,
-     "gd": -12,
+     "ga": 40,
+     "gd": -15,
      "gf": 25,
-     "lost": 11,
-     "played": 20,
+     "lost": 12,
+     "played": 21,
      "points": 23,
      "position": 6,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.4139058713626109,
      "team": "Dundee",
      "won": 7
@@ -18854,8 +18874,18 @@
       "fg": "#FFFFFF",
       "name": "Motherwell"
      },
-     "drawn": 6,
+     "drawn": 7,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "SC0",
+       "opponent": "Aberdeen",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-26",
        "ga": 1,
@@ -18891,25 +18921,16 @@
        "league": "SC0",
        "opponent": "Kilmarnock",
        "result": "L"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Falkirk",
-       "result": "D"
       }
      ],
-     "ga": 29,
+     "ga": 30,
      "gd": -6,
-     "gf": 23,
+     "gf": 24,
      "lost": 9,
-     "played": 20,
-     "points": 21,
+     "played": 21,
+     "points": 22,
      "position": 7,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.03647797721434354,
      "team": "Motherwell",
      "won": 5
@@ -18921,8 +18942,18 @@
       "fg": "#FFFFFF",
       "name": "St Johnstone"
      },
-     "drawn": 6,
+     "drawn": 7,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 0,
+       "gf": 0,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Hearts",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-26",
        "ga": 3,
@@ -18958,25 +18989,16 @@
        "league": "SC0",
        "opponent": "St Mirren",
        "result": "L"
-      },
-      {
-       "date": "2026-11-28",
-       "ga": 2,
-       "gf": 7,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Dundee United",
-       "result": "W"
       }
      ],
      "ga": 38,
      "gd": -7,
      "gf": 31,
      "lost": 8,
-     "played": 19,
-     "points": 21,
+     "played": 20,
+     "points": 22,
      "position": 8,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.19817919719349453,
      "team": "St Johnstone",
      "won": 5
@@ -18988,8 +19010,18 @@
       "fg": "#FFFFFF",
       "name": "Aberdeen"
      },
-     "drawn": 3,
+     "drawn": 4,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Motherwell",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-26",
        "ga": 2,
@@ -19025,94 +19057,18 @@
        "league": "SC0",
        "opponent": "Dundee United",
        "result": "L"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 4,
-       "gf": 1,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Hearts",
-       "result": "L"
       }
      ],
-     "ga": 34,
+     "ga": 35,
      "gd": -9,
-     "gf": 25,
+     "gf": 26,
      "lost": 11,
-     "played": 20,
-     "points": 21,
+     "played": 21,
+     "points": 22,
      "position": 9,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.3155982203207386,
      "team": "Aberdeen",
-     "won": 6
-    },
-    {
-     "club": {
-      "bg": "#5B6170",
-      "code": "STM",
-      "fg": "#FFFFFF",
-      "name": "St Mirren"
-     },
-     "drawn": 3,
-     "form": [
-      {
-       "date": "2026-12-26",
-       "ga": 3,
-       "gf": 2,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Dundee",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-19",
-       "ga": 2,
-       "gf": 2,
-       "home": true,
-       "league": "SC0",
-       "opponent": "Falkirk",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-12",
-       "ga": 0,
-       "gf": 2,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Dundee United",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-05",
-       "ga": 5,
-       "gf": 0,
-       "home": true,
-       "league": "SC0",
-       "opponent": "Hearts",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-02",
-       "ga": 1,
-       "gf": 4,
-       "home": false,
-       "league": "SC0",
-       "opponent": "St Johnstone",
-       "result": "W"
-      }
-     ],
-     "ga": 41,
-     "gd": -17,
-     "gf": 24,
-     "lost": 11,
-     "played": 20,
-     "points": 21,
-     "position": 10,
-     "provisional": 0,
-     "rating": -0.29442947880220727,
-     "team": "St Mirren",
      "won": 6
     },
     {
@@ -19124,6 +19080,16 @@
      },
      "drawn": 3,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "SC0",
+       "opponent": "St Mirren",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-27",
        "ga": 1,
@@ -19159,28 +19125,19 @@
        "league": "SC0",
        "opponent": "Kilmarnock",
        "result": "W"
-      },
-      {
-       "date": "2026-11-28",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "SC0",
-       "opponent": "Motherwell",
-       "result": "L"
       }
      ],
      "ga": 31,
-     "gd": -9,
-     "gf": 22,
+     "gd": -8,
+     "gf": 23,
      "lost": 11,
-     "played": 19,
-     "points": 18,
-     "position": 11,
-     "provisional": 0,
+     "played": 20,
+     "points": 21,
+     "position": 10,
+     "provisional": 1,
      "rating": -0.0033364074766775165,
      "team": "Hibernian",
-     "won": 5
+     "won": 6
     },
     {
      "club": {
@@ -19191,6 +19148,16 @@
      },
      "drawn": 3,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 2,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Falkirk",
+       "provisional": true,
+       "result": "W"
+      },
       {
        "date": "2026-12-26",
        "ga": 4,
@@ -19226,28 +19193,87 @@
        "league": "SC0",
        "opponent": "Motherwell",
        "result": "W"
-      },
+      }
+     ],
+     "ga": 43,
+     "gd": -16,
+     "gf": 27,
+     "lost": 12,
+     "played": 21,
+     "points": 21,
+     "position": 11,
+     "provisional": 1,
+     "rating": -0.37477760056985066,
+     "team": "Kilmarnock",
+     "won": 6
+    },
+    {
+     "club": {
+      "bg": "#5B6170",
+      "code": "STM",
+      "fg": "#FFFFFF",
+      "name": "St Mirren"
+     },
+     "drawn": 3,
+     "form": [
       {
-       "date": "2026-12-02",
-       "ga": 2,
-       "gf": 1,
-       "home": true,
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 0,
+       "home": false,
        "league": "SC0",
        "opponent": "Hibernian",
+       "provisional": true,
+       "result": "L"
+      },
+      {
+       "date": "2026-12-26",
+       "ga": 3,
+       "gf": 2,
+       "home": false,
+       "league": "SC0",
+       "opponent": "Dundee",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 2,
+       "gf": 2,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Falkirk",
+       "result": "D"
+      },
+      {
+       "date": "2026-12-12",
+       "ga": 0,
+       "gf": 2,
+       "home": false,
+       "league": "SC0",
+       "opponent": "Dundee United",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-05",
+       "ga": 5,
+       "gf": 0,
+       "home": true,
+       "league": "SC0",
+       "opponent": "Hearts",
        "result": "L"
       }
      ],
      "ga": 42,
-     "gd": -17,
-     "gf": 25,
+     "gd": -18,
+     "gf": 24,
      "lost": 12,
-     "played": 20,
-     "points": 18,
+     "played": 21,
+     "points": 21,
      "position": 12,
-     "provisional": 0,
-     "rating": -0.37477760056985066,
-     "team": "Kilmarnock",
-     "won": 5
+     "provisional": 1,
+     "rating": -0.29442947880220727,
+     "team": "St Mirren",
+     "won": 6
     }
    ],
    "season": 2026,
@@ -23787,8 +23813,8 @@
    "label": "Primeira Liga",
    "model_through": "2026-12-28",
    "name": "Primeira Liga",
-   "provisional": 2,
-   "results_through": "2026-12-29",
+   "provisional": 3,
+   "results_through": "2026-12-30",
    "rows": [
     {
      "club": {
@@ -24335,8 +24361,18 @@
       "fg": "#FFFFFF",
       "name": "Alverca"
      },
-     "drawn": 3,
+     "drawn": 4,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 1,
+       "home": false,
+       "league": "P1",
+       "opponent": "Estoril",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-19",
        "ga": 1,
@@ -24372,25 +24408,16 @@
        "league": "P1",
        "opponent": "Academico Viseu",
        "result": "W"
-      },
-      {
-       "date": "2026-11-07",
-       "ga": 1,
-       "gf": 1,
-       "home": true,
-       "league": "P1",
-       "opponent": "Casa Pia",
-       "result": "D"
       }
      ],
-     "ga": 21,
+     "ga": 22,
      "gd": 0,
-     "gf": 21,
+     "gf": 22,
      "lost": 7,
-     "played": 15,
-     "points": 18,
+     "played": 16,
+     "points": 19,
      "position": 9,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.13281802551074673,
      "team": "Alverca",
      "won": 5
@@ -24940,8 +24967,18 @@
       "fg": "#FFFFFF",
       "name": "Estoril"
      },
-     "drawn": 3,
+     "drawn": 4,
      "form": [
+      {
+       "date": "2026-12-30",
+       "ga": 1,
+       "gf": 1,
+       "home": true,
+       "league": "P1",
+       "opponent": "Alverca",
+       "provisional": true,
+       "result": "D"
+      },
       {
        "date": "2026-12-22",
        "ga": 3,
@@ -24977,25 +25014,16 @@
        "league": "P1",
        "opponent": "Gil Vicente",
        "result": "L"
-      },
-      {
-       "date": "2026-10-31",
-       "ga": 4,
-       "gf": 0,
-       "home": false,
-       "league": "P1",
-       "opponent": "Porto",
-       "result": "L"
       }
      ],
-     "ga": 26,
+     "ga": 27,
      "gd": -17,
-     "gf": 9,
+     "gf": 10,
      "lost": 10,
-     "played": 14,
-     "points": 6,
+     "played": 15,
+     "points": 7,
      "position": 18,
-     "provisional": 0,
+     "provisional": 1,
      "rating": -0.24049270058549643,
      "team": "Estoril",
      "won": 1
