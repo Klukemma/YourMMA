@@ -2799,8 +2799,8 @@
    "blend": {
     "2006-2015": {
      "accuracy": 0.5259324168903007,
-     "brier": 0.5849145214407315,
-     "log_loss": 0.9808168979698635,
+     "brier": 0.5849145214414093,
+     "log_loss": 0.9808168979709372,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
@@ -2817,16 +2817,16 @@
    "model": {
     "2006-2015": {
      "accuracy": 0.5205652007229311,
-     "brier": 0.5897579969695496,
-     "log_loss": 0.9878265555926677,
+     "brier": 0.5897579969695463,
+     "log_loss": 0.9878265555926603,
      "market_accuracy": 0.5262610219617723,
      "market_log_loss": 0.9816301022089897,
      "matches": 18259
     },
     "2016-2025": {
      "accuracy": 0.5334522747546833,
-     "brier": 0.5800638617302333,
-     "log_loss": 0.9753568321809263,
+     "brier": 0.5800638617302322,
+     "log_loss": 0.9753568321809251,
      "market_accuracy": 0.5408675289919714,
      "market_log_loss": 0.9651619270661266,
      "matches": 17936
@@ -3157,7 +3157,7 @@
   "run_at": "2026-12-22T15:42:55Z",
   "test": "soccer/engine/experiments/pick_drift_test.py"
  },
- "generated": "2026-12-30T16:13:35Z",
+ "generated": "2026-12-30T18:44:05Z",
  "model_through": "2026-12-28",
  "schema": 1,
  "track_record": {
@@ -3193,7 +3193,7 @@
     "corrected": 0,
     "ou_correct": 0,
     "ou_settled": 0,
-    "pending": 199,
+    "pending": 211,
     "provisional": 0,
     "settled": 0
    },
@@ -3240,7 +3240,7 @@
      "hi": 510,
      "level": 0.9,
      "lo": 460,
-     "miss_rate": 0.09220688139150438,
+     "miss_rate": 0.09220688139150435,
      "replay": {
       "bound": 37.042961443553445,
       "expected_outside": 28.63884338998558,
@@ -3256,7 +3256,7 @@
     },
     "ou_correct": 550,
     "ou_settled": 936,
-    "pending": 137,
+    "pending": 146,
     "provisional": 41,
     "settled": 967,
     "vs_market": {
@@ -3394,7 +3394,7 @@
     },
     "ou_correct": 222,
     "ou_settled": 364,
-    "pending": 76,
+    "pending": 79,
     "provisional": 3,
     "settled": 364,
     "vs_market": {
@@ -3712,7 +3712,7 @@
     },
     "ou_correct": 44,
     "ou_settled": 63,
-    "pending": 6,
+    "pending": 7,
     "provisional": 0,
     "settled": 63,
     "vs_market": {
@@ -4290,7 +4290,7 @@
     },
     "ou_correct": 18,
     "ou_settled": 36,
-    "pending": 1,
+    "pending": 4,
     "provisional": 0,
     "settled": 36,
     "vs_market": {
@@ -4351,7 +4351,7 @@
     },
     "ou_correct": 54,
     "ou_settled": 80,
-    "pending": 21,
+    "pending": 22,
     "provisional": 0,
     "settled": 80,
     "vs_market": {
@@ -4412,7 +4412,7 @@
     },
     "ou_correct": 40,
     "ou_settled": 80,
-    "pending": 6,
+    "pending": 8,
     "provisional": 0,
     "settled": 80,
     "vs_market": {
@@ -4613,7 +4613,7 @@
     },
     "ou_correct": 26,
     "ou_settled": 43,
-    "pending": 2,
+    "pending": 3,
     "provisional": 0,
     "settled": 43,
     "vs_market": {
@@ -4902,7 +4902,7 @@
     },
     "ou_correct": 31,
     "ou_settled": 42,
-    "pending": 17,
+    "pending": 18,
     "provisional": 0,
     "settled": 42,
     "vs_market": {
@@ -5098,7 +5098,7 @@
     },
     "ou_correct": 51,
     "ou_settled": 73,
-    "pending": 13,
+    "pending": 14,
     "provisional": 0,
     "settled": 73,
     "vs_market": {
@@ -5159,7 +5159,7 @@
     },
     "ou_correct": 33,
     "ou_settled": 68,
-    "pending": 14,
+    "pending": 16,
     "provisional": 0,
     "settled": 68,
     "vs_market": {
@@ -5564,7 +5564,7 @@
    "hi": 898,
    "level": 0.9,
    "lo": 832,
-   "miss_rate": 0.09217362330315963,
+   "miss_rate": 0.09217362330315965,
    "replay": {
     "bound": 37.042961443553445,
     "expected_outside": 28.63884338998558,
@@ -5657,11 +5657,11 @@
       "I1": 45,
       "SP1": 48
      },
-     "lo": 0.9382843703930702,
-     "log_loss": 1.017800105732353,
+     "lo": 0.93828437039307,
+     "log_loss": 1.0178001057323527,
      "n": 196,
      "provisional": 3,
-     "se": 0.039757867669641345
+     "se": 0.03975786766964135
     },
     {
      "backtest": 1.0187401382488477,
@@ -5818,7 +5818,7 @@
   },
   "ou_correct": 914,
   "ou_settled": 1569,
-  "pending": 217,
+  "pending": 229,
   "provisional": 44,
   "same_day_close": {
    "by_week": [],
@@ -5840,10 +5840,10 @@
    },
    "diff": {
     "groups": 10,
-    "hi": 0.00046695013454856743,
+    "hi": 0.00046695013454856656,
     "level": 0.95,
-    "lo": -0.005996150491357047,
-    "mean": -0.0027646001784042396
+    "lo": -0.0059961504913570475,
+    "mean": -0.0027646001784042405
    },
    "level": 0.95,
    "market": {
