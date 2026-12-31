@@ -1,15 +1,15 @@
 {
  "checks": {
   "price_far_from_close": {
-   "checked": 148,
+   "checked": 158,
    "flagged": 0,
    "hits": {
-    "checked": 104,
+    "checked": 113,
     "flagged": 0,
     "share": 0.0
    },
    "misses": {
-    "checked": 44,
+    "checked": 45,
     "flagged": 0,
     "share": 0.0
    },
@@ -17,17 +17,17 @@
    "what": "the logged market price sits more than 0.10 from the closing price (cut removed both sides)"
   },
   "qb_not_started": {
-   "checked": 148,
-   "flagged": 7,
+   "checked": 158,
+   "flagged": 8,
    "hits": {
-    "checked": 104,
-    "flagged": 5,
-    "share": 0.04807692307692308
+    "checked": 113,
+    "flagged": 6,
+    "share": 0.05309734513274336
    },
    "misses": {
-    "checked": 44,
+    "checked": 45,
     "flagged": 2,
-    "share": 0.045454545454545456
+    "share": 0.044444444444444446
    },
    "not_checked": 0,
    "what": "the quarterback logged for a side is not the starter nflverse lists for it"
@@ -144,6 +144,23 @@
    "flags": [
     {
      "check": "qb_not_started",
+     "logged": null,
+     "logged_id": "00-0041561",
+     "logged_source": "replaced",
+     "side": "away",
+     "source": "nfl/data/games.csv.gz game_id=2026_16_ARI_NO away_qb_id; nfl/data/prediction_history.json picks[2026_16_ARI_NO].away_qb",
+     "started": "Kedon Slovis",
+     "started_id": "00-0039577",
+     "team": "ARI"
+    }
+   ],
+   "id": "2026_16_ARI_NO",
+   "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "qb_not_started",
      "logged": "Tanner McKee",
      "logged_id": "00-0038400",
      "logged_source": "replaced",
@@ -158,13 +175,13 @@
    "missed": false
   }
  ],
- "graded": 148,
+ "graded": 158,
  "log": "nfl/data/prediction_history.json",
- "misses": 44,
+ "misses": 45,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "NFL",
- "through": "2026-12-27T01:00:00Z",
+ "through": "2026-12-29T01:15:00Z",
  "worst": [
   {
    "final": {
