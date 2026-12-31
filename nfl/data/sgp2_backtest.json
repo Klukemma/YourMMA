@@ -54,18 +54,18 @@
     }
    },
    "2026": {
-    "coverage": 0.278261,
+    "coverage": 0.275,
     "differs": 0,
     "meter": {
-     "graded": 64,
-     "hit_rate": 0.5625,
+     "graded": 66,
+     "hit_rate": 0.575758,
      "hit_rate_reason": null,
      "lost": 28,
-     "mean_chance": 0.420246,
-     "mean_chance_graded": 0.420246,
-     "not_built": 166,
+     "mean_chance": 0.421893,
+     "mean_chance_graded": 0.421893,
+     "not_built": 174,
      "not_built_why": {
-      "not a confident game: the pick's chance is below 72.5%": 166
+      "not a confident game: the pick's chance is below 72.5%": 174
      },
      "pending": 0,
      "profit": null,
@@ -74,24 +74,24 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 64,
+     "tickets": 66,
      "void": 0,
-     "won": 36
+     "won": 38
     }
    },
    "all": {
-    "coverage": 0.289929,
+    "coverage": 0.289675,
     "differs": 58,
     "meter": {
-     "graded": 1022,
-     "hit_rate": 0.452055,
+     "graded": 1024,
+     "hit_rate": 0.453125,
      "hit_rate_reason": null,
      "lost": 560,
-     "mean_chance": 0.406916,
-     "mean_chance_graded": 0.407475,
-     "not_built": 2503,
+     "mean_chance": 0.407049,
+     "mean_chance_graded": 0.407606,
+     "not_built": 2511,
      "not_built_why": {
-      "not a confident game: the pick's chance is below 72.5%": 2503
+      "not a confident game: the pick's chance is below 72.5%": 2511
      },
      "pending": 0,
      "profit": null,
@@ -100,9 +100,9 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1022,
+     "tickets": 1024,
      "void": 0,
-     "won": 462
+     "won": 464
     }
    }
   },
@@ -287,18 +287,18 @@
  "confident_games": {
   "2014-2019": 459,
   "2020-2025": 499,
-  "2026": 64,
-  "all": 1022
+  "2026": 66,
+  "all": 1024
  },
  "current_season": 2026,
  "est_erratum": "Correction, found after the rule was fixed: the est. payout is not an upper bound. A bet builder prices legs that go together below the product of the singles, but can price legs that pull against each other above it (a touchdown on one team beside the other team's result, or beside the under), and Stake's single prices are not the books' consensus - so the est. payout, and the live return read at it, is an estimate that Stake's quote can beat or fall short of.",
  "games": {
   "2014-2019": 1602,
   "2020-2025": 1693,
-  "2026": 230,
-  "all": 3525
+  "2026": 240,
+  "all": 3535
  },
- "generated": "2026-12-27T16:49:39Z",
+ "generated": "2026-12-31T20:00:28Z",
  "grid": {
   "note": "every pair of the grid, per period, and the shipped pair (off the grid), which a test between it and the pair the grid chose on DEV chose on 2014-2025",
   "report_only": true,
@@ -401,22 +401,22 @@
       }
      },
      "2026": {
-      "confident_games": 169,
-      "games": 230,
+      "confident_games": 175,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.055556,
-        "lost": 68,
-        "mean_chance": 0.050956,
-        "tickets": 72,
+        "hit_rate": 0.054054,
+        "lost": 70,
+        "mean_chance": 0.051205,
+        "tickets": 74,
         "void": 0,
         "won": 4
        },
        "medium": {
-        "hit_rate": 0.224359,
-        "lost": 121,
-        "mean_chance": 0.183429,
-        "tickets": 156,
+        "hit_rate": 0.216049,
+        "lost": 127,
+        "mean_chance": 0.183528,
+        "tickets": 162,
         "void": 0,
         "won": 35
        },
@@ -429,41 +429,41 @@
         "won": 3
        },
        "small": {
-        "hit_rate": 0.487179,
-        "lost": 80,
-        "mean_chance": 0.365867,
-        "tickets": 156,
+        "hit_rate": 0.5,
+        "lost": 81,
+        "mean_chance": 0.365703,
+        "tickets": 162,
         "void": 0,
-        "won": 76
+        "won": 81
        }
       },
       "small": {
-       "coverage": 0.678261,
-       "hit_rate": 0.487179,
-       "lost": 80,
-       "mean_chance": 0.365867,
-       "tickets": 156,
+       "coverage": 0.675,
+       "hit_rate": 0.5,
+       "lost": 81,
+       "mean_chance": 0.365703,
+       "tickets": 162,
        "void": 0,
-       "won": 76
+       "won": 81
       }
      },
      "all": {
-      "confident_games": 2514,
-      "games": 3525,
+      "confident_games": 2520,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.049834,
-        "lost": 1144,
-        "mean_chance": 0.046513,
-        "tickets": 1204,
+        "hit_rate": 0.049751,
+        "lost": 1146,
+        "mean_chance": 0.046536,
+        "tickets": 1206,
         "void": 0,
         "won": 60
        },
        "medium": {
-        "hit_rate": 0.192406,
-        "lost": 1893,
-        "mean_chance": 0.169964,
-        "tickets": 2344,
+        "hit_rate": 0.191915,
+        "lost": 1899,
+        "mean_chance": 0.170005,
+        "tickets": 2350,
         "void": 0,
         "won": 451
        },
@@ -476,22 +476,22 @@
         "won": 147
        },
        "small": {
-        "hit_rate": 0.393771,
-        "lost": 1421,
-        "mean_chance": 0.352096,
-        "tickets": 2344,
+        "hit_rate": 0.394894,
+        "lost": 1422,
+        "mean_chance": 0.35212,
+        "tickets": 2350,
         "void": 0,
-        "won": 923
+        "won": 928
        }
       },
       "small": {
-       "coverage": 0.664965,
-       "hit_rate": 0.393771,
-       "lost": 1421,
-       "mean_chance": 0.352096,
-       "tickets": 2344,
+       "coverage": 0.664781,
+       "hit_rate": 0.394894,
+       "lost": 1422,
+       "mean_chance": 0.35212,
+       "tickets": 2350,
        "void": 0,
-       "won": 923
+       "won": 928
       }
      }
     },
@@ -595,22 +595,22 @@
       }
      },
      "2026": {
-      "confident_games": 169,
-      "games": 230,
+      "confident_games": 175,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.088235,
-        "lost": 31,
-        "mean_chance": 0.060093,
-        "tickets": 34,
+        "hit_rate": 0.083333,
+        "lost": 33,
+        "mean_chance": 0.060098,
+        "tickets": 36,
         "void": 0,
         "won": 3
        },
        "medium": {
-        "hit_rate": 0.25,
-        "lost": 102,
-        "mean_chance": 0.192797,
-        "tickets": 136,
+        "hit_rate": 0.241135,
+        "lost": 107,
+        "mean_chance": 0.193074,
+        "tickets": 141,
         "void": 0,
         "won": 34
        },
@@ -623,41 +623,41 @@
         "won": 4
        },
        "small": {
-        "hit_rate": 0.492647,
-        "lost": 69,
-        "mean_chance": 0.384489,
-        "tickets": 136,
+        "hit_rate": 0.503546,
+        "lost": 70,
+        "mean_chance": 0.384631,
+        "tickets": 141,
         "void": 0,
-        "won": 67
+        "won": 71
        }
       },
       "small": {
-       "coverage": 0.591304,
-       "hit_rate": 0.492647,
-       "lost": 69,
-       "mean_chance": 0.384489,
-       "tickets": 136,
+       "coverage": 0.5875,
+       "hit_rate": 0.503546,
+       "lost": 70,
+       "mean_chance": 0.384631,
+       "tickets": 141,
        "void": 0,
-       "won": 67
+       "won": 71
       }
      },
      "all": {
-      "confident_games": 2514,
-      "games": 3525,
+      "confident_games": 2520,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.067542,
-        "lost": 497,
-        "mean_chance": 0.05452,
-        "tickets": 533,
+        "hit_rate": 0.06729,
+        "lost": 499,
+        "mean_chance": 0.054541,
+        "tickets": 535,
         "void": 0,
         "won": 36
        },
        "medium": {
-        "hit_rate": 0.20345,
-        "lost": 1570,
-        "mean_chance": 0.178833,
-        "tickets": 1971,
+        "hit_rate": 0.202935,
+        "lost": 1575,
+        "mean_chance": 0.178888,
+        "tickets": 1976,
         "void": 0,
         "won": 401
        },
@@ -670,22 +670,22 @@
         "won": 158
        },
        "small": {
-        "hit_rate": 0.409229,
-        "lost": 1165,
-        "mean_chance": 0.371649,
-        "tickets": 1972,
+        "hit_rate": 0.410218,
+        "lost": 1166,
+        "mean_chance": 0.371692,
+        "tickets": 1977,
         "void": 0,
-        "won": 807
+        "won": 811
        }
       },
       "small": {
-       "coverage": 0.559433,
-       "hit_rate": 0.409229,
-       "lost": 1165,
-       "mean_chance": 0.371649,
-       "tickets": 1972,
+       "coverage": 0.559264,
+       "hit_rate": 0.410218,
+       "lost": 1166,
+       "mean_chance": 0.371692,
+       "tickets": 1977,
        "void": 0,
-       "won": 807
+       "won": 811
       }
      }
     },
@@ -789,22 +789,22 @@
       }
      },
      "2026": {
-      "confident_games": 169,
-      "games": 230,
+      "confident_games": 175,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.142857,
-        "lost": 12,
-        "mean_chance": 0.068663,
-        "tickets": 14,
+        "hit_rate": 0.133333,
+        "lost": 13,
+        "mean_chance": 0.069089,
+        "tickets": 15,
         "void": 0,
         "won": 2
        },
        "medium": {
-        "hit_rate": 0.262136,
-        "lost": 76,
-        "mean_chance": 0.208255,
-        "tickets": 103,
+        "hit_rate": 0.252336,
+        "lost": 80,
+        "mean_chance": 0.208497,
+        "tickets": 107,
         "void": 0,
         "won": 27
        },
@@ -817,41 +817,41 @@
         "won": 4
        },
        "small": {
-        "hit_rate": 0.563107,
+        "hit_rate": 0.579439,
         "lost": 45,
-        "mean_chance": 0.412494,
-        "tickets": 103,
+        "mean_chance": 0.412537,
+        "tickets": 107,
         "void": 0,
-        "won": 58
+        "won": 62
        }
       },
       "small": {
-       "coverage": 0.447826,
-       "hit_rate": 0.563107,
+       "coverage": 0.445833,
+       "hit_rate": 0.579439,
        "lost": 45,
-       "mean_chance": 0.412494,
-       "tickets": 103,
+       "mean_chance": 0.412537,
+       "tickets": 107,
        "void": 0,
-       "won": 58
+       "won": 62
       }
      },
      "all": {
-      "confident_games": 2514,
-      "games": 3525,
+      "confident_games": 2520,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.097403,
-        "lost": 139,
-        "mean_chance": 0.063826,
-        "tickets": 154,
+        "hit_rate": 0.096774,
+        "lost": 140,
+        "mean_chance": 0.063899,
+        "tickets": 155,
         "void": 0,
         "won": 15
        },
        "medium": {
-        "hit_rate": 0.212162,
-        "lost": 1166,
-        "mean_chance": 0.191701,
-        "tickets": 1480,
+        "hit_rate": 0.21159,
+        "lost": 1170,
+        "mean_chance": 0.191763,
+        "tickets": 1484,
         "void": 0,
         "won": 314
        },
@@ -864,22 +864,22 @@
         "won": 163
        },
        "small": {
-        "hit_rate": 0.428378,
+        "hit_rate": 0.429919,
         "lost": 846,
-        "mean_chance": 0.398229,
-        "tickets": 1480,
+        "mean_chance": 0.398271,
+        "tickets": 1484,
         "void": 0,
-        "won": 634
+        "won": 638
        }
       },
       "small": {
-       "coverage": 0.419858,
-       "hit_rate": 0.428378,
+       "coverage": 0.419802,
+       "hit_rate": 0.429919,
        "lost": 846,
-       "mean_chance": 0.398229,
-       "tickets": 1480,
+       "mean_chance": 0.398271,
+       "tickets": 1484,
        "void": 0,
-       "won": 634
+       "won": 638
       }
      }
     },
@@ -983,22 +983,22 @@
       }
      },
      "2026": {
-      "confident_games": 169,
-      "games": 230,
+      "confident_games": 175,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.25,
-        "lost": 3,
-        "mean_chance": 0.073998,
-        "tickets": 4,
+        "hit_rate": 0.2,
+        "lost": 4,
+        "mean_chance": 0.074208,
+        "tickets": 5,
         "void": 0,
         "won": 1
        },
        "medium": {
-        "hit_rate": 0.263158,
-        "lost": 56,
-        "mean_chance": 0.223326,
-        "tickets": 76,
+        "hit_rate": 0.253165,
+        "lost": 59,
+        "mean_chance": 0.223529,
+        "tickets": 79,
         "void": 0,
         "won": 20
        },
@@ -1011,41 +1011,41 @@
         "won": 7
        },
        "small": {
-        "hit_rate": 0.578947,
+        "hit_rate": 0.594937,
         "lost": 32,
-        "mean_chance": 0.442151,
-        "tickets": 76,
+        "mean_chance": 0.442012,
+        "tickets": 79,
         "void": 0,
-        "won": 44
+        "won": 47
        }
       },
       "small": {
-       "coverage": 0.330435,
-       "hit_rate": 0.578947,
+       "coverage": 0.329167,
+       "hit_rate": 0.594937,
        "lost": 32,
-       "mean_chance": 0.442151,
-       "tickets": 76,
+       "mean_chance": 0.442012,
+       "tickets": 79,
        "void": 0,
-       "won": 44
+       "won": 47
       }
      },
      "all": {
-      "confident_games": 2514,
-      "games": 3525,
+      "confident_games": 2520,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.172414,
-        "lost": 24,
-        "mean_chance": 0.072935,
-        "tickets": 29,
+        "hit_rate": 0.166667,
+        "lost": 25,
+        "mean_chance": 0.073005,
+        "tickets": 30,
         "void": 0,
         "won": 5
        },
        "medium": {
-        "hit_rate": 0.232943,
-        "lost": 787,
-        "mean_chance": 0.205764,
-        "tickets": 1026,
+        "hit_rate": 0.232264,
+        "lost": 790,
+        "mean_chance": 0.205831,
+        "tickets": 1029,
         "void": 0,
         "won": 239
        },
@@ -1058,22 +1058,22 @@
         "won": 174
        },
        "small": {
-        "hit_rate": 0.449318,
+        "hit_rate": 0.450923,
         "lost": 565,
-        "mean_chance": 0.425238,
-        "tickets": 1026,
+        "mean_chance": 0.425276,
+        "tickets": 1029,
         "void": 0,
-        "won": 461
+        "won": 464
        }
       },
       "small": {
-       "coverage": 0.291064,
-       "hit_rate": 0.449318,
+       "coverage": 0.291089,
+       "hit_rate": 0.450923,
        "lost": 565,
-       "mean_chance": 0.425238,
-       "tickets": 1026,
+       "mean_chance": 0.425276,
+       "tickets": 1029,
        "void": 0,
-       "won": 461
+       "won": 464
       }
      }
     },
@@ -1177,22 +1177,22 @@
       }
      },
      "2026": {
-      "confident_games": 111,
-      "games": 230,
+      "confident_games": 114,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.075,
-        "lost": 37,
-        "mean_chance": 0.050483,
-        "tickets": 40,
+        "hit_rate": 0.073171,
+        "lost": 38,
+        "mean_chance": 0.050357,
+        "tickets": 41,
         "void": 0,
         "won": 3
        },
        "medium": {
-        "hit_rate": 0.27451,
-        "lost": 74,
-        "mean_chance": 0.196597,
-        "tickets": 102,
+        "hit_rate": 0.266667,
+        "lost": 77,
+        "mean_chance": 0.196943,
+        "tickets": 105,
         "void": 0,
         "won": 28
        },
@@ -1205,41 +1205,41 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.509804,
-        "lost": 50,
-        "mean_chance": 0.399784,
-        "tickets": 102,
+        "hit_rate": 0.514286,
+        "lost": 51,
+        "mean_chance": 0.400143,
+        "tickets": 105,
         "void": 0,
-        "won": 52
+        "won": 54
        }
       },
       "small": {
-       "coverage": 0.443478,
-       "hit_rate": 0.509804,
-       "lost": 50,
-       "mean_chance": 0.399784,
-       "tickets": 102,
+       "coverage": 0.4375,
+       "hit_rate": 0.514286,
+       "lost": 51,
+       "mean_chance": 0.400143,
+       "tickets": 105,
        "void": 0,
-       "won": 52
+       "won": 54
       }
      },
      "all": {
-      "confident_games": 1715,
-      "games": 3525,
+      "confident_games": 1718,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.046455,
-        "lost": 780,
-        "mean_chance": 0.046193,
-        "tickets": 818,
+        "hit_rate": 0.046398,
+        "lost": 781,
+        "mean_chance": 0.046191,
+        "tickets": 819,
         "void": 0,
         "won": 38
        },
        "medium": {
-        "hit_rate": 0.209877,
-        "lost": 1280,
-        "mean_chance": 0.180006,
-        "tickets": 1620,
+        "hit_rate": 0.209489,
+        "lost": 1283,
+        "mean_chance": 0.180059,
+        "tickets": 1623,
         "void": 0,
         "won": 340
        },
@@ -1252,22 +1252,22 @@
         "won": 105
        },
        "small": {
-        "hit_rate": 0.424691,
-        "lost": 932,
-        "mean_chance": 0.378788,
-        "tickets": 1620,
+        "hit_rate": 0.425139,
+        "lost": 933,
+        "mean_chance": 0.37885,
+        "tickets": 1623,
         "void": 0,
-        "won": 688
+        "won": 690
        }
       },
       "small": {
-       "coverage": 0.459574,
-       "hit_rate": 0.424691,
-       "lost": 932,
-       "mean_chance": 0.378788,
-       "tickets": 1620,
+       "coverage": 0.459123,
+       "hit_rate": 0.425139,
+       "lost": 933,
+       "mean_chance": 0.37885,
+       "tickets": 1623,
        "void": 0,
-       "won": 688
+       "won": 690
       }
      }
     },
@@ -1371,22 +1371,22 @@
       }
      },
      "2026": {
-      "confident_games": 111,
-      "games": 230,
+      "confident_games": 114,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.1,
-        "lost": 18,
-        "mean_chance": 0.058163,
-        "tickets": 20,
+        "hit_rate": 0.095238,
+        "lost": 19,
+        "mean_chance": 0.057551,
+        "tickets": 21,
         "void": 0,
         "won": 2
        },
        "medium": {
-        "hit_rate": 0.293478,
-        "lost": 65,
-        "mean_chance": 0.204798,
-        "tickets": 92,
+        "hit_rate": 0.284211,
+        "lost": 68,
+        "mean_chance": 0.204921,
+        "tickets": 95,
         "void": 0,
         "won": 27
        },
@@ -1399,41 +1399,41 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.532609,
-        "lost": 43,
-        "mean_chance": 0.414228,
-        "tickets": 92,
+        "hit_rate": 0.536842,
+        "lost": 44,
+        "mean_chance": 0.414168,
+        "tickets": 95,
         "void": 0,
-        "won": 49
+        "won": 51
        }
       },
       "small": {
-       "coverage": 0.4,
-       "hit_rate": 0.532609,
-       "lost": 43,
-       "mean_chance": 0.414228,
-       "tickets": 92,
+       "coverage": 0.395833,
+       "hit_rate": 0.536842,
+       "lost": 44,
+       "mean_chance": 0.414168,
+       "tickets": 95,
        "void": 0,
-       "won": 49
+       "won": 51
       }
      },
      "all": {
-      "confident_games": 1715,
-      "games": 3525,
+      "confident_games": 1718,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.051351,
-        "lost": 351,
-        "mean_chance": 0.053671,
-        "tickets": 370,
+        "hit_rate": 0.051213,
+        "lost": 352,
+        "mean_chance": 0.053649,
+        "tickets": 371,
         "void": 0,
         "won": 19
        },
        "medium": {
-        "hit_rate": 0.219899,
-        "lost": 1082,
-        "mean_chance": 0.188638,
-        "tickets": 1387,
+        "hit_rate": 0.219424,
+        "lost": 1085,
+        "mean_chance": 0.188681,
+        "tickets": 1390,
         "void": 0,
         "won": 305
        },
@@ -1446,22 +1446,22 @@
         "won": 113
        },
        "small": {
-        "hit_rate": 0.43732,
-        "lost": 781,
-        "mean_chance": 0.397539,
-        "tickets": 1388,
+        "hit_rate": 0.437815,
+        "lost": 782,
+        "mean_chance": 0.397571,
+        "tickets": 1391,
         "void": 0,
-        "won": 607
+        "won": 609
        }
       },
       "small": {
-       "coverage": 0.393759,
-       "hit_rate": 0.43732,
-       "lost": 781,
-       "mean_chance": 0.397539,
-       "tickets": 1388,
+       "coverage": 0.393494,
+       "hit_rate": 0.437815,
+       "lost": 782,
+       "mean_chance": 0.397571,
+       "tickets": 1391,
        "void": 0,
-       "won": 607
+       "won": 609
       }
      }
     },
@@ -1565,8 +1565,8 @@
       }
      },
      "2026": {
-      "confident_games": 111,
-      "games": 230,
+      "confident_games": 114,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.142857,
@@ -1577,10 +1577,10 @@
         "won": 1
        },
        "medium": {
-        "hit_rate": 0.287671,
-        "lost": 52,
-        "mean_chance": 0.217919,
-        "tickets": 73,
+        "hit_rate": 0.28,
+        "lost": 54,
+        "mean_chance": 0.218533,
+        "tickets": 75,
         "void": 0,
         "won": 21
        },
@@ -1593,27 +1593,27 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.589041,
+        "hit_rate": 0.6,
         "lost": 30,
-        "mean_chance": 0.439182,
-        "tickets": 73,
+        "mean_chance": 0.440127,
+        "tickets": 75,
         "void": 0,
-        "won": 43
+        "won": 45
        }
       },
       "small": {
-       "coverage": 0.317391,
-       "hit_rate": 0.589041,
+       "coverage": 0.3125,
+       "hit_rate": 0.6,
        "lost": 30,
-       "mean_chance": 0.439182,
-       "tickets": 73,
+       "mean_chance": 0.440127,
+       "tickets": 75,
        "void": 0,
-       "won": 43
+       "won": 45
       }
      },
      "all": {
-      "confident_games": 1715,
-      "games": 3525,
+      "confident_games": 1718,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.090909,
@@ -1624,10 +1624,10 @@
         "won": 9
        },
        "medium": {
-        "hit_rate": 0.227528,
-        "lost": 825,
-        "mean_chance": 0.201414,
-        "tickets": 1068,
+        "hit_rate": 0.227103,
+        "lost": 827,
+        "mean_chance": 0.201488,
+        "tickets": 1070,
         "void": 0,
         "won": 243
        },
@@ -1640,22 +1640,22 @@
         "won": 113
        },
        "small": {
-        "hit_rate": 0.451311,
+        "hit_rate": 0.452336,
         "lost": 586,
-        "mean_chance": 0.423442,
-        "tickets": 1068,
+        "mean_chance": 0.423538,
+        "tickets": 1070,
         "void": 0,
-        "won": 482
+        "won": 484
        }
       },
       "small": {
-       "coverage": 0.302979,
-       "hit_rate": 0.451311,
+       "coverage": 0.302687,
+       "hit_rate": 0.452336,
        "lost": 586,
-       "mean_chance": 0.423442,
-       "tickets": 1068,
+       "mean_chance": 0.423538,
+       "tickets": 1070,
        "void": 0,
-       "won": 482
+       "won": 484
       }
      }
     },
@@ -1759,8 +1759,8 @@
       }
      },
      "2026": {
-      "confident_games": 111,
-      "games": 230,
+      "confident_games": 114,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.0,
@@ -1771,10 +1771,10 @@
         "won": 0
        },
        "medium": {
-        "hit_rate": 0.314815,
-        "lost": 37,
-        "mean_chance": 0.233185,
-        "tickets": 54,
+        "hit_rate": 0.309091,
+        "lost": 38,
+        "mean_chance": 0.234563,
+        "tickets": 55,
         "void": 0,
         "won": 17
        },
@@ -1787,27 +1787,27 @@
         "won": 4
        },
        "small": {
-        "hit_rate": 0.62963,
+        "hit_rate": 0.636364,
         "lost": 20,
-        "mean_chance": 0.468835,
-        "tickets": 54,
+        "mean_chance": 0.471403,
+        "tickets": 55,
         "void": 0,
-        "won": 34
+        "won": 35
        }
       },
       "small": {
-       "coverage": 0.234783,
-       "hit_rate": 0.62963,
+       "coverage": 0.229167,
+       "hit_rate": 0.636364,
        "lost": 20,
-       "mean_chance": 0.468835,
-       "tickets": 54,
+       "mean_chance": 0.471403,
+       "tickets": 55,
        "void": 0,
-       "won": 34
+       "won": 35
       }
      },
      "all": {
-      "confident_games": 1715,
-      "games": 3525,
+      "confident_games": 1718,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.1,
@@ -1818,10 +1818,10 @@
         "won": 2
        },
        "medium": {
-        "hit_rate": 0.255319,
-        "lost": 560,
-        "mean_chance": 0.215881,
-        "tickets": 752,
+        "hit_rate": 0.25498,
+        "lost": 561,
+        "mean_chance": 0.216005,
+        "tickets": 753,
         "void": 0,
         "won": 192
        },
@@ -1834,22 +1834,22 @@
         "won": 120
        },
        "small": {
-        "hit_rate": 0.482713,
+        "hit_rate": 0.4834,
         "lost": 389,
-        "mean_chance": 0.450487,
-        "tickets": 752,
+        "mean_chance": 0.450698,
+        "tickets": 753,
         "void": 0,
-        "won": 363
+        "won": 364
        }
       },
       "small": {
-       "coverage": 0.213333,
-       "hit_rate": 0.482713,
+       "coverage": 0.213013,
+       "hit_rate": 0.4834,
        "lost": 389,
-       "mean_chance": 0.450487,
-       "tickets": 752,
+       "mean_chance": 0.450698,
+       "tickets": 753,
        "void": 0,
-       "won": 363
+       "won": 364
       }
      }
     },
@@ -1953,22 +1953,22 @@
       }
      },
      "2026": {
-      "confident_games": 83,
-      "games": 230,
+      "confident_games": 85,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.066667,
-        "lost": 28,
-        "mean_chance": 0.049887,
-        "tickets": 30,
+        "hit_rate": 0.064516,
+        "lost": 29,
+        "mean_chance": 0.049739,
+        "tickets": 31,
         "void": 0,
         "won": 2
        },
        "medium": {
-        "hit_rate": 0.276316,
-        "lost": 55,
-        "mean_chance": 0.205658,
-        "tickets": 76,
+        "hit_rate": 0.269231,
+        "lost": 57,
+        "mean_chance": 0.206563,
+        "tickets": 78,
         "void": 0,
         "won": 21
        },
@@ -1981,41 +1981,41 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.552632,
+        "hit_rate": 0.564103,
         "lost": 34,
-        "mean_chance": 0.421318,
-        "tickets": 76,
+        "mean_chance": 0.422684,
+        "tickets": 78,
         "void": 0,
-        "won": 42
+        "won": 44
        }
       },
       "small": {
-       "coverage": 0.330435,
-       "hit_rate": 0.552632,
+       "coverage": 0.325,
+       "hit_rate": 0.564103,
        "lost": 34,
-       "mean_chance": 0.421318,
-       "tickets": 76,
+       "mean_chance": 0.422684,
+       "tickets": 78,
        "void": 0,
-       "won": 42
+       "won": 44
       }
      },
      "all": {
-      "confident_games": 1281,
-      "games": 3525,
+      "confident_games": 1283,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.051447,
-        "lost": 590,
-        "mean_chance": 0.046069,
-        "tickets": 622,
+        "hit_rate": 0.051364,
+        "lost": 591,
+        "mean_chance": 0.046068,
+        "tickets": 623,
         "void": 0,
         "won": 32
        },
        "medium": {
-        "hit_rate": 0.212644,
-        "lost": 959,
-        "mean_chance": 0.187154,
-        "tickets": 1218,
+        "hit_rate": 0.212295,
+        "lost": 961,
+        "mean_chance": 0.187242,
+        "tickets": 1220,
         "void": 0,
         "won": 259
        },
@@ -2028,22 +2028,22 @@
         "won": 83
        },
        "small": {
-        "hit_rate": 0.446634,
+        "hit_rate": 0.447541,
         "lost": 674,
-        "mean_chance": 0.397999,
-        "tickets": 1218,
+        "mean_chance": 0.398125,
+        "tickets": 1220,
         "void": 0,
-        "won": 544
+        "won": 546
        }
       },
       "small": {
-       "coverage": 0.345532,
-       "hit_rate": 0.446634,
+       "coverage": 0.34512,
+       "hit_rate": 0.447541,
        "lost": 674,
-       "mean_chance": 0.397999,
-       "tickets": 1218,
+       "mean_chance": 0.398125,
+       "tickets": 1220,
        "void": 0,
-       "won": 544
+       "won": 546
       }
      }
     },
@@ -2147,22 +2147,22 @@
       }
      },
      "2026": {
-      "confident_games": 83,
-      "games": 230,
+      "confident_games": 85,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.083333,
-        "lost": 11,
-        "mean_chance": 0.059882,
-        "tickets": 12,
+        "hit_rate": 0.076923,
+        "lost": 12,
+        "mean_chance": 0.058761,
+        "tickets": 13,
         "void": 0,
         "won": 1
        },
        "medium": {
-        "hit_rate": 0.291667,
-        "lost": 51,
-        "mean_chance": 0.209905,
-        "tickets": 72,
+        "hit_rate": 0.283784,
+        "lost": 53,
+        "mean_chance": 0.210744,
+        "tickets": 74,
         "void": 0,
         "won": 21
        },
@@ -2175,41 +2175,41 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.583333,
+        "hit_rate": 0.594595,
         "lost": 30,
-        "mean_chance": 0.428313,
-        "tickets": 72,
+        "mean_chance": 0.429564,
+        "tickets": 74,
         "void": 0,
-        "won": 42
+        "won": 44
        }
       },
       "small": {
-       "coverage": 0.313043,
-       "hit_rate": 0.583333,
+       "coverage": 0.308333,
+       "hit_rate": 0.594595,
        "lost": 30,
-       "mean_chance": 0.428313,
-       "tickets": 72,
+       "mean_chance": 0.429564,
+       "tickets": 74,
        "void": 0,
-       "won": 42
+       "won": 44
       }
      },
      "all": {
-      "confident_games": 1281,
-      "games": 3525,
+      "confident_games": 1283,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.048951,
-        "lost": 272,
-        "mean_chance": 0.053151,
-        "tickets": 286,
+        "hit_rate": 0.04878,
+        "lost": 273,
+        "mean_chance": 0.053124,
+        "tickets": 287,
         "void": 0,
         "won": 14
        },
        "medium": {
-        "hit_rate": 0.219944,
-        "lost": 837,
-        "mean_chance": 0.194459,
-        "tickets": 1073,
+        "hit_rate": 0.219535,
+        "lost": 839,
+        "mean_chance": 0.194545,
+        "tickets": 1075,
         "void": 0,
         "won": 236
        },
@@ -2222,22 +2222,22 @@
         "won": 89
        },
        "small": {
-        "hit_rate": 0.458101,
+        "hit_rate": 0.459108,
         "lost": 582,
-        "mean_chance": 0.413814,
-        "tickets": 1074,
+        "mean_chance": 0.413927,
+        "tickets": 1076,
         "void": 0,
-        "won": 492
+        "won": 494
        }
       },
       "small": {
-       "coverage": 0.304681,
-       "hit_rate": 0.458101,
+       "coverage": 0.304385,
+       "hit_rate": 0.459108,
        "lost": 582,
-       "mean_chance": 0.413814,
-       "tickets": 1074,
+       "mean_chance": 0.413927,
+       "tickets": 1076,
        "void": 0,
-       "won": 492
+       "won": 494
       }
      }
     },
@@ -2341,8 +2341,8 @@
       }
      },
      "2026": {
-      "confident_games": 83,
-      "games": 230,
+      "confident_games": 85,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.166667,
@@ -2353,10 +2353,10 @@
         "won": 1
        },
        "medium": {
-        "hit_rate": 0.285714,
-        "lost": 40,
-        "mean_chance": 0.225403,
-        "tickets": 56,
+        "hit_rate": 0.275862,
+        "lost": 42,
+        "mean_chance": 0.225939,
+        "tickets": 58,
         "void": 0,
         "won": 16
        },
@@ -2369,27 +2369,27 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.642857,
+        "hit_rate": 0.655172,
         "lost": 20,
-        "mean_chance": 0.456855,
-        "tickets": 56,
+        "mean_chance": 0.457467,
+        "tickets": 58,
         "void": 0,
-        "won": 36
+        "won": 38
        }
       },
       "small": {
-       "coverage": 0.243478,
-       "hit_rate": 0.642857,
+       "coverage": 0.241667,
+       "hit_rate": 0.655172,
        "lost": 20,
-       "mean_chance": 0.456855,
-       "tickets": 56,
+       "mean_chance": 0.457467,
+       "tickets": 58,
        "void": 0,
-       "won": 36
+       "won": 38
       }
      },
      "all": {
-      "confident_games": 1281,
-      "games": 3525,
+      "confident_games": 1283,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.075949,
@@ -2400,10 +2400,10 @@
         "won": 6
        },
        "medium": {
-        "hit_rate": 0.230585,
-        "lost": 644,
-        "mean_chance": 0.207595,
-        "tickets": 837,
+        "hit_rate": 0.230036,
+        "lost": 646,
+        "mean_chance": 0.207675,
+        "tickets": 839,
         "void": 0,
         "won": 193
        },
@@ -2416,22 +2416,22 @@
         "won": 90
        },
        "small": {
-        "hit_rate": 0.479092,
+        "hit_rate": 0.480334,
         "lost": 436,
-        "mean_chance": 0.439106,
-        "tickets": 837,
+        "mean_chance": 0.439191,
+        "tickets": 839,
         "void": 0,
-        "won": 401
+        "won": 403
        }
       },
       "small": {
-       "coverage": 0.237447,
-       "hit_rate": 0.479092,
+       "coverage": 0.237341,
+       "hit_rate": 0.480334,
        "lost": 436,
-       "mean_chance": 0.439106,
-       "tickets": 837,
+       "mean_chance": 0.439191,
+       "tickets": 839,
        "void": 0,
-       "won": 401
+       "won": 403
       }
      }
     },
@@ -2535,8 +2535,8 @@
       }
      },
      "2026": {
-      "confident_games": 83,
-      "games": 230,
+      "confident_games": 85,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.0,
@@ -2547,10 +2547,10 @@
         "won": 0
        },
        "medium": {
-        "hit_rate": 0.309524,
-        "lost": 29,
-        "mean_chance": 0.239687,
-        "tickets": 42,
+        "hit_rate": 0.302326,
+        "lost": 30,
+        "mean_chance": 0.241299,
+        "tickets": 43,
         "void": 0,
         "won": 13
        },
@@ -2563,27 +2563,27 @@
         "won": 4
        },
        "small": {
-        "hit_rate": 0.666667,
+        "hit_rate": 0.674419,
         "lost": 14,
-        "mean_chance": 0.486669,
-        "tickets": 42,
+        "mean_chance": 0.489538,
+        "tickets": 43,
         "void": 0,
-        "won": 28
+        "won": 29
        }
       },
       "small": {
-       "coverage": 0.182609,
-       "hit_rate": 0.666667,
+       "coverage": 0.179167,
+       "hit_rate": 0.674419,
        "lost": 14,
-       "mean_chance": 0.486669,
-       "tickets": 42,
+       "mean_chance": 0.489538,
+       "tickets": 43,
        "void": 0,
-       "won": 28
+       "won": 29
       }
      },
      "all": {
-      "confident_games": 1281,
-      "games": 3525,
+      "confident_games": 1283,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.0625,
@@ -2594,10 +2594,10 @@
         "won": 1
        },
        "medium": {
-        "hit_rate": 0.253807,
-        "lost": 441,
-        "mean_chance": 0.222698,
-        "tickets": 591,
+        "hit_rate": 0.253378,
+        "lost": 442,
+        "mean_chance": 0.222843,
+        "tickets": 592,
         "void": 0,
         "won": 150
        },
@@ -2610,22 +2610,22 @@
         "won": 96
        },
        "small": {
-        "hit_rate": 0.505922,
+        "hit_rate": 0.506757,
         "lost": 292,
-        "mean_chance": 0.467281,
-        "tickets": 591,
+        "mean_chance": 0.467522,
+        "tickets": 592,
         "void": 0,
-        "won": 299
+        "won": 300
        }
       },
       "small": {
-       "coverage": 0.16766,
-       "hit_rate": 0.505922,
+       "coverage": 0.167468,
+       "hit_rate": 0.506757,
        "lost": 292,
-       "mean_chance": 0.467281,
-       "tickets": 591,
+       "mean_chance": 0.467522,
+       "tickets": 592,
        "void": 0,
-       "won": 299
+       "won": 300
       }
      }
     },
@@ -2730,7 +2730,7 @@
      },
      "2026": {
       "confident_games": 43,
-      "games": 230,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.071429,
@@ -2766,7 +2766,7 @@
        }
       },
       "small": {
-       "coverage": 0.178261,
+       "coverage": 0.170833,
        "hit_rate": 0.634146,
        "lost": 15,
        "mean_chance": 0.445056,
@@ -2777,7 +2777,7 @@
      },
      "all": {
       "confident_games": 716,
-      "games": 3525,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.052198,
@@ -2813,7 +2813,7 @@
        }
       },
       "small": {
-       "coverage": 0.195745,
+       "coverage": 0.195191,
        "hit_rate": 0.471014,
        "lost": 365,
        "mean_chance": 0.427789,
@@ -2924,7 +2924,7 @@
      },
      "2026": {
       "confident_games": 43,
-      "games": 230,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.166667,
@@ -2960,7 +2960,7 @@
        }
       },
       "small": {
-       "coverage": 0.169565,
+       "coverage": 0.1625,
        "hit_rate": 0.641026,
        "lost": 14,
        "mean_chance": 0.450245,
@@ -2971,7 +2971,7 @@
      },
      "all": {
       "confident_games": 716,
-      "games": 3525,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.05618,
@@ -3007,7 +3007,7 @@
        }
       },
       "small": {
-       "coverage": 0.175603,
+       "coverage": 0.175106,
        "hit_rate": 0.481422,
        "lost": 321,
        "mean_chance": 0.442358,
@@ -3118,7 +3118,7 @@
      },
      "2026": {
       "confident_games": 43,
-      "games": 230,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.5,
@@ -3154,7 +3154,7 @@
        }
       },
       "small": {
-       "coverage": 0.134783,
+       "coverage": 0.129167,
        "hit_rate": 0.677419,
        "lost": 10,
        "mean_chance": 0.477866,
@@ -3165,7 +3165,7 @@
      },
      "all": {
       "confident_games": 716,
-      "games": 3525,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.08,
@@ -3201,7 +3201,7 @@
        }
       },
       "small": {
-       "coverage": 0.14156,
+       "coverage": 0.14116,
        "hit_rate": 0.49499,
        "lost": 252,
        "mean_chance": 0.46573,
@@ -3312,7 +3312,7 @@
      },
      "2026": {
       "confident_games": 43,
-      "games": 230,
+      "games": 240,
       "kinds": {
        "large": {
         "hit_rate": 0.0,
@@ -3348,7 +3348,7 @@
        }
       },
       "small": {
-       "coverage": 0.108696,
+       "coverage": 0.104167,
        "hit_rate": 0.68,
        "lost": 8,
        "mean_chance": 0.496829,
@@ -3359,7 +3359,7 @@
      },
      "all": {
       "confident_games": 716,
-      "games": 3525,
+      "games": 3535,
       "kinds": {
        "large": {
         "hit_rate": 0.0,
@@ -3395,7 +3395,7 @@
        }
       },
       "small": {
-       "coverage": 0.100993,
+       "coverage": 0.100707,
        "hit_rate": 0.52809,
        "lost": 168,
        "mean_chance": 0.495243,
@@ -3506,22 +3506,22 @@
       }
      },
      "2026": {
-      "confident_games": 64,
-      "games": 230,
+      "confident_games": 66,
+      "games": 240,
       "kinds": {
        "large": {
-        "hit_rate": 0.058824,
-        "lost": 48,
-        "mean_chance": 0.038988,
-        "tickets": 51,
+        "hit_rate": 0.056604,
+        "lost": 50,
+        "mean_chance": 0.038978,
+        "tickets": 53,
         "void": 0,
         "won": 3
        },
        "medium": {
-        "hit_rate": 0.3125,
-        "lost": 44,
-        "mean_chance": 0.203764,
-        "tickets": 64,
+        "hit_rate": 0.30303,
+        "lost": 46,
+        "mean_chance": 0.204891,
+        "tickets": 66,
         "void": 0,
         "won": 20
        },
@@ -3534,41 +3534,41 @@
         "won": 2
        },
        "small": {
-        "hit_rate": 0.5625,
+        "hit_rate": 0.575758,
         "lost": 28,
-        "mean_chance": 0.420246,
-        "tickets": 64,
+        "mean_chance": 0.421893,
+        "tickets": 66,
         "void": 0,
-        "won": 36
+        "won": 38
        }
       },
       "small": {
-       "coverage": 0.278261,
-       "hit_rate": 0.5625,
+       "coverage": 0.275,
+       "hit_rate": 0.575758,
        "lost": 28,
-       "mean_chance": 0.420246,
-       "tickets": 64,
+       "mean_chance": 0.421893,
+       "tickets": 66,
        "void": 0,
-       "won": 36
+       "won": 38
       }
      },
      "all": {
-      "confident_games": 1022,
-      "games": 3525,
+      "confident_games": 1024,
+      "games": 3535,
       "kinds": {
        "large": {
-        "hit_rate": 0.03871,
-        "lost": 894,
-        "mean_chance": 0.038677,
-        "tickets": 930,
+        "hit_rate": 0.038627,
+        "lost": 896,
+        "mean_chance": 0.038678,
+        "tickets": 932,
         "void": 0,
         "won": 36
        },
        "medium": {
-        "hit_rate": 0.217221,
-        "lost": 800,
-        "mean_chance": 0.189302,
-        "tickets": 1022,
+        "hit_rate": 0.216797,
+        "lost": 802,
+        "mean_chance": 0.189403,
+        "tickets": 1024,
         "void": 0,
         "won": 222
        },
@@ -3581,22 +3581,22 @@
         "won": 71
        },
        "small": {
-        "hit_rate": 0.456947,
+        "hit_rate": 0.458008,
         "lost": 555,
-        "mean_chance": 0.404713,
-        "tickets": 1022,
+        "mean_chance": 0.404849,
+        "tickets": 1024,
         "void": 0,
-        "won": 467
+        "won": 469
        }
       },
       "small": {
-       "coverage": 0.289929,
-       "hit_rate": 0.456947,
+       "coverage": 0.289675,
+       "hit_rate": 0.458008,
        "lost": 555,
-       "mean_chance": 0.404713,
-       "tickets": 1022,
+       "mean_chance": 0.404849,
+       "tickets": 1024,
        "void": 0,
-       "won": 467
+       "won": 469
       }
      }
     },
@@ -3626,11 +3626,11 @@
     },
     {
      "hi": 0.05,
-     "hit_rate": 0.041727,
+     "hit_rate": 0.041607,
      "lo": 0.025,
-     "mean_chance": 0.036477,
-     "mean_chance_graded": 0.037939,
-     "tickets": 695
+     "mean_chance": 0.036484,
+     "mean_chance_graded": 0.038002,
+     "tickets": 697
     },
     {
      "hi": 0.1,
@@ -3644,8 +3644,8 @@
    "coverage": {
     "2014-2019": 0.262797,
     "2020-2025": 0.270526,
-    "2026": 0.221739,
-    "all": 0.26383
+    "2026": 0.220833,
+    "all": 0.263649
    },
    "meters": {
     "2014-2019": {
@@ -3698,17 +3698,17 @@
      "won": 18
     },
     "2026": {
-     "graded": 51,
-     "hit_rate": 0.058824,
+     "graded": 53,
+     "hit_rate": 0.056604,
      "hit_rate_reason": null,
-     "lost": 48,
-     "mean_chance": 0.038988,
-     "mean_chance_graded": 0.040528,
-     "not_built": 179,
+     "lost": 50,
+     "mean_chance": 0.038978,
+     "mean_chance_graded": 0.041258,
+     "not_built": 187,
      "not_built_why": {
       "no TD leg with a chance of 27.5% or more available": 2,
       "no TD leg with a chance of 27.5% or more on a second player available": 11,
-      "not a confident game: the pick's chance is below 72.5%": 166
+      "not a confident game: the pick's chance is below 72.5%": 174
      },
      "pending": 0,
      "profit": null,
@@ -3717,23 +3717,23 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 51,
+     "tickets": 53,
      "void": 0,
      "won": 3
     },
     "all": {
-     "graded": 930,
-     "hit_rate": 0.03871,
+     "graded": 932,
+     "hit_rate": 0.038627,
      "hit_rate_reason": null,
-     "lost": 894,
-     "mean_chance": 0.038677,
-     "mean_chance_graded": 0.040075,
-     "not_built": 2595,
+     "lost": 896,
+     "mean_chance": 0.038678,
+     "mean_chance_graded": 0.040118,
+     "not_built": 2603,
      "not_built_why": {
       "no TD leg with a chance of 27.5% or more available": 13,
       "no TD leg with a chance of 27.5% or more on a second player available": 78,
       "no result leg on the pick's side (its WIN or SPREAD) available": 1,
-      "not a confident game: the pick's chance is below 72.5%": 2503
+      "not a confident game: the pick's chance is below 72.5%": 2511
      },
      "pending": 0,
      "profit": null,
@@ -3742,7 +3742,7 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 930,
+     "tickets": 932,
      "void": 0,
      "won": 36
     }
@@ -3768,11 +3768,11 @@
     },
     {
      "hi": 0.2,
-     "hit_rate": 0.217391,
+     "hit_rate": 0.216718,
      "lo": 0.15,
-     "mean_chance": 0.177596,
-     "mean_chance_graded": 0.178946,
-     "tickets": 322
+     "mean_chance": 0.177581,
+     "mean_chance_graded": 0.178927,
+     "tickets": 323
     },
     {
      "hi": 0.25,
@@ -3792,11 +3792,11 @@
     },
     {
      "hi": 0.4,
-     "hit_rate": 0.272727,
+     "hit_rate": 0.266667,
      "lo": 0.3,
-     "mean_chance": 0.321663,
-     "mean_chance_graded": 0.321663,
-     "tickets": 44
+     "mean_chance": 0.321382,
+     "mean_chance_graded": 0.321382,
+     "tickets": 45
     },
     {
      "hi": 0.45,
@@ -3810,8 +3810,8 @@
    "coverage": {
     "2014-2019": 0.286517,
     "2020-2025": 0.294743,
-    "2026": 0.278261,
-    "all": 0.289929
+    "2026": 0.275,
+    "all": 0.289675
    },
    "meters": {
     "2014-2019": {
@@ -3859,15 +3859,15 @@
      "won": 113
     },
     "2026": {
-     "graded": 64,
-     "hit_rate": 0.3125,
+     "graded": 66,
+     "hit_rate": 0.30303,
      "hit_rate_reason": null,
-     "lost": 44,
-     "mean_chance": 0.203764,
-     "mean_chance_graded": 0.203764,
-     "not_built": 166,
+     "lost": 46,
+     "mean_chance": 0.204891,
+     "mean_chance_graded": 0.204891,
+     "not_built": 174,
      "not_built_why": {
-      "not a confident game: the pick's chance is below 72.5%": 166
+      "not a confident game: the pick's chance is below 72.5%": 174
      },
      "pending": 0,
      "profit": null,
@@ -3876,20 +3876,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 64,
+     "tickets": 66,
      "void": 0,
      "won": 20
     },
     "all": {
-     "graded": 1022,
-     "hit_rate": 0.217221,
+     "graded": 1024,
+     "hit_rate": 0.216797,
      "hit_rate_reason": null,
-     "lost": 800,
-     "mean_chance": 0.189302,
-     "mean_chance_graded": 0.191269,
-     "not_built": 2503,
+     "lost": 802,
+     "mean_chance": 0.189403,
+     "mean_chance_graded": 0.191366,
+     "not_built": 2511,
      "not_built_why": {
-      "not a confident game: the pick's chance is below 72.5%": 2503
+      "not a confident game: the pick's chance is below 72.5%": 2511
      },
      "pending": 0,
      "profit": null,
@@ -3898,7 +3898,7 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1022,
+     "tickets": 1024,
      "void": 0,
      "won": 222
     }
@@ -3966,8 +3966,8 @@
    "coverage": {
     "2014-2019": 0.073658,
     "2020-2025": 0.070289,
-    "2026": 0.047826,
-    "all": 0.070355
+    "2026": 0.045833,
+    "all": 0.070156
    },
    "meters": {
     "2014-2019": {
@@ -4025,10 +4025,10 @@
      "lost": 9,
      "mean_chance": 0.231582,
      "mean_chance_graded": 0.231582,
-     "not_built": 219,
+     "not_built": 229,
      "not_built_why": {
-      "no rookie TD leg on the pick's team with a chance of 25% or more available": 49,
-      "not a confident game: the pick's chance is below 72.5%": 166,
+      "no rookie TD leg on the pick's team with a chance of 25% or more available": 51,
+      "not a confident game: the pick's chance is below 72.5%": 174,
       "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 4
      },
      "pending": 0,
@@ -4049,10 +4049,10 @@
      "lost": 177,
      "mean_chance": 0.266166,
      "mean_chance_graded": 0.266749,
-     "not_built": 3277,
+     "not_built": 3287,
      "not_built_why": {
-      "no rookie TD leg on the pick's team with a chance of 25% or more available": 704,
-      "not a confident game: the pick's chance is below 72.5%": 2503,
+      "no rookie TD leg on the pick's team with a chance of 25% or more available": 706,
+      "not a confident game: the pick's chance is below 72.5%": 2511,
       "the only rookie TD leg on the pick's team at 25% or more, with the pick's WIN, is SMALL's ticket": 70
      },
      "pending": 0,
@@ -4088,11 +4088,11 @@
     },
     {
      "hi": 0.4,
-     "hit_rate": 0.420673,
+     "hit_rate": 0.422062,
      "lo": 0.3,
-     "mean_chance": 0.354145,
-     "mean_chance_graded": 0.354753,
-     "tickets": 416
+     "mean_chance": 0.354109,
+     "mean_chance_graded": 0.354716,
+     "tickets": 417
     },
     {
      "hi": 0.45,
@@ -4120,18 +4120,18 @@
     },
     {
      "hi": 1.0,
-     "hit_rate": 0.645161,
+     "hit_rate": 0.65625,
      "lo": 0.6,
-     "mean_chance": 0.643892,
-     "mean_chance_graded": 0.643892,
-     "tickets": 31
+     "mean_chance": 0.642835,
+     "mean_chance_graded": 0.642835,
+     "tickets": 32
     }
    ],
    "coverage": {
     "2014-2019": 0.286517,
     "2020-2025": 0.294743,
-    "2026": 0.278261,
-    "all": 0.289929
+    "2026": 0.275,
+    "all": 0.289675
    },
    "meters": {
     "2014-2019": {
@@ -4179,15 +4179,15 @@
      "won": 226
     },
     "2026": {
-     "graded": 64,
-     "hit_rate": 0.5625,
+     "graded": 66,
+     "hit_rate": 0.575758,
      "hit_rate_reason": null,
      "lost": 28,
-     "mean_chance": 0.420246,
-     "mean_chance_graded": 0.420246,
-     "not_built": 166,
+     "mean_chance": 0.421893,
+     "mean_chance_graded": 0.421893,
+     "not_built": 174,
      "not_built_why": {
-      "not a confident game: the pick's chance is below 72.5%": 166
+      "not a confident game: the pick's chance is below 72.5%": 174
      },
      "pending": 0,
      "profit": null,
@@ -4196,20 +4196,20 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 64,
+     "tickets": 66,
      "void": 0,
-     "won": 36
+     "won": 38
     },
     "all": {
-     "graded": 1022,
-     "hit_rate": 0.456947,
+     "graded": 1024,
+     "hit_rate": 0.458008,
      "hit_rate_reason": null,
      "lost": 555,
-     "mean_chance": 0.404713,
-     "mean_chance_graded": 0.405271,
-     "not_built": 2503,
+     "mean_chance": 0.404849,
+     "mean_chance_graded": 0.405407,
+     "not_built": 2511,
      "not_built_why": {
-      "not a confident game: the pick's chance is below 72.5%": 2503
+      "not a confident game: the pick's chance is below 72.5%": 2511
      },
      "pending": 0,
      "profit": null,
@@ -4218,36 +4218,36 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1022,
+     "tickets": 1024,
      "void": 0,
-     "won": 467
+     "won": 469
     }
    }
   }
  },
  "known_bias": "In the backtest a TD candidate is a player who took a snap, so the replay knows who was active. Live, a pick who does not play is voided and the ticket is graded on its other legs.",
  "left_out": {
-  "not played yet": 42
+  "not played yet": 32
  },
  "no_edge": "Nothing here claims an edge. The market is hard to beat, and parlays multiply the margin of every leg; these tickets are the legs the engine rates most likely to land, not bets it rates profitable.",
  "no_edge_v2": "Nothing here claims an edge. Narrowing to likely legs raises the hit rate and lowers the payout; the market prices both. These are the legs the engine rates most likely to land, not bets it rates profitable.",
  "overlap": {
   "any_won": {
-   "games": 1022,
-   "independent": 0.618346,
-   "won": 515
+   "games": 1024,
+   "independent": 0.618802,
+   "won": 517
   },
   "medium_when_small_lost": {
-   "both_graded": 1022,
+   "both_graded": 1024,
    "medium_won": 3,
    "small_lost": 555
   },
   "note": "every game of the replay with its tickets graded; the independent figure is 1 minus the product of each ticket's miss chance at its kind's hit rate here",
   "rates": {
-   "large": 0.03871,
-   "medium": 0.217221,
+   "large": 0.038627,
+   "medium": 0.216797,
    "rookie": 0.28629,
-   "small": 0.456947
+   "small": 0.458008
   },
   "report_only": true
  },
@@ -4287,21 +4287,21 @@
    "3+",
    "under 0.5"
   ],
-  "tickets": 3222
+  "tickets": 3228
  },
  "td_prices": {
   "file": "nfl/data/td_price_history.csv.gz",
   "on_file": false,
   "rows": 0
  },
- "through": "2026-12-27T01:00:00Z",
+ "through": "2026-12-29T01:15:00Z",
  "v1_rule": "nfl/engine/nfl_sgp.py",
  "v1_same_games": {
   "games": {
    "2014-2019": 459,
    "2020-2025": 499,
-   "2026": 64,
-   "all": 1022
+   "2026": 66,
+   "all": 1024
   },
   "kinds": {
    "large": {
@@ -4348,12 +4348,12 @@
      "won": 17
     },
     "2026": {
-     "graded": 64,
-     "hit_rate": 0.078125,
+     "graded": 66,
+     "hit_rate": 0.075758,
      "hit_rate_reason": null,
-     "lost": 59,
-     "mean_chance": 0.035478,
-     "mean_chance_graded": 0.037021,
+     "lost": 61,
+     "mean_chance": 0.035576,
+     "mean_chance_graded": 0.037713,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4363,17 +4363,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 64,
+     "tickets": 66,
      "void": 0,
      "won": 5
     },
     "all": {
-     "graded": 1021,
-     "hit_rate": 0.042116,
+     "graded": 1023,
+     "hit_rate": 0.042033,
      "hit_rate_reason": null,
-     "lost": 978,
-     "mean_chance": 0.037998,
-     "mean_chance_graded": 0.039272,
+     "lost": 980,
+     "mean_chance": 0.038,
+     "mean_chance_graded": 0.039312,
      "not_built": 1,
      "not_built_why": {
       "no TOTAL leg available": 1
@@ -4385,7 +4385,7 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1021,
+     "tickets": 1023,
      "void": 0,
      "won": 43
     }
@@ -4432,12 +4432,12 @@
      "won": 114
     },
     "2026": {
-     "graded": 64,
-     "hit_rate": 0.3125,
+     "graded": 66,
+     "hit_rate": 0.30303,
      "hit_rate_reason": null,
-     "lost": 44,
-     "mean_chance": 0.207895,
-     "mean_chance_graded": 0.207895,
+     "lost": 46,
+     "mean_chance": 0.208897,
+     "mean_chance_graded": 0.208897,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4447,17 +4447,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 64,
+     "tickets": 66,
      "void": 0,
      "won": 20
     },
     "all": {
-     "graded": 1022,
-     "hit_rate": 0.217221,
+     "graded": 1024,
+     "hit_rate": 0.216797,
      "hit_rate_reason": null,
-     "lost": 800,
-     "mean_chance": 0.191789,
-     "mean_chance_graded": 0.193836,
+     "lost": 802,
+     "mean_chance": 0.191885,
+     "mean_chance_graded": 0.193928,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4467,7 +4467,7 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1022,
+     "tickets": 1024,
      "void": 0,
      "won": 222
     }
@@ -4526,9 +4526,9 @@
      "lost": 15,
      "mean_chance": 0.138529,
      "mean_chance_graded": 0.138529,
-     "not_built": 46,
+     "not_built": 48,
      "not_built_why": {
-      "no rookie TD leg with a chance of 25% or more available": 42,
+      "no rookie TD leg with a chance of 25% or more available": 44,
       "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 4
      },
      "pending": 0,
@@ -4549,9 +4549,9 @@
      "lost": 342,
      "mean_chance": 0.178696,
      "mean_chance_graded": 0.179351,
-     "not_built": 597,
+     "not_built": 599,
      "not_built_why": {
-      "no rookie TD leg with a chance of 25% or more available": 550,
+      "no rookie TD leg with a chance of 25% or more available": 552,
       "the only rookie TD leg at 25% or more, with his team's WIN, is SMALL's ticket": 47
      },
      "pending": 0,
@@ -4608,12 +4608,12 @@
      "won": 231
     },
     "2026": {
-     "graded": 64,
-     "hit_rate": 0.5625,
+     "graded": 66,
+     "hit_rate": 0.575758,
      "hit_rate_reason": null,
      "lost": 28,
-     "mean_chance": 0.420246,
-     "mean_chance_graded": 0.420246,
+     "mean_chance": 0.421893,
+     "mean_chance_graded": 0.421893,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4623,17 +4623,17 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 64,
+     "tickets": 66,
      "void": 0,
-     "won": 36
+     "won": 38
     },
     "all": {
-     "graded": 1022,
-     "hit_rate": 0.452055,
+     "graded": 1024,
+     "hit_rate": 0.453125,
      "hit_rate_reason": null,
      "lost": 560,
-     "mean_chance": 0.406916,
-     "mean_chance_graded": 0.407475,
+     "mean_chance": 0.407049,
+     "mean_chance_graded": 0.407606,
      "not_built": 0,
      "not_built_why": {},
      "pending": 0,
@@ -4643,9 +4643,9 @@
      "roi_reason": "no anytime-TD price history on file",
      "roi_tickets": 0,
      "stake": 10.0,
-     "tickets": 1022,
+     "tickets": 1024,
      "void": 0,
-     "won": 462
+     "won": 464
     }
    }
   },
