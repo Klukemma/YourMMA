@@ -241,8 +241,16 @@ def _render(tmp_path, week, store=None, no_storage=False, odds_inputs=(), stake_
     return json.loads(out.stdout)
 
 
+def _fixed(x, d):
+    """JavaScript's Number.prototype.toFixed(d): the exact double, a tie
+    rounded away from zero - Python's format rounds a tie to even, so
+    0.5625 * 100 is "56.3" in the app and "56.2" in an f-string."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(float(x)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+
+
 def _pct(x, d=1):
-    return f"{x * 100:.{d}f}%"
+    return f"{_fixed(x * 100, d)}%"
 
 
 def _bar(x):
@@ -251,8 +259,8 @@ def _bar(x):
 
 
 def _signed(x, d=1):
-    r = round(x, d)
-    return f"{0:.{d}f}" if r == 0 else f"{'+' if r > 0 else '−'}{abs(r):.{d}f}"
+    r = float(_fixed(x, d))
+    return _fixed(0, d) if r == 0 else f"{'+' if r > 0 else '−'}{_fixed(abs(r), d)}"
 
 
 def _ticket_html(html, game_id, kind):
