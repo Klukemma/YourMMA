@@ -38529,7 +38529,7 @@
    "day": "2027-01-01",
    "kind": "underdog_v2",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.999,
    "p": 0.220672,
    "p_market": 0.220672,
@@ -40650,6 +40650,92 @@
     "lot_key": "2026_17_SEA_CAR",
     "rank": 0,
     "candidates": 23,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-01",
+   "kind": "underdog_v2",
+   "built_at": "2027-01-01T13:45:14Z",
+   "status": "pending",
+   "multiplier": 3.999,
+   "p": 0.220672,
+   "p_market": 0.220672,
+   "first_start": "2027-01-01T15:00:00Z",
+   "last_start": "2027-01-01T17:30:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E1-20270101-burnley-sheffieldunited",
+     "event": "Burnley v Sheffield United",
+     "pick": "Burnley",
+     "opponent": "E1",
+     "kickoff": "2027-01-01T17:30:00Z",
+     "decimal": 3.1,
+     "p": 0.30252725470763137,
+     "p_model": null,
+     "p_market": 0.30252725470763137,
+     "names": {
+      "match_id": "E1-20270101-burnley-sheffieldunited",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "E1-20270101-burnley-sheffieldunited",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E1-20270101-middlesbrough-preston",
+     "event": "Middlesbrough v Preston",
+     "pick": "Middlesbrough",
+     "opponent": "E1",
+     "kickoff": "2027-01-01T15:00:00Z",
+     "decimal": 1.29,
+     "p": 0.7294293854854398,
+     "p_model": null,
+     "p_market": 0.7294293854854398,
+     "names": {
+      "match_id": "E1-20270101-middlesbrough-preston",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E1-20270101-burnley-sheffieldunited",
+    "pick": "Burnley",
+    "lot_key": "E1-20270101-burnley-sheffieldunited",
+    "rank": 0,
+    "candidates": 22,
     "salt": "sameday-dog-v2",
     "version": 2
    },
