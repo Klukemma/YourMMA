@@ -38799,7 +38799,7 @@
    "day": "2027-01-02",
    "kind": "underdog",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.3408,
    "p": 0.272818,
    "p_market": 0.264123,
@@ -38997,7 +38997,7 @@
    "day": "2027-01-02",
    "kind": "underdog_v2",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0508,
    "p": 0.296479,
    "p_market": 0.284388,
@@ -39216,7 +39216,7 @@
    "day": "2027-01-03",
    "kind": "likeliest",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0424,
    "p": 0.305806,
    "p_market": 0.264252,
@@ -39315,7 +39315,7 @@
    "day": "2027-01-03",
    "kind": "underdog",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0124,
    "p": 0.288389,
    "p_market": 0.307332,
@@ -39382,7 +39382,7 @@
    "day": "2027-01-03",
    "kind": "likeliest_v2",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0424,
    "p": 0.305806,
    "p_market": 0.264252,
@@ -39514,7 +39514,7 @@
    "day": "2027-01-03",
    "kind": "underdog_v2",
    "built_at": "2026-12-31T23:01:24Z",
-   "status": "pending",
+   "status": "superseded",
    "multiplier": 3.0618,
    "p": 0.292916,
    "p_market": 0.284676,
@@ -40091,6 +40091,571 @@
    "bets": [
     "1X2",
     "OU25"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-02",
+   "kind": "underdog",
+   "built_at": "2027-01-01T00:23:34Z",
+   "status": "pending",
+   "multiplier": 3.3408,
+   "p": 0.272818,
+   "p_market": 0.264123,
+   "first_start": "2027-01-02T15:00:00Z",
+   "last_start": "2027-01-02T17:30:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20270102-bournemouth-astonvilla",
+     "event": "Bournemouth v Aston Villa",
+     "pick": "Aston Villa",
+     "opponent": "E0",
+     "kickoff": "2027-01-02T17:30:00Z",
+     "decimal": 2.88,
+     "p": 0.32297505759941103,
+     "p_model": null,
+     "p_market": 0.3259744904041006,
+     "names": {
+      "match_id": "E0-20270102-bournemouth-astonvilla",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-31T22:50:48Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20270102-arsenal-ipswich",
+     "event": "Arsenal v Ipswich Town",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2027-01-02T15:00:00Z",
+     "decimal": 1.16,
+     "p": 0.8447024123935172,
+     "p_model": null,
+     "p_market": 0.8102554213540686,
+     "names": {
+      "match_id": "E0-20270102-arsenal-ipswich",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E0-20270102-bournemouth-astonvilla",
+    "pick": "Aston Villa",
+    "lot_key": "E0-20270102-bournemouth-astonvilla",
+    "rank": 0,
+    "candidates": 12,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-02",
+   "kind": "underdog_v2",
+   "built_at": "2027-01-01T00:23:34Z",
+   "status": "pending",
+   "multiplier": 3.0508,
+   "p": 0.296479,
+   "p_market": 0.284388,
+   "first_start": "2027-01-02T15:00:00Z",
+   "last_start": "2027-01-02T15:00:00Z",
+   "sports": [
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E3-20270102-northampton-bristolrvs",
+     "event": "Northampton v Bristol Rvs",
+     "pick": "Bristol Rvs",
+     "opponent": "E3",
+     "kickoff": "2027-01-02T15:00:00Z",
+     "decimal": 2.63,
+     "p": 0.350985804077351,
+     "p_model": null,
+     "p_market": 0.350985804077351,
+     "names": {
+      "match_id": "E3-20270102-northampton-bristolrvs",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": true,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "E3-20270102-northampton-bristolrvs",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:E0-20270102-arsenal-ipswich",
+     "event": "Arsenal v Ipswich Town",
+     "pick": "Arsenal",
+     "opponent": "E0",
+     "kickoff": "2027-01-02T15:00:00Z",
+     "decimal": 1.16,
+     "p": 0.8447024123935172,
+     "p_model": null,
+     "p_market": 0.8102554213540686,
+     "names": {
+      "match_id": "E0-20270102-arsenal-ipswich",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "Soccer:E3-20270102-northampton-bristolrvs",
+    "pick": "Bristol Rvs",
+    "lot_key": "E3-20270102-northampton-bristolrvs",
+    "rank": 0,
+    "candidates": 45,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-03",
+   "kind": "likeliest",
+   "built_at": "2027-01-01T00:23:34Z",
+   "status": "pending",
+   "multiplier": 3.003,
+   "p": 0.308265,
+   "p_market": 0.265355,
+   "first_start": "2027-01-03T11:30:00Z",
+   "last_start": "2027-01-03T21:05:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-inter-sassuolo",
+     "event": "Inter v Sassuolo",
+     "pick": "Inter",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T11:30:00Z",
+     "decimal": 1.22,
+     "p": 0.8072448751287622,
+     "p_model": null,
+     "p_market": 0.7713535308294642,
+     "names": {
+      "match_id": "I1-20270103-inter-sassuolo",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-como-lecce",
+     "event": "Como v Lecce",
+     "pick": "Como",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T14:00:00Z",
+     "decimal": 1.25,
+     "p": 0.7876427451668406,
+     "p_model": null,
+     "p_market": 0.7521374876299243,
+     "names": {
+      "match_id": "I1-20270103-como-lecce",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-parma-napoli",
+     "event": "Parma v Napoli",
+     "pick": "Napoli",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T17:00:00Z",
+     "decimal": 1.39,
+     "p": 0.7103861640587155,
+     "p_model": null,
+     "p_market": 0.674716434531713,
+     "names": {
+      "match_id": "I1-20270103-parma-napoli",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_17_LV_ARI",
+     "event": "LV @ ARI",
+     "pick": "LV",
+     "opponent": "ARI",
+     "kickoff": "2027-01-03T21:05:00Z",
+     "decimal": 1.4166666666666667,
+     "p": 0.682488,
+     "p_model": 0.560736,
+     "p_market": 0.6778850000000001,
+     "names": {
+      "game_id": "2026_17_LV_ARI",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2027-01-01T00:04:29Z",
+     "outcome": null
+    }
+   ],
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-03",
+   "kind": "underdog",
+   "built_at": "2027-01-01T00:23:34Z",
+   "status": "pending",
+   "multiplier": 3.0997,
+   "p": 0.288407,
+   "p_market": 0.290852,
+   "first_start": "2027-01-03T17:00:00Z",
+   "last_start": "2027-01-03T18:00:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_17_PIT_TEN",
+     "event": "PIT @ TEN",
+     "pick": "TEN",
+     "opponent": "PIT",
+     "kickoff": "2027-01-03T18:00:00Z",
+     "decimal": 2.23,
+     "p": 0.40598599999999996,
+     "p_model": 0.483658,
+     "p_market": 0.43107240256883966,
+     "names": {
+      "game_id": "2026_17_PIT_TEN",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "price_at": "2027-01-01T00:04:29Z",
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-parma-napoli",
+     "event": "Parma v Napoli",
+     "pick": "Napoli",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T17:00:00Z",
+     "decimal": 1.39,
+     "p": 0.7103861640587155,
+     "p_model": null,
+     "p_market": 0.674716434531713,
+     "names": {
+      "match_id": "I1-20270103-parma-napoli",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_17_PIT_TEN",
+    "pick": "TEN",
+    "lot_key": "2026_17_PIT_TEN",
+    "rank": 0,
+    "candidates": 17,
+    "salt": "sameday-dog-v1",
+    "version": 1
+   },
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-03",
+   "kind": "likeliest_v2",
+   "built_at": "2027-01-01T00:23:34Z",
+   "status": "pending",
+   "multiplier": 3.003,
+   "p": 0.308265,
+   "p_market": 0.265355,
+   "first_start": "2027-01-03T11:30:00Z",
+   "last_start": "2027-01-03T21:05:00Z",
+   "sports": [
+    "NFL",
+    "Soccer"
+   ],
+   "legs": [
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-inter-sassuolo",
+     "event": "Inter v Sassuolo",
+     "pick": "Inter",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T11:30:00Z",
+     "decimal": 1.22,
+     "p": 0.8072448751287622,
+     "p_model": null,
+     "p_market": 0.7713535308294642,
+     "names": {
+      "match_id": "I1-20270103-inter-sassuolo",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-como-lecce",
+     "event": "Como v Lecce",
+     "pick": "Como",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T14:00:00Z",
+     "decimal": 1.25,
+     "p": 0.7876427451668406,
+     "p_model": null,
+     "p_market": 0.7521374876299243,
+     "names": {
+      "match_id": "I1-20270103-como-lecce",
+      "pick": "H"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "Soccer",
+     "key": "Soccer:I1-20270103-parma-napoli",
+     "event": "Parma v Napoli",
+     "pick": "Napoli",
+     "opponent": "I1",
+     "kickoff": "2027-01-03T17:00:00Z",
+     "decimal": 1.39,
+     "p": 0.7103861640587155,
+     "p_model": null,
+     "p_market": 0.674716434531713,
+     "names": {
+      "match_id": "I1-20270103-parma-napoli",
+      "pick": "A"
+     },
+     "price_source": "average price",
+     "dog": null,
+     "price_at": "2026-12-31T22:50:48Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_17_LV_ARI",
+     "event": "LV @ ARI",
+     "pick": "LV",
+     "opponent": "ARI",
+     "kickoff": "2027-01-03T21:05:00Z",
+     "decimal": 1.4166666666666667,
+     "p": 0.682488,
+     "p_model": 0.560736,
+     "p_market": 0.6778850000000001,
+     "names": {
+      "game_id": "2026_17_LV_ARI",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2027-01-01T00:04:29Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "version": 2,
+   "bets": [
+    "1X2"
+   ],
+   "estimated": false,
+   "paid": null,
+   "profit": null
+  },
+  {
+   "day": "2027-01-03",
+   "kind": "underdog_v2",
+   "built_at": "2027-01-01T00:23:34Z",
+   "status": "pending",
+   "multiplier": 3.0234,
+   "p": 0.299078,
+   "p_market": 0.29364,
+   "first_start": "2027-01-03T18:00:00Z",
+   "last_start": "2027-01-03T21:25:00Z",
+   "sports": [
+    "NFL"
+   ],
+   "legs": [
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_17_SEA_CAR",
+     "event": "SEA @ CAR",
+     "pick": "CAR",
+     "opponent": "SEA",
+     "kickoff": "2027-01-03T18:00:00Z",
+     "decimal": 2.7,
+     "p": 0.34917299999999996,
+     "p_model": 0.447876,
+     "p_market": 0.355638745905475,
+     "names": {
+      "game_id": "2026_17_SEA_CAR",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": true,
+     "price_at": "2027-01-01T00:04:29Z",
+     "bet": "1X2",
+     "bet_detail": null,
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": "2026_17_SEA_CAR",
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_17_BUF_MIA",
+     "event": "BUF @ MIA",
+     "pick": "BUF",
+     "opponent": "MIA",
+     "kickoff": "2027-01-03T18:00:00Z",
+     "decimal": 1.0571428571428572,
+     "p": 0.930555,
+     "p_model": 0.897595,
+     "p_market": 0.9093910000000001,
+     "names": {
+      "game_id": "2026_17_BUF_MIA",
+      "home": false
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2027-01-01T00:04:29Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    },
+    {
+     "sport": "NFL",
+     "key": "NFL:2026_17_PHI_SF",
+     "event": "PHI @ SF",
+     "pick": "SF",
+     "opponent": "PHI",
+     "kickoff": "2027-01-03T21:25:00Z",
+     "decimal": 1.059234687833195,
+     "p": 0.920452,
+     "p_model": 0.920461,
+     "p_market": 0.907936,
+     "names": {
+      "game_id": "2026_17_PHI_SF",
+      "home": true
+     },
+     "price_source": "consensus moneyline",
+     "dog": null,
+     "price_at": "2027-01-01T00:04:29Z",
+     "bet": "1X2",
+     "bet_detail": "winner",
+     "estimated": false,
+     "est_decimal": null,
+     "error_pct": null,
+     "lot_key": null,
+     "moneyline_source": null,
+     "outcome": null
+    }
+   ],
+   "dog": {
+    "key": "NFL:2026_17_SEA_CAR",
+    "pick": "CAR",
+    "lot_key": "2026_17_SEA_CAR",
+    "rank": 0,
+    "candidates": 23,
+    "salt": "sameday-dog-v2",
+    "version": 2
+   },
+   "version": 2,
+   "bets": [
+    "1X2"
    ],
    "estimated": false,
    "paid": null,
