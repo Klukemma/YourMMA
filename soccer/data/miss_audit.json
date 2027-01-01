@@ -1,12 +1,12 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1721,
+   "checked": 1722,
    "flagged": 3,
    "hits": {
-    "checked": 900,
+    "checked": 901,
     "flagged": 2,
-    "share": 0.0022222222222222222
+    "share": 0.0022197558268590455
    },
    "misses": {
     "checked": 821,
@@ -17,10 +17,10 @@
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1721,
+   "checked": 1722,
    "flagged": 0,
    "hits": {
-    "checked": 900,
+    "checked": 901,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,12 +33,12 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1721,
-   "flagged": 29,
+   "checked": 1722,
+   "flagged": 30,
    "hits": {
-    "checked": 900,
-    "flagged": 16,
-    "share": 0.017777777777777778
+    "checked": 901,
+    "flagged": 17,
+    "share": 0.018867924528301886
    },
    "misses": {
     "checked": 821,
@@ -50,6 +50,18 @@
   }
  },
  "flagged_picks": [
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2027-01-01T22:32:23Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[E0-20270101-leeds-everton].final"
+    }
+   ],
+   "id": "E0-20270101-leeds-everton",
+   "missed": false
+  },
   {
    "flags": [
     {
@@ -446,13 +458,13 @@
    "missed": false
   }
  ],
- "graded": 1721,
+ "graded": 1722,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
  "misses": 821,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2027-01-01T17:30:00Z",
+ "through": "2027-01-01T20:00:00Z",
  "worst": [
   {
    "flags": [],
