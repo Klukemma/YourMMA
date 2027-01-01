@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T21:31:25Z",
+ "generated": "2027-01-01T22:41:31Z",
  "day_tz": "America/New_York",
  "rule": {
   "band": [
@@ -281,7 +281,7 @@
    "mixed": {
     "day": "2027-01-01",
     "kind": "mixed",
-    "status": "locked",
+    "status": "won",
     "legs": [
      {
       "sport": "Soccer",
@@ -350,7 +350,7 @@
       "price_at": "2026-12-31T22:50:48Z",
       "american": -127,
       "reason": "Soccer: chance 54%, market 52%",
-      "outcome": null,
+      "outcome": "won",
       "void_reason": null,
       "dog": false,
       "bet": "1X2",
@@ -371,8 +371,8 @@
     "first_start": "2027-01-01T15:00:00Z",
     "last_start": "2027-01-01T20:00:00Z",
     "built_at": "2026-12-31T23:01:24Z",
-    "paid": null,
-    "profit": null,
+    "paid": 3.00183,
+    "profit": 2.00183,
     "missing_reason": null,
     "none_reason": null,
     "version": 2,
@@ -2644,25 +2644,14 @@
    ]
   },
   "mixed": {
-   "settled": 31,
-   "won": 11,
-   "units": 2.62,
-   "roi": 0.0845,
-   "implied_roi": -0.1678,
+   "settled": 32,
+   "won": 12,
+   "units": 4.62,
+   "roi": 0.1444,
+   "implied_roi": -0.1679,
    "estimated": 0,
-   "pending": 4,
+   "pending": 3,
    "last": [
-    {
-     "day": "2026-12-19",
-     "status": "lost",
-     "multiplier": 3.0116,
-     "paid": 0.0,
-     "profit": -1.0,
-     "sports": [
-      "Soccer"
-     ],
-     "estimated": false
-    },
     {
      "day": "2026-12-20",
      "status": "won",
@@ -2760,6 +2749,17 @@
      "multiplier": 3.0532,
      "paid": 3.0531900000000003,
      "profit": 2.0531900000000003,
+     "sports": [
+      "Soccer"
+     ],
+     "estimated": false
+    },
+    {
+     "day": "2027-01-01",
+     "status": "won",
+     "multiplier": 3.0018,
+     "paid": 3.00183,
+     "profit": 2.00183,
      "sports": [
       "Soccer"
      ],
@@ -8723,7 +8723,7 @@
    "why": null
   },
   {
-   "at": "2027-01-01T21:23:29Z",
+   "at": "2027-01-01T22:32:23Z",
    "limit_h": 30,
    "name": "Soccer: Fixtures and scores (ESPN)",
    "why": null
