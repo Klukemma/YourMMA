@@ -1,7 +1,7 @@
 {
  "checks": {
   "kickoff_sources_disagree": {
-   "checked": 1720,
+   "checked": 1721,
    "flagged": 3,
    "hits": {
     "checked": 900,
@@ -9,15 +9,15 @@
     "share": 0.0022222222222222222
    },
    "misses": {
-    "checked": 820,
+    "checked": 821,
     "flagged": 1,
-    "share": 0.0012195121951219512
+    "share": 0.001218026796589525
    },
    "not_checked": 0,
    "what": "the kickoff sources gave different times for the match"
   },
   "result_corrected": {
-   "checked": 1720,
+   "checked": 1721,
    "flagged": 0,
    "hits": {
     "checked": 900,
@@ -25,7 +25,7 @@
     "share": 0.0
    },
    "misses": {
-    "checked": 820,
+    "checked": 821,
     "flagged": 0,
     "share": 0.0
    },
@@ -33,17 +33,17 @@
    "what": "the result the pick was graded on was later corrected"
   },
   "result_provisional": {
-   "checked": 1720,
-   "flagged": 28,
+   "checked": 1721,
+   "flagged": 29,
    "hits": {
     "checked": 900,
     "flagged": 16,
     "share": 0.017777777777777778
    },
    "misses": {
-    "checked": 820,
-    "flagged": 12,
-    "share": 0.014634146341463415
+    "checked": 821,
+    "flagged": 13,
+    "share": 0.015834348355663823
    },
    "not_checked": 0,
    "what": "graded on the feeds' result; football-data.co.uk has not posted the match yet"
@@ -73,6 +73,18 @@
    ],
    "id": "E1-20270101-bristolcity-westham",
    "missed": false
+  },
+  {
+   "flags": [
+    {
+     "check": "result_provisional",
+     "graded_on": "ESPN",
+     "seen_at": "2027-01-01T21:04:19Z",
+     "source": "soccer/data/prediction_history.json (with its monthly archive) picks[E1-20270101-burnley-sheffieldunited].final"
+    }
+   ],
+   "id": "E1-20270101-burnley-sheffieldunited",
+   "missed": true
   },
   {
    "flags": [
@@ -434,13 +446,13 @@
    "missed": false
   }
  ],
- "graded": 1720,
+ "graded": 1721,
  "log": "soccer/data/prediction_history.json (with its monthly archive)",
- "misses": 820,
+ "misses": 821,
  "reading": "Flags in misses against flags in hits is descriptive: a check that fires more often on misses points at an input worth fixing, and decides nothing by itself.",
  "rule": "A flag never voids a pick: voiding stays with the existing void reasons or a data-fix pull request. Every graded pick is checked, not only the misses.",
  "sport": "soccer",
- "through": "2027-01-01T15:00:00Z",
+ "through": "2027-01-01T17:30:00Z",
  "worst": [
   {
    "flags": [],

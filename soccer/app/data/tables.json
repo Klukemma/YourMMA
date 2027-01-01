@@ -8,7 +8,7 @@
   "rating_short": "The goal difference a match each club would expect against an average club of its league on a neutral pitch, by the model's ratings, strongest first.",
   "scores": "Both teams to score, over 1.5 and 3.5 goals and the likeliest scores are read off one score matrix per match: the one that best reproduces the market's home/draw/away chances (the pick's) and its over/under 2.5 price. Measured on 2006-2015 and 2016-2025, pooled over the top five, each beat the leagues' own rates from earlier seasons. A league shows only the numbers that beat its own rates in both of its periods; the others are withheld and shown as missing. Both teams to score runs low: across 2016-2025 in the top five its chance averaged 51.1% where both teams scored in 53.7% of matches, low in 10 of 10 deciles - read it as about 3 points short. Exact scores are long shots: the likeliest score happened in 13.1% of matches, about 1 in 8. Where the prices fit no score matrix within 4 points the card says how far the closest misses, and on which price. Where no price is posted, or only the home/draw/away price, these numbers are the model's own, and say so - measured too, a little less accurate (both teams to score log loss 0.6846 against 0.6832, the leagues' own rates 0.6905), and running 2 points low rather than 3."
  },
- "generated": "2027-01-01T19:03:13Z",
+ "generated": "2027-01-01T21:05:06Z",
  "leagues": [
   {
    "caveats": [
@@ -6543,7 +6543,7 @@
    "label": "Championship",
    "model_through": "2026-12-29",
    "name": "Championship",
-   "provisional": 11,
+   "provisional": 12,
    "results_through": "2027-01-01",
    "rows": [
     {
@@ -7236,6 +7236,16 @@
      "drawn": 9,
      "form": [
       {
+       "date": "2027-01-01",
+       "ga": 4,
+       "gf": 2,
+       "home": false,
+       "league": "E1",
+       "opponent": "Burnley",
+       "provisional": true,
+       "result": "L"
+      },
+      {
        "date": "2026-12-29",
        "ga": 2,
        "gf": 2,
@@ -7270,25 +7280,16 @@
        "league": "E1",
        "opponent": "Burnley",
        "result": "W"
-      },
-      {
-       "date": "2026-12-08",
-       "ga": 2,
-       "gf": 2,
-       "home": false,
-       "league": "E1",
-       "opponent": "Millwall",
-       "result": "D"
       }
      ],
-     "ga": 28,
-     "gd": 8,
-     "gf": 36,
-     "lost": 6,
-     "played": 24,
+     "ga": 32,
+     "gd": 6,
+     "gf": 38,
+     "lost": 7,
+     "played": 25,
      "points": 36,
      "position": 11,
-     "provisional": 0,
+     "provisional": 1,
      "rating": 0.12541810981344637,
      "team": "Sheffield United",
      "won": 9
@@ -7771,6 +7772,74 @@
     },
     {
      "club": {
+      "bg": "#6C1D45",
+      "code": "BUR",
+      "fg": "#99D6EA",
+      "name": "Burnley"
+     },
+     "drawn": 11,
+     "form": [
+      {
+       "date": "2027-01-01",
+       "ga": 2,
+       "gf": 4,
+       "home": true,
+       "league": "E1",
+       "opponent": "Sheffield United",
+       "provisional": true,
+       "result": "W"
+      },
+      {
+       "date": "2026-12-29",
+       "ga": 0,
+       "gf": 1,
+       "home": true,
+       "league": "E1",
+       "opponent": "Lincoln",
+       "result": "W"
+      },
+      {
+       "date": "2026-12-26",
+       "ga": 2,
+       "gf": 1,
+       "home": false,
+       "league": "E1",
+       "opponent": "Bolton",
+       "result": "L"
+      },
+      {
+       "date": "2026-12-19",
+       "ga": 3,
+       "gf": 3,
+       "home": true,
+       "league": "E1",
+       "opponent": "Stoke",
+       "result": "D"
+      },
+      {
+       "date": "2026-12-12",
+       "ga": 3,
+       "gf": 0,
+       "home": false,
+       "league": "E1",
+       "opponent": "Sheffield United",
+       "result": "L"
+      }
+     ],
+     "ga": 47,
+     "gd": -11,
+     "gf": 36,
+     "lost": 10,
+     "played": 25,
+     "points": 23,
+     "position": 19,
+     "provisional": 1,
+     "rating": -0.19432389629240876,
+     "team": "Burnley",
+     "won": 4
+    },
+    {
+     "club": {
       "bg": "#FBEE23",
       "code": "WAT",
       "fg": "#ED2127",
@@ -7831,7 +7900,7 @@
      "lost": 13,
      "played": 25,
      "points": 22,
-     "position": 19,
+     "position": 20,
      "provisional": 1,
      "rating": -0.23613444767705438,
      "team": "Watford",
@@ -7899,7 +7968,7 @@
      "lost": 11,
      "played": 25,
      "points": 22,
-     "position": 20,
+     "position": 21,
      "provisional": 1,
      "rating": -0.2649807403816198,
      "team": "Derby",
@@ -7967,78 +8036,11 @@
      "lost": 13,
      "played": 25,
      "points": 22,
-     "position": 21,
+     "position": 22,
      "provisional": 1,
      "rating": -0.2947202577786998,
      "team": "Lincoln",
      "won": 5
-    },
-    {
-     "club": {
-      "bg": "#6C1D45",
-      "code": "BUR",
-      "fg": "#99D6EA",
-      "name": "Burnley"
-     },
-     "drawn": 11,
-     "form": [
-      {
-       "date": "2026-12-29",
-       "ga": 0,
-       "gf": 1,
-       "home": true,
-       "league": "E1",
-       "opponent": "Lincoln",
-       "result": "W"
-      },
-      {
-       "date": "2026-12-26",
-       "ga": 2,
-       "gf": 1,
-       "home": false,
-       "league": "E1",
-       "opponent": "Bolton",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-19",
-       "ga": 3,
-       "gf": 3,
-       "home": true,
-       "league": "E1",
-       "opponent": "Stoke",
-       "result": "D"
-      },
-      {
-       "date": "2026-12-12",
-       "ga": 3,
-       "gf": 0,
-       "home": false,
-       "league": "E1",
-       "opponent": "Sheffield United",
-       "result": "L"
-      },
-      {
-       "date": "2026-12-09",
-       "ga": 1,
-       "gf": 1,
-       "home": false,
-       "league": "E1",
-       "opponent": "Southampton",
-       "result": "D"
-      }
-     ],
-     "ga": 45,
-     "gd": -13,
-     "gf": 32,
-     "lost": 10,
-     "played": 24,
-     "points": 20,
-     "position": 22,
-     "provisional": 0,
-     "rating": -0.19432389629240876,
-     "team": "Burnley",
-     "won": 3
     },
     {
      "club": {
